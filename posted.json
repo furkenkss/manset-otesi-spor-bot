@@ -1,26 +1,32 @@
 {
   "urls": [
-    "https://www.trthaber.com/haber/spor/maclardan-once-abdullah-kigili-icin-saygi-durusunda-bulunulacak-966972.html"
+    "https://www.trthaber.com/haber/spor/maclardan-once-abdullah-kigili-icin-saygi-durusunda-bulunulacak-966972.html",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/17/trabzonsporda-paul-onuachunun-kizilyildiza-attigi-gol-ofsayta-takildi"
   ],
   "today_items": [
     {
       "category": "SÜPER LİG",
       "source": "TRT Haber",
       "title": "Maçlardan önce Abdullah Kiğılı için saygı duruşunda bulunulacak"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Trabzonspor'da Paul Onuachu'nun Kızılyıldız'a attığı gol ofsayta takıldı!"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 0,
+      "reels": 1,
       "posts": 1,
       "stories": 0,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T00:44:04.768566+03:00",
+  "last_post_iso": "2026-12-18T01:07:13.183119+03:00",
   "last_breaking_iso": "",
-  "last_source": "TRT Haber",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": []
   },
