@@ -1194,6 +1194,55 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("POST+STORY - NBA SONUÇLARI", "Gece NBA Sonuçları", f"{len(rows)} maç")
             return True
 
+    # 0C. ÖĞLEN GÜNLÜK MAÇ FİKSTÜRÜ POST + STORY AYNA (13 TSİ)
+    if mode == "post" and now_tr.hour == 13 and "daily_fixture_noon" not in done_specials:
+        matches = []
+        for sport, lg, label in [
+            ("soccer", "tur.1", "Süper Lig"),
+            ("soccer", "eng.1", "Premier Lig"),
+            ("soccer", "esp.1", "La Liga"),
+            ("soccer", "uefa.champions", "Şamp. Ligi"),
+            ("soccer", "uefa.europa", "Avrupa Ligi"),
+            ("soccer", "uefa.europa.conf", "Konf. Ligi"),
+        ]:
+            for ev in fetch_espn_scoreboard(sport, lg, today_espn):
+                if ev["tr_date"] == today_key or ev["state"] == "pre":
+                    line = f"{ev['tr_time']} | {ev['home'][:13]} - {ev['away'][:13]} ({label})"
+                    is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
+                    matches.append((0 if is_big else 1, ev["tr_time"], line))
+        try:
+            for ev in fetch_euroleague_games(today_key):
+                line = f"{ev['tr_time']} | {ev['home'][:13]} - {ev['away'][:13]} (EuroLeague)"
+                is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
+                matches.append((0 if is_big else 1, ev["tr_time"], line))
+        except Exception:
+            pass
+        matches.sort(key=lambda x: (x[0], x[1]))
+        if matches:
+            rows = [m[2][:50] for m in matches[:9]]
+            build_table_card_image(
+                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Tüm başlama saatleri TSİ",
+                rows, "Fikstür: ESPN & EuroLeague", date_str, POST_IMAGE, is_story=False
+            )
+            caption = (
+                f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
+                + "\n".join(rows)
+                + "\n\nBugün en çok hangi maçı takip edeceksiniz?\n\n"
+                "Kaynak: ESPN & EuroLeague\n#GününFikstürü #MaçProgramı #SüperLig #Futbol #EuroLeague #ManşetÖtesiSpor"
+            )
+            publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            build_table_card_image(
+                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
+                rows, "Fikstür: ESPN & EuroLeague", date_str, STORY_IMAGE, is_story=True
+            )
+            publish_story(upload_to_imgbb(STORY_IMAGE))
+            done_specials.append("daily_fixture_noon")
+            data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
+            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            save_posted(data)
+            write_step_summary("POST+STORY - GÜNÜN FİKSTÜRÜ", "Öğlen Günlük Maç Fikstürü", f"{len(rows)} maç")
+            return True
+
     # 1. SABAH MAÇ GÜNÜ STORY (10 TSİ)
     if mode == "story" and now_tr.hour == 10 and "matchday" not in done_specials:
         matches = []
