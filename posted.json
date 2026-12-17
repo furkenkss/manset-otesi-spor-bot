@@ -1,7 +1,8 @@
 {
   "urls": [
     "https://www.trthaber.com/haber/spor/maclardan-once-abdullah-kigili-icin-saygi-durusunda-bulunulacak-966972.html",
-    "https://www.aspor.com.tr/trabzonspor/2026/12/17/trabzonsporda-paul-onuachunun-kizilyildiza-attigi-gol-ofsayta-takildi"
+    "https://www.aspor.com.tr/trabzonspor/2026/12/17/trabzonsporda-paul-onuachunun-kizilyildiza-attigi-gol-ofsayta-takildi",
+    "https://www.sozcu.com.tr/fenerbahce-tarfin-munih-te-kazandi-filistin-e-destek-devam-etti-p390563"
   ],
   "today_items": [
     {
@@ -13,22 +14,45 @@
       "category": "AVRUPA",
       "source": "A Spor",
       "title": "Trabzonspor'da Paul Onuachu'nun Kızılyıldız'a attığı gol ofsayta takıldı!"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Sözcü Spor",
+      "title": "Fenerbahçe Tarfin, Münih'te kazandı! Filistin'e destek devam etti"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 0,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T01:07:13.183119+03:00",
+  "last_post_iso": "2026-12-18T01:44:32.804141+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Sözcü Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": []
   },
-  "used_legends": []
+  "used_legends": [],
+  "recent_topics": [
+    {
+      "ts": 1797547576.4896023,
+      "kw": [
+        "destek",
+        "devam",
+        "etti",
+        "fenerbahçe",
+        "filistin",
+        "kazandı",
+        "münih",
+        "tarfin"
+      ],
+      "title": "Fenerbahçe Tarfin, Münih'te kazandı! Filistin'e destek devam etti"
+    }
+  ],
+  "posted_scores": [],
+  "prev_standings": {}
 }
