@@ -631,7 +631,7 @@ def fetch_candidate_news(posted_urls: set):
                 lower_text = f"{title} {summary}".lower()
 
                 # Spor dışı konuları, niş branşları, takvim duyurularını ve tıklama tuzağını kesin reddet
-                if any(kw in lower_text for kw in NON_SPORTS_BLOCKLIST):
+                if _has_blocklist_hit(lower_text, NON_SPORTS_BLOCKLIST):
                     continue
                 if any(kw in lower_text for kw in NICHE_SPORTS_BLOCKLIST):
                     continue
@@ -685,11 +685,20 @@ def fetch_candidate_news(posted_urls: set):
     return raw_items
 
 
+def _has_blocklist_hit(text_l: str, words: list) -> bool:
+    for kw in words:
+        if len(kw) <= 4 and " " not in kw:
+            if re.search(r"(?<![a-zçğıöşü])" + re.escape(kw) + r"(?![a-zçğıöşü])", text_l):
+                return True
+        elif kw in text_l:
+            return True
+    return False
+
 def verify_sports_relevance(article: dict) -> bool:
     """Paylaşımdan hemen önce haberin tam metniyle spor sayfasına uygunluğunu doğrular."""
     title_l = article["title"].lower()
     full_l = f"{article['title']} {article.get('summary', '')}".lower()
-    if any(kw in full_l for kw in NON_SPORTS_BLOCKLIST):
+    if _has_blocklist_hit(full_l, NON_SPORTS_BLOCKLIST):
         print(f"Doğrulama reddi [Spor Dışı]: {article['title']}")
         return False
     if any(kw in full_l for kw in NICHE_SPORTS_BLOCKLIST):
@@ -700,7 +709,7 @@ def verify_sports_relevance(article: dict) -> bool:
         return False
     title_hits = sum(1 for kw in MAINSTREAM_SPORTS_KEYWORDS if kw in title_l)
     full_hits = sum(1 for kw in MAINSTREAM_SPORTS_KEYWORDS if kw in full_l)
-    if not fit_clean_summary(article.get("summary", ""), max_chars=180, wrap_width=38, max_lines=5):
+    if not fit_clean_summary(article.get("summary", ""), max_chars=280, wrap_width=42, max_lines=6):
         print(f"Doğrulama reddi [Açıklama Eksik/Yarım]: {article['title']}")
         return False
     if title_hits >= 1 or full_hits >= 2:
@@ -736,7 +745,6 @@ def pick_next_article(candidates: list, last_source: str, last_category: str) ->
         f"Seçilen spor haberi [Puan: {chosen.get('score', 0)}, Doğrulama: {chosen.get('corroborations', 1)} kaynak] "
         f"({chosen['source']} - {chosen['category']}): {chosen['title']}"
     )
-    chosen["summary"] = enrich_summary_from_url(chosen.get("link", ""), chosen.get("summary", ""))
     return chosen
 
 
