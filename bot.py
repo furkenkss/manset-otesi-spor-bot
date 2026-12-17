@@ -21,12 +21,12 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 TR_TZ = timezone(timedelta(hours=3))
 
 # ==========================================================
-# GÜVENLİ TEMPOSU: 3 GÖNDERİ + 3 REELS + 4 STORY + MAX 2 SON DAKİKA
+# REELS ÖNCELİKLİ TEMPO: 8 REELS + 5 POST/FİKSTÜR + 10 STORY + MAX 3 SON DAKİKA
 # ==========================================================
-MAX_DAILY_REELS = 3
-MAX_DAILY_POSTS = 3
-MAX_DAILY_STORIES = 4
-MAX_DAILY_BREAKING = 2
+MAX_DAILY_REELS = 8
+MAX_DAILY_POSTS = 5
+MAX_DAILY_STORIES = 12
+MAX_DAILY_BREAKING = 3
 MIN_HOURS_BETWEEN_POSTS = 0
 MIN_MINUTES_BETWEEN_BREAKING = 60
 MAX_ARTICLE_AGE_HOURS = 12
@@ -34,12 +34,35 @@ BREAKING_MAX_AGE_MINUTES = 25
 REEL_DURATION_SEC = 10.0
 
 RSS_SOURCES = [
-    {"source": "Anadolu Ajansı", "url": "https://www.aa.com.tr/tr/rss/default?cat=spor", "sports_only": True},
-    {"source": "TRT Haber", "url": "https://www.trthaber.com/spor_articles.rss", "sports_only": True},
-    {"source": "NTV", "url": "https://www.ntv.com.tr/spor.rss", "sports_only": True},
-    {"source": "Habertürk", "url": "https://www.haberturk.com/rss/anasayfa", "sports_only": False},
-    {"source": "BBC Türkçe", "url": "https://feeds.bbci.co.uk/turkce/rss.xml", "sports_only": False},
+    # 1. KADEME: Yüksek güvenilirlikli ajans & TV spor akışları (öncelikli)
+    {"source": "Anadolu Ajansı", "url": "https://www.aa.com.tr/tr/rss/default?cat=spor", "sports_only": True, "tier": 1, "lang": "tr"},
+    {"source": "TRT Haber", "url": "https://www.trthaber.com/spor_articles.rss", "sports_only": True, "tier": 1, "lang": "tr"},
+    {"source": "NTV", "url": "https://www.ntv.com.tr/spor.rss", "sports_only": True, "tier": 1, "lang": "tr"},
+    {"source": "NTV Spor", "url": "https://www.ntvspor.net/rss/anasayfa", "sports_only": True, "tier": 1, "lang": "tr"},
+    {"source": "CNN Türk Spor", "url": "https://www.cnnturk.com/feed/rss/spor/news", "sports_only": True, "tier": 1, "lang": "tr"},
+    {"source": "Sözcü Spor", "url": "https://www.sozcu.com.tr/rss/spor.xml", "sports_only": True, "tier": 1, "lang": "tr"},
+    {"source": "A Spor", "url": "https://www.aspor.com.tr/rss/anasayfa.xml", "sports_only": True, "tier": 1, "lang": "tr"},
+    # 2. KADEME: Popüler spor portalları (sadece 2+ kaynak doğrulamalı ve sıkı clickbait filtreli)
+    {"source": "Fotomaç", "url": "https://www.fotomac.com.tr/rss/son24saat.xml", "sports_only": True, "tier": 2, "lang": "tr"},
+    {"source": "Hürriyet Spor", "url": "https://www.hurriyet.com.tr/rss/spor", "sports_only": True, "tier": 2, "lang": "tr"},
+    {"source": "Sabah Spor", "url": "https://www.sabah.com.tr/rss/spor.xml", "sports_only": True, "tier": 2, "lang": "tr"},
+    {"source": "AjansSpor", "url": "https://ajansspor.com/rss", "sports_only": True, "tier": 2, "lang": "tr"},
+    {"source": "Fotospor", "url": "https://www.fotospor.com/feed/rss_sondakika.xml", "sports_only": True, "tier": 2, "lang": "tr"},
+    # 3. KADEME: Global / Avrupa (sadece çapraz doğrulama sinyali, doğrudan İngilizce yayınlanmaz)
+    {"source": "BBC Sport", "url": "https://feeds.bbci.co.uk/sport/football/rss.xml", "sports_only": True, "tier": 3, "lang": "en"},
+    {"source": "Sky Sports", "url": "https://www.skysports.com/rss/12040", "sports_only": True, "tier": 3, "lang": "en"},
+    {"source": "ESPN Soccer", "url": "https://www.espn.com/espn/rss/soccer/news", "sports_only": True, "tier": 3, "lang": "en"},
 ]
+
+TRANSFER_RUMOR_KEYWORDS = (
+    "transfer", "bonservis", "kiralık", "teklif", "ilgileniyor", "peşinde",
+    "imza", "anlaştı", "sözleşme", "takas", "menajer", "ayrılık", "talibi",
+)
+
+QUESTION_CLICKBAIT_RE = re.compile(
+    r"(\?\s*$|(mi|mı|mu|mü)\s+(oldu|oluyor|gelecek|gidecek|oynayacak|açıklandı|belli)|ne\s+zaman|hangi\s+kanalda|saat\s+kaçta|kimdir|kaç\s+yaşında)",
+    re.IGNORECASE,
+)
 
 # Niş / az takip edilen branşlar ve sıkıcı federasyon duyuruları kesin olarak elenir
 NICHE_SPORTS_BLOCKLIST = [
@@ -96,6 +119,11 @@ SKIP_KEYWORDS = [
     "ağızları açık bıraktı", "yürekleri ağza getirdi", "flaş iddia",
     "bomba iddia", "iddia edildi", "şoke oldu",
     "mi oldu", "mı oldu", "mu oldu", "mü oldu", "belli oldu mu", "açıklandı mı", "merak ediliyor",
+    "transfer bombası", "transfer şoku", "flaş gelişme", "ortalığı yıktı", "herkes şok",
+    "resmen belli oldu mu", "ilk 11'ler", "ilk 11", "iddiası", "öne sürüldü", "kulis",
+    "duyum", "menajer önerisi", "piyango gibi", "gözler ona çevrildi", "işte o isim",
+    "işte detaylar", "gelecek mi", "gidecek mi", "ayrılacak mı", "ortaya çıktı",
+    "düğmeye bastı", "harekete geçti", "çıldırtan", "bomba transfer", "sürpriz iddia",
 ]
 
 TURKISH_BIG_CLUBS = (
@@ -347,23 +375,134 @@ def sanitize_and_validate_caption(caption: str) -> str:
     return cleaned
 
 
+
+# ==========================================================
+# YAYIN ÖNCESİ KONTROL EDİTÖRÜ & TON SINIFLANDIRMASI
+# ==========================================================
+SENSITIVE_TONE_KEYWORDS = (
+    "saygı duruşu", "vefat", "hayatını kaybetti", "başsağlığı", "taziye",
+    "cenaze", "şehit", "ölüm", "öldü", "deprem", "felaket", "yas", "anma",
+    "yitirdi", "aci kayb", "acı kayb", "katliam", "intihar", "yaralandı",
+)
+INJURY_PENALTY_KEYWORDS = (
+    "sakatlık", "sakatlandı", "ameliyat", "sezonu kapattı", "ceza", "pfdk",
+    "men edildi", "ihraç", "kırmızı kart", "doping",
+)
+MATCH_RACE_KEYWORDS = (
+    "maç sonucu", "puan durumu", "lider", "şampiyonluk", "derbi", "yendi",
+    "mağlup", "berabere", "galibiyet", "yenilgi", "puan kaybetti", "kazandı",
+)
+TRANSFER_TONE_KEYWORDS = (
+    "transfer", "imza attı", "bonservis", "kiralık", "sözleşme", "kadrosuna kattı",
+    "uzattı", "resmen", "kap bildirimi",
+)
+
+def detect_article_tone(article: dict) -> str:
+    text_l = f"{article.get('title', '')} {article.get('summary', '')}".lower()
+    if any(k in text_l for k in SENSITIVE_TONE_KEYWORDS):
+        return "sensitive"
+    if any(k in text_l for k in INJURY_PENALTY_KEYWORDS):
+        return "injury_penalty"
+    if any(k in text_l for k in TRANSFER_TONE_KEYWORDS):
+        return "transfer"
+    if any(k in text_l for k in MATCH_RACE_KEYWORDS):
+        return "match_race"
+    return "general"
+
+def build_contextual_cta(article: dict, tone: str) -> str:
+    if tone == "sensitive":
+        return ""
+    if tone == "injury_penalty":
+        return "Geçmiş olsun / gelişmeyi nasıl değerlendiriyorsunuz?" if any(k in f"{article.get('title','')} {article.get('summary','')}".lower() for k in ("sakat", "ameliyat")) else "Bu kararı nasıl değerlendiriyorsunuz?"
+    if tone == "transfer":
+        return "Bu hamleyi nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
+    if tone == "match_race":
+        if any(k in article.get("title", "").lower() for k in ("maç sonucu", "yendi", "mağlup", "berabere", "kazandı")):
+            return "Sizce maçın öne çıkan ismi kimdi? Yorumlarda paylaşın."
+        return "Sizce bu sonuç zirve yarışını nasıl etkiler? Yorumlarda paylaşın."
+    if any(k in article.get("title", "").lower() for k in ("dedi", "açıkladı", "konuştu")):
+        return "Bu açıklamaya katılıyor musunuz?"
+    return ""
+
+def build_reel_hook_text(article: dict, is_breaking: bool = False) -> str:
+    tone = detect_article_tone(article)
+    if tone == "sensitive":
+        return ""
+    if is_breaking:
+        return "SON DAKİKA"
+    if tone == "transfer":
+        return "RESMİ GELİŞME"
+    if tone == "match_race":
+        return "GÜNÜN ÖNE ÇIKANI"
+    if tone == "injury_penalty":
+        return "KULÜP GÜNDEMİ"
+    return article.get("category", "SPOR")
+
+def editorial_review_before_publish(article: dict, caption: str, is_breaking: bool = False) -> tuple[bool, str, str]:
+    """Her paylaşım öncesi son editör kapısı: ton/CTA uyumu, temiz metin, kaynak/teyit ve tekrar kontrolü."""
+    tone = detect_article_tone(article)
+    title = article.get("title", "").strip()
+    summary = article.get("summary", "").strip()
+    if len(title) < 20 or not summary:
+        return False, caption, "Başlık veya özet eksik"
+    if QUESTION_CLICKBAIT_RE.search(title):
+        return False, caption, "Soru/tıklama tuzağı başlık"
+    if article.get("tier", 2) == 2 and article.get("corroborations", 1) < 2:
+        return False, caption, "2. kademe tek kaynak"
+    if is_breaking and (article.get("corroborations", 1) < 2 or article.get("trusted_corroborations", 0) < 1):
+        return False, caption, "Son dakika yetersiz teyit"
+
+    cleaned = caption
+    if tone == "sensitive":
+        for bad_line in (
+            "Süper Lig yarışını nasıl etkiler",
+            "zirve yarışını nasıl etkiler",
+            "arkadaşına gönder",
+            "Yorumlarda paylaşın",
+            "maçın adamı kimdi",
+            "öne çıkan ismi kimdi",
+            "Sizce bu gelişme",
+        ):
+            cleaned = "\n".join(ln for ln in cleaned.splitlines() if bad_line.lower() not in ln.lower())
+        cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    # Genel spam CTA kalıbını tamamen kaldır
+    cleaned = "\n".join(ln for ln in cleaned.splitlines() if "arkadaşına gönder" not in ln.lower())
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    return True, cleaned, f"OK (ton={tone})"
+
+def is_valid_article_photo(img_path: Path) -> bool:
+    """Bozuk, küçük, aşırı ince veya düz logo/banner görsellerini reddeder."""
+    try:
+        from PIL import ImageStat
+        with Image.open(img_path) as im:
+            w, h = im.size
+            if w < 500 or h < 280:
+                return False
+            ratio = w / max(h, 1)
+            if ratio < 0.50 or ratio > 2.60:
+                return False
+            stat = ImageStat.Stat(im.convert("L"))
+            if stat.stddev[0] < 16.0:
+                print(f"Görsel kalite reddi [Düz logo/banner, stddev={stat.stddev[0]:.1f}]: {img_path.name}")
+                return False
+            return True
+    except Exception:
+        return False
+
 def build_caption(article: dict, is_breaking: bool = False) -> str:
     prefix = "SON DAKİKA" if is_breaking else article["category"]
-    question = CATEGORY_QUESTIONS.get(article["category"], "Siz bu gelişme hakkında ne düşünüyorsunuz?")
-    if any(k in article["title"].lower() for k in ("maç sonucu", "yendi", "mağlup", "berabere")):
-        question = "Sizce maçın adamı kimdi? Yorumlarda paylaşın."
-    elif any(k in article["title"].lower() for k in ("dedi", "açıkladı", "konuştu")):
-        question = "Bu açıklamaya katılıyor musunuz? Görüşünüzü yazın."
-    cta = random.choice(SHARE_CTAS)
+    tone = detect_article_tone(article)
+    question = build_contextual_cta(article, tone)
     hashtags = build_dynamic_hashtags(article["category"], article["title"], is_breaking=is_breaking)
-    raw = (
-        f"[{prefix}] {article['title']}\n\n"
-        f"{fit_clean_summary(article['summary'], max_chars=1100, wrap_width=120, max_lines=20)}\n\n"
-        f"{question}\n"
-        f"{cta}\n\n"
-        f"Kaynak: {article['source']}\n"
-        f"{hashtags}"
-    )
+    # Hashtagleri en fazla 7 alakalı etiketle sınırla
+    tags_list = [t for t in hashtags.split() if t.startswith("#")][:7]
+    hashtags_clean = " ".join(tags_list)
+    body_summary = fit_clean_summary(article["summary"], max_chars=1100, wrap_width=120, max_lines=20)
+    parts = [f"[{prefix}] {article['title']}", body_summary]
+    if question:
+        parts.append(question)
+    parts.append(f"Kaynak: {article['source']}\n{hashtags_clean}")
+    raw = "\n\n".join(parts)
     return sanitize_and_validate_caption(raw)
 
 
@@ -640,9 +779,13 @@ def fetch_candidate_news(posted_urls: set):
                 if len(title) < 20:
                     continue
 
-                # Ana akım spor filtresi (Süper Lig / Avrupa / Türk yıldızlar / EuroLeague / NBA / Voleybol / F1)
-                if not any(kw in lower_text for kw in MAINSTREAM_SPORTS_KEYWORDS):
-                    continue
+                is_global = src.get("lang") == "en" or src.get("tier") == 3
+                if not is_global:
+                    if QUESTION_CLICKBAIT_RE.search(title):
+                        continue
+                    # Ana akım spor filtresi (Süper Lig / Avrupa / Türk yıldızlar / EuroLeague / NBA / Voleybol / F1)
+                    if not any(kw in lower_text for kw in MAINSTREAM_SPORTS_KEYWORDS):
+                        continue
 
                 pub_ts = 0.0
                 parsed_time = entry.get("published_parsed") or entry.get("updated_parsed")
@@ -660,6 +803,8 @@ def fetch_candidate_news(posted_urls: set):
                 category = classify_sport_category(title, summary)
                 raw_items.append({
                     "source": src["source"],
+                    "tier": src.get("tier", 2),
+                    "lang": src.get("lang", "tr"),
                     "category": category,
                     "title": title,
                     "summary": summary,
@@ -675,14 +820,23 @@ def fetch_candidate_news(posted_urls: set):
 
     for item in raw_items:
         other_sources = set()
+        trusted_sources = set()
+        if item.get("tier") == 1:
+            trusted_sources.add(item["source"])
         for other in raw_items:
             if other["source"] != item["source"] and len(item["kw"] & other["kw"]) >= 2:
                 other_sources.add(other["source"])
+                if other.get("tier") in (1, 3):
+                    trusted_sources.add(other["source"])
         item["corroborations"] = 1 + len(other_sources)
-        item["score"] = score_article(item, now_ts)
+        item["trusted_corroborations"] = len(trusted_sources)
+        tier_bonus = 25 if item.get("tier") == 1 else 0
+        item["score"] = score_article(item, now_ts) + tier_bonus
 
-    raw_items.sort(key=lambda x: x["score"], reverse=True)
-    return raw_items
+    # 3. kademe (İngilizce global) haberler sadece doğrulama havuzunda kullanılır; yayına sadece Türkçe 1./2. kademe çıkar
+    publishable = [it for it in raw_items if it.get("tier", 2) in (1, 2) and it.get("lang", "tr") == "tr"]
+    publishable.sort(key=lambda x: (x.get("tier", 2) != 1, -x["score"]))
+    return publishable
 
 
 def _has_blocklist_hit(text_l: str, words: list) -> bool:
@@ -704,9 +858,19 @@ def verify_sports_relevance(article: dict) -> bool:
     if any(kw in full_l for kw in NICHE_SPORTS_BLOCKLIST):
         print(f"Doğrulama reddi [Niş Branş]: {article['title']}")
         return False
-    if any(kw in full_l for kw in SKIP_KEYWORDS):
-        print(f"Doğrulama reddi [Tıklama Tuzağı]: {article['title']}")
+    if any(kw in full_l for kw in SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
+        print(f"Doğrulama reddi [Tıklama Tuzağı / Soru Başlık]: {article['title']}")
         return False
+    if article.get("tier", 2) == 3 or article.get("lang", "tr") != "tr":
+        print(f"Doğrulama reddi [Global Doğrulama Kaynağı]: {article['title']}")
+        return False
+    if article.get("tier", 2) == 2:
+        if article.get("corroborations", 1) < 2:
+            print(f"Doğrulama reddi [2. Kademe Tek Kaynak]: {article['title']}")
+            return False
+        if any(kw in full_l for kw in TRANSFER_RUMOR_KEYWORDS) and article.get("trusted_corroborations", 0) < 1:
+            print(f"Doğrulama reddi [2. Kademe Doğrulanmamış Transfer/İddia]: {article['title']}")
+            return False
     title_hits = sum(1 for kw in MAINSTREAM_SPORTS_KEYWORDS if kw in title_l)
     full_hits = sum(1 for kw in MAINSTREAM_SPORTS_KEYWORDS if kw in full_l)
     if not fit_clean_summary(article.get("summary", ""), max_chars=280, wrap_width=42, max_lines=6):
@@ -751,18 +915,28 @@ def pick_next_article(candidates: list, last_source: str, last_category: str) ->
 def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
     fresh = [c for c in candidates if c.get("age_minutes", 999) <= BREAKING_MAX_AGE_MINUTES]
     for c in fresh:
-        text = f"{c['title']} {c['summary']}".lower()
+        if c.get("tier", 2) not in (1, 2) or c.get("lang", "tr") != "tr":
+            continue
+        title = c.get("title", "")
+        text = f"{title} {c.get('summary', '')}".lower()
+        if QUESTION_CLICKBAIT_RE.search(title) or any(kw in text for kw in SKIP_KEYWORDS):
+            continue
         has_major_kw = any(kw in text for kw in MAJOR_BREAKING_KEYWORDS)
         has_break_kw = any(kw in text for kw in BREAKING_KEYWORDS)
         corr = c.get("corroborations", 1)
+        trusted = c.get("trusted_corroborations", 0)
 
-        if corr >= 2 and (has_major_kw or c["score"] >= 115):
-            print(f"ÇOK BÜYÜK SON DAKİKA ({corr} kaynak): {c['title']}")
+        # SON DAKİKA İÇİN SIKI KURAL: En az 2 farklı kaynak + en az 1 adet 1./3. kademe teyidi zorunlu
+        if corr < 2 or trusted < 1:
+            continue
+
+        if has_major_kw or c["score"] >= 130:
+            print(f"DOĞRULANMIŞ BÜYÜK SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, True
 
-        if has_break_kw or (corr >= 2 and c["score"] >= 90):
-            print(f"SON DAKİKA ({corr} kaynak): {c['title']}")
+        if has_break_kw or c["score"] >= 100:
+            print(f"DOĞRULANMIŞ SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, False
 
@@ -954,6 +1128,65 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
     yesterday_key = (now_tr - timedelta(days=1)).strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
     yest_espn = (now_tr - timedelta(days=1)).strftime("%Y%m%d")
+
+    # 0A. GECE NBA FİKSTÜRÜ POST + STORY AYNA (01 TSİ, maçlar başlamadan önce)
+    if mode == "post" and now_tr.hour == 1 and "nba_fixture_night" not in done_specials:
+        nba_games = fetch_espn_scoreboard("basketball", "nba", today_espn)
+        upcoming = [ev for ev in nba_games if ev["state"] == "pre"]
+        if upcoming:
+            upcoming.sort(key=lambda e: (0 if any(b in f"{e['home']} {e['away']}".lower() for b in ("houston", "rockets", "76ers", "philadelphia")) else 1, e["tr_time"]))
+            rows = [f"{ev['tr_time']} | {ev['home'][:14]} - {ev['away'][:14]}" for ev in upcoming[:8]]
+            build_table_card_image(
+                "NBA GECE FİKSTÜRÜ", "BU GECE PARKEDE KİMLER VAR?", "Tüm maç saatleri TSİ",
+                rows, "Fikstür: ESPN", date_str, POST_IMAGE, is_story=False
+            )
+            caption = (
+                f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
+                + "\n".join(rows)
+                + "\n\nBu gece en çok hangi maçı bekliyorsunuz?\n\n"
+                "Kaynak: ESPN\n#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
+            )
+            p_url = upload_to_imgbb(POST_IMAGE)
+            publish_feed_post(p_url, sanitize_and_validate_caption(caption))
+            build_table_card_image(
+                "NBA GECE FİKSTÜRÜ", "BU GECE PARKEDE KİMLER VAR?", "Yeni post yayında • Saatler TSİ",
+                rows, "Fikstür: ESPN", date_str, STORY_IMAGE, is_story=True
+            )
+            publish_story(upload_to_imgbb(STORY_IMAGE))
+            done_specials.append("nba_fixture_night")
+            data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
+            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            save_posted(data)
+            write_step_summary("POST+STORY - NBA FİKSTÜR", "Gece NBA Fikstürü", f"{len(rows)} maç")
+            return True
+
+    # 0B. SABAH NBA SONUÇLARI POST/STORY AYNA (09 TSİ, maçlar bittikten sonra)
+    if mode == "post" and now_tr.hour == 9 and "nba_results_morning" not in done_specials:
+        nba_yest = [ev for ev in fetch_espn_scoreboard("basketball", "nba", yest_espn) if ev["state"] == "post"]
+        if nba_yest:
+            rows = [f"{ev['home'][:14]} {ev['home_score']} - {ev['away_score']} {ev['away'][:14]}" for ev in nba_yest[:8]]
+            build_table_card_image(
+                "NBA SONUÇLARI", "GECE PARKEDE ALINAN SONUÇLAR", "Tamamlanan tüm NBA maçları",
+                rows, "Sonuçlar: ESPN", date_str, POST_IMAGE, is_story=False
+            )
+            caption = (
+                f"[NBA SONUÇLARI] Gece Oynanan NBA Maç Sonuçları\n\n"
+                + "\n".join(rows)
+                + "\n\nGecenin en dikkat çeken performansı hangisiydi?\n\n"
+                "Kaynak: ESPN\n#NBA #NBASonuçları #Basketbol #NBATürkiye #ManşetÖtesiSpor"
+            )
+            publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            build_table_card_image(
+                "NBA SONUÇLARI", "GECE PARKEDE ALINAN SONUÇLAR", "Yeni post yayında",
+                rows, "Sonuçlar: ESPN", date_str, STORY_IMAGE, is_story=True
+            )
+            publish_story(upload_to_imgbb(STORY_IMAGE))
+            done_specials.append("nba_results_morning")
+            data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
+            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            save_posted(data)
+            write_step_summary("POST+STORY - NBA SONUÇLARI", "Gece NBA Sonuçları", f"{len(rows)} maç")
+            return True
 
     # 1. SABAH MAÇ GÜNÜ STORY (10 TSİ)
     if mode == "story" and now_tr.hour == 10 and "matchday" not in done_specials:
@@ -1205,7 +1438,7 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
                 out_img.write_bytes(resp.content)
                 with Image.open(out_img) as im:
                     w, h = im.size
-                    if w >= 500 and h >= 300:
+                    if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
                         im.convert("RGB").save(out_img, format="JPEG", quality=92)
                         print(f"Haberin kendi görseli kullanılıyor ({w}x{h}): {img_url}")
                         return True
@@ -1779,7 +2012,7 @@ def main():
         return
 
     if not SKIP_JITTER and mode != "breaking":
-        delay = random.randint(60, 600)
+        delay = random.randint(120, 540)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
 
@@ -1868,6 +2101,12 @@ def main():
         build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg)
         img_url = upload_to_imgbb(POST_IMAGE)
         caption = build_caption(article)
+        ok_ed, caption, ed_reason = editorial_review_before_publish(article, caption, is_breaking=False)
+        if not ok_ed:
+            print(f"Editör reddi [POST]: {ed_reason}")
+            write_step_summary("EDİTÖR REDDİ", article["title"], ed_reason)
+            return
+        print(f"Kontrol editörü onayı [POST]: {ed_reason}")
         publish_feed_post(img_url, caption)
         data["urls"].append(article["link"])
         data["today_items"].append({
@@ -1892,6 +2131,12 @@ def main():
 
     video_url = f"https://raw.githubusercontent.com/{GITHUB_REPOSITORY}/main/{OUTPUT_REEL.name}?t={int(time.time())}"
     caption = build_caption(article)
+    ok_ed, caption, ed_reason = editorial_review_before_publish(article, caption, is_breaking=False)
+    if not ok_ed:
+        print(f"Editör reddi [REEL]: {ed_reason}")
+        write_step_summary("EDİTÖR REDDİ", article["title"], ed_reason)
+        return
+    print(f"Kontrol editörü onayı [REEL]: {ed_reason}")
 
     publish_reel(video_url, caption)
 
