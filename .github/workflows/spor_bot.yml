@@ -18,7 +18,7 @@ on:
     # POST & ÖZEL KARTLAR (7/gün: NBA, Öğlen Fikstür, Cuma Rehberi/Pzt Puan, Gün Sonu Skor Carousel)
     - cron: '33 22 * * *'  # 01:33 TSI NBA Gece Fikstürü (+ Story ayna)
     - cron: '33 6 * * *'   # 09:33 TSI Sabah NBA Sonuçları (+ Story ayna)
-    - cron: '17 10 * * *'  # 13:17 TSI Öğlen Günün Fikstürü (+ Story ayna)
+    - cron: '17 7 * * *'   # 10:17 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
     - cron: '3 12 * * *'   # 15:03 TSI Haber Post (Pazar: Efsaneler)
     - cron: '33 14 * * *'  # 17:33 TSI Haber Post
     - cron: '17 17 * * *'  # 20:17 TSI Post (Pzt: Puan Durumu / Cuma: Hafta Sonu Rehberi)
@@ -90,7 +90,7 @@ jobs:
             case "$C" in
               '37 5 * * *'|'7 7 * * *'|'37 8 * * *'|'49 9 * * *'|'19 11 * * *'|'37 12 * * *'|'49 13 * * *'|'7 15 * * *'|'37 16 * * *'|'49 17 * * *'|'7 19 * * *'|'49 20 * * *')
                 echo "mode=reel" >> "$GITHUB_OUTPUT"; echo "title=REEL" >> "$GITHUB_OUTPUT" ;;
-              '33 22 * * *'|'33 6 * * *'|'17 10 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
+              '33 22 * * *'|'33 6 * * *'|'17 7 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
                 echo "mode=post" >> "$GITHUB_OUTPUT"; echo "title=POST" >> "$GITHUB_OUTPUT" ;;
               '23 */2 * * *')
                 echo "mode=breaking" >> "$GITHUB_OUTPUT"; echo "title=SON DAKİKA TARAMASI" >> "$GITHUB_OUTPUT" ;;
@@ -104,6 +104,9 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           FORCE_MODE: ${{ steps.meta.outputs.mode }}
