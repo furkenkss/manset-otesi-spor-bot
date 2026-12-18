@@ -13,7 +13,8 @@
     "https://www.aspor.com.tr/gaziantep/2026/12/18/gaziantep-fk-baskani-memik-yilmaz-gorevinden-istifa-etti",
     "https://www.fotospor.com.tr/spor-toto-super-lig/genclerbirligi-galatasaraydan-oyuncu-alacak-719520",
     "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahcede-nelson-semedo-kasimpasa-maci-kadrosundan-cikarildi",
-    "https://www.aa.com.tr/tr/spor/yusuf-dikec-ve-bugra-selimzade-avrupa-sampiyonlar-liginde-bronz-madalya-kazandi/4164093"
+    "https://www.aa.com.tr/tr/spor/yusuf-dikec-ve-bugra-selimzade-avrupa-sampiyonlar-liginde-bronz-madalya-kazandi/4164093",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/18/emre-belozoglu-bizim-amacimiz-fenerbahcenin-insanlari-mutlu-etmesini-saglamak"
   ],
   "today_items": [
     {
@@ -85,20 +86,25 @@
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
       "title": "Yusuf Dikeç ve Buğra Selimzade, Avrupa Şampiyonlar Ligi'nde bronz madalya kazandı"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Emre Belözoğlu: Bizim amacımız Fenerbahçe'nin insanları mutlu etmesini sağlamak!"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
       "reels": 9,
       "posts": 3,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-18T19:48:30.115983+03:00",
   "last_breaking_iso": "",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": []
   },
@@ -255,6 +261,21 @@
         "şampiyonlar"
       ],
       "title": "Yusuf Dikeç ve Buğra Selimzade, Avrupa Şampiyonlar Ligi'nde bronz madalya kazandı"
+    },
+    {
+      "ts": 1797613115.7262383,
+      "kw": [
+        "amacımız",
+        "belözoğlu",
+        "bizim",
+        "emre",
+        "etmesini",
+        "fenerbahçe",
+        "insanları",
+        "mutlu",
+        "sağlamak"
+      ],
+      "title": "Emre Belözoğlu: Bizim amacımız Fenerbahçe'nin insanları mutlu etmesini sağlamak!"
     }
   ],
   "posted_scores": [],
