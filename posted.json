@@ -11,7 +11,8 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/18/galatasaraydan-stat-degisikligi-aciklamasi",
     "https://www.sozcu.com.tr/uefa-o-macla-ilgili-kararini-acikladi-iki-kulube-de-ceza-yagdirdi-p390821",
     "https://www.aspor.com.tr/gaziantep/2026/12/18/gaziantep-fk-baskani-memik-yilmaz-gorevinden-istifa-etti",
-    "https://www.fotospor.com.tr/spor-toto-super-lig/genclerbirligi-galatasaraydan-oyuncu-alacak-719520"
+    "https://www.fotospor.com.tr/spor-toto-super-lig/genclerbirligi-galatasaraydan-oyuncu-alacak-719520",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahcede-nelson-semedo-kasimpasa-maci-kadrosundan-cikarildi"
   ],
   "today_items": [
     {
@@ -73,20 +74,25 @@
       "category": "TRANSFER",
       "source": "Fotospor",
       "title": "Gençlerbirliği Galatasaray'dan oyuncu alacak"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Fenerbahçe'de Nelson Semedo, Kasımpaşa maçı kadrosundan çıkarıldı!"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
       "reels": 8,
       "posts": 3,
-      "stories": 3,
+      "stories": 4,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-18T19:22:13.359111+03:00",
   "last_breaking_iso": "",
-  "last_source": "Fotospor",
-  "last_category": "TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": []
   },
@@ -214,6 +220,19 @@
         "oyuncu"
       ],
       "title": "Gençlerbirliği Galatasaray'dan oyuncu alacak"
+    },
+    {
+      "ts": 1797611532.0248878,
+      "kw": [
+        "fenerbahçe",
+        "kadrosundan",
+        "kasımpaşa",
+        "maçı",
+        "nelson",
+        "semedo",
+        "çıkarıldı"
+      ],
+      "title": "Fenerbahçe'de Nelson Semedo, Kasımpaşa maçı kadrosundan çıkarıldı!"
     }
   ],
   "posted_scores": [],
