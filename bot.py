@@ -12,6 +12,30 @@ import time
 import wave
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+# --- Modüler Mimari: HD Görsel & Editör Ekibi Ayrı Dosyalarda ---
+from ops_plus import (
+    send_ops_notification, notify_weekly_top3,
+    build_interactive_poll_story_spec, render_interactive_poll_story,
+    detect_official_priority_source, detect_transfer_kap_card,
+    generate_reels_cover_image, build_title_and_relegation_chart,
+    filter_toxic_or_spam_comment, hide_spam_comments_via_api, post_first_summary_comment,
+)
+
+from growth_and_ops import (
+    check_token_expiry_warning, is_duplicate_image_dhash, record_image_dhash,
+    fetch_weekly_insights_summary, format_official_decision_summary,
+    build_daily_top5_carousel_spec, build_weekly_economy_card_spec,
+    detect_turkish_star_series, fetch_espn_match_stats_rows, check_3h_match_reminder,
+)
+from media_hd import measure_image_sharpness, enhance_image_to_hd, compose_framed_reel_bg
+from editorial_team import (
+    is_live_match_junk, sanitize_match_result_rows, strict_pre_publish_audit,
+    FORBIDDEN_CARD_ARTIFACTS, UI_JUNK_RE, AGENCY_BOILERPLATE_RE,
+    LEAGUE_TV_CHANNELS_TR, get_league_tv_channel, append_tv_channel_to_row,
+    deep_unescape_html, strip_agency_boilerplate, strip_ui_junk,
+    run_publishing_specialist,
+)
+
 
 import feedparser
 import requests
@@ -420,8 +444,42 @@ def build_dynamic_hashtags(category: str, title: str, is_breaking: bool = False)
 
 
 UI_JUNK_RE = re.compile(
-    r"(?:Bunlar da İlginizi Çekebilir|İlginizi Çekebilir|İçerikten Görseller|Bunlar da|İlgili Haberler|Okumak için tıklayın|Abone ol(?:mak)?|Yorum yap(?:mak)?|Fotoğraf:\s*[^.]+|Haberin devamı[^.]+|(?<!\S)[×+\-<>‹›]+(?!\S))",
+    r"(?:"
+    r"Bunlar da İlginizi Çekebilir|İlginizi Çekebilir|İçerikten Görseller|Bunlar da|İlgili Haberler|"
+    r"Okumak için tıklayın|Abone ol(?:mak)?|Yorum yap(?:mak)?|Fotoğraf:\s*[^.]+|Haberin devamı[^.]+|"
+    r"Font\s+Boyutu|Yazıyı\s+Büyüt|Yazıyı\s+Küçült|Yazı\s+Boyutu|"
+    r"Linki\s+Kopyala|Bağlantıyı\s+Kopyala|Şurada\s+Paylaş!?|Okuma\s+süresi\s*:\s*\d+\s*(?:dk|dakika)|"
+    r"(?:NSosyal|Flipboard)|"
+    r"(?:AA|İHA|DHA)?\s*Oluşturulma\s+Tarihi\s*:\s*(?:[A-Za-zÇĞİÖŞÜçğıöşü]+\s+\d{1,2},?\s+\d{4}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})(?:\s+\d{1,2}:\d{2})?|"
+    r"Güncelleme\s+Tarihi\s*:\s*(?:[A-Za-zÇĞİÖŞÜçğıöşü]+\s+\d{1,2},?\s+\d{4}|\d{1,2}[./-]\d{1,2}[./-]\d{2,4})(?:\s+\d{1,2}:\d{2})?|"
+    r"Giriş\s*:\s*\d{1,2}[./-]\d{1,2}[./-]\d{4}\s*[-–]?\s*\d{1,2}:\d{2}|"
+    r"Paylaş(?:\s+(?:NSosyal|Twitter|X|Facebook|Linked[Ii]n|Whats[Aa]pp|Flipboard|Telegram|Instagram|Linki\s+Kopyala))+|"
+    r"(?:\b(?:Twitter|Facebook|Linked[Ii]n|Whats[Aa]pp|Telegram)\b\s*){2,}|"
+    r"(?<!\S)[×+\-<>‹›]+(?!\S)"
+    r")",
     re.IGNORECASE,
+)
+
+FORBIDDEN_CARD_ARTIFACTS = (
+    "font boyutu",
+    "yazıyı büyüt",
+    "yazıyı küçült",
+    "yazı boyutu",
+    "linki kopyala",
+    "bağlantıyı kopyala",
+    "nsosyal",
+    "flipboard",
+    "oluşturulma tarihi",
+    "güncelleme tarihi",
+    "haberi paylaş",
+    "anadolu ajansı web sitesinde",
+    "aa haber akış sistemi",
+    "haber akış sistemi (has)",
+    "okur temsilcimize ulaşabilirsiniz",
+    "&#039;",
+    "&apos;",
+    "&quot;",
+    "&amp;",
 )
 
 
@@ -472,7 +530,17 @@ def strip_agency_boilerplate(text: str) -> str:
 
 
 def strip_ui_junk(text: str) -> str:
-    t = UI_JUNK_RE.sub(" ", text or "")
+    t = deep_unescape_html(text or "")
+    # Hürriyet / Demirören / haber sitesi paylaşım çubuğu ve başlangıç zaman damgası temizliği
+    t = re.sub(
+        r"^.*?(?:Linki\s+Kopyala|Bağlantıyı\s+Kopyala|Flipboard|NSosyal)\s*(?:(?:AA|İHA|DHA)\b)?\s*"
+        r"(?:Oluşturulma\s+Tarihi\s*:\s*[^\n]{0,36}?\d{1,2}:\d{2})?\s*",
+        "",
+        t,
+        flags=re.IGNORECASE,
+    )
+    t = UI_JUNK_RE.sub(" ", t)
+    t = re.sub(r"^(?:AA|İHA|DHA)\s+(?=\S)", "", t)
     t = re.sub(r"[ \t]+", " ", t).strip()
     return t
 
@@ -645,10 +713,15 @@ def editor_assistant_fix_caption(article: dict, caption: str, is_breaking: bool 
 def editorial_review_before_publish(article: dict, caption: str, is_breaking: bool = False, content_kind: str = "news") -> tuple[bool, str, str]:
     """Her paylaşım öncesi otonom Editör Yardımcısı kapısı: profile uygunluğu denetler, unutulan yerleri kendi düzeltir."""
     tone = detect_article_tone(article)
-    title = article.get("title", "").strip()
-    summary = article.get("summary", "").strip()
-    if len(title) < 20 or not summary:
+    title = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(article.get("title", "")))).strip()
+    summary = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(article.get("summary", "")))).strip()
+    article["title"] = title
+    article["summary"] = summary
+    if len(title) < 20 or len(summary) < 25:
         return False, caption, "Başlık veya özet eksik"
+    bad_art = next((a for a in FORBIDDEN_CARD_ARTIFACTS if a in f"{title} {summary} {caption}".lower()), None)
+    if bad_art:
+        return False, caption, f"Artık UI/ajans/HTML kalıntısı engellendi: {bad_art}"
     if QUESTION_CLICKBAIT_RE.search(title):
         return False, caption, "Soru/tıklama tuzağı başlık"
     if article.get("tier", 2) == 2 and article.get("corroborations", 1) < 2:
@@ -660,7 +733,110 @@ def editorial_review_before_publish(article: dict, caption: str, is_breaking: bo
     fix_note = f", düzeltmeler: {', '.join(fixes)}" if fixes else ""
     if fixes:
         write_step_summary("EDİTÖR DÜZELTMESİ", title[:60], ", ".join(fixes))
-    return True, cleaned, f"OK (ton={tone}{fix_note})"
+    qa_ok, qa_data, qa_reason = qa_auditor_assistant(
+        title[:40], title=title, summary=summary, caption=cleaned, is_house_card=(content_kind != "news")
+    )
+    if not qa_ok:
+        return False, cleaned, qa_reason
+    pub_ok, pub_data, pub_reason = publishing_specialist_gate(
+        title[:40], article=article, caption=qa_data["caption"],
+        is_breaking=is_breaking, is_house_card=(content_kind != "news"),
+    )
+    if not pub_ok:
+        return False, qa_data["caption"], pub_reason
+    return True, pub_data["caption"], f"OK (ton={tone}{fix_note}, {pub_reason})"
+
+
+# ==========================================================
+# 3. BAĞIMSIZ ASİSTAN: GÖRSEL, SIRALAMA & VERİ QA DENETÇİSİ
+# ==========================================================
+_DAY_ORDER_MAP = {
+    "pzt": 0, "pazartesi": 0,
+    "sal": 1, "salı": 1,
+    "çar": 2, "çrş": 2, "çarşamba": 2,
+    "per": 3, "prş": 3, "perşembe": 3,
+    "cum": 4, "cuma": 4,
+    "cmt": 5, "cumartesi": 5,
+    "paz": 6, "pazar": 6,
+}
+
+
+def sort_and_validate_schedule_rows(rows: list[str]) -> tuple[list[str], list[str]]:
+    """Maç/fikstür satırlarında Türkçe isimleri düzeltir ve gün+saat sırasını (Cmt→Paz, artan saat) garanti eder."""
+    fixes = []
+    parsed = []
+    all_sched = True
+    for idx, raw in enumerate(rows or []):
+        clean_r = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(str(raw))))
+        clean_r = normalize_tr_sports_name(clean_r)
+        if clean_r != raw:
+            fixes.append("satır metni/Türkçe takım adı düzeltildi")
+        m = re.match(r"^(Pzt|Sal|Çar|Çrş|Per|Prş|Cum|Cmt|Paz)\s+(\d{1,2}):(\d{2})\s*\|", clean_r, re.IGNORECASE)
+        if m:
+            d_key = _DAY_ORDER_MAP.get(m.group(1).lower(), 99)
+            t_min = int(m.group(2)) * 60 + int(m.group(3))
+            parsed.append((d_key, t_min, idx, clean_r))
+        else:
+            all_sched = False
+            parsed.append((99, 9999, idx, clean_r))
+
+    if all_sched and len(parsed) >= 2:
+        orig_order = [p[3] for p in parsed]
+        parsed.sort(key=lambda x: (x[0], x[1], x[2]))
+        sorted_rows = [p[3] for p in parsed]
+        if sorted_rows != orig_order:
+            fixes.append("hafta sonu/fikstür satırları kronolojik sıralandı (gün + saat)")
+        return sorted_rows, list(dict.fromkeys(fixes))
+    return [p[3] for p in parsed], list(dict.fromkeys(fixes))
+
+
+def qa_auditor_assistant(
+    context_label: str,
+    title: str = "",
+    summary: str = "",
+    caption: str = "",
+    rows: list[str] | None = None,
+    footer_note: str = "",
+    is_house_card: bool = False,
+) -> tuple[bool, dict, str]:
+    """3. Bağımsız Asistan: Editör'ün kaçırdığı sıralama, rozet taşması, UI artığı, Türkçe ad ve kaynak hatalarını yakalar."""
+    fixes = []
+    t = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(title or ""))).strip()
+    s = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(summary or ""))).strip()
+    c = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(caption or ""))).strip()
+    f = (footer_note or "").strip()
+
+    if is_house_card:
+        if any(k in f.lower() for k in ("fikstür:", "espn", "kaynak:", "veri:")):
+            f = ""
+            fixes.append("özgün kart altındaki kaynak/ESPN satırı kaldırıldı")
+        cleaned_lines = [ln for ln in c.splitlines() if not ln.strip().lower().startswith(("kaynak:", "fikstür:"))]
+        if len(cleaned_lines) != len(c.splitlines()):
+            c = "\n".join(cleaned_lines).strip()
+            fixes.append("özgün kart caption'ından Kaynak satırı temizlendi")
+
+    clean_rows = rows
+    if rows is not None:
+        clean_rows, r_fixes = sort_and_validate_schedule_rows(rows)
+        fixes.extend(r_fixes)
+
+    blob = " ".join([t, s, c, " ".join(clean_rows or [])]).lower()
+    bad_art = next((a for a in FORBIDDEN_CARD_ARTIFACTS if a in blob), None)
+    if bad_art:
+        write_step_summary("QA ASİSTANI - RED", context_label, f"Kalıntı engellendi: {bad_art}")
+        return False, {}, f"QA RED: artık kalıntı ({bad_art})"
+
+    # Çift kodlanmış herhangi bir HTML entity kaldıysa engelle
+    if re.search(r"&(?:#\d+|#x[0-9a-fA-F]+|amp|apos|quot);", blob):
+        write_step_summary("QA ASİSTANI - RED", context_label, "HTML entity kalıntısı")
+        return False, {}, "QA RED: HTML entity kalıntısı"
+
+    if fixes:
+        write_step_summary("QA ASİSTANI - DÜZELTME", context_label, ", ".join(fixes))
+    else:
+        write_step_summary("QA ASİSTANI - ONAY", context_label, "Tüm kontroller temiz")
+
+    return True, {"title": t, "summary": s, "caption": c, "rows": clean_rows, "footer_note": f}, "QA OK"
 
 
 def is_valid_article_photo(img_path: Path) -> bool:
@@ -793,7 +969,7 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
     """Özeti asla kelime/cümle ortasında '...' ile kesmez; her zaman tam cümle ile bitirir."""
     if not text:
         return ""
-    cleaned = re.sub(r"\s+", " ", deep_unescape_html(text)).strip()
+    cleaned = re.sub(r"\s+", " ", strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(text)))).strip()
     if cleaned.endswith(("...", "…")):
         m = re.match(r"^(.*[.!?])\s+[^.!?]+(?:\.{3}|…)$", cleaned)
         if m:
@@ -1304,6 +1480,79 @@ def fetch_superlig_standings() -> list:
         return []
 
 
+def _render_editorial_backdrop(W: int, H: int, accent: tuple) -> Image.Image:
+    """Modern yayın grafiği arka planı: dikey koyu degrade + yumuşak köşe ışık parlaması."""
+    from PIL import ImageFilter
+    base = Image.new("RGB", (W, H), (7, 11, 22))
+    grad = Image.new("RGB", (1, H))
+    for y in range(H):
+        t = y / max(H - 1, 1)
+        r = int(6 + (16 - 6) * (1 - abs(t - 0.35)))
+        g = int(10 + (24 - 10) * (1 - abs(t - 0.35)))
+        b = int(20 + (44 - 20) * (1 - abs(t - 0.35)))
+        grad.putpixel((0, y), (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b))))
+    base = grad.resize((W, H), Image.Resampling.BILINEAR).convert("RGBA")
+
+    # Yumuşak köşe spot ışıkları
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([(W - 560, -260), (W + 260, 560)], fill=(*accent, 58))
+    gd.ellipse([(-320, H - 520), (420, H + 260)], fill=(30, 64, 175, 42))
+    glow = glow.filter(ImageFilter.GaussianBlur(110))
+    base = Image.alpha_composite(base, glow)
+
+    # İnce diyagonal doku çizgileri (çok hafif, göz yormaz)
+    tex = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tex)
+    for off in range(-H, W + H, 120):
+        td.line([(off, 0), (off - H // 2, H)], fill=(255, 255, 255, 7), width=1)
+    base = Image.alpha_composite(base, tex)
+    return base
+
+
+
+LEAGUE_TV_CHANNELS_TR = {
+    "süper lig": "beIN Sports",
+    "pl": "beIN Sports",
+    "premier lig": "beIN Sports",
+    "ligue 1": "beIN Sports",
+    "la liga": "S Sport",
+    "bundesliga": "S Sport",
+    "serie a": "S Sport",
+    "şamp. ligi": "TRT / tabii",
+    "avrupa ligi": "TRT / tabii",
+    "konf. ligi": "TRT / tabii",
+    "euroleague": "S Sport",
+    "nba": "S Sport",
+}
+
+
+def get_league_tv_channel(league_label: str) -> str:
+    return LEAGUE_TV_CHANNELS_TR.get((league_label or "").strip().lower(), "")
+
+def append_tv_channel_to_row(row: str) -> str:
+    m = re.search(r"\(([^)]+)\)", row or "")
+    if m:
+        ch = get_league_tv_channel(m.group(1))
+        if ch and ch.lower() not in row.lower():
+            return f"{row} • {ch}"
+    return row
+
+_LEAGUE_BADGE_COLORS = {
+    "süper lig": (225, 29, 72),
+    "pl": (124, 58, 237),
+    "premier lig": (124, 58, 237),
+    "la liga": (234, 88, 12),
+    "bundesliga": (220, 38, 38),
+    "serie a": (37, 99, 235),
+    "ligue 1": (16, 185, 129),
+    "şamp. ligi": (59, 130, 246),
+    "avrupa ligi": (245, 158, 11),
+    "konf. ligi": (16, 185, 129),
+    "euroleague": (249, 115, 22),
+}
+
+
 def build_table_card_image(
     badge: str,
     title: str,
@@ -1316,45 +1565,159 @@ def build_table_card_image(
     accent=ACCENT_EMERALD,
 ):
     W, H = (1080, 1920) if is_story else (1080, 1350)
-    img = Image.new("RGB", (W, H), BG_DARK)
-    draw = ImageDraw.Draw(img)
+    canvas = _render_editorial_backdrop(W, H, accent)
+    draw = ImageDraw.Draw(canvas)
 
-    for x in range(0, W, 90):
-        draw.line([(x, 0), (x, H)], fill=(24, 34, 54), width=1)
-    for y in range(0, H, 90):
-        draw.line([(0, y), (W, y)], fill=(24, 34, 54), width=1)
+    # Üst ince marka şeridi
+    draw.rectangle([(0, 0), (W, 10)], fill=(*accent, 255))
 
-    font_brand = load_font(30, bold=True)
-    font_meta = load_font(26, bold=False)
-    font_title = load_font(52, bold=True)
-    font_sub = load_font(30, bold=True)
-    font_row = load_font(32, bold=True)
+    font_brand = load_font(28, bold=True)
+    font_meta = load_font(25, bold=False)
+    font_title = load_font(56 if is_story else 50, bold=True)
+    font_sub = load_font(29, bold=True)
+    font_day = load_font(24, bold=True)
+    font_time = load_font(25, bold=True)
+    font_row = load_font(31, bold=True)
+    font_lg = load_font(21, bold=True)
+    font_mono = load_font(26, bold=True)
     font_credit = load_font(26, bold=True)
+    font_tag = load_font(22, bold=True)
 
-    top_y = 140 if is_story else 85
-    draw.rounded_rectangle([(80, top_y), (400, top_y + 64)], radius=10, fill=accent)
-    draw.text((240, top_y + 32), badge, font=font_brand, fill=BG_DARK, anchor="mm")
-    draw.text((425, top_y + 18), date_str, font=font_meta, fill=TEXT_MUTED)
+    # Dinamik genişlikli üst rozet (asla kesilmez)
+    top_y = 128 if is_story else 76
+    bbox = draw.textbbox((0, 0), badge, font=font_brand)
+    badge_tw = bbox[2] - bbox[0]
+    badge_x2 = min(W - 300, max(340, 76 + badge_tw + 62))
+    draw.rounded_rectangle([(76, top_y), (badge_x2, top_y + 58)], radius=29, fill=(*accent, 255))
+    draw.text(((76 + badge_x2) // 2, top_y + 29), badge, font=font_brand, fill=(7, 11, 22), anchor="mm")
+    draw.text((badge_x2 + 24, top_y + 29), date_str, font=font_meta, fill=(186, 200, 220), anchor="lm")
 
-    y = top_y + 125
-    draw.text((80, y), title, font=font_title, fill=TEXT_WHITE)
-    y += 70
-    draw.text((80, y), subtitle, font=font_sub, fill=accent)
-    y += 70
+    # Güçlü başlık & alt başlık
+    y = top_y + 110
+    title_f = font_title
+    for _tsz in (54 if is_story else 50, 48, 44, 40, 36):
+        _cf = load_font(_tsz, bold=True)
+        if (draw.textbbox((0, 0), title, font=_cf)[2]) <= (W - 152):
+            title_f = _cf
+            break
+    draw.text((76, y), title, font=title_f, fill=TEXT_WHITE)
+    y += 74 if is_story else 66
+    draw.text((76, y), subtitle, font=font_sub, fill=(*accent, 255))
+    y += 48
+    draw.rectangle([(76, y), (200, y + 5)], fill=(*accent, 255))
+    draw.rectangle([(200, y + 2), (W - 76, y + 3)], fill=(255, 255, 255, 28))
+    y += 42 if is_story else 30
 
-    card_h = 104 if is_story else 88
-    gap = 18 if is_story else 14
-    for row_text in rows[:8]:
-        draw.rounded_rectangle([(80, y), (W - 80, y + card_h)], radius=14, fill=CARD_DARK)
-        draw.rectangle([(80, y + 14), (90, y + card_h - 14)], fill=accent)
-        draw.text((116, y + card_h // 2), row_text, font=font_row, fill=TEXT_WHITE, anchor="lm")
+    rows, _qa_row_fixes = sort_and_validate_schedule_rows(rows)
+    if _qa_row_fixes:
+        print(f"QA Asistanı ({badge}): {', '.join(_qa_row_fixes)}")
+
+    display_rows = rows[:8]
+    # Gün ayrımı (Cmt / Paz) kontrolü
+    day_prefixes = []
+    for rt in display_rows:
+        m = re.match(r"^(Cmt|Paz|Pzt|Sal|Çar|Per|Cum)\s+", rt, re.IGNORECASE)
+        day_prefixes.append(m.group(1).upper() if m else "")
+    has_day_groups = len({d for d in day_prefixes if d}) >= 2
+
+    day_full_map = {
+        "CMT": "CUMARTESİ", "PAZ": "PAZAR", "PZT": "PAZARTESİ",
+        "SAL": "SALI", "ÇAR": "ÇARŞAMBA", "PER": "PERŞEMBE", "CUM": "CUMA",
+    }
+
+    avail_h = (1650 if is_story else 1170) - y
+    day_hdr_count = len({d for d in day_prefixes if d}) if has_day_groups else 0
+    day_hdr_h = 44 if is_story else 36
+    gap = 16 if is_story else 12
+    total_overhead = day_hdr_count * day_hdr_h + max(len(display_rows) - 1, 0) * gap
+    card_h = max(72, min(114 if is_story else 88, (avail_h - total_overhead) // max(len(display_rows), 1)))
+
+    last_day = None
+    for idx, row_text in enumerate(display_rows):
+        d_code = day_prefixes[idx]
+        if has_day_groups and d_code and d_code != last_day:
+            if last_day is not None:
+                y += 10
+            lbl = day_full_map.get(d_code, d_code)
+            draw.text((84, y + day_hdr_h // 2 - 2), lbl, font=font_day, fill=(*accent, 235), anchor="lm")
+            lbl_w = draw.textbbox((0, 0), lbl, font=font_day)[2]
+            draw.line([(98 + lbl_w, y + day_hdr_h // 2 - 2), (W - 76, y + day_hdr_h // 2 - 2)], fill=(255, 255, 255, 26), width=1)
+            y += day_hdr_h
+            last_day = d_code
+
+        # Glassmorphic koyu satır kartı + ince kenarlık
+        fill_col = (18, 28, 48, 215) if idx % 2 == 0 else (14, 22, 39, 200)
+        draw.rounded_rectangle([(76, y), (W - 76, y + card_h)], radius=18, fill=fill_col, outline=(255, 255, 255, 26), width=1)
+
+        # Yapılandırılmış maç satırı ayrıştırması: [Gün] HH:MM | Ev-Dep (Lig)
+        m_sched = re.match(
+            r"^(?:(Cmt|Paz|Pzt|Sal|Çar|Per|Cum)\s+)?(\d{1,2}:\d{2})\s*\|\s*(.+?)(?:\s*\(([^)]+)\))?\s*$",
+            row_text,
+            re.IGNORECASE,
+        )
+        if m_sched:
+            _, tm_str, match_str, lg_str = m_sched.groups()
+            lg_str = (lg_str or "").strip()
+            match_str = re.sub(r"\s*-\s*", "  –  ", match_str.strip())
+            lg_color = _LEAGUE_BADGE_COLORS.get(lg_str.lower(), accent)
+
+            # Sol renkli vurgu + saat kapsülü
+            draw.rounded_rectangle([(76, y + 18), (85, y + card_h - 18)], radius=4, fill=(*lg_color, 255))
+            tx1, tx2 = 104, 224
+            draw.rounded_rectangle([(tx1, y + card_h // 2 - 22), (tx2, y + card_h // 2 + 22)], radius=12, fill=(*accent, 34), outline=(*accent, 110), width=1)
+            draw.text(((tx1 + tx2) // 2, y + card_h // 2), tm_str, font=font_time, fill=(241, 245, 249), anchor="mm")
+
+            # Sağ lig etiketi kapsülü
+            right_limit = W - 98
+            if lg_str:
+                tv_ch = get_league_tv_channel(lg_str)
+                pill_txt = f"{lg_str} • {tv_ch}" if tv_ch else lg_str
+                p_font = load_font(19 if tv_ch else 21, bold=True)
+                lbb = draw.textbbox((0, 0), pill_txt, font=p_font)
+                lw = lbb[2] - lbb[0] + 26
+                lx1, lx2 = right_limit - lw, right_limit
+                draw.rounded_rectangle([(lx1, y + card_h // 2 - 19), (lx2, y + card_h // 2 + 19)], radius=10, fill=(*lg_color, 44), outline=(*lg_color, 165), width=1)
+                draw.text(((lx1 + lx2) // 2, y + card_h // 2), pill_txt, font=p_font, fill=(248, 250, 252), anchor="mm")
+                right_limit = lx1 - 18
+
+            # Orta takım adı (otomatik sığdırma)
+            max_mw = right_limit - (tx2 + 22)
+            row_f = font_row
+            for sz in (32, 30, 28, 26, 24, 22):
+                cand_f = load_font(sz, bold=True)
+                bb = draw.textbbox((0, 0), match_str, font=cand_f)
+                if (bb[2] - bb[0]) <= max_mw:
+                    row_f = cand_f
+                    break
+                row_f = cand_f
+            draw.text((tx2 + 22, y + card_h // 2), match_str, font=row_f, fill=TEXT_WHITE, anchor="lm")
+        else:
+            # Genel satır (Puan durumu, Tarihte bugün, Skor vb.)
+            draw.rounded_rectangle([(76, y + 18), (85, y + card_h - 18)], radius=4, fill=(*accent, 255))
+            max_rw = (W - 76) - 134
+            row_f = font_row
+            for sz in (31, 29, 27, 25, 23):
+                cand_f = load_font(sz, bold=True)
+                bb = draw.textbbox((0, 0), row_text, font=cand_f)
+                if (bb[2] - bb[0]) <= max_rw:
+                    row_f = cand_f
+                    break
+                row_f = cand_f
+            draw.text((112, y + card_h // 2), row_text, font=row_f, fill=TEXT_WHITE, anchor="lm")
+
         y += card_h + gap
 
-    footer_y = 1700 if is_story else 1210
-    draw.line([(80, footer_y), (W - 80, footer_y)], fill=(51, 65, 85), width=2)
-    footer_line = f"{footer_note}  •  @mansetotesispor" if (footer_note and "arşivi" not in footer_note.lower() and "veri:" not in footer_note.lower()) else "@mansetotesispor"
-    draw.text((80, footer_y + 35), footer_line, font=font_credit, fill=TEXT_WHITE)
-    img.save(out_path, format="JPEG", quality=94)
+    # Şık alt imza (MÖ monogram + marka + slogan)
+    footer_y = 1715 if is_story else 1218
+    draw.line([(76, footer_y), (W - 76, footer_y)], fill=(255, 255, 255, 36), width=1)
+    draw.rounded_rectangle([(76, footer_y + 24), (126, footer_y + 74)], radius=12, fill=(*accent, 255))
+    draw.text((101, footer_y + 49), "MÖ", font=font_mono, fill=(7, 11, 22), anchor="mm")
+    _fl = (footer_note or "").lower()
+    footer_line = f"{footer_note}  •  @mansetotesispor" if (footer_note and not any(k in _fl for k in ("arşivi", "veri:", "fikstür:", "espn"))) else "@mansetotesispor"
+    draw.text((144, footer_y + 49), footer_line, font=font_credit, fill=TEXT_WHITE, anchor="lm")
+    draw.text((W - 76, footer_y + 49), "MANŞET ÖTESİ SPOR", font=font_tag, fill=(148, 163, 184), anchor="rm")
+
+    canvas.convert("RGB").save(out_path, format="JPEG", quality=95)
 
 
 def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str: str) -> bool:
@@ -1374,7 +1737,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             rows = [f"{ev['tr_time']} | {ev['home'][:14]} - {ev['away'][:14]}" for ev in upcoming[:8]]
             build_table_card_image(
                 "NBA GECE FİKSTÜRÜ", "BU GECE PARKEDE KİMLER VAR?", "Tüm maç saatleri TSİ",
-                rows, "Fikstür: ESPN", date_str, POST_IMAGE, is_story=False
+                rows, "", date_str, POST_IMAGE, is_story=False
             )
             caption = (
                 f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
@@ -1386,7 +1749,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             publish_feed_post(p_url, sanitize_and_validate_caption(caption))
             build_table_card_image(
                 "NBA GECE FİKSTÜRÜ", "BU GECE PARKEDE KİMLER VAR?", "Yeni post yayında • Saatler TSİ",
-                rows, "Fikstür: ESPN", date_str, STORY_IMAGE, is_story=True
+                rows, "", date_str, STORY_IMAGE, is_story=True
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("nba_fixture_night")
@@ -1403,7 +1766,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             rows = [f"{ev['home'][:14]} {ev['home_score']} - {ev['away_score']} {ev['away'][:14]}" for ev in nba_yest[:8]]
             build_table_card_image(
                 "NBA SONUÇLARI", "GECE PARKEDE ALINAN SONUÇLAR", "Tamamlanan tüm NBA maçları",
-                rows, "Sonuçlar: ESPN", date_str, POST_IMAGE, is_story=False
+                rows, "", date_str, POST_IMAGE, is_story=False
             )
             caption = (
                 f"[NBA SONUÇLARI] Gece Oynanan NBA Maç Sonuçları\n\n"
@@ -1414,7 +1777,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             build_table_card_image(
                 "NBA SONUÇLARI", "GECE PARKEDE ALINAN SONUÇLAR", "Yeni post yayında",
-                rows, "Sonuçlar: ESPN", date_str, STORY_IMAGE, is_story=True
+                rows, "", date_str, STORY_IMAGE, is_story=True
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("nba_results_morning")
@@ -1424,47 +1787,66 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("POST+STORY - NBA SONUÇLARI", "Gece NBA Sonuçları", f"{len(rows)} maç")
             return True
 
-    # 0C. ÖĞLEN GÜNLÜK MAÇ FİKSTÜRÜ POST + STORY AYNA (13 TSİ)
-    if mode == "post" and now_tr.hour == 13 and "daily_fixture_noon" not in done_specials:
+    # 0C. SABAH GÜNLÜK MAÇ FİKSTÜRÜ POST + STORY AYNA (10-11 TSİ — TÜM LİGLER)
+    if mode == "post" and now_tr.hour in (10, 11) and "daily_fixture_noon" not in done_specials:
         matches = []
         for sport, lg, label in [
             ("soccer", "tur.1", "Süper Lig"),
-            ("soccer", "eng.1", "Premier Lig"),
+            ("soccer", "eng.1", "PL"),
             ("soccer", "esp.1", "La Liga"),
+            ("soccer", "ger.1", "Bundesliga"),
+            ("soccer", "ita.1", "Serie A"),
+            ("soccer", "fra.1", "Ligue 1"),
             ("soccer", "uefa.champions", "Şamp. Ligi"),
             ("soccer", "uefa.europa", "Avrupa Ligi"),
             ("soccer", "uefa.europa.conf", "Konf. Ligi"),
         ]:
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    line = f"{ev['tr_time']} | {ev['home'][:13]} - {ev['away'][:13]} ({label})"
+                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
+                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
-                    line = f"{ev['tr_time']} | {ev['home'][:13]} - {ev['away'][:13]} (EuroLeague)"
+                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
+                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
         except Exception:
             pass
+        # Önce öne çıkan 8 maçı seç, SONRA kesinlikle saat sırasına diz
         matches.sort(key=lambda x: (x[0], x[1]))
-        if matches:
-            rows = [m[2][:50] for m in matches[:9]]
-            build_table_card_image(
-                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Tüm başlama saatleri TSİ",
-                rows, "Fikstür: ESPN & EuroLeague", date_str, POST_IMAGE, is_story=False
-            )
+        selected_m = matches[:8]
+        selected_m.sort(key=lambda x: x[1])
+        if selected_m:
+            rows = [m[2][:52] for m in selected_m]
             caption = (
                 f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
-                + "\n".join(rows)
+                + "\n".join(append_tv_channel_to_row(r) for r in rows)
                 + "\n\nBugün en çok hangi maçı takip edeceksiniz?\n\n"
-                "Kaynak: ESPN & EuroLeague\n#GününFikstürü #MaçProgramı #SüperLig #Futbol #EuroLeague #ManşetÖtesiSpor"
+                "@mansetotesispor\n#GününFikstürü #MaçProgramı #SüperLig #Futbol #EuroLeague #ManşetÖtesiSpor"
+            )
+            qa_ok, qa_data, qa_reason = qa_auditor_assistant(
+                "Günün Fikstürü", title="BUGÜN HANGİ MAÇLAR VAR?",
+                caption=caption, rows=rows, footer_note="", is_house_card=True
+            )
+            if not qa_ok:
+                print(f"Günün fikstürü QA tarafından durduruldu: {qa_reason}")
+                return False
+            rows = qa_data["rows"]
+            caption = qa_data["caption"]
+            build_table_card_image(
+                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Tüm başlama saatleri TSİ",
+                rows, "", date_str, POST_IMAGE, is_story=False
             )
             publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
-                rows, "Fikstür: ESPN & EuroLeague", date_str, STORY_IMAGE, is_story=True
+                rows, "", date_str, STORY_IMAGE, is_story=True
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("daily_fixture_noon")
@@ -1474,26 +1856,45 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("POST+STORY - GÜNÜN FİKSTÜRÜ", "Öğlen Günlük Maç Fikstürü", f"{len(rows)} maç")
             return True
 
-    # 1. SABAH MAÇ GÜNÜ STORY (10 TSİ)
-    if mode == "story" and now_tr.hour == 10 and "matchday" not in done_specials:
+    # 1. SABAH MAÇ GÜNÜ STORY (10-11 TSİ — TÜM LİGLER + EUROLEAGUE)
+    if mode == "story" and now_tr.hour in (10, 11) and "matchday" not in done_specials:
         matches = []
         for sport, lg, label in [
             ("soccer", "tur.1", "Süper Lig"),
+            ("soccer", "eng.1", "PL"),
+            ("soccer", "esp.1", "La Liga"),
+            ("soccer", "ger.1", "Bundesliga"),
+            ("soccer", "ita.1", "Serie A"),
+            ("soccer", "fra.1", "Ligue 1"),
             ("soccer", "uefa.champions", "Şamp. Ligi"),
             ("soccer", "uefa.europa", "Avrupa Ligi"),
             ("soccer", "uefa.europa.conf", "Konf. Ligi"),
         ]:
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    line = f"{ev['tr_time']} | {ev['home']} - {ev['away']} ({label})"
+                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
+                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    matches.append((0 if is_big else 1, line))
-        matches.sort(key=lambda x: x[0])
-        if matches:
-            rows = [m[1][:46] for m in matches[:7]]
+                    matches.append((0 if is_big else 1, ev["tr_time"], line))
+        try:
+            for ev in fetch_euroleague_games(now_tr):
+                if ev.get("tr_date") == today_key and not ev.get("played"):
+                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
+                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
+                    is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
+                    matches.append((0 if is_big else 1, ev["tr_time"], line))
+        except Exception:
+            pass
+        matches.sort(key=lambda x: (x[0], x[1]))
+        selected_md = matches[:8]
+        selected_md.sort(key=lambda x: x[1])
+        if selected_md:
+            rows = [m[2][:52] for m in selected_md]
             build_table_card_image(
                 "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
-                rows, "Fikstür: ESPN", date_str, STORY_IMAGE, is_story=True
+                rows, "", date_str, STORY_IMAGE, is_story=True
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("matchday")
@@ -1536,26 +1937,40 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             ]:
                 for ev in fetch_espn_scoreboard(sport, lg, d_espn):
                     if ev["tr_date"] == d_key or ev["state"] == "pre":
-                        line = f"{d_lbl} {ev['tr_time']} | {ev['home'][:11]}-{ev['away'][:11]} ({l_lbl})"
+                        h_tr = normalize_tr_sports_name(ev["home"])[:12]
+                        a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                        line = f"{d_lbl} {ev['tr_time']} | {h_tr}-{a_tr} ({l_lbl})"
                         is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                         wk_matches.append((0 if is_big else 1, d_key, ev["tr_time"], line))
+        # Önce öne çıkan 8 maçı seç, SONRA kesinlikle gün+saat (Cmt→Paz) sırasına diz
         wk_matches.sort(key=lambda x: (x[0], x[1], x[2]))
-        if wk_matches:
-            rows = [m[3][:50] for m in wk_matches[:9]]
-            build_table_card_image(
-                "HAFTA SONU REHBERİ", "HAFTA SONU HANGİ MAÇLAR VAR?", "Cumartesi & Pazar • Saatler TSİ",
-                rows, "Fikstür: ESPN", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248)
-            )
+        selected_wk = wk_matches[:8]
+        selected_wk.sort(key=lambda x: (x[1], x[2]))
+        if selected_wk:
+            rows = [m[3][:50] for m in selected_wk]
             caption = (
                 f"[HAFTA SONU REHBERİ] {sat_dt.strftime('%d.%m')} - {sun_dt.strftime('%d.%m')} Maç Programı\n\n"
-                + "\n".join(rows)
+                + "\n".join(append_tv_channel_to_row(r) for r in rows)
                 + "\n\nHafta sonunun en çok beklediğiniz maçı hangisi?\n\n"
-                "Kaynak: ESPN\n#HaftaSonuRehberi #SüperLig #MaçProgramı #Futbol #ManşetÖtesiSpor"
+                "@mansetotesispor\n#HaftaSonuRehberi #SüperLig #MaçProgramı #Futbol #ManşetÖtesiSpor"
+            )
+            qa_ok, qa_data, qa_reason = qa_auditor_assistant(
+                "Hafta Sonu Rehberi", title="HAFTA SONU HANGİ MAÇLAR VAR?",
+                caption=caption, rows=rows, footer_note="", is_house_card=True
+            )
+            if not qa_ok:
+                print(f"Hafta sonu rehberi QA tarafından durduruldu: {qa_reason}")
+                return False
+            rows = qa_data["rows"]
+            caption = qa_data["caption"]
+            build_table_card_image(
+                "HAFTA SONU REHBERİ", "HAFTA SONU HANGİ MAÇLAR VAR?", "Cumartesi & Pazar • Saatler TSİ",
+                rows, "", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248)
             )
             publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             build_table_card_image(
                 "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ",
-                rows, "Fikstür: ESPN", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248)
+                rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248)
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("weekend_guide")
@@ -1809,7 +2224,7 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
 
 
 def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str) -> bool:
-    """Türk büyük kulüplerinin yeni biten maçını tespit edip anlık Post + Story ayna kartı olarak yayınlar."""
+    """Türk büyük kulüplerinin yeni biten maçını Türkçe isimler + gerçek istatistiklerle yayınlar."""
     today_key = now_tr.strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
     posted_scores = set(data.get("posted_scores", []))
@@ -1829,26 +2244,52 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             score_key = f"{today_key}|{lg}|{ev['home']}|{ev['away']}"
             if score_key in posted_scores:
                 continue
-            headline = f"{ev['home']} {ev['home_score']} - {ev['away_score']} {ev['away']}"
+
+            home_tr = normalize_tr_sports_name(ev["home"])
+            away_tr = normalize_tr_sports_name(ev["away"])
+            headline = f"{home_tr} {ev['home_score']} - {ev['away_score']} {away_tr}"
             accent = get_dynamic_accent(lg_label, headline)
-            rows = [
-                f"{lg_label} • MAÇ SONUCU",
-                headline,
-                f"Tarih: {now_tr.strftime('%d.%m.%Y')} • Saat: {ev['tr_time']} TSİ",
-            ]
-            build_table_card_image(
-                "MAÇ SONUCU", headline, f"{lg_label} • Karşılaşma Tamamlandı",
-                rows, "Skor: ESPN", date_str, POST_IMAGE, is_story=False, accent=accent
+
+            # Gerçek maç istatistiklerini çek (Topla oynama, şut, isabetli şut, korner)
+            stats_rows = []
+            try:
+                if ev.get("id"):
+                    stats_rows = fetch_espn_match_stats_rows(sport, lg, str(ev["id"]))
+            except Exception:
+                stats_rows = []
+
+            if stats_rows:
+                rows = stats_rows[:4]
+                subtitle = f"{lg_label} • MAÇ İSTATİSTİKLERİ"
+            else:
+                # Tekrar başlık ve gereksiz Tarih/Saat YOK
+                rows = [
+                    f"Ev Sahibi: {home_tr} ({ev['home_score']})",
+                    f"Deplasman: {away_tr} ({ev['away_score']})",
+                    "Durum: Karşılaşma tamamlandı",
+                ]
+                subtitle = f"{lg_label} • MAÇ SONU"
+
+            ok, _, cleaned = strict_pre_publish_audit(
+                headline, "", rows=rows, footer_source="", is_house_card=True
             )
+            if not ok:
+                continue
+
+            build_table_card_image(
+                "MAÇ SONUCU", headline, subtitle,
+                cleaned["rows"], cleaned["footer_source"], date_str, POST_IMAGE, is_story=False, accent=accent
+            )
+            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_label.lower())
             caption = sanitize_and_validate_caption(
-                f"[MAÇ SONUCU] {headline} ({lg_label})\n\n"
-                f"Sizce maçın öne çıkan ismi kimdi? Yorumlarda paylaşın.\n\n"
-                f"Kaynak: ESPN\n#maçsonucu #süperlig #futbol #ManşetÖtesiSpor"
+                f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
+                f"Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
+                f"#maçsonucu #{hashtag_lg} #futbol #ManşetÖtesiSpor"
             )
             publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
             build_table_card_image(
-                "MAÇ SONUCU", headline, f"Yeni post yayında • {lg_label}",
-                rows, "Skor: ESPN", date_str, STORY_IMAGE, is_story=True, accent=accent
+                "MAÇ SONUCU", headline, f"{lg_label} • Yeni post yayında",
+                cleaned["rows"], cleaned["footer_source"], date_str, STORY_IMAGE, is_story=True, accent=accent
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             data.setdefault("posted_scores", []).append(score_key)
@@ -1858,6 +2299,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             write_step_summary("POST+STORY - ANLIK SKOR", headline, lg_label)
             return True
     return False
+
 
 
 def fetch_article_image_with_backup(article: dict, out_img: Path, backup_articles: list | None = None) -> bool:
@@ -1992,17 +2434,66 @@ def generate_sports_music(out_wav: Path, duration_sec: float = REEL_DURATION_SEC
     print(f"Reels müzik stili oluşturuldu: {style} ({bpm:.0f} BPM)")
 
 
+
+def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38)) -> bool:
+    """Modern dergi/haber sayfası (BBC Türkçe / Bloomberg / Pusholder tarzı) tam genişlikli Reels/Story arka planı:
+    üstte tam enli, yüz-duyarlı (üst odaklı) keskin fotoğraf, altta pürüzsüz geçişle koyu editoryal panel."""
+    try:
+        from PIL import ImageOps, ImageEnhance, ImageFilter
+        W, H = 1080, 1920
+        hero_h = 980  # Üst %51 temiz tam genişlik fotoğraf
+
+        base = Image.new("RGBA", (W, H), (7, 11, 20, 255))
+
+        enhance_image_to_hd(src_img_path, min_w=1280, min_h=720)
+        with Image.open(src_img_path) as raw:
+            im = ImageOps.exif_transpose(raw).convert("RGB")
+        # Tam genişlikte, kafa/yüz kesmeyen üst-orta odaklı (0.5, 0.25) keskin kırpma
+        hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
+        hero = ImageEnhance.Sharpness(hero).enhance(1.15)
+        hero = ImageEnhance.Contrast(hero).enhance(1.06)
+        base.paste(hero.convert("RGBA"), (0, 0))
+
+        # Üstte hafif rozet okunurluk gölgesi + fotoğrafın altından koyu panele kusursuz yumuşak geçiş
+        scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(scrim)
+        for y in range(0, 290):
+            a = int(175 * (1 - y / 290) ** 1.1)
+            sd.line([(0, y), (W, y)], fill=(7, 11, 20, a))
+        fade_start = 600
+        for y in range(fade_start, hero_h + 2):
+            t = (y - fade_start) / max((hero_h - fade_start), 1)
+            a = int(255 * (t ** 1.55))
+            sd.line([(0, y), (W, y)], fill=(7, 11, 20, min(255, a)))
+        base = Image.alpha_composite(base, scrim)
+
+        # Alt panelde çok hafif renkli ambiyans parlaması (modern derinlik)
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        gd.ellipse([(W - 480, H - 460), (W + 240, H + 260)], fill=(*accent, 38))
+        gd.ellipse([(-260, 900), (360, 1480)], fill=(30, 58, 138, 28))
+        glow = glow.filter(ImageFilter.GaussianBlur(105))
+        base = Image.alpha_composite(base, glow)
+
+        # Üstte ince marka vurgu şeridi
+        ImageDraw.Draw(base).rectangle([(0, 0), (W, 9)], fill=(*accent, 255))
+
+        base.convert("RGB").save(out_bg_path, format="JPEG", quality=95)
+        return True
+    except Exception as exc:
+        print(f"compose_framed_reel_bg uyarısı: {exc}")
+        return False
+
+
 def create_reel_overlay_png(category: str, title: str, summary: str, source: str, date_str: str, out_png: Path, accent: tuple = ACCENT_EMERALD):
     W, H = 1080, 1920
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    for y in range(0, 420):
-        alpha = int(210 * (1 - y / 420))
-        draw.line([(0, y), (W, y)], fill=(15, 23, 42, alpha))
-    for y in range(780, H):
-        alpha = min(240, int(245 * ((y - 780) / (H - 780)) ** 0.75))
-        draw.line([(0, y), (W, y)], fill=(15, 23, 42, alpha))
+    # Metin ve tarih her zaman koyu alan üzerinde net okunur (çerçeveli foto y=345..905)
+    for y in range(0, 320):
+        alpha = int(170 * (1 - y / 320))
+        draw.line([(0, y), (W, y)], fill=(7, 11, 22, alpha))
 
     font_brand = load_font(34, bold=True)
     font_meta = load_font(28, bold=False)
@@ -2015,9 +2506,9 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     badge_x2 = 385 if category == "RESMİ TRANSFER" else 320
     draw.rounded_rectangle([(70, 250), (badge_x2, 318)], radius=10, fill=(*accent, 255))
     draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*BG_DARK, 255), anchor="mm")
-    draw.text((badge_x2 + 25, 270), date_str, font=font_meta, fill=(*TEXT_MUTED, 255))
+    draw.text((badge_x2 + 24, 284), date_str, font=font_meta, fill=(226, 232, 240, 255), anchor="lm")
 
-    y_cursor = 890
+    y_cursor = 985
     draw.rectangle([(70, y_cursor), (82, y_cursor + 46)], fill=(*accent, 255))
     draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*accent, 255))
     y_cursor += 68
@@ -2033,8 +2524,14 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
             draw.text((70, y_cursor), line, font=font_sum, fill=(*TEXT_MUTED, 255))
             y_cursor += 44
 
-    reel_footer = f"Kaynak: {source}  •  @mansetotesispor" if (source and "manset" not in source.lower() and "mö spor" not in source.lower()) else "@mansetotesispor"
-    draw.text((70, 1720), reel_footer, font=font_credit, fill=(*TEXT_WHITE, 235))
+    draw.line([(70, 1690), (W - 70, 1690)], fill=(255, 255, 255, 36), width=1)
+    draw.rounded_rectangle([(70, 1712), (120, 1762)], radius=12, fill=(*accent, 255))
+    _lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
+    _fg = (7, 11, 20, 255) if _lum > 150 else (*TEXT_WHITE, 255)
+    draw.text((95, 1737), "MÖ", font=load_font(26, bold=True), fill=_fg, anchor="mm")
+    draw.text((138, 1737), "@mansetotesispor", font=font_credit, fill=(*TEXT_WHITE, 245), anchor="lm")
+    if source and "manset" not in source.lower() and "mö spor" not in source.lower():
+        draw.text((W - 70, 1737), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255), anchor="rm")
     img.save(out_png, format="PNG")
 
 
@@ -2057,16 +2554,17 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
 
     has_article_img = fetch_article_image_with_backup(article, ARTICLE_BG_IMG, backup_articles)
     if has_article_img:
-        frames_cnt = int(REEL_DURATION_SEC * 25)
+        framed_bg = ARTICLE_BG_IMG.with_name("reel_framed_bg.jpg")
+        use_bg = framed_bg if compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent) else ARTICLE_BG_IMG
         subprocess.run([
             "ffmpeg", "-y",
-            "-loop", "1", "-i", str(ARTICLE_BG_IMG),
+            "-loop", "1", "-i", str(use_bg),
             "-i", str(OVERLAY_PNG),
             "-i", str(MUSIC_M4A),
             "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
             "-t", f"{REEL_DURATION_SEC:.2f}",
             "-filter_complex",
-            f"[0:v]scale=1280:2276:force_original_aspect_ratio=increase,crop=1280:2276,zoompan=z='min(zoom+0.0012,1.12)':d={frames_cnt}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25,setsar=1[bg];[bg][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
+            f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[bg];[bg][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
             "-map", "[v]", "-map", "2:a",
             "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-shortest", "-movflags", "+faststart",
@@ -2297,15 +2795,35 @@ def upload_to_imgbb(image_path: Path) -> str:
 
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
-        err_msg = f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {resp.text}"
-        print(f"::error::{err_msg}")
-        write_step_summary("EDİTÖR UYARI - API HATASI", step, f"HTTP {resp.status_code}: token veya API hatası olabilir (code 190/463 ise IG_ACCESS_TOKEN yenileyin).")
+        body = resp.text or ""
+        is_rate_limit = (
+            resp.status_code in (403, 429)
+            and any(k in body for k in ("2207051", "Application request limit reached", '"code":4', '"code":17', '"code":32', '"code":613'))
+        )
+        print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
+        if is_rate_limit:
+            print("::warning::Meta geçici istek/eylem sınırı (rate-limit). Kırmızı hata maili yerine bu tur güvenli şekilde atlanıyor.")
+            try:
+                send_ops_notification(
+                    "Instagram Rate Limit / Eylem Kısıtı",
+                    f"Adım: {step} | HTTP {resp.status_code} | Bu tur güvenli olarak atlandı.",
+                    level="warn",
+                )
+            except Exception:
+                pass
+            sys.exit(0)
+        print("Güvenlik amacıyla işlem hemen durduruluyor (tekrar deneme yapılmayacak).")
         sys.exit(1)
     payload = resp.json()
     if "error" in payload:
-        print(f"Instagram API Hatası [{step}]: {payload['error']}")
+        err = payload["error"]
+        print(f"Instagram API Hatası [{step}]: {err}")
+        if str(err.get("code", "")) in ("4", "17", "32", "613") or str(err.get("error_subcode", "")) == "2207051":
+            print("::warning::Meta geçici rate-limit tespit edildi; bu tur güvenli şekilde atlanıyor.")
+            sys.exit(0)
         sys.exit(1)
     return payload
+
 
 
 def wait_for_container(creation_id: str):
@@ -2326,6 +2844,15 @@ def wait_for_container(creation_id: str):
 
 
 TURKISH_NAME_MAP = [
+    ("Istanbul BB", "Başakşehir"),
+    ("İstanbul BB", "Başakşehir"),
+    ("Caykur Rize", "Çaykur Rize"),
+    ("Eyupspor", "Eyüpspor"),
+    ("Besiktas", "Beşiktaş"),
+    ("Fenerbahce", "Fenerbahçe"),
+    ("Kasimpasa", "Kasımpaşa"),
+    ("Gaziantep FK", "Gaziantep"),
+    
     ("Fenerbahce", "Fenerbahçe"), ("Besiktas", "Beşiktaş"), ("Kasimpasa", "Kasımpaşa"),
     ("Basaksehir", "Başakşehir"), ("Goztepe", "Göztepe"), ("Eyupspor", "Eyüpspor"),
     ("Caykur Rizespor", "Çaykur Rizespor"), ("Rizespor", "Rizespor"),
@@ -2351,6 +2878,9 @@ def normalize_tr_sports_name(name: str) -> str:
     out = (name or "").strip()
     for src, dst in TURKISH_NAME_MAP:
         out = re.sub(re.escape(src), dst, out, flags=re.IGNORECASE)
+    # Tekrar çağrıldığında 'Erzurumsporspor' oluşmasını engelle (idempotent)
+    out = re.sub(r"\bErzurum(?!spor)\b", "Erzurumspor", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bErzurumspor(?:spor)+\b", "Erzurumspor", out, flags=re.IGNORECASE)
     return out
 
 
@@ -2889,6 +3419,253 @@ def main():
     data["last_category"] = article["category"]
     save_posted(data)
     write_step_summary("REEL", article["title"], f"{article['category']} • {article['source']}")
+
+
+
+# ==========================================================
+# HD GÖRSEL DENETİMİ & OTOMATİK KALİTE ARTIRICI (MIN HD)
+# ==========================================================
+def measure_image_sharpness(img_path: Path) -> float:
+    """Görselin kenar netliğini (0-100+) ölçer; bulanık/çamur görselleri ayırır."""
+    try:
+        from PIL import ImageFilter, ImageStat
+        with Image.open(img_path) as im:
+            gray = im.convert("L").resize((640, 360), Image.Resampling.BILINEAR)
+            edges = gray.filter(ImageFilter.FIND_EDGES)
+            return float(ImageStat.Stat(edges).stddev[0])
+    except Exception:
+        return 0.0
+
+
+def enhance_image_to_hd(img_path: Path, min_w: int = 1280, min_h: int = 720) -> tuple[bool, str]:
+    """Görsel 1280x720 HD altındaysa Lanczos büyütme + UnsharpMask netleştirme + kontrast/renk iyileştirme uygular.
+    Çok düşük çözünürlüklü (< 800x450) veya aşırı bulanık görselleri reddeder."""
+    try:
+        from PIL import ImageFilter, ImageEnhance, ImageOps, ImageStat
+        if not img_path or not img_path.exists():
+            return False, "Görsel dosyası yok"
+        with Image.open(img_path) as raw:
+            im = ImageOps.exif_transpose(raw).convert("RGB")
+            w, h = im.size
+            if w < 800 or h < 450:
+                return False, f"Çözünürlük çok düşük ({w}x{h} < 800x450)"
+            ratio = w / max(h, 1)
+            if ratio < 0.50 or ratio > 2.60:
+                return False, f"Oran uygunsuz ({ratio:.2f})"
+            lum_std = ImageStat.Stat(im.convert("L")).stddev[0]
+            if lum_std < 16.0:
+                return False, f"Düz/boş görsel (std={lum_std:.1f})"
+
+            upgraded = False
+            if w < min_w or h < min_h:
+                scale = max(min_w / max(w, 1), min_h / max(h, 1))
+                nw, nh = int(round(w * scale)), int(round(h * scale))
+                im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+                upgraded = True
+            else:
+                nw, nh = w, h
+
+            # Kontrollü keskinlik, kontrast ve renk iyileştirmesi (HD canlı görünüm)
+            im = im.filter(ImageFilter.UnsharpMask(radius=1.35, percent=128 if upgraded else 90, threshold=3))
+            im = ImageEnhance.Contrast(im).enhance(1.06)
+            im = ImageEnhance.Color(im).enhance(1.05)
+            im.save(img_path, format="JPEG", quality=95, optimize=True)
+
+        sharp = measure_image_sharpness(img_path)
+        if sharp < 8.5:
+            return False, f"Aşırı bulanık görsel (netlik={sharp:.1f})"
+        status = f"HD İYİLEŞTİRİLDİ ({w}x{h}→{nw}x{nh}, netlik={sharp:.1f})" if upgraded else f"HD ONAY ({nw}x{nh}, netlik={sharp:.1f})"
+        return True, status
+    except Exception as exc:
+        return False, f"Görsel işleme hatası: {exc}"
+
+
+# ==========================================================
+# 5 EDİTÖR/ASİSTAN + PAYLAŞIM UZMANI (TAM OTONOM EKİP)
+# ==========================================================
+def assistant_1_research(article: dict, is_breaking: bool, is_sports_bot: bool) -> tuple[bool, list[str], str]:
+    """1. Araştırma Asistanı: kaynak teyidi, kategori doğruluğu, son dakika eşiği ve sayfa sınırı."""
+    notes = []
+    title = str(article.get("title", "")).strip()
+    summary = str(article.get("summary", "")).strip()
+    full_l = f"{title} {summary}".lower()
+    if not is_sports_bot and "SPORTS_EXCLUDE_KEYWORDS" in globals():
+        if any(k in full_l for k in SPORTS_EXCLUDE_KEYWORDS):
+            return False, notes, "Araştırma RED: Spor haberi @manset.otesi sayfasında yasak"
+    if is_breaking:
+        corr = article.get("corroborations", 1)
+        trusted = article.get("trusted_corroborations", 0)
+        if corr < 2 or trusted < 1:
+            return False, notes, f"Araştırma RED: Son dakika yetersiz teyit (çapraz={corr}, güvenilir={trusted})"
+        notes.append(f"Son dakika teyit OK ({corr} kaynak, {trusted} güvenilir)")
+    else:
+        notes.append("Kaynak/kategori sınırı OK")
+    return True, notes, "OK"
+
+
+def assistant_2_language_editor(article: dict, caption: str, rows: list[str] | None, is_sports_bot: bool) -> tuple[bool, dict, list[str], str]:
+    """2. Dil & İçerik Editörü: çift HTML çözme, Hürriyet/AA UI temizliği ve Türkçe takım/metin normalizasyonu."""
+    fixes = []
+    def _clean(txt: str) -> str:
+        out = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(txt or ""))).strip()
+        if is_sports_bot and "normalize_tr_sports_name" in globals():
+            out = normalize_tr_sports_name(out)
+        return out
+
+    raw_t, raw_s, raw_c = article.get("title", ""), article.get("summary", ""), caption or ""
+    t, s, c = _clean(raw_t), _clean(raw_s), _clean(raw_c)
+    if t != raw_t:
+        fixes.append("başlık temizlendi/normalize edildi")
+    if s != raw_s:
+        fixes.append("özet temizlendi")
+    if c != raw_c:
+        fixes.append("caption temizlendi")
+
+    clean_rows = None
+    if rows is not None:
+        clean_rows = [_clean(str(r)) for r in rows]
+        if clean_rows != list(rows):
+            fixes.append("satır metinleri/Türkçe adlar düzeltildi")
+
+    article["title"] = t
+    article["summary"] = s
+    if len(t) < 18:
+        return False, {}, fixes, "Dil Editörü RED: Başlık çok kısa"
+    return True, {"title": t, "summary": s, "caption": c, "rows": clean_rows}, fixes, "OK"
+
+
+def assistant_3_visual_hd(image_path: Path | None) -> tuple[bool, list[str], str]:
+    """3. Görsel & HD Kalite Asistanı: min HD çözünürlük, bulanıklık filtresi ve otomatik kalite artırma."""
+    if image_path is None:
+        return True, ["Grafik/metin kartı (fotoğraf gerekmiyor)"], "OK"
+    ok, detail = enhance_image_to_hd(image_path, min_w=1280, min_h=720)
+    if not ok:
+        return False, [detail], f"Görsel HD RED: {detail}"
+    return True, [detail], "OK"
+
+
+def assistant_4_layout_and_order(
+    caption: str,
+    rows: list[str] | None,
+    footer_note: str,
+    is_house_card: bool,
+    is_sports_bot: bool,
+) -> tuple[bool, dict, list[str], str]:
+    """4. Tasarım & Sıralama Editörü: Cmt→Paz kronolojik sıra, yayıncı kanalı ve özgün kart kaynak temizliği."""
+    fixes = []
+    c = caption or ""
+    f = (footer_note or "").strip()
+    out_rows = rows
+
+    if is_house_card:
+        if any(k in f.lower() for k in ("fikstür:", "espn", "kaynak:", "veri:")):
+            f = ""
+            fixes.append("özgün kart altındaki kaynak/ESPN satırı silindi")
+        lines = [ln for ln in c.splitlines() if not ln.strip().lower().startswith(("kaynak:", "fikstür:"))]
+        if len(lines) != len(c.splitlines()):
+            c = "\n".join(lines).strip()
+            fixes.append("özgün kart caption Kaynak satırı temizlendi")
+
+    if is_sports_bot and out_rows is not None and "sort_and_validate_schedule_rows" in globals():
+        out_rows, r_fixes = sort_and_validate_schedule_rows(out_rows)
+        fixes.extend(r_fixes)
+
+    return True, {"caption": c, "rows": out_rows, "footer_note": f}, fixes, "OK"
+
+
+def assistant_5_cross_checker(
+    title: str,
+    summary: str,
+    caption: str,
+    rows: list[str] | None,
+    is_sports_bot: bool,
+) -> tuple[bool, list[str], str]:
+    """5. Çapraz Kontrol Asistanı: ilk 4 asistanın çıktısında kalan herhangi bir UI, HTML veya imza eksiğini yakalar."""
+    issues = []
+    blob = " ".join([title, summary, caption, " ".join(rows or [])]).lower()
+    bad_art = next((a for a in FORBIDDEN_CARD_ARTIFACTS if a in blob), None)
+    if bad_art:
+        return False, issues, f"Çapraz Kontrol RED: artık kalıntı ({bad_art})"
+    if re.search(r"&(?:#\d+|#x[0-9a-fA-F]+|amp|apos|quot);", blob):
+        return False, issues, "Çapraz Kontrol RED: HTML entity kalıntısı"
+    handle = "@mansetotesispor" if is_sports_bot else "@manset.otesi"
+    if handle not in (caption or "").lower():
+        issues.append(f"eksik {handle} imzası işaretlendi")
+    return True, issues, "OK"
+
+
+def publishing_specialist_gate(
+    context_label: str,
+    article: dict,
+    caption: str,
+    image_path: Path | None = None,
+    rows: list[str] | None = None,
+    footer_note: str = "",
+    is_breaking: bool = False,
+    is_house_card: bool = False,
+) -> tuple[bool, dict, str]:
+    """PAYLAŞIM UZMANI (Son Onay & Yeniden Düzenleme Kapısı):
+    5 asistanı sırayla çalıştırır; hata/eksik bulursa 2 tura kadar otomatik yeniden düzenler, kritik hatayı reddeder."""
+    is_sports_bot = ("SPORTS_EXCLUDE_KEYWORDS" not in globals())
+    handle = "@mansetotesispor" if is_sports_bot else "@manset.otesi"
+    all_notes = []
+    cur_cap = caption or ""
+    cur_rows = rows
+    cur_footer = footer_note
+
+    for attempt in range(1, 3):
+        # 1. Araştırma
+        ok1, n1, r1 = assistant_1_research(article, is_breaking=is_breaking, is_sports_bot=is_sports_bot)
+        if not ok1:
+            write_step_summary("PAYLAŞIM UZMANI - RED", context_label, r1)
+            return False, {}, r1
+
+        # 2. Dil & İçerik Editörü
+        ok2, d2, f2, r2 = assistant_2_language_editor(article, cur_cap, cur_rows, is_sports_bot=is_sports_bot)
+        if not ok2:
+            write_step_summary("PAYLAŞIM UZMANI - RED", context_label, r2)
+            return False, {}, r2
+        cur_cap, cur_rows = d2["caption"], d2["rows"]
+
+        # 3. Görsel & HD Kalite Asistanı
+        ok3, n3, r3 = assistant_3_visual_hd(image_path)
+        if not ok3:
+            write_step_summary("PAYLAŞIM UZMANI - RED", context_label, r3)
+            return False, {}, r3
+
+        # 4. Tasarım & Sıralama Editörü
+        ok4, d4, f4, r4 = assistant_4_layout_and_order(cur_cap, cur_rows, cur_footer, is_house_card=is_house_card, is_sports_bot=is_sports_bot)
+        cur_cap, cur_rows, cur_footer = d4["caption"], d4["rows"], d4["footer_note"]
+
+        # 5. Çapraz Kontrol Asistanı
+        ok5, i5, r5 = assistant_5_cross_checker(article.get("title", ""), article.get("summary", ""), cur_cap, cur_rows, is_sports_bot=is_sports_bot)
+        if not ok5:
+            if attempt == 1:
+                # 1. turda yakalandıysa yeniden temizleyip 2. tura sok
+                cur_cap = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(cur_cap)))
+                all_notes.append(f"Yeniden düzenleme turu #2 ({r5})")
+                continue
+            write_step_summary("PAYLAŞIM UZMANI - RED", context_label, r5)
+            return False, {}, r5
+
+        # Paylaşım Uzmanı eksik marka imzasını veya hashtagleri son kez tamamlar
+        if handle not in cur_cap.lower():
+            cur_cap = cur_cap.rstrip() + f"\n{handle}"
+            all_notes.append(f"{handle} imzası eklendi")
+
+        all_notes.extend(n1 + f2 + n3 + f4 + i5)
+        summary_note = f"6/6 ONAY (tur={attempt}): " + ", ".join(dict.fromkeys(all_notes))[:180]
+        write_step_summary("PAYLAŞIM UZMANI - ONAY", context_label, summary_note)
+        return True, {
+            "title": article["title"],
+            "summary": article["summary"],
+            "caption": cur_cap,
+            "rows": cur_rows,
+            "footer_note": cur_footer,
+        }, summary_note
+
+    write_step_summary("PAYLAŞIM UZMANI - RED", context_label, "Yeniden düzenleme sonrası onaylanamadı")
+    return False, {}, "PAYLAŞIM UZMANI RED"
 
 
 if __name__ == "__main__":

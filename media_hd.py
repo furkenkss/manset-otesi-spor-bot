@@ -1,0 +1,102 @@
+"""HD Görsel Doğrulama, Otomatik Kalite Artırma ve Dergi Tarzı Reels/Story Arka Plan Modülü."""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps, ImageStat
+
+
+def measure_image_sharpness(img_path: Path) -> float:
+    """Görselin kenar netliğini ölçer; bulanık veya düşük detaylı görselleri ayırır."""
+    try:
+        with Image.open(img_path) as im:
+            gray = im.convert("L").resize((640, 360), Image.Resampling.BILINEAR)
+            edges = gray.filter(ImageFilter.FIND_EDGES)
+            return float(ImageStat.Stat(edges).stddev[0])
+    except Exception:
+        return 0.0
+
+
+def enhance_image_to_hd(img_path: Path, min_w: int = 1280, min_h: int = 720) -> tuple[bool, str]:
+    """Görsel 1280x720 HD altındaysa Lanczos büyütme + UnsharpMask + kontrast/renk iyileştirme uygular.
+    Çok düşük çözünürlüklü (< 800x450) veya aşırı bulanık görselleri reddeder."""
+    try:
+        if not img_path or not img_path.exists():
+            return False, "Görsel dosyası yok"
+        with Image.open(img_path) as raw:
+            im = ImageOps.exif_transpose(raw).convert("RGB")
+            w, h = im.size
+            if w < 800 or h < 450:
+                return False, f"Çözünürlük çok düşük ({w}x{h} < 800x450)"
+            ratio = w / max(h, 1)
+            if ratio < 0.50 or ratio > 2.60:
+                return False, f"Oran uygunsuz ({ratio:.2f})"
+            lum_std = ImageStat.Stat(im.convert("L")).stddev[0]
+            if lum_std < 16.0:
+                return False, f"Düz/boş görsel (std={lum_std:.1f})"
+
+            upgraded = False
+            if w < min_w or h < min_h:
+                scale = max(min_w / max(w, 1), min_h / max(h, 1))
+                nw, nh = int(round(w * scale)), int(round(h * scale))
+                im = im.resize((nw, nh), Image.Resampling.LANCZOS)
+                upgraded = True
+            else:
+                nw, nh = w, h
+
+            im = im.filter(ImageFilter.UnsharpMask(radius=1.35, percent=128 if upgraded else 90, threshold=3))
+            im = ImageEnhance.Contrast(im).enhance(1.06)
+            im = ImageEnhance.Color(im).enhance(1.05)
+            im.save(img_path, format="JPEG", quality=95, optimize=True)
+
+        sharp = measure_image_sharpness(img_path)
+        if sharp < 8.5:
+            return False, f"Aşırı bulanık görsel (netlik={sharp:.1f})"
+        status = (
+            f"HD İYİLEŞTİRİLDİ ({w}x{h}→{nw}x{nh}, netlik={sharp:.1f})"
+            if upgraded
+            else f"HD ONAY ({nw}x{nh}, netlik={sharp:.1f})"
+        )
+        return True, status
+    except Exception as exc:
+        return False, f"Görsel işleme hatası: {exc}"
+
+
+def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38)) -> bool:
+    """Modern dergi tarzı tam genişlikli Reels/Story arka planı:
+    üstte yüz-duyarlı (üst odaklı) keskin HD fotoğraf, altta pürüzsüz geçişle koyu editoryal panel."""
+    try:
+        W, H = 1080, 1920
+        hero_h = 980
+        enhance_image_to_hd(src_img_path, min_w=1280, min_h=720)
+        base = Image.new("RGBA", (W, H), (7, 11, 20, 255))
+
+        with Image.open(src_img_path) as raw:
+            im = ImageOps.exif_transpose(raw).convert("RGB")
+        hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
+        hero = ImageEnhance.Sharpness(hero).enhance(1.15)
+        hero = ImageEnhance.Contrast(hero).enhance(1.06)
+        base.paste(hero.convert("RGBA"), (0, 0))
+
+        scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(scrim)
+        for y in range(0, 290):
+            a = int(175 * (1 - y / 290) ** 1.1)
+            sd.line([(0, y), (W, y)], fill=(7, 11, 20, a))
+        fade_start = 600
+        for y in range(fade_start, hero_h + 2):
+            t = (y - fade_start) / max((hero_h - fade_start), 1)
+            a = int(255 * (t ** 1.55))
+            sd.line([(0, y), (W, y)], fill=(7, 11, 20, min(255, a)))
+        base = Image.alpha_composite(base, scrim)
+
+        glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow)
+        gd.ellipse([(W - 480, H - 460), (W + 240, H + 260)], fill=(*accent, 38))
+        gd.ellipse([(-260, 900), (360, 1480)], fill=(30, 58, 138, 28))
+        glow = glow.filter(ImageFilter.GaussianBlur(105))
+        base = Image.alpha_composite(base, glow)
+
+        ImageDraw.Draw(base).rectangle([(0, 0), (W, 9)], fill=(*accent, 255))
+        base.convert("RGB").save(out_bg_path, format="JPEG", quality=95)
+        return True
+    except Exception as exc:
+        print(f"compose_framed_reel_bg uyarısı: {exc}")
+        return False
