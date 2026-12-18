@@ -779,6 +779,7 @@ def load_posted() -> dict:
             data.setdefault("used_legends", [])
             data.setdefault("recent_topics", [])
             data.setdefault("posted_scores", [])
+            data.setdefault("posted_matchdays", [])
             data.setdefault("prev_standings", {})
             return data
         except Exception:
@@ -795,6 +796,7 @@ def load_posted() -> dict:
         "used_legends": [],
         "recent_topics": [],
         "posted_scores": [],
+        "posted_matchdays": [],
         "prev_standings": {},
     }
 
@@ -809,6 +811,7 @@ def save_posted(data: dict):
     cutoff_ts = time.time() - 86400
     data["recent_topics"] = [t for t in data.get("recent_topics", []) if t.get("ts", 0) >= cutoff_ts][-60:]
     data["posted_scores"] = data.get("posted_scores", [])[-120:]
+    data["posted_matchdays"] = data.get("posted_matchdays", [])[-120:]
     POSTED_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -2235,7 +2238,9 @@ def upload_to_imgbb(image_path: Path) -> str:
 
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
-        print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {resp.text}")
+        err_msg = f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {resp.text}"
+        print(f"::error::{err_msg}")
+        write_step_summary("EDİTÖR UYARI - API HATASI", step, f"HTTP {resp.status_code}: token veya API hatası olabilir (code 190/463 ise IG_ACCESS_TOKEN yenileyin).")
         sys.exit(1)
     payload = resp.json()
     if "error" in payload:
@@ -2261,6 +2266,104 @@ def wait_for_container(creation_id: str):
     sys.exit(1)
 
 
+def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> bool:
+    """Türk büyük kulüplerinin bugün oynanacak maçını Editör kontrolünde gün içinde Post + Story olarak paylaşır."""
+    if not (9 <= now_tr.hour <= 19):
+        return False
+    today_key = now_tr.strftime("%Y-%m-%d")
+    today_espn = now_tr.strftime("%Y%m%d")
+    posted_md = set(data.get("posted_matchdays", []))
+    target_leagues = [
+        ("soccer", "tur.1", "SÜPER LİG"),
+        ("soccer", "uefa.champions", "ŞAMPİYONLAR LİGİ"),
+        ("soccer", "uefa.europa", "AVRUPA LİGİ"),
+        ("soccer", "uefa.europa.conf", "KONFERANS LİGİ"),
+    ]
+    big_kws = ("galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "trabzonspor", "başakşehir", "basaksehir")
+    for sport, lg, lg_label in target_leagues:
+        for ev in fetch_espn_scoreboard(sport, lg, today_espn):
+            if ev["state"] != "pre" or ev["tr_date"] != today_key:
+                continue
+            match_text = f"{ev['home']} {ev['away']}".lower()
+            if not any(b in match_text for b in big_kws):
+                continue
+            md_key = f"{today_key}|{lg}|{ev['home']}|{ev['away']}"
+            if md_key in posted_md:
+                continue
+            headline = f"{ev['home']} - {ev['away']}"
+            accent = get_dynamic_accent(lg_label, headline)
+            rows = [
+                f"{lg_label} • MAÇ GÜNÜ",
+                headline,
+                f"Başlama Saati: {ev['tr_time']} TSİ",
+            ]
+            if ev.get("venue"):
+                rows.append(f"Stat: {ev['venue'][:34]}")
+            build_table_card_image(
+                "MAÇ GÜNÜ", headline, f"{lg_label} • Saat {ev['tr_time']} TSİ",
+                rows, "", date_str, POST_IMAGE, is_story=False, accent=accent
+            )
+            caption = sanitize_and_validate_caption(
+                f"[MAÇ GÜNÜ] {headline} ({lg_label})\n\n"
+                f"Bugün saat {ev['tr_time']} TSİ'de başlayacak karşılaşmada skor tahmininizi yorumlarda paylaşın.\n\n"
+                f"@mansetotesispor\n#maçgünü #süperlig #futbol #ManşetÖtesiSpor"
+            )
+            publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+            build_table_card_image(
+                "MAÇ GÜNÜ", headline, f"Saat {ev['tr_time']} TSİ • Skor tahminini yaz!",
+                rows, "", date_str, STORY_IMAGE, is_story=True, accent=accent
+            )
+            publish_story(upload_to_imgbb(STORY_IMAGE))
+            data.setdefault("posted_matchdays", []).append(md_key)
+            data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
+            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            save_posted(data)
+            write_step_summary("EDİTÖR MAÇ GÜNÜ", headline, f"{lg_label} • {ev['tr_time']} TSİ (Post + Story)")
+            return True
+    return False
+
+
+def editor_audit_published_post(media_id: str, expected_type: str, caption: str = ""):
+    """Editör Yayın Sonrası Denetçi: gönderinin gerçekten yayında olduğunu API'den doğrular, hata/uyarıları bildirir."""
+    warnings = []
+    permalink = ""
+    if media_id:
+        try:
+            r = requests.get(
+                f"https://graph.facebook.com/v21.0/{media_id}",
+                params={"fields": "id,permalink,media_type,timestamp", "access_token": IG_ACCESS_TOKEN},
+                timeout=15,
+            )
+            if r.status_code == 200:
+                info = r.json()
+                permalink = info.get("permalink", "")
+                if not info.get("id"):
+                    warnings.append("API yanıtında media_id eksik")
+            else:
+                warnings.append(f"Canlı doğrulama HTTP {r.status_code}")
+        except Exception as exc:
+            warnings.append(f"Doğrulama bağlantı hatası: {exc}")
+    else:
+        warnings.append("Yayın sonrası media_id alınamadı")
+
+    if expected_type != "STORIES" and caption:
+        if re.search(r"\s+['’](nin|nın|nun|nün|de|da|e|a)\b", caption, flags=re.IGNORECASE):
+            warnings.append("Açıklamada kesme işareti boşluğu tespit edildi")
+        if "@mansetotesispor" not in caption.lower():
+            warnings.append("Açıklamada @mansetotesispor imzası eksik")
+        tags = [w.lower() for w in re.findall(r"#[\wçğıöşüÇĞİÖŞÜ]+", caption)]
+        if len(tags) != len(set(tags)):
+            warnings.append("Tekrarlanan hashtag tespit edildi")
+
+    if warnings:
+        msg = " | ".join(warnings)
+        print(f"::warning::EDİTÖR YAYIN UYARISI [{expected_type}]: {msg}")
+        write_step_summary("EDİTÖR YAYIN DENETİMİ ⚠️", f"{expected_type} UYARI", f"{msg}" + (f" • {permalink}" if permalink else ""))
+    else:
+        print(f"EDİTÖR YAYIN DENETİMİ ✅ [{expected_type}] sorunsuz yayında: {permalink}")
+        write_step_summary("EDİTÖR YAYIN DENETİMİ ✅", f"{expected_type} TEMİZ", permalink or media_id)
+
+
 def publish_feed_post(image_url: str, caption: str):
     c_resp = requests.post(
         f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
@@ -2274,8 +2377,9 @@ def publish_feed_post(image_url: str, caption: str):
         data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
-    ig_check_response(p_resp, "post_publish")
+    pub_id = ig_check_response(p_resp, "post_publish").get("id", "")
     print("Spor gönderisi başarıyla yayınlandı.")
+    editor_audit_published_post(pub_id, "IMAGE", caption)
 
 
 
@@ -2310,8 +2414,9 @@ def publish_carousel_post(image_urls: list[str], caption: str):
         data={"creation_id": parent_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
-    ig_check_response(p_pub, "carousel_publish")
+    pub_id = ig_check_response(p_pub, "carousel_publish").get("id", "")
     print(f"Carousel ({len(child_ids)} slayt) başarıyla yayınlandı.")
+    editor_audit_published_post(pub_id, "CAROUSEL_ALBUM", caption)
 
 
 def publish_story(image_url: str):
@@ -2327,8 +2432,9 @@ def publish_story(image_url: str):
         data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
-    ig_check_response(p_resp, "story_publish")
+    pub_id = ig_check_response(p_resp, "story_publish").get("id", "")
     print("Spor Story başarıyla yayınlandı.")
+    editor_audit_published_post(pub_id, "STORIES")
 
 
 def publish_reel(video_url: str, caption: str):
@@ -2351,8 +2457,9 @@ def publish_reel(video_url: str, caption: str):
         data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
-    ig_check_response(p_resp, "reel_publish")
+    pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
+    editor_audit_published_post(pub_id, "REELS", caption)
 
 
 def push_reel_to_github():
@@ -2402,6 +2509,8 @@ def main():
             return
     if mode in ("breaking", "post", "story"):
         if try_instant_big_club_score_card(now_tr, data, date_str):
+            return
+        if try_big_club_matchday_card(now_tr, data, date_str):
             return
 
     candidates = fetch_candidate_news(set(data["urls"]))
