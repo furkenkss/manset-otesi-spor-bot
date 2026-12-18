@@ -18,7 +18,8 @@
     "https://www.aa.com.tr/tr/spor/turk-telekom-ingiliz-basketbolcu-akwasi-yeboahi-kadrosuna-katti/4164150",
     "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahcede-yildiz-futbolcu-amed-sf-macinda-cezali-duruma-dustu",
     "https://ajansspor.com/haber/trabzonspor-80-78-galatasaray-mct-technic-or-basketbol-super-ligi-741091",
-    "https://www.aspor.com.tr/amed-sportif-faaliyetler/2026/12/18/amed-sportif-faaliyetler-goztepe-canli-mac-trendyol-super-lig-16-hafta"
+    "https://www.aspor.com.tr/amed-sportif-faaliyetler/2026/12/18/amed-sportif-faaliyetler-goztepe-canli-mac-trendyol-super-lig-16-hafta",
+    "https://www.sozcu.com.tr/fenerbahceli-yildiz-takimi-elestirdi-herkesin-bunu-kendine-sormasi-gerekiyor-p390860"
   ],
   "today_items": [
     {
@@ -115,19 +116,24 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Amed Sportif Faaliyetler-Göztepe CANLI MAÇ | Trendyol Süper Lig 16. hafta"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Fenerbahçeli yıldız takımı eleştirdi! 'Herkesin bunu kendine sorması gerekiyor'"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 11,
+      "reels": 12,
       "posts": 5,
       "stories": 9,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T21:25:02.953610+03:00",
+  "last_post_iso": "2026-12-18T22:40:37.847548+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
+  "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -356,6 +362,21 @@
         "trendyol"
       ],
       "title": "Amed Sportif Faaliyetler-Göztepe CANLI MAÇ | Trendyol Süper Lig 16. hafta"
+    },
+    {
+      "ts": 1797622957.7211647,
+      "kw": [
+        "bunu",
+        "eleştirdi",
+        "fenerbahçeli",
+        "gerekiyor",
+        "herkesin",
+        "kendine",
+        "sorması",
+        "takımı",
+        "yıldız"
+      ],
+      "title": "Fenerbahçeli yıldız takımı eleştirdi! 'Herkesin bunu kendine sorması gerekiyor'"
     }
   ],
   "posted_scores": [
