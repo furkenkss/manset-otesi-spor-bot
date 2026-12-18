@@ -10,7 +10,8 @@
     "https://www.aa.com.tr/tr/spor/uefa-yilin-erkek-ve-kadin-hakemi-odullerinin-aday-listesini-acikladi/4163888",
     "https://www.aspor.com.tr/galatasaray/2026/12/18/galatasaraydan-stat-degisikligi-aciklamasi",
     "https://www.sozcu.com.tr/uefa-o-macla-ilgili-kararini-acikladi-iki-kulube-de-ceza-yagdirdi-p390821",
-    "https://www.aspor.com.tr/gaziantep/2026/12/18/gaziantep-fk-baskani-memik-yilmaz-gorevinden-istifa-etti"
+    "https://www.aspor.com.tr/gaziantep/2026/12/18/gaziantep-fk-baskani-memik-yilmaz-gorevinden-istifa-etti",
+    "https://www.fotospor.com.tr/spor-toto-super-lig/genclerbirligi-galatasaraydan-oyuncu-alacak-719520"
   ],
   "today_items": [
     {
@@ -67,20 +68,25 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Gaziantep FK Başkanı Memik Yılmaz, görevinden istifa etti."
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Fotospor",
+      "title": "Gençlerbirliği Galatasaray'dan oyuncu alacak"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
       "reels": 8,
-      "posts": 2,
+      "posts": 3,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T18:58:26.898689+03:00",
+  "last_post_iso": "2026-12-18T19:22:13.359111+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": []
   },
@@ -198,6 +204,16 @@
         "yılmaz"
       ],
       "title": "Gaziantep FK Başkanı Memik Yılmaz, görevinden istifa etti."
+    },
+    {
+      "ts": 1797611136.1516764,
+      "kw": [
+        "alacak",
+        "galatasaray",
+        "gençlerbirliği",
+        "oyuncu"
+      ],
+      "title": "Gençlerbirliği Galatasaray'dan oyuncu alacak"
     }
   ],
   "posted_scores": [],
