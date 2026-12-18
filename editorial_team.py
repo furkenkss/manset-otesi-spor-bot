@@ -484,3 +484,37 @@ def cross_check_team_pipeline(
         "cleaned": cleaned,
         "audit_log": audit_log,
     }
+
+
+# --- 24 SAATLİK KONU / KİŞİ TEKRAR KİLİDİ (FARKLI SİTEDEN AYNI HABERİ ENGELLER) ---
+_TOPIC_STOPWORDS = frozenset({
+    "ve", "ile", "bir", "bu", "da", "de", "için", "olan", "çok", "son", "dakika",
+    "yeni", "açıklama", "uyarı", "uyarısı", "mesaj", "mesajı", "dedi", "söyledi",
+    "oldu", "olabilir", "göre", "kadar", "daha", "sonra", "önce", "olarak", "haber",
+})
+
+
+def extract_topic_signature(title: str) -> set[str]:
+    """Başlıktan anlamlı konu/kişi kelimelerini çıkarır."""
+    words = re.findall(r"[a-zçğıöşü0-9]{3,}", (title or "").lower())
+    return {w for w in words if w not in _TOPIC_STOPWORDS}
+
+
+def is_same_topic_within_24h(title: str, recent_titles: list[str], min_overlap: int = 3) -> tuple[bool, str]:
+    """
+    Farklı haber sitesinden, farklı fotoğraf ve farklı linkle gelse bile
+    aynı olayı (ör: 'Bakan Bolat AB Made in EU') yakalar.
+    """
+    sig = extract_topic_signature(title)
+    if len(sig) < min_overlap:
+        return False, ""
+    for prev in recent_titles or []:
+        prev_sig = extract_topic_signature(prev)
+        shared = sig & prev_sig
+        if len(shared) >= min_overlap:
+            return True, f"eslesen_konu={sorted(shared)[:5]}"
+        if len(sig) >= 4 and len(prev_sig) >= 4:
+            jaccard = len(shared) / max(1, len(sig | prev_sig))
+            if jaccard >= 0.45:
+                return True, f"benzerlik={jaccard:.2f}"
+    return False, ""

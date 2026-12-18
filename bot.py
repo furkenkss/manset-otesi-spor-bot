@@ -13,6 +13,16 @@ import wave
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 # --- Modüler Mimari: HD Görsel & Editör Ekibi Ayrı Dosyalarda ---
+from ai_editor_agent import (
+    gemini_vision_review,
+    pick_grid_rhythm_accent, get_match_dual_accent,
+    balance_headline_lines, apply_subtle_vignette,
+    build_highlight_cover, build_h2h_derby_card,
+    rotate_hashtags, verify_published_media,
+    is_cross_page_duplicate, update_rss_source_health,
+    is_stale_archive_article, format_daily_ops_digest,
+)
+
 from ops_plus import (
     send_ops_notification, notify_weekly_top3,
     build_interactive_poll_story_spec, render_interactive_poll_story,
@@ -27,9 +37,9 @@ from growth_and_ops import (
     build_daily_top5_carousel_spec, build_weekly_economy_card_spec,
     detect_turkish_star_series, fetch_espn_match_stats_rows, check_3h_match_reminder,
 )
-from media_hd import measure_image_sharpness, enhance_image_to_hd, compose_framed_reel_bg
+from media_hd import measure_image_sharpness, enhance_image_to_hd, compose_framed_reel_bg, detect_image_corruption_or_glitch
 from editorial_team import (
-    is_live_match_junk, sanitize_match_result_rows, strict_pre_publish_audit,
+    is_live_match_junk, sanitize_match_result_rows, strict_pre_publish_audit, is_same_topic_within_24h,
     FORBIDDEN_CARD_ARTIFACTS, UI_JUNK_RE, AGENCY_BOILERPLATE_RE,
     LEAGUE_TV_CHANNELS_TR, get_league_tv_channel, append_tv_channel_to_row,
     deep_unescape_html, strip_agency_boilerplate, strip_ui_junk,

@@ -480,3 +480,180 @@ def post_first_summary_comment(
         return {"posted": ok, "id": r.json().get("id") if ok else None}
     except Exception as e:
         return {"posted": False, "error": str(e)[:120]}
+
+
+# ---------------------------------------------------------------------------
+# 8. Haftalık Ekonomi % Değişim Kartı (Haber)
+# ---------------------------------------------------------------------------
+
+def build_weekly_economy_delta_card(
+    items: list[dict],
+    out_path: Path | str,
+    title: str = "HAFTALIK EKONOMİ ÖZETİ",
+    subtitle: str = "Geçen haftaya göre % değişim",
+    handle: str = "@manset.otesi",
+) -> Path:
+    """
+    items: [{"label": "USD/TRY", "value": "51,42", "pct": 0.85}, ...]
+    1080x1350 koyu dergi estetiğinde haftalık % değişim kartı üretir.
+    """
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    w, h = 1080, 1350
+    img = _gradient_bg((w, h), top=(8, 13, 25), bottom=(6, 9, 18))
+    draw = ImageDraw.Draw(img)
+
+    draw.rounded_rectangle([72, 68, 340, 122], radius=27, fill=(245, 197, 66))
+    draw.text((102, 80), "EKONOMİ", font=_load_font(28, bold=True), fill=(10, 14, 24))
+    draw.text((72, 152), title.upper()[:28], font=_load_font(52, bold=True), fill=(250, 252, 255))
+    draw.text((72, 224), subtitle[:44], font=_load_font(30, bold=False), fill=(175, 190, 212))
+
+    y = 320
+    for it in (items or [])[:6]:
+        label = str(it.get("label", ""))[:20]
+        val = str(it.get("value", ""))[:16]
+        pct = float(it.get("pct", 0.0))
+        is_up = pct > 0
+        is_down = pct < 0
+        col = (16, 185, 129) if is_up else ((239, 68, 68) if is_down else (148, 163, 184))
+        sign = "+" if is_up else ""
+        pct_txt = f"{sign}{pct:.2f}%".replace(".", ",")
+
+        draw.rounded_rectangle([72, y, w - 72, y + 122], radius=22, fill=(18, 26, 44))
+        draw.rounded_rectangle([72, y, 86, y + 122], radius=7, fill=col)
+        draw.text((112, y + 36), label, font=_load_font(38, bold=True), fill=(245, 248, 252))
+        draw.text((530, y + 36), val, font=_load_font(38, bold=True), fill=(255, 255, 255))
+
+        draw.rounded_rectangle([790, y + 30, w - 98, y + 92], radius=31, fill=col)
+        lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]
+        tcol = (10, 14, 24) if lum > 155 else (255, 255, 255)
+        pb = draw.textbbox((0, 0), pct_txt, font=_load_font(30, bold=True))
+        pw = pb[2] - pb[0]
+        draw.text((790 + ((w - 98 - 790) - pw) // 2, y + 43), pct_txt, font=_load_font(30, bold=True), fill=tcol)
+        y += 146
+
+    draw.line([(72, 1240), (w - 72, 1240)], fill=(45, 58, 82), width=2)
+    draw.text((72, 1266), "MÖ", font=_load_font(30, bold=True), fill=(245, 197, 66))
+    draw.text((138, 1268), handle, font=_load_font(28, bold=False), fill=(205, 215, 230))
+
+    img.save(out, "JPEG", quality=95)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 9. Gol Krallığı ve Asist Liderliği Kartı (Spor)
+# ---------------------------------------------------------------------------
+
+def build_top_scorers_card(
+    leaders: list[dict],
+    out_path: Path | str,
+    title: str = "GOL VE ASİST KRALLIĞI",
+    badge: str = "LİDERLER",
+    handle: str = "@mansetotesispor",
+) -> Path:
+    """
+    leaders: [{"player": "Ad Soyad", "team": "Kulüp", "goals": 12, "assists": 4}, ...]
+    1080x1350 koyu yayın estetiğinde haftalık gol/asist sıralama kartı üretir.
+    """
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    w, h = 1080, 1350
+    img = _gradient_bg((w, h), top=(8, 13, 25), bottom=(6, 9, 18))
+    draw = ImageDraw.Draw(img)
+
+    draw.rounded_rectangle([72, 68, 300, 122], radius=27, fill=(56, 189, 248))
+    draw.text((102, 80), badge.upper()[:14], font=_load_font(28, bold=True), fill=(10, 14, 24))
+    draw.text((72, 152), title.upper()[:28], font=_load_font(52, bold=True), fill=(250, 252, 255))
+
+    y = 265
+    for idx, row in enumerate((leaders or [])[:7], 1):
+        player = str(row.get("player", ""))[:22]
+        team = str(row.get("team", ""))[:18]
+        goals = int(row.get("goals", 0))
+        assists = int(row.get("assists", 0))
+
+        draw.rounded_rectangle([72, y, w - 72, y + 114], radius=20, fill=(18, 26, 44))
+        rank_col = (245, 197, 66) if idx == 1 else (56, 189, 248)
+        draw.rounded_rectangle([96, y + 26, 158, y + 88], radius=16, fill=rank_col)
+        draw.text((118, y + 39), str(idx), font=_load_font(32, bold=True), fill=(10, 14, 24))
+
+        draw.text((184, y + 22), player, font=_load_font(34, bold=True), fill=(248, 250, 252))
+        draw.text((184, y + 66), team, font=_load_font(24, bold=False), fill=(165, 180, 202))
+
+        stat_txt = f"{goals} G  •  {assists} A"
+        draw.text((w - 285, y + 38), stat_txt, font=_load_font(30, bold=True), fill=(16, 185, 129))
+        y += 132
+
+    draw.line([(72, 1240), (w - 72, 1240)], fill=(45, 58, 82), width=2)
+    draw.text((72, 1266), "MÖ", font=_load_font(30, bold=True), fill=(56, 189, 248))
+    draw.text((138, 1268), handle, font=_load_font(28, bold=False), fill=(205, 215, 230))
+
+    img.save(out, "JPEG", quality=95)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 10. Resmî Kulüp / Kurum Önceliği (Dört Büyükler + Devlet Kurumları)
+# ---------------------------------------------------------------------------
+
+OFFICIAL_CLUB_KEYWORDS = {
+    "FENERBAHÇE RESMÎ": ("fenerbahce.org", "fenerbahçe sk", "kulübümüzden açıklama", "fenerbahçe kulübü"),
+    "GALATASARAY RESMÎ": ("galatasaray.org", "galatasaray sk", "galatasaray kulübü"),
+    "BEŞİKTAŞ RESMÎ": ("bjk.com.tr", "beşiktaş jk", "beşiktaş kulübü"),
+    "TRABZONSPOR RESMÎ": ("trabzonspor.org.tr", "trabzonspor kulübü"),
+}
+
+
+def detect_official_club_or_agency_priority(
+    title: str,
+    summary: str = "",
+    source_name: str = "",
+    url: str = "",
+) -> tuple[bool, str, int]:
+    """Resmî devlet kurumları veya Dört Büyükler resmî açıklamalarına üst öncelik puanı verir."""
+    is_ag, label, boost = detect_official_priority_source(title, summary, source_name)
+    if is_ag:
+        return True, label, boost
+
+    blob = f"{title} {summary} {source_name} {url}".lower()
+    for club_lbl, kws in OFFICIAL_CLUB_KEYWORDS.items():
+        if any(k in blob for k in kws):
+            return True, club_lbl, 35
+    return False, "", 0
+
+
+# ---------------------------------------------------------------------------
+# 11. Otomatik posted.json Arşiv Budama (30 Günlük Temizlik)
+# ---------------------------------------------------------------------------
+
+def prune_posted_json_state(data: dict, keep_days: int = 30, max_list_items: int = 600) -> dict:
+    """
+    posted.json şişmesini önlemek için eski kayıtları 30 gün / güvenli üst sınıra göre budar.
+    """
+    from datetime import datetime, timezone, timedelta
+
+    if not isinstance(data, dict):
+        return {}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=keep_days)).strftime("%Y-%m-%d")
+
+    # daily_counts: {"YYYY-MM-DD": {...}}
+    dc = data.get("daily_counts")
+    if isinstance(dc, dict):
+        data["daily_counts"] = {k: v for k, v in dc.items() if str(k) >= cutoff}
+
+    # daily_summary_posted_dates: ["YYYY-MM-DD", ...]
+    ds = data.get("daily_summary_posted_dates")
+    if isinstance(ds, list):
+        data["daily_summary_posted_dates"] = sorted({str(d) for d in ds if str(d) >= cutoff})[-keep_days:]
+
+    # posted_scores: ["YYYY-MM-DD|...", ...]
+    ps = data.get("posted_scores")
+    if isinstance(ps, list):
+        data["posted_scores"] = [s for s in ps if str(s)[:10] >= cutoff][-max_list_items:]
+
+    # urls & recent_topics safe cap
+    for k in ("urls", "recent_topics"):
+        if isinstance(data.get(k), list) and len(data[k]) > max_list_items:
+            data[k] = data[k][-max_list_items:]
+
+    return data

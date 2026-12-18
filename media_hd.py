@@ -100,3 +100,35 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
     except Exception as exc:
         print(f"compose_framed_reel_bg uyarısı: {exc}")
         return False
+
+
+# --- BOZUK WEBP / JPEG & NEON MAGENTA GLITCH KALKANI ---
+def detect_image_corruption_or_glitch(img_path: Path | str, magenta_limit: float = 0.08) -> tuple[bool, str]:
+    """
+    Yarım inmiş WebP/JPEG veya mor/pembe (magenta) piksel bozulmasını tespit eder.
+    Dönüş: (bozuk_mu, sebep)
+    """
+    from PIL import ImageFile, Image
+    old_flag = ImageFile.LOAD_TRUNCATED_IMAGES
+    ImageFile.LOAD_TRUNCATED_IMAGES = False
+    try:
+        p = Path(img_path)
+        if not p.exists() or p.stat().st_size < 4000:
+            return True, "dosya_cok_kucuk_veya_yok"
+        with Image.open(p) as v:
+            v.verify()
+        with Image.open(p) as im:
+            im.load()
+            rgb = im.convert("RGB")
+            small = rgb.resize((120, 120), Image.Resampling.NEAREST)
+            pixels = list(small.getdata())
+            total = len(pixels) or 1
+            magenta_cnt = sum(1 for (r, g, b) in pixels if r > 180 and b > 180 and g < 95)
+            ratio = magenta_cnt / total
+            if ratio > magenta_limit:
+                return True, f"magenta_glitch_orani={ratio:.2%}"
+            return False, "OK"
+    except Exception as e:
+        return True, f"bozuk_dosya: {str(e)[:80]}"
+    finally:
+        ImageFile.LOAD_TRUNCATED_IMAGES = old_flag
