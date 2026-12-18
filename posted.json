@@ -2,7 +2,8 @@
   "urls": [
     "https://www.trthaber.com/haber/spor/maclardan-once-abdullah-kigili-icin-saygi-durusunda-bulunulacak-966972.html",
     "https://www.aspor.com.tr/trabzonspor/2026/12/17/trabzonsporda-paul-onuachunun-kizilyildiza-attigi-gol-ofsayta-takildi",
-    "https://www.sozcu.com.tr/fenerbahce-tarfin-munih-te-kazandi-filistin-e-destek-devam-etti-p390563"
+    "https://www.sozcu.com.tr/fenerbahce-tarfin-munih-te-kazandi-filistin-e-destek-devam-etti-p390563",
+    "https://www.trthaber.com/haber/spor/trabzonspor-uefa-konferans-liginde-son-16-turuna-yukseldi-967002.html"
   ],
   "today_items": [
     {
@@ -19,20 +20,25 @@
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
       "title": "Fenerbahçe Tarfin, Münih'te kazandı! Filistin'e destek devam etti"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "TRT Haber",
+      "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
       "reels": 2,
       "posts": 1,
-      "stories": 0,
+      "stories": 1,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-18T01:44:32.804141+03:00",
   "last_breaking_iso": "",
-  "last_source": "Sözcü Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "TRT Haber",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": []
   },
@@ -51,6 +57,18 @@
         "tarfin"
       ],
       "title": "Fenerbahçe Tarfin, Münih'te kazandı! Filistin'e destek devam etti"
+    },
+    {
+      "ts": 1797568999.6175685,
+      "kw": [
+        "konferans",
+        "liginde",
+        "trabzonspor",
+        "turuna",
+        "uefa",
+        "yükseldi"
+      ],
+      "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
     }
   ],
   "posted_scores": [],
