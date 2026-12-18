@@ -6,7 +6,8 @@
     "https://www.trthaber.com/haber/spor/trabzonspor-uefa-konferans-liginde-son-16-turuna-yukseldi-967002.html",
     "https://www.aa.com.tr/tr/spor/adem-bonali-76ers-nbade-4-mac-sonra-kazandi/4163380",
     "https://www.aspor.com.tr/galatasaray/2026/12/18/leroy-sane-hull-cityye-mi-gidiyor-galatasarayda-flas-transfer-gelismesi",
-    "https://www.sozcu.com.tr/tff-baskan-vekili-ibrahim-ozbay-hastaneye-kaldirildi-p390788"
+    "https://www.sozcu.com.tr/tff-baskan-vekili-ibrahim-ozbay-hastaneye-kaldirildi-p390788",
+    "https://www.aa.com.tr/tr/spor/uefa-yilin-erkek-ve-kadin-hakemi-odullerinin-aday-listesini-acikladi/4163888"
   ],
   "today_items": [
     {
@@ -43,20 +44,25 @@
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
       "title": "TFF Başkan Vekili İbrahim Özbay hastaneye kaldırıldı"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Anadolu Ajansı",
+      "title": "UEFA, yılın erkek ve kadın hakemi ödüllerinin aday listesini açıkladı"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 5,
+      "reels": 6,
       "posts": 1,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T16:01:32.474539+03:00",
+  "last_post_iso": "2026-12-18T18:03:25.483097+03:00",
   "last_breaking_iso": "",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": []
   },
@@ -124,6 +130,20 @@
         "özbay"
       ],
       "title": "TFF Başkan Vekili İbrahim Özbay hastaneye kaldırıldı"
+    },
+    {
+      "ts": 1797606339.4639897,
+      "kw": [
+        "aday",
+        "erkek",
+        "hakemi",
+        "kadın",
+        "listesini",
+        "uefa",
+        "yılın",
+        "ödüllerinin"
+      ],
+      "title": "UEFA, yılın erkek ve kadın hakemi ödüllerinin aday listesini açıkladı"
     }
   ],
   "posted_scores": [],
