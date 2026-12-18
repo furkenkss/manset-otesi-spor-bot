@@ -54,8 +54,8 @@
   "daily_counts": {
     "2026-12-18": {
       "reels": 6,
-      "posts": 1,
-      "stories": 1,
+      "posts": 2,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -148,5 +148,7 @@
   ],
   "posted_scores": [],
   "prev_standings": {},
-  "posted_matchdays": []
+  "posted_matchdays": [
+    "2026-12-18|tur.1|Kasimpasa|Fenerbahce"
+  ]
 }
