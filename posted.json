@@ -20,14 +20,10 @@
     "https://ajansspor.com/haber/trabzonspor-80-78-galatasaray-mct-technic-or-basketbol-super-ligi-741091",
     "https://www.aspor.com.tr/amed-sportif-faaliyetler/2026/12/18/amed-sportif-faaliyetler-goztepe-canli-mac-trendyol-super-lig-16-hafta",
     "https://www.sozcu.com.tr/fenerbahceli-yildiz-takimi-elestirdi-herkesin-bunu-kendine-sormasi-gerekiyor-p390860",
-    "https://www.aa.com.tr/tr/spor/anadolu-efes-sahasinda-armani-olimpia-milana-77-72-maglup-oldu/4164233"
+    "https://www.aa.com.tr/tr/spor/anadolu-efes-sahasinda-armani-olimpia-milana-77-72-maglup-oldu/4164233",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahce-tribunlerinden-yonetime-istifa-cagrisi"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Trabzonspor'da Paul Onuachu'nun Kızılyıldız'a attığı gol ofsayta takıldı!"
-    },
     {
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
@@ -122,6 +118,11 @@
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
       "title": "Anadolu Efes, sahasında Armani Olimpia Milan'a 77-72 mağlup oldu"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Fenerbahçe tribünlerinden yönetime istifa çağrısı!"
     }
   ],
   "daily_counts": {
@@ -132,16 +133,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 0,
+      "reels": 1,
       "posts": 1,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T00:11:59.010394+03:00",
+  "last_post_iso": "2026-12-19T00:20:38.113261+03:00",
   "last_breaking_iso": "",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -398,6 +399,17 @@
         "sahasında"
       ],
       "title": "Anadolu Efes, sahasında Armani Olimpia Milan'a 77-72 mağlup oldu"
+    },
+    {
+      "ts": 1797628964.8686538,
+      "kw": [
+        "fenerbahçe",
+        "istifa",
+        "tribünlerinden",
+        "yönetime",
+        "çağrısı"
+      ],
+      "title": "Fenerbahçe tribünlerinden yönetime istifa çağrısı!"
     }
   ],
   "posted_scores": [
