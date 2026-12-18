@@ -317,3 +317,170 @@ def strict_pre_publish_audit(
         "rows": fixed_rows,
         "footer_source": fixed_footer,
     }
+
+
+# ---------------------------------------------------------------------------
+# ÇAPRAZ KONTROL & YETKİ SEVİYESİ (KÜÇÜK DÜZELTME = OTO, BÜYÜK = TELEGRAM ONAY)
+# ---------------------------------------------------------------------------
+
+AUTO_FIX_RULES = frozenset({
+    "html_entity_unescape",
+    "ui_boilerplate_strip",
+    "agency_boilerplate_strip",
+    "turkish_club_spelling",
+    "chronological_match_sort",
+    "redundant_datetime_row_strip",
+    "espn_house_footer_strip",
+    "hd_auto_upscale",
+    "tv_channel_badge_append",
+    "live_match_auto_reject",
+})
+
+MAJOR_APPROVAL_RULES = frozenset({
+    "schedule_change",
+    "daily_limit_change",
+    "source_add_or_remove",
+    "league_add_or_remove",
+    "template_redesign",
+    "unverified_breaking_override",
+    "policy_or_tone_change",
+    "token_or_workflow_change",
+})
+
+
+def classify_change_severity(change_key: str) -> str:
+    """
+    'AUTO_FIX' -> Editör/asistan sormadan kendi düzeltir.
+    'ASK_USER' -> Kritik değişiklik; Telegram'dan kullanıcıya sorulur.
+    """
+    key = (change_key or "").strip().lower()
+    if key in MAJOR_APPROVAL_RULES:
+        return "ASK_USER"
+    if key in AUTO_FIX_RULES:
+        return "AUTO_FIX"
+    return "ASK_USER" if any(k in key for k in ("limit", "cron", "schedule", "template", "breaking", "source", "league", "workflow")) else "AUTO_FIX"
+
+
+def request_editor_approval_if_major(
+    change_key: str,
+    summary: str,
+    bot_label: str = "Manşet Ötesi",
+    notify_fn=None,
+) -> dict:
+    """Önemli bir güncelleme varsa Telegram üzerinden onay ister; ufak düzeltmelerde sormadan devam eder."""
+    severity = classify_change_severity(change_key)
+    if severity == "AUTO_FIX":
+        return {"approved": True, "severity": "AUTO_FIX", "asked_user": False, "action": "auto_applied"}
+
+    msg = (
+        f"[{bot_label}] Editör Onayı Gerekiyor\n"
+        f"Tür: {change_key}\n"
+        f"Özet: {summary}\n"
+        f"Not: Onayın gelmeden bu büyük değişiklik uygulanmadı."
+    )
+    notified = False
+    if callable(notify_fn):
+        try:
+            res = notify_fn(f"{bot_label} • Editör Onayı", msg, level="warn")
+            notified = bool(res.get("sent")) if isinstance(res, dict) else bool(res)
+        except Exception:
+            notified = False
+    return {
+        "approved": False,
+        "severity": "ASK_USER",
+        "asked_user": notified,
+        "action": "held_for_user_approval",
+        "message": msg,
+    }
+
+
+def cross_check_team_pipeline(
+    title: str,
+    summary: str = "",
+    rows: list[str] | None = None,
+    footer_source: str = "",
+    is_house_card: bool = False,
+    img_width: int = 1280,
+    img_height: int = 720,
+    img_sharpness: float = 25.0,
+    pending_major_changes: list[dict] | None = None,
+    bot_label: str = "Manşet Ötesi",
+    notify_fn=None,
+) -> dict:
+    """
+    5 Editör/Asistan + Paylaşım Uzmanı birbirini çapraz kontrol eder:
+    1. Araştırma Asistanı -> Canlı maç / spam kontrolü
+    2. Dil & İçerik Editörü -> HTML entity + UI/ajans çöpü temizliği (oto düzeltme)
+    3. Görsel & HD Kalite Asistanı -> Minimum HD (800x450+) & netlik (>=8.5)
+    4. Tasarım & Sıralama Editörü -> House card footer + gereksiz Tarih/Saat temizliği (oto düzeltme)
+    5. Çapraz Kontrol Asistanı -> Tüm 4 aşamanın tutarlılık kontrolü + büyük değişiklik denetimi
+    6. Paylaşım Uzmanı -> Son onay / ret veya Telegram onay bekleme
+    """
+    audit_log: list[str] = []
+    auto_fixes: list[str] = []
+    held_major: list[dict] = []
+
+    # 1. Araştırma Asistanı
+    if is_live_match_junk(title, summary):
+        audit_log.append("1_Arastirma: RED (CANLI_MAC_YASAK)")
+        return {"approved": False, "stage": "Arastirma Asistani", "reason": "CANLI_MAC_YASAK", "audit_log": audit_log}
+    audit_log.append("1_Arastirma: OK")
+
+    # 2. Dil & İçerik Editörü (ufak düzeltmeleri kendi yapar)
+    t_clean = strip_ui_junk(strip_agency_boilerplate(deep_unescape_html(title or "")))
+    s_clean = strip_ui_junk(strip_agency_boilerplate(deep_unescape_html(summary or "")))
+    if t_clean != (title or "") or s_clean != (summary or ""):
+        auto_fixes.append("ui_or_html_cleanup")
+    audit_log.append("2_Dil_Editoru: OK")
+
+    # 3. Görsel & HD Kalite Asistanı
+    if img_width < 800 or img_height < 450 or img_sharpness < 8.5:
+        audit_log.append(f"3_Gorsel_HD: RED ({img_width}x{img_height}, netlik={img_sharpness:.1f})")
+        return {"approved": False, "stage": "Gorsel HD Asistani", "reason": "DUSUK_KALITE_GORSEL", "audit_log": audit_log}
+    audit_log.append(f"3_Gorsel_HD: OK ({img_width}x{img_height}, netlik={img_sharpness:.1f})")
+
+    # 4. Tasarım & Sıralama Editörü
+    ok_audit, reasons, cleaned = strict_pre_publish_audit(
+        t_clean, s_clean, rows=rows, footer_source=footer_source, is_house_card=is_house_card
+    )
+    if not ok_audit:
+        audit_log.append(f"4_Tasarim_Siralama: RED ({reasons})")
+        return {"approved": False, "stage": "Tasarim Editörü", "reason": ",".join(reasons), "audit_log": audit_log}
+    if reasons:
+        auto_fixes.extend(reasons)
+    audit_log.append("4_Tasarim_Siralama: OK")
+
+    # 5. Çapraz Kontrol Asistanı (büyük değişiklik varsa Telegram'dan kullanıcıya sor)
+    for ch in pending_major_changes or []:
+        res = request_editor_approval_if_major(
+            ch.get("key", ""), ch.get("summary", ""), bot_label=bot_label, notify_fn=notify_fn
+        )
+        if not res["approved"]:
+            held_major.append(res)
+    if held_major:
+        audit_log.append(f"5_Capraz_Kontrol: ONAY_BEKLIYOR ({len(held_major)} buyuk degisiklik)")
+    else:
+        audit_log.append("5_Capraz_Kontrol: OK")
+
+    # 6. Paylaşım Uzmanı (son kapı)
+    if held_major:
+        audit_log.append("6_Paylasim_Uzmani: BEKLEMEDE (Kullanici onayi bekleniyor)")
+        return {
+            "approved": False,
+            "stage": "Paylasim Uzmani",
+            "reason": "KULLANICI_ONAYI_GEREKLI",
+            "auto_fixes": auto_fixes,
+            "held_major": held_major,
+            "cleaned": cleaned,
+            "audit_log": audit_log,
+        }
+
+    audit_log.append("6_Paylasim_Uzmani: ONAYLANDI (6/6)")
+    return {
+        "approved": True,
+        "stage": "Paylasim Uzmani",
+        "auto_fixes": auto_fixes,
+        "held_major": [],
+        "cleaned": cleaned,
+        "audit_log": audit_log,
+    }
