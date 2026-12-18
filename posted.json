@@ -5,7 +5,8 @@
     "https://www.sozcu.com.tr/fenerbahce-tarfin-munih-te-kazandi-filistin-e-destek-devam-etti-p390563",
     "https://www.trthaber.com/haber/spor/trabzonspor-uefa-konferans-liginde-son-16-turuna-yukseldi-967002.html",
     "https://www.aa.com.tr/tr/spor/adem-bonali-76ers-nbade-4-mac-sonra-kazandi/4163380",
-    "https://www.aspor.com.tr/galatasaray/2026/12/18/leroy-sane-hull-cityye-mi-gidiyor-galatasarayda-flas-transfer-gelismesi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/18/leroy-sane-hull-cityye-mi-gidiyor-galatasarayda-flas-transfer-gelismesi",
+    "https://www.sozcu.com.tr/tff-baskan-vekili-ibrahim-ozbay-hastaneye-kaldirildi-p390788"
   ],
   "today_items": [
     {
@@ -37,20 +38,25 @@
       "category": "TRANSFER",
       "source": "A Spor",
       "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "TFF Başkan Vekili İbrahim Özbay hastaneye kaldırıldı"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 4,
+      "reels": 5,
       "posts": 1,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T10:51:39.525186+03:00",
+  "last_post_iso": "2026-12-18T16:01:32.474539+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": []
   },
@@ -106,6 +112,18 @@
         "transfer"
       ],
       "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
+    },
+    {
+      "ts": 1797598964.9250488,
+      "kw": [
+        "başkan",
+        "brahim",
+        "hastaneye",
+        "kaldırıldı",
+        "vekili",
+        "özbay"
+      ],
+      "title": "TFF Başkan Vekili İbrahim Özbay hastaneye kaldırıldı"
     }
   ],
   "posted_scores": [],
