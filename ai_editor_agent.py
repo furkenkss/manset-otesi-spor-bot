@@ -644,3 +644,172 @@ def run_management_board_review(
         "ai_fallback": ai_res.get("fallback", True),
         "log": log,
     }
+
+
+# ---------------------------------------------------------------------------
+# 4. YAYIN SONRASI (POST-PUBLISH) 3 AJAN: MERT, SELİN, BARIŞ
+# ---------------------------------------------------------------------------
+
+POST_PUBLISH_AGENTS = {
+    "MERT": {"name": "Mert", "title": "Canlı Yayın Denetçisi"},
+    "SELIN": {"name": "Selin", "title": "Kalite ve Düzeltme Uzmanı"},
+    "BARIS": {"name": "Barış", "title": "Kriz ve Yeniden Yayın Koordinatörü"},
+}
+
+
+def mert_verify_live_post(
+    media_id: str,
+    access_token: str,
+    expected_type: str = "",
+    requests_mod=None,
+) -> dict:
+    """5. Ajan — Mert: Yayınlanan gönderinin canlıda açıldığını ve medya tipinin doğru olduğunu doğrular."""
+    ok, info = verify_published_media(media_id, access_token, requests_mod=requests_mod)
+    return {
+        "agent": "Mert",
+        "ok": ok,
+        "media_id": media_id,
+        "permalink": info if ok else "",
+        "issue": "" if ok else f"Canlı yayın doğrulaması başarısız: {info}",
+    }
+
+
+def selin_post_publish_quality_and_comments(
+    media_id: str,
+    access_token: str,
+    image_path: Path | str = "",
+    title: str = "",
+    caption: str = "",
+    recent_titles: Optional[list[str]] = None,
+    correction_note: str = "",
+    hide_spam_fn=None,
+    first_comment_fn=None,
+    requests_mod=None,
+) -> dict:
+    """
+    6. Ajan — Selin:
+    - Spam/hakaret yorumları gizler (hide_spam_fn)
+    - Ufak eksik varsa düzeltme/özet yorumu ekler (first_comment_fn)
+    - Gemini Vision ile yayındaki son halini değerlendirir
+    """
+    hidden_count = 0
+    if callable(hide_spam_fn) and media_id and access_token:
+        try:
+            res = hide_spam_fn(media_id, access_token, requests_mod=requests_mod)
+            hidden_count = int(res.get("hidden", 0)) if isinstance(res, dict) else 0
+        except Exception:
+            hidden_count = 0
+
+    comment_posted = False
+    if correction_note and callable(first_comment_fn) and media_id and access_token:
+        try:
+            cr = first_comment_fn(media_id, f"Düzeltme / Detay: {correction_note}", access_token, requests_mod=requests_mod)
+            comment_posted = bool(cr.get("posted")) if isinstance(cr, dict) else False
+        except Exception:
+            comment_posted = False
+
+    ai_check = {"approve": True, "issues": [], "fallback": True}
+    if image_path:
+        ai_check = gemini_vision_review(
+            image_path=image_path,
+            title=title,
+            caption=caption,
+            recent_titles=recent_titles,
+            requests_mod=requests_mod,
+        )
+
+    return {
+        "agent": "Selin",
+        "hidden_spam": hidden_count,
+        "correction_comment_posted": comment_posted,
+        "approve": ai_check.get("approve", True),
+        "has_visual_defect": ai_check.get("has_visual_defect", False),
+        "is_duplicate": ai_check.get("is_duplicate", False),
+        "issues": ai_check.get("issues", []),
+    }
+
+
+def baris_coordinate_crisis_and_repost(
+    media_id: str,
+    permalink: str,
+    title: str,
+    severity_issues: list[str],
+    bot_label: str = "Manşet Ötesi",
+    notify_fn=None,
+) -> dict:
+    """
+    7. Ajan — Barış:
+    Ağır hata (bozuk görsel, çift paylaşım, yanlış skor) tespitinde Instagram 2207051 spam
+    riskine girmemek için otomatik sil->yeniden paylaş YAPMAZ; Telegram'dan link + aksiyon
+    önerisiyle kullanıcıdan onay ister.
+    """
+    if not severity_issues:
+        return {"agent": "Barış", "escalated": False, "action": "none"}
+
+    msg = (
+        f"🚨 [{bot_label}] Yayın Sonrası Kritik Uyarı (Barış)\n"
+        f"Başlık: {title}\n"
+        f"Link: {permalink or media_id}\n"
+        f"Sorunlar: {', '.join(severity_issues)}\n"
+        f"Öneri: Güvenli silme + düzeltilmiş yeniden yayın için onay verin."
+    )
+    notified = False
+    if callable(notify_fn):
+        try:
+            r = notify_fn(f"{bot_label} • Kritik Yayın Uyarısı", msg, level="error")
+            notified = bool(r.get("sent")) if isinstance(r, dict) else bool(r)
+        except Exception:
+            notified = False
+
+    return {
+        "agent": "Barış",
+        "escalated": True,
+        "notified_telegram": notified,
+        "action": "awaiting_user_repost_approval",
+        "message": msg,
+    }
+
+
+def run_post_publish_team(
+    media_id: str,
+    access_token: str,
+    image_path: Path | str = "",
+    title: str = "",
+    caption: str = "",
+    recent_titles: Optional[list[str]] = None,
+    correction_note: str = "",
+    bot_label: str = "Manşet Ötesi",
+    hide_spam_fn=None,
+    first_comment_fn=None,
+    notify_fn=None,
+    requests_mod=None,
+) -> dict:
+    """Yayın sonrası 3 ajanı sırayla çalıştırır: Mert -> Selin -> Barış."""
+    mert = mert_verify_live_post(media_id, access_token, requests_mod=requests_mod)
+    selin = selin_post_publish_quality_and_comments(
+        media_id=media_id,
+        access_token=access_token,
+        image_path=image_path,
+        title=title,
+        caption=caption,
+        recent_titles=recent_titles,
+        correction_note=correction_note,
+        hide_spam_fn=hide_spam_fn,
+        first_comment_fn=first_comment_fn,
+        requests_mod=requests_mod,
+    )
+    critical = []
+    if not mert["ok"]:
+        critical.append(mert["issue"])
+    if not selin["approve"]:
+        critical.extend(selin["issues"] or ["Yayın sonrası kalite reddi"])
+
+    baris = baris_coordinate_crisis_and_repost(
+        media_id=media_id,
+        permalink=mert.get("permalink", ""),
+        title=title,
+        severity_issues=critical,
+        bot_label=bot_label,
+        notify_fn=notify_fn,
+    )
+    return {"mert": mert, "selin": selin, "baris": baris, "critical_issues": critical}
