@@ -4,7 +4,8 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/17/trabzonsporda-paul-onuachunun-kizilyildiza-attigi-gol-ofsayta-takildi",
     "https://www.sozcu.com.tr/fenerbahce-tarfin-munih-te-kazandi-filistin-e-destek-devam-etti-p390563",
     "https://www.trthaber.com/haber/spor/trabzonspor-uefa-konferans-liginde-son-16-turuna-yukseldi-967002.html",
-    "https://www.aa.com.tr/tr/spor/adem-bonali-76ers-nbade-4-mac-sonra-kazandi/4163380"
+    "https://www.aa.com.tr/tr/spor/adem-bonali-76ers-nbade-4-mac-sonra-kazandi/4163380",
+    "https://www.aspor.com.tr/galatasaray/2026/12/18/leroy-sane-hull-cityye-mi-gidiyor-galatasarayda-flas-transfer-gelismesi"
   ],
   "today_items": [
     {
@@ -31,20 +32,25 @@
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
       "title": "Adem Bona'lı 76ers, NBA'de 4 maç sonra kazandı"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 3,
+      "reels": 4,
       "posts": 1,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T10:36:17.642505+03:00",
+  "last_post_iso": "2026-12-18T10:51:39.525186+03:00",
   "last_breaking_iso": "",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": []
   },
@@ -85,6 +91,21 @@
         "kazandı"
       ],
       "title": "Adem Bona'lı 76ers, NBA'de 4 maç sonra kazandı"
+    },
+    {
+      "ts": 1797580365.7057178,
+      "kw": [
+        "city",
+        "flaş",
+        "galatasaray",
+        "gelişmesi",
+        "gidiyor",
+        "hull",
+        "leroy",
+        "sane",
+        "transfer"
+      ],
+      "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
     }
   ],
   "posted_scores": [],
