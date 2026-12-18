@@ -12,7 +12,8 @@
     "https://www.sozcu.com.tr/uefa-o-macla-ilgili-kararini-acikladi-iki-kulube-de-ceza-yagdirdi-p390821",
     "https://www.aspor.com.tr/gaziantep/2026/12/18/gaziantep-fk-baskani-memik-yilmaz-gorevinden-istifa-etti",
     "https://www.fotospor.com.tr/spor-toto-super-lig/genclerbirligi-galatasaraydan-oyuncu-alacak-719520",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahcede-nelson-semedo-kasimpasa-maci-kadrosundan-cikarildi"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahcede-nelson-semedo-kasimpasa-maci-kadrosundan-cikarildi",
+    "https://www.aa.com.tr/tr/spor/yusuf-dikec-ve-bugra-selimzade-avrupa-sampiyonlar-liginde-bronz-madalya-kazandi/4164093"
   ],
   "today_items": [
     {
@@ -79,20 +80,25 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Fenerbahçe'de Nelson Semedo, Kasımpaşa maçı kadrosundan çıkarıldı!"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Anadolu Ajansı",
+      "title": "Yusuf Dikeç ve Buğra Selimzade, Avrupa Şampiyonlar Ligi'nde bronz madalya kazandı"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 8,
+      "reels": 9,
       "posts": 3,
       "stories": 4,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T19:22:13.359111+03:00",
+  "last_post_iso": "2026-12-18T19:48:30.115983+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": []
   },
@@ -233,6 +239,22 @@
         "çıkarıldı"
       ],
       "title": "Fenerbahçe'de Nelson Semedo, Kasımpaşa maçı kadrosundan çıkarıldı!"
+    },
+    {
+      "ts": 1797612814.2753005,
+      "kw": [
+        "avrupa",
+        "bronz",
+        "buğra",
+        "dikeç",
+        "kazandı",
+        "ligi",
+        "madalya",
+        "selimzade",
+        "yusuf",
+        "şampiyonlar"
+      ],
+      "title": "Yusuf Dikeç ve Buğra Selimzade, Avrupa Şampiyonlar Ligi'nde bronz madalya kazandı"
     }
   ],
   "posted_scores": [],
