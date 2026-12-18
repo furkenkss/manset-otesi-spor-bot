@@ -484,7 +484,7 @@ CAPTION_BOILERPLATE_RE = re.compile(
 
 def sanitize_and_validate_caption(caption: str) -> str:
     """Caption metnini yazım/HTML artıkları, yarım cümle ve alakasız kalıplardan temizler."""
-    text = strip_agency_boilerplate(strip_ui_junk(html.unescape(caption or "")))
+    text = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(caption or "")))
     text = CAPTION_BOILERPLATE_RE.sub("", text)
     text = re.sub(r"\((?:AA|İHA|DHA)\)", "", text)
     lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
@@ -713,9 +713,20 @@ def load_font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
+def deep_unescape_html(raw: str) -> str:
+    text = raw or ""
+    for _ in range(4):
+        new_t = html.unescape(text)
+        if new_t == text:
+            break
+        text = new_t
+    text = text.replace("&#039;", "'").replace("&#39;", "'").replace("&apos;", "'").replace("\xa0", " ")
+    return text
+
+
 def clean_html(raw: str) -> str:
     text = re.sub(r"<[^>]+>", " ", raw or "")
-    text = html.unescape(text)
+    text = deep_unescape_html(text)
     text = re.sub(r"\s+", " ", text).strip()
     text = re.sub(r"\s+([,.;:!?)\]])", r"\1", text)
     text = re.sub(r"\s+(['’])(nin|nın|nun|nün|in|ın|un|ün|de|da|te|ta|den|dan|ten|tan|e|a|ye|ya|i|ı|u|ü|yi|yı|yu|yü|le|la|yle|yla)\b", r"\1\2", text, flags=re.IGNORECASE)
@@ -782,7 +793,7 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
     """Özeti asla kelime/cümle ortasında '...' ile kesmez; her zaman tam cümle ile bitirir."""
     if not text:
         return ""
-    cleaned = re.sub(r"\s+", " ", text).strip()
+    cleaned = re.sub(r"\s+", " ", deep_unescape_html(text)).strip()
     if cleaned.endswith(("...", "…")):
         m = re.match(r"^(.*[.!?])\s+[^.!?]+(?:\.{3}|…)$", cleaned)
         if m:
