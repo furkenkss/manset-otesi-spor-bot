@@ -14,7 +14,8 @@
     "https://www.fotospor.com.tr/spor-toto-super-lig/genclerbirligi-galatasaraydan-oyuncu-alacak-719520",
     "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahcede-nelson-semedo-kasimpasa-maci-kadrosundan-cikarildi",
     "https://www.aa.com.tr/tr/spor/yusuf-dikec-ve-bugra-selimzade-avrupa-sampiyonlar-liginde-bronz-madalya-kazandi/4164093",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/18/emre-belozoglu-bizim-amacimiz-fenerbahcenin-insanlari-mutlu-etmesini-saglamak"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/18/emre-belozoglu-bizim-amacimiz-fenerbahcenin-insanlari-mutlu-etmesini-saglamak",
+    "https://www.aa.com.tr/tr/spor/turk-telekom-ingiliz-basketbolcu-akwasi-yeboahi-kadrosuna-katti/4164150"
   ],
   "today_items": [
     {
@@ -91,20 +92,25 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Emre Belözoğlu: Bizim amacımız Fenerbahçe'nin insanları mutlu etmesini sağlamak!"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "Anadolu Ajansı",
+      "title": "Türk Telekom, İngiliz basketbolcu Akwasi Yeboah'ı kadrosuna kattı"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 9,
+      "reels": 10,
       "posts": 4,
       "stories": 6,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T19:48:30.115983+03:00",
+  "last_post_iso": "2026-12-18T20:51:44.418151+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -278,6 +284,20 @@
         "sağlamak"
       ],
       "title": "Emre Belözoğlu: Bizim amacımız Fenerbahçe'nin insanları mutlu etmesini sağlamak!"
+    },
+    {
+      "ts": 1797616456.5913484,
+      "kw": [
+        "akwasi",
+        "basketbolcu",
+        "kadrosuna",
+        "kattı",
+        "ngiliz",
+        "telekom",
+        "türk",
+        "yeboah"
+      ],
+      "title": "Türk Telekom, İngiliz basketbolcu Akwasi Yeboah'ı kadrosuna kattı"
     }
   ],
   "posted_scores": [],
