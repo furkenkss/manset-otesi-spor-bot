@@ -3,7 +3,8 @@
     "https://www.trthaber.com/haber/spor/maclardan-once-abdullah-kigili-icin-saygi-durusunda-bulunulacak-966972.html",
     "https://www.aspor.com.tr/trabzonspor/2026/12/17/trabzonsporda-paul-onuachunun-kizilyildiza-attigi-gol-ofsayta-takildi",
     "https://www.sozcu.com.tr/fenerbahce-tarfin-munih-te-kazandi-filistin-e-destek-devam-etti-p390563",
-    "https://www.trthaber.com/haber/spor/trabzonspor-uefa-konferans-liginde-son-16-turuna-yukseldi-967002.html"
+    "https://www.trthaber.com/haber/spor/trabzonspor-uefa-konferans-liginde-son-16-turuna-yukseldi-967002.html",
+    "https://www.aa.com.tr/tr/spor/adem-bonali-76ers-nbade-4-mac-sonra-kazandi/4163380"
   ],
   "today_items": [
     {
@@ -25,20 +26,25 @@
       "category": "AVRUPA",
       "source": "TRT Haber",
       "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Adem Bona'lı 76ers, NBA'de 4 maç sonra kazandı"
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 2,
-      "posts": 2,
-      "stories": 2,
+      "reels": 3,
+      "posts": 1,
+      "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T01:44:32.804141+03:00",
+  "last_post_iso": "2026-12-18T10:36:17.642505+03:00",
   "last_breaking_iso": "",
-  "last_source": "TRT Haber",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": []
   },
@@ -69,11 +75,19 @@
         "yükseldi"
       ],
       "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
+    },
+    {
+      "ts": 1797579520.4407444,
+      "kw": [
+        "76ers",
+        "adem",
+        "bona",
+        "kazandı"
+      ],
+      "title": "Adem Bona'lı 76ers, NBA'de 4 maç sonra kazandı"
     }
   ],
   "posted_scores": [],
   "prev_standings": {},
-  "posted_matchdays": [
-    "2026-12-18|tur.1|Kasimpasa|Fenerbahce"
-  ]
+  "posted_matchdays": []
 }
