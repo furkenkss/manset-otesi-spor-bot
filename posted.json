@@ -21,14 +21,10 @@
     "https://www.aspor.com.tr/amed-sportif-faaliyetler/2026/12/18/amed-sportif-faaliyetler-goztepe-canli-mac-trendyol-super-lig-16-hafta",
     "https://www.sozcu.com.tr/fenerbahceli-yildiz-takimi-elestirdi-herkesin-bunu-kendine-sormasi-gerekiyor-p390860",
     "https://www.aa.com.tr/tr/spor/anadolu-efes-sahasinda-armani-olimpia-milana-77-72-maglup-oldu/4164233",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahce-tribunlerinden-yonetime-istifa-cagrisi"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahce-tribunlerinden-yonetime-istifa-cagrisi",
+    "https://www.sozcu.com.tr/besiktas-fuzul-belgrad-da-dagildi-euroleague-de-40-sayilik-yenilgi-p390879"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Sözcü Spor",
-      "title": "Fenerbahçe Tarfin, Münih'te kazandı! Filistin'e destek devam etti"
-    },
     {
       "category": "AVRUPA",
       "source": "TRT Haber",
@@ -123,6 +119,11 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Fenerbahçe tribünlerinden yönetime istifa çağrısı!"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Sözcü Spor",
+      "title": "Beşiktaş Fuzul, Belgrad'da dağıldı! EuroLeague'de 40 sayılık yenilgi"
     }
   ],
   "daily_counts": {
@@ -133,16 +134,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T00:20:38.113261+03:00",
+  "last_post_iso": "2026-12-19T01:42:12.715750+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -151,20 +152,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797547576.4896023,
-      "kw": [
-        "destek",
-        "devam",
-        "etti",
-        "fenerbahçe",
-        "filistin",
-        "kazandı",
-        "münih",
-        "tarfin"
-      ],
-      "title": "Fenerbahçe Tarfin, Münih'te kazandı! Filistin'e destek devam etti"
-    },
     {
       "ts": 1797568999.6175685,
       "kw": [
@@ -410,6 +397,19 @@
         "çağrısı"
       ],
       "title": "Fenerbahçe tribünlerinden yönetime istifa çağrısı!"
+    },
+    {
+      "ts": 1797633987.4793634,
+      "kw": [
+        "belgrad",
+        "beşiktaş",
+        "dağıldı",
+        "euroleague",
+        "fuzul",
+        "sayılık",
+        "yenilgi"
+      ],
+      "title": "Beşiktaş Fuzul, Belgrad'da dağıldı! EuroLeague'de 40 sayılık yenilgi"
     }
   ],
   "posted_scores": [
