@@ -425,6 +425,52 @@ UI_JUNK_RE = re.compile(
 )
 
 
+AGENCY_BOILERPLATE_RE = re.compile(
+    r"(?:"
+    r"Haberi\s+Paylaş[^\n]*|"
+    r"Anadolu\s+Ajansı\s+web\s+sitesinde[^\n]*|"
+    r"AA\s+Haber\s+Akış\s+Sistemi[^\n]*|"
+    r"\(HAS\)\s*üzerinden[^\n]*|"
+    r"Abonelik\s+için\s+lütfen\s+iletişime\s+geçiniz\.?|"
+    r"Bu\s+haberde\s+bir\s+hata\s+mı\s+var\??[^\n]*|"
+    r"Her\s+türlü\s+talep,?\s*şik[aâ]yet\s+ve\s+görüş\s+için[^\n]*|"
+    r"okur\s+temsilcimize\s+ulaşabilirsiniz\.?|"
+    r"Bu\s+içerik\s+(?:AA|İHA|DHA)\s+abonelik[^\n]*|"
+    r"Tüm\s+hakları\s+saklıdır\.?"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def strip_agency_boilerplate(text: str) -> str:
+    if not text:
+        return ""
+    # AA'nın metin sonu reklam/abonelik bloklarını ilk tetiklendikleri yerden kes
+    cut_markers = (
+        "haberi paylaş",
+        "anadolu ajansı web sitesinde",
+        "aa haber akış sistemi",
+        "haber akış sistemi (has)",
+        "abonelik için lütfen iletişime",
+        "bu haberde bir hata mı var",
+        "okur temsilcimize ulaşabilirsiniz",
+        "her türlü talep, şikâyet",
+        "her türlü talep, şikayet",
+    )
+    out = text
+    low = out.lower()
+    cut_idx = -1
+    for m in cut_markers:
+        pos = low.find(m)
+        if pos != -1 and (cut_idx == -1 or pos < cut_idx):
+            cut_idx = pos
+    if cut_idx != -1:
+        out = out[:cut_idx].strip()
+    out = AGENCY_BOILERPLATE_RE.sub("", out)
+    out = re.sub(r"[ \t]+", " ", out).strip()
+    return out
+
+
 def strip_ui_junk(text: str) -> str:
     t = UI_JUNK_RE.sub(" ", text or "")
     t = re.sub(r"[ \t]+", " ", t).strip()
@@ -438,7 +484,7 @@ CAPTION_BOILERPLATE_RE = re.compile(
 
 def sanitize_and_validate_caption(caption: str) -> str:
     """Caption metnini yazım/HTML artıkları, yarım cümle ve alakasız kalıplardan temizler."""
-    text = strip_ui_junk(html.unescape(caption or ""))
+    text = strip_agency_boilerplate(strip_ui_junk(html.unescape(caption or "")))
     text = CAPTION_BOILERPLATE_RE.sub("", text)
     text = re.sub(r"\((?:AA|İHA|DHA)\)", "", text)
     lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
@@ -710,7 +756,7 @@ def enrich_summary_from_url(link: str, current_summary: str, min_target: int = 9
             paras = re.findall(r"<p[^>]*>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
             collected = []
             for raw_p in paras:
-                txt = strip_ui_junk(clean_html(raw_p))
+                txt = strip_agency_boilerplate(strip_ui_junk(clean_html(raw_p)))
                 if len(txt) >= 45 and not any(x in txt.lower() for x in ("abone ol", "çerez", "cookie", "reklam", "gizlilik", "tüm hakları", "ilginizi çekebilir", "içerikten görseller")):
                     collected.append(txt)
                     if len(" ".join(collected)) >= min_target:
@@ -1160,6 +1206,8 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 "tr_time": tr_time,
                 "tr_date": tr_date,
                 "venue": comp.get("venue", {}).get("fullName", ""),
+                "home_logo": home.get("team", {}).get("logo", ""),
+                "away_logo": away.get("team", {}).get("logo", ""),
             })
         return parsed
     except Exception as exc:
@@ -2266,6 +2314,166 @@ def wait_for_container(creation_id: str):
     sys.exit(1)
 
 
+TURKISH_NAME_MAP = [
+    ("Fenerbahce", "Fenerbahçe"), ("Besiktas", "Beşiktaş"), ("Kasimpasa", "Kasımpaşa"),
+    ("Basaksehir", "Başakşehir"), ("Goztepe", "Göztepe"), ("Eyupspor", "Eyüpspor"),
+    ("Caykur Rizespor", "Çaykur Rizespor"), ("Rizespor", "Rizespor"),
+    ("Adana Demirspor", "Adana Demirspor"), ("Genclerbirligi", "Gençlerbirliği"),
+    ("Gaziantep FK", "Gaziantep FK"), ("Erdogan Stadium", "Erdoğan Stadyumu"),
+    ("Ataturk Olympic Stadium", "Atatürk Olimpiyat Stadyumu"), ("Stadium", "Stadyumu"),
+    ("Rams Park", "RAMS Park"), ("Sukru Saracoglu", "Şükrü Saracoğlu"),
+    ("Tupras", "Tüpraş"), ("Papara Park", "Papara Park"),
+]
+
+CLUB_PRIMARY_HEX = [
+    (("fenerbahçe", "fenerbahce"), (250, 204, 21), (15, 35, 95)),
+    (("galatasaray",), (234, 179, 8), (153, 27, 27)),
+    (("beşiktaş", "besiktas"), (226, 232, 240), (24, 24, 27)),
+    (("trabzonspor",), (159, 18, 57), (30, 64, 175)),
+    (("kasımpaşa", "kasimpasa"), (37, 99, 235), (15, 23, 66)),
+    (("başakşehir", "basaksehir"), (234, 88, 12), (23, 37, 84)),
+    (("anadolu efes",), (37, 99, 235), (15, 23, 42)),
+]
+
+
+def normalize_tr_sports_name(name: str) -> str:
+    out = (name or "").strip()
+    for src, dst in TURKISH_NAME_MAP:
+        out = re.sub(re.escape(src), dst, out, flags=re.IGNORECASE)
+    return out
+
+
+def get_club_poster_color(team_name: str, fallback: tuple = (30, 58, 138)) -> tuple:
+    tl = (team_name or "").lower()
+    for kws, primary, _ in CLUB_PRIMARY_HEX:
+        if any(k in tl for k in kws):
+            return primary
+    return fallback
+
+
+def _download_team_logo(url: str, size: int = 230) -> Image.Image | None:
+    if not url or not url.startswith("http"):
+        return None
+    try:
+        r = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code == 200 and len(r.content) > 1000:
+            from io import BytesIO
+            logo = Image.open(BytesIO(r.content)).convert("RGBA")
+            logo.thumbnail((size, size), Image.Resampling.LANCZOS)
+            return logo
+    except Exception:
+        pass
+    return None
+
+
+def build_matchday_poster_image(
+    home_team: str,
+    away_team: str,
+    league_label: str,
+    kickoff_tr: str,
+    venue: str,
+    date_str: str,
+    out_path: Path,
+    home_logo_url: str = "",
+    away_logo_url: str = "",
+    is_story: bool = False,
+):
+    """İki takımın renkli split arka planı, ESPN kulüp logoları ve modern VS tasarımıyla zengin Maç Günü kartı."""
+    home_tr = normalize_tr_sports_name(home_team)
+    away_tr = normalize_tr_sports_name(away_team)
+    venue_tr = normalize_tr_sports_name(venue)
+
+    W, H = (1080, 1920) if is_story else (1080, 1350)
+    c_left = get_club_poster_color(home_tr, (30, 64, 175))
+    c_right = get_club_poster_color(away_tr, (234, 179, 8))
+
+    # Koyu sinematik taban
+    base = Image.new("RGBA", (W, H), (10, 14, 26, 255))
+    draw = ImageDraw.Draw(base)
+
+    # Diagonal iki takım renkli split parıltı
+    left_tint = (c_left[0], c_left[1], c_left[2], 95)
+    right_tint = (c_right[0], c_right[1], c_right[2], 95)
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    od.polygon([(0, 0), (int(W * 0.62), 0), (int(W * 0.38), H), (0, H)], fill=left_tint)
+    od.polygon([(int(W * 0.62), 0), (W, 0), (W, H), (int(W * 0.38), H)], fill=right_tint)
+    # Orta şerit ince ışık çizgisi
+    od.line([(int(W * 0.62), 0), (int(W * 0.38), H)], fill=(255, 255, 255, 65), width=4)
+    # İnce stadyum perspektif çizgileri
+    for r_size in (260, 420, 600):
+        od.ellipse([(W // 2 - r_size, int(H * 0.44) - r_size), (W // 2 + r_size, int(H * 0.44) + r_size)], outline=(255, 255, 255, 24), width=2)
+    base = Image.alpha_composite(base, overlay)
+
+    # Üst ve alt koyu vignette (okunaklılık)
+    vig = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    vd = ImageDraw.Draw(vig)
+    for y in range(260):
+        vd.line([(0, y), (W, y)], fill=(8, 12, 24, int(190 * (1 - y / 260))))
+    for y in range(H - 360, H):
+        vd.line([(0, y), (W, y)], fill=(8, 12, 24, int(215 * ((y - (H - 360)) / 360))))
+    base = Image.alpha_composite(base, vig)
+    draw = ImageDraw.Draw(base)
+
+    f_badge = load_font(30, bold=True)
+    f_meta = load_font(26, bold=False)
+    f_team = load_font(44, bold=True)
+    f_vs = load_font(48, bold=True)
+    f_time = load_font(56, bold=True)
+    f_sub = load_font(30, bold=True)
+    f_foot = load_font(26, bold=True)
+
+    top_y = 140 if is_story else 78
+    draw.rounded_rectangle([(80, top_y), (360, top_y + 62)], radius=12, fill=(255, 255, 255, 245))
+    draw.text((220, top_y + 31), "MAÇ GÜNÜ", font=f_badge, fill=(10, 14, 26, 255), anchor="mm")
+    draw.rounded_rectangle([(380, top_y), (710, top_y + 62)], radius=12, fill=(*c_right, 235))
+    draw.text((545, top_y + 31), league_label[:18], font=f_badge, fill=(10, 14, 26, 255), anchor="mm")
+    draw.text((735, top_y + 18), date_str.split("•")[0].strip(), font=f_meta, fill=(220, 230, 245, 235))
+
+    center_y = int(H * 0.43)
+    lx, rx = 270, W - 270
+    # Logo daire parıltıları
+    for cx, col in ((lx, c_left), (rx, c_right)):
+        draw.ellipse([(cx - 150, center_y - 150), (cx + 150, center_y + 150)], fill=(15, 23, 42, 225), outline=(*col, 245), width=6)
+
+    h_logo = _download_team_logo(home_logo_url, size=210)
+    a_logo = _download_team_logo(away_logo_url, size=210)
+    if h_logo:
+        base.alpha_composite(h_logo, (lx - h_logo.width // 2, center_y - h_logo.height // 2))
+    else:
+        draw.text((lx, center_y), home_tr[:3].upper(), font=load_font(76, bold=True), fill=(255, 255, 255, 255), anchor="mm")
+    if a_logo:
+        base.alpha_composite(a_logo, (rx - a_logo.width // 2, center_y - a_logo.height // 2))
+    else:
+        draw.text((rx, center_y), away_tr[:3].upper(), font=load_font(76, bold=True), fill=(255, 255, 255, 255), anchor="mm")
+
+    draw = ImageDraw.Draw(base)
+    # Orta VS rozeti
+    draw.ellipse([(W // 2 - 58, center_y - 58), (W // 2 + 58, center_y + 58)], fill=(255, 255, 255, 255))
+    draw.text((W // 2, center_y), "VS", font=f_vs, fill=(10, 14, 26, 255), anchor="mm")
+
+    # Takım adları
+    name_y = center_y + 205
+    draw.text((lx, name_y), home_tr[:18], font=f_team, fill=(248, 250, 252, 255), anchor="mm")
+    draw.text((rx, name_y), away_tr[:18], font=f_team, fill=(248, 250, 252, 255), anchor="mm")
+
+    # Saat & Stat kutusu
+    box_y = name_y + (135 if is_story else 100)
+    box_h = 185
+    draw.rounded_rectangle([(80, box_y), (W - 80, box_y + box_h)], radius=20, fill=(15, 23, 42, 225), outline=(255, 255, 255, 65), width=2)
+    draw.text((W // 2, box_y + 62), f"{kickoff_tr} TSİ", font=f_time, fill=(250, 204, 21, 255), anchor="mm")
+    if venue_tr:
+        draw.text((W // 2, box_y + 132), venue_tr[:42], font=f_sub, fill=(226, 232, 240, 255), anchor="mm")
+
+    cta_y = box_y + box_h + 44
+    draw.text((W // 2, cta_y), "Skor tahmininizi yorumlarda paylaşın!", font=f_sub, fill=(248, 250, 252, 235), anchor="mm")
+
+    fy = 1710 if is_story else 1235
+    draw.line([(80, fy), (W - 80, fy)], fill=(255, 255, 255, 55), width=2)
+    draw.text((W // 2, fy + 44), "@mansetotesispor", font=f_foot, fill=(248, 250, 252, 245), anchor="mm")
+    base.convert("RGB").save(out_path, format="JPEG", quality=95)
+
+
 def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Türk büyük kulüplerinin bugün oynanacak maçını Editör kontrolünde gün içinde Post + Story olarak paylaşır."""
     if not (9 <= now_tr.hour <= 19):
@@ -2290,18 +2498,12 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
             md_key = f"{today_key}|{lg}|{ev['home']}|{ev['away']}"
             if md_key in posted_md:
                 continue
-            headline = f"{ev['home']} - {ev['away']}"
-            accent = get_dynamic_accent(lg_label, headline)
-            rows = [
-                f"{lg_label} • MAÇ GÜNÜ",
-                headline,
-                f"Başlama Saati: {ev['tr_time']} TSİ",
-            ]
-            if ev.get("venue"):
-                rows.append(f"Stat: {ev['venue'][:34]}")
-            build_table_card_image(
-                "MAÇ GÜNÜ", headline, f"{lg_label} • Saat {ev['tr_time']} TSİ",
-                rows, "", date_str, POST_IMAGE, is_story=False, accent=accent
+            home_tr = normalize_tr_sports_name(ev['home'])
+            away_tr = normalize_tr_sports_name(ev['away'])
+            headline = f"{home_tr} - {away_tr}"
+            build_matchday_poster_image(
+                home_tr, away_tr, lg_label, ev['tr_time'], ev.get('venue', ''),
+                date_str, POST_IMAGE, ev.get('home_logo', ''), ev.get('away_logo', ''), is_story=False
             )
             caption = sanitize_and_validate_caption(
                 f"[MAÇ GÜNÜ] {headline} ({lg_label})\n\n"
@@ -2309,9 +2511,9 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
                 f"@mansetotesispor\n#maçgünü #süperlig #futbol #ManşetÖtesiSpor"
             )
             publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
-            build_table_card_image(
-                "MAÇ GÜNÜ", headline, f"Saat {ev['tr_time']} TSİ • Skor tahminini yaz!",
-                rows, "", date_str, STORY_IMAGE, is_story=True, accent=accent
+            build_matchday_poster_image(
+                home_tr, away_tr, lg_label, ev['tr_time'], ev.get('venue', ''),
+                date_str, STORY_IMAGE, ev.get('home_logo', ''), ev.get('away_logo', ''), is_story=True
             )
             publish_story(upload_to_imgbb(STORY_IMAGE))
             data.setdefault("posted_matchdays", []).append(md_key)
@@ -2354,6 +2556,8 @@ def editor_audit_published_post(media_id: str, expected_type: str, caption: str 
         tags = [w.lower() for w in re.findall(r"#[\wçğıöşüÇĞİÖŞÜ]+", caption)]
         if len(tags) != len(set(tags)):
             warnings.append("Tekrarlanan hashtag tespit edildi")
+        if any(b in caption.lower() for b in ("haberi paylaş", "abonelik için lütfen", "okur temsilcimize", "has üzerinden")):
+            warnings.append("Açıklamada ajans reklam/abonelik metni sızması tespit edildi")
 
     if warnings:
         msg = " | ".join(warnings)
@@ -2496,7 +2700,7 @@ def main():
         return
 
     if not SKIP_JITTER and mode != "breaking":
-        delay = random.randint(120, 540)
+        delay = random.randint(45, 150)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
 
