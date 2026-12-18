@@ -22,14 +22,10 @@
     "https://www.sozcu.com.tr/fenerbahceli-yildiz-takimi-elestirdi-herkesin-bunu-kendine-sormasi-gerekiyor-p390860",
     "https://www.aa.com.tr/tr/spor/anadolu-efes-sahasinda-armani-olimpia-milana-77-72-maglup-oldu/4164233",
     "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahce-tribunlerinden-yonetime-istifa-cagrisi",
-    "https://www.sozcu.com.tr/besiktas-fuzul-belgrad-da-dagildi-euroleague-de-40-sayilik-yenilgi-p390879"
+    "https://www.sozcu.com.tr/besiktas-fuzul-belgrad-da-dagildi-euroleague-de-40-sayilik-yenilgi-p390879",
+    "https://www.aspor.com.tr/futbol/2026/12/18/bayerrn-munih-evinde-werder-bremeni-maglup-etti"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "TRT Haber",
-      "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -124,6 +120,11 @@
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
       "title": "Beşiktaş Fuzul, Belgrad'da dağıldı! EuroLeague'de 40 sayılık yenilgi"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Bayerrn Münih evinde Werder Bremen'i mağlup etti!"
     }
   ],
   "daily_counts": {
@@ -136,14 +137,14 @@
     "2026-12-19": {
       "reels": 2,
       "posts": 1,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-19T01:42:12.715750+03:00",
   "last_breaking_iso": "",
-  "last_source": "Sözcü Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -410,6 +411,19 @@
         "yenilgi"
       ],
       "title": "Beşiktaş Fuzul, Belgrad'da dağıldı! EuroLeague'de 40 sayılık yenilgi"
+    },
+    {
+      "ts": 1797634874.3237581,
+      "kw": [
+        "bayerrn",
+        "bremen",
+        "etti",
+        "evinde",
+        "mağlup",
+        "münih",
+        "werder"
+      ],
+      "title": "Bayerrn Münih evinde Werder Bremen'i mağlup etti!"
     }
   ],
   "posted_scores": [
