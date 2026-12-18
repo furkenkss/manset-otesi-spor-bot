@@ -9,7 +9,8 @@
     "https://www.sozcu.com.tr/tff-baskan-vekili-ibrahim-ozbay-hastaneye-kaldirildi-p390788",
     "https://www.aa.com.tr/tr/spor/uefa-yilin-erkek-ve-kadin-hakemi-odullerinin-aday-listesini-acikladi/4163888",
     "https://www.aspor.com.tr/galatasaray/2026/12/18/galatasaraydan-stat-degisikligi-aciklamasi",
-    "https://www.sozcu.com.tr/uefa-o-macla-ilgili-kararini-acikladi-iki-kulube-de-ceza-yagdirdi-p390821"
+    "https://www.sozcu.com.tr/uefa-o-macla-ilgili-kararini-acikladi-iki-kulube-de-ceza-yagdirdi-p390821",
+    "https://www.aspor.com.tr/gaziantep/2026/12/18/gaziantep-fk-baskani-memik-yilmaz-gorevinden-istifa-etti"
   ],
   "today_items": [
     {
@@ -61,20 +62,25 @@
       "category": "AVRUPA",
       "source": "Sözcü Spor",
       "title": "UEFA o maçla ilgili kararını açıkladı! İki kulübe de ceza yağdırdı"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Gaziantep FK Başkanı Memik Yılmaz, görevinden istifa etti."
     }
   ],
   "daily_counts": {
     "2026-12-18": {
-      "reels": 7,
+      "reels": 8,
       "posts": 2,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-18T18:16:14.993135+03:00",
+  "last_post_iso": "2026-12-18T18:58:26.898689+03:00",
   "last_breaking_iso": "",
-  "last_source": "Sözcü Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": []
   },
@@ -179,6 +185,19 @@
         "yağdırdı"
       ],
       "title": "UEFA o maçla ilgili kararını açıkladı! İki kulübe de ceza yağdırdı"
+    },
+    {
+      "ts": 1797609727.2454872,
+      "kw": [
+        "başkanı",
+        "etti",
+        "gaziantep",
+        "görevinden",
+        "istifa",
+        "memik",
+        "yılmaz"
+      ],
+      "title": "Gaziantep FK Başkanı Memik Yılmaz, görevinden istifa etti."
     }
   ],
   "posted_scores": [],
