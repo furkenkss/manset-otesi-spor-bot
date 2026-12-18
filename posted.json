@@ -129,6 +129,12 @@
       "posts": 5,
       "stories": 9,
       "breaking": 0
+    },
+    "2026-12-19": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-18T22:40:37.847548+03:00",
@@ -138,7 +144,8 @@
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
-    ]
+    ],
+    "2026-12-19": []
   },
   "used_legends": [],
   "recent_topics": [
