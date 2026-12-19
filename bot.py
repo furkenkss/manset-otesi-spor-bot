@@ -41,6 +41,7 @@ from growth_and_ops import (
 from media_hd import (
     detect_image_corruption_or_glitch,
     image_has_color_noise,
+    crosscheck_decoders,
 )
 from editorial_team import (
     is_live_match_junk, sanitize_match_result_rows, strict_pre_publish_audit, is_same_topic_within_24h,
@@ -2548,6 +2549,7 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
             resp = requests.get(img_url, timeout=12, headers={"User-Agent": "Mozilla/5.0"})
             if resp.status_code == 200 and len(resp.content) > 20_000:
                 out_img.write_bytes(resp.content)
+                crosscheck_decoders(out_img, img_url)
                 _is_glitch, _g_reason = detect_image_corruption_or_glitch(out_img)
                 if _is_glitch:
                     print(f'Bozuk/glitch görsel reddedildi ({_g_reason}): {img_url[:80]}')
@@ -2776,26 +2778,27 @@ def generate_sports_music(out_wav: Path, duration_sec: float = REEL_DURATION_SEC
 
 
 def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (1.0, 4.0), max_diff: float = 28.0) -> tuple[bool, str]:
-    """Üretilen Reels mp4'ünden kare çıkarıp fotoğraf bölgesini, PIL'in ürettiği temiz arka planla kıyaslar.
-    ffmpeg kodlama/çözme hatası (dijital kar, yeşil/mavi bloklar) varsa fark çok büyür -> bozuk sayılır."""
+    """Üretilen Reels mp4'ünden kare çıkarıp (1) temiz arka planla kıyaslar (ffmpeg kodlama hatası),
+    (2) fotoğraf bölgesinde dijital kar/gürültü arar (kaynak çözme hatası). Yalnızca Pillow kullanır."""
     try:
-        import numpy as np
+        from PIL import ImageChops, ImageStat
         tmp = Path("reel_check_frame.png")
         with Image.open(bg_path) as ref_im:
-            ref = ref_im.convert("RGB").resize((108, 192), Image.Resampling.BOX)
+            ref_rgb = ref_im.convert("RGB")
+        ref = ref_rgb.resize((108, 192), Image.Resampling.BOX).crop((0, 35, 108, 90))
         worst = 0.0
         for ts in times:
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts}", "-i", str(video_path), "-frames:v", "1", str(tmp)],
                            check=True, timeout=60)
             with Image.open(tmp) as fr:
-                got = fr.convert("RGB").resize((108, 192), Image.Resampling.BOX)
-            a = np.asarray(ref, dtype=np.float32)[35:90]   # fotoğraf bölgesi (rozet/yazı satırlarından uzak)
-            g = np.asarray(got, dtype=np.float32)[35:90]
-            worst = max(worst, float(np.abs(a - g).mean()))
-        try:
-            tmp.unlink()
-        except OSError:
-            pass
+                frame = fr.convert("RGB")
+            got = frame.resize((108, 192), Image.Resampling.BOX).crop((0, 35, 108, 90))
+            worst = max(worst, sum(ImageStat.Stat(ImageChops.difference(ref, got)).mean) / 3)
+            _noisy, _nwhy = image_has_color_noise(frame.crop((0, 340, frame.width, 900)))
+            if _noisy:
+                tmp.unlink(missing_ok=True)
+                return False, f"karede_{_nwhy}"
+        tmp.unlink(missing_ok=True)
         return worst <= max_diff, f"kare_farki={worst:.1f}"
     except Exception as exc:
         print(f"Reels kare doğrulaması yapılamadı ({exc}); kontrol atlandı.")
