@@ -35,14 +35,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/19/besiktas-ve-galatasaraydan-stoper-yarisi-transferde-yer-yerinden-oynayacak",
     "https://www.aa.com.tr/tr/spor/besiktas-kulubu-divan-kurulu-toplantisi-basladi/4164474",
     "https://www.sozcu.com.tr/trabzonspor-kocaelispor-macinin-hazirliklarina-basladi-p392026",
-    "https://www.aa.com.tr/tr/spor/uefadan-olimpik-marsilyaya-bir-turnuvadan-men-cezasi/4164614"
+    "https://www.aa.com.tr/tr/spor/uefadan-olimpik-marsilyaya-bir-turnuvadan-men-cezasi/4164614",
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaray-mades-mobilya-set-vermedi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Fenerbahçe'de yıldız futbolcu Amed SF maçında cezalı duruma düştü!"
-    },
     {
       "category": "BASKETBOL",
       "source": "AjansSpor",
@@ -137,6 +133,11 @@
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
       "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Galatasaray Madeş Mobilya set vermedi"
     }
   ],
   "daily_counts": {
@@ -147,16 +148,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 7,
+      "reels": 8,
       "posts": 6,
       "stories": 6,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T17:32:48.204068+03:00",
+  "last_post_iso": "2026-12-19T18:13:43.397517+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -167,20 +168,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797606339.4639897,
-      "kw": [
-        "aday",
-        "erkek",
-        "hakemi",
-        "kadın",
-        "listesini",
-        "uefa",
-        "yılın",
-        "ödüllerinin"
-      ],
-      "title": "UEFA, yılın erkek ve kadın hakemi ödüllerinin aday listesini açıkladı"
-    },
     {
       "ts": 1797607212.5361652,
       "kw": [
@@ -536,6 +523,16 @@
         "uefa"
       ],
       "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası"
+    },
+    {
+      "ts": 1797693362.037603,
+      "kw": [
+        "galatasaray",
+        "madeş",
+        "mobilya",
+        "vermedi"
+      ],
+      "title": "Galatasaray Madeş Mobilya set vermedi"
     }
   ],
   "posted_scores": [
