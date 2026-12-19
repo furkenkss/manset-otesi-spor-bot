@@ -100,7 +100,7 @@ def gemini_vision_review(
     try:
         r = req.post(
             url,
-            params={"key": api_key},
+            headers={"x-goog-api-key": api_key},
             json={
                 "contents": [{"parts": parts}],
                 "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
