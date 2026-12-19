@@ -18,13 +18,13 @@ on:
     # POST & ÖZEL KARTLAR (7/gün: NBA, Öğlen Fikstür, Cuma Rehberi/Pzt Puan, Gün Sonu Skor Carousel)
     - cron: '33 22 * * *'  # 01:33 TSI NBA Gece Fikstürü (+ Story ayna)
     - cron: '33 6 * * *'   # 09:33 TSI Sabah NBA Sonuçları (+ Story ayna)
-    - cron: '17 7 * * *'   # 10:17 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
+    - cron: '27 7 * * *'   # 10:27 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
     - cron: '3 12 * * *'   # 15:03 TSI Haber Post (Pazar: Efsaneler)
     - cron: '33 14 * * *'  # 17:33 TSI Haber Post
     - cron: '17 17 * * *'  # 20:17 TSI Post (Pzt: Puan Durumu / Cuma: Hafta Sonu Rehberi)
     - cron: '13 20 * * *'  # 23:13 TSI Günün Maç Sonuçları Carousel (+ Story ayna)
     # ÖZGÜN BİLGİ CAROUSEL'I (2/gün, telifsiz, original_content.py) — mevcut paylaşımlara EK
-    - cron: '27 6 * * *'   # 09:27 TSI Özgün carousel (sabah)
+    - cron: '3 6 * * *'    # 09:03 TSI Özgün carousel (sabah; 09:33 NBA ile yığılmasın)
     - cron: '41 18 * * *'  # 21:41 TSI Özgün carousel (akşam)
     # STORY (12 zamanlı + Post ayna Story'ler, max 16/gün)
     - cron: '4 5 * * *'    # 08:04 TSI Sporda Tarihte Bugün
@@ -115,9 +115,9 @@ jobs:
             case "$C" in
               '37 5 * * *'|'7 7 * * *'|'37 8 * * *'|'49 9 * * *'|'19 11 * * *'|'37 12 * * *'|'49 13 * * *'|'7 15 * * *'|'37 16 * * *'|'49 17 * * *'|'7 19 * * *'|'49 20 * * *')
                 echo "mode=reel" >> "$GITHUB_OUTPUT"; echo "title=REEL" >> "$GITHUB_OUTPUT" ;;
-              '33 22 * * *'|'33 6 * * *'|'17 7 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
+              '33 22 * * *'|'33 6 * * *'|'27 7 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
                 echo "mode=post" >> "$GITHUB_OUTPUT"; echo "title=POST" >> "$GITHUB_OUTPUT" ;;
-              '27 6 * * *'|'41 18 * * *')
+              '3 6 * * *'|'41 18 * * *')
                 echo "mode=original" >> "$GITHUB_OUTPUT"; echo "title=ÖZGÜN CAROUSEL" >> "$GITHUB_OUTPUT" ;;
               '23 */2 * * *')
                 echo "mode=breaking" >> "$GITHUB_OUTPUT"; echo "title=SON DAKİKA TARAMASI" >> "$GITHUB_OUTPUT" ;;
