@@ -2554,12 +2554,16 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
                 if _is_glitch:
                     print(f'Bozuk/glitch görsel reddedildi ({_g_reason}): {img_url[:80]}')
                     continue
+                # DİKKAT: Image.open tembel açar. is_valid_article_photo (enhance_image_to_hd) aynı dosyanın üzerine
+                # yeni JPEG yazabilir; eski nesneyle sonradan convert() yapmak yeni dosyanın verisini eski başlıkla
+                # çözer ve fotoğrafı dijital çöpe (mor/yeşil/mavi bloklar) çevirir. Bu yüzden önce tam yükle ve kapat.
                 with Image.open(out_img) as im:
                     w, h = im.size
-                    if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
-                        im.convert("RGB").save(out_img, format="JPEG", quality=92)
-                        print(f"Haberin kendi görseli kullanılıyor ({w}x{h}): {img_url}")
-                        return True
+                    rgb = im.convert("RGB")
+                rgb.save(out_img, format="JPEG", quality=92)
+                if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
+                    print(f"Haberin kendi görseli kullanılıyor ({w}x{h}): {img_url}")
+                    return True
         except Exception:
             pass
     return False
