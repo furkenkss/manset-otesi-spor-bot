@@ -36,14 +36,10 @@
     "https://www.aa.com.tr/tr/spor/besiktas-kulubu-divan-kurulu-toplantisi-basladi/4164474",
     "https://www.sozcu.com.tr/trabzonspor-kocaelispor-macinin-hazirliklarina-basladi-p392026",
     "https://www.aa.com.tr/tr/spor/uefadan-olimpik-marsilyaya-bir-turnuvadan-men-cezasi/4164614",
-    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaray-mades-mobilya-set-vermedi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaray-mades-mobilya-set-vermedi",
+    "https://www.sozcu.com.tr/salah-tan-trabzonspor-a-mujdeli-haber-p392030"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "AjansSpor",
-      "title": "Trabzonspor 80-78 Galatasaray MCT Technic | Basketbol Süper Ligi"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -138,6 +134,11 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Galatasaray Madeş Mobilya set vermedi"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Sözcü Spor",
+      "title": "Salah'tan Trabzonspor'a müjdeli haber"
     }
   ],
   "daily_counts": {
@@ -150,14 +151,14 @@
     "2026-12-19": {
       "reels": 8,
       "posts": 6,
-      "stories": 6,
+      "stories": 7,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-19T18:13:43.397517+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -168,16 +169,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797607212.5361652,
-      "kw": [
-        "açıklaması",
-        "değişikliği",
-        "galatasaray",
-        "stat"
-      ],
-      "title": "Galatasaray'dan stat değişikliği açıklaması!"
-    },
     {
       "ts": 1797608618.6000025,
       "kw": [
@@ -533,6 +524,15 @@
         "vermedi"
       ],
       "title": "Galatasaray Madeş Mobilya set vermedi"
+    },
+    {
+      "ts": 1797694725.2716684,
+      "kw": [
+        "müjdeli",
+        "salah",
+        "trabzonspor"
+      ],
+      "title": "Salah'tan Trabzonspor'a müjdeli haber"
     }
   ],
   "posted_scores": [
