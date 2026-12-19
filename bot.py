@@ -103,6 +103,41 @@ QUESTION_CLICKBAIT_RE = re.compile(
     re.IGNORECASE,
 )
 
+
+def _tr_lower(s: str) -> str:
+    return (s or "").replace("İ", "i").replace("I", "ı").lower()
+
+
+def clean_seo_title(title: str) -> str:
+    """'ASGARİ ÜCRET 2027 SON DAKİKA | X Ne Zaman? Y Ne Kadar?' gibi SEO başlıklarını temizler.
+    Haber cümlesi bulunamazsa (yalnızca etiket/soru zinciri) boş döner; o haber atlanır."""
+    t = re.sub(r"\s+", " ", title or "").strip()
+    if "|" in t:
+        def _is_tag(p: str) -> bool:
+            letters = [c for c in p if c.isalpha()]
+            upper_ratio = sum(1 for c in letters if c.isupper()) / max(1, len(letters))
+            return upper_ratio > 0.8 or "son dakika" in _tr_lower(p)
+        parts = [p.strip() for p in t.split("|") if p.strip()]
+        good = [p for p in parts if not _is_tag(p) and "?" not in p and len(p) >= 20]
+        t = good[0] if good else ""
+    t = re.sub(r"^(?:son dakika|flaş haber|flaş|sıcak gelişme)\s*[:|\-–!]*\s*", "", t, flags=re.IGNORECASE).strip()
+    if t.count("?") >= 2:
+        return ""
+    return t
+
+
+def wrap_title_lines(title: str, width: int, max_lines: int) -> list[str]:
+    """Başlığı satırlara böler; sığmazsa son satırı kelime sınırında '…' ile bitirir (yarım kelime kalmaz)."""
+    lines = textwrap.wrap(title or "", width=width)
+    if len(lines) <= max_lines:
+        return lines
+    kept = lines[:max_lines]
+    last = kept[-1]
+    while len(last) > width - 1 and " " in last:
+        last = last.rsplit(" ", 1)[0]
+    kept[-1] = last.rstrip(" ,;:-–") + "…"
+    return kept
+
 # Niş / az takip edilen branşlar ve sıkıcı federasyon duyuruları kesin olarak elenir
 NICHE_SPORTS_BLOCKLIST = [
     "curling", "okçuluk", "para okçuluk", "bocce", "eskrim", "kürek", "yelken",
@@ -253,6 +288,10 @@ CATEGORY_HASHTAGS = {
     "VOLEYBOL": ["#voleybol", "#fileninsultanları", "#spor", "#türkiye"],
     "FORMULA 1": ["#formula1", "#f1", "#motorspor", "#spor"],
     "FUTBOL": ["#futbol", "#spor", "#süperlig", "#haber"],
+    "NBA": ["#nba", "#basketbol", "#alperenşengün", "#spor"],
+    "KADIN FUTBOLU": ["#kadınfutbolu", "#kadınfutbolsüperligi", "#futbol", "#spor"],
+    "KADIN BASKETBOLU": ["#kadınbasketbolu", "#kbsl", "#basketbol", "#spor"],
+    "KADIN VOLEYBOLU": ["#voleybol", "#sultanlarligi", "#fileninsultanları", "#spor"],
 }
 
 TOPIC_HASHTAGS = {
@@ -298,9 +337,16 @@ BREAKING_KEYWORDS = [
     "pfdk", "ceza", "iptal", "ertelendi", "acil",
 ]
 
+# Rutin haberler hiçbir zaman SON DAKİKA rozeti almaz.
+ROUTINE_NEWS_KEYWORDS = [
+    "hazırlıklarına başladı", "hazırlıklarını sürdürdü", "hazırlıklarını tamamladı", "antrenman", "idman",
+    "çalışmalarını sürdürdü", "çalışmalara başladı", "kamp", "maçın hakemi belli oldu", "muhtemel 11",
+    "bugün karşılaşacak", "bugün karşı karşıya", "maçı ne zaman", "hangi kanalda", "saat kaçta",
+]
+
 MAJOR_BREAKING_KEYWORDS = [
     "resmi açıklama", "kap bildirimi", "imzayı attı", "şampiyon",
-    "görevden alındı", "istifa", "derbi",
+    "görevden alındı", "istifa",
 ]
 
 TURKISH_STOPWORDS = {
@@ -355,6 +401,10 @@ LEAGUE_ACCENT_COLORS = {
     "FORMULA 1": (239, 68, 68),        # F1 Kırmızı
     "TRANSFER": (245, 158, 11),        # Altın
     "FUTBOL": (16, 185, 129),          # Zümrüt
+    "NBA": (29, 78, 216),              # NBA Lacivert
+    "KADIN FUTBOLU": (236, 72, 153),   # Pembe
+    "KADIN BASKETBOLU": (234, 88, 12), # Koyu Turuncu
+    "KADIN VOLEYBOLU": (192, 38, 211), # Fuşya
 }
 
 
@@ -420,25 +470,55 @@ def write_step_summary(kind: str, title: str, detail: str = ""):
         pass
 
 
+_SP_WOMEN_RE = re.compile(r"\b(?:kadın|kadınlar|bayan|women|wnba|sultanlar ligi|filenin sultanları|kbsl)")
+_SP_WOMEN_LEAGUE_RE = re.compile(r"\b(?:kadın(?:lar)? (?:futbol|basketbol|voleybol)|kadın (?:takım|takımı|milli takım)|sultanlar ligi|filenin sultanları|kbsl|wnba)")
+_SP_VOLLEY_RE = re.compile(r"\b(?:voleybol|filenin|sultanlar ligi|efeler ligi|vakıfbank|eczacıbaşı|set vermedi|setlik|sete\b|set(?:ler)?\s+(?:aldı|kaybetti|verdi))")
+_SP_BASKET_RE = re.compile(r"\b(?:basketbol|euroleague|eurocup|nba|wnba|bsl\b|potada|pota|ribaund|asist|alperen|şengün|adem bona|anadolu efes|fenerbahçe beko|beşiktaş fibabanka|çbk mersin|kbsl)")
+_SP_NBA_RE = re.compile(r"\b(?:nba|alperen|şengün|rockets|lakers|celtics|warriors|knicks|bucks|nuggets|thunder|spurs|wembanyama|lebron|curry|jokic|giannis)")
+_SP_EURO_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|premier lig|la liga|serie a|bundesliga|ligue 1|real madrid|barcelona|manchester|liverpool|arsenal|chelsea|bayern|juventus|inter\b|milan|psg|arda güler|kenan yıldız|hakan çalhanoğlu|orkun kökçü|ferdi kadıoğlu)")
+_SP_TR_CLUB_RE = re.compile(r"\b(?:süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|samsunspor|göztepe|eyüpspor|konyaspor|antalyaspor|alanyaspor|kasımpaşa|rizespor|sivasspor|kayserispor|gaziantep|hatayspor|adana demirspor|bodrum|kocaelispor|gençlerbirliği|karagümrük|erzurumspor|tff|pfdk|derbi|türkiye kupası|1\. lig)")
+
+
 def classify_sport_category(title: str, summary: str) -> str:
-    text = f"{title} {summary}".lower()
-    if any(k in text for k in ("kap bildirimi", "resmi açıklama", "imzayı attı", "kadrosuna kattı", "anlaşma sağladı")) and any(
-        k in text for k in ("transfer", "bonservis", "kiralık", "sözleşme", "imza")
-    ):
+    """Önce BAŞLIK, gerekirse özet. Branş (voleybol/basketbol) ve kadın/erkek ayrımı kulüp adından önce gelir:
+    'Galatasaray' geçen bir kadın voleybol haberi SÜPER LİG olmaz. Avrupa etiketi yalnızca başlıkta Avrupa
+    kupası/kulübü/oyuncusu varsa ya da başlıkta Türk kulübü yokken özette varsa verilir."""
+    tl = _tr_lower(title)
+    al = _tr_lower(f"{title} {summary}")
+    # Özette yalnızca lig/takım ifadeleri sayılır ("kadın taraftarlar" gibi geçişler erkek haberini değiştirmesin)
+    women = bool(_SP_WOMEN_RE.search(tl) or _SP_WOMEN_LEAGUE_RE.search(al))
+
+    if any(k in al for k in ("kap bildirimi", "resmi açıklama", "imzayı attı", "kadrosuna kattı", "anlaşma sağladı")) and any(
+        k in al for k in ("transfer", "bonservis", "kiralık", "sözleşme", "imza")
+    ) and not women:
         return "RESMİ TRANSFER"
-    if any(k in text for k in ("a milli", "milli takım", "montella", "uluslar ligi", "dünya kupası", "ay-yıldızlı", "euro 202")):
-        return "MİLLİ TAKIM"
-    if any(k in text for k in ("basketbol", "euroleague", "nba", "alperen şengün", "adem bona", "anadolu efes", "fenerbahçe beko")):
-        return "BASKETBOL"
-    if any(k in text for k in ("voleybol", "filenin sultanları", "sultanlar ligi", "efeler ligi")):
+    if _SP_VOLLEY_RE.search(tl) or (not _SP_BASKET_RE.search(tl) and _SP_VOLLEY_RE.search(al)):
+        if women or "sultanlar" in al or "filenin sultanları" in al:
+            return "KADIN VOLEYBOLU"
         return "VOLEYBOL"
-    if any(k in text for k in ("formula 1", "f1", "verstappen", "hamilton", "leclerc", "grand prix")):
+    if _SP_BASKET_RE.search(tl) or (not _SP_TR_CLUB_RE.search(tl) and _SP_BASKET_RE.search(al)) or (
+        _SP_TR_CLUB_RE.search(tl) and _SP_BASKET_RE.search(al) and not re.search(r"\b(?:gol|futbol|penaltı|stadyum)", al)
+    ):
+        if women:
+            return "KADIN BASKETBOLU"
+        if _SP_NBA_RE.search(tl) or (_SP_NBA_RE.search(al) and "euroleague" not in al):
+            return "NBA"
+        return "BASKETBOL"
+    if women:
+        return "KADIN FUTBOLU"
+    if any(k in al for k in ("a milli", "milli takım", "montella", "uluslar ligi", "dünya kupası", "ay-yıldızlı", "euro 202")):
+        return "MİLLİ TAKIM"
+    if any(k in tl for k in ("formula 1", "f1 ", "verstappen", "hamilton", "leclerc", "grand prix")):
         return "FORMULA 1"
-    if any(k in text for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
+    if any(k in tl for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
         return "TRANSFER"
-    if any(k in text for k in ("şampiyonlar ligi", "avrupa ligi", "konferans ligi", "uefa", "premier lig", "la liga", "serie a", "bundesliga", "real madrid", "barcelona", "arda güler", "kenan yıldız", "hakan çalhanoğlu", "orkun kökçü", "ferdi kadıoğlu")):
+    if _SP_EURO_RE.search(tl):
         return "AVRUPA"
-    if any(k in text for k in ("süper lig", "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "başakşehir", "samsunspor", "göztepe", "eyüpspor", "konyaspor", "antalyaspor", "alanyaspor", "kasımpaşa", "rizespor", "sivasspor", "kayserispor", "gaziantep", "hatayspor", "adana demirspor", "bodrum", "tff", "pfdk", "derbi", "türkiye kupası", "1. lig")):
+    if _SP_TR_CLUB_RE.search(tl):
+        return "SÜPER LİG"
+    if _SP_EURO_RE.search(al):
+        return "AVRUPA"
+    if _SP_TR_CLUB_RE.search(al):
         return "SÜPER LİG"
     return "FUTBOL"
 
@@ -1371,6 +1451,10 @@ CATEGORY_PRIORITY_BONUS = {
     "VOLEYBOL": 12,
     "FORMULA 1": 10,
     "FUTBOL": 8,
+    "NBA": 14,
+    "KADIN VOLEYBOLU": 12,
+    "KADIN BASKETBOLU": 10,
+    "KADIN FUTBOLU": 10,
 }
 
 HIGH_INTEREST_KEYWORDS = [
@@ -1472,6 +1556,10 @@ def fetch_candidate_news(posted_urls: set):
                 if age_hours > MAX_ARTICLE_AGE_HOURS or age_hours < -0.5:
                     continue
 
+                source_breaking = "son dakika" in _tr_lower(title)
+                title = clean_seo_title(title)
+                if not title:
+                    continue
                 category = classify_sport_category(title, summary)
                 raw_items.append({
                     "source": src["source"],
@@ -1479,6 +1567,7 @@ def fetch_candidate_news(posted_urls: set):
                     "lang": src.get("lang", "tr"),
                     "category": category,
                     "title": title,
+                    "source_breaking": source_breaking,
                     "summary": summary,
                     "link": link,
                     "image_url": extract_rss_image_url(entry),
@@ -1656,8 +1745,13 @@ def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
         text = f"{title} {c.get('summary', '')}".lower()
         if QUESTION_CLICKBAIT_RE.search(title) or any(kw in text for kw in SKIP_KEYWORDS):
             continue
-        has_major_kw = any(kw in text for kw in MAJOR_BREAKING_KEYWORDS)
-        has_break_kw = any(kw in text for kw in BREAKING_KEYWORDS)
+        # Son dakika niteliği BAŞLIKTAN (ve kaynağın kendi "son dakika" etiketinden) anlaşılır; özet ve
+        # yalnızca yüksek puan yetmez. Aksi halde "hazırlıklara başladı" gibi rutin haberler SON DAKİKA oluyordu.
+        title_l = _tr_lower(title)
+        if any(r in title_l for r in ROUTINE_NEWS_KEYWORDS):
+            continue
+        has_major_kw = any(kw in title_l for kw in MAJOR_BREAKING_KEYWORDS)
+        has_break_kw = c.get("source_breaking", False) or any(kw in title_l for kw in BREAKING_KEYWORDS)
         corr = c.get("corroborations", 1)
         trusted = c.get("trusted_corroborations", 0)
 
@@ -1665,12 +1759,12 @@ def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
         if corr < 2 or trusted < 1:
             continue
 
-        if has_major_kw or c["score"] >= 130:
+        if has_major_kw:
             print(f"DOĞRULANMIŞ BÜYÜK SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, True
 
-        if has_break_kw or c["score"] >= 100:
+        if has_break_kw:
             print(f"DOĞRULANMIŞ SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, False
@@ -2893,7 +2987,7 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*accent, 255))
     y_cursor += 68
 
-    for line in textwrap.wrap(title, width=25)[:5]:
+    for line in wrap_title_lines(title, 25, 5):
         draw.text((70, y_cursor), line, font=font_title, fill=(*TEXT_WHITE, 255))
         y_cursor += 68
 
@@ -2999,12 +3093,40 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
 
 
 
+def _photo_base_layer(im, W: int, H: int, photo_window_end: float = 0.36) -> Image.Image:
+    """Fotoğraf katmanı. Fotoğraf tam ekrana sığdırılırken çok büyütülecekse (yatay 620x350 haber fotoğrafını
+    dikey Story'ye doldurmak ~5x büyütme demek, sonuç bulanık) bunun yerine fotoğrafı üstte kendi oranında tam
+    genişlikte gösterir; arkasına aynı fotoğrafın bulanık ve koyulaştırılmış hâlini koyar (Reels düzeni)."""
+    from PIL import ImageFilter, ImageEnhance
+    rgb = ImageOps.exif_transpose(im).convert("RGB")
+    w, h = rgb.size
+    full_scale = max(W / max(w, 1), H / max(h, 1))
+    if full_scale <= 1.6:
+        return ImageOps.fit(rgb, (W, H), method=Image.Resampling.LANCZOS)
+    backdrop = ImageOps.fit(rgb, (W // 4, H // 4), method=Image.Resampling.BILINEAR)
+    backdrop = backdrop.filter(ImageFilter.GaussianBlur(10)).resize((W, H), Image.Resampling.BICUBIC)
+    backdrop = ImageEnhance.Brightness(backdrop).enhance(0.45)
+    target_h = int(H * (photo_window_end + 0.08))
+    native_h = int(W * h / max(w, 1))
+    hero_h = max(int(H * 0.28), min(target_h, native_h))
+    hero = ImageOps.fit(rgb, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.3))
+    hero = ImageEnhance.Sharpness(hero).enhance(1.12)
+    # Fotoğrafın alt kenarı bulanık fona yumuşak geçsin
+    mask = Image.new("L", (W, hero_h), 255)
+    fade = max(1, int(hero_h * 0.22))
+    md = ImageDraw.Draw(mask)
+    for i in range(fade):
+        md.line([(0, hero_h - fade + i), (W, hero_h - fade + i)], fill=int(255 * (1 - (i + 1) / fade)))
+    backdrop.paste(hero, (0, 0), mask)
+    return backdrop
+
+
 def compose_photo_background(W: int, H: int, bg_image: Path | None, photo_window_end: float = 0.36) -> Image.Image:
     """Haber fotoğrafını arka plana yerleştirir; üst ve alt yazı alanlarına okunaklı koyu degrade uygular."""
     if bg_image and bg_image.exists():
         try:
             with Image.open(bg_image) as im:
-                base = ImageOps.fit(im.convert("RGB"), (W, H), method=Image.Resampling.LANCZOS).convert("RGBA")
+                base = _photo_base_layer(im, W, H, photo_window_end).convert("RGBA")
             overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             ov_draw = ImageDraw.Draw(overlay)
             top_end = int(H * 0.18)
@@ -3059,7 +3181,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     draw.text((110, y + 4), category, font=font_cat, fill=accent)
     y += 68
 
-    for line in textwrap.wrap(title, width=25)[:5]:
+    for line in wrap_title_lines(title, 25, 5):
         draw.text((80, y), line, font=font_title, fill=TEXT_WHITE)
         y += 68
 
