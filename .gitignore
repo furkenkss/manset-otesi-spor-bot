@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+
+# Botun her turda yerelde urettigi gecici medya (Instagram icin 'media' dalina yuklenir, main'e commit edilmez)
+latest_post.jpg
+latest_story.jpg
+latest_reel.mp4
