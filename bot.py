@@ -934,6 +934,75 @@ def has_mojibake(text: str) -> bool:
     return bool(text and _MOJIBAKE_MARKER_RE.search(text))
 
 
+try:
+    from board_upgrades import (
+        OpsHealthTracker,
+        GRID_SAFE_BOTTOM_MARGIN_PX,
+        extract_score_badge_text,
+        get_locked_palette,
+        select_clean_fallback_theme,
+        cross_check_two_sources,
+        is_stale_article,
+        should_balance_club_or_category,
+        verify_score_diff_consistency,
+        normalize_turkish_entities,
+        declutter_clickbait_title,
+        build_why_it_matters_line,
+        build_dynamic_hashtags,
+        check_page_boundary,
+        detect_followup_development,
+        build_morning_agenda_message,
+        build_weekly_performance_report,
+        build_post_publish_check_state,
+        check_reel_cover_dimensions,
+        detect_night_zero_reach,
+        build_correction_comment,
+        answer_follower_question,
+        is_blacklisted_spam_comment,
+        summarize_weekly_error_log,
+        format_telegram_quick_alert,
+    )
+    _OPS_HEALTH = OpsHealthTracker(Path("ops_health_state.json"))
+except Exception as _bu_err:
+    print(f"[BOARD_UPGRADES] Import atlandı: {_bu_err}")
+    _OPS_HEALTH = None
+
+
+try:
+    from growth_engine_v2 import (
+        GrowthQueueTracker,
+        build_saveable_five_point_card,
+        format_carousel_hook_slide,
+        is_dm_shareable_topic,
+        next_grid_rhythm_slot,
+        compute_trend_priority_bonus,
+        build_delta_comparison_line,
+        build_pre_match_three_stats,
+        is_turkish_star_abroad,
+        build_binary_comment_prompt,
+        build_share_tag_hook,
+        build_reel_two_second_hook,
+        get_optimized_profile_bios,
+        build_cross_promo_story_text,
+        is_collab_candidate,
+        select_format_for_peak_hour,
+        build_weekly_top_five_digest,
+        check_first_30min_momentum,
+        compute_follower_conversion_rate,
+        find_missing_trending_topics,
+        should_refresh_pinned_post,
+        build_pinned_poll_comment,
+        suggest_sister_page_reply,
+        suggest_highlight_album,
+        compute_readability_score,
+        build_breaking_burst_plan,
+    )
+    _GROWTH_V2 = GrowthQueueTracker(Path("growth_v2_state.json"))
+except Exception as _gv2_err:
+    print(f"[GROWTH_V2] Import atlandı: {_gv2_err}")
+    _GROWTH_V2 = None
+
+
 def deep_unescape_html(raw: str) -> str:
     text = raw or ""
     for _ in range(4):
@@ -1534,6 +1603,25 @@ def pick_verified_article(candidates: list, last_source: str, last_category: str
         if _is_duplicate_event_24h(chosen.get("title", ""), chosen.get("summary", ""), today_items):
             print(f"[DEDUPE-24H] Aynı olay/skor atlandı: {chosen.get('title','')[:70]}")
             continue
+        # [BOARD_UPGRADES_CHECK]
+        if "_OPS_HEALTH" in globals() and _OPS_HEALTH is not None and _OPS_HEALTH.is_source_muted(chosen.get("source", "")):
+            print(f"[BARIS-MUTE] Kaynak geçici susturulmuş: {chosen.get('source','')}")
+            continue
+        if "check_page_boundary" in globals():
+            _b_ok, _b_msg = check_page_boundary("sport", chosen.get("title", ""), chosen.get("summary", ""))
+            if not _b_ok:
+                print(f"[KAAN-BOUNDARY] {_b_msg} -> {chosen.get('title','')[:60]}")
+                continue
+        if "verify_score_diff_consistency" in globals():
+            _sc_ok, _sc_msg = verify_score_diff_consistency(chosen.get("title", ""), chosen.get("summary", ""))
+            if not _sc_ok:
+                print(f"[KEREM-CONSISTENCY] {_sc_msg} -> {chosen.get('title','')[:60]}")
+                continue
+        if "normalize_turkish_entities" in globals():
+            chosen["title"] = normalize_turkish_entities(chosen.get("title", ""))
+            chosen["summary"] = normalize_turkish_entities(chosen.get("summary", ""))
+        if "declutter_clickbait_title" in globals():
+            chosen["title"] = declutter_clickbait_title(chosen.get("title", ""))
         if verify_sports_relevance(chosen):
             chosen["category"] = classify_sport_category(chosen["title"], chosen["summary"])
             if detect_official_transfer(chosen):
