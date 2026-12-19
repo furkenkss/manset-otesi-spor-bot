@@ -35,6 +35,7 @@ CATEGORY_COLOR_LOCK: dict[str, tuple[int, int, int]] = {
     "FUTBOL": (16, 185, 129),
     "BASKETBOL": (245, 158, 11),
     "SÜPER LİG": (16, 185, 129),
+    "1. LİG": (249, 115, 22),
     "EUROLEAGUE": (245, 158, 11),
     "RESMİ TRANSFER": (234, 179, 8),
 }

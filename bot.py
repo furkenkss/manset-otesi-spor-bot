@@ -54,6 +54,7 @@ import feedparser
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
+import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
 
@@ -257,6 +258,7 @@ LEGENDS_DATA = [
 
 CATEGORY_PIXABAY_QUERIES = {
     "SÜPER LİG": ["soccer stadium", "football match", "soccer ball"],
+    "1. LİG": ["soccer stadium", "football match", "soccer ball"],
     "RESMİ TRANSFER": ["soccer stadium", "football jersey", "soccer pitch"],
     "TRANSFER": ["soccer stadium", "football match", "soccer pitch"],
     "AVRUPA": ["soccer stadium night", "football match", "soccer ball"],
@@ -269,6 +271,7 @@ CATEGORY_PIXABAY_QUERIES = {
 
 CATEGORY_QUESTIONS = {
     "SÜPER LİG": "Sizce bu gelişme Süper Lig yarışını nasıl etkiler? Yorumlarda paylaşın.",
+    "1. LİG": "1. Lig'de bu sonuç yükselme yarışını nasıl etkiler? Yorumlarda paylaşın.",
     "RESMİ TRANSFER": "Bu resmi transfer ilk 11'de nasıl bir etki yaratır? Görüşünüzü yazın.",
     "TRANSFER": "Bu transfer gelişmesini nasıl değerlendiriyorsunuz? Yorumlara yazın.",
     "AVRUPA": "Avrupa arenasındaki bu gelişme hakkında ne düşünüyorsunuz?",
@@ -281,6 +284,7 @@ CATEGORY_QUESTIONS = {
 
 CATEGORY_HASHTAGS = {
     "SÜPER LİG": ["#süperlig", "#futbol", "#spor", "#türkiye"],
+    "1. LİG": ["#1lig", "#tff1lig", "#futbol", "#spor"],
     "RESMİ TRANSFER": ["#transfer", "#resmitransfer", "#süperlig", "#futbol"],
     "TRANSFER": ["#transfer", "#futbol", "#süperlig", "#spor"],
     "AVRUPA": ["#avrupa", "#futbol", "#şampiyonlarligi", "#spor"],
@@ -401,6 +405,7 @@ CLUB_ACCENT_COLORS = [
 LEAGUE_ACCENT_COLORS = {
     "RESMİ TRANSFER": (245, 158, 11),  # Altın damga
     "SÜPER LİG": (225, 29, 72),        # Kırmızı
+    "1. LİG": (249, 115, 22),          # Turuncu
     "AVRUPA": (56, 189, 248),          # UEFA Açık Mavi
     "MİLLİ TAKIM": (225, 29, 46),      # Milli Kırmızı
     "BASKETBOL": (249, 115, 22),       # Parke Turuncu
@@ -485,6 +490,9 @@ _SP_NBA_RE = re.compile(r"\b(?:nba|alperen|şengün|rockets|lakers|celtics|warri
 _SP_EURO_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|premier lig|la liga|serie a|bundesliga|ligue 1|real madrid|barcelona|manchester|liverpool|arsenal|chelsea|bayern|juventus|inter\b|milan|psg|arda güler|kenan yıldız|hakan çalhanoğlu|orkun kökçü|ferdi kadıoğlu)")
 _SP_TR_CLUB_RE = re.compile(r"\b(?:süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|samsunspor|göztepe|eyüpspor|konyaspor|antalyaspor|alanyaspor|kasımpaşa|rizespor|sivasspor|kayserispor|gaziantep|hatayspor|adana demirspor|bodrum|kocaelispor|gençlerbirliği|karagümrük|erzurumspor|tff|pfdk|derbi|türkiye kupası|1\. lig)")
 
+# TFF 1. Lig / Trendyol 1. Lig / "1 Lig" (Süper Lig'den önce kontrol edilir; "21. Lig", "Ligue 1" eşleşmez)
+_SP_LIG1_RE = re.compile(r"(?<![\d.])(?:tff\s*)?(?:trendyol\s*)?1\.?\s*lig(?!\s*[a-zçğıöşü])|\btff\s*1\.?\s*lig|\btrendyol\s*1\.?\s*lig")
+
 
 def classify_sport_category(title: str, summary: str) -> str:
     """Önce BAŞLIK, gerekirse özet. Branş (voleybol/basketbol) ve kadın/erkek ayrımı kulüp adından önce gelir:
@@ -519,12 +527,16 @@ def classify_sport_category(title: str, summary: str) -> str:
         return "FORMULA 1"
     if any(k in tl for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
         return "TRANSFER"
+    if _SP_LIG1_RE.search(tl) and "süper lig" not in tl:
+        return "1. LİG"
     if _SP_EURO_RE.search(tl):
         return "AVRUPA"
     if _SP_TR_CLUB_RE.search(tl):
         return "SÜPER LİG"
     if _SP_EURO_RE.search(al):
         return "AVRUPA"
+    if _SP_LIG1_RE.search(al) and "süper lig" not in al:
+        return "1. LİG"
     if _SP_TR_CLUB_RE.search(al):
         return "SÜPER LİG"
     return "FUTBOL"
@@ -1462,6 +1474,7 @@ def extract_keywords(title: str) -> set:
 CATEGORY_PRIORITY_BONUS = {
     "RESMİ TRANSFER": 30,
     "SÜPER LİG": 24,
+    "1. LİG": 14,
     "AVRUPA": 22,
     "MİLLİ TAKIM": 20,
     "BASKETBOL": 16,
@@ -1829,7 +1842,7 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 ath = (d.get("athletesInvolved") or [{}])[0] or {}
                 goals.append({
                     "team_id": str((d.get("team") or {}).get("id", "")),
-                    "player": ath.get("shortName") or ath.get("displayName") or "",
+                    "player": tr_names.fix_player_name(ath.get("shortName") or ath.get("displayName") or ""),
                     "minute": (d.get("clock") or {}).get("displayValue", ""),
                     "own_goal": bool(d.get("ownGoal")),
                     "penalty": bool(d.get("penaltyKick")),
@@ -1843,11 +1856,11 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 "status_detail": status_type.get("shortDetail", "") or status_type.get("detail", ""),
                 "home_abbr": home.get("team", {}).get("abbreviation", ""),
                 "away_abbr": away.get("team", {}).get("abbreviation", ""),
-                "home_full": home.get("team", {}).get("displayName", ""),
-                "away_full": away.get("team", {}).get("displayName", ""),
+                "home_full": tr_names.fix_team_name(home.get("team", {}).get("displayName", "")),
+                "away_full": tr_names.fix_team_name(away.get("team", {}).get("displayName", "")),
                 "goals": goals,
-                "home": home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName", ""),
-                "away": away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", ""),
+                "home": tr_names.fix_team_name(home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName", "")),
+                "away": tr_names.fix_team_name(away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", "")),
                 "home_score": str(home.get("score", "")),
                 "away_score": str(away.get("score", "")),
                 "state": state,  # pre, in, post
@@ -1934,7 +1947,7 @@ def fetch_superlig_standings(limit: int | None = 6) -> list:
         entries = sorted(entries, key=_rank)
         rows = []
         for idx, ent in enumerate(entries if limit is None else entries[:limit], start=1):
-            team_name = ent.get("team", {}).get("shortDisplayName") or ent.get("team", {}).get("displayName", "")
+            team_name = tr_names.fix_team_name(ent.get("team", {}).get("shortDisplayName") or ent.get("team", {}).get("displayName", ""))
             stats = {s.get("name"): s.get("displayValue", "0") for s in ent.get("stats", [])}
             rows.append({
                 "pos": str(idx),
@@ -2275,6 +2288,18 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
     if highlight:
         lines.insert(0, f"⭐ {highlight['name']}: {highlight['line'].lower()}")
     return paths, lines, highlight
+
+
+def _espn_goals_for_card(ev: dict) -> list:
+    """ESPN scoreboard gollerini kart biçimine çevirir: [{minute, player, side, tag}]."""
+    goals = []
+    for g in (ev.get("goals") or []):
+        if not g.get("player"):
+            continue
+        goals.append({"minute": g.get("minute", ""), "player": g["player"],
+                      "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
+                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")})
+    return goals
 
 
 def build_superlig_standings_slide(data: dict, date_str: str, subtitle: str, out_path: Path) -> list:
@@ -2648,10 +2673,15 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 if ev["state"] == "post" and ev["tr_date"] == today_key:
                     line = f"{ev['home']} {ev['home_score']} - {ev['away_score']} {ev['away']}"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    lg_rows.append((0 if is_big else 1, line[:44]))
+                    lg_rows.append((0 if is_big else 1, line[:44], {
+                        "home": ev["home"], "away": ev["away"],
+                        "home_score": ev["home_score"], "away_score": ev["away_score"],
+                        "goals": _espn_goals_for_card(ev),
+                    }))
             lg_rows.sort(key=lambda x: x[0])
             if lg_rows:
-                league_slides.append((lg_name, [r[1] for r in lg_rows[:7]], "Skorlar: ESPN"))
+                # Maçlar kartta gol atanlarla birlikte gösterilir; çok maç varsa kart birden çok slayta bölünür
+                league_slides.append((lg_name, [r[1] for r in lg_rows[:12]], "Skorlar: ESPN", [r[2] for r in lg_rows[:12]]))
 
         # EuroLeague (yalnızca bugün tamamlanan maçlar; Efes & Fenerbahçe aynı gün oynadıysa aynı slaytta)
         el_games = fetch_euroleague_games(day)
@@ -2659,7 +2689,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         if el_today:
             el_today.sort(key=lambda g: 0 if any(k in f"{g['home']} {g['away']}".lower() for k in ("efes", "fenerbah")) else 1)
             el_rows = [f"{g['home']} {g['home_score']} - {g['away_score']} {g['away']}"[:44] for g in el_today[:7]]
-            league_slides.append(("EUROLEAGUE", el_rows, "Skorlar: EuroLeague"))
+            league_slides.append(("EUROLEAGUE", el_rows, "Skorlar: EuroLeague", None))
 
         standings_path = None
         sl_today = [ev for ev in fetch_espn_scoreboard("soccer", "tur.1", today_espn) if ev["tr_date"] == today_key]
@@ -2669,19 +2699,43 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 standings_path = None
 
         if league_slides:
+            import sports_cards
+            # Önce tüm slaytları üret (Instagram carousel en fazla 10 görsel; puan durumu slaytına yer ayrılır)
+            slide_files = []  # (dosya, lig_başlığı)
+            for idx_s, (lg_title, rows, src_note, match_data) in enumerate(league_slides):
+                if match_data:
+                    paths = sports_cards.build_league_results_cards(
+                        lg_title, match_data, date_str, f"carousel_slide_{idx_s}",
+                        accent=LEAGUE_ACCENT_COLORS.get("SÜPER LİG", (225, 29, 72)), src_note=src_note)
+                else:
+                    slide_path = Path(f"carousel_slide_{idx_s}_0.jpg")
+                    build_table_card_image(
+                        "MAÇ SONUÇLARI", lg_title, "Günün Tamamlanan Karşılaşmaları",
+                        rows, src_note, date_str, slide_path, is_story=False
+                    )
+                    paths = [slide_path]
+                for p in paths:
+                    slide_files.append((p, lg_title))
+            max_slides = 10 - (1 if standings_path else 0)
+            if len(slide_files) > max_slides:
+                print(f"Maç sonuçları slaytı fazla ({len(slide_files)}), {max_slides}'e indirildi.")
+                slide_files = slide_files[:max_slides]
+            if slide_files:
+                # Story ve inceleme için ilk slayt her zaman carousel_slide_0.jpg
+                import shutil
+                shutil.copyfile(slide_files[0][0], "carousel_slide_0.jpg")
             slide_urls = []
             caption_sections = []
-            for idx_s, (lg_title, rows, src_note) in enumerate(league_slides):
-                slide_path = Path(f"carousel_slide_{idx_s}.jpg")
-                build_table_card_image(
-                    "MAÇ SONUÇLARI", lg_title, "Günün Tamamlanan Karşılaşmaları",
-                    rows, src_note, date_str, slide_path, is_story=False
-                )
-                slide_urls.append(upload_to_imgbb(slide_path))
-                caption_sections.append(f"{lg_title}:\n" + "\n".join(rows))
-                if standings_path and lg_title == "TÜRKİYE SÜPER LİG":
+            seen_titles = set()
+            for p, lg_title in slide_files:
+                slide_urls.append(upload_to_imgbb(p))
+                if lg_title not in seen_titles:
+                    seen_titles.add(lg_title)
+                    rows = next(x[1] for x in league_slides if x[0] == lg_title)
+                    caption_sections.append(f"{lg_title}:\n" + "\n".join(rows))
+                if standings_path and lg_title == "TÜRKİYE SÜPER LİG" and (p, lg_title) == [x for x in slide_files if x[1] == lg_title][-1]:
                     slide_urls.append(upload_to_imgbb(standings_path))
-                    caption_sections.append("Güncel puan durumu 2. slaytta.")
+                    caption_sections.append("Güncel puan durumu Süper Lig slaytlarının ardından.")
 
             caption = sanitize_and_validate_caption(
                 f"[MAÇ SONUÇLARI] {day.strftime('%d.%m.%Y')} Günün Skorları\n\n"
@@ -2697,7 +2751,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             else:
                 scores_ok = publish_feed_post(slide_urls[0], caption)
                 summary_label = "POST - MAÇ SONUÇLARI"
-            if scores_ok and standings_path and any(lg == "TÜRKİYE SÜPER LİG" for lg, _r, _s in league_slides):
+            if scores_ok and standings_path and any(ls[0] == "TÜRKİYE SÜPER LİG" for ls in league_slides):
                 done_specials.append("standings_daily")
 
             # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
@@ -2881,16 +2935,12 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 if data["daily_counts"][today_key].get("stories", 0) >= MAX_DAILY_STORIES:
                     continue
                 home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
-                rows = []
-                for g in (ev.get("goals") or [])[:5]:
-                    team_tr = home_tr if g.get("team_id") == ev.get("home_id") else away_tr
-                    if g.get("player"):
-                        rows.append(f"{g.get('minute', '')} {g['player']} • {team_tr}".strip())
-                build_table_card_image(
-                    "MAÇ SONUCU", f"{home_tr} {ev['home_score']} - {ev['away_score']} {away_tr}",
-                    f"{lg_label} • {'GOLLER' if rows else 'MAÇ SONU'}", rows or [f"{lg_label} • Maç sona erdi"], "",
-                    date_str, STORY_IMAGE, is_story=True, accent=get_dynamic_accent(lg_label, "")
-                )
+                import sports_cards
+                sports_cards.build_match_result_card(
+                    home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label, date_str, STORY_IMAGE,
+                    goals=_espn_goals_for_card(ev),
+                    stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
+                    accent=get_dynamic_accent(lg_label, ""), story=True)
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
                 data.setdefault("posted_scores", []).append(score_key)
@@ -3649,7 +3699,7 @@ CLUB_PRIMARY_HEX = [
 
 
 def normalize_tr_sports_name(name: str) -> str:
-    out = (name or "").strip()
+    out = tr_names.fix_team_name((name or "").strip())
     for src, dst in TURKISH_NAME_MAP:
         out = re.sub(re.escape(src), dst, out, flags=re.IGNORECASE)
     # Tekrar çağrıldığında 'Erzurumsporspor' oluşmasını engelle (idempotent)

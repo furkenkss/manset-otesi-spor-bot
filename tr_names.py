@@ -1,0 +1,98 @@
+"""ESPN ASCII verisini Türkçe karakterli hale getirir (takım ve oyuncu adları).
+
+Ağ çağrısı yok. Takımlar: tam kelime sözlüğü. Oyuncular: yalnızca sözlükteki tam eşleşmeler ve güvenli
+"-oglu" -> "-oğlu" kuralı; yabancı oyuncu adlarına dokunulmaz.
+"""
+from __future__ import annotations
+
+import re
+
+# ASCII yazım (küçük harf) -> doğru Türkçe yazım. Uzun anahtarlar önce uygulanır.
+TEAM_FIXES = {
+    "genclerbirligi": "Gençlerbirliği", "goztepe": "Göztepe", "caykur rizespor": "Çaykur Rizespor",
+    "caykur rize": "Çaykur Rizespor", "fatih karagumruk": "Fatih Karagümrük", "karagumruk": "Karagümrük",
+    "eyupspor": "Eyüpspor", "kasimpasa": "Kasımpaşa", "istanbul basaksehir": "Başakşehir",
+    "basaksehir": "Başakşehir", "besiktas": "Beşiktaş", "fenerbahce": "Fenerbahçe",
+    "corum fk": "Çorum FK", "corum": "Çorum", "igdir fk": "Iğdır FK", "igdir": "Iğdır",
+    "bandirmaspor": "Bandırmaspor", "umraniyespor": "Ümraniyespor", "sariyer": "Sarıyer",
+    "keciorengucu": "Keçiörengücü", "kecioerengucu": "Keçiörengücü", "ankara keciorengucu": "Ankara Keçiörengücü",
+    "ankaragucu": "Ankaragücü", "mke ankaragucu": "MKE Ankaragücü", "turkiye": "Türkiye",
+    "istanbulspor": "İstanbulspor", "sanliurfaspor": "Şanlıurfaspor", "altinordu": "Altınordu",
+    "gumushanespor": "Gümüşhanespor", "kirklarelispor": "Kırklarelispor", "yeni malatyaspor": "Yeni Malatyaspor",
+    "istanbul bb": "Başakşehir", "gaziantep fk": "Gaziantep FK", "adana demirspor": "Adana Demirspor",
+    "tupras stadyumu": "Tüpraş Stadyumu", "sukru saracoglu": "Şükrü Saracoğlu",
+    "erdogan stadium": "Erdoğan Stadyumu",
+}
+_TEAM_RE = re.compile(
+    r"(?<![\wçğıöşüÇĞİÖŞÜ])(" + "|".join(re.escape(k) for k in sorted(TEAM_FIXES, key=len, reverse=True)) + r")(?![\wçğıöşüÇĞİÖŞÜ])",
+    re.IGNORECASE,
+)
+
+
+def fix_team_name(text: str) -> str:
+    """Metindeki ASCII Türk takım adlarını düzeltir (idempotent; yabancı takımlara dokunmaz)."""
+    if not text:
+        return text or ""
+    return _TEAM_RE.sub(lambda m: TEAM_FIXES[m.group(1).lower()], text)
+
+
+# Sık geçen Türk oyuncu soyadı / adları (tam token eşleşmesi)
+PLAYER_FIXES = {
+    "ibrahimoglu": "İbrahimoğlu", "yilmaz": "Yılmaz", "calhanoglu": "Çalhanoğlu", "ozturk": "Öztürk",
+    "akturkoglu": "Aktürkoğlu", "kokcu": "Kökçü", "guler": "Güler", "yildiz": "Yıldız", "unal": "Ünal",
+    "cakir": "Çakır", "celik": "Çelik", "kilic": "Kılıç", "bardakci": "Bardakcı", "ozcan": "Özcan",
+    "akaydin": "Akaydın", "elmali": "Elmalı", "kadioglu": "Kadıoğlu", "muldur": "Müldür",
+    "yazici": "Yazıcı", "akgun": "Akgün", "ilkay": "İlkay", "irfan": "İrfan", "ismail": "İsmail",
+    "ugurcan": "Uğurcan", "dogan": "Doğan", "gurler": "Gürler", 
+    "sahin": "Şahin", "sengun": "Şengün", "bayindir": "Bayındır", "gunes": "Güneş", "gunok": "Günok",
+    "baris": "Barış", "cagan": "Çağan", "cagri": "Çağrı", "caglar": "Çağlar", "yuksek": "Yüksek",
+    "under": "Ünder", "kocku": "Koçku", "yokuslu": "Yokuşlu", "oguz": "Oğuz", "ozkacar": "Özkaçar",
+    "ucan": "Uçan", "sasmaz": "Şaşmaz", "saracoglu": "Saracoğlu", "isik": "Işık", "gunduz": "Gündüz", "gundogan": "Gündoğan",
+    "ozdemir": "Özdemir", "kalayci": "Kalaycı", "sarikaya": "Sarıkaya",
+    "ibrahim": "İbrahim", "ilhan": "İlhan", "ilyas": "İlyas", "omer": "Ömer", 
+    "bulent": "Bülent", "goksu": "Göksu",
+    "sener": "Şener", "cagdas": "Çağdaş", "ugur": "Uğur", 
+}
+# "-oglu" soyadlarında gövde düzeltmesi (Kadioglu -> Kadıoğlu, Ibrahimoglu -> İbrahimoğlu)
+_OGLU_STEMS = {
+    "kadi": "Kadı", "ibrahim": "İbrahim", "ismail": "İsmail", "ilhan": "İlhan", "ilyas": "İlyas",
+    "akturk": "Aktürk", "calhan": "Çalhan", "saracoglu": "Saracoğlu", "kerimoglu": "Kerimoğlu",
+    "mustafa": "Mustafa", "sahin": "Şahin", "ozturk": "Öztürk", "ozkan": "Özkan", "cagri": "Çağrı",
+    "yildiz": "Yıldız", "cetin": "Çetin", "gulsen": "Gülşen", "ugur": "Uğur", "ismet": "İsmet",
+}
+_OGLU_RE = re.compile(r"^([A-Za-z]{2,})o[gG][lL][uU]$")
+
+
+def _fix_token(tok: str) -> str:
+    core = tok.rstrip(".,;:'\"")
+    tail = tok[len(core):]
+    if not core or not core.isascii() or not core.isalpha():
+        return tok
+    low = core.lower()
+    if low in PLAYER_FIXES:
+        fixed = PLAYER_FIXES[low]
+        if core.isupper() and len(core) > 1:
+            fixed = fixed.upper()  # tamamı büyük yazılmışsa (ÖZTÜRK) büyük kalsın
+        return fixed + tail
+    m = _OGLU_RE.match(core)
+    if m:
+        stem = m.group(1)
+        if stem.lower() in _OGLU_STEMS:
+            out = _OGLU_STEMS[stem.lower()] + "oğlu"
+        else:
+            out = stem[:1].upper() + stem[1:] + "oğlu"
+        if core.isupper():
+            out = out.upper()
+        return out + tail
+    return tok
+
+
+def fix_player_name(name: str) -> str:
+    """Oyuncu adı: yalnızca sözlük + '-oglu' kuralı. Yabancı adlar aynen kalır."""
+    if not name:
+        return name or ""
+    return " ".join(_fix_token(t) for t in name.split(" "))
+
+
+def fix_all(text: str) -> str:
+    return fix_team_name(text)
