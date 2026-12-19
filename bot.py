@@ -2499,8 +2499,19 @@ def extract_rss_image_url(entry) -> str:
     return ""
 
 
+def _media_blocked_for_source(article: dict) -> bool:
+    """MEDIA_BLOCKLIST_SOURCES (virgüllü kaynak adları, örn. "Sözcü,Hürriyet") listesindeki yayıncıların
+    fotoğrafı kullanılmaz; bot yedek görsele düşer. Varsayılan: boş."""
+    raw = os.environ.get("MEDIA_BLOCKLIST_SOURCES", "")
+    blocked = {s.strip().lower() for s in raw.split(",") if s.strip()}
+    return bool(blocked) and str(article.get("source", "")).strip().lower() in blocked
+
+
 def fetch_article_image(article: dict, out_img: Path) -> bool:
     """Haberin kendi fotoğrafını (RSS veya og:image) indirir ve çözünürlüğünü doğrular."""
+    if _media_blocked_for_source(article):
+        print(f"Medya engel listesi: {article.get('source')} fotoğrafı kullanılmıyor.")
+        return False
     candidates = []
     if article.get("image_url"):
         candidates.append(article["image_url"])
