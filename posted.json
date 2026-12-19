@@ -26,14 +26,10 @@
     "https://www.aspor.com.tr/futbol/2026/12/18/bayerrn-munih-evinde-werder-bremeni-maglup-etti",
     "https://www.sozcu.com.tr/emre-hocanin-yerinde-olsam-nihat-kahveci-den-fenerbahceli-yildiza-sert-elestiri-boylesini-daha-once-p390870",
     "https://www.sabah.com.tr/spor/futbol/2026/12/18/inter-lecce-deplasmaninda-farkli-galip",
-    "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-super-ligde-bugun-erzurumspor-fk-ile-karsilasacak/4164323"
+    "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-super-ligde-bugun-erzurumspor-fk-ile-karsilasacak/4164323",
+    "https://www.fotomac.com.tr/euroleague/2026/12/18/besiktas-sirbistanda-kizilyildiza-maglup"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Anadolu Ajansı",
-      "title": "UEFA, yılın erkek ve kadın hakemi ödüllerinin aday listesini açıkladı"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -128,6 +124,11 @@
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
       "title": "İstanbul Başakşehir, Süper Lig'de bugün Erzurumspor FK ile karşılaşacak"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Fotomaç",
+      "title": "Beşiktaş Sırbistan'da Kızılyıldız'a mağlup!"
     }
   ],
   "daily_counts": {
@@ -139,15 +140,15 @@
     },
     "2026-12-19": {
       "reels": 3,
-      "posts": 2,
+      "posts": 3,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T02:56:53.421810+03:00",
+  "last_post_iso": "2026-12-19T04:31:10.275704+03:00",
   "last_breaking_iso": "",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotomaç",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -469,6 +470,16 @@
         "süper"
       ],
       "title": "İstanbul Başakşehir, Süper Lig'de bugün Erzurumspor FK ile karşılaşacak"
+    },
+    {
+      "ts": 1797643954.619489,
+      "kw": [
+        "beşiktaş",
+        "kızılyıldız",
+        "mağlup",
+        "sırbistan"
+      ],
+      "title": "Beşiktaş Sırbistan'da Kızılyıldız'a mağlup!"
     }
   ],
   "posted_scores": [
