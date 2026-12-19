@@ -1,0 +1,14 @@
+{"api": "bildirim", "message": "⚠️ Manşet Ötesi Spor • Günlük Rapor\nTarih: 2026-12-18\nReels: 12 • Post: 5 • Story: 9 • Son dakika: 0\nÖzel paylaşımlar: weekend_guide\nKaçan özel paylaşımlar: nba_results_morning, daily_fixture_noon, daily_scores", "t": "20:52:51"}
+{"api": "imgbb", "url": "https://dryrun.local/01_imgbb_carousel_slide_0.jpg", "t": "20:52:52"}
+{"api": "imgbb", "url": "https://dryrun.local/02_imgbb_carousel_standings.jpg", "t": "20:52:52"}
+{"api": "imgbb", "url": "https://dryrun.local/03_imgbb_carousel_slide_1.jpg", "t": "20:52:52"}
+{"api": "imgbb", "url": "https://dryrun.local/04_imgbb_carousel_slide_2.jpg", "t": "20:52:52"}
+{"api": "instagram", "step": "media", "image_url": "https://dryrun.local/01_imgbb_carousel_slide_0.jpg", "is_carousel_item": "true", "t": "20:52:54"}
+{"api": "instagram", "step": "media", "image_url": "https://dryrun.local/02_imgbb_carousel_standings.jpg", "is_carousel_item": "true", "t": "20:52:54"}
+{"api": "instagram", "step": "media", "image_url": "https://dryrun.local/03_imgbb_carousel_slide_1.jpg", "is_carousel_item": "true", "t": "20:52:54"}
+{"api": "instagram", "step": "media", "image_url": "https://dryrun.local/04_imgbb_carousel_slide_2.jpg", "is_carousel_item": "true", "t": "20:52:54"}
+{"api": "instagram", "step": "media", "caption": "[MAÇ SONUÇLARI] 19.12.2026 Günün Skorları\n\nTÜRKİYE SÜPER LİG:\nGalatasaray 1 - 1 Alanyaspor\nKonyaspor 1 - 0 Eyupspor\nIstanbul BB 1 - 1 Erzurum\n\nGüncel puan durumu 2. slaytta.\n\nPREMIER LEAGUE:\nBrentford 1 - 4 Newcastle\nBournemouth 1 - 1 Coventry\nLeeds 3 - 0 Fulham\nMan City 2 - 1 Hull\nLiverpool 2 - 1 Spurs\n\nLA LIGA:\nSevilla 4 - 0 Racing\nValencia 0 - 2 Espanyol\nOsasuna 1 - 3 Villarreal\n\nGünün en dikkat çeken sonucu hangisiydi? Yorumlarda paylaşın.\nSpor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.\n@mansetotesispor\n#maçsonuçları #süperlig #premierleague #laliga #euroleague #spor", "media_type": "CAROUSEL", "children": "dry_05_obj,dry_06_obj,dry_07_obj,dry_08_obj", "t": "20:52:54"}
+{"api": "instagram", "step": "media_publish", "t": "20:52:54"}
+{"api": "imgbb", "url": "https://dryrun.local/10_imgbb_latest_story.jpg", "t": "20:52:54"}
+{"api": "instagram", "step": "media", "image_url": "https://dryrun.local/10_imgbb_latest_story.jpg", "media_type": "STORIES", "t": "20:52:58"}
+{"api": "instagram", "step": "media_publish", "t": "20:52:58"}
