@@ -38,14 +38,10 @@
     "https://www.aa.com.tr/tr/spor/uefadan-olimpik-marsilyaya-bir-turnuvadan-men-cezasi/4164614",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaray-mades-mobilya-set-vermedi",
     "https://www.sozcu.com.tr/salah-tan-trabzonspor-a-mujdeli-haber-p392030",
-    "https://www.aspor.com.tr/trabzonspor/2026/12/19/trabzonspordan-5-golluk-galibiyet"
+    "https://www.aspor.com.tr/trabzonspor/2026/12/19/trabzonspordan-5-golluk-galibiyet",
+    "https://ajansspor.com/haber/cimsa-cbk-mersin-botas-mac-sonucu-86-75-741207"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Fenerbahçeli yıldız takımı eleştirdi! 'Herkesin bunu kendine sorması gerekiyor'"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -140,6 +136,11 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Trabzonspor'dan 5 gollük galibiyet!"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "AjansSpor",
+      "title": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75"
     }
   ],
   "daily_counts": {
@@ -152,14 +153,14 @@
     "2026-12-19": {
       "reels": 9,
       "posts": 6,
-      "stories": 7,
+      "stories": 8,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-19T18:56:17.544203+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "AjansSpor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -170,19 +171,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797609727.2454872,
-      "kw": [
-        "başkanı",
-        "etti",
-        "gaziantep",
-        "görevinden",
-        "istifa",
-        "memik",
-        "yılmaz"
-      ],
-      "title": "Gaziantep FK Başkanı Memik Yılmaz, görevinden istifa etti."
-    },
     {
       "ts": 1797611136.1516764,
       "kw": [
@@ -530,6 +518,16 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor'dan 5 gollük galibiyet!"
+    },
+    {
+      "ts": 1797696348.9782755,
+      "kw": [
+        "botaş",
+        "mersin",
+        "sonucu",
+        "çimsa"
+      ],
+      "title": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75"
     }
   ],
   "posted_scores": [
