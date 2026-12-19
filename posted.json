@@ -24,14 +24,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/18/fenerbahce-tribunlerinden-yonetime-istifa-cagrisi",
     "https://www.sozcu.com.tr/besiktas-fuzul-belgrad-da-dagildi-euroleague-de-40-sayilik-yenilgi-p390879",
     "https://www.aspor.com.tr/futbol/2026/12/18/bayerrn-munih-evinde-werder-bremeni-maglup-etti",
-    "https://www.sozcu.com.tr/emre-hocanin-yerinde-olsam-nihat-kahveci-den-fenerbahceli-yildiza-sert-elestiri-boylesini-daha-once-p390870"
+    "https://www.sozcu.com.tr/emre-hocanin-yerinde-olsam-nihat-kahveci-den-fenerbahceli-yildiza-sert-elestiri-boylesini-daha-once-p390870",
+    "https://www.sabah.com.tr/spor/futbol/2026/12/18/inter-lecce-deplasmaninda-farkli-galip"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -126,6 +122,11 @@
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
       "title": "‘Emre hocanın yerinde olsam’! Nihat Kahveci’den Fenerbahçeli yıldıza sert eleştiri: ‘Böylesini daha önce görmedim’"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "Sabah Spor",
+      "title": "Inter, Lecce deplasmanında farklı galip!"
     }
   ],
   "daily_counts": {
@@ -136,16 +137,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 2,
+      "reels": 3,
       "posts": 2,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T02:38:10.170638+03:00",
+  "last_post_iso": "2026-12-19T02:56:53.421810+03:00",
   "last_breaking_iso": "",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sabah Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -444,6 +445,17 @@
         "yıldıza"
       ],
       "title": "‘Emre hocanın yerinde olsam’! Nihat Kahveci’den Fenerbahçeli yıldıza sert eleştiri: ‘Böylesini daha önce görmedim’"
+    },
+    {
+      "ts": 1797638431.2063198,
+      "kw": [
+        "deplasmanında",
+        "farklı",
+        "galip",
+        "inter",
+        "lecce"
+      ],
+      "title": "Inter, Lecce deplasmanında farklı galip!"
     }
   ],
   "posted_scores": [
