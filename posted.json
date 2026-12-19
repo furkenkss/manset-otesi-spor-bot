@@ -186,19 +186,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797633987.4793634,
-      "kw": [
-        "belgrad",
-        "beşiktaş",
-        "dağıldı",
-        "euroleague",
-        "fuzul",
-        "sayılık",
-        "yenilgi"
-      ],
-      "title": "Beşiktaş Fuzul, Belgrad'da dağıldı! EuroLeague'de 40 sayılık yenilgi"
-    },
-    {
       "ts": 1797634874.3237581,
       "kw": [
         "bayerrn",
@@ -529,6 +516,7 @@
   "score_retries": {},
   "run_slots": {
     "1907": 1797717567.1608968,
-    "1934": 1797719287.6636546
+    "1934": 1797719287.6636546,
+    "2013": 1797721105.6107724
   }
 }
