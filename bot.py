@@ -333,9 +333,16 @@ BREAKING_KEYWORDS = [
     "pfdk", "ceza", "iptal", "ertelendi", "acil",
 ]
 
+# Rutin haberler hiçbir zaman SON DAKİKA rozeti almaz.
+ROUTINE_NEWS_KEYWORDS = [
+    "hazırlıklarına başladı", "hazırlıklarını sürdürdü", "hazırlıklarını tamamladı", "antrenman", "idman",
+    "çalışmalarını sürdürdü", "çalışmalara başladı", "kamp", "maçın hakemi belli oldu", "muhtemel 11",
+    "bugün karşılaşacak", "bugün karşı karşıya", "maçı ne zaman", "hangi kanalda", "saat kaçta",
+]
+
 MAJOR_BREAKING_KEYWORDS = [
     "resmi açıklama", "kap bildirimi", "imzayı attı", "şampiyon",
-    "görevden alındı", "istifa", "derbi",
+    "görevden alındı", "istifa",
 ]
 
 TURKISH_STOPWORDS = {
@@ -1507,6 +1514,7 @@ def fetch_candidate_news(posted_urls: set):
                 if age_hours > MAX_ARTICLE_AGE_HOURS or age_hours < -0.5:
                     continue
 
+                source_breaking = "son dakika" in _tr_lower(title)
                 title = clean_seo_title(title)
                 if not title:
                     continue
@@ -1517,6 +1525,7 @@ def fetch_candidate_news(posted_urls: set):
                     "lang": src.get("lang", "tr"),
                     "category": category,
                     "title": title,
+                    "source_breaking": source_breaking,
                     "summary": summary,
                     "link": link,
                     "image_url": extract_rss_image_url(entry),
@@ -1694,8 +1703,13 @@ def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
         text = f"{title} {c.get('summary', '')}".lower()
         if QUESTION_CLICKBAIT_RE.search(title) or any(kw in text for kw in SKIP_KEYWORDS):
             continue
-        has_major_kw = any(kw in text for kw in MAJOR_BREAKING_KEYWORDS)
-        has_break_kw = any(kw in text for kw in BREAKING_KEYWORDS)
+        # Son dakika niteliği BAŞLIKTAN (ve kaynağın kendi "son dakika" etiketinden) anlaşılır; özet ve
+        # yalnızca yüksek puan yetmez. Aksi halde "hazırlıklara başladı" gibi rutin haberler SON DAKİKA oluyordu.
+        title_l = _tr_lower(title)
+        if any(r in title_l for r in ROUTINE_NEWS_KEYWORDS):
+            continue
+        has_major_kw = any(kw in title_l for kw in MAJOR_BREAKING_KEYWORDS)
+        has_break_kw = c.get("source_breaking", False) or any(kw in title_l for kw in BREAKING_KEYWORDS)
         corr = c.get("corroborations", 1)
         trusted = c.get("trusted_corroborations", 0)
 
@@ -1703,12 +1717,12 @@ def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
         if corr < 2 or trusted < 1:
             continue
 
-        if has_major_kw or c["score"] >= 130:
+        if has_major_kw:
             print(f"DOĞRULANMIŞ BÜYÜK SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, True
 
-        if has_break_kw or c["score"] >= 100:
+        if has_break_kw:
             print(f"DOĞRULANMIŞ SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, False
