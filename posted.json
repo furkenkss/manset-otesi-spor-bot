@@ -34,14 +34,10 @@
     "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-memphis-grizzlies-potasina-25-sayi-43419907",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/besiktas-ve-galatasaraydan-stoper-yarisi-transferde-yer-yerinden-oynayacak",
     "https://www.aa.com.tr/tr/spor/besiktas-kulubu-divan-kurulu-toplantisi-basladi/4164474",
-    "https://www.sozcu.com.tr/trabzonspor-kocaelispor-macinin-hazirliklarina-basladi-p392026"
+    "https://www.sozcu.com.tr/trabzonspor-kocaelispor-macinin-hazirliklarina-basladi-p392026",
+    "https://www.aa.com.tr/tr/spor/uefadan-olimpik-marsilyaya-bir-turnuvadan-men-cezasi/4164614"
   ],
   "today_items": [
-    {
-      "category": "RESMİ TRANSFER",
-      "source": "Anadolu Ajansı",
-      "title": "Türk Telekom, İngiliz basketbolcu Akwasi Yeboah'ı kadrosuna kattı"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -136,6 +132,11 @@
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
       "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Anadolu Ajansı",
+      "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası"
     }
   ],
   "daily_counts": {
@@ -146,16 +147,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 6,
+      "reels": 7,
       "posts": 6,
       "stories": 6,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T16:21:15.669303+03:00",
+  "last_post_iso": "2026-12-19T17:32:48.204068+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -524,6 +525,17 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı"
+    },
+    {
+      "ts": 1797690963.1744936,
+      "kw": [
+        "cezası",
+        "marsilya",
+        "olimpik",
+        "turnuvadan",
+        "uefa"
+      ],
+      "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası"
     }
   ],
   "posted_scores": [
