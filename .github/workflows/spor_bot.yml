@@ -113,6 +113,9 @@ jobs:
           FORCE_MODE: ${{ steps.meta.outputs.mode }}
           SKIP_JITTER: ${{ steps.meta.outputs.skip_jitter }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          # Opsiyonel repo degiskenleri (Settings > Variables > Actions); bos ise kod varsayilani kullanilir
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
         run: python bot.py
 
       - name: Commit posted.json

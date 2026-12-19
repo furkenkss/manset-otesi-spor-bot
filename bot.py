@@ -51,6 +51,8 @@ from editorial_team import (
 import feedparser
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+from graph_config import GRAPH_BASE
+from gemini_client import generate_content
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -1179,13 +1181,12 @@ def build_direct_card_summary(
                 f"Başlık: {(title or '')[:180]}\n"
                 f"Metin: {cleaned[:1100]}"
             )
-            url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.1, "maxOutputTokens": 120},
             }
-            resp = requests.post(url, json=payload, headers={"x-goog-api-key": gemini_key}, timeout=8)
-            if resp.status_code == 200:
+            resp, _gm = generate_content(payload, timeout=8)
+            if resp is not None and resp.status_code == 200:
                 data = resp.json()
                 cands = data.get("candidates") or []
                 if cands:
@@ -3188,7 +3189,7 @@ def ig_check_response(resp: requests.Response, step: str):
 
 
 def wait_for_container(creation_id: str):
-    url = f"https://graph.facebook.com/v21.0/{creation_id}"
+    url = f"{GRAPH_BASE}/{creation_id}"
     for _ in range(24):
         r = requests.get(url, params={"fields": "status_code", "access_token": IG_ACCESS_TOKEN}, timeout=20)
         data = ig_check_response(r, "status_check")
@@ -3434,7 +3435,7 @@ def editor_audit_published_post(media_id: str, expected_type: str, caption: str 
     if media_id:
         try:
             r = requests.get(
-                f"https://graph.facebook.com/v21.0/{media_id}",
+                f"{GRAPH_BASE}/{media_id}",
                 params={"fields": "id,permalink,media_type,timestamp", "access_token": IG_ACCESS_TOKEN},
                 timeout=15,
             )
@@ -3491,7 +3492,7 @@ def publish_feed_post(image_url: str, caption: str):
     except Exception as _be:
         print(f"Yönetim Kurulu (Post) yedek geçiş: {_be}")
     c_resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media",
         data={"image_url": image_url, "caption": caption, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
@@ -3499,11 +3500,11 @@ def publish_feed_post(image_url: str, caption: str):
         print("Instagram 2207052 (Spor Post) — GitHub Raw ile tekrar deneniyor...")
         fb_url = upload_image_to_github_raw(POST_IMAGE)
         time.sleep(6)
-        c_resp = requests.post(f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media", data={"image_url": fb_url, "caption": caption, "access_token": IG_ACCESS_TOKEN}, timeout=30)
+        c_resp = requests.post(f"{GRAPH_BASE}/{IG_USER_ID}/media", data={"image_url": fb_url, "caption": caption, "access_token": IG_ACCESS_TOKEN}, timeout=30)
     creation_id = ig_check_response(c_resp, "post_create")["id"]
     wait_for_container(creation_id)
     p_resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media_publish",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
         data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
@@ -3532,7 +3533,7 @@ def publish_carousel_post(image_urls: list[str], caption: str):
     child_ids = []
     for url in image_urls[:10]:
         c_resp = requests.post(
-            f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
+            f"{GRAPH_BASE}/{IG_USER_ID}/media",
             data={"image_url": url, "is_carousel_item": "true", "access_token": IG_ACCESS_TOKEN},
             timeout=30,
         )
@@ -3541,7 +3542,7 @@ def publish_carousel_post(image_urls: list[str], caption: str):
         child_ids.append(cid)
 
     p_create = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media",
         data={
             "media_type": "CAROUSEL",
             "children": ",".join(child_ids),
@@ -3553,7 +3554,7 @@ def publish_carousel_post(image_urls: list[str], caption: str):
     parent_id = ig_check_response(p_create, "carousel_create")["id"]
     wait_for_container(parent_id)
     p_pub = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media_publish",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
         data={"creation_id": parent_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
@@ -3585,7 +3586,7 @@ def publish_story(image_url: str):
         time.sleep(4)
 
     c_resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media",
         data={"image_url": target_url, "media_type": "STORIES", "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
@@ -3598,7 +3599,7 @@ def publish_story(image_url: str):
             fallback_url = target_url
         time.sleep(6)
         c_resp = requests.post(
-            f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
+            f"{GRAPH_BASE}/{IG_USER_ID}/media",
             data={"image_url": fallback_url, "media_type": "STORIES", "access_token": IG_ACCESS_TOKEN},
             timeout=30,
         )
@@ -3613,7 +3614,7 @@ def publish_story(image_url: str):
     creation_id = ig_check_response(c_resp, "story_create")["id"]
     wait_for_container(creation_id)
     p_resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media_publish",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
         data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
@@ -3625,7 +3626,7 @@ def publish_story(image_url: str):
 
 def publish_reel(video_url: str, caption: str):
     c_resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media",
         data={
             "media_type": "REELS",
             "video_url": video_url,
@@ -3639,7 +3640,7 @@ def publish_reel(video_url: str, caption: str):
     creation_id = ig_check_response(c_resp, "reel_create")["id"]
     wait_for_container(creation_id)
     p_resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media_publish",
+        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
         data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
         timeout=30,
     )
@@ -3677,6 +3678,24 @@ def main():
         mode = "reel"
 
     data = load_posted()
+
+    # Instagram token süresi: günde bir kez kontrol, <=7 gün kaldıysa Telegram/Discord bildirimi.
+    try:
+        _tok_day = now_tr.strftime("%Y-%m-%d")
+        if data.get("token_check_date") != _tok_day:
+            _rem, _tmsg = check_token_expiry_warning(IG_ACCESS_TOKEN, requests_mod=requests)
+            print(_tmsg)
+            data["token_check_date"] = _tok_day
+            if _rem is not None and 0 <= _rem <= 7:
+                send_ops_notification(
+                    "Instagram token bitiyor",
+                    f"Kalan süre: {_rem} gün. IG_ACCESS_TOKEN secret'ını yenile, aksi halde paylaşımlar durur.",
+                    level="warn",
+                )
+            save_posted(data)
+    except Exception as _te:
+        print(f"Token kontrolü atlandı: {_te}")
+
     if not SKIP_JITTER and not check_safety_limits(data, mode, now_tr):
         write_step_summary("ATLANDI", f"{mode.upper()} günlük limiti doldu")
         return
