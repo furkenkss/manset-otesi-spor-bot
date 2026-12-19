@@ -186,19 +186,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797634874.3237581,
-      "kw": [
-        "bayerrn",
-        "bremen",
-        "etti",
-        "evinde",
-        "mağlup",
-        "münih",
-        "werder"
-      ],
-      "title": "Bayerrn Münih evinde Werder Bremen'i mağlup etti!"
-    },
-    {
       "ts": 1797637257.652048,
       "kw": [
         "böylesini",
@@ -517,6 +504,7 @@
   "run_slots": {
     "1907": 1797717567.1608968,
     "1934": 1797719287.6636546,
-    "2013": 1797721105.6107724
+    "2013": 1797721105.6107724,
+    "breaking-23": 1797722052.9098127
   }
 }
