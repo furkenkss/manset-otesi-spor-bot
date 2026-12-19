@@ -1179,12 +1179,12 @@ def build_direct_card_summary(
                 f"Başlık: {(title or '')[:180]}\n"
                 f"Metin: {cleaned[:1100]}"
             )
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
+            url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
             payload = {
                 "contents": [{"parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0.1, "maxOutputTokens": 120},
             }
-            resp = requests.post(url, json=payload, timeout=8)
+            resp = requests.post(url, json=payload, headers={"x-goog-api-key": gemini_key}, timeout=8)
             if resp.status_code == 200:
                 data = resp.json()
                 cands = data.get("candidates") or []

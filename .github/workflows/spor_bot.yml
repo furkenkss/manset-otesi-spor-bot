@@ -116,7 +116,9 @@ jobs:
         run: python bot.py
 
       - name: Commit posted.json
-        if: success()
+        # always(): bot Instagram'a yayinladiktan sonra hata verse bile durum kaydedilsin,
+        # aksi halde bir sonraki tur ayni haberi tekrar paylasabilir.
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -124,21 +126,47 @@ jobs:
             echo "posted.json henuz olusmadi, commit atlaniyor."
             exit 0
           fi
-          for i in 1 2 3; do
+          cp posted.json "$RUNNER_TEMP/posted.mine.json"
+          for i in 1 2 3 4 5; do
             git add posted.json
             if git diff --staged --quiet; then
               exit 0
             fi
             git commit -m "chore: update posted.json" || true
-            if git pull --rebase origin main; then
-              if git push; then
-                exit 0
-              fi
-            else
-              git rebase --abort || true
-              git pull -X ours --no-edit origin main || true
-              git push || true
+            if git pull --rebase origin main && git push; then
               exit 0
             fi
-            sleep 3
+            echo "::warning::posted.json push/rebase basarisiz (deneme $i/5), uzak surumle birlestirilip tekrar denenecek."
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - "$RUNNER_TEMP/posted.mine.json" <<'PY'
+          import json, sys
+
+          def merge(theirs, mine):
+              if isinstance(theirs, dict) and isinstance(mine, dict):
+                  out = dict(theirs)
+                  for k, v in mine.items():
+                      out[k] = merge(theirs[k], v) if k in theirs else v
+                  return out
+              if isinstance(theirs, list) and isinstance(mine, list):
+                  seen = {json.dumps(x, sort_keys=True, ensure_ascii=False) for x in theirs}
+                  extra = [x for x in mine if json.dumps(x, sort_keys=True, ensure_ascii=False) not in seen]
+                  return theirs + extra
+              if isinstance(theirs, (int, float)) and isinstance(mine, (int, float)) \
+                      and not isinstance(theirs, bool) and not isinstance(mine, bool):
+                  return max(theirs, mine)
+              return mine
+
+          mine = json.load(open(sys.argv[1], encoding="utf-8"))
+          try:
+              theirs = json.load(open("posted.json", encoding="utf-8"))
+          except Exception:
+              theirs = {}
+          merged = merge(theirs, mine)
+          json.dump(merged, open("posted.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          PY
+            sleep $((i * 3))
           done
+          echo "::error::posted.json 5 denemede de GitHub'a gonderilemedi. Tekrar paylasim riski var."
+          exit 1
