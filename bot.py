@@ -57,6 +57,7 @@ from graph_config import GRAPH_BASE
 import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
+import account_guard
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -3695,17 +3696,22 @@ def upload_to_imgbb(image_path: Path) -> str:
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
         body = resp.text or ""
-        is_rate_limit = (
+        # Hesap düzeyi engel (368 / 2207051 spam şüphesi / 2207042 günlük kota) her HTTP kodunda yakalanır
+        block_kind = account_guard.classify_error(body)
+        is_rate_limit = block_kind == "account" or (
             resp.status_code in (403, 429)
             and any(k in body for k in ("2207051", "Application request limit reached", '"code":4', '"code":17', '"code":32', '"code":613'))
         )
         print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
         if is_rate_limit:
             print("::warning::Meta geçici istek/eylem sınırı (rate-limit). Kırmızı hata maili yerine bu tur güvenli şekilde atlanıyor.")
+            # Engel sürerken her turda yeniden denemek incelemeyi ağırlaştırır: hesabı soğumaya al
+            _cool_h = account_guard.record_block(block_kind or "app", step)
             try:
                 send_ops_notification(
                     "Instagram Rate Limit / Eylem Kısıtı",
-                    f"Adım: {step} | HTTP {resp.status_code} | Bu tur güvenli olarak atlandı.",
+                    f"Adım: {step} | HTTP {resp.status_code} | Bu tur güvenli olarak atlandı. "
+                    f"Hesap koruma: {_cool_h:g} saat paylaşım yapılmayacak.",
                     level="warn",
                 )
             except Exception:
@@ -3725,17 +3731,37 @@ def ig_check_response(resp: requests.Response, step: str):
     if "error" in payload:
         err = payload["error"]
         print(f"Instagram API Hatası [{step}]: {err}")
-        if str(err.get("code", "")) in ("4", "17", "32", "613") or str(err.get("error_subcode", "")) == "2207051":
+        _bk = account_guard.classify_error("", str(err.get("code", "")), str(err.get("error_subcode", "")))
+        if _bk:
             print("::warning::Meta geçici rate-limit tespit edildi; bu tur güvenli şekilde atlanıyor.")
+            _cool_h = account_guard.record_block(_bk, step)
+            try:
+                send_ops_notification("Instagram Rate Limit / Eylem Kısıtı",
+                                      f"Adım: {step} | Hesap koruma: {_cool_h:g} saat paylaşım yapılmayacak.", level="warn")
+            except Exception:
+                pass
             sys.exit(0)
         sys.exit(1)
     return payload
 
 
 
-def _post_media_publish(creation_id: str, max_attempts: int = 6):
+def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "feed"):
     """media_publish çağrısı. Konteyner FINISHED görünse de Instagram bazen 'Media ID is not available'
-    (code 9007 / subcode 2207027) döner; bu geçici durumda artan bekleme ile yeniden dener."""
+    (code 9007 / subcode 2207027) döner; bu geçici durumda artan bekleme ile yeniden dener.
+    kind: feed | story (hesap koruma yayın günlüğü için)."""
+    if not DRY_RUN:
+        account_guard.pace_before_publish()
+    resp = _post_media_publish_raw(creation_id, max_attempts)
+    try:
+        if resp is not None and resp.status_code < 400 and resp.json().get("id"):
+            account_guard.record_publish(kind)
+    except Exception:
+        pass
+    return resp
+
+
+def _post_media_publish_raw(creation_id: str, max_attempts: int):
     resp = None
     for attempt in range(1, max_attempts + 1):
         resp = requests.post(
@@ -4193,7 +4219,7 @@ def publish_story(image_url: str):
             return False
     creation_id = ig_check_response(c_resp, "story_create")["id"]
     wait_for_container(creation_id)
-    p_resp = _post_media_publish(creation_id)
+    p_resp = _post_media_publish(creation_id, kind="story")
     pub_id = ig_check_response(p_resp, "story_publish").get("id", "")
     print("Spor Story başarıyla yayınlandı.")
     editor_audit_published_post(pub_id, "STORIES")
@@ -4289,11 +4315,34 @@ def claim_run_slot(data: dict, mode: str) -> bool:
     return True
 
 
-def run_original_mode(data: dict, now_tr: datetime) -> None:
+# Hesap koruma: yığılmayı önlemek için bir turun en çok bekleyebileceği süre (workflow timeout'una göre)
+GUARD_MAX_WAIT_SEC = 4 * 60
+
+
+def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
+    """Zamanlanmış turda bot/spam incelemesine karşı kontrol (account_guard.py). (devam_et, en_az_bekleme_sn)."""
+    if SKIP_JITTER:  # elle çalıştırma / deneme modu: kullanıcı bilerek tetikledi
+        return True, 0
+    quota = account_guard.fetch_meta_quota(GRAPH_BASE, IG_USER_ID, IG_ACCESS_TOKEN, requests)
+    if quota:
+        print(f"Meta yayın kotası (son 24 saat): {quota[0]}/{quota[1]}")
+    ok, wait, why = account_guard.check_turn(mode, now_tr, quota)
+    if ok and wait > GUARD_MAX_WAIT_SEC:
+        ok, why = False, why + f" (en çok {GUARD_MAX_WAIT_SEC // 60} dk beklenebilir)"
+    if not ok:
+        print(f"Hesap koruma: tur atlanıyor. {why}")
+        write_step_summary("HESAP KORUMA - ATLANDI", why)
+        return False, 0
+    if wait:
+        print(f"Hesap koruma: {why}")
+    return True, wait
+
+
+def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None:
     """Telifsiz özgün bilgi carousel'ı (original_content.py + content_bank/). Günde en çok 2 (sabah/akşam)."""
     from original_content import run_original_carousel
     if not SKIP_JITTER:
-        delay = random.randint(60, 240)
+        delay = max(random.randint(60, 240), guard_wait)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
     ok, msg = run_original_carousel(
@@ -4332,6 +4381,7 @@ def main():
         mode = "reel"
 
     data = load_posted()
+    account_guard.bind(data, POSTED_FILE)
     _report_before = data.get("daily_report_sent")
     maybe_send_daily_report(data, now_tr)
     if data.get("daily_report_sent") != _report_before:
@@ -4354,21 +4404,31 @@ def main():
     except Exception as _te:
         print(f"Token kontrolü atlandı: {_te}")
 
+    # Hesap koruma (soğuma, gece sessiz saatleri, Meta kotası, yığılma). Slot kilidinden önce: yığılma yüzünden
+    # atlanan slotu, aynı slotun geç gelen kopyası (cron-job.org / GitHub) daha sonra doldurabilir.
+    guard_ok, guard_wait = account_guard_gate(mode, now_tr)
+    if not guard_ok:
+        return
+
     # Zamanlı tur kilidi: aynı slot hem cron-job.org hem GitHub cron'u ile tetiklenirse ikinci tur hiçbir şey yapmaz
     if not claim_run_slot(data, mode):
         write_step_summary("ATLANDI", f"{RUN_SLOT} slotu zaten çalıştı")
         return
 
     if mode == "original":
-        run_original_mode(data, now_tr)
+        run_original_mode(data, now_tr, guard_wait)
         return
 
     if not SKIP_JITTER and not check_safety_limits(data, mode, now_tr):
         write_step_summary("ATLANDI", f"{mode.upper()} günlük limiti doldu")
         return
 
+    if guard_wait and mode == "breaking":
+        print(f"Hesap koruma: son dakika yayını {guard_wait} sn erteleniyor...")
+        time.sleep(guard_wait)
+
     if not SKIP_JITTER and mode != "breaking":
-        delay = random.randint(45, 150)
+        delay = max(random.randint(45, 150), guard_wait)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
 

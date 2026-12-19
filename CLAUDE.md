@@ -20,6 +20,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `board_upgrades.py`, `growth_engine_v2.py`, `growth_and_ops.py`, `ops_plus.py`, `media_hd.py` | Büyüme, operasyon, bildirim, HD görsel modülleri |
 | `original_content.py` + `content_bank/` | Telifsiz özgün bilgi carousel'ları: kendi yazdığımız evergreen kartlar (JSON), Pillow ile 6 slayt (kapak, 4 bilgi, takip et kapanışı), Story duyurusu. `mode=original`, günde en çok 2 (sabah/akşam slot kilidi) |
 | `cronjob_sync.py` + `cronjob_sync.yml` | cron-job.org köprüsü: workflow'daki her cron slotu için cron-job.org'da `workflow_dispatch` işi kurar (GitHub cron gecikmesine karşı). Elle çalışır: plan/sync/refresh/remove |
+| `account_guard.py` | Hesap koruma (bot/spam incelemesine karşı): yayın günlüğü, akış gönderileri arası en az 10 dk, saatte en çok 3 akış / 6 toplam yayın (gerekirse turu birkaç dk erteler, sığmazsa atlar), 02:30–07:00 TSİ gece sessizliği, Meta `content_publishing_limit` kotasının %85'inde durma, Meta engeli (368 / 2207051 / 2207042) sonrası 3 → 12 → 24 saat soğuma (uygulama limiti 4/17/32/613: 1 saat). Durum `posted.json` > `account_guard`. Elle çalıştırma ve deneme modu muaf |
 | `dry_run.py` | `DRY_RUN=1` deneme modu: Instagram/ImgBB/Telegram/Discord sahte, çıktılar `dryrun_out/` → `media` dalı |
 | `sports_cards.py` | NBA gece sonuçları, tam Süper Lig puan durumu ve maç sonu kartı tasarımları (ağ çağrısı yok) |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |

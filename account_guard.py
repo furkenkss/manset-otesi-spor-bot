@@ -1,0 +1,209 @@
+"""Hesap koruma: Instagram'ın otomasyon/spam incelemesine düşmemek için yayın temposunu dengeler.
+
+Normal günde paylaşım sayısını kısmaz; yalnızca "bot gibi" görünen davranışları engeller:
+  1. Kısa sürede üst üste paylaşım (aynı saat içinde yığılma) -> yayın birkaç dakika ertelenir.
+  2. Gece sessiz saatleri (GitHub cron'u saatlerce gecikip gece 03:00'te paylaşım yaptırabiliyor).
+  3. Meta'nın 24 saatlik yayın kotası (100 gönderi, kayan pencere) dolmaya yakınsa tur atlanır.
+  4. Meta "eylem engeli / spam şüphesi / limit" hatası verdiyse hesap SOĞUMAYA alınır:
+     engel sürerken her turda yeniden denemek (incelemeyi ağırlaştıran asıl davranış) yerine
+     bir süre hiç paylaşım yapılmaz. Tekrarlarsa süre uzar (3 → 12 → 24 saat).
+
+Durum posted.json içinde "account_guard" anahtarında tutulur (commit adımı zaten bu dosyayı kaydeder).
+Bu modül iki repoda da aynıdır.
+"""
+from __future__ import annotations
+
+import json
+import random
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+TR_TZ = timezone(timedelta(hours=3))
+STATE_KEY = "account_guard"
+
+# --- Ayarlar (normal günde tempoyu kısmayacak şekilde seçildi) ---
+MIN_FEED_GAP_MIN = 10          # iki akış gönderisi (Reels/Post/Carousel) arasında en az dakika
+MAX_FEED_PER_HOUR = 3          # kayan 60 dakikada en çok akış gönderisi
+MAX_TOTAL_PER_HOUR = 6         # kayan 60 dakikada en çok yayın (Story dahil)
+DAILY_SOFT_CAP = 60            # kendi sayacımız: 24 saatte en çok API yayını (Meta sınırı 100)
+META_QUOTA_STOP_RATIO = 0.85   # Meta kotasının %85'i dolduysa tur atlanır
+QUIET_START = (2, 30)          # TSİ gece sessiz saatleri başlangıcı
+QUIET_END = (7, 0)             # TSİ gece sessiz saatleri bitişi
+SAME_RUN_GAP_SEC = (20, 45)    # aynı turda iki yayın arası (Post + Story ayna) rastgele bekleme
+APP_LIMIT_COOLDOWN_H = 1       # uygulama düzeyi istek limiti (code 4/17/32/613)
+BLOCK_COOLDOWN_STEPS_H = (3, 12, 24)  # hesap düzeyi eylem engeli; 24 saatte tekrarlarsa uzar
+
+# Hesap düzeyinde engel/şüphe anlamına gelen Meta hata işaretleri
+ACCOUNT_BLOCK_CODES = ("368",)
+ACCOUNT_BLOCK_SUBCODES = ("2207051", "2207042")
+APP_LIMIT_CODES = ("4", "17", "32", "613")
+_CODE_RE = re.compile(r'"code"\s*:\s*(\d+)')
+_SUBCODE_RE = re.compile(r'"error_subcode"\s*:\s*(\d+)')
+
+_bound: dict = {"data": None, "path": None}
+_last_publish_mono: float = 0.0
+
+
+def bind(data: dict, posted_path) -> None:
+    """main() posted.json'u yükleyince çağrılır; durum bu sözlükte tutulur ve dosyaya da işlenir."""
+    _bound["data"] = data
+    _bound["path"] = Path(posted_path) if posted_path else None
+
+
+def _state() -> dict:
+    data = _bound["data"]
+    if data is None:
+        data = _bound["data"] = {}
+    st = data.setdefault(STATE_KEY, {})
+    st.setdefault("log", [])
+    st.setdefault("blocks", [])
+    return st
+
+
+def _persist() -> None:
+    """Yalnızca account_guard anahtarını diske yazar (bellekteki yarım kalmış diğer değişiklikleri kaydetmez).
+    Böylece yayın sonrası veya engel anında sys.exit olsa bile durum commit adımına ulaşır."""
+    path = _bound["path"]
+    if not path:
+        return
+    try:
+        disk = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        disk[STATE_KEY] = _state()
+        path.write_text(json.dumps(disk, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as e:
+        print(f"Hesap koruma durumu yazılamadı: {e}")
+
+
+def _prune(st: dict, now: float) -> None:
+    st["log"] = [e for e in st["log"] if now - float(e[0]) < 48 * 3600][-200:]
+    st["blocks"] = [b for b in st["blocks"] if now - float(b) < 24 * 3600]
+
+
+def _fmt_tr(ts: float) -> str:
+    return datetime.fromtimestamp(ts, TR_TZ).strftime("%d.%m %H:%M")
+
+
+def in_quiet_hours(now_tr: datetime) -> bool:
+    hm = (now_tr.hour, now_tr.minute)
+    return QUIET_START <= hm < QUIET_END
+
+
+def record_publish(kind: str = "feed", now: float | None = None) -> None:
+    """Başarılı her media_publish sonrası çağrılır (kind: feed | story)."""
+    global _last_publish_mono
+    now = time.time() if now is None else now
+    _last_publish_mono = time.monotonic()
+    st = _state()
+    st["log"].append([round(now, 1), "story" if kind == "story" else "feed"])
+    _prune(st, now)
+    _persist()
+
+
+def pace_before_publish(sleep_fn=None) -> None:
+    """Aynı turda arka arkaya iki yayın (ör. Post + Story ayna) aynı saniyede gitmesin."""
+    if not _last_publish_mono:
+        return
+    since = time.monotonic() - _last_publish_mono
+    lo, hi = SAME_RUN_GAP_SEC
+    if since < lo:
+        wait = random.randint(lo, hi) - int(since)
+        if wait > 0:
+            print(f"Hesap koruma: aynı turdaki iki yayın arasında {wait} sn bekleniyor.")
+            (sleep_fn or time.sleep)(wait)
+
+
+def classify_error(body: str, code: str = "", subcode: str = "") -> str:
+    """'account' (hesap düzeyi engel/spam şüphesi/kota), 'app' (uygulama istek limiti) veya ''."""
+    body = body or ""
+    codes = {str(code)} | set(_CODE_RE.findall(body))
+    subcodes = {str(subcode)} | set(_SUBCODE_RE.findall(body))
+    if codes & set(ACCOUNT_BLOCK_CODES) or subcodes & set(ACCOUNT_BLOCK_SUBCODES) or any(s in body for s in ACCOUNT_BLOCK_SUBCODES):
+        return "account"
+    if codes & set(APP_LIMIT_CODES) or "Application request limit reached" in body:
+        return "app"
+    return ""
+
+
+def record_block(kind: str, step: str = "", now: float | None = None) -> float:
+    """Meta engeli/limiti sonrası soğuma başlatır. Döndürdüğü değer soğuma süresi (saat)."""
+    now = time.time() if now is None else now
+    st = _state()
+    _prune(st, now)
+    if kind == "account":
+        st["blocks"].append(round(now, 1))
+        n = len(st["blocks"])
+        hours = BLOCK_COOLDOWN_STEPS_H[min(n, len(BLOCK_COOLDOWN_STEPS_H)) - 1]
+    else:
+        hours = APP_LIMIT_COOLDOWN_H
+    until = now + hours * 3600
+    if until > float(st.get("cooldown_until", 0) or 0):
+        st["cooldown_until"] = round(until, 1)
+        st["cooldown_reason"] = f"{step} ({'hesap engeli' if kind == 'account' else 'istek limiti'})"
+        st.pop("cooldown_notified", None)
+    _persist()
+    return hours
+
+
+def fetch_meta_quota(graph_base: str, ig_user_id: str, token: str, requests_mod) -> tuple[int, int] | None:
+    """Meta'nın resmi yayın kotası: (son 24 saatte kullanılan, toplam). Hata olursa None (tur engellenmez)."""
+    try:
+        r = requests_mod.get(
+            f"{graph_base}/{ig_user_id}/content_publishing_limit",
+            params={"fields": "quota_usage,config", "access_token": token},
+            timeout=15,
+        )
+        if getattr(r, "status_code", 0) != 200:
+            return None
+        rows = (r.json() or {}).get("data") or []
+        if not rows:
+            return None
+        usage = int(rows[0].get("quota_usage", 0) or 0)
+        total = int(((rows[0].get("config") or {}).get("quota_total")) or 100)
+        return usage, total
+    except Exception:
+        return None
+
+
+def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int, int] | None = None) -> tuple[bool, int, str]:
+    """Zamanlanmış tur başında çağrılır.
+    Döner: (devam_et, en_az_bekleme_sn, açıklama). devam_et False ise tur güvenle atlanır."""
+    now_tr = now_tr or datetime.now(TR_TZ)
+    now = now_tr.timestamp()
+    st = _state()
+    _prune(st, now)
+
+    until = float(st.get("cooldown_until", 0) or 0)
+    if until > now:
+        return False, 0, f"Hesap soğumada ({st.get('cooldown_reason', 'Meta engeli')}); {_fmt_tr(until)} TSİ'ye kadar paylaşım yok"
+
+    if in_quiet_hours(now_tr):
+        return False, 0, f"Gece sessiz saatleri ({QUIET_START[0]:02d}:{QUIET_START[1]:02d}-{QUIET_END[0]:02d}:{QUIET_END[1]:02d} TSİ)"
+
+    day_count = sum(1 for e in st["log"] if now - float(e[0]) < 86400)
+    if day_count >= DAILY_SOFT_CAP:
+        return False, 0, f"Son 24 saatte {day_count} yayın yapıldı (koruma sınırı {DAILY_SOFT_CAP})"
+
+    if meta_quota:
+        usage, total = meta_quota
+        if total and usage >= int(total * META_QUOTA_STOP_RATIO):
+            return False, 0, f"Meta yayın kotası dolmak üzere ({usage}/{total}, son 24 saat)"
+
+    kind = "story" if mode == "story" else "feed"
+    hour = sorted(float(e[0]) for e in st["log"] if now - float(e[0]) < 3600)
+    feed_hour = sorted(float(e[0]) for e in st["log"] if e[1] == "feed" and now - float(e[0]) < 3600)
+    waits = [0.0]
+    if len(hour) >= MAX_TOTAL_PER_HOUR:
+        waits.append(hour[-MAX_TOTAL_PER_HOUR] + 3600 - now)
+    if kind == "feed":
+        if feed_hour:
+            waits.append(feed_hour[-1] + MIN_FEED_GAP_MIN * 60 - now)
+        if len(feed_hour) >= MAX_FEED_PER_HOUR:
+            waits.append(feed_hour[-MAX_FEED_PER_HOUR] + 3600 - now)
+    wait = max(waits)
+    if wait <= 0:
+        return True, 0, ""
+    wait = int(wait) + random.randint(15, 60)
+    return True, wait, f"Son 60 dakikada {len(hour)} yayın ({len(feed_hour)} akış); yığılmamak için {wait // 60} dk {wait % 60} sn ertelenmeli"
+
