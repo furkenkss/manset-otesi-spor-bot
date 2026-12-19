@@ -43,14 +43,10 @@
     "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-caykur-rizesporu-agirlayacak/4164411",
     "https://www.hurriyet.com.tr/sporarena/manchester-city-2-1-hull-city-premier-lig-43420218",
     "https://www.sozcu.com.tr/galatasaray-taraftarindan-alanyaspor-lu-futbolcuya-buyuk-destek-oyundan-cikarken-alkis-tufani-koptu-p392047",
-    "https://www.fotospor.com.tr/avrupadan-futbol/manchester-unitedda-pochettino-para-tek-cikis-yolu-degil-719634"
+    "https://www.fotospor.com.tr/avrupadan-futbol/manchester-unitedda-pochettino-para-tek-cikis-yolu-degil-719634",
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/ugurcan-cakir-3-bolgede-daha-keskin-olmaliydik"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "‘Emre hocanın yerinde olsam’! Nihat Kahveci’den Fenerbahçeli yıldıza sert eleştiri: ‘Böylesini daha önce görmedim’"
-    },
     {
       "category": "FUTBOL",
       "source": "Sabah Spor",
@@ -145,6 +141,11 @@
       "category": "FUTBOL",
       "source": "Fotospor",
       "title": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\""
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!"
     }
   ],
   "daily_counts": {
@@ -155,16 +156,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 11,
+      "reels": 12,
       "posts": 8,
       "stories": 10,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T20:56:50.643166+03:00",
+  "last_post_iso": "2026-12-19T22:04:36.094114+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Fotospor",
-  "last_category": "FUTBOL",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -175,32 +176,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797618501.9368563,
-      "kw": [
-        "basketbol",
-        "galatasaray",
-        "ligi",
-        "süper",
-        "technic",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor 80-78 Galatasaray MCT Technic | Basketbol Süper Ligi"
-    },
-    {
-      "ts": 1797619899.1527045,
-      "kw": [
-        "amed",
-        "canli",
-        "faaliyetler",
-        "göztepe",
-        "hafta",
-        "sportif",
-        "süper",
-        "trendyol"
-      ],
-      "title": "Amed Sportif Faaliyetler-Göztepe CANLI MAÇ | Trendyol Süper Lig 16. hafta"
-    },
     {
       "ts": 1797622957.7211647,
       "kw": [
@@ -512,6 +487,18 @@
         "çıkış"
       ],
       "title": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\""
+    },
+    {
+      "ts": 1797707277.5957782,
+      "kw": [
+        "bölgede",
+        "daha",
+        "keskin",
+        "olmalıydık",
+        "uğurcan",
+        "çakır"
+      ],
+      "title": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!"
     }
   ],
   "posted_scores": [
