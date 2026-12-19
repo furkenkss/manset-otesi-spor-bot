@@ -159,7 +159,7 @@
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T20:16:18.285320+03:00",
+  "last_post_iso": "2026-12-19T20:20:01.577822+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
   "last_source": "Hürriyet Spor",
   "last_category": "AVRUPA",
@@ -491,6 +491,16 @@
     },
     {
       "ts": 1797700771.7548444,
+      "kw": [
+        "city",
+        "hull",
+        "manchester",
+        "premier"
+      ],
+      "title": "Manchester City 2-1 Hull City (Premier Lig)"
+    },
+    {
+      "ts": 1797700874.0465248,
       "kw": [
         "city",
         "hull",
