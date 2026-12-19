@@ -6,3 +6,12 @@ __pycache__/
 latest_post.jpg
 latest_story.jpg
 latest_reel.mp4
+
+# Deneme modu ve ara çıktılar
+dryrun_out/
+dryrun_publish/
+carousel_*.jpg
+nba_*.jpg
+top5_*.jpg
+*_ff.png
+reel_check_frame.png

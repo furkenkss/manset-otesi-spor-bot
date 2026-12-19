@@ -51,12 +51,18 @@ on:
           - post
           - story
           - breaking
+      dry_run:
+        description: 'Deneme modu: her şeyi üret ama Instagram''a GÖNDERME'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
-  group: manset-otesi-spor-bot
+  # Deneme çalıştırması (dry_run) gerçek bekleyen çalıştırmayı iptal etmesin diye ayrı grupta
+  group: ${{ inputs.dry_run && format('spor-dry-{0}', github.run_id) || 'manset-otesi-spor-bot' }}
   cancel-in-progress: false
 
 jobs:
@@ -117,12 +123,22 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
           MEDIA_BLOCKLIST_SOURCES: ${{ vars.MEDIA_BLOCKLIST_SOURCES }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: python bot.py
+
+      - name: Deneme çıktılarını media dalına koy
+        if: always() && inputs.dry_run == true
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python -c "import os, dry_run; [print(u) for u in dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'])]"
 
       - name: Commit posted.json
         # always(): bot Instagram'a yayinladiktan sonra hata verse bile durum kaydedilsin,
-        # aksi halde bir sonraki tur ayni haberi tekrar paylasabilir.
-        if: always()
+        # aksi halde bir sonraki tur ayni haberi tekrar paylasabilir. Deneme modunda (dry_run) hiçbir şey kaydedilmez.
+        if: always() && inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
