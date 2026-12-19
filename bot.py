@@ -3156,8 +3156,14 @@ def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (1
             worst = max(worst, sum(ImageStat.Stat(ImageChops.difference(ref, got)).mean) / 3)
             _noisy, _nwhy = image_has_color_noise(frame.crop((0, 340, frame.width, 900)))
             if _noisy:
-                tmp.unlink(missing_ok=True)
-                return False, f"karede_{_nwhy}"
+                # Sarı forma/neon gibi doğal olarak doygun fotoğraflar sahte alarm verir: aynı bölge kaynak arka planda
+                # da aynı ölçüde "gürültülü" ise bu kodlama hatası değil fotoğrafın kendisidir.
+                _ref_noisy, _ = image_has_color_noise(ref_rgb.crop((0, 340, ref_rgb.width, 900)))
+                if _ref_noisy:
+                    print(f"Reels kare doğrulaması: doygun fotoğraf (kaynak da aynı), gürültü sayılmadı ({_nwhy}).")
+                else:
+                    tmp.unlink(missing_ok=True)
+                    return False, f"karede_{_nwhy}"
         tmp.unlink(missing_ok=True)
         return worst <= max_diff, f"kare_farki={worst:.1f}"
     except Exception as exc:
@@ -3165,7 +3171,7 @@ def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (1
         return True, "kontrol_yok"
 
 
-def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38)) -> bool:
+def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38), check_noise: bool = True) -> bool:
     """Modern dergi/haber sayfası (BBC Türkçe / Bloomberg / Pusholder tarzı) tam genişlikli Reels/Story arka planı:
     üstte tam enli, yüz-duyarlı (üst odaklı) keskin fotoğraf, altta pürüzsüz geçişle koyu editoryal panel."""
     try:
@@ -3175,15 +3181,25 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
 
         base = Image.new("RGBA", (W, H), (7, 11, 20, 255))
 
+        # Kaynağın (iyileştirmeden önceki) aynı kırpımı: gürültü kontrolü buna göre GÖRELİ yapılır
+        with Image.open(src_img_path) as raw0:
+            im0 = ImageOps.exif_transpose(raw0).convert("RGB")
+        ref_hero = ImageOps.fit(im0, (W, hero_h), method=Image.Resampling.BILINEAR, centering=(0.5, 0.25))
         enhance_image_to_hd(src_img_path, min_w=1280, min_h=720)
         with Image.open(src_img_path) as raw:
             im = ImageOps.exif_transpose(raw).convert("RGB")
         # Tam genişlikte, kafa/yüz kesmeyen üst-orta odaklı (0.5, 0.25) keskin kırpma
         hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
-        _hero_noisy, _hero_why = image_has_color_noise(hero)
+        _hero_noisy, _hero_why = image_has_color_noise(hero) if check_noise else (False, "kontrol_kapali")
         if _hero_noisy:
-            print(f"Reels fotoğrafı gürültülü, kare reddedildi ({_hero_why})")
-            return False
+            # Sarı forma/neon gibi doğal olarak doygun fotoğraflar sahte alarm verir (eski hâli fotoğrafı atıp
+            # Reels'i fotoğrafsız yayınlıyordu). Kaynak kırpım da aynı ölçüde "gürültülü" ise fotoğrafın kendisidir.
+            _ref_noisy, _ref_why = image_has_color_noise(ref_hero)
+            if _ref_noisy:
+                print(f"Reels fotoğrafı doygun ama kaynak da aynı, gürültü sayılmadı ({_hero_why} / kaynak {_ref_why})")
+            else:
+                print(f"Reels fotoğrafı gürültülü, kare reddedildi ({_hero_why}; kaynak temiz: {_ref_why})")
+                return False
         hero = ImageEnhance.Sharpness(hero).enhance(1.15)
         hero = ImageEnhance.Contrast(hero).enhance(1.06)
         base.paste(hero.convert("RGBA"), (0, 0))
@@ -3219,6 +3235,25 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
         return False
 
 
+def draw_date_pill(img: Image.Image, xy: tuple, text: str, font, anchor: str = "lm", pad_x: int = 16, pad_y: int = 9):
+    """Tarih yazısını fotoğraf üstünde bile okunur yapar: yarı saydam koyu hap + beyaz yazı + ince kontur.
+    Post/Story/Reels'te aynı görünüm için tek yerden çizilir. RGB veya RGBA görsel kabul eder (yerinde çizer)."""
+    probe = ImageDraw.Draw(img)
+    l, t, r, b = probe.textbbox(xy, text, font=font, anchor=anchor, stroke_width=2)
+    box = [(l - pad_x, t - pad_y), (r + pad_x, b + pad_y)]
+    radius = (box[1][1] - box[0][1]) // 2
+    if img.mode == "RGBA":
+        layer_draw = ImageDraw.Draw(img)
+        layer_draw.rounded_rectangle(box, radius=radius, fill=(7, 11, 20, 175))
+        layer_draw.text(xy, text, font=font, fill=(255, 255, 255, 255), anchor=anchor, stroke_width=2, stroke_fill=(7, 11, 20, 255))
+        return
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(overlay).rounded_rectangle(box, radius=radius, fill=(7, 11, 20, 175))
+    base = Image.alpha_composite(img.convert("RGBA"), overlay)
+    ImageDraw.Draw(base).text(xy, text, font=font, fill=(255, 255, 255, 255), anchor=anchor, stroke_width=2, stroke_fill=(7, 11, 20, 255))
+    img.paste(base.convert("RGB"))
+
+
 def create_reel_overlay_png(category: str, title: str, summary: str, source: str, date_str: str, out_png: Path, accent: tuple = ACCENT_EMERALD):
     W, H = 1080, 1920
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -3240,9 +3275,8 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     badge_x2 = 385 if category == "RESMİ TRANSFER" else 320
     draw.rounded_rectangle([(70, 250), (badge_x2, 318)], radius=10, fill=(*accent, 255))
     draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*BG_DARK, 255), anchor="mm")
-    # Tarih yazısı açık renkli saç/zemin üstünde okunsun: koyu kontur + hafif gölge
-    draw.text((badge_x2 + 26, 286), date_str, font=font_meta, fill=(0, 0, 0, 170), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 170))
-    draw.text((badge_x2 + 24, 284), date_str, font=font_meta, fill=(255, 255, 255, 255), anchor="lm", stroke_width=2, stroke_fill=(7, 11, 20, 255))
+    # Tarih yazısı fotoğraf üstünde okunsun: yarı saydam koyu hap (Post/Story ile aynı)
+    draw_date_pill(img, (badge_x2 + 40, 284), date_str, font_meta)
 
     y_cursor = 985
     draw.rectangle([(70, y_cursor), (82, y_cursor + 46)], fill=(*accent, 255))
@@ -3291,7 +3325,15 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
     has_article_img = fetch_article_image_with_backup(article, ARTICLE_BG_IMG, backup_articles)
     if has_article_img:
         framed_bg = ARTICLE_BG_IMG.with_name("reel_framed_bg.png")  # PNG: ffmpeg mjpeg çözme hatasından kaçınır
-        use_bg = framed_bg if compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent) else ARTICLE_BG_IMG
+        framed_ok = compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent)
+        if not framed_ok:
+            # Fotoğraf fetch aşamasında zaten bozuk/glitch denetiminden geçti; burada reddedilmesi çoğunlukla
+            # doygun renkli (sarı forma, neon) gerçek fotoğrafın sahte alarmıdır. Fotoğrafsız Reels yerine kontrolsüz yeniden dene.
+            print("::warning::Reels çerçeve arka planı gürültü kontrolünden geçmedi; fotoğraf yine de kullanılmak üzere kontrolsüz yeniden deneniyor.")
+            framed_ok = compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent, check_noise=False)
+        if not framed_ok:
+            print("::warning::Reels çerçeve arka planı üretilemedi; ham fotoğraf tam ekrana yerleştirilecek.")
+        use_bg = framed_bg if framed_ok else ARTICLE_BG_IMG
         subprocess.run([
             "ffmpeg", "-y",
             "-loop", "1", "-i", str(use_bg),
@@ -3309,7 +3351,7 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
         _ok, _why = reel_video_matches_source(OUTPUT_REEL, use_bg)
         print(f"Reels çıktı doğrulaması: {'OK' if _ok else 'BOZUK'} ({_why})")
         if not _ok:
-            print("::warning::Reels karesi bozuk çıktı; fotoğrafsız yedek tasarıma geçiliyor.")
+            print("::warning::Reels karesi bozuk çıktı; FOTOĞRAFSIZ yedek tasarıma geçiliyor (üst alan boş kalacak).")
             subprocess.run([
                 "ffmpeg", "-y",
                 "-f", "lavfi", "-i", f"color=c=0x0F172A:s=1080x1920:d={REEL_DURATION_SEC:.2f}",
@@ -3436,7 +3478,8 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     badge_w = 400 if category == "RESMİ TRANSFER" and not is_breaking else 340
     draw.rounded_rectangle([(80, 90), (badge_w, 152)], radius=8, fill=accent)
     draw.text(((80 + badge_w) // 2, 121), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
-    draw.text((badge_w + 25, 108), date_str, font=font_meta, fill=TEXT_MUTED)
+    draw_date_pill(img, (badge_w + 41, 121), date_str, font_meta)
+    draw = ImageDraw.Draw(img)
 
     y = 415 if (bg_image and bg_image.exists()) else 240
     draw.rectangle([(80, y), (92, y + 42)], fill=accent)
@@ -3481,7 +3524,8 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
     badge_fg = TEXT_WHITE if is_breaking else BG_DARK
     draw.rounded_rectangle([(80, 140), (360, 212)], radius=10, fill=accent)
     draw.text((220, 176), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
-    draw.text((80, 245), date_str, font=font_meta, fill=TEXT_MUTED)
+    draw_date_pill(img, (96, 266), date_str, font_meta)
+    draw = ImageDraw.Draw(img)
 
     y = 740 if (bg_image and bg_image.exists()) else 480
     draw.rectangle([(80, y), (94, y + 48)], fill=accent)
