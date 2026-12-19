@@ -1301,10 +1301,12 @@ def pick_verified_article(candidates: list, last_source: str, last_category: str
     for rt in (recent_topics or []):
         if rt.get("ts", 0) >= cutoff_ts and rt.get("kw"):
             posted_kws.append(set(rt["kw"]))
+    recent_titles_24h = [str(it.get("title", "")) for it in (today_items or []) if isinstance(it, dict)]
     remaining = [
         c for c in candidates
         if not any(len(c.get("kw", set()) & pk) >= 2 for pk in posted_kws if pk)
-    ] or list(candidates)
+        and not is_same_topic_within_24h(c.get("title", ""), recent_titles_24h)[0]
+    ]
     while remaining:
         chosen = pick_next_article(remaining, last_source, last_category)
         remaining.remove(chosen)
@@ -2222,6 +2224,10 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
             resp = requests.get(img_url, timeout=12, headers={"User-Agent": "Mozilla/5.0"})
             if resp.status_code == 200 and len(resp.content) > 20_000:
                 out_img.write_bytes(resp.content)
+                _is_glitch, _g_reason = detect_image_corruption_or_glitch(out_img)
+                if _is_glitch:
+                    print(f'Bozuk/glitch görsel reddedildi ({_g_reason}): {img_url[:80]}')
+                    continue
                 with Image.open(out_img) as im:
                     w, h = im.size
                     if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
