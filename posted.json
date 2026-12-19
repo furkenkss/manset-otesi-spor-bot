@@ -32,14 +32,10 @@
     "https://www.cnnturk.com/spor/basketbol/galatasarayda-isil-alben-donemi-sona-erdi-ayriligin-perde-arkasini-acikladi-3509255",
     "https://www.aspor.com.tr/besiktas/2026/12/19/besiktasin-borcu-aciklandi",
     "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-memphis-grizzlies-potasina-25-sayi-43419907",
-    "https://www.aspor.com.tr/galatasaray/2026/12/19/besiktas-ve-galatasaraydan-stoper-yarisi-transferde-yer-yerinden-oynayacak"
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/besiktas-ve-galatasaraydan-stoper-yarisi-transferde-yer-yerinden-oynayacak",
+    "https://www.aa.com.tr/tr/spor/besiktas-kulubu-divan-kurulu-toplantisi-basladi/4164474"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Anadolu Ajansı",
-      "title": "Yusuf Dikeç ve Buğra Selimzade, Avrupa Şampiyonlar Ligi'nde bronz madalya kazandı"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -134,6 +130,11 @@
       "category": "TRANSFER",
       "source": "A Spor",
       "title": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Beşiktaş Kulübü divan kurulu toplantısı başladı"
     }
   ],
   "daily_counts": {
@@ -145,15 +146,15 @@
     },
     "2026-12-19": {
       "reels": 6,
-      "posts": 5,
+      "posts": 6,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T16:04:36.906220+03:00",
+  "last_post_iso": "2026-12-19T16:21:15.669303+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -497,6 +498,18 @@
         "yerinden"
       ],
       "title": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak"
+    },
+    {
+      "ts": 1797686659.7802715,
+      "kw": [
+        "başladı",
+        "beşiktaş",
+        "divan",
+        "kulübü",
+        "kurulu",
+        "toplantısı"
+      ],
+      "title": "Beşiktaş Kulübü divan kurulu toplantısı başladı"
     }
   ],
   "posted_scores": [
