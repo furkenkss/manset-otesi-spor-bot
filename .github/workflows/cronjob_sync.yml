@@ -1,0 +1,42 @@
+name: cron-job.org Zamanlayıcı Senkronu
+
+# Yalnızca elle çalışır. cron-job.org'da bu reponun her zamanlı slotu için bir iş oluşturur;
+# iş, slot saatinde bot workflow'unu workflow_dispatch ile tam zamanında tetikler.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'plan = sadece listele, sync = eksikleri oluştur, refresh = token yenilendi (hepsini güncelle), remove = hepsini sil'
+        required: true
+        default: 'plan'
+        type: choice
+        options:
+          - plan
+          - sync
+          - refresh
+          - remove
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cronjob-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - name: Senkronla
+        env:
+          CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+          CRONJOB_GH_TOKEN: ${{ secrets.CRONJOB_GH_TOKEN }}
+          CRONJOB_WORKFLOW_FILE: spor_bot.yml
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python cronjob_sync.py "${{ inputs.action }}"
