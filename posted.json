@@ -31,14 +31,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaraya-osimhen-mujdesi-almanyadaki-doktoru-konustu",
     "https://www.cnnturk.com/spor/basketbol/galatasarayda-isil-alben-donemi-sona-erdi-ayriligin-perde-arkasini-acikladi-3509255",
     "https://www.aspor.com.tr/besiktas/2026/12/19/besiktasin-borcu-aciklandi",
-    "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-memphis-grizzlies-potasina-25-sayi-43419907"
+    "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-memphis-grizzlies-potasina-25-sayi-43419907",
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/besiktas-ve-galatasaraydan-stoper-yarisi-transferde-yer-yerinden-oynayacak"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Fenerbahçe'de Nelson Semedo, Kasımpaşa maçı kadrosundan çıkarıldı!"
-    },
     {
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
@@ -133,6 +129,11 @@
       "category": "MİLLİ TAKIM",
       "source": "Hürriyet Spor",
       "title": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak"
     }
   ],
   "daily_counts": {
@@ -143,16 +144,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 5,
+      "reels": 6,
       "posts": 5,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T15:39:28.973379+03:00",
+  "last_post_iso": "2026-12-19T16:04:36.906220+03:00",
   "last_breaking_iso": "",
-  "last_source": "Hürriyet Spor",
-  "last_category": "MİLLİ TAKIM",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -161,18 +162,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797598964.9250488,
-      "kw": [
-        "başkan",
-        "brahim",
-        "hastaneye",
-        "kaldırıldı",
-        "vekili",
-        "özbay"
-      ],
-      "title": "TFF Başkan Vekili İbrahim Özbay hastaneye kaldırıldı"
-    },
     {
       "ts": 1797606339.4639897,
       "kw": [
@@ -495,6 +484,19 @@
         "şengün"
       ],
       "title": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!"
+    },
+    {
+      "ts": 1797685715.242674,
+      "kw": [
+        "beşiktaş",
+        "galatasaray",
+        "oynayacak",
+        "stoper",
+        "transferde",
+        "yarışı",
+        "yerinden"
+      ],
+      "title": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak"
     }
   ],
   "posted_scores": [
