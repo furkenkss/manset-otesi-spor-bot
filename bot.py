@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 # --- Modüler Mimari: HD Görsel & Editör Ekibi Ayrı Dosyalarda ---
 from ai_editor_agent import (
+    run_management_board_review, run_post_publish_team,
     gemini_vision_review,
     pick_grid_rhythm_accent, get_match_dual_accent,
     balance_headline_lines, apply_subtle_vignette,
@@ -3160,6 +3161,25 @@ def editor_audit_published_post(media_id: str, expected_type: str, caption: str 
 
 
 def publish_feed_post(image_url: str, caption: str):
+    # --- 7 AJANLI YÖNETİM KURULU (YAYIN ÖNCESİ: DENİZ, KEREM, ECE, KAAN) ---
+    try:
+        _title_hint = (caption or "").splitlines()[0][:120]
+        _board = run_management_board_review(
+            image_path=POST_IMAGE if POST_IMAGE.exists() else "",
+            title=_title_hint,
+            caption=caption,
+            page_handle="@mansetotesispor",
+        )
+        print("Yönetim Kurulu (Post):", " | ".join(_board.get("log", [])))
+        if not _board.get("approved", True):
+            _why = ", ".join(_board.get("issues", [])) or _board.get("rejected_by", "RED")
+            print(f"::warning::Post Yönetim Kurulu tarafından durduruldu: {_why}")
+            send_ops_notification("Manşet Ötesi Spor • Post Durduruldu", f"Başlık: {_title_hint}\nSebep: {_why}", level="warn")
+            return
+        if _board.get("caption"):
+            caption = _board["caption"]
+    except Exception as _be:
+        print(f"Yönetim Kurulu (Post) yedek geçiş: {_be}")
     c_resp = requests.post(
         f"https://graph.facebook.com/v21.0/{IG_USER_ID}/media",
         data={"image_url": image_url, "caption": caption, "access_token": IG_ACCESS_TOKEN},
@@ -3179,6 +3199,19 @@ def publish_feed_post(image_url: str, caption: str):
     )
     pub_id = ig_check_response(p_resp, "post_publish").get("id", "")
     print("Spor gönderisi başarıyla yayınlandı.")
+    try:
+        _pp = run_post_publish_team(
+            media_id=pub_id, access_token=IG_ACCESS_TOKEN,
+            image_path=POST_IMAGE if POST_IMAGE.exists() else "",
+            title=(caption or "").splitlines()[0][:120], caption=caption,
+            bot_label="Manşet Ötesi Spor",
+            hide_spam_fn=hide_spam_comments_via_api,
+            first_comment_fn=post_first_summary_comment,
+            notify_fn=send_ops_notification,
+        )
+        print("Yayın Sonrası Ekip (Mert/Selin/Barış):", _pp.get("mert", {}).get("ok"), "kritik=", len(_pp.get("critical_issues", [])))
+    except Exception as _ppe:
+        print(f"Yayın sonrası ekip uyarısı: {_ppe}")
     editor_audit_published_post(pub_id, "IMAGE", caption)
 
 
@@ -3220,6 +3253,21 @@ def publish_carousel_post(image_urls: list[str], caption: str):
 
 
 def publish_story(image_url: str):
+    # --- 7 AJANLI YÖNETİM KURULU (STORY: DENİZ, KEREM, ECE, KAAN) ---
+    try:
+        _sboard = run_management_board_review(
+            image_path=STORY_IMAGE if STORY_IMAGE.exists() else "",
+            title="Story Paylaşımı",
+            page_handle="@mansetotesispor",
+        )
+        print("Yönetim Kurulu (Story):", " | ".join(_sboard.get("log", [])))
+        if not _sboard.get("approved", True):
+            _swhy = ", ".join(_sboard.get("issues", [])) or _sboard.get("rejected_by", "RED")
+            print(f"::warning::Story Yönetim Kurulu tarafından durduruldu: {_swhy}")
+            send_ops_notification("Manşet Ötesi Spor • Story Durduruldu", f"Sebep: {_swhy}", level="warn")
+            return
+    except Exception as _sbe:
+        print(f"Yönetim Kurulu (Story) yedek geçiş: {_sbe}")
     target_url = image_url
     if not _ensure_public_image_ok(target_url, wait_sec=3) and STORY_IMAGE.exists() and GITHUB_REPOSITORY:
         print("ImgBB URL dogrulamasi basarisiz, GitHub Raw URL deneniyor...")
