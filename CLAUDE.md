@@ -50,7 +50,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 ## Secret'lar ve değişkenler
 Secret: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `GEMINI_API_KEY`, `IMGBB_API_KEY`, `PIXABAY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DISCORD_WEBHOOK_URL` (spor workflow'unda kullanılanlar için `spor_bot.yml`'e bak).
 Opsiyonel repo değişkenleri (Settings > Secrets and variables > Actions > Variables; boşsa kod varsayılanı):
-- `GEMINI_MODEL`: virgüllü model listesi, başa eklenir (varsayılan zincir `gemini-2.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.8-flash`)
+- `GEMINI_MODEL`: virgüllü model listesi, başa eklenir (varsayılan zincir `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3.8-flash`; `gemini-2.5-flash` Aralık 2026 itibarıyla 404 veriyor)
 - `GRAPH_API_VERSION`: varsayılan `v25.0` (v21.0 21 Ocak 2027'de kapanıyor)
 - `MEDIA_BLOCKLIST_SOURCES`: virgüllü kaynak adları; bu yayıncıların fotoğraf/videosu kullanılmaz (itiraz gelirse)
 Secret değerlerini sohbete/loga yazma.

@@ -13,7 +13,7 @@ except Exception:  # pragma: no cover
     _requests = None
 
 # İlk sıradaki bugün çalışan model; diğerleri yalnızca ilki hata verirse denenir.
-DEFAULT_MODELS = ("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash")
+DEFAULT_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash")
 _ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 _DEAD_MODELS: set = set()
 

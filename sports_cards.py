@@ -206,83 +206,251 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
 
 def build_match_result_card(home: str, away: str, home_score, away_score, league: str, date_str: str,
                             out_path: Path, goals: list[dict] | None = None, stats: list[tuple] | None = None,
-                            accent: tuple = SUPERLIG_RED) -> Path:
+                            accent: tuple = SUPERLIG_RED, story: bool = False) -> Path:
     """Maç sonu kartı: büyük skor, iki tarafa ayrılmış gol dakikaları, istatistik çubukları.
-    goals: [{minute, player, side: 'home'|'away', tag}]  stats: [(etiket, ev_değer, dep_değer)]"""
-    img = Image.new("RGB", (W, H), BG_TOP)
+    goals: [{minute, player, side: 'home'|'away', tag}]  stats: [(etiket, ev_değer, dep_değer)]
+    story=True: 1080x1920 Story. İçerik (goller + istatistik) boş alanı dolduracak şekilde büyütülür ve dikey ortalanır;
+    Instagram arayüzü için üst/alt ~190 px güvenli bırakılır."""
+    Hh = 1920 if story else H
+    img = Image.new("RGB", (W, Hh), BG_TOP)
     d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / H
+    for y in range(Hh):
+        t = y / Hh
         d.line([(0, y), (W, y)], fill=tuple(int(BG_TOP[i] * (1 - t) + BG_BOTTOM[i] * t) for i in range(3)))
     d.rectangle([(0, 0), (W, 10)], fill=accent)
+    hy = 200 if story else 52  # rozet üst kenarı
     fb = _font(28, True)
     badge = "MAÇ SONUCU"
     bw = int(d.textlength(badge, font=fb)) + 64
-    d.rounded_rectangle([(64, 52), (64 + bw, 108)], radius=28, fill=accent)
-    d.text((64 + bw // 2, 80), badge, font=fb, fill=WHITE, anchor="mm")
-    d.text((64 + bw + 22, 80), date_str, font=_font(25), fill=MUTED, anchor="lm")
-    d.text((W // 2, 168), league, font=_font(30, True), fill=accent, anchor="mm")
+    d.rounded_rectangle([(64, hy), (64 + bw, hy + 56)], radius=28, fill=accent)
+    d.text((64 + bw // 2, hy + 28), badge, font=fb, fill=WHITE, anchor="mm")
+    d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
+    d.text((W // 2, hy + 116), league, font=_font(34 if story else 30, True), fill=accent, anchor="mm")
 
     # Skor bloğu
-    top = 210
-    d.rounded_rectangle([(64, top), (W - 64, top + 300)], radius=28, fill=CARD)
+    top = hy + 160
+    blk = 420 if story else 300
+    d.rounded_rectangle([(64, top), (W - 64, top + blk)], radius=28, fill=CARD)
     try:
         hs, as_ = int(home_score), int(away_score)
     except (TypeError, ValueError):
         hs, as_ = 0, 0
-    sf = _font(150, True)
-    d.text((W // 2 - 40, top + 150), str(hs), font=sf, fill=WHITE if hs >= as_ else MUTED, anchor="rm")
-    d.text((W // 2, top + 145), "-", font=_font(110, True), fill=DIM, anchor="mm")
-    d.text((W // 2 + 40, top + 150), str(as_), font=sf, fill=WHITE if as_ >= hs else MUTED, anchor="lm")
-    hn, hf = _fit(d, home, 36, 270)
-    an, af = _fit(d, away, 36, 270)
-    d.text((96, top + 70), hn, font=hf, fill=WHITE, anchor="lm")
-    d.text((96, top + 112), "EV SAHİBİ", font=_font(18, True), fill=DIM, anchor="lm")
-    d.text((W - 96, top + 70), an, font=af, fill=WHITE, anchor="rm")
-    d.text((W - 96, top + 112), "DEPLASMAN", font=_font(18, True), fill=DIM, anchor="rm")
+    sz = 210 if story else 150
+    sf = _font(sz, True)
+    cy = top + (blk // 2 - 20 if story else 150)
+    d.text((W // 2 - 50, cy), str(hs), font=sf, fill=WHITE if hs >= as_ else MUTED, anchor="rm")
+    d.text((W // 2, cy - 5), "-", font=_font(sz - 40, True), fill=DIM, anchor="mm")
+    d.text((W // 2 + 50, cy), str(as_), font=sf, fill=WHITE if as_ >= hs else MUTED, anchor="lm")
+    name_w = 250 if story else 270
+    hn, hf = _fit(d, home, 36, name_w)
+    an, af = _fit(d, away, 36, name_w)
+    ny = top + (60 if story else 70)
+    d.text((90, ny), hn, font=hf, fill=WHITE, anchor="lm")
+    d.text((90, ny + 42), "EV SAHİBİ", font=_font(18, True), fill=DIM, anchor="lm")
+    d.text((W - 90, ny), an, font=af, fill=WHITE, anchor="rm")
+    d.text((W - 90, ny + 42), "DEPLASMAN", font=_font(18, True), fill=DIM, anchor="rm")
     result = "BERABERE" if hs == as_ else (f"{home.upper()} KAZANDI" if hs > as_ else f"{away.upper()} KAZANDI")
-    rt, rf = _fit(d, result, 24, W - 260)
-    d.text((W // 2, top + 262), rt, font=rf, fill=GOLD, anchor="mm")
+    rt, rf = _fit(d, result, 28 if story else 24, W - 260)
+    d.text((W // 2, top + blk - (40 if story else 38)), rt, font=rf, fill=GOLD, anchor="mm")
 
-    y = top + 340
-    goals = goals or []
-    if goals:
-        d.text((64, y), "GOLLER", font=_font(22, True), fill=DIM)
+    # --- Alt içerik: goller + istatistikler (story'de büyütülür ve boşlukta ortalanır)
+    goals = [g for g in (goals or []) if g.get("player")]
+    stats = [s for s in (stats or []) if s and s[1] not in ("", "-") and s[2] not in ("", "-")][:5]
+    k = (1.75 if not stats else 1.3) if story else 1.0  # istatistik yoksa goller büyür, boşluk kalmaz
+    max_g = 6 if story else 5
+    hg_all = [g for g in goals if g.get("side") == "home"]
+    ag_all = [g for g in goals if g.get("side") == "away"]
+    hg, ag = hg_all[:max_g], ag_all[:max_g]
+    g_rows = max(len(hg), len(ag))
+    g_row_h = int(46 * k)
+    g_h = (40 + g_rows * g_row_h + (30 if (len(hg_all) > max_g or len(ag_all) > max_g) else 0) + 30) if g_rows else 0
+    st_row_h = int(74 * (1.25 if story else 1.0))
+    st_h = (44 + len(stats) * st_row_h) if stats else 0
+    area_top = top + blk + (50 if story else 40)
+    area_bot = Hh - (230 if story else 190)
+    content_h = g_h + st_h
+    y = area_top
+    if story and content_h and content_h < area_bot - area_top:
+        y = area_top + (area_bot - area_top - content_h) // 2
+    if goals and g_rows:
+        if story and not stats:
+            d.rounded_rectangle([(64, y - 30), (W - 64, y + g_h - 10)], radius=28, fill=CARD)
+            y += 10
+        d.text((64 + (26 if story and not stats else 0), y), "GOLLER", font=_font(24 if story else 22, True), fill=DIM)
         y += 40
-        hg = [g for g in goals if g.get("side") == "home"][:5]
-        ag = [g for g in goals if g.get("side") == "away"][:5]
-        gf = _font(28, True)
-        for i in range(max(len(hg), len(ag))):
+        gs = int(28 * k)
+        pad_x = 26 if story and not stats else 0
+        for i in range(g_rows):
             if i < len(hg):
                 g = hg[i]
-                txt, f = _fit(d, f"{g.get('minute', '')} {g.get('player', '')}{g.get('tag', '')}", 28, 440)
-                d.text((64, y + i * 46), txt, font=f, fill=WHITE)
+                txt, f = _fit(d, f"{g.get('minute', '')} {g.get('player', '')}{(' ' + str(g.get('tag', '')).strip()) if g.get('tag') else ''}", gs, 440 - pad_x)
+                d.text((64 + pad_x, y + i * g_row_h), txt, font=f, fill=WHITE)
             if i < len(ag):
                 g = ag[i]
-                txt, f = _fit(d, f"{g.get('player', '')}{g.get('tag', '')} {g.get('minute', '')}", 28, 440)
-                d.text((W - 64, y + i * 46), txt, font=f, fill=WHITE, anchor="ra")
-        y += max(len(hg), len(ag)) * 46 + 30
-
-    stats = [s for s in (stats or []) if s and s[1] not in ("", "-") and s[2] not in ("", "-")][:5]
-    if stats and y < H - 260:
-        d.text((64, y), "İSTATİSTİKLER", font=_font(22, True), fill=DIM)
+                txt, f = _fit(d, f"{g.get('player', '')}{(' ' + str(g.get('tag', '')).strip()) if g.get('tag') else ''} {g.get('minute', '')}", gs, 440 - pad_x)
+                d.text((W - 64 - pad_x, y + i * g_row_h), txt, font=f, fill=WHITE, anchor="ra")
+        y += g_rows * g_row_h
+        extra_h, extra_a = len(hg_all) - len(hg), len(ag_all) - len(ag)
+        if extra_h > 0:
+            d.text((64, y + 4), f"+{extra_h} gol daha", font=_font(22), fill=MUTED)
+        if extra_a > 0:
+            d.text((W - 64, y + 4), f"+{extra_a} gol daha", font=_font(22), fill=MUTED, anchor="ra")
+        y += 60 if (extra_h > 0 or extra_a > 0) else 30
+    if stats:
+        d.text((64, y), "İSTATİSTİKLER", font=_font(24 if story else 22, True), fill=DIM)
         y += 44
         for label, hv, av in stats:
-            if y > H - 200:
+            if y > area_bot + 20:
                 break
             try:
                 hnum = float(str(hv).strip("%")); anum = float(str(av).strip("%"))
             except ValueError:
                 hnum = anum = 1.0
             tot = (hnum + anum) or 1.0
-            d.text((64, y), str(hv), font=_font(26, True), fill=WHITE)
-            d.text((W // 2, y), label, font=_font(22, True), fill=MUTED, anchor="ma")
-            d.text((W - 64, y), str(av), font=_font(26, True), fill=WHITE, anchor="ra")
-            bar_y = y + 40
-            d.rounded_rectangle([(64, bar_y), (W - 64, bar_y + 10)], radius=5, fill=LINE)
+            d.text((64, y), str(hv), font=_font(30 if story else 26, True), fill=WHITE)
+            d.text((W // 2, y), label, font=_font(24 if story else 22, True), fill=MUTED, anchor="ma")
+            d.text((W - 64, y), str(av), font=_font(30 if story else 26, True), fill=WHITE, anchor="ra")
+            bar_y = y + (46 if story else 40)
+            d.rounded_rectangle([(64, bar_y), (W - 64, bar_y + 12)], radius=6, fill=LINE)
             split = 64 + int((W - 128) * hnum / tot)
-            d.rounded_rectangle([(64, bar_y), (max(70, split), bar_y + 10)], radius=5, fill=accent)
-            y += 74
-    _footer(d, accent, "Veri: ESPN")
+            d.rounded_rectangle([(64, bar_y), (max(70, split), bar_y + 12)], radius=6, fill=accent)
+            y += st_row_h
+    if story and not goals and not stats:
+        # Veri yoksa boşluk kalmasın: alanın ortasında tek, sakin bir kapanış bloğu
+        cy2 = (area_top + area_bot) // 2
+        d.rounded_rectangle([(64, cy2 - 90), (W - 64, cy2 + 90)], radius=28, fill=CARD)
+        d.text((W // 2, cy2), "MAÇ SONA ERDİ", font=_font(52, True), fill=WHITE, anchor="mm")
+    fy = Hh - (230 if story else 0)
+    base = Hh if not story else fy + 118
+    d.line([(64, base - 112), (W - 64, base - 112)], fill=LINE, width=2)
+    d.rounded_rectangle([(64, base - 86), (114, base - 36)], radius=10, fill=accent)
+    d.text((89, base - 61), "MÖ", font=_font(22, True), fill=WHITE, anchor="mm")
+    d.text((130, base - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
+    d.text((W - 64, base - 61), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
+
+
+def _merge_scorers(goals: list[dict], side: str) -> str:
+    """Aynı oyuncunun dakikalarını birleştirir: "Icardi 23', 67' (pen.) • Mertens 81'"."""
+    order: list[str] = []
+    mins: dict[str, list[str]] = {}
+    for g in goals or []:
+        if g.get("side") != side or not g.get("player"):
+            continue
+        name = str(g["player"]) + (" (k.k.)" if "k.k" in str(g.get("tag", "")) else "")
+        m = str(g.get("minute", "")).strip()
+        pen = " (pen.)" if "pen" in str(g.get("tag", "")) else ""
+        if name not in mins:
+            mins[name] = []
+            order.append(name)
+        if m:
+            mins[name].append(m + pen)
+        elif pen:
+            mins[name].append(pen.strip())
+    parts = []
+    for n in order:
+        parts.append(f"{n} {', '.join(mins[n])}".strip())
+    return " • ".join(parts)
+
+
+def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int) -> list[str]:
+    """Kelime/ayraç sınırlarından satırlara böler; sığmazsa son satırı '…' ile kapatır (asla taşmaz)."""
+    if not text:
+        return []
+    tokens = text.split(" • ")
+    lines: list[str] = []
+    cur = ""
+    for i, tk in enumerate(tokens):
+        piece = tk + (" •" if i < len(tokens) - 1 else "")
+        trial = (cur + " " + piece).strip() if cur else piece
+        if d.textlength(trial, font=font) <= max_w:
+            cur = trial
+        else:
+            if cur:
+                lines.append(cur)
+            cur = piece
+            if d.textlength(cur, font=font) > max_w:
+                while len(cur) > 1 and d.textlength(cur + " …", font=font) > max_w:
+                    cur = cur[:-1]
+                cur = cur.rstrip() + " …"
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        last = lines[-1].rstrip(" •")
+        while last and d.textlength(last + " …", font=font) > max_w:
+            last = last[:-1]
+        lines[-1] = last.rstrip() + " …"
+    return lines
+
+
+def build_league_results_cards(league: str, matches: list[dict], date_str: str, out_prefix: str,
+                               accent: tuple = SUPERLIG_RED, src_note: str = "Veri: ESPN") -> list[Path]:
+    """Bir ligin biten maçları: skor satırı + altında gol atanlar ve dakikalar. Gerekirse birden çok slayta bölünür.
+    matches: [{home, away, home_score, away_score, goals: [{minute, player, side, tag}]}]
+    Tüm içerik 1080x1350 güvenli alanda (üst başlık ile alt imza arası) kalır. Dönen: üretilen dosya yolları."""
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    f_sc = _font(22)
+    col_w = 440
+    blocks = []
+    for m in matches:
+        hl = _wrap_px(probe, _merge_scorers(m.get("goals"), "home"), f_sc, col_w, 3)
+        al = _wrap_px(probe, _merge_scorers(m.get("goals"), "away"), f_sc, col_w, 3)
+        n = max(len(hl), len(al))
+        h = 84 + (n * 29 + 12 if n else 0) + 12
+        blocks.append((m, hl, al, h))
+    y_start, y_end = 286 + 12, H - 130
+    cap = y_end - y_start
+    n_pages = 1
+    total = sum(b[3] for b in blocks)
+    while True:
+        # Slayt sayısını sığana kadar artır; sonra blokları slaytlara dengeli dağıt (6 + 3 yerine 5 + 4 gibi)
+        pages = [[]]
+        used = 0
+        target = min(cap, total / n_pages + 40)
+        ok = True
+        for b in blocks:
+            if pages[-1] and used + b[3] > target:
+                pages.append([])
+                used = 0
+            pages[-1].append(b)
+            used += b[3]
+        if len(pages) <= n_pages and all(sum(x[3] for x in p) <= cap for p in pages):
+            break
+        n_pages += 1
+        if n_pages > len(blocks):
+            break
+    paths: list[Path] = []
+    for pi, page_blocks in enumerate(pages):
+        page = f"{pi + 1}/{len(pages)}" if len(pages) > 1 else ""
+        img, d, y = _base(accent, "MAÇ SONUÇLARI", date_str, league, "Günün Tamamlanan Karşılaşmaları" + (f"  •  {page}" if page else ""))
+        y += 12
+        used_h = sum(b[3] for b in page_blocks)
+        pad = max(0, min(110, (cap - used_h) // max(1, len(page_blocks))))  # az maçta satırlar nefes alsın
+        for i, (m, hl, al, h) in enumerate(page_blocks):
+            h += pad
+            d.rounded_rectangle([(64, y), (W - 64, y + h - 12)], radius=18, fill=CARD if i % 2 == 0 else CARD_ALT)
+            try:
+                hs, as_ = int(m.get("home_score") or 0), int(m.get("away_score") or 0)
+            except (TypeError, ValueError):
+                hs = as_ = 0
+            cy = y + 40 + pad // 2
+            hn, hf = _fit(d, str(m.get("home", "")), 30, 360)
+            an, af = _fit(d, str(m.get("away", "")), 30, 360)
+            d.text((90, cy), hn, font=hf, fill=WHITE if hs >= as_ else MUTED, anchor="lm")
+            d.text((W - 90, cy), an, font=af, fill=WHITE if as_ >= hs else MUTED, anchor="rm")
+            sf = _font(46, True)
+            d.text((W // 2 - 26, cy), str(hs), font=sf, fill=WHITE if hs >= as_ else MUTED, anchor="rm")
+            d.text((W // 2, cy - 2), "-", font=_font(38, True), fill=DIM, anchor="mm")
+            d.text((W // 2 + 26, cy), str(as_), font=sf, fill=WHITE if as_ >= hs else MUTED, anchor="lm")
+            for j, line in enumerate(hl):
+                d.text((90, y + 84 + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="la")
+            for j, line in enumerate(al):
+                d.text((W - 90, y + 84 + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="ra")
+            y += h
+        _footer(d, accent, src_note)
+        p = Path(f"{out_prefix}_{pi}.jpg")
+        img.save(p, format="JPEG", quality=93)
+        paths.append(p)
+    return paths
