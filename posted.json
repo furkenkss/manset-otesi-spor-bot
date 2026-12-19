@@ -41,14 +41,10 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/19/trabzonspordan-5-golluk-galibiyet",
     "https://ajansspor.com/haber/cimsa-cbk-mersin-botas-mac-sonucu-86-75-741207",
     "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-caykur-rizesporu-agirlayacak/4164411",
-    "https://www.hurriyet.com.tr/sporarena/manchester-city-2-1-hull-city-premier-lig-43420218"
+    "https://www.hurriyet.com.tr/sporarena/manchester-city-2-1-hull-city-premier-lig-43420218",
+    "https://www.sozcu.com.tr/galatasaray-taraftarindan-alanyaspor-lu-futbolcuya-buyuk-destek-oyundan-cikarken-alkis-tufani-koptu-p392047"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Sözcü Spor",
-      "title": "Beşiktaş Fuzul, Belgrad'da dağıldı! EuroLeague'de 40 sayılık yenilgi"
-    },
     {
       "category": "AVRUPA",
       "source": "A Spor",
@@ -143,6 +139,11 @@
       "category": "AVRUPA",
       "source": "Hürriyet Spor",
       "title": "Manchester City 2-1 Hull City (Premier Lig)"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu"
     }
   ],
   "daily_counts": {
@@ -155,14 +156,14 @@
     "2026-12-19": {
       "reels": 10,
       "posts": 7,
-      "stories": 8,
+      "stories": 9,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-19T20:20:01.577822+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Hürriyet Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -508,6 +509,23 @@
         "premier"
       ],
       "title": "Manchester City 2-1 Hull City (Premier Lig)"
+    },
+    {
+      "ts": 1797701930.538173,
+      "kw": [
+        "alanyaspor",
+        "alkış",
+        "büyük",
+        "destek",
+        "futbolcuya",
+        "galatasaray",
+        "koptu",
+        "oyundan",
+        "taraftarından",
+        "tufanı",
+        "çıkarken"
+      ],
+      "title": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu"
     }
   ],
   "posted_scores": [
