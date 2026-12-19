@@ -159,7 +159,7 @@
     "2026-12-19": {
       "reels": 12,
       "posts": 8,
-      "stories": 11,
+      "stories": 12,
       "breaking": 1
     }
   },
@@ -177,21 +177,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797622957.7211647,
-      "kw": [
-        "bunu",
-        "eleştirdi",
-        "fenerbahçeli",
-        "gerekiyor",
-        "herkesin",
-        "kendine",
-        "sorması",
-        "takımı",
-        "yıldız"
-      ],
-      "title": "Fenerbahçeli yıldız takımı eleştirdi! 'Herkesin bunu kendine sorması gerekiyor'"
-    },
     {
       "ts": 1797628537.6807761,
       "kw": [
@@ -521,5 +506,8 @@
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
     "2026-12-19|tur.1|Galatasaray|Alanyaspor"
   ],
-  "token_check_date": "2026-12-19"
+  "token_check_date": "2026-12-19",
+  "daily_summary_posted_dates": [
+    "2026-12-19"
+  ]
 }
