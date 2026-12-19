@@ -42,14 +42,10 @@
     "https://ajansspor.com/haber/cimsa-cbk-mersin-botas-mac-sonucu-86-75-741207",
     "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-caykur-rizesporu-agirlayacak/4164411",
     "https://www.hurriyet.com.tr/sporarena/manchester-city-2-1-hull-city-premier-lig-43420218",
-    "https://www.sozcu.com.tr/galatasaray-taraftarindan-alanyaspor-lu-futbolcuya-buyuk-destek-oyundan-cikarken-alkis-tufani-koptu-p392047"
+    "https://www.sozcu.com.tr/galatasaray-taraftarindan-alanyaspor-lu-futbolcuya-buyuk-destek-oyundan-cikarken-alkis-tufani-koptu-p392047",
+    "https://www.fotospor.com.tr/avrupadan-futbol/manchester-unitedda-pochettino-para-tek-cikis-yolu-degil-719634"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Bayerrn Münih evinde Werder Bremen'i mağlup etti!"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -144,6 +140,11 @@
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
       "title": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "Fotospor",
+      "title": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\""
     }
   ],
   "daily_counts": {
@@ -154,16 +155,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 9,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T20:20:01.577822+03:00",
+  "last_post_iso": "2026-12-19T20:56:50.643166+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -174,20 +175,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797616456.5913484,
-      "kw": [
-        "akwasi",
-        "basketbolcu",
-        "kadrosuna",
-        "kattı",
-        "ngiliz",
-        "telekom",
-        "türk",
-        "yeboah"
-      ],
-      "title": "Türk Telekom, İngiliz basketbolcu Akwasi Yeboah'ı kadrosuna kattı"
-    },
     {
       "ts": 1797617320.8830488,
       "kw": [
@@ -526,6 +513,19 @@
         "çıkarken"
       ],
       "title": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu"
+    },
+    {
+      "ts": 1797703226.4432182,
+      "kw": [
+        "değil",
+        "manchester",
+        "para",
+        "pochettino",
+        "united",
+        "yolu",
+        "çıkış"
+      ],
+      "title": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\""
     }
   ],
   "posted_scores": [
