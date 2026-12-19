@@ -103,37 +103,77 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
 
 
 
-# Renk gürültüsü (mavi/camgöbeği/magenta "dijital kar") eşikleri. Gerçek bozuk Reels karesi: renk_sicrama≈93, guclu_kenar≈0.18;
-# sağlam (saç dokusu dahil) kare: renk_sicrama≈31, guclu_kenar≈0.045.
+# Renk gürültüsü (mavi/yeşil/mor "dijital kar") eşikleri. Ölçümler yalnızca Pillow ile yapılır (Actions'ta numpy yok).
+# Gerçek bozuk Reels kareleri: doymuş-parlak piksel oranı 0.27-0.43; sağlam kareler 0.04-0.16.
+NOISE_SATURATED_LIMIT = 0.25
 NOISE_COLORJUMP_LIMIT = 70.0
 NOISE_STRONG_EDGE_LIMIT = 0.14
 
 
 def image_noise_metrics(im) -> dict:
-    """PIL görselinin yüksek frekanslı renk gürültüsü ölçümleri (480px genişliğe indirip hesaplar)."""
-    import numpy as np
-    from PIL import Image
+    """Yalnızca Pillow: 480px genişlikte renk sıçraması, güçlü kenar oranı ve doymuş-parlak piksel oranı."""
+    from PIL import Image, ImageChops, ImageStat
     rgb = im.convert("RGB")
     w = 480
-    h = max(1, int(rgb.height * w / max(rgb.width, 1)))
-    a = np.asarray(rgb.resize((w, h), Image.Resampling.LANCZOS)).astype(np.float32)
-    g = a.mean(axis=2)
-    dx = np.abs(np.diff(g, axis=1))
-    return {
-        "renk_sicrama": float(np.abs(np.diff(a, axis=1)).sum(axis=2).mean()),
-        "guclu_kenar": float((dx > 60).mean()),
-    }
+    h = max(2, int(rgb.height * w / max(rgb.width, 1)))
+    a = rgb.resize((w, h), Image.Resampling.BOX)
+    dx = ImageChops.difference(a.crop((0, 0, w - 1, h)), a.crop((1, 0, w, h)))
+    colorjump = sum(ImageStat.Stat(dx).mean)
+    strong = ImageStat.Stat(dx.convert("L").point(lambda v: 255 if v > 60 else 0)).mean[0] / 255.0
+    hsv = a.convert("HSV")
+    sat = hsv.getchannel("S").point(lambda v: 255 if v > 200 else 0)
+    val = hsv.getchannel("V").point(lambda v: 255 if v > 150 else 0)
+    saturated = ImageStat.Stat(ImageChops.multiply(sat, val)).mean[0] / 255.0
+    return {"renk_sicrama": float(colorjump), "guclu_kenar": float(strong), "doymus": float(saturated)}
 
 
 def image_has_color_noise(im) -> tuple[bool, str]:
-    """Dijital kar/blok gürültüsü varsa (True, neden). Her iki eşik birlikte aşılırsa bozuk sayılır."""
+    """Dijital kar/blok gürültüsü varsa (True, neden)."""
     try:
         m = image_noise_metrics(im)
     except Exception as exc:
+        print(f"Gürültü ölçümü yapılamadı: {exc}")
         return False, f"olcum_hatasi:{str(exc)[:40]}"
+    if m["doymus"] > NOISE_SATURATED_LIMIT:
+        return True, f"renk_gurultusu(doymus={m['doymus']:.2f})"
     if m["renk_sicrama"] > NOISE_COLORJUMP_LIMIT and m["guclu_kenar"] > NOISE_STRONG_EDGE_LIMIT:
         return True, f"renk_gurultusu(sicrama={m['renk_sicrama']:.0f},kenar={m['guclu_kenar']:.2f})"
     return False, "OK"
+
+
+def crosscheck_decoders(img_path: Path | str, label: str = "") -> bool:
+    """Kaynak görseli Pillow ve ffmpeg ile ayrı çözer, tanı bilgisini loga yazar. İki çözüm çok farklıysa
+    (çözücü hatası) görseli ffmpeg'in temiz çıktısıyla JPEG olarak değiştirir ve True döner."""
+    import subprocess
+    from PIL import Image, ImageChops, ImageStat
+    p = Path(img_path)
+    try:
+        raw = p.read_bytes()
+        with Image.open(p) as im0:
+            info = f"fmt={im0.format} boyut={im0.size} mod={im0.mode} progressive={im0.info.get('progressive')} bayt={len(raw)} bas={raw[:4].hex()}"
+            try:
+                from PIL import JpegImagePlugin
+                info += f" ornekleme={JpegImagePlugin.get_sampling(im0)}"
+            except Exception:
+                pass
+            pil_rgb = im0.convert("RGB")
+        alt = p.with_name(p.stem + "_ff.png")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p), "-frames:v", "1", str(alt)], check=True, timeout=60)
+        with Image.open(alt) as a0:
+            ff_rgb = a0.convert("RGB")
+        sz = (96, 54)
+        d = ImageChops.difference(pil_rgb.resize(sz, Image.Resampling.BOX), ff_rgb.resize(sz, Image.Resampling.BOX))
+        diff = sum(ImageStat.Stat(d).mean) / 3
+        print(f"Kaynak görsel çözümü [{label[:40]}]: {info} pillow_ffmpeg_fark={diff:.1f}")
+        if diff > 25.0:
+            print("::warning::Pillow ve ffmpeg çözümleri farklı; ffmpeg çıktısı kullanılıyor.")
+            ff_rgb.save(p, format="JPEG", quality=92)
+            alt.unlink(missing_ok=True)
+            return True
+        alt.unlink(missing_ok=True)
+    except Exception as exc:
+        print(f"Çözücü çapraz kontrolü yapılamadı: {str(exc)[:120]}")
+    return False
 
 
 # --- BOZUK WEBP / JPEG & NEON MAGENTA GLITCH KALKANI ---
