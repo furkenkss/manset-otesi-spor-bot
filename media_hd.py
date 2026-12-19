@@ -44,7 +44,7 @@ def enhance_image_to_hd(img_path: Path, min_w: int = 1280, min_h: int = 720) -> 
             im = im.filter(ImageFilter.UnsharpMask(radius=1.35, percent=128 if upgraded else 90, threshold=3))
             im = ImageEnhance.Contrast(im).enhance(1.06)
             im = ImageEnhance.Color(im).enhance(1.05)
-            im.save(img_path, format="JPEG", quality=95, optimize=True)
+            im.save(img_path, format="JPEG", quality=95)
 
         sharp = measure_image_sharpness(img_path)
         if sharp < 8.5:
@@ -103,10 +103,10 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
 
 
 # --- BOZUK WEBP / JPEG & NEON MAGENTA GLITCH KALKANI ---
-def detect_image_corruption_or_glitch(img_path: Path | str, magenta_limit: float = 0.08) -> tuple[bool, str]:
+def detect_image_corruption_or_glitch(img_path: Path | str, magenta_limit: float = 0.06) -> tuple[bool, str]:
     """
-    Yarım inmiş WebP/JPEG veya mor/pembe (magenta) piksel bozulmasını tespit eder.
-    Dönüş: (bozuk_mu, sebep)
+    Yarım inmiş WebP/JPEG, mor/pembe (magenta) glitch veya kırmızı/sarı/siyah bloklu
+    yatay yırtılmayı (macroblock tearing) tespit eder.
     """
     from PIL import ImageFile, Image
     old_flag = ImageFile.LOAD_TRUNCATED_IMAGES
@@ -123,10 +123,24 @@ def detect_image_corruption_or_glitch(img_path: Path | str, magenta_limit: float
             small = rgb.resize((120, 120), Image.Resampling.NEAREST)
             pixels = list(small.getdata())
             total = len(pixels) or 1
-            magenta_cnt = sum(1 for (r, g, b) in pixels if r > 180 and b > 180 and g < 95)
-            ratio = magenta_cnt / total
-            if ratio > magenta_limit:
-                return True, f"magenta_glitch_orani={ratio:.2%}"
+            # 1) Neon magenta / purple corruption
+            magenta_cnt = sum(1 for (r, g, b) in pixels if r > 175 and b > 175 and g < 100)
+            if magenta_cnt / total > magenta_limit:
+                return True, f"magenta_glitch={magenta_cnt/total:.2%}"
+            # 2) Extreme horizontal tearing (row-to-row harsh chroma jumps across many bands)
+            harsh_rows = 0
+            for y in range(1, 120):
+                row_diff = 0
+                for x in range(0, 120, 4):
+                    r1, g1, b1 = pixels[(y - 1) * 120 + x]
+                    r2, g2, b2 = pixels[y * 120 + x]
+                    if abs(r1 - r2) + abs(g1 - g2) + abs(b1 - b2) > 220:
+                        row_diff += 1
+                if row_diff >= 14:
+                    harsh_rows += 1
+            if harsh_rows >= 10:
+                return True, f"macroblock_tearing_rows={harsh_rows}"
+            # 3) Save safe RGB JPEG without optimize flag to prevent downstream Pillow glitch
             return False, "OK"
     except Exception as e:
         return True, f"bozuk_dosya: {str(e)[:80]}"
