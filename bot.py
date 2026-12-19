@@ -340,12 +340,12 @@ BREAKING_KEYWORDS = [
 # Rutin haberler hiçbir zaman SON DAKİKA rozeti almaz.
 ROUTINE_NEWS_KEYWORDS = [
     "hazırlıklarına başladı", "hazırlıklarını sürdürdü", "hazırlıklarını tamamladı", "antrenman", "idman",
-    "çalışmalarını sürdürdü", "çalışmalara başladı", "kamp", "maçın hakemi belli oldu", "muhtemel 11",
+    "çalışmalarını sürdürdü", "çalışmalara başladı", "kampına", "kampa girdi", "kamp çalışma", "kampını", "maçın hakemi belli oldu", "muhtemel 11",
     "bugün karşılaşacak", "bugün karşı karşıya", "maçı ne zaman", "hangi kanalda", "saat kaçta",
 ]
 
 MAJOR_BREAKING_KEYWORDS = [
-    "resmi açıklama", "kap bildirimi", "imzayı attı", "şampiyon",
+    "resmi açıklama", "kap bildirimi", "imzayı attı", "şampiyon oldu", "şampiyonluğa ulaştı", "şampiyonluğunu ilan",
     "görevden alındı", "istifa",
 ]
 
@@ -479,7 +479,7 @@ def write_step_summary(kind: str, title: str, detail: str = ""):
 _SP_WOMEN_RE = re.compile(r"\b(?:kadın|kadınlar|bayan|women|wnba|sultanlar ligi|filenin sultanları|kbsl)")
 _SP_WOMEN_LEAGUE_RE = re.compile(r"\b(?:kadın(?:lar)? (?:futbol|basketbol|voleybol)|kadın (?:takım|takımı|milli takım)|sultanlar ligi|filenin sultanları|kbsl|wnba)")
 _SP_VOLLEY_RE = re.compile(r"\b(?:voleybol|filenin|sultanlar ligi|efeler ligi|vakıfbank|eczacıbaşı|set vermedi|setlik|sete\b|set(?:ler)?\s+(?:aldı|kaybetti|verdi))")
-_SP_BASKET_RE = re.compile(r"\b(?:basketbol|euroleague|eurocup|nba|wnba|bsl\b|potada|pota|ribaund|asist|alperen|şengün|adem bona|anadolu efes|fenerbahçe beko|beşiktaş fibabanka|çbk mersin|kbsl)")
+_SP_BASKET_RE = re.compile(r"\b(?:basketbol|euroleague|eurocup|nba|wnba|bsl\b|pota(?:da|sı|sına|ya|nın)?\b|ribaund|alperen|şengün|adem bona|anadolu efes|fenerbahçe beko|beşiktaş fibabanka|çbk mersin|kbsl)")
 _SP_NBA_RE = re.compile(r"\b(?:nba|alperen|şengün|rockets|lakers|celtics|warriors|knicks|bucks|nuggets|thunder|spurs|wembanyama|lebron|curry|jokic|giannis)")
 _SP_EURO_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|premier lig|la liga|serie a|bundesliga|ligue 1|real madrid|barcelona|manchester|liverpool|arsenal|chelsea|bayern|juventus|inter\b|milan|psg|arda güler|kenan yıldız|hakan çalhanoğlu|orkun kökçü|ferdi kadıoğlu)")
 _SP_TR_CLUB_RE = re.compile(r"\b(?:süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|samsunspor|göztepe|eyüpspor|konyaspor|antalyaspor|alanyaspor|kasımpaşa|rizespor|sivasspor|kayserispor|gaziantep|hatayspor|adana demirspor|bodrum|kocaelispor|gençlerbirliği|karagümrük|erzurumspor|tff|pfdk|derbi|türkiye kupası|1\. lig)")
@@ -514,7 +514,7 @@ def classify_sport_category(title: str, summary: str) -> str:
         return "KADIN FUTBOLU"
     if any(k in al for k in ("a milli", "milli takım", "montella", "uluslar ligi", "dünya kupası", "ay-yıldızlı", "euro 202")):
         return "MİLLİ TAKIM"
-    if any(k in tl for k in ("formula 1", "f1 ", "verstappen", "hamilton", "leclerc", "grand prix")):
+    if re.search(r"\bf1\b|formula 1|verstappen|hamilton|leclerc|grand prix", tl):
         return "FORMULA 1"
     if any(k in tl for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
         return "TRANSFER"
@@ -2362,13 +2362,13 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "Kaynak: ESPN\n@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
             )
             urls = [upload_to_imgbb(p) for p in slides]
-            ok = publish_carousel_post(urls, caption) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
+            ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
             if ok:
+                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
                 story_from_post(slides[0], STORY_IMAGE)
-                publish_story(upload_to_imgbb(STORY_IMAGE))
-                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+                if publish_story(upload_to_imgbb(STORY_IMAGE)):
+                    data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             done_specials.append("nba_results_morning")
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
             save_posted(data)
             write_step_summary("POST - NBA SONUÇLARI", "Gecenin Sonuçları", f"{len(nba_yest)} maç, {len(slides)} slayt")
             return True
@@ -2580,9 +2580,9 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 + random.choice(SHARE_CTAS)
                 + "\n@mansetotesispor\n#süperlig #puandurumu #futbol #galatasaray #fenerbahçe #beşiktaş #trabzonspor"
             )
-            publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+            if publish_feed_post(upload_to_imgbb(POST_IMAGE), caption):
+                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
             done_specials.append("standings")
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
             save_posted(data)
             write_step_summary("POST - PUAN DURUMU", "Süper Lig Puan Durumu", "Haftalık tam tablo")
             return True
@@ -2604,10 +2604,11 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             + random.choice(SHARE_CTAS)
             + "\n#efsaneler #futbol #süperlig #nostalji #spor"
         )
-        publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+        _leg_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
         done_specials.append("legends")
         data["used_legends"] = (data.get("used_legends", []) + [leg["name"]])[-len(LEGENDS_DATA):]
-        data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
+        if _leg_ok:
+            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
         save_posted(data)
         write_step_summary("POST - EFSANELER", leg["title"], leg["era"])
         return True
@@ -2660,9 +2661,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         sl_today = [ev for ev in fetch_espn_scoreboard("soccer", "tur.1", today_espn) if ev["tr_date"] == today_key]
         if sl_today and all(ev["state"] == "post" for ev in sl_today):
             standings_path = Path("carousel_standings.jpg")
-            if build_superlig_standings_slide(data, date_str, f"{len(sl_today)} maç sonrası güncel tablo", standings_path):
-                done_specials.append("standings_daily")
-            else:
+            if not build_superlig_standings_slide(data, date_str, f"{len(sl_today)} maç sonrası güncel tablo", standings_path):
                 standings_path = None
 
         if league_slides:
@@ -2689,20 +2688,23 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             )
 
             if len(slide_urls) >= 2:
-                publish_carousel_post(slide_urls, caption)
+                scores_ok = publish_carousel_post(slide_urls, caption, review_image=Path("carousel_slide_0.jpg"))
                 summary_label = f"CAROUSEL ({len(slide_urls)} Lig)"
             else:
-                publish_feed_post(slide_urls[0], caption)
+                scores_ok = publish_feed_post(slide_urls[0], caption)
                 summary_label = "POST - MAÇ SONUÇLARI"
+            if scores_ok and standings_path and any(lg == "TÜRKİYE SÜPER LİG" for lg, _r, _s in league_slides):
+                done_specials.append("standings_daily")
 
             # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
             if data["daily_counts"][count_key].get("stories", 0) < MAX_DAILY_STORIES:
                 story_from_post(Path("carousel_slide_0.jpg"), STORY_IMAGE, note="GÜNÜN MAÇ SONUÇLARI • YENİ POST")
-                publish_story(upload_to_imgbb(STORY_IMAGE))
-                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+                if publish_story(upload_to_imgbb(STORY_IMAGE)):
+                    data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
 
             done_specials.append("daily_scores")
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
+            if scores_ok:
+                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
             save_posted(data)
             write_step_summary(summary_label, "Günün Maç Sonuçları", f"{len(league_slides)} lig")
             return True
@@ -2848,7 +2850,7 @@ def fetch_match_stats(sport: str, league: str, event_id: str, home_id: str = "")
         print(f"Maç istatistiği alınamadı: {exc}")
         return []
 
-def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str) -> bool:
+def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str, big_only: bool = False) -> bool:
     """Türk büyük kulüplerinin yeni biten maçını Türkçe isimler + gerçek istatistiklerle yayınlar."""
     today_key = now_tr.strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
@@ -2865,7 +2867,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                 continue
             match_text = f"{ev['home']} {ev['away']}".lower()
             is_big = any(b in match_text for b in ("galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "trabzonspor", "başakşehir", "basaksehir"))
-            if not is_big and lg != "tur.1":
+            if not is_big and (lg != "tur.1" or big_only):
                 continue
             score_key = f"{today_key}|{lg}|{ev['home']}|{ev['away']}"
             if score_key in posted_scores:
@@ -2918,8 +2920,16 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                 f"@mansetotesispor\n#maçsonucu #{hashtag_lg} #futbol #ManşetÖtesiSpor"
             )
             post_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+            if post_ok:
+                # Story adımı Instagram hatasıyla çıkış yapsa bile maç tekrar paylaşılmasın: hemen kaydet
+                data.setdefault("posted_scores", []).append(score_key)
+                (data.get("score_retries") or {}).pop(score_key, None)
+                data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
+                save_posted(data)
             story_from_post(POST_IMAGE, STORY_IMAGE, note="MAÇ SONUCU • YENİ POST" if post_ok else "MAÇ SONUCU")
             story_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            if story_ok:
+                data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
             if not (post_ok or story_ok):
                 # Kurul reddetti / yayınlanamadı: "paylaşıldı" sayma, sonraki turlarda en fazla 3 kez yeniden dene
                 retries = data.setdefault("score_retries", {})
@@ -2929,9 +2939,10 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                     save_posted(data)
                     continue
                 print(f"::warning::Maç sonucu 3 denemede yayınlanamadı, bırakılıyor: {headline}")
-            data.setdefault("posted_scores", []).append(score_key)
-            data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
-            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            if score_key not in data.setdefault("posted_scores", []):
+                data["posted_scores"].append(score_key)
+            if story_ok:
+                (data.get("score_retries") or {}).pop(score_key, None)
             save_posted(data)
             write_step_summary("POST+STORY - ANLIK SKOR", headline, lg_label)
             return True
@@ -3922,8 +3933,26 @@ def publish_feed_post(image_url: str, caption: str):
 
 
 
-def publish_carousel_post(image_urls: list[str], caption: str):
+def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None):
     """Birden fazla görseli Instagram Carousel (çoklu fotoğraf) gönderisi olarak yayınlar."""
+    # Yönetim Kurulu carousel'ı da denetler (ilk slayt + açıklama); reddederse yayın yapılmaz
+    try:
+        _cboard = run_management_board_review(
+            image_path=review_image if review_image and Path(review_image).exists() else "",
+            title=(caption or "").splitlines()[0][:120],
+            caption=caption,
+            page_handle="@mansetotesispor",
+        )
+        print("Yönetim Kurulu (Carousel):", " | ".join(_cboard.get("log", [])))
+        if not _cboard.get("approved", True):
+            _cwhy = ", ".join(_cboard.get("issues", [])) or _cboard.get("rejected_by", "RED")
+            print(f"::warning::Carousel Yönetim Kurulu tarafından durduruldu: {_cwhy}")
+            send_ops_notification("Manşet Ötesi Spor • Carousel Durduruldu", f"Sebep: {_cwhy}", level="warn")
+            return ""
+        if _cboard.get("caption"):
+            caption = _cboard["caption"]
+    except Exception as _cbe:
+        print(f"Yönetim Kurulu (Carousel) yedek geçiş: {_cbe}")
     child_ids = []
     for url in image_urls[:10]:
         c_resp = requests.post(
@@ -4130,10 +4159,14 @@ def main():
     if mode in ("post", "story"):
         if try_special_post_or_story(mode, now_tr, data, date_str):
             return
-    if mode in ("breaking", "post", "story", "reel"):
+    if mode in ("breaking", "post", "story"):
         if try_instant_big_club_score_card(now_tr, data, date_str):
             return
         if try_big_club_matchday_card(now_tr, data, date_str):
+            return
+    elif mode == "reel":
+        # Akşam en sık Reels turları var: büyük kulüp maçı yeni bittiyse sonucu bekletme; diğer işler Reels'i bozmaz
+        if try_instant_big_club_score_card(now_tr, data, date_str, big_only=True):
             return
 
     candidates = fetch_candidate_news(set(data["urls"]))
@@ -4156,16 +4189,21 @@ def main():
         b_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(b_article, ARTICLE_BG_IMG, candidates) else None
         build_single_story_image(b_article, date_str, is_breaking=True, bg_image=b_bg)
         s_url = upload_to_imgbb(STORY_IMAGE)
-        publish_story(s_url)
+        b_ok = publish_story(s_url)
 
         if is_major:
             build_feed_post_image(
                 b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg
             )
             p_url = upload_to_imgbb(POST_IMAGE)
-            publish_feed_post(p_url, build_caption(b_article, is_breaking=True))
+            b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
 
+        # Kurul reddetse de link işaretlenir (her turda aynı habere takılmasın); sayaç yalnızca yayında artar
         data["urls"].append(b_article["link"])
+        if not b_ok:
+            print("Son dakika yayınlanamadı (kurul reddi); sayaçlar artırılmadı.")
+            save_posted(data)
+            return
         record_recent_topic(data, b_article["title"])
         data["today_items"].append({
             "category": b_article["category"],
@@ -4206,8 +4244,8 @@ def main():
             data["last_source"] = article["source"]
             data["last_category"] = article["category"]
         img_url = upload_to_imgbb(STORY_IMAGE)
-        publish_story(img_url)
-        data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+        if publish_story(img_url):
+            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
         save_posted(data)
         write_step_summary("STORY", summary_title, f"{article['category']} • {article['source']}")
         return
@@ -4237,8 +4275,12 @@ def main():
         build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg)
         img_url = upload_to_imgbb(POST_IMAGE)
         print(f"Kontrol editörü onayı [POST]: {ed_reason}")
-        publish_feed_post(img_url, caption)
+        post_ok = publish_feed_post(img_url, caption)
         data["urls"].append(article["link"])
+        if not post_ok:
+            print("Post yayınlanamadı (kurul reddi); link işaretlendi, sayaç artırılmadı.")
+            save_posted(data)
+            return
         record_recent_topic(data, article["title"])
         data["today_items"].append({
             "category": article["category"],

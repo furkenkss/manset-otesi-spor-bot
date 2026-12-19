@@ -61,7 +61,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: manset-otesi-spor-bot
+  # Deneme çalıştırması (dry_run) gerçek bekleyen çalıştırmayı iptal etmesin diye ayrı grupta
+  group: ${{ inputs.dry_run && format('spor-dry-{0}', github.run_id) || 'manset-otesi-spor-bot' }}
   cancel-in-progress: false
 
 jobs:
