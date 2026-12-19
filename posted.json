@@ -39,14 +39,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaray-mades-mobilya-set-vermedi",
     "https://www.sozcu.com.tr/salah-tan-trabzonspor-a-mujdeli-haber-p392030",
     "https://www.aspor.com.tr/trabzonspor/2026/12/19/trabzonspordan-5-golluk-galibiyet",
-    "https://ajansspor.com/haber/cimsa-cbk-mersin-botas-mac-sonucu-86-75-741207"
+    "https://ajansspor.com/haber/cimsa-cbk-mersin-botas-mac-sonucu-86-75-741207",
+    "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-caykur-rizesporu-agirlayacak/4164411"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Anadolu Ajansı",
-      "title": "Anadolu Efes, sahasında Armani Olimpia Milan'a 77-72 mağlup oldu"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -141,6 +137,11 @@
       "category": "BASKETBOL",
       "source": "AjansSpor",
       "title": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak"
     }
   ],
   "daily_counts": {
@@ -152,15 +153,15 @@
     },
     "2026-12-19": {
       "reels": 9,
-      "posts": 6,
+      "posts": 7,
       "stories": 8,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T18:56:17.544203+03:00",
+  "last_post_iso": "2026-12-19T19:25:49.743196+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "BASKETBOL",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -171,16 +172,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797611136.1516764,
-      "kw": [
-        "alacak",
-        "galatasaray",
-        "gençlerbirliği",
-        "oyuncu"
-      ],
-      "title": "Gençlerbirliği Galatasaray'dan oyuncu alacak"
-    },
     {
       "ts": 1797611532.0248878,
       "kw": [
@@ -528,6 +519,18 @@
         "çimsa"
       ],
       "title": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75"
+    },
+    {
+      "ts": 1797697717.5712965,
+      "kw": [
+        "ağırlayacak",
+        "beşiktaş",
+        "rizespor",
+        "süper",
+        "yarın",
+        "çaykur"
+      ],
+      "title": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak"
     }
   ],
   "posted_scores": [
