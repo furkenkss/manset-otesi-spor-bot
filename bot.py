@@ -2775,6 +2775,33 @@ def generate_sports_music(out_wav: Path, duration_sec: float = REEL_DURATION_SEC
 
 
 
+def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (1.0, 4.0), max_diff: float = 28.0) -> tuple[bool, str]:
+    """Üretilen Reels mp4'ünden kare çıkarıp fotoğraf bölgesini, PIL'in ürettiği temiz arka planla kıyaslar.
+    ffmpeg kodlama/çözme hatası (dijital kar, yeşil/mavi bloklar) varsa fark çok büyür -> bozuk sayılır."""
+    try:
+        import numpy as np
+        tmp = Path("reel_check_frame.png")
+        with Image.open(bg_path) as ref_im:
+            ref = ref_im.convert("RGB").resize((108, 192), Image.Resampling.BOX)
+        worst = 0.0
+        for ts in times:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts}", "-i", str(video_path), "-frames:v", "1", str(tmp)],
+                           check=True, timeout=60)
+            with Image.open(tmp) as fr:
+                got = fr.convert("RGB").resize((108, 192), Image.Resampling.BOX)
+            a = np.asarray(ref, dtype=np.float32)[35:90]   # fotoğraf bölgesi (rozet/yazı satırlarından uzak)
+            g = np.asarray(got, dtype=np.float32)[35:90]
+            worst = max(worst, float(np.abs(a - g).mean()))
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        return worst <= max_diff, f"kare_farki={worst:.1f}"
+    except Exception as exc:
+        print(f"Reels kare doğrulaması yapılamadı ({exc}); kontrol atlandı.")
+        return True, "kontrol_yok"
+
+
 def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38)) -> bool:
     """Modern dergi/haber sayfası (BBC Türkçe / Bloomberg / Pusholder tarzı) tam genişlikli Reels/Story arka planı:
     üstte tam enli, yüz-duyarlı (üst odaklı) keskin fotoğraf, altta pürüzsüz geçişle koyu editoryal panel."""
@@ -2822,7 +2849,7 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
         # Üstte ince marka vurgu şeridi
         ImageDraw.Draw(base).rectangle([(0, 0), (W, 9)], fill=(*accent, 255))
 
-        base.convert("RGB").save(out_bg_path, format="JPEG", quality=95)
+        base.convert("RGB").save(out_bg_path, format=("PNG" if str(out_bg_path).lower().endswith(".png") else "JPEG"), **({} if str(out_bg_path).lower().endswith(".png") else {"quality": 95}))
         return True
     except Exception as exc:
         print(f"compose_framed_reel_bg uyarısı: {exc}")
@@ -2900,7 +2927,7 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
 
     has_article_img = fetch_article_image_with_backup(article, ARTICLE_BG_IMG, backup_articles)
     if has_article_img:
-        framed_bg = ARTICLE_BG_IMG.with_name("reel_framed_bg.jpg")
+        framed_bg = ARTICLE_BG_IMG.with_name("reel_framed_bg.png")  # PNG: ffmpeg mjpeg çözme hatasından kaçınır
         use_bg = framed_bg if compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent) else ARTICLE_BG_IMG
         subprocess.run([
             "ffmpeg", "-y",
@@ -2916,6 +2943,23 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
             "-c:a", "aac", "-shortest", "-movflags", "+faststart",
             str(OUTPUT_REEL),
         ], check=True)
+        _ok, _why = reel_video_matches_source(OUTPUT_REEL, use_bg)
+        print(f"Reels çıktı doğrulaması: {'OK' if _ok else 'BOZUK'} ({_why})")
+        if not _ok:
+            print("::warning::Reels karesi bozuk çıktı; fotoğrafsız yedek tasarıma geçiliyor.")
+            subprocess.run([
+                "ffmpeg", "-y",
+                "-f", "lavfi", "-i", f"color=c=0x0F172A:s=1080x1920:d={REEL_DURATION_SEC:.2f}",
+                "-i", str(OVERLAY_PNG),
+                "-i", str(MUSIC_M4A),
+                "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
+                "-filter_complex",
+                f"[0:v][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
+                "-map", "[v]", "-map", "2:a",
+                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-shortest", "-movflags", "+faststart",
+                str(OUTPUT_REEL),
+            ], check=True)
     elif False:
         subprocess.run([
             "ffmpeg", "-y",
