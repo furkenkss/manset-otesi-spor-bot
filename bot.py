@@ -2850,7 +2850,9 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     badge_x2 = 385 if category == "RESMİ TRANSFER" else 320
     draw.rounded_rectangle([(70, 250), (badge_x2, 318)], radius=10, fill=(*accent, 255))
     draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*BG_DARK, 255), anchor="mm")
-    draw.text((badge_x2 + 24, 284), date_str, font=font_meta, fill=(226, 232, 240, 255), anchor="lm")
+    # Tarih yazısı açık renkli saç/zemin üstünde okunsun: koyu kontur + hafif gölge
+    draw.text((badge_x2 + 26, 286), date_str, font=font_meta, fill=(0, 0, 0, 170), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 170))
+    draw.text((badge_x2 + 24, 284), date_str, font=font_meta, fill=(255, 255, 255, 255), anchor="lm", stroke_width=2, stroke_fill=(7, 11, 20, 255))
 
     y_cursor = 985
     draw.rectangle([(70, y_cursor), (82, y_cursor + 46)], fill=(*accent, 255))
