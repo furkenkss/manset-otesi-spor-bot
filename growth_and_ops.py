@@ -5,6 +5,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from PIL import Image
+from graph_config import GRAPH_BASE
 
 
 # ==========================================================
@@ -16,7 +17,7 @@ def check_token_expiry_warning(access_token: str, requests_mod=None, summary_cb=
         return None, "Token kontrolü atlandı"
     try:
         resp = requests_mod.get(
-            "https://graph.facebook.com/v21.0/debug_token",
+            f"{GRAPH_BASE}/debug_token",
             params={"input_token": access_token, "access_token": access_token},
             timeout=15,
         )
@@ -92,7 +93,7 @@ def fetch_weekly_insights_summary(ig_user_id: str, access_token: str, requests_m
         return []
     try:
         r = requests_mod.get(
-            f"https://graph.facebook.com/v21.0/{ig_user_id}/media",
+            f"{GRAPH_BASE}/{ig_user_id}/media",
             params={
                 "fields": "id,caption,like_count,comments_count,timestamp,permalink",
                 "limit": 25,

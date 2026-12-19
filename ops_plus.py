@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from graph_config import GRAPH_BASE
 
 try:
     import requests as _default_requests
@@ -439,7 +440,7 @@ def hide_spam_comments_via_api(
     hidden = 0
     try:
         r = req.get(
-            f"https://graph.facebook.com/v21.0/{media_id}/comments",
+            f"{GRAPH_BASE}/{media_id}/comments",
             params={"fields": "id,text", "access_token": access_token, "limit": 50},
             timeout=15,
         )
@@ -449,7 +450,7 @@ def hide_spam_comments_via_api(
             bad, _ = filter_toxic_or_spam_comment(c.get("text", ""))
             if bad and c.get("id"):
                 hr = req.post(
-                    f"https://graph.facebook.com/v21.0/{c['id']}",
+                    f"{GRAPH_BASE}/{c['id']}",
                     params={"hide": "true", "access_token": access_token},
                     timeout=15,
                 )
@@ -472,7 +473,7 @@ def post_first_summary_comment(
     message = f"Detaylar ve kaynak özeti 👇\n{summary_text.strip()}"[:1800]
     try:
         r = req.post(
-            f"https://graph.facebook.com/v21.0/{media_id}/comments",
+            f"{GRAPH_BASE}/{media_id}/comments",
             params={"message": message, "access_token": access_token},
             timeout=15,
         )

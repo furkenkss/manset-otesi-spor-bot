@@ -38,6 +38,8 @@ from pathlib import Path
 from typing import Optional
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from graph_config import GRAPH_BASE
+from gemini_client import generate_content
 
 try:
     import requests as _default_requests
@@ -55,7 +57,7 @@ def gemini_vision_review(
     caption: str = "",
     recent_titles: Optional[list[str]] = None,
     page_handle: str = "@manset.otesi",
-    model: str = "gemini-2.5-flash",
+    model: Optional[str] = None,
     requests_mod=None,
 ) -> dict:
     """
@@ -96,18 +98,17 @@ def gemini_vision_review(
     if img_b64:
         parts.append({"inline_data": {"mime_type": mime, "data": img_b64}})
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     try:
-        r = req.post(
-            url,
-            headers={"x-goog-api-key": api_key},
-            json={
+        r, _used_model = generate_content(
+            {
                 "contents": [{"parts": parts}],
                 "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
             },
             timeout=25,
+            requests_mod=req,
+            models=[model] if model else None,
         )
-        if getattr(r, "status_code", 0) != 200:
+        if r is None or getattr(r, "status_code", 0) != 200:
             return {"approve": True, "fallback": True, "reason": f"http_{getattr(r, 'status_code', 0)}", "issues": []}
         data = r.json()
         raw = data["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -332,7 +333,7 @@ def verify_published_media(media_id: str, access_token: str, requests_mod=None) 
         return True, "skipped"
     try:
         r = req.get(
-            f"https://graph.facebook.com/v21.0/{media_id}",
+            f"{GRAPH_BASE}/{media_id}",
             params={"fields": "id,media_type,permalink", "access_token": access_token},
             timeout=15,
         )
