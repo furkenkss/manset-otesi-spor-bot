@@ -948,7 +948,7 @@ try:
         normalize_turkish_entities,
         declutter_clickbait_title,
         build_why_it_matters_line,
-        build_dynamic_hashtags,
+        build_dynamic_hashtags as board_build_dynamic_hashtags,  # bot.py'deki (str donduren, is_breaking alan) surumu EZMEMESI icin takma ad
         check_page_boundary,
         detect_followup_development,
         build_morning_agenda_message,
