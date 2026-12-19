@@ -1919,6 +1919,774 @@
     "#isinma",
     "#performans"
    ]
+  },
+  {
+   "id": "sdy-kaleci-geri-pas",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Kaleci geri pası her zaman eliyle alabilir mi?",
+   "title": "Geri pas kuralı",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Takım arkadaşı topa bilerek ayağıyla vurup kalecisine geri pas yaparsa kaleci topu eliyle tutamaz. Bu durumda dolaylı serbest vuruş verilir."
+    },
+    {
+     "head": "Kuralın amacı",
+     "body": "Kural, kalecinin geri pasları eliyle tutarak zaman kazanmasını önlemek için vardır. Oyunun akışını ve adil rekabeti korur."
+    },
+    {
+     "head": "Hangi durumda serbest?",
+     "body": "Pas bilerek ayakla yapılmadıysa, örneğin rakip oyuncudan sekerek geldiyse, kaleci topu eliyle tutabilir. Belirleyici olan pasın niyetidir."
+    },
+    {
+     "head": "Hakem ne yapar?",
+     "body": "İhlal görüldüğünde hakem düdük çalar ve rakip takıma dolaylı serbest vuruş verir. Karar maç içinde hızlıca uygulanır."
+    }
+   ],
+   "takeaway": "Kalecinin eliyle tuttuğu her geri pas yasal değildir; pasın nasıl yapıldığına bakmak gerekir.",
+   "question": "Kaleci eliyle alır mı, almaz mı?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#kaleci"
+   ]
+  },
+  {
+   "id": "sdy-tacttan-direkt-gol",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Taçtan atılan top doğrudan kaleye girerse gol olur mu?",
+   "title": "Taç ve doğrudan gol",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Taç atışından top doğrudan rakip kalesine girerse gol sayılmaz. Taç atışı doğrudan golle sonuçlanamaz."
+    },
+    {
+     "head": "Neden böyle?",
+     "body": "Taç atışı ellerle yapılan bir yeniden başlatmadır ve doğrudan golle sonuçlanamaz. Kural, atış tekniğinin sınırını net biçimde çizer."
+    },
+    {
+     "head": "Peki ne olur?",
+     "body": "Top doğrudan rakip kaleye girerse rakip takıma kale vuruşu verilir. Kendi kalenize girerse ise rakibe korner kullandırılır."
+    },
+    {
+     "head": "Akılda kalsın",
+     "body": "Top oyundayken başka bir oyuncuya değdikten sonra kaleye giren top ise normal akışta gol olabilir. Fark, atışın doğrudan kaleye gitmesindedir."
+    }
+   ],
+   "takeaway": "Taç atışından doğrudan gol olmaz; top rakip kaleye girerse kale vuruşu verilir.",
+   "question": "Taçtan gol mü, kale vuruşu mu?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#tac"
+   ]
+  },
+  {
+   "id": "sdy-kose-direkt-gol",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Korner vuruşundan doğrudan gol atılabilir mi?",
+   "title": "Korner ve doğrudan gol",
+   "slides": [
+    {
+     "head": "Kısa cevap: Doğru",
+     "body": "Korner atışı doğrudan rakip kaleye atılırsa top kaleye girdiğinde gol geçerlidir. Topun başka bir oyuncuya değmesi şart değildir."
+    },
+    {
+     "head": "Kendi kaleye girerse?",
+     "body": "Top kendi kalenize girerse rakip takıma korner atışı verilir ve gol sayılmaz. Bu, atıcının açısını dikkatle seçmesini gerektirir."
+    },
+    {
+     "head": "Atıcı için anlamı",
+     "body": "Korner atışı, doğrudan kaleye gönderilebilen bir atıştır. Atıcılar bu yüzden içe kıvrılan ve kalecinin çıkmakta zorlandığı toplar deneyebilir."
+    },
+    {
+     "head": "Akılda kalsın",
+     "body": "Doğrudan gol yalnızca rakip kaleye girdiğinde geçerlidir. Top kendi kalenize girerse gol sayılmaz, rakibe korner verilir."
+    }
+   ],
+   "takeaway": "Korner atışı rakip kaleye doğrudan gol olabilir; kendi kaleye girerse rakibe korner verilir.",
+   "question": "Korner doğrudan gol mü, ikinci dokunuş mu?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#korner"
+   ]
+  },
+  {
+   "id": "sdy-hakeme-carpan-top",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Topa hakem çarparsa oyun durmaz mı?",
+   "title": "Hakeme çarpan top",
+   "slides": [
+    {
+     "head": "Kısa cevap: Kısmen doğru",
+     "body": "Çoğu zaman top hakeme çarpıp sahada kalırsa oyun devam eder. Ama bir takım hakem teması sonrası tehlikeli atak başlatırsa ya da top kaleye girerse oyun durur."
+    },
+    {
+     "head": "Ne zaman durur?",
+     "body": "Hakemin topa teması sonucu top doğrudan kaleye girerse ya da topa sahip olan takım değişirse oyun durur. Hakem topu bırakarak oyunu yeniden başlatır."
+    },
+    {
+     "head": "Pozisyon etkisi",
+     "body": "Hakemin sahadaki konumu pozisyonları etkileyebilir. Bu yüzden hakemler, mümkün olduğunca topun yolundan uzak durmaya çalışır."
+    },
+    {
+     "head": "Sık sorulan soru",
+     "body": "Hakemin topa çarpması tek başına gol ya da faul anlamına gelmez. Sonucu, temas sonrası topun izlediği yol belirler."
+    }
+   ],
+   "takeaway": "Top hakeme çarpınca oyun çoğu zaman devam eder; ama atak başlarsa ya da top kaleye girerse durur.",
+   "question": "Oyun sürer mi, hakem topu bırakır mı?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "sdy-penalti-cizgi",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Kaleci penaltı vuruşunda çizgiden çıkabilir mi?",
+   "title": "Penaltıda kaleci çizgisi",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Vuruş anında kalecinin en az bir ayağının bir kısmı kale çizgisine değmeli ya da çizgi hizasında olmalıdır. Vuruştan önce ileri çıkamaz."
+    },
+    {
+     "head": "Vuruştan sonra",
+     "body": "Top vurulduktan sonra kaleci ileri çıkabilir ve topa müdahale edebilir. Kuralın belirleyici anı, vuruşun yapıldığı andır."
+    },
+    {
+     "head": "Neden bu kural?",
+     "body": "Kural, kalecinin vuruşa bakarak erken hareket etmesiyle avantaj kazanmasını engeller. Hakem bu anı dikkatle izler."
+    },
+    {
+     "head": "İhlal olursa",
+     "body": "Yalnızca kaleci kural dışı davranır ve gol olmazsa penaltı tekrarlanır. Gol olursa geçerlidir."
+    }
+   ],
+   "takeaway": "Kaleci vuruş anında en az bir ayağıyla çizgide olmalı; topa vurulduktan sonra ileri çıkabilir.",
+   "question": "Kaleci çizgide mi, önde mi?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#penalti"
+   ]
+  },
+  {
+   "id": "sdy-penalti-ikinci-dokunus",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Penaltıyı atan oyuncu topa tekrar dokunabilir mi?",
+   "title": "Penaltı atıcısı",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Penaltı atışını yapan oyuncu, top başka bir oyuncuya değmeden topa ikinci kez dokunamaz. Bu durumda rakibe dolaylı serbest vuruş verilir."
+    },
+    {
+     "head": "Neden böyle?",
+     "body": "Kural, atıcının topu kendi kendine ilerletip rakibi aldatmasını önlemek için konmuştur. Atış tek ve açık bir vuruş olmalıdır."
+    },
+    {
+     "head": "Topa kim dokunmalı?",
+     "body": "Top kaleciye ya da başka bir oyuncuya değdiğinde atıcı topa yeniden dokunabilir. Direk ya da çubuk bu anlamda oyuncu sayılmaz."
+    },
+    {
+     "head": "Ceza sahası notu",
+     "body": "Kural ihlalinde ceza sahası içinde bile ceza dolaylı serbest vuruştur. Atıcı, topa ancak başka biri değdikten sonra tekrar oynayabilir."
+    }
+   ],
+   "takeaway": "Penaltı atıcısı, top başka bir oyuncuya değmeden topa tekrar dokunamaz.",
+   "question": "İkinci dokunuş mu, dolaylı vuruş mu?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#penalti"
+   ]
+  },
+  {
+   "id": "sdy-dolayli-direkt-gol",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Dolaylı serbest vuruştan doğrudan gol olabilir mi?",
+   "title": "Dolaylı serbest vuruş",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Dolaylı serbest vuruşta top doğrudan kaleye girerse gol sayılmaz. Golün geçerli olması için topa atıcıdan başka bir oyuncunun dokunması gerekir."
+    },
+    {
+     "head": "Hangi vuruşlar dolaylı?",
+     "body": "Kalecinin geri pası eliyle alması ya da tehlikeli oyun gibi bazı ihlaller dolaylı serbest vuruşla cezalandırılır. Hakem kolunu başının üstüne kaldırır."
+    },
+    {
+     "head": "Direkt vuruş farkı",
+     "body": "Direkt serbest vuruştan atılan top doğrudan gol olabilir. Dolaylı vuruşta ise gol, ancak ikinci bir oyuncuya değdikten sonra sayılır."
+    },
+    {
+     "head": "Rakip duvarı",
+     "body": "Direkt ya da dolaylı fark etmeden, rakip oyuncular vuruş yapılana kadar topa 9,15 metreden yakın duramaz."
+    }
+   ],
+   "takeaway": "Dolaylı serbest vuruşta gol, topa başka bir oyuncu dokunmadan geçerli olmaz.",
+   "question": "Dolaylı vuruş gol mü, kale vuruşu mu?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#serbestvurus"
+   ]
+  },
+  {
+   "id": "sdy-kale-vurusu-ofsayt",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Kale vuruşunda topu alan oyuncu ofsayt olabilir mi?",
+   "title": "Kale vuruşu ve ofsayt",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Kale vuruşundan doğrudan topu alan oyuncu ofsayt pozisyonunda sayılmaz. Taç ve korner atışları için de aynı istisna geçerlidir."
+    },
+    {
+     "head": "Ofsayt nedir?",
+     "body": "Oyuncu, topa oynandığı anda rakip yarı sahada olup hem toptan hem sondan ikinci rakipten kaleye daha yakınsa ofsayt pozisyonundadır. Pozisyon tek başına ihlal değildir."
+    },
+    {
+     "head": "Bu istisnanın nedeni",
+     "body": "Kale vuruşu, taç ve korner gibi yeniden başlatmalarda hücumcunun bulunduğu yerden topu alabilmesi amaçlanır. Kural bu anı ayrı tutar."
+    },
+    {
+     "head": "Ne zaman ofsayt olur?",
+     "body": "Aynı yeniden başlatmadan sonra oyuncu, sonraki bir pasla ofsayt pozisyonunda oyuna müdahale ederse ihlal sayılır."
+    }
+   ],
+   "takeaway": "Kale vuruşundan doğrudan topu alan oyuncu ofsayt olmaz; sonraki pasta kural yeniden geçerlidir.",
+   "question": "Ofsayt sayılır mı, sayılmaz mı?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#ofsayt"
+   ]
+  },
+  {
+   "id": "sdy-iki-sari-kart",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "İki sarı kart alan oyuncu oyundan atılır mı?",
+   "title": "İki sarı kart",
+   "slides": [
+    {
+     "head": "Kısa cevap: Doğru",
+     "body": "Bir maçta ikinci kez sarı kart gören oyuncuya kırmızı kart gösterilir ve oyundan çıkarılır. İkinci sarı, aynı maçta ikinci ihlal anlamına gelir."
+    },
+    {
+     "head": "Uyarı mantığı",
+     "body": "İlk sarı kart bir uyarıdır ve oyuncu sahada kalabilir. İkinci sarı kart ise oyuncunun maçtan çıkması demektir."
+    },
+    {
+     "head": "Takımın durumu",
+     "body": "Kırmızı kartlı oyuncunun yerine yedek çıkarılmaz; takım eksik oynamaya devam eder. Bu, maç planını ciddi biçimde etkileyebilir."
+    },
+    {
+     "head": "Hatırlatma",
+     "body": "Kırmızı kart görmüş oyuncunun cezası sonraki maçlara da yansıyabilir. Ayrıntı, organizasyonun kendi kurallarına bağlıdır."
+    }
+   ],
+   "takeaway": "İki sarı kart aynı maçta kırmızı karta dönüşür; oyuncu sahayı terk eder ve takım eksik kalır.",
+   "question": "Oyuncu sahada kalır mı, oyundan çıkar mı?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#kart"
+   ]
+  },
+  {
+   "id": "sdy-basket-cemberden-sayi",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "BASKETBOL",
+   "hook": "Top çembere değmeden geçerse basket sayılır mı?",
+   "title": "Çembere değmeden sayı",
+   "slides": [
+    {
+     "head": "Kısa cevap: Doğru",
+     "body": "Top çembere hiç değmeden, yukarıdan aşağıya doğru çemberin içinden tamamen geçerse sayı geçerlidir. Değmesi şart değildir."
+    },
+    {
+     "head": "Sayı nasıl sayılır?",
+     "body": "Topun çemberin içinden tamamen geçmesi gerekir. Çemberin üstünde kalıp sekerek çıkan top sayı sayılmaz."
+    },
+    {
+     "head": "Kurala neden değer verilir?",
+     "body": "Sayıyı belirleyen, topun çemberin içinden geçmesidir; çembere ya da panoya değip değmemesi önemli değildir."
+    },
+    {
+     "head": "Hakem ne yapar?",
+     "body": "Atış sonrası hakem topun yönünü ve çemberle ilişkisini gözler. Bazı ligler, kararı netleştirmek için görüntü incelemesi kullanabilir."
+    }
+   ],
+   "takeaway": "Top çembere değmeden içinden geçerse sayı sayılır; önemli olan topun çemberden tamamen geçişidir.",
+   "question": "Çembere değerek mi, değmeden mi?",
+   "hashtags": [
+    "#basketbol",
+    "#kural",
+    "#sayi"
+   ]
+  },
+  {
+   "id": "sdy-basket-sekiz-saniye",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "BASKETBOL",
+   "hook": "Top sekiz saniyede yarı sahayı geçmek zorunda mı?",
+   "title": "Sekiz saniye kuralı",
+   "slides": [
+    {
+     "head": "Kısa cevap: Doğru",
+     "body": "Takım topu kendi yarı sahasında kontrol ettiğinde, topu sekiz saniye içinde karşı yarı sahaya taşımalıdır. Süre dolarsa top rakibe geçer."
+    },
+    {
+     "head": "Süre ne zaman başlar?",
+     "body": "Süre, takım topun kontrolünü kazandığında başlar. Top karşı yarı sahaya geçtiğinde süre sona erer."
+    },
+    {
+     "head": "Savunmanın payı",
+     "body": "Savunma, topu zamanında karşı sahaya taşıtmamak için baskı kurar. Bu baskı maçın temposunu belirleyen unsurlardan biridir."
+    },
+    {
+     "head": "İhlal olursa",
+     "body": "Sekiz saniye ihlalinde top rakip takıma verilir ve oyun yan çizgiden yeniden başlar. Bu yüzden takımlar topu çabuk ilerletmelidir."
+    }
+   ],
+   "takeaway": "Kendi yarı sahasında topu kontrol eden takım, sekiz saniye içinde topu karşı sahaya taşımalı.",
+   "question": "Sekiz saniyede geçiş mi, ihlal mi?",
+   "hashtags": [
+    "#basketbol",
+    "#kural",
+    "#tempo"
+   ]
+  },
+  {
+   "id": "sdy-basket-uc-saniye",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "BASKETBOL",
+   "hook": "Hücum oyuncusu boyalı alanda üç saniye kalabilir mi?",
+   "title": "Üç saniye kuralı",
+   "slides": [
+    {
+     "head": "Kısa cevap: Yanlış",
+     "body": "Takımı topu kontrol ederken rakip boyalı alanında bir hücum oyuncusu üç saniyeden fazla kalamaz. İhlalde top rakibe verilir."
+    },
+    {
+     "head": "Kural neden var?",
+     "body": "Kural, hücum oyuncusunun potanın hemen altında bekleyip oyunu kolaylaştırmasını önler. Böylece savunma da adil rekabet eder."
+    },
+    {
+     "head": "Sayaç nasıl sıfırlanır?",
+     "body": "Oyuncu alanı iki ayağıyla terk edince sayaç sıfırlanır. Şut hareketi sırasında ya da top atıldığında ise ihlal verilmez."
+    },
+    {
+     "head": "Hakem ne yapar?",
+     "body": "Hakem sayacı gözle takip eder. Hücum oyuncusu üç saniyeyi aşarsa düdük çalınır ve oyun rakibin lehine yeniden başlar."
+    }
+   ],
+   "takeaway": "Hücum oyuncusu topun kontrolü kendi takımındayken rakip boyalı alanında üç saniyeden fazla kalamaz.",
+   "question": "Boyalı alanda kalmak mı, çıkıp girmek mi?",
+   "hashtags": [
+    "#basketbol",
+    "#kural",
+    "#savunma"
+   ]
+  },
+  {
+   "id": "sdy-direkten-donen-top",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Direkten dönen top içeri girerse gol olur mu?",
+   "title": "Direk ve gol çizgisi",
+   "slides": [
+    {
+     "head": "Kısa cevap: Doğru",
+     "body": "Direkten dönen top, tamamen kale çizgisini geçtiğinde gol sayılır. Topun yalnızca bir kısmı çizgiyi aşmışsa gol olmaz."
+    },
+    {
+     "head": "Gol çizgisi nasıl ölçülür?",
+     "body": "Kural, topun tüm hacminin çizgiyi geçmesini arar. Yakın pozisyonlarda hakem ya da görüntü sistemi bu kararı destekleyebilir."
+    },
+    {
+     "head": "Teknoloji desteği",
+     "body": "Üst düzey bazı maçlarda gol çizgisi teknolojisi, topun çizgiyi geçtiği anda hakemin saatine sinyal gönderir."
+    },
+    {
+     "head": "Yanlış anlaşılma",
+     "body": "Topun direğe değmesi tek başına gol anlamına gelmez. Asıl kriter çizgiyi geçip geçmediğidir."
+    }
+   ],
+   "takeaway": "Direkten dönen top, tüm hacmiyle kale çizgisini geçerse gol olur; kısmi geçiş gol değildir.",
+   "question": "Top çizgiyi geçer mi, geçmez mi?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#direk"
+   ]
+  },
+  {
+   "id": "sdy-direkt-serbest-vurus",
+   "series": "DOĞRU MU YANLIŞ MI?",
+   "category": "FUTBOL",
+   "hook": "Direkt serbest vuruştan doğrudan gol olabilir mi?",
+   "title": "Direkt serbest vuruş",
+   "slides": [
+    {
+     "head": "Kısa cevap: Doğru",
+     "body": "Direkt serbest vuruşta top, ikinci bir oyuncuya değmeden doğrudan rakip kaleye girerse gol sayılır. Bu, dolaylı vuruştan en önemli farktır."
+    },
+    {
+     "head": "Hangi ihlaller direkt?",
+     "body": "Tutma, çelme ve itme gibi sert faul sayılan hareketler direkt serbest vuruşla cezalandırılır. Hakem kararını düdükle bildirir."
+    },
+    {
+     "head": "Rakip oyuncuların mesafesi",
+     "body": "Rakip oyuncular, top oyuna girene kadar topa 9,15 metreden yakın duramaz. Bu mesafe, vuruşun adil yapılmasını sağlar."
+    },
+    {
+     "head": "Duvar ve kaleci",
+     "body": "Direkt vuruş doğrudan kaleye gidebildiği için savunma çoğu zaman duvar kurar. Kaleci duvarın yerini bu yüzden dikkatle ayarlar."
+    }
+   ],
+   "takeaway": "Direkt serbest vuruşta topa başka oyuncu dokunmadan gol olur; dolaylı vuruşta bu olmaz.",
+   "question": "Direkt vuruşta gol mü, ikinci dokunuş mu?",
+   "hashtags": [
+    "#futbol",
+    "#kural",
+    "#serbestvurus"
+   ]
+  },
+  {
+   "id": "miz-topa-sahip-olma",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Topa sahip olma yüzdesi maçı kazandırır mı?",
+   "title": "Topa sahip olma yüzdesi",
+   "slides": [
+    {
+     "head": "Ne gösterir?",
+     "body": "Topa sahip olma yüzdesi, takımların topu ne kadar süre elinde tuttuğunu gösterir. Bu oran, maçın kimin kontrolünde geçtiği hakkında fikir verir."
+    },
+    {
+     "head": "Ne göstermez?",
+     "body": "Topu çok tutmak gol atılacağı anlamına gelmez. Yüzde yüksek olsa bile rakip net pozisyonlarla skor üretebilir."
+    },
+    {
+     "head": "Bağlamla okuyun",
+     "body": "Topu geriye dolaştırarak tutan takımla dikey pasla ilerleyen takım aynı oranı alabilir. Oyun tarzını ayrıca izlemek gerekir."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: bir takım yüzde altmış sahip olsun, ama rakibinden daha az şut atmış olsun. Bu durumda oranın tek başına anlamı kalmaz."
+    }
+   ],
+   "takeaway": "Topa sahip olma yüzdesi tek başına üstünlük değil, oyun kontrolü hakkında kısmi bilgi verir.",
+   "question": "Yüzde önemli mi, pozisyon mu?",
+   "hashtags": [
+    "#futbol",
+    "#macizleme",
+    "#istatistik"
+   ]
+  },
+  {
+   "id": "miz-isabetli-sut",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Toplam şut sayısı her zaman anlamlı mı?",
+   "title": "İsabetli şut",
+   "slides": [
+    {
+     "head": "Ne gösterir?",
+     "body": "İsabetli şut, kalecinin kurtarmak zorunda kaldığı ya da gole dönebilecek denemeleri sayar. Toplam şut ise her denemeyi kapsar."
+    },
+    {
+     "head": "Sınırı nedir?",
+     "body": "Uzaktan atılan çok sayıda şut az tehlike üretebilir. Bu yüzden toplam şut sayısını tek başına yorumlamak yanıltıcı olabilir."
+    },
+    {
+     "head": "Kalitesine bakın",
+     "body": "Ceza sahası içinden atılan şutlar, uzaktan çekilenlere göre daha değerlidir. Konum bilgisi, sayının anlamını ortaya koyar."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: bir takım on beş şut atsın ve üçü isabetli olsun. Rakip daha az deneme yapsa da hepsi kaleye yakın olabilir."
+    }
+   ],
+   "takeaway": "Toplam şut hacmi, isabetli şut ise kaliteyi gösterir; ikisini birlikte okuyun.",
+   "question": "Toplam şut mı, isabetli şut mu?",
+   "hashtags": [
+    "#futbol",
+    "#macizleme",
+    "#sut"
+   ]
+  },
+  {
+   "id": "miz-xg-tablosu",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Beklenen gol (xG) tablosu neyi anlatır?",
+   "title": "xG tablosu",
+   "slides": [
+    {
+     "head": "Ne demek?",
+     "body": "Beklenen gol (xG), bir şutun gole dönüşme olasılığını tahmin eden bir değerdir. Her pozisyona, benzer geçmiş şutlara dayanan bir oran verilir."
+    },
+    {
+     "head": "Nasıl okunur?",
+     "body": "Toplam xG, takımın yarattığı pozisyonların kalitesini özetler. Gerçek gol sayısıyla karşılaştırıldığında bitiricilik hakkında fikir verir."
+    },
+    {
+     "head": "Sınırı",
+     "body": "xG bir tahmindir, kesin sonuç değildir. Modelin kullandığı veri ve pozisyon bilgisine göre farklı değerler çıkabilir."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: bir takımın toplam xG değeri bir buçuk, gerçek golü ise üç olsun. Kısa dönemde şansın etkisi büyüktür; tek maçtan kesin yargı çıkmaz."
+    }
+   ],
+   "takeaway": "xG pozisyon kalitesini tahmin eder; tek maçta gol-xG farkını şans da açıklayabilir.",
+   "question": "Sonuç şans mı, bitiricilik mi?",
+   "hashtags": [
+    "#futbol",
+    "#macizleme",
+    "#xg"
+   ]
+  },
+  {
+   "id": "miz-pas-isabeti",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Yüksek pas isabeti her zaman üstünlük demek mi?",
+   "title": "Pas isabeti",
+   "slides": [
+    {
+     "head": "Ne gösterir?",
+     "body": "Pas isabeti, yapılan pasların ne kadarının hedefine ulaştığını gösterir. Takımın topu kontrol etme ve dağıtma disiplinine dair fikir verir."
+    },
+    {
+     "head": "Sınırı nedir?",
+     "body": "Pas isabeti yüksek olsa bile takım güvenli ama ileriye etkisiz pasları çoğaltabilir. Oyun tehlikeli bölgeye taşınmıyorsa oran yanıltır."
+    },
+    {
+     "head": "Nereye bakmalı?",
+     "body": "İleri paslar, ceza sahasına yapılan pasların sayısı ve kırılan savunma çizgileri daha değerlidir. Güvenli geriye paslar bunu tek başına açıklamaz."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: iki takım da yüzde doksan isabetle oynuyor, ancak birinin pasları çoğunlukla kendi yarı sahasında dönüyor. Oyunun yönü farklıdır."
+    }
+   ],
+   "takeaway": "Pas isabeti güvenliği gösterir; ilerleme ve tehlike için ileri pas ve yarattığı pozisyonlara bakın.",
+   "question": "Pas güvenli mi, tehlikeli mi?",
+   "hashtags": [
+    "#futbol",
+    "#macizleme",
+    "#pas"
+   ]
+  },
+  {
+   "id": "miz-ikili-mucadele",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "FUTBOL",
+   "hook": "İkili mücadele kazanma oranı neden önemlidir?",
+   "title": "İkili mücadeleler",
+   "slides": [
+    {
+     "head": "Ne anlatır?",
+     "body": "İkili mücadele, iki oyuncu arasında topa sahip olma yarışıdır. Kazanılan düello sayısı, takımın fiziksel ve taktik mücadelesini gösterir."
+    },
+    {
+     "head": "Oran nasıl okunur?",
+     "body": "Kazanma oranı yüksek olan takım, rakibin hücumunu sık kesmiş olabilir. Ancak oran, bu düellolardan kaç pozisyon çıktığını söylemez."
+    },
+    {
+     "head": "Nerede önemli?",
+     "body": "Kendi yarı sahasında, orta alanda ve kanat hattında kazanılan düellolar farklı etki yaratır. Konum bilgisi olmadan sayıyı yorumlamak zordur."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: bir takım yüzde altmış düello kazanıyor olsun. Bu veri tek başına üstünlük değil, mücadele gücü hakkında bir ipucudur."
+    }
+   ],
+   "takeaway": "İkili mücadele oranı mücadele gücünü gösterir; konum ve sonuç bilgisiyle birlikte değerlendirin.",
+   "question": "Düello sayısı mı, konum mu?",
+   "hashtags": [
+    "#futbol",
+    "#macizleme",
+    "#mucadele"
+   ]
+  },
+  {
+   "id": "miz-korner-sayisi",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Korner sayısı, tehlikeli takımı gösterir mi?",
+   "title": "Korner sayısı",
+   "slides": [
+    {
+     "head": "Ne gösterir?",
+     "body": "Korner sayısı, bir takımın rakip ceza sahasına kadar ulaştığını gösteren bir ipucudur. Rakip savunma geri çekilirse korner sayısı artabilir."
+    },
+    {
+     "head": "Yanıltıcı yönü",
+     "body": "Şutların kornere çevrilmesi ya da ortaların savunmadan çıkması da korner getirir. Net pozisyon olmadan da korner sayısı yükselebilir."
+    },
+    {
+     "head": "Ne bakılmalı?",
+     "body": "Korner atışlarından sonra gelen şutlar, ceza sahası içindeki temaslar ve kurtarmalar daha anlamlıdır. Bunlar tehlikenin gerçek boyutunu gösterir."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: bir takım on korner kullanmış ama hiçbirinden şut çıkmamış olsun. Bu, korner sayısının tek başına tehlike göstermediğini açıklar."
+    }
+   ],
+   "takeaway": "Korner sayısı baskıyı işaret edebilir; asıl tehlike ise atışlardan çıkan şutlarla ölçülür.",
+   "question": "Korner çok mu, tehlike çok mu?",
+   "hashtags": [
+    "#futbol",
+    "#macizleme",
+    "#korner"
+   ]
+  },
+  {
+   "id": "miz-basket-tempo",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Basketbolda tempo, skor kadar önemli mi?",
+   "title": "Tempo (pace)",
+   "slides": [
+    {
+     "head": "Tempo nedir?",
+     "body": "Tempo, bir takımın maçta ne kadar hızlı hücum yaptığını gösterir. Genellikle belirli bir sürede yapılan hücum sayısıyla ölçülür."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Hızlı tempo daha çok şut ve sayı üretebilir; yavaş tempo ise savunma ağırlıklı bir oyuna işaret eder. İkisi de tek başına başarı demek değildir."
+    },
+    {
+     "head": "Sınırı",
+     "body": "Hızlı oynamak top kaybını artırabilir. Bu yüzden tempo, hücum verimliliğiyle birlikte okunmalıdır."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: iki takım aynı sayıda hücumda sayı üretmiş olsun. Biri daha az hücumda aynı skora ulaşmışsa, verimliliği daha yüksek olabilir."
+    }
+   ],
+   "takeaway": "Tempo maçın hızını gösterir; asıl değerlendirme için hücum başına sayıya birlikte bakın.",
+   "question": "Hız mı, verimlilik mi?",
+   "hashtags": [
+    "#basketbol",
+    "#macizleme",
+    "#tempo"
+   ]
+  },
+  {
+   "id": "miz-ribaund-farki",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Ribaund farkı maçın kaderini belirler mi?",
+   "title": "Ribaund farkı",
+   "slides": [
+    {
+     "head": "Ne anlatır?",
+     "body": "Ribaund, kaçan şutun ardından topu almaktır. Ribaund farkı, iki takımın bu toplardaki üstünlüğünü gösterir ve ikinci şans sayısını etkiler."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Hücumda ribaund, aynı pozisyonda yeni bir şut hakkı demektir. Savunmada ribaund ise rakibe ikinci bir fırsat vermemek anlamına gelir."
+    },
+    {
+     "head": "Sınırı",
+     "body": "Yüksek ribaund sayısı her zaman üstünlük göstermez. Takım çok şut kaçırıyorsa rakip de daha fazla ribaund toplayabilir."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: bir takım on ribaund farkıyla önde olsun. Rakip daha az şut atmış olabilir; bu nedenle farkı şut hacmiyle birlikte değerlendirin."
+    }
+   ],
+   "takeaway": "Ribaund farkı ikinci şansları gösterir; şut hacmi ve verimlilikle birlikte okunmalıdır.",
+   "question": "Ribaund mu, şut isabeti mi?",
+   "hashtags": [
+    "#basketbol",
+    "#macizleme",
+    "#ribaund"
+   ]
+  },
+  {
+   "id": "miz-top-kaybi",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Top kaybı sayısı neden bu kadar önemli?",
+   "title": "Top kaybı",
+   "slides": [
+    {
+     "head": "Ne anlatır?",
+     "body": "Top kaybı, topun rakibe geçmesine yol açan hatalardır. Her kayıp, takım için hücum fırsatını kaybetmek ve rakibe hızlı geçiş vermek anlamına gelir."
+    },
+    {
+     "head": "Neden etkilidir?",
+     "body": "Rakip, kayıptan sonra kendi hücumunu çoğu zaman hızla başlatır. Bu da maçın temposunu değiştirebilir ve skoru kısa sürede etkileyebilir."
+    },
+    {
+     "head": "Ne bakılmalı?",
+     "body": "Kayıpların nerede ve hangi baskıyla oluştuğuna bakın. Kendi yarı sahasındaki kayıplar, rakip sahadakilerden daha tehlikeli olabilir."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: iki takım aynı sayıda hücum yapsın, ama biri on fazla top kaybetsin. Bu fark, skor farkının önemli bir kısmını açıklayabilir."
+    }
+   ],
+   "takeaway": "Top kaybı rakibe bedava hücum vermek demektir; kaybın hangi bölgede olduğu da önemlidir.",
+   "question": "Kayıp sayısı mı, kayıp yeri mi?",
+   "hashtags": [
+    "#basketbol",
+    "#macizleme",
+    "#topkaybi"
+   ]
+  },
+  {
+   "id": "miz-serbest-atis",
+   "series": "MAÇ İZLEME REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Serbest atış oranı maçı nasıl etkiler?",
+   "title": "Serbest atış oranı",
+   "slides": [
+    {
+     "head": "Ne gösterir?",
+     "body": "Serbest atış oranı, takımın faul atışlarını ne kadar isabetle kullandığını gösterir. Maçların son dakikalarında küçük farklar belirleyici olabilir."
+    },
+    {
+     "head": "Yanıltıcı yönü",
+     "body": "Çok serbest atış kazanmak tek başına üstünlük göstermez. Önemli olan, kazanılan atışların sayıya dönüşme oranıdır."
+    },
+    {
+     "head": "Son dakikalar",
+     "body": "Maç sonunda serbest atış isabeti, kısa sürede skor farkını açabilir ya da kapatabilir. Bu yüzden son dakika performansını ayrıca izleyin."
+    },
+    {
+     "head": "Varsayım örneği",
+     "body": "Varsayım: iki takım da on serbest atış kullansın. Biri yüzde sekseni, diğeri yüzde kırkı isabet ederse, fark dört sayıya dönüşür."
+    }
+   ],
+   "takeaway": "Serbest atış oranı son dakikalarda kritik fark yaratabilir; kazanılan atış sayısıyla birlikte bakın.",
+   "question": "Atış sayısı mı, isabet oranı mı?",
+   "hashtags": [
+    "#basketbol",
+    "#macizleme",
+    "#serbestatis"
+   ]
   }
  ]
 }
