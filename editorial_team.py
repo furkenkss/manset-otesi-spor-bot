@@ -179,7 +179,7 @@ def run_publishing_specialist(
         if not is_sports_bot and sports_exclude_keywords and any(k in full_l for k in sports_exclude_keywords):
             _log("PAYLAŞIM UZMANI - RED", "Araştırma RED: spor haberi engellendi")
             return False, {}, "Araştırma RED: spor haberi engellendi"
-        if is_breaking and (article.get("corroborations", 1) < 2 or article.get("trusted_corroborations", 0) < 1):
+        if is_breaking and not article.get("desk_major_event") and (article.get("corroborations", 1) < 2 or article.get("trusted_corroborations", 0) < 1):
             _log("PAYLAŞIM UZMANI - RED", "Araştırma RED: son dakika yetersiz teyit")
             return False, {}, "Araştırma RED: son dakika yetersiz teyit"
         notes.append("Araştırma OK")

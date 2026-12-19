@@ -151,7 +151,7 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
         d.text((96, top + 62), nm, font=nf, fill=WHITE)
         d.text((96, top + 112), highlight.get("team", ""), font=_font(22), fill=MUTED)
         d.text((W - 96, top + 90), highlight.get("line", ""), font=_font(34, True), fill=hc, anchor="rm")
-    _footer(d, NBA_BLUE, "Veri: ESPN")
+    _footer(d, NBA_BLUE, "")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
 
@@ -199,7 +199,7 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
         for k, x in cols.items():
             d.text((x, cy), str(vals[k] if vals[k] is not None else ""), font=f_b if k == "P" else f_reg,
                    fill=WHITE if k == "P" else MUTED, anchor="rm")
-    _footer(d, SUPERLIG_RED, "Veri: ESPN")
+    _footer(d, SUPERLIG_RED, "")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
 
@@ -283,6 +283,6 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
             split = 64 + int((W - 128) * hnum / tot)
             d.rounded_rectangle([(64, bar_y), (max(70, split), bar_y + 10)], radius=5, fill=accent)
             y += 74
-    _footer(d, accent, "Veri: ESPN")
+    _footer(d, accent, "")
     img.save(out_path, format="JPEG", quality=93)
     return out_path

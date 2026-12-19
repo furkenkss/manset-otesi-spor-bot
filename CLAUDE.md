@@ -20,6 +20,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `board_upgrades.py`, `growth_engine_v2.py`, `growth_and_ops.py`, `ops_plus.py`, `media_hd.py` | Büyüme, operasyon, bildirim, HD görsel modülleri |
 | `original_content.py` + `content_bank/` | Telifsiz özgün bilgi carousel'ları: kendi yazdığımız evergreen kartlar (JSON), Pillow ile 6 slayt (kapak, 4 bilgi, takip et kapanışı), Story duyurusu. `mode=original`, günde en çok 2 (sabah/akşam slot kilidi) |
 | `cronjob_sync.py` + `cronjob_sync.yml` | cron-job.org köprüsü: workflow'daki her cron slotu için cron-job.org'da `workflow_dispatch` işi kurar (GitHub cron gecikmesine karşı). Elle çalışır: plan/sync/refresh/remove |
+| `category_desks.py` | Kategori masaları (kural tabanlı, Gemini harcamaz): "O anlar kamerada" gibi video vaadini başlık/özetten siler, taze büyük depremi (TR ≥5.0, dünya ≥6.5) SON DAKİKA olarak işaretler (`desk_major_event`) |
 | `dry_run.py` | `DRY_RUN=1` deneme modu: Instagram/ImgBB/Telegram/Discord sahte, çıktılar `dryrun_out/` → `media` dalı |
 | `sports_cards.py` | NBA gece sonuçları, tam Süper Lig puan durumu ve maç sonu kartı tasarımları (ağ çağrısı yok) |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |
@@ -53,6 +54,8 @@ Opsiyonel repo değişkenleri (Settings > Secrets and variables > Actions > Vari
 - `GEMINI_MODEL`: virgüllü model listesi, başa eklenir (varsayılan zincir `gemini-2.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.8-flash`)
 - `GRAPH_API_VERSION`: varsayılan `v25.0` (v21.0 21 Ocak 2027'de kapanıyor)
 - `MEDIA_BLOCKLIST_SOURCES`: virgüllü kaynak adları; bu yayıncıların fotoğraf/videosu kullanılmaz (itiraz gelirse)
+- `SHOW_SOURCE_CREDIT`: `1` ise kart/açıklamalarda `Kaynak:` satırı geri gelir (varsayılan kapalı, kullanıcı isteği)
+- `ALLOW_PUBLISHER_VIDEO`: `1` ise haber sayfasındaki yayıncı .mp4'ü Reels'te kullanılır (varsayılan kapalı: TRT vb. videolar telifli)
 Secret değerlerini sohbete/loga yazma.
 
 ## Çalışma kuralları (Claude için)
@@ -70,5 +73,5 @@ Secret değerlerini sohbete/loga yazma.
 - `SPORTS_EXCLUDE_KEYWORDS` bu botta tanımlı değil; yalnızca `not is_sports_bot` dalında geçtiği için zararsız ölü kod (haber botunda tanımlı).
 - `editorial_team.py` / `media_hd.py` içinde bot.py'de yeniden tanımlandığı için kullanılmayan kopyalar var (`strip_ui_junk`, `LEAGUE_TV_CHANNELS_TR` vb.). Çalışan sürüm `bot.py`'dekidir.
 - Instagram token'ı elle yenileniyor (otomatik yenileme yok); `main()` günde bir kez kalan süreyi kontrol edip ≤7 günde bildirim gönderir.
-- Haber fotoğrafları yayıncı sitelerinden çekilir; atıf (`Kaynak:`) var ama lisans yok. Risk için `MEDIA_BLOCKLIST_SOURCES`.
+- Haber fotoğrafları yayıncı sitelerinden çekilir; lisans yok ve `Kaynak:` satırı artık varsayılan kapalı. Risk için `MEDIA_BLOCKLIST_SOURCES`.
 - Repo public olmak zorunda: Instagram, `raw.githubusercontent.com` URL'lerinden medya indirir.
