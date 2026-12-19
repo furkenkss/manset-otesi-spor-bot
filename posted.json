@@ -25,14 +25,10 @@
     "https://www.sozcu.com.tr/besiktas-fuzul-belgrad-da-dagildi-euroleague-de-40-sayilik-yenilgi-p390879",
     "https://www.aspor.com.tr/futbol/2026/12/18/bayerrn-munih-evinde-werder-bremeni-maglup-etti",
     "https://www.sozcu.com.tr/emre-hocanin-yerinde-olsam-nihat-kahveci-den-fenerbahceli-yildiza-sert-elestiri-boylesini-daha-once-p390870",
-    "https://www.sabah.com.tr/spor/futbol/2026/12/18/inter-lecce-deplasmaninda-farkli-galip"
+    "https://www.sabah.com.tr/spor/futbol/2026/12/18/inter-lecce-deplasmaninda-farkli-galip",
+    "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-super-ligde-bugun-erzurumspor-fk-ile-karsilasacak/4164323"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "TFF Başkan Vekili İbrahim Özbay hastaneye kaldırıldı"
-    },
     {
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
@@ -127,6 +123,11 @@
       "category": "FUTBOL",
       "source": "Sabah Spor",
       "title": "Inter, Lecce deplasmanında farklı galip!"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "İstanbul Başakşehir, Süper Lig'de bugün Erzurumspor FK ile karşılaşacak"
     }
   ],
   "daily_counts": {
@@ -139,14 +140,14 @@
     "2026-12-19": {
       "reels": 3,
       "posts": 2,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-19T02:56:53.421810+03:00",
   "last_breaking_iso": "",
-  "last_source": "Sabah Spor",
-  "last_category": "FUTBOL",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -456,6 +457,18 @@
         "lecce"
       ],
       "title": "Inter, Lecce deplasmanında farklı galip!"
+    },
+    {
+      "ts": 1797639914.671729,
+      "kw": [
+        "başakşehir",
+        "bugün",
+        "erzurumspor",
+        "karşılaşacak",
+        "stanbul",
+        "süper"
+      ],
+      "title": "İstanbul Başakşehir, Süper Lig'de bugün Erzurumspor FK ile karşılaşacak"
     }
   ],
   "posted_scores": [
