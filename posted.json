@@ -156,8 +156,8 @@
     },
     "2026-12-19": {
       "reels": 11,
-      "posts": 7,
-      "stories": 9,
+      "posts": 8,
+      "stories": 10,
       "breaking": 1
     }
   },
@@ -175,20 +175,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797617320.8830488,
-      "kw": [
-        "amed",
-        "cezalı",
-        "duruma",
-        "düştü",
-        "fenerbahçe",
-        "futbolcu",
-        "maçında",
-        "yıldız"
-      ],
-      "title": "Fenerbahçe'de yıldız futbolcu Amed SF maçında cezalı duruma düştü!"
-    },
     {
       "ts": 1797618501.9368563,
       "kw": [
@@ -529,7 +515,8 @@
     }
   ],
   "posted_scores": [
-    "2026-12-18|tur.1|Kasimpasa|Fenerbahce"
+    "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
+    "2026-12-19|tur.1|Galatasaray|Alanyaspor"
   ],
   "prev_standings": {},
   "posted_matchdays": [
