@@ -30,14 +30,10 @@
     "https://www.fotomac.com.tr/euroleague/2026/12/18/besiktas-sirbistanda-kizilyildiza-maglup",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaraya-osimhen-mujdesi-almanyadaki-doktoru-konustu",
     "https://www.cnnturk.com/spor/basketbol/galatasarayda-isil-alben-donemi-sona-erdi-ayriligin-perde-arkasini-acikladi-3509255",
-    "https://www.aspor.com.tr/besiktas/2026/12/19/besiktasin-borcu-aciklandi"
+    "https://www.aspor.com.tr/besiktas/2026/12/19/besiktasin-borcu-aciklandi",
+    "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-memphis-grizzlies-potasina-25-sayi-43419907"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Fotospor",
-      "title": "Gençlerbirliği Galatasaray'dan oyuncu alacak"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -132,6 +128,11 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Beşiktaş'ın borcu açıklandı!"
+    },
+    {
+      "category": "MİLLİ TAKIM",
+      "source": "Hürriyet Spor",
+      "title": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!"
     }
   ],
   "daily_counts": {
@@ -143,15 +144,15 @@
     },
     "2026-12-19": {
       "reels": 5,
-      "posts": 4,
+      "posts": 5,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T15:25:09.782880+03:00",
+  "last_post_iso": "2026-12-19T15:39:28.973379+03:00",
   "last_breaking_iso": "",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Hürriyet Spor",
+  "last_category": "MİLLİ TAKIM",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -482,6 +483,18 @@
         "borcu"
       ],
       "title": "Beşiktaş'ın borcu açıklandı!"
+    },
+    {
+      "ts": 1797684060.691361,
+      "kw": [
+        "alperen",
+        "grizzlies",
+        "memphis",
+        "potasına",
+        "sayı",
+        "şengün"
+      ],
+      "title": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!"
     }
   ],
   "posted_scores": [
