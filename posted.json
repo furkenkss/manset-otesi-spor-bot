@@ -46,14 +46,10 @@
     "https://www.fotospor.com.tr/avrupadan-futbol/manchester-unitedda-pochettino-para-tek-cikis-yolu-degil-719634",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/ugurcan-cakir-3-bolgede-daha-keskin-olmaliydik",
     "https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html",
-    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasarayda-roland-sallai-gaziantep-fk-macinda-cezali-duruma-dustu"
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasarayda-roland-sallai-gaziantep-fk-macinda-cezali-duruma-dustu",
+    "https://www.sozcu.com.tr/8-gol-yiyen-takimin-teknik-direktorunden-basin-toplantisinda-olay-istek-kimse-ne-oldugunu-anlayamadi-p392063"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Fotomaç",
-      "title": "Beşiktaş Sırbistan'da Kızılyıldız'a mağlup!"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -148,6 +144,11 @@
       "category": "SÜPER LİG",
       "source": "A Spor",
       "title": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı"
     }
   ],
   "daily_counts": {
@@ -166,13 +167,13 @@
     "2026-12-20": {
       "reels": 1,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-20T00:59:27.160746+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
+  "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -492,6 +493,23 @@
         "sallai"
       ],
       "title": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!"
+    },
+    {
+      "ts": 1797719446.1831155,
+      "kw": [
+        "anlayamadı",
+        "basın",
+        "direktöründen",
+        "istek",
+        "kimse",
+        "olay",
+        "olduğunu",
+        "takımın",
+        "teknik",
+        "toplantısında",
+        "yiyen"
+      ],
+      "title": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı"
     }
   ],
   "posted_scores": [
@@ -510,6 +528,7 @@
   ],
   "score_retries": {},
   "run_slots": {
-    "1907": 1797717567.1608968
+    "1907": 1797717567.1608968,
+    "1934": 1797719287.6636546
   }
 }
