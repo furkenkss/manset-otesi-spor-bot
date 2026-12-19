@@ -1,0 +1,1924 @@
+{
+ "items": [
+  {
+   "id": "kural-ofsayt",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Ofsaytı 30 saniyede anla",
+   "title": "Ofsayt kuralı",
+   "slides": [
+    {
+     "head": "Temel fikir",
+     "body": "Pas anında rakip yarı sahada olup hem toptan hem sondan ikinci rakipten kaleye daha yakın duran oyuncu ofsayt konumundadır."
+    },
+    {
+     "head": "Konum tek başına yetmez",
+     "body": "Ofsayt konumunda olmak ceza değildir. Bayrak için oyuncunun oyuna müdahale etmesi, rakibe engel olması ya da o konumdan avantaj sağlaması gerekir."
+    },
+    {
+     "head": "Hangi an önemli?",
+     "body": "Konum, topun takım arkadaşı tarafından oynandığı ya da ona dokunulduğu anda belirlenir. Oyuncunun sonradan geri düşmesi ya da ileri koşması bu kararı değiştirmez."
+    },
+    {
+     "head": "Ofsayt olmayan durumlar",
+     "body": "Kale vuruşu, taç atışı ya da köşe vuruşundan doğrudan alınan pasta ofsayt yoktur. Kendi yarı sahasındaki oyuncu da ofsayt olamaz."
+    }
+   ],
+   "takeaway": "Ofsayt, pas anında ve rakip yarı sahada ölçülür.",
+   "question": "Sence ofsayt kararında konum mu, müdahale mi daha belirleyici olmalı?",
+   "hashtags": [
+    "#futbol",
+    "#ofsayt",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "kural-var",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "VAR her pozisyona karışmaz",
+   "title": "VAR ne zaman müdahale eder?",
+   "slides": [
+    {
+     "head": "Dört net alan",
+     "body": "Video yardımcı hakem yalnızca gol, penaltı, direkt kırmızı kart ve yanlış oyuncuya kart gösterilmesi kararlarına karışabilir."
+    },
+    {
+     "head": "Açık hata ilkesi",
+     "body": "Sahadaki hakemin kararı net biçimde yanlışsa VAR devreye girer. Yoruma açık pozisyonlarda genellikle sahadaki hakemin kararı korunur."
+    },
+    {
+     "head": "Son karar kimin?",
+     "body": "VAR öneride bulunur, son kararı sahadaki hakem verir. Hakem kenardaki ekranda görüntüyü izleyebilir ya da VAR'ın bilgisine güvenerek karar verebilir."
+    },
+    {
+     "head": "Gol sonrası kontrol",
+     "body": "Gol incelemesinde hücumun başladığı ana kadar geri gidilebilir. Bu yüzden gol sevinci sürerken bile karar sonradan değişebilir."
+    }
+   ],
+   "takeaway": "VAR küçük hataları değil, maçın sonucunu etkileyen net hataları düzeltir.",
+   "question": "Sence VAR maçın heyecanını artırıyor mu, bozuyor mu?",
+   "hashtags": [
+    "#futbol",
+    "#var",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "kural-el-ile-oynama",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Her top eli, el sayılmaz",
+   "title": "El ile oynama mantığı",
+   "slides": [
+    {
+     "head": "Kasıt aranır",
+     "body": "Oyuncu kolunu topa doğru hareket ettirerek bilerek dokunursa el ile oynama ihlali yapar. Topun kola kendiliğinden çarpması her zaman ihlal değildir."
+    },
+    {
+     "head": "Vücudu büyütmek",
+     "body": "Kol doğal olmayan biçimde yukarıda ya da açıkta durup vücudu büyütüyorsa, top bu kola çarptığında genellikle ihlal verilir."
+    },
+    {
+     "head": "Çok yakın mesafe",
+     "body": "Top çok yakından gelir ve oyuncunun tepki süresi kalmazsa, kolun konumu doğal sayılıp ihlal verilmeyebilir. Konum ve mesafe belirleyicidir."
+    },
+    {
+     "head": "Golde ayrı kural",
+     "body": "Top kasıtsız bile olsa elle ya da kolla doğrudan rakip kaleye girerse gol geçersiz sayılır. Bu kural kaleciye de uygulanır."
+    }
+   ],
+   "takeaway": "El ile oynamada ölçü, kolun konumu ve topa tepki süresidir.",
+   "question": "Sence el kararında kasıt mı, kolun konumu mu daha belirleyici olmalı?",
+   "hashtags": [
+    "#futbol",
+    "#elleoynama",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "kural-penalti-tekrari",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Penaltı bazen yeniden atılır",
+   "title": "Penaltı tekrarı",
+   "slides": [
+    {
+     "head": "Ne zaman tekrar?",
+     "body": "Penaltı atılırken kurallara aykırı bir durum olur ve bu durum sonucu etkilerse hakem vuruşu tekrarlatabilir."
+    },
+    {
+     "head": "Kaleci çizgiyi bırakırsa",
+     "body": "Kalecinin vuruş anında ayağının en az bir kısmı çizgide ya da çizginin gerisinde olmalıdır. Kurallara aykırı çıkıp atışı kurtarırsa penaltı tekrarlanır."
+    },
+    {
+     "head": "Alana erken girmek",
+     "body": "Atış yapılmadan önce hücum oyuncusu ceza alanına girerse ve gol olursa vuruş tekrarlanır. Erken giren savunmacı gol olursa golü bozmaz."
+    },
+    {
+     "head": "Atıcının hilesi",
+     "body": "Atıcı koşusunu tamamladıktan sonra hileli hareketle kaleciyi yanıltırsa, hakem onu sarı kartla cezalandırır."
+    }
+   ],
+   "takeaway": "Penaltının tekrarı, vuruşun kurallara uygun yapılıp yapılmadığına bağlıdır.",
+   "question": "Sence kaleci çizgiden erken çıkarsa vuruş tekrarı mı, sarı kart mı verilmeli?",
+   "hashtags": [
+    "#futbol",
+    "#penalti",
+    "#kural"
+   ]
+  },
+  {
+   "id": "kural-avantaj",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Hakem neden düdüğü çalmaz?",
+   "title": "Avantaj kuralı",
+   "slides": [
+    {
+     "head": "Ne demek?",
+     "body": "Faul olduğunda, ihlale uğrayan takım avantajlı durumdaysa hakem düdüğü çalmadan oyunun devamına izin verebilir."
+    },
+    {
+     "head": "Amaç oyunu korumak",
+     "body": "Kural faul yapan takıma değil, ihlale uğrayan takıma yarar. Oyunu durdurmak bazen mağdur takımı faulden daha fazla cezalandırır."
+    },
+    {
+     "head": "Gelişmezse ne olur?",
+     "body": "Avantaj birkaç saniye içinde işe yaramazsa hakem oyunu ilk ihlalin yerine geri çevirir ve serbest vuruş ya da penaltı verir."
+    },
+    {
+     "head": "Kart unutulmaz",
+     "body": "Avantaj uygulansa bile ihlalin kart gerektirdiği durumlarda hakem kartı oyun bir sonraki durduğunda gösterebilir."
+    }
+   ],
+   "takeaway": "Avantaj, faulü yok saymak değil, cezayı ertelemektir.",
+   "question": "Sence hakem avantajı erken mi bozmalı, biraz bekleyip mi?",
+   "hashtags": [
+    "#futbol",
+    "#avantaj",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "kural-sari-kirmizi-kart",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Sarı ile kırmızı arasındaki fark",
+   "title": "Sarı ve kırmızı kart",
+   "slides": [
+    {
+     "head": "Sarı kart",
+     "body": "Sarı kart bir uyarıdır. Antisportif davranış, itiraz, oyunu geciktirme ya da taktik faul gibi durumlarda gösterilir."
+    },
+    {
+     "head": "Kırmızı kart",
+     "body": "Kırmızı kart oyuncuyu oyundan çıkarır. Ağır faul, şiddet, net gol yolunu faulle kesmek ya da hakaret gibi durumlarda verilir."
+    },
+    {
+     "head": "İkinci sarı",
+     "body": "Aynı maçta ikinci sarı kartı gören oyuncuya kırmızı kart gösterilir ve oyuncu oyundan çıkar."
+    },
+    {
+     "head": "Eksik devam",
+     "body": "Kırmızı kart gören oyuncunun yerine yedek girmez. Takım maçı sahada kalan oyuncularla tamamlar."
+    }
+   ],
+   "takeaway": "Sarı uyarır, kırmızı oyundan çıkarır; takım eksik devam eder.",
+   "question": "Sence taktik faulde sarı kart mı yeterli, daha ağır ceza mı gerekir?",
+   "hashtags": [
+    "#futbol",
+    "#kart",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "kural-serbest-vurus",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Bu serbest vuruştan gol olur mu?",
+   "title": "Direkt ve endirekt serbest vuruş",
+   "slides": [
+    {
+     "head": "Direkt serbest vuruş",
+     "body": "Vuran oyuncu doğrudan kaleyi hedefleyebilir. Top başka kimseye değmeden ağlara giderse gol sayılır."
+    },
+    {
+     "head": "Endirekt serbest vuruş",
+     "body": "Gol için topun kaleye girmeden önce vuran dışında en az bir oyuncuya değmesi gerekir. Aksi hâlde gol sayılmaz."
+    },
+    {
+     "head": "Nasıl anlaşılır?",
+     "body": "Hakem endirekt serbest vuruşta bir kolunu yukarı kaldırır. Top başka bir oyuncuya değene ya da oyun dışına çıkana kadar kolunu indirmez."
+    },
+    {
+     "head": "Mesafe kuralı",
+     "body": "Her iki vuruşta da rakip oyuncular, vuruş yapılana kadar topa en az 9,15 metre uzakta durmak zorundadır."
+    }
+   ],
+   "takeaway": "Direkt vuruşta gol doğrudan olur, endirekt vuruşta araya bir dokunuş gerekir.",
+   "question": "Sence serbest vuruşta doğrudan şut mu, kısa pas mı daha etkili?",
+   "hashtags": [
+    "#futbol",
+    "#serbestvurus",
+    "#kural"
+   ]
+  },
+  {
+   "id": "kural-tac",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Taçtan doğrudan gol olmaz",
+   "title": "Taç atışı kuralı",
+   "slides": [
+    {
+     "head": "Ne zaman verilir?",
+     "body": "Top yerden ya da havadan yan çizgiyi tamamen aştığında, topa en son dokunan oyuncunun rakibine taç atışı verilir."
+    },
+    {
+     "head": "Doğru atış",
+     "body": "Oyuncu sahaya dönük durur, her iki ayağının bir kısmı çizgide ya da dışarıda yerde olur ve topu iki elle, başının arkasından fırlatır."
+    },
+    {
+     "head": "Doğrudan gol yok",
+     "body": "Taçtan atılan top başka birine değmeden rakip kaleye girerse gol sayılmaz, kale vuruşu verilir. Kendi kaleye girerse köşe vuruşu olur."
+    },
+    {
+     "head": "Ofsayt yok",
+     "body": "Taç atışından doğrudan alınan pasta ofsayt cezası verilmez. Hatalı atılan taç ise rakip takıma verilir."
+    }
+   ],
+   "takeaway": "Taç doğru teknikle atılır, doğrudan gol olmaz ve ofsayt aranmaz.",
+   "question": "Sence taç atışını uzun ortayla mı, kısa pasla mı kullanmak daha tehlikeli?",
+   "hashtags": [
+    "#futbol",
+    "#tac",
+    "#kural"
+   ]
+  },
+  {
+   "id": "kural-kale-vurusu",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Kale vuruşunda top ceza sahasından çıkmak zorunda değil",
+   "title": "Kale vuruşu kuralı",
+   "slides": [
+    {
+     "head": "Ne zaman verilir?",
+     "body": "Hücum eden takımın son dokunduğu top, gol olmadan kale çizgisini yerden ya da havadan tamamen geçerse savunma takımı kale vuruşu kullanır."
+    },
+    {
+     "head": "Nereden vurulur?",
+     "body": "Top, kale alanının içinde duran hâlde vurulur. Kaleci ya da herhangi bir savunma oyuncusu vuruşu kullanabilir."
+    },
+    {
+     "head": "Ceza sahası şartı",
+     "body": "Top vurulup açıkça hareket ettiği anda oyundadır; ceza sahasından çıkması gerekmez. Rakipler topun oyuna girmesini ceza sahası dışında bekler."
+    },
+    {
+     "head": "Ofsayt ve gol",
+     "body": "Kale vuruşunda ofsayt aranmaz. Top doğrudan rakip kaleye girerse gol sayılır, kendi kaleye girerse köşe vuruşu verilir."
+    }
+   ],
+   "takeaway": "Kale vuruşu, hücumun çizgiyi aşan topunun ardından savunmaya verilen yeniden başlama yoludur.",
+   "question": "Sence kale vuruşunu kısa pasla mı, uzun vuruşla mı başlatmak daha doğru?",
+   "hashtags": [
+    "#futbol",
+    "#kalevurusu",
+    "#kural"
+   ]
+  },
+  {
+   "id": "kural-hakem-topu",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Oyun durunca top kime gider?",
+   "title": "Hakem topu",
+   "slides": [
+    {
+     "head": "Neden kullanılır?",
+     "body": "Hakem oyunu kuralda öngörülmeyen bir nedenle, örneğin sakatlık ya da dış etki yüzünden durdurursa oyun hakem topuyla yeniden başlar."
+    },
+    {
+     "head": "Nasıl atılır?",
+     "body": "Top, oyunun durduğu yerde yere bırakılır ve yere değdiği anda oyundadır. Hakem topu bırakırken diğer oyuncular en az 4 metre uzakta olur."
+    },
+    {
+     "head": "Kime verilir?",
+     "body": "Top genellikle oyun durduğunda topa son dokunan takımdan bir oyuncuya bırakılır. Ceza sahası içindeyse savunma kalecisine verilir."
+    },
+    {
+     "head": "Sakatlıkta gelenek",
+     "body": "Sakatlık nedeniyle oyun durunca rakip topu centilmence geri verir. Bu bir zorunluluk değil, sportmenlik geleneğidir."
+    }
+   ],
+   "takeaway": "Hakem topu, kuralın öngörmediği duruşlardan sonra oyunu yeniden başlatır.",
+   "question": "Sence sakatlık sonrası topu geri vermek sportmenlik mi, zorunluluk mu olmalı?",
+   "hashtags": [
+    "#futbol",
+    "#hakemtopu",
+    "#kural"
+   ]
+  },
+  {
+   "id": "kural-uzatma-suresi",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Uzatma süresi rastgele değil",
+   "title": "İlave süre nasıl belirlenir?",
+   "slides": [
+    {
+     "head": "Neden ek süre var?",
+     "body": "Futbolda süre durmaz. Oyunun fiilen oynanmadığı kayıplar hakem tarafından not edilir ve devrenin sonuna eklenir."
+    },
+    {
+     "head": "Ne hesaba katılır?",
+     "body": "Oyuncu değişiklikleri, sakatlık kontrolleri, gol sevinçleri, VAR incelemeleri ve zaman geciktirme ek süreye etki eden başlıca nedenlerdir."
+    },
+    {
+     "head": "Dördüncü hakem",
+     "body": "Dördüncü hakem, hakemin belirlediği asgari ek süreyi tabelayla gösterir. Süre, gerekirse hakemin kararıyla uzayabilir."
+    },
+    {
+     "head": "Bitiş zamanı",
+     "body": "Ek süre dolsa bile oyunun durmasını hakem belirler. Bu yüzden son düdük tabelada gösterilen dakikadan sonra da gelebilir."
+    }
+   ],
+   "takeaway": "İlave süre, oyunun durduğu anların toplamına göre belirlenir.",
+   "question": "Sence ilave süre tabelayla mı gösterilmeli, hakemin takdirinde mi kalmalı?",
+   "hashtags": [
+    "#futbol",
+    "#ilavesure",
+    "#hakem"
+   ]
+  },
+  {
+   "id": "kural-penalti-atislari",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Seri penaltının sırası nasıl işler?",
+   "title": "Penaltı atışları sırası",
+   "slides": [
+    {
+     "head": "Ne zaman başlar?",
+     "body": "Maçın bir galibi olması gerekiyorsa ve normal süre ile varsa uzatmalar eşitliği bozmadıysa, galip penaltı atışlarıyla belirlenir."
+    },
+    {
+     "head": "Sıra nasıl?",
+     "body": "Yazı tura ile hangi takımın ilk vuracağı belirlenir. Takımlar sırayla atış yapar; oyuncular maç sonunda sahada olan oyunculardır."
+    },
+    {
+     "head": "Erken bitebilir",
+     "body": "Bir takım, rakibin kalan atışlarıyla bile yakalayamayacağı bir üstünlüğe ulaşırsa seri o noktada sona erer."
+    },
+    {
+     "head": "Eşitlik sürerse",
+     "body": "İlk beş atışta eşitlik bozulmazsa ani ölüm başlar. Her turda iki takım birer atış yapar ve fark çıkarsa seri biter."
+    }
+   ],
+   "takeaway": "Seri penaltıda takımlar sırayla vurur, eşitlik sürerse ani ölüm devreye girer.",
+   "question": "Sence penaltıyı sert şutla mı, köşeye yerleştirerek mi atmak daha güvenli?",
+   "hashtags": [
+    "#futbol",
+    "#penalti",
+    "#kural"
+   ]
+  },
+  {
+   "id": "kural-deplasman-golu",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Deplasman golü neden kalktı?",
+   "title": "Deplasman golü kuralı",
+   "slides": [
+    {
+     "head": "Eski mantık",
+     "body": "İki maçlı eleme turlarında toplam skor eşitse, deplasmanda daha fazla gol atan takım turu geçerdi."
+    },
+    {
+     "head": "Neden tartışıldı?",
+     "body": "Kural, evde yenen golü deplasmanda yenen gole göre daha ağır hâle getiriyordu. Ev sahibi avantajı da eskisi kadar belirgin değildi."
+    },
+    {
+     "head": "Yeni durum",
+     "body": "UEFA kulüp kupalarında kural 2021-22 sezonundan beri uygulanmıyor. Toplam skor eşitse uzatmalar ve gerekirse penaltılar oynanır."
+    },
+    {
+     "head": "Ne değişti?",
+     "body": "Artık iki ayrı sahada atılan gol aynı değeri taşır. Takımlar deplasmanda gol yemekten çekinerek oynamak zorunda kalmaz."
+    }
+   ],
+   "takeaway": "Deplasman golü kalkınca iki sahada atılan goller aynı değeri taşıyor.",
+   "question": "Sence iki maçlı turda deplasman golü mü, uzatma mı daha adil?",
+   "hashtags": [
+    "#futbol",
+    "#deplasmangolu",
+    "#avrupa"
+   ]
+  },
+  {
+   "id": "kural-oyuncu-degisikligi",
+   "series": "KURAL REHBERİ",
+   "category": "FUTBOL",
+   "hook": "Değişiklik hakkı sonsuz değil",
+   "title": "Oyuncu değişikliği mantığı",
+   "slides": [
+    {
+     "head": "Temel kural",
+     "body": "Bir maçta kullanılabilecek değişiklik sayısını futbol kuralları değil, müsabakayı düzenleyen organizasyon belirler."
+    },
+    {
+     "head": "Geri dönüş yok",
+     "body": "Genel kural olarak oyundan çıkan oyuncu aynı maçta yeniden oyuna giremez. Bu yüzden her değişiklik tek yönlü bir karardır."
+    },
+    {
+     "head": "Nasıl yapılır?",
+     "body": "Değişiklik oyun durmuşken ve hakemin izniyle yapılır. Giren oyuncu, çıkan oyuncu sahadan ayrıldıktan sonra hakemin işaretiyle sahaya girer."
+    },
+    {
+     "head": "Strateji unsuru",
+     "body": "Değişiklik sakatlık, yorgunluk ya da taktik ihtiyaç için yapılır. Doğru zamanlama maçın seyrini değiştirebilir."
+    }
+   ],
+   "takeaway": "Değişiklik hakkı sınırlıdır; doğru anda kullanmak maçı etkiler.",
+   "question": "Sence değişikliği erken mi, geç mi yapmak daha etkili?",
+   "hashtags": [
+    "#futbol",
+    "#degisiklik",
+    "#kural"
+   ]
+  },
+  {
+   "id": "taktik-gegenpress",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Top kaybedilince hemen pres",
+   "title": "Gegenpress nedir?",
+   "slides": [
+    {
+     "head": "Kısaca",
+     "body": "Gegenpress, top kaybedildiği anda geri çekilmek yerine hemen rakibin üstüne çıkıp topu hızla geri almaya çalışmaktır."
+    },
+    {
+     "head": "Neden işe yarar?",
+     "body": "Top yeni kazanıldığında rakip düzensizdir. Topu orada geri almak, kaleye kısa ve hızlı bir yol açabilir."
+    },
+    {
+     "head": "Gerekli şartlar",
+     "body": "Oyuncuların birbirine yakın durması ve aynı anda harekete geçmesi gerekir. Tek kişinin koşusu yetmez, pres ortak bir hareket olmalıdır."
+    },
+    {
+     "head": "Riski",
+     "body": "Pres bir adım geç kalırsa oyuncular arasında boşluk açılır ve rakip bu alanı hızlı hücumla kullanabilir. Pres yoğun koşu da ister."
+    }
+   ],
+   "takeaway": "Gegenpress, top kaybedilir kaybedilmez onu geri almayı hedefler.",
+   "question": "Sence maçı yüksek pres mi kazandırır, kontrollü top oyunu mu?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#gegenpress"
+   ]
+  },
+  {
+   "id": "taktik-blok",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Yüksek blok mu, alçak blok mu?",
+   "title": "Yüksek blok ve alçak blok",
+   "slides": [
+    {
+     "head": "Yüksek blok",
+     "body": "Takım savunma hattını ve oyuncularını rakip yarı sahaya yakın tutar. Amaç, topu rakip kaleye yakın bir yerde kazanmaktır."
+    },
+    {
+     "head": "Alçak blok",
+     "body": "Takım kendi ceza alanına yakın, sıkı bir hat kurar. Rakibe boşluk bırakmamak ve top kazanınca ters hücuma çıkmak hedeflenir."
+    },
+    {
+     "head": "Yüksek bloğun riski",
+     "body": "Savunma hattı yukarıdayken arkada büyük boşluk kalır. Savunma arkasına atılan uzun bir pas, hızlı bir oyuncuyla tehlikeye dönüşebilir."
+    },
+    {
+     "head": "Alçak bloğun riski",
+     "body": "Geride beklemek rakibe uzun süre top oynama ve şut deneme fırsatı verir. Ortalar ve ceza alanı çevresinden gelen şutlar tehlike yaratır."
+    }
+   ],
+   "takeaway": "Blok yüksekliği, takımın savunmaya sahanın neresinde başladığını gösterir.",
+   "question": "Sence güçlü rakibe karşı yüksek blok mu, alçak blok mu işe yarar?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#blok"
+   ]
+  },
+  {
+   "id": "taktik-sahte-9",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Forvet geri inerse ne olur?",
+   "title": "Sahte 9",
+   "slides": [
+    {
+     "head": "Pozisyonu",
+     "body": "Sahte 9, forvet olarak başlayan ama top almak için orta sahaya inen oyuncudur. Klasik santrfor gibi sabit durmaz."
+    },
+    {
+     "head": "Ne işe yarar?",
+     "body": "Bu hareket rakip stoperleri kendi bölgelerinden çıkarmayı hedefler. Arkada açılan boşluğa kanat ya da orta saha oyuncuları koşar."
+    },
+    {
+     "head": "Takıma katkısı",
+     "body": "Sahte 9, oyun kurmaya ve paslaşmaya yardımcı olur. Orta saha ile hücum hattı arasında bağlantı kurar."
+    },
+    {
+     "head": "Dikkat edilecek nokta",
+     "body": "Boşluğa koşacak oyuncular yoksa rol işe yaramaz. Rakip stoperler forveti takip etmezse, orta sahada kalabalık oluşur."
+    }
+   ],
+   "takeaway": "Sahte 9, geri iner ve rakip savunmayı yerinden oynatır.",
+   "question": "Sence klasik santrfor mu, sahte 9 mu daha tehlikeli?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#sahte9"
+   ]
+  },
+  {
+   "id": "taktik-ters-kanat",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Sağ ayaklı sol kanatta neden oynar?",
+   "title": "Ters kanat",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Ters kanat, sağ ayaklı oyuncunun sol kanatta ya da sol ayaklı oyuncunun sağ kanatta oynamasıdır."
+    },
+    {
+     "head": "Ne kazandırır?",
+     "body": "Oyuncu çizgiye inmek yerine içeri kat edip güçlü ayağıyla şut atabilir ya da ceza alanına pas verebilir."
+    },
+    {
+     "head": "Takıma etkisi",
+     "body": "Kanat oyuncusu içeri girince çizgi boyunca açılan alan bek için boşalır. Böylece bek, bindirmeyle öne çıkabilir."
+    },
+    {
+     "head": "Dezavantajı",
+     "body": "Oyuncu hep içeri kat ederse öngörülebilir hâle gelir. Savunma bunu bilirse hamleyi kolayca kesebilir."
+    }
+   ],
+   "takeaway": "Ters kanat, kanat oyuncusunu çizgiden içeri, şuta yaklaştırır.",
+   "question": "Sence kanat oyuncusu çizgiye mi inmeli, içeri mi kat etmeli?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#terskanat"
+   ]
+  },
+  {
+   "id": "taktik-bindirme",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Bek neden kanadın dışından koşar?",
+   "title": "Bindirme (overlap)",
+   "slides": [
+    {
+     "head": "Ne demek?",
+     "body": "Bindirme, bekin topu taşıyan kanat oyuncusunun dışından koşarak onu geçmesidir. Kanatta iki oyuncu bir rakibi aşmaya çalışır."
+    },
+    {
+     "head": "Amaç",
+     "body": "Savunmacı iki seçenek arasında kalır: topu taşıyanı mı kapatsın, dışarıdan gelen beki mi takip etsin? Bu kararsızlık fırsat yaratır."
+    },
+    {
+     "head": "Uygulama",
+     "body": "Kanat oyuncusu içeri girer, bek açılan alana koşar. Orta ya da çizgiye sarkan pas bu hamleden doğar."
+    },
+    {
+     "head": "Dikkat",
+     "body": "Bek ileri çıkınca arkasında boşluk kalır. Top kaybında bu alanı kapatmak için orta sahadan destek gerekir."
+    }
+   ],
+   "takeaway": "Bindirme, kanatta bir oyuncu fazlalığı yaratmanın klasik yoludur.",
+   "question": "Sence kanatta bindirme mi, içe kat etme mi daha etkilidir?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#overlap"
+   ]
+  },
+  {
+   "id": "taktik-ice-kat-eden-bek",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Bek orta sahaya girerse ne olur?",
+   "title": "İçe kat eden bek",
+   "slides": [
+    {
+     "head": "Fikir",
+     "body": "Klasik bek kanat boyunca koşar. İçe kat eden bek ise top kendisindeyken merkeze, orta sahaya yakın bir bölgeye girer."
+    },
+    {
+     "head": "Ne kazanılır?",
+     "body": "Orta sahada fazladan bir oyuncu olur. Takım topu daha rahat tutar ve paslaşma seçenekleri artar."
+    },
+    {
+     "head": "Savunma güvencesi",
+     "body": "Bek merkezde durunca top kaybında rakibin ters hücumunu karşılayacak oyuncu sayısı artabilir."
+    },
+    {
+     "head": "Zorluğu",
+     "body": "Bu rol, oyuncudan iyi pas ve oyun görüşü ister. Kanatta bırakılan alanı başka bir oyuncunun doldurması gerekir."
+    }
+   ],
+   "takeaway": "İçe kat eden bek, kanat yerine orta sahada oyuncu fazlalığı kurar.",
+   "question": "Sence bek kanatta mı kalmalı, orta sahaya mı girmeli?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#bek"
+   ]
+  },
+  {
+   "id": "taktik-cift-pivot",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Orta sahada iki kalkan",
+   "title": "Çift pivot",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Çift pivot, savunma hattının önünde yan yana ya da kademeli duran iki defansif orta saha oyuncusundan oluşur."
+    },
+    {
+     "head": "Görevleri",
+     "body": "Bu iki oyuncu rakip hücumları önce keser, sonra topu savunmadan çıkarıp hücum hattına taşımaya yardım eder."
+    },
+    {
+     "head": "Avantajı",
+     "body": "Savunma hattının önünde ikili bir koruma oluşur. Diğer orta saha ve kanat oyuncuları daha rahat hücuma çıkabilir."
+    },
+    {
+     "head": "Sınırı",
+     "body": "İki oyuncu da fazla geride kalırsa savunma ile hücum arasındaki bağlantı zayıflar. İkilinin uyumu belirleyicidir."
+    }
+   ],
+   "takeaway": "Çift pivot, savunmaya koruma, hücuma çıkış yolu sağlar.",
+   "question": "Sence orta sahada tek pivot mu, çift pivot mu daha dengeli?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#pivot"
+   ]
+  },
+  {
+   "id": "taktik-dizilisler",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Dizilişteki rakamlar ne söyler?",
+   "title": "4-3-3, 3-5-2 ve 4-2-3-1",
+   "slides": [
+    {
+     "head": "Rakamlar nedir?",
+     "body": "Diziliş, kaleci hariç oyuncuların savunma, orta saha ve hücum hattındaki sayısını gerideki hattan öne doğru gösterir."
+    },
+    {
+     "head": "4-3-3",
+     "body": "Dört savunmacı, üç orta saha ve üç forvet demektir. Genellikle kanat oyuncularıyla geniş alanı kullanmayı hedefler."
+    },
+    {
+     "head": "3-5-2",
+     "body": "Üç stoper, beş orta saha ve iki forvet bulunur. Kanat bekleri hem savunmada hem hücumda uzun mesafe koşar."
+    },
+    {
+     "head": "4-2-3-1",
+     "body": "İki defansif orta saha, onların önünde üç hücumcu orta saha ve tek forvet bulunur. Yapı, savunma dengesini korumayı hedefler."
+    }
+   ],
+   "takeaway": "Diziliş sadece başlangıç düzenidir; oyun sırasında şekil değişir.",
+   "question": "Sence üç stoperli diziliş mi, dörtlü savunma mı daha güvenli?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#diziliş"
+   ]
+  },
+  {
+   "id": "taktik-xg",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Şutun gol olma ihtimali",
+   "title": "xG nedir?",
+   "slides": [
+    {
+     "head": "Açılımı",
+     "body": "xG, gol beklentisi demektir. Bir şutun gol olma olasılığını 0 ile 1 arasında bir değerle gösterir."
+    },
+    {
+     "head": "Neye bakılır?",
+     "body": "Şutun atıldığı yer, açı, vücut parçası ve pozisyonun türü gibi etkenler birlikte hesaba katılır."
+    },
+    {
+     "head": "Nasıl yorumlanır?",
+     "body": "Bir takımın toplam xG değeri yüksekse, çok net pozisyon üretmiştir. Skor ile xG arasındaki fark şans ve bitiriciliğe bağlanabilir."
+    },
+    {
+     "head": "Sınırı",
+     "body": "xG tek başına sonucu söylemez. Oyunun akışı ve pozisyonun bağlamıyla birlikte okunmalıdır."
+    }
+   ],
+   "takeaway": "xG, pozisyonun kalitesini ölçer; sonucu değil, fırsatı gösterir.",
+   "question": "Sence bir maçı skor mu, xG gibi veriler mi daha doğru anlatır?",
+   "hashtags": [
+    "#futbol",
+    "#xg",
+    "#veri"
+   ]
+  },
+  {
+   "id": "taktik-pres-tetikleyici",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Takım pres için neyi bekler?",
+   "title": "Pres tetikleyici",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Pres tetikleyici, takımın presle birlikte harekete geçtiği işaret ya da durumdur. Ortak sinyal olarak çalışır."
+    },
+    {
+     "head": "Örnekler",
+     "body": "Kötü kontrol, geriye verilen pas ya da kenara sıkışmış rakip oyuncu klasik tetikleyicilerdir."
+    },
+    {
+     "head": "Neden gerekli?",
+     "body": "Sürekli pres yapmak çok yorucudur. Doğru anı seçmek enerjiyi korur ve topu kazanma şansını artırır."
+    },
+    {
+     "head": "Takım çalışması",
+     "body": "Tetikleyiciyi bir oyuncu fark eder ama tüm takımın aynı anda hareket etmesi gerekir. Aksi hâlde pres kolay aşılır."
+    }
+   ],
+   "takeaway": "Pres her an değil, doğru işaret görüldüğünde yapılır.",
+   "question": "Sence sürekli pres mi, seçili anlarda pres mi daha iyi?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#pres"
+   ]
+  },
+  {
+   "id": "taktik-half-space",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Kanat ile merkez arasındaki gizli alan",
+   "title": "Half-space nedir?",
+   "slides": [
+    {
+     "head": "Alan",
+     "body": "Saha dikey olarak beş kanala bölündüğünde, kanat ile merkez arasında kalan iki ara koridor half-space olarak adlandırılır."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Bu bölgedeki oyuncuya hem stoper hem bek tam olarak sahip çıkmakta zorlanabilir. Oyuncu iki rakip arasında kalır."
+    },
+    {
+     "head": "Kim kullanır?",
+     "body": "Genellikle hücumcu orta saha, kanat oyuncusu ya da içeri giren bek bu alanda top alır. Buradan şut, pas ve çalım seçeneği doğar."
+    },
+    {
+     "head": "Dikkat",
+     "body": "Bu bölge merkeze yakın olduğu için top kaybı tehlikelidir. Rakip hızlı geçiş yapabilir."
+    }
+   ],
+   "takeaway": "Half-space, savunmanın karar vermekte zorlandığı ara bölgedir.",
+   "question": "Sence en tehlikeli bölge kanat mı, half-space mi?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#halfspace"
+   ]
+  },
+  {
+   "id": "taktik-alan-adam",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Alan mı, adam mı?",
+   "title": "Alan savunması ve adam adama",
+   "slides": [
+    {
+     "head": "Alan savunması",
+     "body": "Oyuncular belirli bir rakipten çok kendi bölgelerinden sorumludur. Bölgeye giren rakibi o bölgenin sorumlusu karşılar."
+    },
+    {
+     "head": "Adam adama",
+     "body": "Her savunmacı belirli bir rakibi sahanın her yerinde takip eder. Amaç, o rakibin topla buluşmasını engellemektir."
+    },
+    {
+     "head": "Alan avantajı",
+     "body": "Takımın şekli korunur ve oyuncular daha az koşabilir. Ancak boşluğa gelen rakip için sorumluluk net olmalıdır."
+    },
+    {
+     "head": "Adam adama riski",
+     "body": "Rakipler yer değiştirince savunma dengesi bozulabilir. Bu yüzden birçok takım iki sistemi karışık kullanır."
+    }
+   ],
+   "takeaway": "Alan savunması bölgeyi, adam adama savunma rakibi esas alır.",
+   "question": "Sence alan savunması mı, adam adama savunma mı daha güvenilir?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#savunma"
+   ]
+  },
+  {
+   "id": "taktik-gecis-oyunu",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Maç top el değiştirirken kazanılır",
+   "title": "Geçiş oyunu",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Geçiş oyunu, takımın savunmadan hücuma ya da hücumdan savunmaya dönüştüğü kısa ve kritik anları anlatır."
+    },
+    {
+     "head": "Hücuma geçiş",
+     "body": "Top kazanıldığı an rakip dağınıkken hızlı ve dikey oynamak hedeflenir. Burada ilk pasın kalitesi belirleyicidir."
+    },
+    {
+     "head": "Savunmaya geçiş",
+     "body": "Top kaybedilince takım ya hemen topu geri almaya çalışır ya da hızla savunma düzenine döner."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Rakibin düzensiz kaldığı bu anlarda pozisyon üretmek daha kolaydır. Bu yüzden antrenmanlarda ayrıca çalışılır."
+    }
+   ],
+   "takeaway": "Geçiş anları, savunma düzeninin en zayıf olduğu fırsat pencereleridir.",
+   "question": "Sence maçı oyun kurma mı, geçiş hızı mı belirler?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#geçiş"
+   ]
+  },
+  {
+   "id": "taktik-kontra-atak",
+   "series": "TAKTİK SÖZLÜĞÜ",
+   "category": "FUTBOL",
+   "hook": "Az pasla büyük tehlike",
+   "title": "Kontra atak nedir?",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Kontra atak, topu kazanan takımın rakip savunma yerleşmeden hızla hücuma çıkmasıdır."
+    },
+    {
+     "head": "Nasıl işler?",
+     "body": "İlk pas genelde ileriye ve hızlı bir oyuncuya gider. Amaç, rakibin savunma düzenini kurmasına izin vermemektir."
+    },
+    {
+     "head": "Güçlü yanı",
+     "body": "Az pasla ve kısa sürede gelen şutlar, rakip savunmayı dengesiz yakalar. Hızlı oyunculu takımlar için etkili bir silahtır."
+    },
+    {
+     "head": "Zayıf yanı",
+     "body": "Topa uzun süre sahip olan rakip karşısında takım geride sabırla beklemek zorunda kalır. Top kazanılamazsa plan işlemez."
+    }
+   ],
+   "takeaway": "Kontra atak, rakip toparlanmadan önce hızla gole gitmektir.",
+   "question": "Sence kontra ataklı takım mı, topa sahip olan takım mı kazanır?",
+   "hashtags": [
+    "#futbol",
+    "#taktik",
+    "#kontraatak"
+   ]
+  },
+  {
+   "id": "basket-24-saniye",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Hücumun saati işliyor",
+   "title": "24 saniye kuralı",
+   "slides": [
+    {
+     "head": "Temel kural",
+     "body": "Topa sahip olan takım, 24 saniye içinde şut atmak zorundadır. Hem FIBA hem NBA kurallarında hücum süresi 24 saniyedir."
+    },
+    {
+     "head": "Şut sayılması için",
+     "body": "Süre içinde atılan şutun potaya (çembere) değmesi gerekir. Sadece panoya çarpan top, süreyi sıfırlamaz."
+    },
+    {
+     "head": "Ribaund sonrası",
+     "body": "Hücum ribaundundan sonra süre 14 saniyeye kurulabilir. Bu uygulama hem FIBA hem NBA kurallarında bulunur."
+    },
+    {
+     "head": "İhlal olursa",
+     "body": "Süre dolmadan çembere değen bir şut çıkmazsa hücum ihlali yapılır, top rakibe geçer ve rakip takım yeni bir hücum başlatır."
+    }
+   ],
+   "takeaway": "24 saniye, hücum takımını süre bitmeden şut atmaya zorlar.",
+   "question": "Sence hücumda süreyi sonuna kadar kullanmak mı, erken şut atmak mı daha iyi?",
+   "hashtags": [
+    "#basketbol",
+    "#24saniye",
+    "#kural"
+   ]
+  },
+  {
+   "id": "basket-3-saniye",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Boyalı alanda uzun kalma",
+   "title": "3 saniye kuralı",
+   "slides": [
+    {
+     "head": "Kural",
+     "body": "Hücum takımı topu kontrol ederken, hücumdaki bir oyuncu rakip potanın boyalı alanında arka arkaya 3 saniyeden fazla kalamaz."
+    },
+    {
+     "head": "Amaç",
+     "body": "Uzun boylu oyuncuların potanın altında bekleyip kolay sayı bulmasını önlemek ve savunmayla hücum arasında denge kurmaktır."
+    },
+    {
+     "head": "Hareket şart",
+     "body": "Oyuncu boyalı alandan tamamen çıkıp tekrar girerek sayımı başlatır. Şut atarken ya da top potaya yönelmişken sayım yapılmaz."
+    },
+    {
+     "head": "İhlal",
+     "body": "Üç saniye ihlalinde top rakibe verilir. Bu yüzden pivot oyuncular boyalı alanda sürekli pozisyon değiştirir."
+    }
+   ],
+   "takeaway": "Hücumda boyalı alanda üç saniyeden fazla durmak ihlaldir.",
+   "question": "Sence boyalı alan kuralı pivotlara haksızlık mı, denge sağlıyor mu?",
+   "hashtags": [
+    "#basketbol",
+    "#3saniye",
+    "#kural"
+   ]
+  },
+  {
+   "id": "basket-faul-bonus",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Takım faulü ne zaman cezalanır?",
+   "title": "Faul limiti ve bonus",
+   "slides": [
+    {
+     "head": "Kişisel faul",
+     "body": "FIBA kurallarında (EuroLeague dahil) bir oyuncu 5 faulde, NBA'de 6 faulde oyun dışı kalır."
+    },
+    {
+     "head": "Takım faulü",
+     "body": "FIBA kurallarında takımın her periyotta yaptığı faullar sayılır ve sayaç her periyot başında sıfırlanır."
+    },
+    {
+     "head": "Bonus nedir?",
+     "body": "FIBA kurallarında takım, bir periyotta dört faulü doldurduktan sonra yaptığı her faulde rakibe serbest atış hakkı verir."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Bonusa giren takım savunmada çekingen olur, çünkü her yeni faul rakibe doğrudan serbest atış demektir."
+    }
+   ],
+   "takeaway": "Bonusa giren takımın her yeni faulü rakibe serbest atış demektir.",
+   "question": "Sence bonustaki takım sert mi savunmalı, faul riskinden kaçınıp çekingen mi?",
+   "hashtags": [
+    "#basketbol",
+    "#faul",
+    "#bonus"
+   ]
+  },
+  {
+   "id": "basket-adim",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Topla kaç adım atılır?",
+   "title": "Adım (travelling)",
+   "slides": [
+    {
+     "head": "Ne demek?",
+     "body": "Topu elinde tutan oyuncu, topu sektirmeden izin verilenden fazla adım atarsa adım ihlali yapar. Genel çerçeve, topu aldıktan sonra iki adımdır."
+    },
+    {
+     "head": "Pivot ayağı",
+     "body": "Top yakalandığında sabit kalan ayak pivot ayağıdır. Pivot ayağını sürüklemek ihlaldir."
+    },
+    {
+     "head": "Çıkış hareketi",
+     "body": "Dribling başlarken, top elden çıkmadan önce pivot ayağın yerden kalkması ihlal sayılır."
+    },
+    {
+     "head": "Sonuç",
+     "body": "Adım ihlali yapan takım topu kaybeder. Top, ihlalin olduğu yere en yakın çizgi dışından rakibe verilerek oyun yeniden başlar."
+    }
+   ],
+   "takeaway": "Adım kuralı, topla yapılan hareketi sınırlayan temel kuraldır.",
+   "question": "Sence adım kararlarında hakem sıkı mı olmalı, esnek mi?",
+   "hashtags": [
+    "#basketbol",
+    "#adim",
+    "#kural"
+   ]
+  },
+  {
+   "id": "basket-pick-and-roll",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Basketbolun en klasik hücumu",
+   "title": "Pick and roll",
+   "slides": [
+    {
+     "head": "İki oyuncu",
+     "body": "Biri topu sürer, diğeri onun savunmacısına perde kurar. İki kişilik basit ama etkili bir oyundur."
+    },
+    {
+     "head": "Perde sonrası",
+     "body": "Perdeyi kuran oyuncu hemen potaya doğru döner (roll). Topu sürenle arasında yeni bir pas seçeneği doğar."
+    },
+    {
+     "head": "Savunma ikilemi",
+     "body": "Savunma ya perdeyi geçip topu sürenin peşinden gidecek ya da perdeciye kapanacak. Her seçenekte biri açıkta kalabilir."
+    },
+    {
+     "head": "Neden herkes oynar?",
+     "body": "Az oyuncuyla çok seçenek yaratır. Şut, pas ve potaya kesme aynı pozisyondan doğabilir."
+    }
+   ],
+   "takeaway": "Pick and roll, tek perdeyle birden fazla seçenek yaratır.",
+   "question": "Sence pick and roll'u şutla mı, pasla mı bitirmek daha iyi?",
+   "hashtags": [
+    "#basketbol",
+    "#pickandroll",
+    "#taktik"
+   ]
+  },
+  {
+   "id": "basket-zone-savunma",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Adam yerine alanı savunmak",
+   "title": "Zone savunma",
+   "slides": [
+    {
+     "head": "Mantık",
+     "body": "Zone savunmada her savunmacı bir rakibi değil, sahanın belirli bir bölgesini korur. Bölgeye giren rakibi o bölgenin sorumlusu karşılar."
+    },
+    {
+     "head": "Güçlü yanı",
+     "body": "Potaya sürüşü zorlaştırır ve boyalı alanı kalabalık tutar. Savunmacılar birbirine yakın durduğu için yardım kolaylaşır."
+    },
+    {
+     "head": "Zayıf yanı",
+     "body": "Dışarıdan iyi şut atan takımlara karşı açık verebilir. Ribaundda rakibi kutulayacak adam belirsiz kalabilir."
+    },
+    {
+     "head": "Ne zaman kullanılır?",
+     "body": "Tempoyu düşürmek, hızlı bir hücumu yavaşlatmak ya da faul sorunu olan oyuncuları korumak için tercih edilebilir."
+    }
+   ],
+   "takeaway": "Zone savunma rakibi değil alanı korur; dış şut karşısında risklidir.",
+   "question": "Sence zone savunma mı, adam adama savunma mı daha etkili?",
+   "hashtags": [
+    "#basketbol",
+    "#zone",
+    "#savunma"
+   ]
+  },
+  {
+   "id": "basket-plus-minus",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Skorbord'dan fazlasını söyler",
+   "title": "Plus-minus nedir?",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Plus-minus, bir oyuncu sahadayken takımın attığı sayı ile yediği sayı arasındaki farktır."
+    },
+    {
+     "head": "Nasıl okunur?",
+     "body": "Pozitif değer, oyuncu sahadayken takımın öne geçtiği anlamına gelir. Negatif değer ise tersini gösterir."
+    },
+    {
+     "head": "Sınırı",
+     "body": "Değer takım arkadaşlarından ve rakiplerden etkilenir. Bu yüzden tek başına bir oyuncunun başarısı için yeterli kanıt değildir."
+    },
+    {
+     "head": "Ne zaman işe yarar?",
+     "body": "Büyük örneklemde ve uzun süre yan yana oynayan oyuncu ikililerinde daha anlamlı sonuç verir."
+    }
+   ],
+   "takeaway": "Plus-minus, oyuncu sahadayken takımın farkını gösterir; tek başına hüküm vermez.",
+   "question": "Sence bir oyuncuyu skor istatistikleri mi, plus-minus mu daha iyi anlatır?",
+   "hashtags": [
+    "#basketbol",
+    "#plusminus",
+    "#istatistik"
+   ]
+  },
+  {
+   "id": "basket-double-triple",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Triple-double neden özel?",
+   "title": "Double-double ve triple-double",
+   "slides": [
+    {
+     "head": "Double-double",
+     "body": "Bir oyuncu sayı, ribaund, asist, top çalma ve blok kategorilerinden ikisinde 10 ya da daha fazlasına ulaşırsa double-double yapar."
+    },
+    {
+     "head": "Triple-double",
+     "body": "Aynı beş kategoriden üçünde 10 ya da daha fazlasına ulaşmak triple-double sayılır."
+    },
+    {
+     "head": "En yaygın kombinasyon",
+     "body": "Genelde sayı, ribaund ve asist üçlüsü görülür. Bu üçlü skor, mücadele ve oyun kurma katkısını birlikte gösterir."
+    },
+    {
+     "head": "Neden dikkat çeker?",
+     "body": "Triple-double, oyuncunun maça tek alanda değil birden fazla alanda katkı yaptığını gösterir."
+    }
+   ],
+   "takeaway": "Triple-double, oyuncunun üç alanda birden iki haneli katkı verdiğini gösterir.",
+   "question": "Sence triple-double mı daha değerli, 40 sayılık bir performans mı?",
+   "hashtags": [
+    "#basketbol",
+    "#tripledouble",
+    "#istatistik"
+   ]
+  },
+  {
+   "id": "basket-euroleague-nba",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "EuroLeague ile NBA aynı oyun değil",
+   "title": "EuroLeague ile NBA farkları",
+   "slides": [
+    {
+     "head": "Süre",
+     "body": "NBA maçları dört periyot ve her periyot 12 dakikadır. EuroLeague'de dört periyot ve her periyot 10 dakikadır."
+    },
+    {
+     "head": "Faul sınırı",
+     "body": "Oyuncu NBA'de 6 faulde oyundan çıkar. EuroLeague'de ise FIBA kuralları geçerlidir ve oyuncu 5 faulde oyundan çıkar."
+    },
+    {
+     "head": "Üç sayı çizgisi",
+     "body": "NBA'de üç sayı çizgisi en uzak noktada 7,24 metre, EuroLeague'de ve FIBA kurallarında 6,75 metredir."
+    },
+    {
+     "head": "Ortak nokta",
+     "body": "İki ligde de hücum süresi 24 saniyedir. Ama maç süresi, faul sınırı ve çizgi mesafesi oyun temposunu farklılaştırır."
+    }
+   ],
+   "takeaway": "Süre, faul sınırı ve üç sayı mesafesi iki ligi birbirinden ayırır.",
+   "question": "Sence 40 dakikalık mı, 48 dakikalık maç mı daha iyi?",
+   "hashtags": [
+    "#basketbol",
+    "#euroleague",
+    "#nba"
+   ]
+  },
+  {
+   "id": "basket-sut-yuzdesi",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Şut yüzdesini doğru oku",
+   "title": "Şut yüzdesi nasıl okunur?",
+   "slides": [
+    {
+     "head": "Saha içi yüzdesi",
+     "body": "Atılan sahadan şutlardan kaçının isabet ettiğini gösterir. İki sayılık ve üç sayılık atışlar birlikte hesaplanır, serbest atışlar hariçtir."
+    },
+    {
+     "head": "Üçlük yüzdesi",
+     "body": "Sadece üç sayı çizgisi gerisinden atılan şutları kapsar. Yüzde 33 üçlük, yüzde 50 ikilikle yaklaşık aynı sayı değerini üretir."
+    },
+    {
+     "head": "Serbest atış",
+     "body": "Serbest atış çizgisinden yapılan atışların isabet oranıdır. Rakip savunma olmadan atıldığı için sabit bir beceriyi gösterir."
+    },
+    {
+     "head": "Efektif yüzde",
+     "body": "Efektif şut yüzdesi, üçlüklere ekstra değer vererek iki ve üç sayılık atışları daha adil karşılaştırır."
+    }
+   ],
+   "takeaway": "Şut yüzdesi, şutun sayısı ve türüyle birlikte okunmalıdır.",
+   "question": "Sence çok şut atıp skor üreten oyuncu mu, az ama yüksek yüzdeyle atan mı değerli?",
+   "hashtags": [
+    "#basketbol",
+    "#sutyuzdesi",
+    "#istatistik"
+   ]
+  },
+  {
+   "id": "basket-ribaund",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Her ribaund aynı değil",
+   "title": "Ribaund türleri",
+   "slides": [
+    {
+     "head": "Savunma ribaundu",
+     "body": "Rakibin kaçırdığı şuttan sonra topun savunma takımı tarafından alınmasıdır. Rakibe ikinci şans vermez."
+    },
+    {
+     "head": "Hücum ribaundu",
+     "body": "Kendi kaçırılan şutun ardından topu geri almaktır. Takıma yeni bir hücum hakkı kazandırır."
+    },
+    {
+     "head": "Pozisyon önemi",
+     "body": "İyi ribaund için boy kadar pozisyon, zamanlama ve rakibi kutulamak (box-out) da gerekir."
+    },
+    {
+     "head": "Neden kritik?",
+     "body": "Savunma ribaundu hücumu bitirir, hücum ribaundu ise yeni bir şans yaratır. Bu yüzden maçın temposunu ve sonucunu etkiler."
+    }
+   ],
+   "takeaway": "Ribaund, hücumun ikinci şansını ya da savunmanın bitiş çizgisini belirler.",
+   "question": "Sence maçı ribaund mu, şut yüzdesi mi kazandırır?",
+   "hashtags": [
+    "#basketbol",
+    "#ribaund",
+    "#istatistik"
+   ]
+  },
+  {
+   "id": "basket-asist",
+   "series": "BASKETBOL REHBERİ",
+   "category": "BASKETBOL",
+   "hook": "Her pas asist olmaz",
+   "title": "Asist nasıl tanımlanır?",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Asist, takım arkadaşının hemen ardından sahadan sayı atmasını sağlayan pastır. Serbest atışlara asist yazılmaz."
+    },
+    {
+     "head": "Dribling şartı",
+     "body": "Alıcı, pastan sonra uzun bir dribling yaparak kendi başına sayı bulursa, pasa asist yazılmayabilir."
+    },
+    {
+     "head": "Yargı payı",
+     "body": "Asist kararını masadaki istatistik görevlileri verir. Bu yüzden salondan salona küçük farklar görülebilir."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Asist oyun kurma yeteneğini gösterir, ama tek başına bir oyuncunun tüm katkısını anlatmaz."
+    }
+   ],
+   "takeaway": "Asist, sayıyı doğrudan hazırlayan paslara verilir.",
+   "question": "Sence iyi bir oyun kurucu asist mi üretmeli, skor mu?",
+   "hashtags": [
+    "#basketbol",
+    "#asist",
+    "#istatistik"
+   ]
+  },
+  {
+   "id": "nasil-transfer-donemleri",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Transfer neden her zaman yapılamaz",
+   "title": "Transfer dönemleri",
+   "slides": [
+    {
+     "head": "Neden dönem var?",
+     "body": "Sezon ortasında kadroların sürekli değişmemesi için oyuncu kaydı yalnızca belirli zaman aralıklarında yapılabilir."
+    },
+    {
+     "head": "İki ana dönem",
+     "body": "FIFA düzenlemelerine göre bir sezonda en fazla iki kayıt dönemi bulunur: sezon öncesinde uzun, sezon ortasında kısa."
+    },
+    {
+     "head": "Tarihleri kim belirler?",
+     "body": "Dönemin başlangıç ve bitiş tarihlerini her ülkenin federasyonu belirler. Bu yüzden tarihler ligden lige değişir."
+    },
+    {
+     "head": "Dönem dışında",
+     "body": "Kayıt dönemi kapandığında kulüpler genellikle yeni oyuncu kaydedemez. Serbest oyuncular için istisnalar federasyona göre değişebilir."
+    }
+   ],
+   "takeaway": "Transfer dönemleri, kadro değişikliğine zaman sınırı koyar.",
+   "question": "Sence sezon ortası transfer dönemi gerekli mi, kaldırılmalı mı?",
+   "hashtags": [
+    "#futbol",
+    "#transfer",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-bonservis-serbest",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Bonservis bedeli ne zaman yok?",
+   "title": "Bonservis ve serbest oyuncu",
+   "slides": [
+    {
+     "head": "Bonservis nedir?",
+     "body": "Sözleşmesi sürerken başka kulübe geçen oyuncu için yeni kulüp, eski kulübe anlaşılan bedeli öder. Bu bedele bonservis denir."
+    },
+    {
+     "head": "Sözleşme bitince",
+     "body": "Sözleşmesi sona eren oyuncu serbest sayılır ve yeni kulüple bonservis ödenmeden anlaşabilir."
+    },
+    {
+     "head": "Son altı ay",
+     "body": "Sözleşmesinin son altı ayına giren oyuncu, başka bir ülkenin kulübüyle ön sözleşme imzalayabilir. Eski kulüp bedel almadan oyuncuyu kaybedebilir."
+    },
+    {
+     "head": "Oyuncu için",
+     "body": "Serbest oyuncu, bonservis ödenmediği için yeni kulübe daha cazip gelir ve maaş pazarlığında güçlü olabilir."
+    }
+   ],
+   "takeaway": "Sözleşmesi biten oyuncu için bonservis bedeli ödenmez.",
+   "question": "Sence sözleşmesi biten oyuncu için bedel mi alınmalı, oyuncu serbest mi kalmalı?",
+   "hashtags": [
+    "#futbol",
+    "#bonservis",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-kiralik-opsiyon",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Kiralık oyuncu kimin?",
+   "title": "Kiralık ve satın alma opsiyonu",
+   "slides": [
+    {
+     "head": "Kiralık nedir?",
+     "body": "Oyuncunun sözleşmesi asıl kulübünde kalır, belirli bir süre başka takımda oynar. Süre bitince oyuncu asıl kulübüne döner."
+    },
+    {
+     "head": "Neden kiralanır?",
+     "body": "Genç oyuncular forma bulmak için, yedekte kalan tecrübeli oyuncular da daha fazla süre almak için kiralık gidebilir."
+    },
+    {
+     "head": "Satın alma opsiyonu",
+     "body": "Bazı kiralamalarda kiralayan kulüp, önceden belirlenen bedelle oyuncuyu kalıcı alma hakkı kazanır. Bu hak kullanılmak zorunda değildir."
+    },
+    {
+     "head": "Zorunlu madde",
+     "body": "Sözleşmede yazılıysa, belirli şartlar gerçekleşince satın alma zorunlu olabilir. Bu madde opsiyondan farklı olarak bağlayıcıdır."
+    }
+   ],
+   "takeaway": "Kiralık geçicidir; opsiyon ise kalıcı transfere açılan kapıdır.",
+   "question": "Sence genç oyuncu için kiralık gitmek mi, yedek kalmak mı daha faydalı?",
+   "hashtags": [
+    "#futbol",
+    "#kiralik",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-uefa-ulke-puani",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Ligin Avrupa kontenjanını ne belirler?",
+   "title": "UEFA ülke puanı",
+   "slides": [
+    {
+     "head": "Temel fikir",
+     "body": "Bir ülkenin kulüplerinin Avrupa kupalarındaki sonuçları, o ülkenin ortak puanına eklenir. Puan son beş sezonun sonuçlarına dayanır."
+    },
+    {
+     "head": "Neye etkisi var?",
+     "body": "Ülke puanı sıralaması, o ülkenin Avrupa kupalarına kaç takım gönderebileceğini ve takımlarının hangi aşamadan başlayacağını belirler."
+    },
+    {
+     "head": "Kulüplerin katkısı",
+     "body": "Galibiyet ve beraberlikler puan getirir, ilerlenen turlar da puan ekler. Her kulüp kendi ülkesi adına puan toplar."
+    },
+    {
+     "head": "Neden izlenir?",
+     "body": "Sıralamada yükselen ülke kulüplerine daha fazla kontenjan ve daha kolay bir yol kazandırabilir."
+    }
+   ],
+   "takeaway": "Ülke puanı, bir ligin Avrupa'daki kontenjanını etkiler.",
+   "question": "Sence Avrupa'da ligin ortak puanı mı, tek kulübün başarısı mı daha önemli?",
+   "hashtags": [
+    "#futbol",
+    "#uefa",
+    "#avrupa"
+   ]
+  },
+  {
+   "id": "nasil-sampiyonlar-ligi-formati",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Tek büyük tablo nasıl çalışır?",
+   "title": "Şampiyonlar Ligi lig aşaması",
+   "slides": [
+    {
+     "head": "Tek tablo",
+     "body": "2024-25 sezonundan itibaren lig aşamasında 36 takım tek bir büyük sıralamada yer alır. Eski grup sistemi kullanılmaz."
+    },
+    {
+     "head": "Farklı rakipler",
+     "body": "Her takım diğer tüm takımlarla değil, sekiz farklı rakiple (dört evinde, dört deplasmanda) oynar. Fikstürler takımdan takıma değişir."
+    },
+    {
+     "head": "Üst sıralar",
+     "body": "İlk sekizi bitiren takımlar doğrudan son 16'ya çıkar. 9 ile 24. sıra arasındaki takımlar play-off turunda eşleşir."
+    },
+    {
+     "head": "Elenme",
+     "body": "25. ile 36. sıra arasındaki takımlar turnuvaya veda eder. Bu yüzden lig aşamasının her maçı sıralamayı etkiler."
+    }
+   ],
+   "takeaway": "Lig aşaması, grup yerine tek tabloda sıralama mantığıyla işler.",
+   "question": "Sence tek tablo formatı mı, klasik gruplar mı daha adil?",
+   "hashtags": [
+    "#futbol",
+    "#sampiyonlarligi",
+    "#uefa"
+   ]
+  },
+  {
+   "id": "nasil-averaj",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Puanlar eşitse sıralama ne olur?",
+   "title": "Averaj ve ikili averaj",
+   "slides": [
+    {
+     "head": "Averaj nedir?",
+     "body": "Averaj, bir takımın attığı gol ile yediği gol arasındaki farktır. Puanlar eşit olduğunda sıralama için kullanılabilir."
+    },
+    {
+     "head": "İkili averaj",
+     "body": "Puanı eşit takımların kendi aralarında oynadığı maçlardaki sonuçlara bakılır. Genel averajdan farklıdır."
+    },
+    {
+     "head": "Hangisi önce?",
+     "body": "Hangi ölçütün önce kullanılacağını lig yönetmeliği belirler. Örneğin Premier Lig'de önce genel averaja, İspanya'da önce ikili averaja bakılır."
+    },
+    {
+     "head": "Neden önemli?",
+     "body": "Şampiyonluk, Avrupa kupası ya da küme düşme bazen iki takımın averajına bağlı kalır."
+    }
+   ],
+   "takeaway": "Puan eşitse sıralamayı belirleyen ölçüt, lig yönetmeliğidir.",
+   "question": "Sence puan eşitliğinde genel averaj mı, ikili averaj mı daha adil?",
+   "hashtags": [
+    "#futbol",
+    "#averaj",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-yabanci-kurali",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Kadroda yabancı sınırı neden var?",
+   "title": "Yabancı oyuncu kuralı",
+   "slides": [
+    {
+     "head": "Temel mantık",
+     "body": "Bazı ligler, yerli oyuncuların gelişmesini desteklemek için kadroda ya da maçta yer alabilecek yabancı oyuncu sayısına sınır koyar."
+    },
+    {
+     "head": "Nasıl uygulanır?",
+     "body": "Sınır, kayıt edilebilecek oyuncu sayısına ya da maç kadrosunda oynayabilecek oyuncu sayısına konabilir. Uygulama ligden lige farklıdır."
+    },
+    {
+     "head": "Kim yabancı sayılır?",
+     "body": "Tanım ligin ve federasyonun yönetmeliğinde yazar. Vatandaşlık ve yetiştirilme şartı bu tanımı etkileyebilir."
+    },
+    {
+     "head": "Amaç",
+     "body": "Milli takıma oyuncu havuzunu güçlendirmek ve kulüpleri yerli oyuncuya yatırım yapmaya teşvik etmek hedeflenir."
+    }
+   ],
+   "takeaway": "Yabancı kuralı, yerli oyuncuya alan açmak için vardır.",
+   "question": "Sence yabancı sınırı mı gerekli, yoksa kulüplere serbestlik mi tanınmalı?",
+   "hashtags": [
+    "#futbol",
+    "#yabanci",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-finansal-fair-play",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Kulüp gelirinden fazla harcar mı?",
+   "title": "Finansal fair play",
+   "slides": [
+    {
+     "head": "Genel mantık",
+     "body": "Finansal fair play (FFP), kulüplerin gelirleri ile harcamaları arasında denge kurmasını hedefleyen düzenlemelerdir."
+    },
+    {
+     "head": "Neden var?",
+     "body": "Kulüplerin aşırı borçlanarak iflas etmesini ve sınırsız harcamayla rekabeti bozmasını önlemek amaçlanır."
+    },
+    {
+     "head": "Güncel durum",
+     "body": "UEFA, 2022'de finansal fair play'i yeni finansal sürdürülebilirlik kurallarıyla değiştirdi. Bu kurallar kadro maliyetinin gelire oranını sınırlar."
+    },
+    {
+     "head": "Cezalar",
+     "body": "Kurallara uymayan kulüpler para cezası, transfer kısıtlaması ya da Avrupa kupalarından men gibi yaptırımlarla karşılaşabilir."
+    }
+   ],
+   "takeaway": "Finansal kurallar, kulüplerin gelirine uygun harcama yapmasını amaçlar.",
+   "question": "Sence harcama sınırı mı, serbest piyasa mı rekabeti daha adil kılar?",
+   "hashtags": [
+    "#futbol",
+    "#ffp",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-kulup-lisansi",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Kulüp sadece sahada yarışmaz",
+   "title": "Kulüp lisansı",
+   "slides": [
+    {
+     "head": "Nedir?",
+     "body": "Kulüp lisansı, bir takımın lige ya da Avrupa kupalarına katılabilmesi için sağlaması gereken ölçütlerin bütünüdür."
+    },
+    {
+     "head": "Hangi alanlar?",
+     "body": "Stadyum, mali durum, personel, altyapı ve hukuki konular gibi başlıklar genellikle incelenir."
+    },
+    {
+     "head": "Kim verir?",
+     "body": "Lisansı ilgili federasyon ya da kıta organizasyonu verir. Başvuru ve denetim süreci vardır, sezon sezon yenilenir."
+    },
+    {
+     "head": "Eksik olursa",
+     "body": "Şartları sağlamayan kulüp sahada başarılı olsa bile organizasyona katılma hakkını kaybedebilir."
+    }
+   ],
+   "takeaway": "Lisans, sahadaki başarının yanında kurumsal düzen de ister.",
+   "question": "Sence bir kulüp için sahadaki başarı mı, kurumsal düzen mi daha önemli?",
+   "hashtags": [
+    "#futbol",
+    "#lisans",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-sezon-oncesi-kamp",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Kamp sadece tatil değil",
+   "title": "Sezon öncesi kamp",
+   "slides": [
+    {
+     "head": "Amaç",
+     "body": "Oyuncular tatilden döner. Kamp; kondisyon, uyum ve oyun anlayışı için ortak çalışma zamanı sağlar."
+    },
+    {
+     "head": "Antrenman içeriği",
+     "body": "Fiziksel yüklenme, taktik çalışma ve hazırlık maçlarıyla sezonun ilk haftalarına hazırlık yapılır."
+    },
+    {
+     "head": "Takım bütünlüğü",
+     "body": "Yeni gelen oyuncular teknik ekibin sistemine alışır. Birlikte vakit geçirmek takım uyumuna da katkı sağlar."
+    },
+    {
+     "head": "Hazırlık maçları",
+     "body": "Bu maçlarda sonuç ikinci plandadır. Amaç yeni dizilişleri denemek, oyuncuları görmek ve maç ritmi yakalamaktır."
+    }
+   ],
+   "takeaway": "Kamp, sezon başlamadan önce kondisyon ve uyumu inşa etme dönemidir.",
+   "question": "Sence hazırlık kampı yurt içinde mi, yurt dışında mı yapılmalı?",
+   "hashtags": [
+    "#futbol",
+    "#kamp",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-hakem-atama",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Hakemi kim seçiyor?",
+   "title": "Hakem atama mantığı",
+   "slides": [
+    {
+     "head": "Merkezi yapı",
+     "body": "Maçlara hakem atamasını genellikle federasyona bağlı bir hakem komitesi yapar. Kulüpler hakemi kendileri seçemez."
+    },
+    {
+     "head": "Neye bakılır?",
+     "body": "Hakemin performansı, tecrübesi ve maçın önemi dikkate alınır. Amaç, maça uygun deneyimde bir ekip görevlendirmektir."
+    },
+    {
+     "head": "Tarafsızlık",
+     "body": "Hakemin takımlara yakınlığı gibi çıkar çatışması doğurabilecek durumlar atamada göz önünde bulundurulur."
+    },
+    {
+     "head": "Yardımcı ekip",
+     "body": "Hakemle birlikte yardımcı hakemler, dördüncü hakem ve VAR ekibi de komite tarafından görevlendirilir."
+    }
+   ],
+   "takeaway": "Hakemi kulüpler değil, federasyona bağlı komite görevlendirir.",
+   "question": "Sence hakem atamasında deneyim mi, son dönem performansı mı öncelikli olmalı?",
+   "hashtags": [
+    "#futbol",
+    "#hakem",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "nasil-menajer",
+   "series": "NASIL İŞLER?",
+   "category": "FUTBOL",
+   "hook": "Menajer kimin adına çalışır?",
+   "title": "Oyuncu menajerinin rolü",
+   "slides": [
+    {
+     "head": "Temsil",
+     "body": "Menajer, oyuncunun sözleşme görüşmelerinde onun adına konuşan ve çıkarlarını gözeten temsilcisidir."
+    },
+    {
+     "head": "Görevleri",
+     "body": "Yeni kulüp bulmak, sözleşme şartlarını görüşmek ve oyuncunun kariyer planına katkı sunmak başlıca görevleridir."
+    },
+    {
+     "head": "Gelir",
+     "body": "Menajer genellikle sözleşme ya da transfer bedelinden pay alır. Ücretin kimden ve nasıl ödeneceği sözleşmeyle belirlenir."
+    },
+    {
+     "head": "Düzenleme",
+     "body": "Menajerlik faaliyeti federasyon ve FIFA düzenlemelerine tabidir. Lisans ve şeffaflık gibi şartlar aranabilir."
+    }
+   ],
+   "takeaway": "Menajer, oyuncunun sözleşme ve ticari işlerinde temsilcisidir.",
+   "question": "Sence oyuncu menajerle mi, kendi başına mı pazarlık yapmalı?",
+   "hashtags": [
+    "#futbol",
+    "#menajer",
+    "#nasilisler"
+   ]
+  },
+  {
+   "id": "antrenman-toparlanma",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Maç bitti ama iş bitmedi",
+   "title": "Maç sonrası toparlanma",
+   "slides": [
+    {
+     "head": "Neden önemli?",
+     "body": "Maçtan sonra kaslar yorulur ve enerji depoları azalır. Toparlanma, bir sonraki maça hazır girmeye yardımcı olur."
+    },
+    {
+     "head": "Hafif hareket",
+     "body": "Hafif tempolu yürüyüş, esneme ve düşük şiddetli çalışma, maç sonrası toparlanmada yaygın kullanılan yollardır."
+    },
+    {
+     "head": "Sıvı ve yemek",
+     "body": "Su içmek ve dengeli beslenmek, kaybedilen sıvıyı ve enerjiyi yerine koymaya yardımcı olur."
+    },
+    {
+     "head": "Dinlenme",
+     "body": "Uyku ve dinlenme günleri vücudun kendini yenilemesi için gereklidir. Bu içerik genel bilgidir, tıbbi tavsiye değildir."
+    }
+   ],
+   "takeaway": "Toparlanma, performansın görünmeyen ikinci yarısıdır.",
+   "question": "Sence toparlanma için tam dinlenme mi, hafif antrenman mı daha iyi?",
+   "hashtags": [
+    "#spor",
+    "#toparlanma",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-sakatlik-turleri",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Çapraz bağ ile hamstring aynı değil",
+   "title": "Sakatlık türleri",
+   "slides": [
+    {
+     "head": "Çapraz bağ",
+     "body": "Diz eklemini dengede tutan bağlardan biridir. Ani yön değişikliği ya da dönüşte zorlanabilir ve ağır olursa uzun süre sahadan uzak bırakabilir."
+    },
+    {
+     "head": "Hamstring",
+     "body": "Uyluğun arka kas grubudur. Sprint sırasında kasın aşırı gerilmesiyle zorlanma ya da yırtık görülebilir."
+    },
+    {
+     "head": "Süre farkı",
+     "body": "Kas zorlanmaları çoğu zaman bağ yaralanmalarından daha kısa sürede iyileşir. Süre sakatlığın derecesine ve kişiye göre değişir."
+    },
+    {
+     "head": "Önemli not",
+     "body": "Bu içerik genel bilgidir. Tanı ve tedavi için mutlaka bir sağlık uzmanına başvurmak gerekir."
+    }
+   ],
+   "takeaway": "Bağ ve kas sakatlıkları farklı yapılardır ve farklı sürelerde iyileşir.",
+   "question": "Sence sakatlıktan sonra erken dönüş mü, tam iyileşmeyi beklemek mi daha doğru?",
+   "hashtags": [
+    "#spor",
+    "#sakatlik",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-rotasyon",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Neden oyuncu dinlendiriliyor?",
+   "title": "Dinlendirme rotasyonu",
+   "slides": [
+    {
+     "head": "Mantık",
+     "body": "Yoğun fikstürde oyuncular aynı yükü sürekli taşırsa yorgunluk birikir. Rotasyon, yükü kadroya dağıtır."
+    },
+    {
+     "head": "Ne sağlar?",
+     "body": "Yorgunluk birikimi azalır ve kritik maçlara daha taze çıkılır. Yedek oyunculara da süre verilmiş olur."
+    },
+    {
+     "head": "Zor tarafı",
+     "body": "Rotasyon takım uyumunu zayıflatabilir. Bu yüzden teknik heyet kimin ne zaman dinleneceğine dikkatle karar verir."
+    },
+    {
+     "head": "Basketbolda da",
+     "body": "Basketbolda da uzun sezonlarda oyuncuların yükünü yönetmek için bazı maçlarda dinlendirme uygulanabilir."
+    }
+   ],
+   "takeaway": "Rotasyon, sezon boyu performansı korumak için yükü dağıtır.",
+   "question": "Sence önemli maçta rotasyon mu, en güçlü kadro mu daha doğru?",
+   "hashtags": [
+    "#spor",
+    "#rotasyon",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-yuksek-yogunluk",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Kilometre değil, şiddet önemli",
+   "title": "Yüksek yoğunluklu koşu",
+   "slides": [
+    {
+     "head": "Tanım",
+     "body": "Yüksek yoğunluklu koşu, oyuncunun belirli bir hızın üzerinde koştuğu mesafedir. Eşik değeri veriyi ölçen sisteme göre değişir."
+    },
+    {
+     "head": "Neden izlenir?",
+     "body": "Toplam mesafe tek başına yeterli değildir. Sprint ve hızlı koşular kasları daha çok yorar."
+    },
+    {
+     "head": "Veri ne söyler?",
+     "body": "Oyuncunun yükü ve yorgunluğu bu verilerle takip edilir. Bilgi antrenman planlamasında kullanılır."
+    },
+    {
+     "head": "Yorum",
+     "body": "Rakamlar yardımcıdır ama oyuncunun kalitesini tek başına belirlemez. Taktik rol ve oynadığı pozisyon da önemlidir."
+    }
+   ],
+   "takeaway": "Koşunun şiddeti, kat edilen mesafe kadar önemlidir.",
+   "question": "Sence çok koşan oyuncu mu, doğru yerde duran oyuncu mu daha değerli?",
+   "hashtags": [
+    "#spor",
+    "#kosuverisi",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-gps-yelegi",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Sırtındaki küçük cihaz ne yapar?",
+   "title": "GPS yeleği",
+   "slides": [
+    {
+     "head": "Nedir?",
+     "body": "Oyuncunun antrenmanda sırtında taşıdığı küçük bir cihazdır. Konum, hız ve hareket verilerini kaydeder."
+    },
+    {
+     "head": "Ne ölçer?",
+     "body": "Koşulan mesafe, hızlanma, yavaşlama ve sprint sayısı gibi fiziksel veriler izlenir."
+    },
+    {
+     "head": "Kim kullanır?",
+     "body": "Teknik ekip ve kondisyon antrenörleri, oyuncuların yükünü takip etmek ve antrenman planını düzenlemek için kullanır."
+    },
+    {
+     "head": "Sınırı",
+     "body": "Cihaz yalnızca fiziksel yükü gösterir. Oyuncunun sağlığı için doktor ve antrenör değerlendirmesi ayrıca gerekir."
+    }
+   ],
+   "takeaway": "GPS yeleği, oyuncunun yükünü rakamlarla izlemeye yardımcı olur.",
+   "question": "Sence antrenörün gözlemi mi, cihaz verisi mi daha güvenilir?",
+   "hashtags": [
+    "#spor",
+    "#gps",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-beslenme",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Sporcu tabağında ne olur?",
+   "title": "Sporcu beslenme mantığı",
+   "slides": [
+    {
+     "head": "Enerji kaynağı",
+     "body": "Karbonhidratlar, yoğun antrenman ve maç için temel enerji kaynaklarından biridir."
+    },
+    {
+     "head": "Protein",
+     "body": "Kasların onarımı için gerekli yapı taşıdır. Gün içine yayarak almak yaygın bir yaklaşımdır."
+    },
+    {
+     "head": "Sıvı",
+     "body": "Terle kaybedilen sıvıyı yerine koymak performans için önemlidir. Susuz kalmak yorgunluğu artırabilir."
+    },
+    {
+     "head": "Not",
+     "body": "Bu içerik genel bilgidir. Kişiye özel beslenme planı için diyetisyene danışmak gerekir."
+    }
+   ],
+   "takeaway": "Dengeli beslenme, antrenmanın görünmeyen yakıtıdır.",
+   "question": "Sence maçtan önce hafif bir öğün mü, doyurucu bir öğün mü daha iyi?",
+   "hashtags": [
+    "#spor",
+    "#beslenme",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-uyku",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "En ucuz toparlanma yöntemi",
+   "title": "Uykunun performans etkisi",
+   "slides": [
+    {
+     "head": "Neden önemli?",
+     "body": "Uyku sırasında vücut dinlenir ve kaslar onarım sürecine girer. Yetersiz uyku toparlanmayı zayıflatabilir."
+    },
+    {
+     "head": "Dikkat ve tepki",
+     "body": "Uykusuz kalan sporcularda dikkat ve karar verme hızı düşebilir. Bu da sahada hatalara yol açabilir."
+    },
+    {
+     "head": "Düzenli saatler",
+     "body": "Her gün benzer saatlerde yatıp kalkmak uyku kalitesini artırmaya yardımcı olabilir."
+    },
+    {
+     "head": "Genel not",
+     "body": "Yetişkinler için genel öneri 7 ile 9 saat uykudur. Uyku sorunları için bir sağlık uzmanına başvurmak en doğrusudur."
+    }
+   ],
+   "takeaway": "Düzenli uyku, performansın sessiz ama güçlü bir parçasıdır.",
+   "question": "Sence sporcu için ek antrenman mı, fazladan uyku mu daha değerli?",
+   "hashtags": [
+    "#spor",
+    "#uyku",
+    "#performans"
+   ]
+  },
+  {
+   "id": "antrenman-isinma",
+   "series": "ANTRENMAN VE PERFORMANS",
+   "category": "GENEL",
+   "hook": "Isınma sadece koşu değildir",
+   "title": "Isınma neden yapılır?",
+   "slides": [
+    {
+     "head": "Amaç",
+     "body": "Isınma kasları ve eklemleri antrenmana ya da maça hazırlar. Vücut sıcaklığı ve kalp atış hızı kademeli olarak artar."
+    },
+    {
+     "head": "Neler içerir?",
+     "body": "Hafif koşu, dinamik esneme ve kısa hızlanmalar çoğu ısınma planında yer alır. Statik esneme ise genellikle sonraya bırakılır."
+    },
+    {
+     "head": "Zihin hazırlığı",
+     "body": "Isınma sırasında oyuncular topla buluşur, ritim yakalar ve konsantrasyonlarını artırır."
+    },
+    {
+     "head": "Dikkat",
+     "body": "Isınmanın şiddeti ve süresi kişiye göre değişir. Kişisel plan için uzmana danışmak gerekir."
+    }
+   ],
+   "takeaway": "Isınma, vücudu ve zihni maça hazırlayan ilk adımdır.",
+   "question": "Sence ısınma uzun mu olmalı, kısa ve etkili mi?",
+   "hashtags": [
+    "#spor",
+    "#isinma",
+    "#performans"
+   ]
+  }
+ ]
+}

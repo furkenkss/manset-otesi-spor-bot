@@ -18,6 +18,8 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `media_host.py` | Instagram'ın indireceği görsel/video: `media` dalına geçmişsiz tek commit olarak yayınlar |
 | `editorial_team.py` | Metin/UI temizliği, editör ajanları, paylaşım uzmanı |
 | `board_upgrades.py`, `growth_engine_v2.py`, `growth_and_ops.py`, `ops_plus.py`, `media_hd.py` | Büyüme, operasyon, bildirim, HD görsel modülleri |
+| `original_content.py` + `content_bank/` | Telifsiz özgün bilgi carousel'ları: kendi yazdığımız evergreen kartlar (JSON), Pillow ile 6 slayt (kapak, 4 bilgi, takip et kapanışı), Story duyurusu. `mode=original`, günde en çok 2 (sabah/akşam slot kilidi) |
+| `cronjob_sync.py` + `cronjob_sync.yml` | cron-job.org köprüsü: workflow'daki her cron slotu için cron-job.org'da `workflow_dispatch` işi kurar (GitHub cron gecikmesine karşı). Elle çalışır: plan/sync/refresh/remove |
 | `dry_run.py` | `DRY_RUN=1` deneme modu: Instagram/ImgBB/Telegram/Discord sahte, çıktılar `dryrun_out/` → `media` dalı |
 | `sports_cards.py` | NBA gece sonuçları, tam Süper Lig puan durumu ve maç sonu kartı tasarımları (ağ çağrısı yok) |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |
@@ -38,6 +40,12 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - Özel paylaşımlar tam saat yerine zaman penceresinde çalışır (GitHub cron'u saatlerce gecikebiliyor). Spor botunda "yayın günü"
   04:00 TSİ'de başlar (`special_days` anahtarı); günlük sayaçlar (`daily_counts`) takvim gününe göredir.
 - Her sabah 07:00 sonrası ilk tur dünün raporunu Telegram'a yollar (`maybe_send_daily_report`).
+
+## Özgün içerik ve zamanlama (cron-job.org)
+- Özgün carousel'lar dış fotoğraf/metin kullanmaz; içerik `content_bank/*.json` içindedir. Yeni kart eklerken sayı/isim/tarih gibi eskiyen bilgi yazma; `validate_item` bozuk Türkçe ve site artığı içeren kartı atlar, kutuya sığmayan metni kesmez, kartı atlar.
+- Durum `posted.json` içinde: `original_content.used` (kullanılan kart id'leri, banka bitince baştan döner, son 10 hariç), `special_days[gün]` içinde `original_am`/`original_pm`, `daily_counts[gün].originals`.
+- `RUN_SLOT`: zamanlanmış turda cron'un UTC `HHMM` değeri (2 saatlik tarama için `auto`). cron-job.org aynı slotu `workflow_dispatch` `slot` girdisiyle gönderir. `claim_run_slot` slotu 12 saat kilitler: hangisi önce gelirse o çalışır, GitHub'ın geciken kopyası atlanır. Elle çalıştırmada (slot boş) kilit yoktur.
+- Secret'lar: `CRONJOB_API_KEY`, `CRONJOB_GH_TOKEN` (yalnızca Actions yazma izni olan ayrı fine-grained token; cron-job.org istek başlığında saklar). Ücretsiz kota günde 100 API isteği; senkron kaldığı yerden devam eder.
 
 ## Secret'lar ve değişkenler
 Secret: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `GEMINI_API_KEY`, `IMGBB_API_KEY`, `PIXABAY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DISCORD_WEBHOOK_URL` (spor workflow'unda kullanılanlar için `spor_bot.yml`'e bak).
