@@ -38,7 +38,7 @@ UI_JUNK_RE = re.compile(
     r"Giriş\s*:\s*\d{1,2}[./-]\d{1,2}[./-]\d{4}\s*[-–]?\s*\d{1,2}:\d{2}|"
     r"Paylaş(?:\s+(?:NSosyal|Twitter|X|Facebook|Linked[Ii]n|Whats[Aa]pp|Flipboard|Telegram|Instagram|Linki\s+Kopyala))+|"
     r"(?:\b(?:Twitter|Facebook|Linked[Ii]n|Whats[Aa]pp|Telegram)\b\s*){2,}|"
-    r"(?<!\S)[×+\-<>‹›]+(?!\S)"
+    r"(?<!\S)[×+<>‹›]+(?!\S)"
     r")",
     re.IGNORECASE,
 )
