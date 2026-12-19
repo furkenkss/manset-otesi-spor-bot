@@ -53,6 +53,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from gemini_client import generate_content
+from media_host import publish_media
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -3088,19 +3089,11 @@ def build_story_image(today_items: list, fallback_article: dict, date_str: str):
 
 
 def upload_image_to_github_raw(image_path: Path) -> str:
-    """ImgBB reddedilirse (Instagram 2207052) görseli doğrudan GitHub Raw üzerinden sunar."""
+    """ImgBB reddedilirse (Instagram 2207052) görseli GitHub Raw üzerinden sunar.
+    Dosya `main` dalına değil, geçmişsiz `media` dalına yayınlanır (bkz. media_host.py)."""
     if not GITHUB_REPOSITORY:
         raise RuntimeError("GITHUB_REPOSITORY tanimli degil")
-    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-    subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "add", str(image_path)], check=True)
-    diff = subprocess.run(["git", "diff", "--staged", "--quiet"])
-    if diff.returncode != 0:
-        subprocess.run(["git", "commit", "-m", f"chore: update {image_path.name}"], check=True)
-        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], check=False)
-        subprocess.run(["git", "push"], check=True)
-    ts = int(time.time())
-    return f"https://raw.githubusercontent.com/{GITHUB_REPOSITORY}/main/{image_path.name}?v={ts}"
+    return publish_media(image_path, GITHUB_REPOSITORY)
 
 
 def _is_media_fetch_error(resp) -> bool:
@@ -3141,16 +3134,9 @@ def upload_to_imgbb(image_path: Path) -> str:
         print(f"ImgBB geçici olarak yanıt vermiyor, GitHub yedek barındırmaya geçiliyor: {last_exc}")
 
     if GITHUB_REPOSITORY:
-        subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-        subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
-        subprocess.run(["git", "add", str(image_path)], check=True)
-        diff = subprocess.run(["git", "diff", "--staged", "--quiet"])
-        if diff.returncode != 0:
-            subprocess.run(["git", "commit", "-m", f"chore: update {image_path.name}"], check=True)
-            subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], check=False)
-            subprocess.run(["git", "push"], check=True)
-            time.sleep(10)
-        return f"https://raw.githubusercontent.com/{GITHUB_REPOSITORY}/main/{image_path.name}?t={int(time.time())}"
+        url = upload_image_to_github_raw(image_path)
+        time.sleep(10)
+        return url
 
     raise RuntimeError("IMGBB_API_KEY tanımlı değil ve ImgBB erişilemiyor.")
 
@@ -3649,16 +3635,11 @@ def publish_reel(video_url: str, caption: str):
     editor_audit_published_post(pub_id, "REELS", caption)
 
 
-def push_reel_to_github():
-    subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-    subprocess.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "add", str(OUTPUT_REEL)], check=True)
-    diff = subprocess.run(["git", "diff", "--staged", "--quiet"])
-    if diff.returncode != 0:
-        subprocess.run(["git", "commit", "-m", "chore: update latest sports reel video"], check=True)
-        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], check=False)
-        subprocess.run(["git", "push"], check=True)
-        time.sleep(15)
+def push_reel_to_github() -> str:
+    """Reels videosunu `media` dalına yayınlar ve Instagram'ın indireceği raw URL'yi döner."""
+    url = publish_media(OUTPUT_REEL, GITHUB_REPOSITORY)
+    time.sleep(15)
+    return url
 
 
 def main():
@@ -3861,9 +3842,8 @@ def main():
         return
 
     build_reel_video(article, date_str, backup_articles=candidates)
-    push_reel_to_github()
+    video_url = push_reel_to_github()
 
-    video_url = f"https://raw.githubusercontent.com/{GITHUB_REPOSITORY}/main/{OUTPUT_REEL.name}?t={int(time.time())}"
     print(f"Kontrol editörü onayı [REEL]: {ed_reason}")
 
     publish_reel(video_url, caption)
