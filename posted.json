@@ -44,14 +44,10 @@
     "https://www.hurriyet.com.tr/sporarena/manchester-city-2-1-hull-city-premier-lig-43420218",
     "https://www.sozcu.com.tr/galatasaray-taraftarindan-alanyaspor-lu-futbolcuya-buyuk-destek-oyundan-cikarken-alkis-tufani-koptu-p392047",
     "https://www.fotospor.com.tr/avrupadan-futbol/manchester-unitedda-pochettino-para-tek-cikis-yolu-degil-719634",
-    "https://www.aspor.com.tr/galatasaray/2026/12/19/ugurcan-cakir-3-bolgede-daha-keskin-olmaliydik"
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/ugurcan-cakir-3-bolgede-daha-keskin-olmaliydik",
+    "https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "Sabah Spor",
-      "title": "Inter, Lecce deplasmanında farklı galip!"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -146,6 +142,11 @@
       "category": "AVRUPA",
       "source": "A Spor",
       "title": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "TRT Haber",
+      "title": "Galatasaray son dakikada 2 puan kaybetti"
     }
   ],
   "daily_counts": {
@@ -158,13 +159,13 @@
     "2026-12-19": {
       "reels": 12,
       "posts": 8,
-      "stories": 10,
+      "stories": 11,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-19T22:04:36.094114+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
+  "last_source": "TRT Haber",
   "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
@@ -499,6 +500,16 @@
         "çakır"
       ],
       "title": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!"
+    },
+    {
+      "ts": 1797707935.4573514,
+      "kw": [
+        "dakikada",
+        "galatasaray",
+        "kaybetti",
+        "puan"
+      ],
+      "title": "Galatasaray son dakikada 2 puan kaybetti"
     }
   ],
   "posted_scores": [
