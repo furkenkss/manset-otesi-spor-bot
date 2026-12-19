@@ -103,6 +103,41 @@ QUESTION_CLICKBAIT_RE = re.compile(
     re.IGNORECASE,
 )
 
+
+def _tr_lower(s: str) -> str:
+    return (s or "").replace("İ", "i").replace("I", "ı").lower()
+
+
+def clean_seo_title(title: str) -> str:
+    """'ASGARİ ÜCRET 2027 SON DAKİKA | X Ne Zaman? Y Ne Kadar?' gibi SEO başlıklarını temizler.
+    Haber cümlesi bulunamazsa (yalnızca etiket/soru zinciri) boş döner; o haber atlanır."""
+    t = re.sub(r"\s+", " ", title or "").strip()
+    if "|" in t:
+        def _is_tag(p: str) -> bool:
+            letters = [c for c in p if c.isalpha()]
+            upper_ratio = sum(1 for c in letters if c.isupper()) / max(1, len(letters))
+            return upper_ratio > 0.8 or "son dakika" in _tr_lower(p)
+        parts = [p.strip() for p in t.split("|") if p.strip()]
+        good = [p for p in parts if not _is_tag(p) and "?" not in p and len(p) >= 20]
+        t = good[0] if good else ""
+    t = re.sub(r"^(?:son dakika|flaş haber|flaş|sıcak gelişme)\s*[:|\-–!]*\s*", "", t, flags=re.IGNORECASE).strip()
+    if t.count("?") >= 2:
+        return ""
+    return t
+
+
+def wrap_title_lines(title: str, width: int, max_lines: int) -> list[str]:
+    """Başlığı satırlara böler; sığmazsa son satırı kelime sınırında '…' ile bitirir (yarım kelime kalmaz)."""
+    lines = textwrap.wrap(title or "", width=width)
+    if len(lines) <= max_lines:
+        return lines
+    kept = lines[:max_lines]
+    last = kept[-1]
+    while len(last) > width - 1 and " " in last:
+        last = last.rsplit(" ", 1)[0]
+    kept[-1] = last.rstrip(" ,;:-–") + "…"
+    return kept
+
 # Niş / az takip edilen branşlar ve sıkıcı federasyon duyuruları kesin olarak elenir
 NICHE_SPORTS_BLOCKLIST = [
     "curling", "okçuluk", "para okçuluk", "bocce", "eskrim", "kürek", "yelken",
@@ -1472,6 +1507,9 @@ def fetch_candidate_news(posted_urls: set):
                 if age_hours > MAX_ARTICLE_AGE_HOURS or age_hours < -0.5:
                     continue
 
+                title = clean_seo_title(title)
+                if not title:
+                    continue
                 category = classify_sport_category(title, summary)
                 raw_items.append({
                     "source": src["source"],
@@ -2893,7 +2931,7 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*accent, 255))
     y_cursor += 68
 
-    for line in textwrap.wrap(title, width=25)[:5]:
+    for line in wrap_title_lines(title, 25, 5):
         draw.text((70, y_cursor), line, font=font_title, fill=(*TEXT_WHITE, 255))
         y_cursor += 68
 
@@ -3059,7 +3097,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     draw.text((110, y + 4), category, font=font_cat, fill=accent)
     y += 68
 
-    for line in textwrap.wrap(title, width=25)[:5]:
+    for line in wrap_title_lines(title, 25, 5):
         draw.text((80, y), line, font=font_title, fill=TEXT_WHITE)
         y += 68
 
