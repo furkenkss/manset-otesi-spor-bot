@@ -54,9 +54,11 @@ import feedparser
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
+import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
+import account_guard
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -106,6 +108,28 @@ TRANSFER_RUMOR_KEYWORDS = (
     "transfer", "bonservis", "kiralık", "teklif", "ilgileniyor", "peşinde",
     "imza", "anlaştı", "sözleşme", "takas", "menajer", "ayrılık", "talibi",
 )
+
+
+_KW_RE_CACHE: dict[str, re.Pattern] = {}
+# Ekli hâlleri sık sık masum kelimelere dönüşen kısa anahtarlar: yalnızca tam kelime eşleşir
+# (gelin/gelinen, tarif/tarife, anket/anketlere, şok/şoke, bim/bimodal, burç/burçak, damat/damatlık, aktüel/aktüerya).
+_WHOLE_WORD_KWS = {"gelin", "tarif", "anket", "şok", "bim", "burç", "damat", "aktüel", "nereli"}
+
+
+def has_keyword(text: str, keywords) -> bool:
+    """Anahtar kelimeyi alt dize yerine kelime sınırıyla arar. _WHOLE_WORD_KWS'deki kısa anahtarlar ("gelin", "tarif",
+    "anket", "şok") tam kelime olmalı: "gelinen", "tarifeleri", "anketlere" haberleri yanlışlıkla elenmesin."""
+    low = text or ""
+    for kw in keywords:
+        pat = _KW_RE_CACHE.get(kw)
+        if pat is None:
+            core = kw.strip()
+            whole = core in _WHOLE_WORD_KWS
+            pat = re.compile(r"(?<!\w)" + re.escape(core) + (r"(?!\w)" if whole else ""))
+            _KW_RE_CACHE[kw] = pat
+        if pat.search(low):
+            return True
+    return False
 
 QUESTION_CLICKBAIT_RE = re.compile(
     r"(\?\s*$|\b(mi|mı|mu|mü)\s+(oldu|oluyor|gelecek|gidecek|oynayacak|açıklandı|belli)\b|ne\s+zaman|hangi\s+kanalda|saat\s+kaçta|kimdir|kaç\s+yaşında)",
@@ -265,6 +289,7 @@ LEGENDS_DATA = [
 
 CATEGORY_PIXABAY_QUERIES = {
     "SÜPER LİG": ["soccer stadium", "football match", "soccer ball"],
+    "1. LİG": ["soccer stadium", "football match", "soccer ball"],
     "RESMİ TRANSFER": ["soccer stadium", "football jersey", "soccer pitch"],
     "TRANSFER": ["soccer stadium", "football match", "soccer pitch"],
     "AVRUPA": ["soccer stadium night", "football match", "soccer ball"],
@@ -277,6 +302,7 @@ CATEGORY_PIXABAY_QUERIES = {
 
 CATEGORY_QUESTIONS = {
     "SÜPER LİG": "Sizce bu gelişme Süper Lig yarışını nasıl etkiler? Yorumlarda paylaşın.",
+    "1. LİG": "1. Lig'de bu sonuç yükselme yarışını nasıl etkiler? Yorumlarda paylaşın.",
     "RESMİ TRANSFER": "Bu resmi transfer ilk 11'de nasıl bir etki yaratır? Görüşünüzü yazın.",
     "TRANSFER": "Bu transfer gelişmesini nasıl değerlendiriyorsunuz? Yorumlara yazın.",
     "AVRUPA": "Avrupa arenasındaki bu gelişme hakkında ne düşünüyorsunuz?",
@@ -289,6 +315,7 @@ CATEGORY_QUESTIONS = {
 
 CATEGORY_HASHTAGS = {
     "SÜPER LİG": ["#süperlig", "#futbol", "#spor", "#türkiye"],
+    "1. LİG": ["#1lig", "#tff1lig", "#futbol", "#spor"],
     "RESMİ TRANSFER": ["#transfer", "#resmitransfer", "#süperlig", "#futbol"],
     "TRANSFER": ["#transfer", "#futbol", "#süperlig", "#spor"],
     "AVRUPA": ["#avrupa", "#futbol", "#şampiyonlarligi", "#spor"],
@@ -409,6 +436,7 @@ CLUB_ACCENT_COLORS = [
 LEAGUE_ACCENT_COLORS = {
     "RESMİ TRANSFER": (245, 158, 11),  # Altın damga
     "SÜPER LİG": (225, 29, 72),        # Kırmızı
+    "1. LİG": (249, 115, 22),          # Turuncu
     "AVRUPA": (56, 189, 248),          # UEFA Açık Mavi
     "MİLLİ TAKIM": (225, 29, 46),      # Milli Kırmızı
     "BASKETBOL": (249, 115, 22),       # Parke Turuncu
@@ -493,6 +521,9 @@ _SP_NBA_RE = re.compile(r"\b(?:nba|alperen|şengün|rockets|lakers|celtics|warri
 _SP_EURO_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|premier lig|la liga|serie a|bundesliga|ligue 1|real madrid|barcelona|manchester|liverpool|arsenal|chelsea|bayern|juventus|inter\b|milan|psg|arda güler|kenan yıldız|hakan çalhanoğlu|orkun kökçü|ferdi kadıoğlu)")
 _SP_TR_CLUB_RE = re.compile(r"\b(?:süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|samsunspor|göztepe|eyüpspor|konyaspor|antalyaspor|alanyaspor|kasımpaşa|rizespor|sivasspor|kayserispor|gaziantep|hatayspor|adana demirspor|bodrum|kocaelispor|gençlerbirliği|karagümrük|erzurumspor|tff|pfdk|derbi|türkiye kupası|1\. lig)")
 
+# TFF 1. Lig / Trendyol 1. Lig / "1 Lig" (Süper Lig'den önce kontrol edilir; "21. Lig", "Ligue 1" eşleşmez)
+_SP_LIG1_RE = re.compile(r"(?<![\d.])(?:tff\s*)?(?:trendyol\s*)?1\.?\s*lig(?!\s*[a-zçğıöşü])|\btff\s*1\.?\s*lig|\btrendyol\s*1\.?\s*lig")
+
 
 def classify_sport_category(title: str, summary: str) -> str:
     """Önce BAŞLIK, gerekirse özet. Branş (voleybol/basketbol) ve kadın/erkek ayrımı kulüp adından önce gelir:
@@ -527,12 +558,16 @@ def classify_sport_category(title: str, summary: str) -> str:
         return "FORMULA 1"
     if any(k in tl for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
         return "TRANSFER"
+    if _SP_LIG1_RE.search(tl) and "süper lig" not in tl:
+        return "1. LİG"
     if _SP_EURO_RE.search(tl):
         return "AVRUPA"
     if _SP_TR_CLUB_RE.search(tl):
         return "SÜPER LİG"
     if _SP_EURO_RE.search(al):
         return "AVRUPA"
+    if _SP_LIG1_RE.search(al) and "süper lig" not in al:
+        return "1. LİG"
     if _SP_TR_CLUB_RE.search(al):
         return "SÜPER LİG"
     return "FUTBOL"
@@ -1011,6 +1046,35 @@ def build_caption(article: dict, is_breaking: bool = False) -> str:
     return sanitize_and_validate_caption(raw)
 
 
+
+def pixel_wrap(draw, text: str, font, max_w: int) -> list[str]:
+    """Metni karakter sayısına göre değil gerçek piksel genişliğine göre böler (özet kutusunun tamamını kullanır)."""
+    lines, cur = [], ""
+    for w in (text or "").split():
+        trial = f"{cur} {w}".strip()
+        if draw.textlength(trial, font=font) <= max_w:
+            cur = trial
+            continue
+        if cur:
+            lines.append(cur)
+        cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def draw_follow_pill(draw, right_x: int, center_y: int, left_limit: int, accent=None) -> None:
+    """Alt bilgi satırının sağına küçük "TAKİP ET" hapı. Sol taraftaki kaynak yazısına değecekse çizilmez."""
+    f = load_font(24, bold=True)
+    label = "+ TAKİP ET"
+    w = int(draw.textlength(label, font=f)) + 44
+    x1 = right_x - w
+    if x1 <= left_limit + 24:
+        return
+    draw.rounded_rectangle([(x1, center_y - 24), (right_x, center_y + 24)], radius=24, fill=accent or ACCENT_EMERALD)
+    draw.text(((x1 + right_x) // 2, center_y), label, font=f, fill=TEXT_WHITE, anchor="mm")
+
+
 def load_font(size: int, bold: bool = False):
     candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -1476,6 +1540,7 @@ def extract_keywords(title: str) -> set:
 CATEGORY_PRIORITY_BONUS = {
     "RESMİ TRANSFER": 30,
     "SÜPER LİG": 24,
+    "1. LİG": 14,
     "AVRUPA": 22,
     "MİLLİ TAKIM": 20,
     "BASKETBOL": 16,
@@ -1562,7 +1627,7 @@ def fetch_candidate_news(posted_urls: set):
                     continue
                 if any(kw in lower_text for kw in NICHE_SPORTS_BLOCKLIST):
                     continue
-                if any(kw in lower_text for kw in SKIP_KEYWORDS):
+                if has_keyword(lower_text, SKIP_KEYWORDS):
                     continue
                 if len(title) < 20:
                     continue
@@ -1651,7 +1716,7 @@ def verify_sports_relevance(article: dict) -> bool:
     if any(kw in full_l for kw in NICHE_SPORTS_BLOCKLIST):
         print(f"Doğrulama reddi [Niş Branş]: {article['title']}")
         return False
-    if any(kw in full_l for kw in SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
+    if has_keyword(full_l, SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
         print(f"Doğrulama reddi [Tıklama Tuzağı / Soru Başlık]: {article['title']}")
         return False
     if article.get("tier", 2) == 3 or article.get("lang", "tr") != "tr":
@@ -1786,7 +1851,7 @@ def pick_breaking_article(candidates: list, max_age_minutes: int | None = None, 
                 print(f"ÇOK BÜYÜK SON DAKİKA [Afet Masası: {quake}]: {title}")
                 return c, True
         text = f"{title} {c.get('summary', '')}".lower()
-        if QUESTION_CLICKBAIT_RE.search(title) or any(kw in text for kw in SKIP_KEYWORDS):
+        if QUESTION_CLICKBAIT_RE.search(title) or has_keyword(text, SKIP_KEYWORDS):
             continue
         # Son dakika niteliği BAŞLIKTAN (ve kaynağın kendi "son dakika" etiketinden) anlaşılır; özet ve
         # yalnızca yüksek puan yetmez. Aksi halde "hazırlıklara başladı" gibi rutin haberler SON DAKİKA oluyordu.
@@ -1854,7 +1919,7 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 ath = (d.get("athletesInvolved") or [{}])[0] or {}
                 goals.append({
                     "team_id": str((d.get("team") or {}).get("id", "")),
-                    "player": ath.get("shortName") or ath.get("displayName") or "",
+                    "player": tr_names.fix_player_name(ath.get("shortName") or ath.get("displayName") or ""),
                     "minute": (d.get("clock") or {}).get("displayValue", ""),
                     "own_goal": bool(d.get("ownGoal")),
                     "penalty": bool(d.get("penaltyKick")),
@@ -1868,11 +1933,11 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 "status_detail": status_type.get("shortDetail", "") or status_type.get("detail", ""),
                 "home_abbr": home.get("team", {}).get("abbreviation", ""),
                 "away_abbr": away.get("team", {}).get("abbreviation", ""),
-                "home_full": home.get("team", {}).get("displayName", ""),
-                "away_full": away.get("team", {}).get("displayName", ""),
+                "home_full": tr_names.fix_team_name(home.get("team", {}).get("displayName", "")),
+                "away_full": tr_names.fix_team_name(away.get("team", {}).get("displayName", "")),
                 "goals": goals,
-                "home": home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName", ""),
-                "away": away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", ""),
+                "home": tr_names.fix_team_name(home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName", "")),
+                "away": tr_names.fix_team_name(away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", "")),
                 "home_score": str(home.get("score", "")),
                 "away_score": str(away.get("score", "")),
                 "state": state,  # pre, in, post
@@ -1959,7 +2024,7 @@ def fetch_superlig_standings(limit: int | None = 6) -> list:
         entries = sorted(entries, key=_rank)
         rows = []
         for idx, ent in enumerate(entries if limit is None else entries[:limit], start=1):
-            team_name = ent.get("team", {}).get("shortDisplayName") or ent.get("team", {}).get("displayName", "")
+            team_name = tr_names.fix_team_name(ent.get("team", {}).get("shortDisplayName") or ent.get("team", {}).get("displayName", ""))
             stats = {s.get("name"): s.get("displayValue", "0") for s in ent.get("stats", [])}
             rows.append({
                 "pos": str(idx),
@@ -2300,6 +2365,18 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
     if highlight:
         lines.insert(0, f"⭐ {highlight['name']}: {highlight['line'].lower()}")
     return paths, lines, highlight
+
+
+def _espn_goals_for_card(ev: dict) -> list:
+    """ESPN scoreboard gollerini kart biçimine çevirir: [{minute, player, side, tag}]."""
+    goals = []
+    for g in (ev.get("goals") or []):
+        if not g.get("player"):
+            continue
+        goals.append({"minute": g.get("minute", ""), "player": g["player"],
+                      "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
+                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")})
+    return goals
 
 
 def build_superlig_standings_slide(data: dict, date_str: str, subtitle: str, out_path: Path) -> list:
@@ -2673,10 +2750,15 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 if ev["state"] == "post" and ev["tr_date"] == today_key:
                     line = f"{ev['home']} {ev['home_score']} - {ev['away_score']} {ev['away']}"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    lg_rows.append((0 if is_big else 1, line[:44]))
+                    lg_rows.append((0 if is_big else 1, line[:44], {
+                        "home": ev["home"], "away": ev["away"],
+                        "home_score": ev["home_score"], "away_score": ev["away_score"],
+                        "goals": _espn_goals_for_card(ev),
+                    }))
             lg_rows.sort(key=lambda x: x[0])
             if lg_rows:
-                league_slides.append((lg_name, [r[1] for r in lg_rows[:7]], "Skorlar: ESPN"))
+                # Maçlar kartta gol atanlarla birlikte gösterilir; çok maç varsa kart birden çok slayta bölünür
+                league_slides.append((lg_name, [r[1] for r in lg_rows[:12]], "", [r[2] for r in lg_rows[:12]]))
 
         # EuroLeague (yalnızca bugün tamamlanan maçlar; Efes & Fenerbahçe aynı gün oynadıysa aynı slaytta)
         el_games = fetch_euroleague_games(day)
@@ -2684,7 +2766,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         if el_today:
             el_today.sort(key=lambda g: 0 if any(k in f"{g['home']} {g['away']}".lower() for k in ("efes", "fenerbah")) else 1)
             el_rows = [f"{g['home']} {g['home_score']} - {g['away_score']} {g['away']}"[:44] for g in el_today[:7]]
-            league_slides.append(("EUROLEAGUE", el_rows, "Skorlar: EuroLeague"))
+            league_slides.append(("EUROLEAGUE", el_rows, "Skorlar: EuroLeague", None))
 
         standings_path = None
         sl_today = [ev for ev in fetch_espn_scoreboard("soccer", "tur.1", today_espn) if ev["tr_date"] == today_key]
@@ -2694,19 +2776,43 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 standings_path = None
 
         if league_slides:
+            import sports_cards
+            # Önce tüm slaytları üret (Instagram carousel en fazla 10 görsel; puan durumu slaytına yer ayrılır)
+            slide_files = []  # (dosya, lig_başlığı)
+            for idx_s, (lg_title, rows, src_note, match_data) in enumerate(league_slides):
+                if match_data:
+                    paths = sports_cards.build_league_results_cards(
+                        lg_title, match_data, date_str, f"carousel_slide_{idx_s}",
+                        accent=LEAGUE_ACCENT_COLORS.get("SÜPER LİG", (225, 29, 72)), src_note=src_note)
+                else:
+                    slide_path = Path(f"carousel_slide_{idx_s}_0.jpg")
+                    build_table_card_image(
+                        "MAÇ SONUÇLARI", lg_title, "Günün Tamamlanan Karşılaşmaları",
+                        rows, src_note, date_str, slide_path, is_story=False
+                    )
+                    paths = [slide_path]
+                for p in paths:
+                    slide_files.append((p, lg_title))
+            max_slides = 10 - (1 if standings_path else 0)
+            if len(slide_files) > max_slides:
+                print(f"Maç sonuçları slaytı fazla ({len(slide_files)}), {max_slides}'e indirildi.")
+                slide_files = slide_files[:max_slides]
+            if slide_files:
+                # Story ve inceleme için ilk slayt her zaman carousel_slide_0.jpg
+                import shutil
+                shutil.copyfile(slide_files[0][0], "carousel_slide_0.jpg")
             slide_urls = []
             caption_sections = []
-            for idx_s, (lg_title, rows, src_note) in enumerate(league_slides):
-                slide_path = Path(f"carousel_slide_{idx_s}.jpg")
-                build_table_card_image(
-                    "MAÇ SONUÇLARI", lg_title, "Günün Tamamlanan Karşılaşmaları",
-                    rows, src_note, date_str, slide_path, is_story=False
-                )
-                slide_urls.append(upload_to_imgbb(slide_path))
-                caption_sections.append(f"{lg_title}:\n" + "\n".join(rows))
-                if standings_path and lg_title == "TÜRKİYE SÜPER LİG":
+            seen_titles = set()
+            for p, lg_title in slide_files:
+                slide_urls.append(upload_to_imgbb(p))
+                if lg_title not in seen_titles:
+                    seen_titles.add(lg_title)
+                    rows = next(x[1] for x in league_slides if x[0] == lg_title)
+                    caption_sections.append(f"{lg_title}:\n" + "\n".join(rows))
+                if standings_path and lg_title == "TÜRKİYE SÜPER LİG" and (p, lg_title) == [x for x in slide_files if x[1] == lg_title][-1]:
                     slide_urls.append(upload_to_imgbb(standings_path))
-                    caption_sections.append("Güncel puan durumu 2. slaytta.")
+                    caption_sections.append("Güncel puan durumu Süper Lig slaytlarının ardından.")
 
             caption = sanitize_and_validate_caption(
                 f"[MAÇ SONUÇLARI] {day.strftime('%d.%m.%Y')} Günün Skorları\n\n"
@@ -2722,7 +2828,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             else:
                 scores_ok = publish_feed_post(slide_urls[0], caption)
                 summary_label = "POST - MAÇ SONUÇLARI"
-            if scores_ok and standings_path and any(lg == "TÜRKİYE SÜPER LİG" for lg, _r, _s in league_slides):
+            if scores_ok and standings_path and any(ls[0] == "TÜRKİYE SÜPER LİG" for ls in league_slides):
                 done_specials.append("standings_daily")
 
             # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
@@ -2906,16 +3012,12 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 if data["daily_counts"][today_key].get("stories", 0) >= MAX_DAILY_STORIES:
                     continue
                 home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
-                rows = []
-                for g in (ev.get("goals") or [])[:5]:
-                    team_tr = home_tr if g.get("team_id") == ev.get("home_id") else away_tr
-                    if g.get("player"):
-                        rows.append(f"{g.get('minute', '')} {g['player']} • {team_tr}".strip())
-                build_table_card_image(
-                    "MAÇ SONUCU", f"{home_tr} {ev['home_score']} - {ev['away_score']} {away_tr}",
-                    f"{lg_label} • {'GOLLER' if rows else 'MAÇ SONU'}", rows or [f"{lg_label} • Maç sona erdi"], "",
-                    date_str, STORY_IMAGE, is_story=True, accent=get_dynamic_accent(lg_label, "")
-                )
+                import sports_cards
+                sports_cards.build_match_result_card(
+                    home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label, date_str, STORY_IMAGE,
+                    goals=_espn_goals_for_card(ev),
+                    stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
+                    accent=get_dynamic_accent(lg_label, ""), story=True)
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
                 data.setdefault("posted_scores", []).append(score_key)
@@ -3133,8 +3235,14 @@ def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (0
             worst = max(worst, sum(ImageStat.Stat(ImageChops.difference(ref, got)).mean) / 3)
             _noisy, _nwhy = image_has_color_noise(frame.crop((0, 340, frame.width, 900)))
             if _noisy:
-                tmp.unlink(missing_ok=True)
-                return False, f"karede_{_nwhy}"
+                # Sarı forma/neon gibi doğal olarak doygun fotoğraflar sahte alarm verir: aynı bölge kaynak arka planda
+                # da aynı ölçüde "gürültülü" ise bu kodlama hatası değil fotoğrafın kendisidir.
+                _ref_noisy, _ = image_has_color_noise(ref_rgb.crop((0, 340, ref_rgb.width, 900)))
+                if _ref_noisy:
+                    print(f"Reels kare doğrulaması: doygun fotoğraf (kaynak da aynı), gürültü sayılmadı ({_nwhy}).")
+                else:
+                    tmp.unlink(missing_ok=True)
+                    return False, f"karede_{_nwhy}"
         tmp.unlink(missing_ok=True)
         return worst <= max_diff, f"kare_farki={worst:.1f}"
     except Exception as exc:
@@ -3142,7 +3250,7 @@ def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (0
         return True, "kontrol_yok"
 
 
-def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38)) -> bool:
+def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple = (214, 31, 38), check_noise: bool = True) -> bool:
     """Modern dergi/haber sayfası (BBC Türkçe / Bloomberg / Pusholder tarzı) tam genişlikli Reels/Story arka planı:
     üstte tam enli, yüz-duyarlı (üst odaklı) keskin fotoğraf, altta pürüzsüz geçişle koyu editoryal panel."""
     try:
@@ -3152,15 +3260,25 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
 
         base = Image.new("RGBA", (W, H), (7, 11, 20, 255))
 
+        # Kaynağın (iyileştirmeden önceki) aynı kırpımı: gürültü kontrolü buna göre GÖRELİ yapılır
+        with Image.open(src_img_path) as raw0:
+            im0 = ImageOps.exif_transpose(raw0).convert("RGB")
+        ref_hero = ImageOps.fit(im0, (W, hero_h), method=Image.Resampling.BILINEAR, centering=(0.5, 0.25))
         enhance_image_to_hd(src_img_path, min_w=1280, min_h=720)
         with Image.open(src_img_path) as raw:
             im = ImageOps.exif_transpose(raw).convert("RGB")
         # Tam genişlikte, kafa/yüz kesmeyen üst-orta odaklı (0.5, 0.25) keskin kırpma
         hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
-        _hero_noisy, _hero_why = image_has_color_noise(hero)
+        _hero_noisy, _hero_why = image_has_color_noise(hero) if check_noise else (False, "kontrol_kapali")
         if _hero_noisy:
-            print(f"Reels fotoğrafı gürültülü, kare reddedildi ({_hero_why})")
-            return False
+            # Sarı forma/neon gibi doğal olarak doygun fotoğraflar sahte alarm verir (eski hâli fotoğrafı atıp
+            # Reels'i fotoğrafsız yayınlıyordu). Kaynak kırpım da aynı ölçüde "gürültülü" ise fotoğrafın kendisidir.
+            _ref_noisy, _ref_why = image_has_color_noise(ref_hero)
+            if _ref_noisy:
+                print(f"Reels fotoğrafı doygun ama kaynak da aynı, gürültü sayılmadı ({_hero_why} / kaynak {_ref_why})")
+            else:
+                print(f"Reels fotoğrafı gürültülü, kare reddedildi ({_hero_why}; kaynak temiz: {_ref_why})")
+                return False
         hero = ImageEnhance.Sharpness(hero).enhance(1.15)
         hero = ImageEnhance.Contrast(hero).enhance(1.06)
         base.paste(hero.convert("RGBA"), (0, 0))
@@ -3196,6 +3314,25 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
         return False
 
 
+def draw_date_pill(img: Image.Image, xy: tuple, text: str, font, anchor: str = "lm", pad_x: int = 16, pad_y: int = 9):
+    """Tarih yazısını fotoğraf üstünde bile okunur yapar: yarı saydam koyu hap + beyaz yazı + ince kontur.
+    Post/Story/Reels'te aynı görünüm için tek yerden çizilir. RGB veya RGBA görsel kabul eder (yerinde çizer)."""
+    probe = ImageDraw.Draw(img)
+    l, t, r, b = probe.textbbox(xy, text, font=font, anchor=anchor, stroke_width=2)
+    box = [(l - pad_x, t - pad_y), (r + pad_x, b + pad_y)]
+    radius = (box[1][1] - box[0][1]) // 2
+    if img.mode == "RGBA":
+        layer_draw = ImageDraw.Draw(img)
+        layer_draw.rounded_rectangle(box, radius=radius, fill=(7, 11, 20, 175))
+        layer_draw.text(xy, text, font=font, fill=(255, 255, 255, 255), anchor=anchor, stroke_width=2, stroke_fill=(7, 11, 20, 255))
+        return
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(overlay).rounded_rectangle(box, radius=radius, fill=(7, 11, 20, 175))
+    base = Image.alpha_composite(img.convert("RGBA"), overlay)
+    ImageDraw.Draw(base).text(xy, text, font=font, fill=(255, 255, 255, 255), anchor=anchor, stroke_width=2, stroke_fill=(7, 11, 20, 255))
+    img.paste(base.convert("RGB"))
+
+
 def create_reel_overlay_png(category: str, title: str, summary: str, source: str, date_str: str, out_png: Path, accent: tuple = ACCENT_EMERALD):
     W, H = 1080, 1920
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -3217,9 +3354,8 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     badge_x2 = 385 if category == "RESMİ TRANSFER" else 320
     draw.rounded_rectangle([(70, 250), (badge_x2, 318)], radius=10, fill=(*accent, 255))
     draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*BG_DARK, 255), anchor="mm")
-    # Tarih yazısı açık renkli saç/zemin üstünde okunsun: koyu kontur + hafif gölge
-    draw.text((badge_x2 + 26, 286), date_str, font=font_meta, fill=(0, 0, 0, 170), anchor="lm", stroke_width=4, stroke_fill=(0, 0, 0, 170))
-    draw.text((badge_x2 + 24, 284), date_str, font=font_meta, fill=(255, 255, 255, 255), anchor="lm", stroke_width=2, stroke_fill=(7, 11, 20, 255))
+    # Tarih yazısı fotoğraf üstünde okunsun: yarı saydam koyu hap (Post/Story ile aynı)
+    draw_date_pill(img, (badge_x2 + 40, 284), date_str, font_meta)
 
     y_cursor = 985
     draw.rectangle([(70, y_cursor), (82, y_cursor + 46)], fill=(*accent, 255))
@@ -3268,7 +3404,15 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
     has_article_img = fetch_article_image_with_backup(article, ARTICLE_BG_IMG, backup_articles)
     if has_article_img:
         framed_bg = ARTICLE_BG_IMG.with_name("reel_framed_bg.png")  # PNG: ffmpeg mjpeg çözme hatasından kaçınır
-        use_bg = framed_bg if compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent) else ARTICLE_BG_IMG
+        framed_ok = compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent)
+        if not framed_ok:
+            # Fotoğraf fetch aşamasında zaten bozuk/glitch denetiminden geçti; burada reddedilmesi çoğunlukla
+            # doygun renkli (sarı forma, neon) gerçek fotoğrafın sahte alarmıdır. Fotoğrafsız Reels yerine kontrolsüz yeniden dene.
+            print("::warning::Reels çerçeve arka planı gürültü kontrolünden geçmedi; fotoğraf yine de kullanılmak üzere kontrolsüz yeniden deneniyor.")
+            framed_ok = compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent, check_noise=False)
+        if not framed_ok:
+            print("::warning::Reels çerçeve arka planı üretilemedi; ham fotoğraf tam ekrana yerleştirilecek.")
+        use_bg = framed_bg if framed_ok else ARTICLE_BG_IMG
         # Kamera hareketi: önceki Reels'ten farklı bir stil seç (zoompan filtresi gerçekten kullanılır)
         last_motion = data.get("last_motion_style", "") if data is not None else ""
         motion = random.choice([m for m in MOTION_STYLES if m != last_motion] or MOTION_STYLES)
@@ -3302,7 +3446,7 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
         _ok, _why = reel_video_matches_source(OUTPUT_REEL, use_bg)
         print(f"Reels çıktı doğrulaması: {'OK' if _ok else 'BOZUK'} ({_why})")
         if not _ok:
-            print("::warning::Reels karesi bozuk çıktı; fotoğrafsız yedek tasarıma geçiliyor.")
+            print("::warning::Reels karesi bozuk çıktı; FOTOĞRAFSIZ yedek tasarıma geçiliyor (üst alan boş kalacak).")
             subprocess.run([
                 "ffmpeg", "-y",
                 "-f", "lavfi", "-i", f"color=c=0x0F172A:s=1080x1920:d={REEL_DURATION_SEC:.2f}",
@@ -3429,7 +3573,8 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     badge_w = 400 if category == "RESMİ TRANSFER" and not is_breaking else 340
     draw.rounded_rectangle([(80, 90), (badge_w, 152)], radius=8, fill=accent)
     draw.text(((80 + badge_w) // 2, 121), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
-    draw.text((badge_w + 25, 108), date_str, font=font_meta, fill=TEXT_MUTED)
+    draw_date_pill(img, (badge_w + 41, 121), date_str, font_meta)
+    draw = ImageDraw.Draw(img)
 
     y = 415 if (bg_image and bg_image.exists()) else 240
     draw.rectangle([(80, y), (92, y + 42)], fill=accent)
@@ -3442,7 +3587,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
 
     clean_sum = build_direct_card_summary(title, summary, max_chars=210, wrap_width=42, max_lines=5)
     if clean_sum:
-        lines = textwrap.wrap(clean_sum, width=42)
+        lines = pixel_wrap(draw, clean_sum, font_sum, W - 80 - 112 - 32)
         box_h = max(170, 56 + len(lines) * 46)
         y += 26
         draw.rounded_rectangle([(80, y), (W - 80, y + box_h)], radius=14, fill=CARD_DARK)
@@ -3453,7 +3598,9 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
 
     draw.line([(80, 1210), (W - 80, 1210)], fill=(51, 65, 85), width=2)
     post_footer = f"Kaynak: {source}  •  @mansetotesispor" if (source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source})) else "@mansetotesispor"
-    draw.text((80, 1245), post_footer, font=font_credit, fill=TEXT_WHITE)
+    _ft = post_footer
+    draw.text((80, 1245), _ft, font=font_credit, fill=TEXT_WHITE)
+    draw_follow_pill(draw, W - 80, 1262, 80 + int(draw.textlength(_ft, font=font_credit)))
     img.save(POST_IMAGE, format="JPEG", quality=94)
 
 
@@ -3474,7 +3621,8 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
     badge_fg = TEXT_WHITE if is_breaking else BG_DARK
     draw.rounded_rectangle([(80, 140), (360, 212)], radius=10, fill=accent)
     draw.text((220, 176), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
-    draw.text((80, 245), date_str, font=font_meta, fill=TEXT_MUTED)
+    draw_date_pill(img, (96, 266), date_str, font_meta)
+    draw = ImageDraw.Draw(img)
 
     y = 740 if (bg_image and bg_image.exists()) else 480
     draw.rectangle([(80, y), (94, y + 48)], fill=accent)
@@ -3487,7 +3635,7 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
 
     clean_sum = build_direct_card_summary(article["title"], article["summary"], max_chars=210, wrap_width=38, max_lines=5)
     if clean_sum:
-        lines = textwrap.wrap(clean_sum, width=38)
+        lines = pixel_wrap(draw, clean_sum, font_sum, W - 80 - 116 - 32)
         box_h = max(240, 68 + len(lines) * 52)
         y += 32
         draw.rounded_rectangle([(80, y), (W - 80, y + box_h)], radius=16, fill=CARD_DARK)
@@ -3498,7 +3646,9 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
 
     draw.line([(80, 1700), (W - 80, 1700)], fill=(51, 65, 85), width=2)
     st_footer = f"Kaynak: {article['source']}  •  @mansetotesispor" if should_show_source("news", article) else "@mansetotesispor"
-    draw.text((80, 1740), st_footer, font=font_credit, fill=TEXT_WHITE)
+    _ft = st_footer
+    draw.text((80, 1740), _ft, font=font_credit, fill=TEXT_WHITE)
+    draw_follow_pill(draw, W - 80, 1757, 80 + int(draw.textlength(_ft, font=font_credit)))
     img.save(STORY_IMAGE, format="JPEG", quality=92)
 
 
@@ -3589,19 +3739,32 @@ def upload_to_imgbb(image_path: Path) -> str:
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
         body = resp.text or ""
-        is_rate_limit = (
+        # Hesap düzeyi engel (368 / 2207051 spam şüphesi / 2207042 günlük kota) her HTTP kodunda yakalanır
+        block_kind = account_guard.classify_error(body)
+        is_rate_limit = block_kind == "account" or (
             resp.status_code in (403, 429)
             and any(k in body for k in ("2207051", "Application request limit reached", '"code":4', '"code":17', '"code":32', '"code":613'))
         )
         print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
         if is_rate_limit:
             print("::warning::Meta geçici istek/eylem sınırı (rate-limit). Kırmızı hata maili yerine bu tur güvenli şekilde atlanıyor.")
+            # Engel sürerken her turda yeniden denemek incelemeyi ağırlaştırır: hesabı soğumaya al
+            _cool_h = account_guard.record_block(block_kind or "app", step)
             try:
                 send_ops_notification(
                     "Instagram Rate Limit / Eylem Kısıtı",
-                    f"Adım: {step} | HTTP {resp.status_code} | Bu tur güvenli olarak atlandı.",
+                    f"Adım: {step} | HTTP {resp.status_code} | Bu tur güvenli olarak atlandı. "
+                    f"Hesap koruma: {_cool_h:g} saat paylaşım yapılmayacak.",
                     level="warn",
                 )
+            except Exception:
+                pass
+            sys.exit(0)
+        if resp.status_code == 400 and ("2207027" in body or '"code":9007' in body):
+            # Yeniden denemelere rağmen "Media ID is not available": Instagram tarafında geçici; botu kırmızıya düşürme
+            print("::warning::Instagram medyayı yeniden denemelerden sonra da hazırlamadı (9007). Bu tur güvenli şekilde atlanıyor.")
+            try:
+                send_ops_notification("Instagram medya hazır değil (9007)", f"Adım: {step} | Bu tur atlandı, sonraki turda devam eder.", level="warn")
             except Exception:
                 pass
             sys.exit(0)
@@ -3611,17 +3774,37 @@ def ig_check_response(resp: requests.Response, step: str):
     if "error" in payload:
         err = payload["error"]
         print(f"Instagram API Hatası [{step}]: {err}")
-        if str(err.get("code", "")) in ("4", "17", "32", "613") or str(err.get("error_subcode", "")) == "2207051":
+        _bk = account_guard.classify_error("", str(err.get("code", "")), str(err.get("error_subcode", "")))
+        if _bk:
             print("::warning::Meta geçici rate-limit tespit edildi; bu tur güvenli şekilde atlanıyor.")
+            _cool_h = account_guard.record_block(_bk, step)
+            try:
+                send_ops_notification("Instagram Rate Limit / Eylem Kısıtı",
+                                      f"Adım: {step} | Hesap koruma: {_cool_h:g} saat paylaşım yapılmayacak.", level="warn")
+            except Exception:
+                pass
             sys.exit(0)
         sys.exit(1)
     return payload
 
 
 
-def _post_media_publish(creation_id: str, max_attempts: int = 6):
+def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "feed"):
     """media_publish çağrısı. Konteyner FINISHED görünse de Instagram bazen 'Media ID is not available'
-    (code 9007 / subcode 2207027) döner; bu geçici durumda artan bekleme ile yeniden dener."""
+    (code 9007 / subcode 2207027) döner; bu geçici durumda artan bekleme ile yeniden dener.
+    kind: feed | story (hesap koruma yayın günlüğü için)."""
+    if not DRY_RUN:
+        account_guard.pace_before_publish()
+    resp = _post_media_publish_raw(creation_id, max_attempts)
+    try:
+        if resp is not None and resp.status_code < 400 and resp.json().get("id"):
+            account_guard.record_publish(kind)
+    except Exception:
+        pass
+    return resp
+
+
+def _post_media_publish_raw(creation_id: str, max_attempts: int):
     resp = None
     for attempt in range(1, max_attempts + 1):
         resp = requests.post(
@@ -3692,7 +3875,7 @@ CLUB_PRIMARY_HEX = [
 
 
 def normalize_tr_sports_name(name: str) -> str:
-    out = (name or "").strip()
+    out = tr_names.fix_team_name((name or "").strip())
     for src, dst in TURKISH_NAME_MAP:
         out = re.sub(re.escape(src), dst, out, flags=re.IGNORECASE)
     # Tekrar çağrıldığında 'Erzurumsporspor' oluşmasını engelle (idempotent)
@@ -4079,7 +4262,7 @@ def publish_story(image_url: str):
             return False
     creation_id = ig_check_response(c_resp, "story_create")["id"]
     wait_for_container(creation_id)
-    p_resp = _post_media_publish(creation_id)
+    p_resp = _post_media_publish(creation_id, kind="story")
     pub_id = ig_check_response(p_resp, "story_publish").get("id", "")
     print("Spor Story başarıyla yayınlandı.")
     editor_audit_published_post(pub_id, "STORIES")
@@ -4175,11 +4358,34 @@ def claim_run_slot(data: dict, mode: str) -> bool:
     return True
 
 
-def run_original_mode(data: dict, now_tr: datetime) -> None:
+# Hesap koruma: yığılmayı önlemek için bir turun en çok bekleyebileceği süre (workflow timeout'una göre)
+GUARD_MAX_WAIT_SEC = 4 * 60
+
+
+def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
+    """Zamanlanmış turda bot/spam incelemesine karşı kontrol (account_guard.py). (devam_et, en_az_bekleme_sn)."""
+    if SKIP_JITTER:  # elle çalıştırma / deneme modu: kullanıcı bilerek tetikledi
+        return True, 0
+    quota = account_guard.fetch_meta_quota(GRAPH_BASE, IG_USER_ID, IG_ACCESS_TOKEN, requests)
+    if quota:
+        print(f"Meta yayın kotası (son 24 saat): {quota[0]}/{quota[1]}")
+    ok, wait, why = account_guard.check_turn(mode, now_tr, quota)
+    if ok and wait > GUARD_MAX_WAIT_SEC:
+        ok, why = False, why + f" (en çok {GUARD_MAX_WAIT_SEC // 60} dk beklenebilir)"
+    if not ok:
+        print(f"Hesap koruma: tur atlanıyor. {why}")
+        write_step_summary("HESAP KORUMA - ATLANDI", why)
+        return False, 0
+    if wait:
+        print(f"Hesap koruma: {why}")
+    return True, wait
+
+
+def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None:
     """Telifsiz özgün bilgi carousel'ı (original_content.py + content_bank/). Günde en çok 2 (sabah/akşam)."""
     from original_content import run_original_carousel
     if not SKIP_JITTER:
-        delay = random.randint(60, 240)
+        delay = max(random.randint(60, 240), guard_wait)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
     ok, msg = run_original_carousel(
@@ -4218,6 +4424,7 @@ def main():
         mode = "reel"
 
     data = load_posted()
+    account_guard.bind(data, POSTED_FILE)
     _report_before = data.get("daily_report_sent")
     maybe_send_daily_report(data, now_tr)
     if data.get("daily_report_sent") != _report_before:
@@ -4240,21 +4447,31 @@ def main():
     except Exception as _te:
         print(f"Token kontrolü atlandı: {_te}")
 
+    # Hesap koruma (soğuma, gece sessiz saatleri, Meta kotası, yığılma). Slot kilidinden önce: yığılma yüzünden
+    # atlanan slotu, aynı slotun geç gelen kopyası (cron-job.org / GitHub) daha sonra doldurabilir.
+    guard_ok, guard_wait = account_guard_gate(mode, now_tr)
+    if not guard_ok:
+        return
+
     # Zamanlı tur kilidi: aynı slot hem cron-job.org hem GitHub cron'u ile tetiklenirse ikinci tur hiçbir şey yapmaz
     if not claim_run_slot(data, mode):
         write_step_summary("ATLANDI", f"{RUN_SLOT} slotu zaten çalıştı")
         return
 
     if mode == "original":
-        run_original_mode(data, now_tr)
+        run_original_mode(data, now_tr, guard_wait)
         return
 
     if not SKIP_JITTER and not check_safety_limits(data, mode, now_tr):
         write_step_summary("ATLANDI", f"{mode.upper()} günlük limiti doldu")
         return
 
+    if guard_wait and mode == "breaking":
+        print(f"Hesap koruma: son dakika yayını {guard_wait} sn erteleniyor...")
+        time.sleep(guard_wait)
+
     if not SKIP_JITTER and mode != "breaking":
-        delay = random.randint(45, 150)
+        delay = max(random.randint(45, 150), guard_wait)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
 

@@ -21,6 +21,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `original_content.py` + `content_bank/` | Telifsiz özgün bilgi carousel'ları: kendi yazdığımız evergreen kartlar (JSON), Pillow ile 6 slayt (kapak, 4 bilgi, takip et kapanışı), Story duyurusu. `mode=original`, günde en çok 2 (sabah/akşam slot kilidi) |
 | `cronjob_sync.py` + `cronjob_sync.yml` | cron-job.org köprüsü: workflow'daki her cron slotu için cron-job.org'da `workflow_dispatch` işi kurar (GitHub cron gecikmesine karşı). Elle çalışır: plan/sync/refresh/remove |
 | `category_desks.py` | Kategori masaları (kural tabanlı, Gemini harcamaz): "O anlar kamerada" gibi video vaadini başlık/özetten siler, taze büyük depremi (TR ≥5.0, dünya ≥6.5) SON DAKİKA olarak işaretler (`desk_major_event`) |
+| `account_guard.py` | Hesap koruma (bot/spam incelemesine karşı): yayın günlüğü, akış gönderileri arası en az 10 dk, saatte en çok 3 akış / 6 toplam yayın (gerekirse turu birkaç dk erteler, sığmazsa atlar), 02:30–07:00 TSİ gece sessizliği, Meta `content_publishing_limit` kotasının %85'inde durma, Meta engeli (368 / 2207051 / 2207042) sonrası 3 → 12 → 24 saat soğuma (uygulama limiti 4/17/32/613: 1 saat). Durum `posted.json` > `account_guard`. Elle çalıştırma ve deneme modu muaf |
 | `dry_run.py` | `DRY_RUN=1` deneme modu: Instagram/ImgBB/Telegram/Discord sahte, çıktılar `dryrun_out/` → `media` dalı |
 | `sports_cards.py` | NBA gece sonuçları, tam Süper Lig puan durumu ve maç sonu kartı tasarımları (ağ çağrısı yok) |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |
@@ -51,7 +52,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 ## Secret'lar ve değişkenler
 Secret: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `GEMINI_API_KEY`, `IMGBB_API_KEY`, `PIXABAY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DISCORD_WEBHOOK_URL` (spor workflow'unda kullanılanlar için `spor_bot.yml`'e bak).
 Opsiyonel repo değişkenleri (Settings > Secrets and variables > Actions > Variables; boşsa kod varsayılanı):
-- `GEMINI_MODEL`: virgüllü model listesi, başa eklenir (varsayılan zincir `gemini-2.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.8-flash`)
+- `GEMINI_MODEL`: virgüllü model listesi, başa eklenir (varsayılan zincir `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3.8-flash`; `gemini-2.5-flash` Aralık 2026 itibarıyla 404 veriyor)
 - `GRAPH_API_VERSION`: varsayılan `v25.0` (v21.0 21 Ocak 2027'de kapanıyor)
 - `MEDIA_BLOCKLIST_SOURCES`: virgüllü kaynak adları; bu yayıncıların fotoğraf/videosu kullanılmaz (itiraz gelirse)
 - `SHOW_SOURCE_CREDIT`: `1` ise kart/açıklamalarda `Kaynak:` satırı geri gelir (varsayılan kapalı, kullanıcı isteği)

@@ -312,6 +312,20 @@ def render_cover(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     return out
 
 
+def _verdict_color(head: str) -> tuple:
+    """"Doğru mu Yanlış mı?" serisinde hüküm başlığı renkli: Doğru yeşil, Yanlış kırmızı, Kısmen doğru amber."""
+    low = (head or "").lower()
+    if not low.startswith("kısa cevap"):
+        return WHITE
+    if "kısmen" in low:
+        return (251, 191, 36)
+    if "yanlış" in low:
+        return (248, 113, 113)
+    if "doğru" in low:
+        return (74, 222, 128)
+    return WHITE
+
+
 def render_point(item: dict, idx: int, page: dict, accent: tuple, out: Path, total: int) -> Path:
     slide = item["slides"][idx]
     im = _backdrop(W, H, accent)
@@ -331,7 +345,7 @@ def render_point(item: dict, idx: int, page: dict, accent: tuple, out: Path, tot
     y = top + max(0, (bottom - top - block_h) // 2)
     d.text((MARGIN - 6, y), num, font=_font(210, True), fill=(*accent, 255))
     y += num_h
-    y = _draw_lines(d, (MARGIN, y), lines, f, lh, WHITE)
+    y = _draw_lines(d, (MARGIN, y), lines, f, lh, _verdict_color(slide["head"]))
     y += 30
     d.rectangle([(MARGIN, y), (MARGIN + 90, y + 6)], fill=(*accent, 255))
     y += 46
