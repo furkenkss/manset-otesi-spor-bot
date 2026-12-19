@@ -514,6 +514,7 @@ AGENCY_BOILERPLATE_RE = re.compile(
 def strip_agency_boilerplate(text: str) -> str:
     if not text:
         return ""
+    text = fix_mojibake(text)
     # AA'nın metin sonu reklam/abonelik bloklarını ilk tetiklendikleri yerden kes
     cut_markers = (
         "haberi paylaş",
@@ -906,6 +907,33 @@ def load_font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
+_MOJIBAKE_MARKER_RE = re.compile(r"(?:Ã[¼¶§œ–‡]|Ä[±Ÿ°žŸ]|Å[Ÿž]|â€[™“”–—]|â€™|â€œ|â€\x9d|Ã\xa0)")
+
+
+def fix_mojibake(text: str) -> str:
+    """UTF-8 baytlarının latin-1/cp1252 olarak yanlış çözüldüğü Türkçe metinleri onarır."""
+    if not text or not _MOJIBAKE_MARKER_RE.search(text):
+        return text or ""
+    for enc in ("cp1252", "latin-1"):
+        try:
+            fixed = text.encode(enc).decode("utf-8")
+            if not _MOJIBAKE_MARKER_RE.search(fixed):
+                return fixed
+        except Exception:
+            continue
+    try:
+        fixed = text.encode("latin-1", errors="ignore").decode("utf-8", errors="ignore")
+        if fixed and len(fixed) >= len(text) * 0.7 and len(_MOJIBAKE_MARKER_RE.findall(fixed)) < len(_MOJIBAKE_MARKER_RE.findall(text)):
+            return fixed
+    except Exception:
+        pass
+    return text
+
+
+def has_mojibake(text: str) -> bool:
+    return bool(text and _MOJIBAKE_MARKER_RE.search(text))
+
+
 def deep_unescape_html(raw: str) -> str:
     text = raw or ""
     for _ in range(4):
@@ -913,6 +941,7 @@ def deep_unescape_html(raw: str) -> str:
         if new_t == text:
             break
         text = new_t
+    text = fix_mojibake(text)
     text = text.replace("&#039;", "'").replace("&#39;", "'").replace("&apos;", "'").replace("\xa0", " ")
     return text
 
@@ -1117,6 +1146,8 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
         if m:
             cleaned = m.group(1).strip()
 
+    if has_mojibake(cleaned):
+        return ""
     raw_sentences = split_turkish_sentences(cleaned)
     complete_sentences = [
         s for s in raw_sentences
@@ -1456,6 +1487,34 @@ def record_recent_topic(data: dict, title: str):
     data.setdefault("recent_topics", []).append({"ts": time.time(), "kw": kws, "title": title})
 
 
+
+def _extract_scores_for_dedupe(text: str) -> set[str]:
+    return {re.sub(r"\s+", "", m) for m in re.findall(r"\b\d{1,3}\s*[-:]\s*\d{1,3}\b", text or "")}
+
+
+def _is_duplicate_event_24h(title: str, summary: str, today_items: list | None) -> bool:
+    """Farklı başlıkla gelse bile aynı skor+takım veya aynı olay özetini 24 saat içinde yakalar."""
+    combined = f"{title or ''} {summary or ''}".strip()
+    cand_scores = _extract_scores_for_dedupe(combined)
+    cand_kws = extract_keywords(combined)
+    recent_texts = []
+    for it in (today_items or []):
+        if not isinstance(it, dict):
+            continue
+        p_title = str(it.get("title", ""))
+        p_sum = str(it.get("summary", ""))
+        p_combined = f"{p_title} {p_sum}".strip()
+        recent_texts.append(p_combined)
+        if cand_scores:
+            prev_scores = _extract_scores_for_dedupe(p_combined)
+            if cand_scores & prev_scores:
+                prev_kws = extract_keywords(p_combined)
+                if len(cand_kws & prev_kws) >= 1:
+                    return True
+    if is_same_topic_within_24h(combined, recent_texts)[0]:
+        return True
+    return False
+
 def pick_verified_article(candidates: list, last_source: str, last_category: str, today_items: list | None = None, recent_topics: list | None = None) -> dict | None:
     cutoff_ts = time.time() - 86400
     posted_kws = [extract_keywords(it.get("title", "")) for it in (today_items or [])]
@@ -1466,12 +1525,15 @@ def pick_verified_article(candidates: list, last_source: str, last_category: str
     remaining = [
         c for c in candidates
         if not any(len(c.get("kw", set()) & pk) >= 2 for pk in posted_kws if pk)
-        and not is_same_topic_within_24h(c.get("title", ""), recent_titles_24h)[0]
+        and not _is_duplicate_event_24h(c.get("title", ""), c.get("summary", ""), today_items)
     ]
     while remaining:
         chosen = pick_next_article(remaining, last_source, last_category)
         remaining.remove(chosen)
         chosen["summary"] = enrich_summary_from_url(chosen["link"], chosen["summary"])
+        if _is_duplicate_event_24h(chosen.get("title", ""), chosen.get("summary", ""), today_items):
+            print(f"[DEDUPE-24H] Aynı olay/skor atlandı: {chosen.get('title','')[:70]}")
+            continue
         if verify_sports_relevance(chosen):
             chosen["category"] = classify_sport_category(chosen["title"], chosen["summary"])
             if detect_official_transfer(chosen):
