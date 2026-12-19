@@ -27,14 +27,10 @@
     "https://www.sozcu.com.tr/emre-hocanin-yerinde-olsam-nihat-kahveci-den-fenerbahceli-yildiza-sert-elestiri-boylesini-daha-once-p390870",
     "https://www.sabah.com.tr/spor/futbol/2026/12/18/inter-lecce-deplasmaninda-farkli-galip",
     "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-super-ligde-bugun-erzurumspor-fk-ile-karsilasacak/4164323",
-    "https://www.fotomac.com.tr/euroleague/2026/12/18/besiktas-sirbistanda-kizilyildiza-maglup"
+    "https://www.fotomac.com.tr/euroleague/2026/12/18/besiktas-sirbistanda-kizilyildiza-maglup",
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaraya-osimhen-mujdesi-almanyadaki-doktoru-konustu"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Galatasaray'dan stat değişikliği açıklaması!"
-    },
     {
       "category": "AVRUPA",
       "source": "Sözcü Spor",
@@ -129,6 +125,11 @@
       "category": "BASKETBOL",
       "source": "Fotomaç",
       "title": "Beşiktaş Sırbistan'da Kızılyıldız'a mağlup!"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Galatasaray'a Osimhen müjdesi! Almanya'daki doktoru konuştu"
     }
   ],
   "daily_counts": {
@@ -140,15 +141,15 @@
     },
     "2026-12-19": {
       "reels": 3,
-      "posts": 3,
-      "stories": 3,
+      "posts": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-19T04:31:10.275704+03:00",
   "last_breaking_iso": "",
-  "last_source": "Fotomaç",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -157,43 +158,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797568999.6175685,
-      "kw": [
-        "konferans",
-        "liginde",
-        "trabzonspor",
-        "turuna",
-        "uefa",
-        "yükseldi"
-      ],
-      "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
-    },
-    {
-      "ts": 1797579520.4407444,
-      "kw": [
-        "76ers",
-        "adem",
-        "bona",
-        "kazandı"
-      ],
-      "title": "Adem Bona'lı 76ers, NBA'de 4 maç sonra kazandı"
-    },
-    {
-      "ts": 1797580365.7057178,
-      "kw": [
-        "city",
-        "flaş",
-        "galatasaray",
-        "gelişmesi",
-        "gidiyor",
-        "hull",
-        "leroy",
-        "sane",
-        "transfer"
-      ],
-      "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
-    },
     {
       "ts": 1797598964.9250488,
       "kw": [
@@ -480,6 +444,19 @@
         "sırbistan"
       ],
       "title": "Beşiktaş Sırbistan'da Kızılyıldız'a mağlup!"
+    },
+    {
+      "ts": 1797676397.6221514,
+      "kw": [
+        "almanya",
+        "daki",
+        "doktoru",
+        "galatasaray",
+        "konuştu",
+        "müjdesi",
+        "osimhen"
+      ],
+      "title": "Galatasaray'a Osimhen müjdesi! Almanya'daki doktoru konuştu"
     }
   ],
   "posted_scores": [
@@ -487,6 +464,7 @@
   ],
   "prev_standings": {},
   "posted_matchdays": [
-    "2026-12-18|tur.1|Kasimpasa|Fenerbahce"
+    "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
+    "2026-12-19|tur.1|Galatasaray|Alanyaspor"
   ]
 }
