@@ -40,6 +40,7 @@ from growth_and_ops import (
 )
 from media_hd import (
     detect_image_corruption_or_glitch,
+    image_has_color_noise,
 )
 from editorial_team import (
     is_live_match_junk, sanitize_match_result_rows, strict_pre_publish_audit, is_same_topic_within_24h,
@@ -2789,6 +2790,10 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
             im = ImageOps.exif_transpose(raw).convert("RGB")
         # Tam genişlikte, kafa/yüz kesmeyen üst-orta odaklı (0.5, 0.25) keskin kırpma
         hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
+        _hero_noisy, _hero_why = image_has_color_noise(hero)
+        if _hero_noisy:
+            print(f"Reels fotoğrafı gürültülü, kare reddedildi ({_hero_why})")
+            return False
         hero = ImageEnhance.Sharpness(hero).enhance(1.15)
         hero = ImageEnhance.Contrast(hero).enhance(1.06)
         base.paste(hero.convert("RGBA"), (0, 0))
@@ -3184,6 +3189,26 @@ def ig_check_response(resp: requests.Response, step: str):
 
 
 
+def _post_media_publish(creation_id: str, max_attempts: int = 6):
+    """media_publish çağrısı. Konteyner FINISHED görünse de Instagram bazen 'Media ID is not available'
+    (code 9007 / subcode 2207027) döner; bu geçici durumda artan bekleme ile yeniden dener."""
+    resp = None
+    for attempt in range(1, max_attempts + 1):
+        resp = requests.post(
+            f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
+            data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
+            timeout=30,
+        )
+        body = resp.text or ""
+        not_ready = resp.status_code == 400 and ("2207027" in body or '"code":9007' in body)
+        if not not_ready or attempt == max_attempts:
+            return resp
+        wait = 8 * attempt
+        print(f"Medya henüz yayına hazır değil (9007/2207027); {wait} sn sonra yeniden denenecek ({attempt}/{max_attempts - 1}).")
+        time.sleep(wait)
+    return resp
+
+
 def wait_for_container(creation_id: str):
     url = f"{GRAPH_BASE}/{creation_id}"
     for _ in range(24):
@@ -3499,11 +3524,7 @@ def publish_feed_post(image_url: str, caption: str):
         c_resp = requests.post(f"{GRAPH_BASE}/{IG_USER_ID}/media", data={"image_url": fb_url, "caption": caption, "access_token": IG_ACCESS_TOKEN}, timeout=30)
     creation_id = ig_check_response(c_resp, "post_create")["id"]
     wait_for_container(creation_id)
-    p_resp = requests.post(
-        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
-        data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
-        timeout=30,
-    )
+    p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "post_publish").get("id", "")
     print("Spor gönderisi başarıyla yayınlandı.")
     try:
@@ -3549,11 +3570,7 @@ def publish_carousel_post(image_urls: list[str], caption: str):
     )
     parent_id = ig_check_response(p_create, "carousel_create")["id"]
     wait_for_container(parent_id)
-    p_pub = requests.post(
-        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
-        data={"creation_id": parent_id, "access_token": IG_ACCESS_TOKEN},
-        timeout=30,
-    )
+    p_pub = _post_media_publish(parent_id)
     pub_id = ig_check_response(p_pub, "carousel_publish").get("id", "")
     print(f"Carousel ({len(child_ids)} slayt) başarıyla yayınlandı.")
     editor_audit_published_post(pub_id, "CAROUSEL_ALBUM", caption)
@@ -3609,11 +3626,7 @@ def publish_story(image_url: str):
 
     creation_id = ig_check_response(c_resp, "story_create")["id"]
     wait_for_container(creation_id)
-    p_resp = requests.post(
-        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
-        data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
-        timeout=30,
-    )
+    p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "story_publish").get("id", "")
     print("Spor Story başarıyla yayınlandı.")
     editor_audit_published_post(pub_id, "STORIES")
@@ -3635,11 +3648,7 @@ def publish_reel(video_url: str, caption: str):
     )
     creation_id = ig_check_response(c_resp, "reel_create")["id"]
     wait_for_container(creation_id)
-    p_resp = requests.post(
-        f"{GRAPH_BASE}/{IG_USER_ID}/media_publish",
-        data={"creation_id": creation_id, "access_token": IG_ACCESS_TOKEN},
-        timeout=30,
-    )
+    p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
     editor_audit_published_post(pub_id, "REELS", caption)
