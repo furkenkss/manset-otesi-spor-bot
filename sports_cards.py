@@ -283,11 +283,11 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
         for i in range(g_rows):
             if i < len(hg):
                 g = hg[i]
-                txt, f = _fit(d, f"{g.get('minute', '')} {g.get('player', '')}{g.get('tag', '')}", gs, 440 - pad_x)
+                txt, f = _fit(d, f"{g.get('minute', '')} {g.get('player', '')}{(' ' + str(g.get('tag', '')).strip()) if g.get('tag') else ''}", gs, 440 - pad_x)
                 d.text((64 + pad_x, y + i * g_row_h), txt, font=f, fill=WHITE)
             if i < len(ag):
                 g = ag[i]
-                txt, f = _fit(d, f"{g.get('player', '')}{g.get('tag', '')} {g.get('minute', '')}", gs, 440 - pad_x)
+                txt, f = _fit(d, f"{g.get('player', '')}{(' ' + str(g.get('tag', '')).strip()) if g.get('tag') else ''} {g.get('minute', '')}", gs, 440 - pad_x)
                 d.text((W - 64 - pad_x, y + i * g_row_h), txt, font=f, fill=WHITE, anchor="ra")
         y += g_rows * g_row_h
         extra_h, extra_a = len(hg_all) - len(hg), len(ag_all) - len(ag)
