@@ -161,6 +161,12 @@
       "posts": 8,
       "stories": 12,
       "breaking": 1
+    },
+    "2026-12-20": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-19T22:04:36.094114+03:00",
@@ -506,8 +512,10 @@
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
     "2026-12-19|tur.1|Galatasaray|Alanyaspor"
   ],
-  "token_check_date": "2026-12-19",
+  "token_check_date": "2026-12-20",
   "daily_summary_posted_dates": [
-    "2026-12-19"
-  ]
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "score_retries": {}
 }
