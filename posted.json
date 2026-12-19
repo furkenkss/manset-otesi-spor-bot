@@ -140,8 +140,8 @@
     },
     "2026-12-19": {
       "reels": 3,
-      "posts": 3,
-      "stories": 3,
+      "posts": 4,
+      "stories": 4,
       "breaking": 0
     }
   },
@@ -157,43 +157,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797568999.6175685,
-      "kw": [
-        "konferans",
-        "liginde",
-        "trabzonspor",
-        "turuna",
-        "uefa",
-        "yükseldi"
-      ],
-      "title": "Trabzonspor, UEFA Konferans Liginde son 16 turuna yükseldi"
-    },
-    {
-      "ts": 1797579520.4407444,
-      "kw": [
-        "76ers",
-        "adem",
-        "bona",
-        "kazandı"
-      ],
-      "title": "Adem Bona'lı 76ers, NBA'de 4 maç sonra kazandı"
-    },
-    {
-      "ts": 1797580365.7057178,
-      "kw": [
-        "city",
-        "flaş",
-        "galatasaray",
-        "gelişmesi",
-        "gidiyor",
-        "hull",
-        "leroy",
-        "sane",
-        "transfer"
-      ],
-      "title": "Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi"
-    },
     {
       "ts": 1797598964.9250488,
       "kw": [
@@ -487,6 +450,7 @@
   ],
   "prev_standings": {},
   "posted_matchdays": [
-    "2026-12-18|tur.1|Kasimpasa|Fenerbahce"
+    "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
+    "2026-12-19|tur.1|Galatasaray|Alanyaspor"
   ]
 }
