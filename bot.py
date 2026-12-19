@@ -32,6 +32,7 @@ from ops_plus import (
     filter_toxic_or_spam_comment, hide_spam_comments_via_api, post_first_summary_comment,
 )
 
+from original_content import follow_cta_line
 from growth_and_ops import (
     check_token_expiry_warning, is_duplicate_image_dhash, record_image_dhash,
     fetch_weekly_insights_summary, format_official_decision_summary,
@@ -682,7 +683,7 @@ def sanitize_and_validate_caption(caption: str) -> str:
 # ==========================================================
 SENSITIVE_TONE_KEYWORDS = (
     "saygı duruşu", "vefat", "hayatını kaybetti", "başsağlığı", "taziye",
-    "cenaze", "şehit", "ölüm", "öldü", "deprem", "felaket", "yas", "anma",
+    "cenaze", "şehit", "ölüm", "öldü", "deprem", "felaket", "yas ilan", "yas tut", "milli yas", "anma",
     "yitirdi", "aci kayb", "acı kayb", "katliam", "intihar", "yaralandı",
 )
 INJURY_PENALTY_KEYWORDS = (
@@ -700,7 +701,8 @@ TRANSFER_TONE_KEYWORDS = (
 
 def detect_article_tone(article: dict) -> str:
     text_l = f"{article.get('title', '')} {article.get('summary', '')}".lower()
-    if any(k in text_l for k in SENSITIVE_TONE_KEYWORDS):
+    # Kelime başı eşleşmesi: "yas" -> "piyasa", "sel" -> "yükseldi" gibi yanlış hassas ton tespitini önler
+    if any(re.search(r"(?<!\w)" + re.escape(k), text_l) for k in SENSITIVE_TONE_KEYWORDS):
         return "sensitive"
     if any(k in text_l for k in INJURY_PENALTY_KEYWORDS):
         return "injury_penalty"
@@ -985,6 +987,8 @@ def build_caption(article: dict, is_breaking: bool = False) -> str:
     parts = [f"[{prefix}] {article['title']}", body_summary]
     if question:
         parts.append(question)
+    if tone != "sensitive":
+        parts.append(follow_cta_line("sport", article.get("title", "")))
     if should_show_source("news", article):
         parts.append(f"Kaynak: {article['source']} • @mansetotesispor\n{hashtags_clean}")
     else:
@@ -4104,6 +4108,56 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
     data["daily_report_sent"] = y_key
 
 
+RUN_SLOT = os.environ.get("RUN_SLOT", "").strip()
+SLOT_LOCK_HOURS = 12
+
+
+def claim_run_slot(data: dict, mode: str) -> bool:
+    """cron-job.org ve GitHub cron'u aynı slotu tetikleyebilir (GitHub saatlerce gecikebiliyor). Slot son 12 saatte
+    çalıştıysa False döner. 'auto' (2 saatlik son dakika taraması) için anahtar mod + UTC saattir.
+    Deneme modunda (DRY_RUN) ve elle çalıştırmada (RUN_SLOT boş) kilit yoktur."""
+    if not RUN_SLOT or DRY_RUN:
+        return True
+    key = f"{mode}-{datetime.now(timezone.utc):%H}" if RUN_SLOT == "auto" else RUN_SLOT
+    slots = data.setdefault("run_slots", {})
+    now_ts = time.time()
+    for k in [k for k, v in slots.items() if now_ts - float(v) > 2 * 86400]:
+        slots.pop(k, None)
+    last = slots.get(key)
+    if last and now_ts - float(last) < SLOT_LOCK_HOURS * 3600:
+        print(f"Slot {key} {(now_ts - float(last)) / 60:.0f} dk önce çalıştı; bu tur atlanıyor (çift paylaşım önlemi).")
+        return False
+    slots[key] = now_ts
+    save_posted(data)
+    return True
+
+
+def run_original_mode(data: dict, now_tr: datetime) -> None:
+    """Telifsiz özgün bilgi carousel'ı (original_content.py + content_bank/). Günde en çok 2 (sabah/akşam)."""
+    from original_content import run_original_carousel
+    if not SKIP_JITTER:
+        delay = random.randint(60, 240)
+        print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
+        time.sleep(delay)
+    ok, msg = run_original_carousel(
+        "sport", data, now_tr,
+        upload_fn=upload_to_imgbb,
+        publish_carousel_fn=publish_carousel_post,
+        publish_story_fn=publish_story,
+        sanitize_fn=sanitize_and_validate_caption,
+        max_daily_stories=MAX_DAILY_STORIES,
+        force=SKIP_JITTER,
+    )
+    print(("Özgün carousel yayınlandı: " if ok else "Özgün carousel yayınlanmadı: ") + msg)
+    write_step_summary("CAROUSEL - ÖZGÜN BİLGİ" if ok else "ÖZGÜN İÇERİK ATLANDI", msg)
+    if not ok and ("kurul" in msg or "çizilemedi" in msg or "yükleme" in msg):
+        try:
+            send_ops_notification("Özgün carousel yayınlanmadı", msg, level="warn")
+        except Exception:
+            pass
+    save_posted(data)
+
+
 def main():
     if not IG_USER_ID or not IG_ACCESS_TOKEN:
         print("IG_USER_ID veya IG_ACCESS_TOKEN eksik.")
@@ -4111,7 +4165,7 @@ def main():
 
     now_tr = datetime.now(TR_TZ)
     date_str = now_tr.strftime("%d.%m.%Y • %H:%M TSİ")
-    if FORCE_MODE in ("reel", "post", "story", "breaking"):
+    if FORCE_MODE in ("reel", "post", "story", "breaking", "original"):
         mode = FORCE_MODE
     elif now_tr.hour in (8, 10, 12, 16, 21, 0):
         mode = "story"
@@ -4142,6 +4196,15 @@ def main():
             save_posted(data)
     except Exception as _te:
         print(f"Token kontrolü atlandı: {_te}")
+
+    # Zamanlı tur kilidi: aynı slot hem cron-job.org hem GitHub cron'u ile tetiklenirse ikinci tur hiçbir şey yapmaz
+    if not claim_run_slot(data, mode):
+        write_step_summary("ATLANDI", f"{RUN_SLOT} slotu zaten çalıştı")
+        return
+
+    if mode == "original":
+        run_original_mode(data, now_tr)
+        return
 
     if not SKIP_JITTER and not check_safety_limits(data, mode, now_tr):
         write_step_summary("ATLANDI", f"{mode.upper()} günlük limiti doldu")
