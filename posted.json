@@ -33,14 +33,10 @@
     "https://www.aspor.com.tr/besiktas/2026/12/19/besiktasin-borcu-aciklandi",
     "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-memphis-grizzlies-potasina-25-sayi-43419907",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/besiktas-ve-galatasaraydan-stoper-yarisi-transferde-yer-yerinden-oynayacak",
-    "https://www.aa.com.tr/tr/spor/besiktas-kulubu-divan-kurulu-toplantisi-basladi/4164474"
+    "https://www.aa.com.tr/tr/spor/besiktas-kulubu-divan-kurulu-toplantisi-basladi/4164474",
+    "https://www.sozcu.com.tr/trabzonspor-kocaelispor-macinin-hazirliklarina-basladi-p392026"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Emre Belözoğlu: Bizim amacımız Fenerbahçe'nin insanları mutlu etmesini sağlamak!"
-    },
     {
       "category": "RESMİ TRANSFER",
       "source": "Anadolu Ajansı",
@@ -135,6 +131,11 @@
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
       "title": "Beşiktaş Kulübü divan kurulu toplantısı başladı"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı"
     }
   ],
   "daily_counts": {
@@ -148,12 +149,12 @@
       "reels": 6,
       "posts": 6,
       "stories": 6,
-      "breaking": 0
+      "breaking": 1
     }
   },
   "last_post_iso": "2026-12-19T16:21:15.669303+03:00",
-  "last_breaking_iso": "",
-  "last_source": "Anadolu Ajansı",
+  "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
+  "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -512,6 +513,17 @@
         "toplantısı"
       ],
       "title": "Beşiktaş Kulübü divan kurulu toplantısı başladı"
+    },
+    {
+      "ts": 1797690386.777689,
+      "kw": [
+        "başladı",
+        "hazırlıklarına",
+        "kocaelispor",
+        "maçının",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı"
     }
   ],
   "posted_scores": [
