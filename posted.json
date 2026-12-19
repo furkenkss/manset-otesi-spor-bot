@@ -45,14 +45,10 @@
     "https://www.sozcu.com.tr/galatasaray-taraftarindan-alanyaspor-lu-futbolcuya-buyuk-destek-oyundan-cikarken-alkis-tufani-koptu-p392047",
     "https://www.fotospor.com.tr/avrupadan-futbol/manchester-unitedda-pochettino-para-tek-cikis-yolu-degil-719634",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/ugurcan-cakir-3-bolgede-daha-keskin-olmaliydik",
-    "https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html"
+    "https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html",
+    "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasarayda-roland-sallai-gaziantep-fk-macinda-cezali-duruma-dustu"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "İstanbul Başakşehir, Süper Lig'de bugün Erzurumspor FK ile karşılaşacak"
-    },
     {
       "category": "BASKETBOL",
       "source": "Fotomaç",
@@ -147,6 +143,11 @@
       "category": "AVRUPA",
       "source": "TRT Haber",
       "title": "Galatasaray son dakikada 2 puan kaybetti"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!"
     }
   ],
   "daily_counts": {
@@ -163,16 +164,16 @@
       "breaking": 1
     },
     "2026-12-20": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T22:04:36.094114+03:00",
+  "last_post_iso": "2026-12-20T00:59:27.160746+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "TRT Haber",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -183,30 +184,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797628537.6807761,
-      "kw": [
-        "anadolu",
-        "armani",
-        "efes",
-        "mağlup",
-        "milan",
-        "olimpia",
-        "sahasında"
-      ],
-      "title": "Anadolu Efes, sahasında Armani Olimpia Milan'a 77-72 mağlup oldu"
-    },
-    {
-      "ts": 1797628964.8686538,
-      "kw": [
-        "fenerbahçe",
-        "istifa",
-        "tribünlerinden",
-        "yönetime",
-        "çağrısı"
-      ],
-      "title": "Fenerbahçe tribünlerinden yönetime istifa çağrısı!"
-    },
     {
       "ts": 1797633987.4793634,
       "kw": [
@@ -501,6 +478,20 @@
         "puan"
       ],
       "title": "Galatasaray son dakikada 2 puan kaybetti"
+    },
+    {
+      "ts": 1797717703.2512414,
+      "kw": [
+        "cezalı",
+        "duruma",
+        "düştü",
+        "galatasaray",
+        "gaziantep",
+        "maçında",
+        "roland",
+        "sallai"
+      ],
+      "title": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!"
     }
   ],
   "posted_scores": [
@@ -517,5 +508,8 @@
     "2026-12-19",
     "2026-12-20"
   ],
-  "score_retries": {}
+  "score_retries": {},
+  "run_slots": {
+    "1907": 1797717567.1608968
+  }
 }
