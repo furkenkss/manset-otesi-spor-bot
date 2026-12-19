@@ -57,6 +57,7 @@ from graph_config import GRAPH_BASE
 import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
+from category_desks import desk_review
 import account_guard
 
 # Türkiye saati (UTC+3)
@@ -73,7 +74,14 @@ MIN_HOURS_BETWEEN_POSTS = 0
 MIN_MINUTES_BETWEEN_BREAKING = 60
 MAX_ARTICLE_AGE_HOURS = 12
 BREAKING_MAX_AGE_MINUTES = 25
+# Tarama 2 saatte bir çalışıyor; 25 dk pencere büyük olayları kaçırıyordu. Taramada büyük olaylar bu pencerede
+# yakalanır (aynı link/olay tekrar paylaşılmaz).
+BREAKING_SCAN_MAX_AGE_MINUTES = 130
+MAJOR_EVENT_PRIORITY_MINUTES = 150
+# Yayıncı videoları (TRT vb.) telifli: varsayılan kapalı. Yalnızca açık lisanslı kaynak eklenirse ALLOW_PUBLISHER_VIDEO=1.
+ALLOW_PUBLISHER_VIDEO = os.environ.get("ALLOW_PUBLISHER_VIDEO", "0").strip() == "1"
 REEL_DURATION_SEC = 10.0
+MOTION_STYLES = ["zoom_in", "zoom_out", "pan_left", "pan_right"]
 
 RSS_SOURCES = [
     # 1. KADEME: Yüksek güvenilirlikli ajans & TV spor akışları (öncelikli)
@@ -778,9 +786,15 @@ def build_reel_hook_text(article: dict, is_breaking: bool = False) -> str:
         return "KULÜP GÜNDEMİ"
     return article.get("category", "SPOR")
 
+SHOW_SOURCE_CREDIT = os.environ.get("SHOW_SOURCE_CREDIT", "0").strip() == "1"
+
+
 def should_show_source(content_kind: str = "news", article: dict | None = None) -> bool:
-    """Özgün/marka kartlarında (fikstür, skor, efsaneler, tarihte bugün) gereksiz 'Kaynak:' kalabalığını kaldırır;
+    """Kart ve açıklamalarda 'Kaynak:' satırı kullanıcı isteğiyle varsayılan KAPALI; SHOW_SOURCE_CREDIT=1 ile açılır.
+    Özgün/marka kartlarında (fikstür, skor, efsaneler, tarihte bugün) gereksiz 'Kaynak:' kalabalığını kaldırır;
     üçüncü taraf haber/alıntı içeriklerinde temiz kaynak atfı bırakır."""
+    if not SHOW_SOURCE_CREDIT:
+        return False
     if content_kind in ("original", "legends", "history_today", "fixture", "standings", "scores", "summary", "weekend_guide"):
         return False
     if not article:
@@ -878,7 +892,7 @@ def editorial_review_before_publish(article: dict, caption: str, is_breaking: bo
         return False, caption, "Soru/tıklama tuzağı başlık"
     if article.get("tier", 2) == 2 and article.get("corroborations", 1) < 2:
         return False, caption, "2. kademe tek kaynak"
-    if is_breaking and (article.get("corroborations", 1) < 2 or article.get("trusted_corroborations", 0) < 1):
+    if is_breaking and not article.get("desk_major_event") and (article.get("corroborations", 1) < 2 or article.get("trusted_corroborations", 0) < 1):
         return False, caption, "Son dakika yetersiz teyit"
 
     cleaned, fixes = editor_assistant_fix_caption(article, caption, is_breaking=is_breaking, content_kind=content_kind)
@@ -1709,7 +1723,7 @@ def verify_sports_relevance(article: dict) -> bool:
         print(f"Doğrulama reddi [Global Doğrulama Kaynağı]: {article['title']}")
         return False
     if article.get("tier", 2) == 2:
-        if article.get("corroborations", 1) < 2:
+        if article.get("corroborations", 1) < 2 and not article.get("desk_major_event"):
             print(f"Doğrulama reddi [2. Kademe Tek Kaynak]: {article['title']}")
             return False
         if any(kw in full_l for kw in TRANSFER_RUMOR_KEYWORDS) and article.get("trusted_corroborations", 0) < 1:
@@ -1819,12 +1833,23 @@ def pick_next_article(candidates: list, last_source: str, last_category: str) ->
     return chosen
 
 
-def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
-    fresh = [c for c in candidates if c.get("age_minutes", 999) <= BREAKING_MAX_AGE_MINUTES]
+def pick_breaking_article(candidates: list, max_age_minutes: int | None = None, major_only: bool = False) -> tuple[dict | None, bool]:
+    """Son dakikalarda çıkan kritik spor haberlerini tarar. Afet Masası (category_desks): Türkiye'de >=5.0 /
+    dünyada >=6.5 taze deprem tek kaynakla bile ÇOK BÜYÜK sayılır. major_only: normal son dakika dalı atlanır."""
+    limit = BREAKING_MAX_AGE_MINUTES if max_age_minutes is None else max_age_minutes
+    fresh = [c for c in candidates if c.get("age_minutes", 999) <= limit]
+    fresh.sort(key=lambda c: c.get("age_minutes", 999))
     for c in fresh:
         if c.get("tier", 2) not in (1, 2) or c.get("lang", "tr") != "tr":
             continue
         title = c.get("title", "")
+        if not QUESTION_CLICKBAIT_RE.search(title):
+            from category_desks import major_earthquake_reason
+            quake = major_earthquake_reason(f"{title} {c.get('summary', '')}")
+            if quake:
+                c["desk_major_event"] = quake
+                print(f"ÇOK BÜYÜK SON DAKİKA [Afet Masası: {quake}]: {title}")
+                return c, True
         text = f"{title} {c.get('summary', '')}".lower()
         if QUESTION_CLICKBAIT_RE.search(title) or has_keyword(text, SKIP_KEYWORDS):
             continue
@@ -1847,7 +1872,7 @@ def pick_breaking_article(candidates: list) -> tuple[dict | None, bool]:
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, True
 
-        if has_break_kw:
+        if not major_only and has_break_kw:
             print(f"DOĞRULANMIŞ SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
             c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
             return c, False
@@ -2415,7 +2440,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
                 + "\n".join(rows)
                 + "\n\nBu gece en çok hangi maçı bekliyorsunuz?\n\n"
-                "Kaynak: ESPN\n#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
+                "#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
             )
             p_url = upload_to_imgbb(POST_IMAGE)
             publish_feed_post(p_url, sanitize_and_validate_caption(caption))
@@ -2440,7 +2465,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption = sanitize_and_validate_caption(
                 "[NBA] Gecenin sonuçları\n\n" + "\n".join(lines[:12])
                 + "\n\nGecenin en iyi performansı sence hangisiydi? Yorumlarda yaz.\n\n"
-                "Kaynak: ESPN\n@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
+                "@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
             )
             urls = [upload_to_imgbb(p) for p in slides]
             ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
@@ -2733,7 +2758,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             lg_rows.sort(key=lambda x: x[0])
             if lg_rows:
                 # Maçlar kartta gol atanlarla birlikte gösterilir; çok maç varsa kart birden çok slayta bölünür
-                league_slides.append((lg_name, [r[1] for r in lg_rows[:12]], "Skorlar: ESPN", [r[2] for r in lg_rows[:12]]))
+                league_slides.append((lg_name, [r[1] for r in lg_rows[:12]], "", [r[2] for r in lg_rows[:12]]))
 
         # EuroLeague (yalnızca bugün tamamlanan maçlar; Efes & Fenerbahçe aynı gün oynadıysa aynı slaytta)
         el_games = fetch_euroleague_games(day)
@@ -3189,22 +3214,24 @@ def generate_sports_music(out_wav: Path, duration_sec: float = REEL_DURATION_SEC
 
 
 
-def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (1.0, 4.0), max_diff: float = 28.0) -> tuple[bool, str]:
+def reel_video_matches_source(video_path: Path, bg_path: Path, times: tuple = (0.1, 1.0), max_diff: float = 28.0) -> tuple[bool, str]:
     """Üretilen Reels mp4'ünden kare çıkarıp (1) temiz arka planla kıyaslar (ffmpeg kodlama hatası),
     (2) fotoğraf bölgesinde dijital kar/gürültü arar (kaynak çözme hatası). Yalnızca Pillow kullanır."""
+    # Kamera hareketi (zoom/pan) kareyi kaynaktan biraz kaydırır: ilk saniyedeki karelere bakılır ve iki taraf da
+    # hafif bulanıklaştırılarak kıyaslanır; böylece yalnızca gerçek kodlama/çözme bozuklukları yakalanır.
     try:
-        from PIL import ImageChops, ImageStat
+        from PIL import ImageChops, ImageStat, ImageFilter
         tmp = Path("reel_check_frame.png")
         with Image.open(bg_path) as ref_im:
             ref_rgb = ref_im.convert("RGB")
-        ref = ref_rgb.resize((108, 192), Image.Resampling.BOX).crop((0, 35, 108, 90))
+        ref = ref_rgb.resize((108, 192), Image.Resampling.BOX).crop((0, 35, 108, 90)).filter(ImageFilter.GaussianBlur(2))
         worst = 0.0
         for ts in times:
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts}", "-i", str(video_path), "-frames:v", "1", str(tmp)],
                            check=True, timeout=60)
             with Image.open(tmp) as fr:
                 frame = fr.convert("RGB")
-            got = frame.resize((108, 192), Image.Resampling.BOX).crop((0, 35, 108, 90))
+            got = frame.resize((108, 192), Image.Resampling.BOX).crop((0, 35, 108, 90)).filter(ImageFilter.GaussianBlur(2))
             worst = max(worst, sum(ImageStat.Stat(ImageChops.difference(ref, got)).mean) / 3)
             _noisy, _nwhy = image_has_color_noise(frame.crop((0, 340, frame.width, 900)))
             if _noisy:
@@ -3352,12 +3379,12 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     _fg = (7, 11, 20, 255) if _lum > 150 else (*TEXT_WHITE, 255)
     draw.text((95, 1737), "MÖ", font=load_font(26, bold=True), fill=_fg, anchor="mm")
     draw.text((138, 1737), "@mansetotesispor", font=font_credit, fill=(*TEXT_WHITE, 245), anchor="lm")
-    if source and "manset" not in source.lower() and "mö spor" not in source.lower():
+    if source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source}):
         draw.text((W - 70, 1737), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255), anchor="rm")
     img.save(out_png, format="PNG")
 
 
-def build_reel_video(article: dict, date_str: str, backup_articles: list | None = None):
+def build_reel_video(article: dict, date_str: str, backup_articles: list | None = None, data: dict | None = None):
     generate_sports_music(BED_WAV, duration_sec=REEL_DURATION_SEC)
     fade_out_start = max(1.0, REEL_DURATION_SEC - 1.0)
     subprocess.run([
@@ -3386,15 +3413,31 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
         if not framed_ok:
             print("::warning::Reels çerçeve arka planı üretilemedi; ham fotoğraf tam ekrana yerleştirilecek.")
         use_bg = framed_bg if framed_ok else ARTICLE_BG_IMG
+        # Kamera hareketi: önceki Reels'ten farklı bir stil seç (zoompan filtresi gerçekten kullanılır)
+        last_motion = data.get("last_motion_style", "") if data is not None else ""
+        motion = random.choice([m for m in MOTION_STYLES if m != last_motion] or MOTION_STYLES)
+        if data is not None:
+            data["last_motion_style"] = motion
+        frames_cnt = int(REEL_DURATION_SEC * 25)
+        if motion == "zoom_out":
+            zp = f"zoompan=z='if(lte(on,1),1.16,max(zoom-0.0007,1.0))':d={frames_cnt}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+        elif motion == "pan_left":
+            zp = f"zoompan=z='1.12':d={frames_cnt}:x='max(0,(iw-iw/zoom)*(1-on/{frames_cnt}))':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+        elif motion == "pan_right":
+            zp = f"zoompan=z='1.12':d={frames_cnt}:x='min(iw-iw/zoom,(iw-iw/zoom)*(on/{frames_cnt}))':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+        else:
+            zp = f"zoompan=z='min(zoom+0.0008,1.12)':d={frames_cnt}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+        print(f"Reels kamera hareketi: {motion}")
         subprocess.run([
             "ffmpeg", "-y",
-            "-loop", "1", "-i", str(use_bg),
+            "-i", str(use_bg),
             "-i", str(OVERLAY_PNG),
             "-i", str(MUSIC_M4A),
             "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
             "-t", f"{REEL_DURATION_SEC:.2f}",
             "-filter_complex",
-            f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[bg];[bg][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
+            # 2x ölçekte zoompan: titremeyi azaltır; çıkış 1080x1920, 25 fps
+            f"[0:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,setsar=1,{zp},setsar=1[bg];[bg][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
             "-map", "[v]", "-map", "2:a",
             "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-shortest", "-movflags", "+faststart",
@@ -3554,7 +3597,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
             sy += 46
 
     draw.line([(80, 1210), (W - 80, 1210)], fill=(51, 65, 85), width=2)
-    post_footer = f"Kaynak: {source}  •  @mansetotesispor" if (source and "manset" not in source.lower() and "mö spor" not in source.lower()) else "@mansetotesispor"
+    post_footer = f"Kaynak: {source}  •  @mansetotesispor" if (source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source})) else "@mansetotesispor"
     _ft = post_footer
     draw.text((80, 1245), _ft, font=font_credit, fill=TEXT_WHITE)
     draw_follow_pill(draw, W - 80, 1262, 80 + int(draw.textlength(_ft, font=font_credit)))
@@ -3628,7 +3671,7 @@ def build_story_image(today_items: list, fallback_article: dict, date_str: str):
     y = 440
     for idx, item in enumerate(items, start=1):
         draw.rounded_rectangle([(80, y), (1000, y + 260)], radius=18, fill=CARD_DARK)
-        draw.text((115, y + 28), f"{idx}. {item['category']}  •  {item['source']}", font=font_src, fill=ACCENT_EMERALD)
+        draw.text((115, y + 28), f"{idx}. {item['category']}", font=font_src, fill=ACCENT_EMERALD)
         line_y = y + 76
         for line in textwrap.wrap(item["title"], width=34)[:3]:
             draw.text((115, line_y), line, font=font_item, fill=TEXT_WHITE)
@@ -4456,14 +4499,21 @@ def main():
         return
 
     if mode == "breaking":
-        b_article, is_major = pick_breaking_article(candidates)
+        b_article, is_major = pick_breaking_article(candidates, max_age_minutes=BREAKING_SCAN_MAX_AGE_MINUTES)
+        if b_article and _is_duplicate_event_24h(b_article["title"], b_article.get("summary", ""), data.get("today_items", [])):
+            print(f"Son dakika adayı bugün zaten paylaşıldı (24s olay kilidi): {b_article['title']}")
+            data["urls"].append(b_article["link"])
+            save_posted(data)
+            b_article = None
         if b_article:
+            for _n in desk_review(b_article):
+                print(f"[KATEGORİ MASASI] {_n}")
             b_article["summary"] = enrich_summary_from_url(b_article["link"], b_article["summary"])
             if not verify_sports_relevance(b_article):
                 b_article = None
         if not b_article:
-            print("Son 25 dakikada kritik Son Dakika spor haberi yok. Sessizce çıkılıyor.")
-            write_step_summary("SON DAKİKA YOK", "Son 25 dakikada kritik spor haberi yok")
+            print(f"Son {BREAKING_SCAN_MAX_AGE_MINUTES} dakikada kritik Son Dakika spor haberi yok. Sessizce çıkılıyor.")
+            write_step_summary("SON DAKİKA YOK", f"Son {BREAKING_SCAN_MAX_AGE_MINUTES} dakikada kritik spor haberi yok")
             return
 
         b_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(b_article, ARTICLE_BG_IMG, candidates) else None
@@ -4503,13 +4553,19 @@ def main():
         print("Doğrulamadan geçen uygun spor haberi bulunamadı.")
         write_step_summary("BOŞ", "Doğrulamadan geçen spor haberi bulunamadı")
         return
+    for _n in desk_review(article):
+        print(f"[KATEGORİ MASASI] {_n}")
+        write_step_summary("KATEGORİ MASASI", article.get("title", "")[:60], _n)
 
     if mode == "story":
         summary_done = set(data.get("daily_summary_posted_dates", []))
-        if now_tr.hour in (0, 23) and data["today_items"] and today_key not in summary_done:
+        # Yayın günü 04:00 TSİ'de başlar (try_special_post_or_story ile aynı kural): 23:xx ve 00:xx turları aynı
+        # güne aittir. Takvim günü anahtarı kullanılınca özet iki kez (23:15 ve 00:14) paylaşılıyordu.
+        summary_day_key = (now_tr - timedelta(hours=4)).strftime("%Y-%m-%d")
+        if now_tr.hour in (0, 23) and data["today_items"] and summary_day_key not in summary_done:
             build_story_image(data["today_items"], article, date_str)
             summary_title = "GÜNÜN SPOR ÖZETİ"
-            data["daily_summary_posted_dates"] = (data.get("daily_summary_posted_dates", []) + [today_key])[-14:]
+            data["daily_summary_posted_dates"] = (data.get("daily_summary_posted_dates", []) + [summary_day_key])[-14:]
         else:
             art_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) else None
             build_single_story_image(article, date_str, bg_image=art_bg)
@@ -4548,6 +4604,9 @@ def main():
             print(f"Editör yönlendirmesi [POST] reddetti ({ed_reason}), sıradaki haber deneniyor: {chosen_post.get('title','')[:60]}")
             next_pool = [c for c in candidates if c.get("link") not in tried_links]
             chosen_post = pick_verified_article(next_pool, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", [])) if next_pool else None
+            if chosen_post:
+                for _n in desk_review(chosen_post):
+                    print(f"[KATEGORİ MASASI] {_n}")
         if not ok_ed:
             write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
             return
@@ -4596,16 +4655,24 @@ def main():
         print(f"Editör yönlendirmesi [REEL] reddetti ({ed_reason}), sıradaki haber deneniyor: {chosen_reel.get('title','')[:60]}")
         next_pool = [c for c in candidates if c.get("link") not in tried_reel_links]
         chosen_reel = pick_verified_article(next_pool, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", [])) if next_pool else None
+        if chosen_reel:
+            for _n in desk_review(chosen_reel):
+                print(f"[KATEGORİ MASASI] {_n}")
     if not ok_ed:
         write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
         return
 
-    build_reel_video(article, date_str, backup_articles=candidates)
+    build_reel_video(article, date_str, backup_articles=candidates, data=data)
     video_url = push_reel_to_github()
 
     print(f"Kontrol editörü onayı [REEL]: {ed_reason}")
 
-    publish_reel(video_url, caption)
+    if not publish_reel(video_url, caption):
+        # Kurul reddi: link işaretlenir (her turda takılmasın) ama sayaç artmaz
+        data["urls"].append(article["link"])
+        print("Reels yayınlanamadı (kurul reddi); link işaretlendi, sayaç artırılmadı.")
+        save_posted(data)
+        return
 
     data["urls"].append(article["link"])
     record_recent_topic(data, article["title"])
@@ -4693,7 +4760,9 @@ def assistant_1_research(article: dict, is_breaking: bool, is_sports_bot: bool) 
     if not is_sports_bot and "SPORTS_EXCLUDE_KEYWORDS" in globals():
         if any(k in full_l for k in SPORTS_EXCLUDE_KEYWORDS):
             return False, notes, "Araştırma RED: Spor haberi @manset.otesi sayfasında yasak"
-    if is_breaking:
+    if is_breaking and article.get("desk_major_event"):
+        notes.append(f"Son dakika Afet Masası onayı: {article['desk_major_event']}")
+    elif is_breaking:
         corr = article.get("corroborations", 1)
         trusted = article.get("trusted_corroborations", 0)
         if corr < 2 or trusted < 1:

@@ -151,7 +151,7 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
         d.text((96, top + 62), nm, font=nf, fill=WHITE)
         d.text((96, top + 112), highlight.get("team", ""), font=_font(22), fill=MUTED)
         d.text((W - 96, top + 90), highlight.get("line", ""), font=_font(34, True), fill=hc, anchor="rm")
-    _footer(d, NBA_BLUE, "Veri: ESPN")
+    _footer(d, NBA_BLUE, "")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
 
@@ -199,7 +199,7 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
         for k, x in cols.items():
             d.text((x, cy), str(vals[k] if vals[k] is not None else ""), font=f_b if k == "P" else f_reg,
                    fill=WHITE if k == "P" else MUTED, anchor="rm")
-    _footer(d, SUPERLIG_RED, "Veri: ESPN")
+    _footer(d, SUPERLIG_RED, "")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
 
@@ -326,7 +326,6 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     d.rounded_rectangle([(64, base - 86), (114, base - 36)], radius=10, fill=accent)
     d.text((89, base - 61), "MÖ", font=_font(22, True), fill=WHITE, anchor="mm")
     d.text((130, base - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
-    d.text((W - 64, base - 61), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
 
@@ -386,7 +385,7 @@ def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int
 
 
 def build_league_results_cards(league: str, matches: list[dict], date_str: str, out_prefix: str,
-                               accent: tuple = SUPERLIG_RED, src_note: str = "Veri: ESPN") -> list[Path]:
+                               accent: tuple = SUPERLIG_RED, src_note: str = "") -> list[Path]:
     """Bir ligin biten maçları: skor satırı + altında gol atanlar ve dakikalar. Gerekirse birden çok slayta bölünür.
     matches: [{home, away, home_score, away_score, goals: [{minute, player, side, tag}]}]
     Tüm içerik 1080x1350 güvenli alanda (üst başlık ile alt imza arası) kalır. Dönen: üretilen dosya yolları."""
