@@ -47,14 +47,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/19/ugurcan-cakir-3-bolgede-daha-keskin-olmaliydik",
     "https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasarayda-roland-sallai-gaziantep-fk-macinda-cezali-duruma-dustu",
-    "https://www.sozcu.com.tr/8-gol-yiyen-takimin-teknik-direktorunden-basin-toplantisinda-olay-istek-kimse-ne-oldugunu-anlayamadi-p392063"
+    "https://www.sozcu.com.tr/8-gol-yiyen-takimin-teknik-direktorunden-basin-toplantisinda-olay-istek-kimse-ne-oldugunu-anlayamadi-p392063",
+    "https://www.cnnturk.com/spor/futbol/okan-buruk-transfer-yapabilmemiz-icin-yer-acmamiz-gerekiyor-3509372"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Galatasaray'a Osimhen müjdesi! Almanya'daki doktoru konuştu"
-    },
     {
       "category": "BASKETBOL",
       "source": "CNN Türk Spor",
@@ -149,6 +145,11 @@
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
       "title": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "CNN Türk Spor",
+      "title": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor"
     }
   ],
   "daily_counts": {
@@ -165,16 +166,16 @@
       "breaking": 1
     },
     "2026-12-20": {
-      "reels": 1,
+      "reels": 2,
       "posts": 0,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-20T00:59:27.160746+03:00",
+  "last_post_iso": "2026-12-20T02:36:15.318379+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -484,6 +485,18 @@
         "yiyen"
       ],
       "title": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı"
+    },
+    {
+      "ts": 1797723565.1189814,
+      "kw": [
+        "açmamız",
+        "buruk",
+        "gerekiyor",
+        "okan",
+        "transfer",
+        "yapabilmemiz"
+      ],
+      "title": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor"
     }
   ],
   "posted_scores": [
@@ -505,6 +518,7 @@
     "1907": 1797717567.1608968,
     "1934": 1797719287.6636546,
     "2013": 1797721105.6107724,
-    "breaking-23": 1797722052.9098127
+    "breaking-23": 1797722052.9098127,
+    "2049": 1797723375.3185725
   }
 }
