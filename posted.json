@@ -29,14 +29,10 @@
     "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-super-ligde-bugun-erzurumspor-fk-ile-karsilasacak/4164323",
     "https://www.fotomac.com.tr/euroleague/2026/12/18/besiktas-sirbistanda-kizilyildiza-maglup",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasaraya-osimhen-mujdesi-almanyadaki-doktoru-konustu",
-    "https://www.cnnturk.com/spor/basketbol/galatasarayda-isil-alben-donemi-sona-erdi-ayriligin-perde-arkasini-acikladi-3509255"
+    "https://www.cnnturk.com/spor/basketbol/galatasarayda-isil-alben-donemi-sona-erdi-ayriligin-perde-arkasini-acikladi-3509255",
+    "https://www.aspor.com.tr/besiktas/2026/12/19/besiktasin-borcu-aciklandi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Gaziantep FK Başkanı Memik Yılmaz, görevinden istifa etti."
-    },
     {
       "category": "TRANSFER",
       "source": "Fotospor",
@@ -131,6 +127,11 @@
       "category": "BASKETBOL",
       "source": "CNN Türk Spor",
       "title": "Galatasaray'da Işıl Alben dönemi sona erdi! Ayrılığın perde arkasını açıkladı"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Beşiktaş'ın borcu açıklandı!"
     }
   ],
   "daily_counts": {
@@ -141,16 +142,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 4,
+      "reels": 5,
       "posts": 4,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-19T15:21:31.923485+03:00",
+  "last_post_iso": "2026-12-19T15:25:09.782880+03:00",
   "last_breaking_iso": "",
-  "last_source": "CNN Türk Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -473,6 +474,14 @@
         "sona"
       ],
       "title": "Galatasaray'da Işıl Alben dönemi sona erdi! Ayrılığın perde arkasını açıkladı"
+    },
+    {
+      "ts": 1797683195.2369218,
+      "kw": [
+        "beşiktaş",
+        "borcu"
+      ],
+      "title": "Beşiktaş'ın borcu açıklandı!"
     }
   ],
   "posted_scores": [
