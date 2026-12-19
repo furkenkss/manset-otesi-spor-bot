@@ -102,6 +102,40 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
         return False
 
 
+
+# Renk gürültüsü (mavi/camgöbeği/magenta "dijital kar") eşikleri. Gerçek bozuk Reels karesi: renk_sicrama≈93, guclu_kenar≈0.18;
+# sağlam (saç dokusu dahil) kare: renk_sicrama≈31, guclu_kenar≈0.045.
+NOISE_COLORJUMP_LIMIT = 70.0
+NOISE_STRONG_EDGE_LIMIT = 0.14
+
+
+def image_noise_metrics(im) -> dict:
+    """PIL görselinin yüksek frekanslı renk gürültüsü ölçümleri (480px genişliğe indirip hesaplar)."""
+    import numpy as np
+    from PIL import Image
+    rgb = im.convert("RGB")
+    w = 480
+    h = max(1, int(rgb.height * w / max(rgb.width, 1)))
+    a = np.asarray(rgb.resize((w, h), Image.Resampling.LANCZOS)).astype(np.float32)
+    g = a.mean(axis=2)
+    dx = np.abs(np.diff(g, axis=1))
+    return {
+        "renk_sicrama": float(np.abs(np.diff(a, axis=1)).sum(axis=2).mean()),
+        "guclu_kenar": float((dx > 60).mean()),
+    }
+
+
+def image_has_color_noise(im) -> tuple[bool, str]:
+    """Dijital kar/blok gürültüsü varsa (True, neden). Her iki eşik birlikte aşılırsa bozuk sayılır."""
+    try:
+        m = image_noise_metrics(im)
+    except Exception as exc:
+        return False, f"olcum_hatasi:{str(exc)[:40]}"
+    if m["renk_sicrama"] > NOISE_COLORJUMP_LIMIT and m["guclu_kenar"] > NOISE_STRONG_EDGE_LIMIT:
+        return True, f"renk_gurultusu(sicrama={m['renk_sicrama']:.0f},kenar={m['guclu_kenar']:.2f})"
+    return False, "OK"
+
+
 # --- BOZUK WEBP / JPEG & NEON MAGENTA GLITCH KALKANI ---
 def detect_image_corruption_or_glitch(img_path: Path | str, magenta_limit: float = 0.06) -> tuple[bool, str]:
     """
@@ -140,7 +174,10 @@ def detect_image_corruption_or_glitch(img_path: Path | str, magenta_limit: float
                     harsh_rows += 1
             if harsh_rows >= 10:
                 return True, f"macroblock_tearing_rows={harsh_rows}"
-            # 3) Save safe RGB JPEG without optimize flag to prevent downstream Pillow glitch
+            # 3) Yüksek frekanslı renk gürültüsü (dijital kar)
+            _noisy, _why = image_has_color_noise(rgb)
+            if _noisy:
+                return True, _why
             return False, "OK"
     except Exception as e:
         return True, f"bozuk_dosya: {str(e)[:80]}"
