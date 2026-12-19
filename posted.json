@@ -48,14 +48,10 @@
     "https://www.trthaber.com/haber/spor/galatasaray-son-dakikada-2-puan-kaybetti-967193.html",
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasarayda-roland-sallai-gaziantep-fk-macinda-cezali-duruma-dustu",
     "https://www.sozcu.com.tr/8-gol-yiyen-takimin-teknik-direktorunden-basin-toplantisinda-olay-istek-kimse-ne-oldugunu-anlayamadi-p392063",
-    "https://www.cnnturk.com/spor/futbol/okan-buruk-transfer-yapabilmemiz-icin-yer-acmamiz-gerekiyor-3509372"
+    "https://www.cnnturk.com/spor/futbol/okan-buruk-transfer-yapabilmemiz-icin-yer-acmamiz-gerekiyor-3509372",
+    "https://www.aspor.com.tr/futbol/2026/12/19/barcelona-sahasinda-real-sociedadi-3-golle-gecti"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "CNN Türk Spor",
-      "title": "Galatasaray'da Işıl Alben dönemi sona erdi! Ayrılığın perde arkasını açıkladı"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -150,6 +146,11 @@
       "category": "TRANSFER",
       "source": "CNN Türk Spor",
       "title": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!"
     }
   ],
   "daily_counts": {
@@ -168,14 +169,14 @@
     "2026-12-20": {
       "reels": 2,
       "posts": 0,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-20T02:36:15.318379+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -186,25 +187,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797637257.652048,
-      "kw": [
-        "böylesini",
-        "daha",
-        "eleştiri",
-        "emre",
-        "fenerbahçeli",
-        "görmedim",
-        "hocanın",
-        "kahveci",
-        "nihat",
-        "olsam",
-        "sert",
-        "yerinde",
-        "yıldıza"
-      ],
-      "title": "‘Emre hocanın yerinde olsam’! Nihat Kahveci’den Fenerbahçeli yıldıza sert eleştiri: ‘Böylesini daha önce görmedim’"
-    },
     {
       "ts": 1797638431.2063198,
       "kw": [
@@ -497,6 +479,18 @@
         "yapabilmemiz"
       ],
       "title": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor"
+    },
+    {
+      "ts": 1797724324.342447,
+      "kw": [
+        "barcelona",
+        "geçti",
+        "golle",
+        "real",
+        "sahasında",
+        "sociedad"
+      ],
+      "title": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!"
     }
   ],
   "posted_scores": [
@@ -519,6 +513,7 @@
     "1934": 1797719287.6636546,
     "2013": 1797721105.6107724,
     "breaking-23": 1797722052.9098127,
-    "2049": 1797723375.3185725
+    "2049": 1797723375.3185725,
+    "2107": 1797724235.7164292
   }
 }
