@@ -40,14 +40,10 @@
     "https://www.sozcu.com.tr/salah-tan-trabzonspor-a-mujdeli-haber-p392030",
     "https://www.aspor.com.tr/trabzonspor/2026/12/19/trabzonspordan-5-golluk-galibiyet",
     "https://ajansspor.com/haber/cimsa-cbk-mersin-botas-mac-sonucu-86-75-741207",
-    "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-caykur-rizesporu-agirlayacak/4164411"
+    "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-caykur-rizesporu-agirlayacak/4164411",
+    "https://www.hurriyet.com.tr/sporarena/manchester-city-2-1-hull-city-premier-lig-43420218"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Fenerbahçe tribünlerinden yönetime istifa çağrısı!"
-    },
     {
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
@@ -142,6 +138,11 @@
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
       "title": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Hürriyet Spor",
+      "title": "Manchester City 2-1 Hull City (Premier Lig)"
     }
   ],
   "daily_counts": {
@@ -152,16 +153,16 @@
       "breaking": 0
     },
     "2026-12-19": {
-      "reels": 9,
+      "reels": 10,
       "posts": 7,
       "stories": 8,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-19T19:25:49.743196+03:00",
+  "last_post_iso": "2026-12-19T20:16:18.285320+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "Hürriyet Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -172,50 +173,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797611532.0248878,
-      "kw": [
-        "fenerbahçe",
-        "kadrosundan",
-        "kasımpaşa",
-        "maçı",
-        "nelson",
-        "semedo",
-        "çıkarıldı"
-      ],
-      "title": "Fenerbahçe'de Nelson Semedo, Kasımpaşa maçı kadrosundan çıkarıldı!"
-    },
-    {
-      "ts": 1797612814.2753005,
-      "kw": [
-        "avrupa",
-        "bronz",
-        "buğra",
-        "dikeç",
-        "kazandı",
-        "ligi",
-        "madalya",
-        "selimzade",
-        "yusuf",
-        "şampiyonlar"
-      ],
-      "title": "Yusuf Dikeç ve Buğra Selimzade, Avrupa Şampiyonlar Ligi'nde bronz madalya kazandı"
-    },
-    {
-      "ts": 1797613115.7262383,
-      "kw": [
-        "amacımız",
-        "belözoğlu",
-        "bizim",
-        "emre",
-        "etmesini",
-        "fenerbahçe",
-        "insanları",
-        "mutlu",
-        "sağlamak"
-      ],
-      "title": "Emre Belözoğlu: Bizim amacımız Fenerbahçe'nin insanları mutlu etmesini sağlamak!"
-    },
     {
       "ts": 1797616456.5913484,
       "kw": [
@@ -531,6 +488,16 @@
         "çaykur"
       ],
       "title": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak"
+    },
+    {
+      "ts": 1797700771.7548444,
+      "kw": [
+        "city",
+        "hull",
+        "manchester",
+        "premier"
+      ],
+      "title": "Manchester City 2-1 Hull City (Premier Lig)"
     }
   ],
   "posted_scores": [
