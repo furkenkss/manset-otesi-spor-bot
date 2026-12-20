@@ -54,6 +54,7 @@ import feedparser
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
+import insights_weekly
 import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
@@ -1463,6 +1464,7 @@ def load_posted() -> dict:
 
 
 def save_posted(data: dict):
+    insights_weekly.stamp_items(data, datetime.now(TR_TZ))  # today_items gün damgası (yayın kanalı özeti için)
     data["urls"] = data["urls"][-500:]
     data["today_items"] = data["today_items"][-20:]
     dates = sorted(data.get("daily_counts", {}).keys())[-14:]
@@ -4650,6 +4652,11 @@ def main():
     _report_before = data.get("daily_report_sent")
     maybe_send_daily_report(data, now_tr)
     if data.get("daily_report_sent") != _report_before:
+        save_posted(data)
+
+    # Haftalık etkileşim raporu (Pazartesi, en çok 3 Graph çağrısı) ve yayın kanalı hazır metni (gün sonu, Gemini yok)
+    if insights_weekly.maybe_run_weekly(data, now_tr, requests, IG_USER_ID, IG_ACCESS_TOKEN, GRAPH_BASE, send_ops_notification, DRY_RUN) \
+            | insights_weekly.maybe_send_channel_summary(data, now_tr, send_ops_notification, strip_ui_junk, sports=True, dry_run=DRY_RUN):
         save_posted(data)
 
     # Instagram token süresi: günde bir kez kontrol, <=7 gün kaldıysa Telegram/Discord bildirimi.
