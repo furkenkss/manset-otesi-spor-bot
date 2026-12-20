@@ -527,7 +527,10 @@ _SP_WOMEN_LEAGUE_RE = re.compile(r"\b(?:kadın(?:lar)? (?:futbol|basketbol|voley
 _SP_VOLLEY_RE = re.compile(r"\b(?:voleybol|filenin|sultanlar ligi|efeler ligi|vakıfbank|eczacıbaşı|set vermedi|setlik|sete\b|set(?:ler)?\s+(?:aldı|kaybetti|verdi))")
 _SP_BASKET_RE = re.compile(r"\b(?:basketbol|euroleague|eurocup|nba|wnba|bsl\b|pota(?:da|sı|sına|ya|nın)?\b|ribaund|alperen|şengün|adem bona|anadolu efes|fenerbahçe beko|beşiktaş fibabanka|çbk mersin|kbsl)")
 _SP_NBA_RE = re.compile(r"\b(?:nba|alperen|şengün|rockets|lakers|celtics|warriors|knicks|bucks|nuggets|thunder|spurs|wembanyama|lebron|curry|jokic|giannis)")
-_SP_EURO_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|premier lig|la liga|serie a|bundesliga|ligue 1|real madrid|barcelona|manchester|liverpool|arsenal|chelsea|bayern|juventus|inter\b|milan|psg|arda güler|kenan yıldız|hakan çalhanoğlu|orkun kökçü|ferdi kadıoğlu)")
+# UEFA turnuvası ifadesi (Avrupa kupası haberi)
+_SP_UEFA_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|avrupa kupası)")
+# Yabancı lig/kulüp/teknik direktör/oyuncu (Süper Lig kulübü yoksa AVRUPA). Oyuncu için kulüp KODLANMAZ, yalnız ad.
+_SP_FOREIGN_RE = re.compile(r"\b(?:premier lig|la liga|serie a|bundesliga|ligue 1|real madrid|barcelona|manchester|man\.? ?(?:united|city)|liverpool|arsenal|chelsea|tottenham|newcastle|aston villa|west ham|brighton|everton|bayern|dortmund|leverkusen|juventus|inter\b|milan|napoli|atalanta|lazio|fiorentina|roma\b|psg|paris saint|marsilya|monaco|lyon|atletico|atlético|sevilla|villarreal|real sociedad|ajax|benfica|sporting lizbon|porto\b|celtic|pochettino|guardiola|klopp|ancelotti|arteta|xabi alonso|mbappe|mbappé|haaland|bellingham|vinicius|lamine yamal|arda güler|kenan yıldız|hakan çalhanoğlu|orkun kökçü|ferdi kadıoğlu)")
 _SP_TR_CLUB_RE = re.compile(r"\b(?:süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor|başakşehir|samsunspor|göztepe|eyüpspor|konyaspor|antalyaspor|alanyaspor|kasımpaşa|rizespor|sivasspor|kayserispor|gaziantep|hatayspor|adana demirspor|bodrum|kocaelispor|gençlerbirliği|karagümrük|erzurumspor|tff|pfdk|derbi|türkiye kupası|1\. lig)")
 
 # TFF 1. Lig / Trendyol 1. Lig / "1 Lig" (Süper Lig'den önce kontrol edilir; "21. Lig", "Ligue 1" eşleşmez)
@@ -569,16 +572,25 @@ def classify_sport_category(title: str, summary: str) -> str:
         return "TRANSFER"
     if _SP_LIG1_RE.search(tl) and "süper lig" not in tl:
         return "1. LİG"
-    if _SP_EURO_RE.search(tl):
+    # Futbol: önce başlık. UEFA turnuvası -> AVRUPA; Süper Lig kulübü (UEFA yok) -> SÜPER LİG; yabancı lig/kulüp -> AVRUPA.
+    if _SP_UEFA_RE.search(tl):
         return "AVRUPA"
     if _SP_TR_CLUB_RE.search(tl):
         return "SÜPER LİG"
-    if _SP_EURO_RE.search(al):
+    if _SP_FOREIGN_RE.search(tl):
         return "AVRUPA"
+    # Başlıkta ipucu yok: özet. Özet uzun/yayıncı artığı içerebilir; ağırlıkla karar verilir (başta geçen UEFA, bol Türk kulübü).
     if _SP_LIG1_RE.search(al) and "süper lig" not in al:
         return "1. LİG"
-    if _SP_TR_CLUB_RE.search(al):
+    n_tr = len(_SP_TR_CLUB_RE.findall(al))
+    n_uefa = len(_SP_UEFA_RE.findall(al))
+    n_foreign = len(_SP_FOREIGN_RE.findall(al))
+    if n_uefa and (not n_tr or (_SP_UEFA_RE.search(al[:400]) and n_uefa >= n_tr)):
+        return "AVRUPA"
+    if n_tr and n_tr >= n_foreign:
         return "SÜPER LİG"
+    if n_foreign:
+        return "AVRUPA"
     return "FUTBOL"
 
 
@@ -1809,6 +1821,21 @@ def _is_duplicate_event_24h(title: str, summary: str, today_items: list | None) 
         return True
     return False
 
+def _spor_secim_onerilen(remaining: list, today_items: list | None) -> list | None:
+    """Branş/Türk sporcu payı (spor_secim): kota devredeyse uygun adayları öne alır; hata verirse normal seçim."""
+    try:
+        import spor_secim
+        from insights_weekly import day_key as _day_key
+        now_tr = datetime.now(TR_TZ)
+        got = spor_secim.preferred(remaining, today_items or [], _day_key(now_tr), now_tr.hour)
+        if got:
+            print(f"[SPOR DENGESİ] Kota için {len(got)} uygun aday öne alındı.")
+        return got
+    except Exception as exc:
+        print(f"[SPOR DENGESİ] Atlandı: {exc}")
+        return None
+
+
 def pick_verified_article(candidates: list, last_source: str, last_category: str, today_items: list | None = None, recent_topics: list | None = None) -> dict | None:
     cutoff_ts = time.time() - 86400
     posted_kws = [extract_keywords(it.get("title", "")) for it in (today_items or [])]
@@ -1822,7 +1849,7 @@ def pick_verified_article(candidates: list, last_source: str, last_category: str
         and not _is_duplicate_event_24h(c.get("title", ""), c.get("summary", ""), today_items)
     ]
     while remaining:
-        chosen = pick_next_article(remaining, last_source, last_category)
+        chosen = pick_next_article(_spor_secim_onerilen(remaining, today_items) or remaining, last_source, last_category)
         remaining.remove(chosen)
         chosen["summary"] = enrich_summary_from_url(chosen["link"], chosen["summary"])
         if _is_duplicate_event_24h(chosen.get("title", ""), chosen.get("summary", ""), today_items):
