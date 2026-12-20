@@ -501,7 +501,8 @@
     "0504": 1797743089.7746944,
     "breaking-05": 1797744354.7798088,
     "0537": 1797745077.988165,
-    "0603": 1797746628.7270904
+    "0603": 1797746628.7270904,
+    "breaking-06": 1797747855.2712452
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -515,7 +516,11 @@
         "feed"
       ]
     ],
-    "blocks": []
+    "blocks": [
+      1797747883.8
+    ],
+    "cooldown_until": 1797758683.8,
+    "cooldown_reason": "post_publish (hesap engeli)"
   },
   "last_motion_style": "pan_left"
 }
