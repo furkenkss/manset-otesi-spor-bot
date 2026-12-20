@@ -79,7 +79,7 @@ concurrency:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15  # stok klip indirme + video kodlama payı
+    timeout-minutes: 20  # stok klip indirme + video kodlama + aynı turdaki iki yayın arası 75-150 sn bekleme payı
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
