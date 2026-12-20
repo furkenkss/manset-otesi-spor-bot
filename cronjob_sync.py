@@ -144,14 +144,31 @@ class CronJobClient:
 def sync(client: CronJobClient, desired: dict[str, dict], repo: str, action: str, sleep=time.sleep) -> dict:
     repo_name = repo.split("/")[-1]
     prefix = f"{TITLE_PREFIX} {repo_name} "
-    existing = {j.get("title", ""): j for j in client.list_jobs() if str(j.get("title", "")).startswith(prefix)}
-    report = {"created": [], "updated": [], "deleted": [], "kept": []}
+    groups: dict[str, list[dict]] = {}
+    for j in client.list_jobs():
+        if str(j.get("title", "")).startswith(prefix):
+            groups.setdefault(j.get("title", ""), []).append(j)
+    # Aynı başlıkta birden çok iş (üst üste binen senkronlar) aynı slotu iki kez tetikler:
+    # etkin olanı (yoksa en küçük jobId'yi) tut, kalanı sil.
+    existing: dict[str, dict] = {}
+    dups: list[dict] = []
+    for title, lst in groups.items():
+        lst = sorted(lst, key=lambda x: (0 if x.get("enabled", True) else 1, int(x.get("jobId", 0))))
+        existing[title] = lst[0]
+        dups.extend(lst[1:])
+    report = {"created": [], "updated": [], "deleted": [], "kept": [], "duplicates": []}
     try:
         if action == "remove":
+            for j in dups:
+                client.delete(j["jobId"]); report["duplicates"].append(j.get("title", ""))
+                sleep(1.1)
             for title, j in existing.items():
                 client.delete(j["jobId"]); report["deleted"].append(title)
                 sleep(1.1)
             return report
+        for j in dups:
+            client.delete(j["jobId"]); report["duplicates"].append(j.get("title", ""))
+            sleep(1.1)
         for title, j in existing.items():
             if title not in desired:
                 client.delete(j["jobId"]); report["deleted"].append(title)
@@ -199,6 +216,7 @@ def main(argv: list[str]) -> int:
         print(f"{k}: {len(report[k])}")
         for t in report[k]:
             print(f"  - {t}")
+    print(f"Çift iş silindi: {len(report['duplicates'])}")
     print(f"değişmeyen: {len(report['kept'])} • API isteği: {client.calls}")
     if report.get("stopped"):
         print(f"::warning::{report['stopped']}. Kota yarın yenilenir; aynı komutu tekrar çalıştır, kaldığı yerden devam eder.")
@@ -207,7 +225,7 @@ def main(argv: list[str]) -> int:
         with open(summary, "a", encoding="utf-8") as f:
             f.write(f"### cron-job.org senkronu ({action})\n\n"
                     f"Oluşturulan: {len(report['created'])} • Güncellenen: {len(report['updated'])} • "
-                    f"Silinen: {len(report['deleted'])} • Değişmeyen: {len(report['kept'])}\n")
+                    f"Silinen: {len(report['deleted'])} • Çift iş silindi: {len(report['duplicates'])} • Değişmeyen: {len(report['kept'])}\n")
             if report.get("stopped"):
                 f.write(f"\n⚠️ {report['stopped']} — yarın tekrar çalıştır.\n")
     return 0
