@@ -188,39 +188,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797638431.2063198,
-      "kw": [
-        "deplasmanında",
-        "farklı",
-        "galip",
-        "inter",
-        "lecce"
-      ],
-      "title": "Inter, Lecce deplasmanında farklı galip!"
-    },
-    {
-      "ts": 1797639914.671729,
-      "kw": [
-        "başakşehir",
-        "bugün",
-        "erzurumspor",
-        "karşılaşacak",
-        "stanbul",
-        "süper"
-      ],
-      "title": "İstanbul Başakşehir, Süper Lig'de bugün Erzurumspor FK ile karşılaşacak"
-    },
-    {
-      "ts": 1797643954.619489,
-      "kw": [
-        "beşiktaş",
-        "kızılyıldız",
-        "mağlup",
-        "sırbistan"
-      ],
-      "title": "Beşiktaş Sırbistan'da Kızılyıldız'a mağlup!"
-    },
-    {
       "ts": 1797676397.6221514,
       "kw": [
         "almanya",
@@ -514,6 +481,12 @@
     "2013": 1797721105.6107724,
     "breaking-23": 1797722052.9098127,
     "2049": 1797723375.3185725,
-    "2107": 1797724235.7164292
+    "2107": 1797724235.7164292,
+    "breaking-04": 1797740647.2840967
+  },
+  "daily_report_sent": "2026-12-19",
+  "account_guard": {
+    "log": [],
+    "blocks": []
   }
 }
