@@ -212,6 +212,31 @@ def fetch_meta_quota(graph_base: str, ig_user_id: str, token: str, requests_mod)
         return None
 
 
+QUOTA_CACHE_SEC = 3600   # content_publishing_limit en çok saatte bir sorulur (her sorgu uygulama limitinden yer)
+
+
+def cached_quota(now: float | None = None) -> tuple[int, int] | None:
+    """Son 1 saatte okunmuş Meta yayın kotası (kullanım, toplam); kullanım, o andan beri kendi yayınlarımız
+    kadar artırılır. Önbellek yoksa/eskiyse None (çağıran yeniden sorar)."""
+    now = time.time() if now is None else now
+    st = _state()
+    q = st.get("quota_cache") or {}
+    try:
+        ts = float(q.get("ts", 0) or 0)
+        if not ts or now - ts >= QUOTA_CACHE_SEC or ts > now + 60:
+            return None
+        since = sum(1 for e in st["log"] if float(e[0]) > ts)
+        return int(q["usage"]) + since, int(q["total"])
+    except Exception:
+        return None
+
+
+def store_quota(usage: int, total: int, now: float | None = None) -> None:
+    now = time.time() if now is None else now
+    _state()["quota_cache"] = {"ts": round(now, 1), "usage": int(usage), "total": int(total)}
+    _persist()
+
+
 def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int, int] | None = None) -> tuple[bool, int, str]:
     """Zamanlanmış tur başında çağrılır.
     Döner: (devam_et, en_az_bekleme_sn, açıklama). devam_et False ise tur güvenle atlanır."""
@@ -265,7 +290,7 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
 API_CALLS_KEY = "meta_api_calls"       # posted.json > meta_api_calls[gün] = {publish, other, limit}
 API_CALLS_KEEP_DAYS = 14
 NONESSENTIAL_QUOTA_RATIO = 0.70        # Meta yayın kotası bu orana ulaştıysa yayın dışı çağrılar atlanır
-NONESSENTIAL_QUIET_AFTER_LIMIT_H = 3   # uygulama limiti vurduktan sonra bu kadar saat yayın dışı çağrı yok
+NONESSENTIAL_QUIET_AFTER_LIMIT_H = 6   # uygulama limiti vurduktan sonra bu kadar saat yayın dışı çağrı yok
 _GRAPH_HOSTS = ("graph.facebook.com", "graph.instagram.com")
 _LIMIT_BODY_RE = re.compile(r'"code"\s*:\s*(4|17|32|613)\b|2207051|Application request limit reached')
 

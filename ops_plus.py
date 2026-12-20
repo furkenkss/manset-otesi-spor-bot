@@ -441,7 +441,7 @@ def hide_spam_comments_via_api(
     try:
         r = req.get(
             f"{GRAPH_BASE}/{media_id}/comments",
-            params={"fields": "id,text", "access_token": access_token, "limit": 50},
+            params={"fields": "id,text", "access_token": access_token, "limit": 25},
             timeout=15,
         )
         data = r.json().get("data", []) if getattr(r, "status_code", 0) == 200 else []
