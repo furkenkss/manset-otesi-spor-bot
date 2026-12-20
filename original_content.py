@@ -516,6 +516,7 @@ def run_original_carousel(
     force: bool = False,
     recent_captions: list[str] | None = None,
     save_fn: Callable[[dict], None] | None = None,
+    fix_fn: Callable[[str], str] | None = None,
 ) -> tuple[bool, str]:
     """Günde en çok 2 (sabah/akşam) özgün carousel yayınlar. Durum `data` içinde tutulur:
     data['original_content'] = {used, last_series, last_category}; slot kilidi data['special_days'][gün].
@@ -529,6 +530,18 @@ def run_original_carousel(
             return False, f"{slot} bugün zaten yapıldı"
         if counts.get("originals", 0) >= MAX_DAILY_ORIGINALS:
             return False, "günlük özgün içerik limiti doldu"
+
+    # Pazar akşamı: önce "Haftanın 5 Haberi Testi" denenir; üretilemezse normal özgün kart akışı sürer
+    try:
+        import weekly_quiz
+        if weekly_quiz.is_quiz_day(now_tr):
+            qres = weekly_quiz.run_weekly_quiz(
+                page_kind, data, now_tr, upload_fn, publish_carousel_fn, publish_story_fn, sanitize_fn,
+                max_daily_stories, out_dir, recent_captions, save_fn, fix_fn)
+            if qres is not None:
+                return qres
+    except Exception as exc:
+        print(f"Haftalık test atlandı: {exc}")
 
     state = data.setdefault("original_content", {})
     bank = load_bank(page_kind)

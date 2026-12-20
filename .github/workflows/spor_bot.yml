@@ -3,44 +3,46 @@ name: Manşet Ötesi Spor Bot
 on:
   schedule:
     # REELS (12/gün, GitHub yoğunluğuna takılmayan ara dakikalar!)
-    - cron: '37 5 * * *'   # 08:37 TSI
-    - cron: '7 7 * * *'    # 10:07 TSI
-    - cron: '37 8 * * *'   # 11:37 TSI
-    - cron: '49 9 * * *'   # 12:49 TSI
-    - cron: '19 11 * * *'  # 14:19 TSI
-    - cron: '37 12 * * *'  # 15:37 TSI
-    - cron: '49 13 * * *'  # 16:49 TSI
-    - cron: '7 15 * * *'   # 18:07 TSI
-    - cron: '37 16 * * *'  # 19:37 TSI
-    - cron: '49 17 * * *'  # 20:49 TSI
-    - cron: '7 19 * * *'   # 22:07 TSI
-    - cron: '49 20 * * *'  # 23:49 TSI
+    # Dakikalar haber botuyla (instagram_news_bot.yml) AYNI Meta uygulamasını paylaştığı için onun [cron, cron+10 dk]
+    # yayın pencerelerinden kaçınacak şekilde seçildi; yeni cron eklerken bu çakışmayı kontrol et.
+    - cron: '42 5 * * *'   # 08:42 TSI
+    - cron: '12 7 * * *'    # 10:12 TSI
+    - cron: '42 8 * * *'   # 11:42 TSI
+    - cron: '24 9 * * *'   # 12:24 TSI
+    - cron: '27 11 * * *'  # 14:27 TSI
+    - cron: '42 12 * * *'  # 15:42 TSI
+    - cron: '24 13 * * *'  # 16:24 TSI
+    - cron: '12 15 * * *'   # 18:12 TSI
+    - cron: '42 16 * * *'  # 19:42 TSI
+    - cron: '39 17 * * *'  # 20:39 TSI
+    - cron: '12 19 * * *'   # 22:12 TSI
+    - cron: '39 20 * * *'  # 23:39 TSI
     # POST & ÖZEL KARTLAR (7/gün: NBA, Öğlen Fikstür, Cuma Rehberi/Pzt Puan, Gün Sonu Skor Carousel)
     - cron: '3 16 * * *'   # 19:03 TSI NBA Bu Gecenin Fikstürü (+ Story ayna; gece değil gün içinde)
     - cron: '33 6 * * *'   # 09:33 TSI Sabah NBA Sonuçları (+ Story ayna)
-    - cron: '27 7 * * *'   # 10:27 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
-    - cron: '3 12 * * *'   # 15:03 TSI Haber Post (Pazar: Efsaneler)
+    - cron: '24 7 * * *'   # 10:24 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
+    - cron: '12 12 * * *'   # 15:12 TSI Haber Post (Pazar: Efsaneler)
     - cron: '33 14 * * *'  # 17:33 TSI Haber Post
-    - cron: '17 17 * * *'  # 20:17 TSI Post (Pzt: Puan Durumu / Cuma: Hafta Sonu Rehberi)
-    - cron: '13 20 * * *'  # 23:13 TSI Günün Maç Sonuçları Carousel (+ Story ayna)
+    - cron: '27 17 * * *'  # 20:27 TSI Post (Pzt: Puan Durumu / Cuma: Hafta Sonu Rehberi)
+    - cron: '22 20 * * *'  # 23:22 TSI Günün Maç Sonuçları Carousel (+ Story ayna)
     # ÖZGÜN BİLGİ CAROUSEL'I (2/gün, telifsiz, original_content.py) — mevcut paylaşımlara EK
-    - cron: '3 6 * * *'    # 09:03 TSI Özgün carousel (sabah; 09:33 NBA ile yığılmasın)
-    - cron: '41 18 * * *'  # 21:41 TSI Özgün carousel (akşam)
+    - cron: '12 6 * * *'    # 09:12 TSI Özgün carousel (sabah; 09:33 NBA ile yığılmasın)
+    - cron: '34 18 * * *'  # 21:34 TSI Özgün carousel (akşam)
     # STORY (12 zamanlı + Post ayna Story'ler, max 16/gün)
     - cron: '4 5 * * *'    # 08:04 TSI Sporda Tarihte Bugün
-    - cron: '34 7 * * *'   # 10:34 TSI Maç Günü
-    - cron: '4 9 * * *'    # 12:04 TSI
-    - cron: '43 10 * * *'  # 13:43 TSI
-    - cron: '43 11 * * *'  # 14:43 TSI
+    - cron: '42 7 * * *'   # 10:42 TSI Maç Günü
+    - cron: '12 9 * * *'    # 12:12 TSI
+    - cron: '39 10 * * *'  # 13:39 TSI
+    - cron: '39 11 * * *'  # 14:39 TSI
     - cron: '13 13 * * *'  # 16:13 TSI (NBA Özet / Haber)
-    - cron: '13 14 * * *'  # 17:13 TSI
-    - cron: '43 15 * * *'  # 18:43 TSI
-    - cron: '4 17 * * *'   # 20:04 TSI
-    - cron: '13 18 * * *'  # 21:13 TSI
-    - cron: '34 19 * * *'  # 22:34 TSI
-    - cron: '7 21 * * *'   # 00:07 TSI Günün Spor Özeti
-    # SON DAKİKA & ANLIK BÜYÜK KULÜP SKOR TARAMASI (2 saatte bir, ara dakikada :23)
-    - cron: '23 */2 * * *'
+    - cron: '27 14 * * *'  # 17:27 TSI
+    - cron: '24 15 * * *'  # 18:24 TSI
+    - cron: '32 17 * * *'   # 20:32 TSI
+    - cron: '27 18 * * *'  # 21:27 TSI
+    - cron: '42 19 * * *'  # 22:42 TSI
+    - cron: '17 21 * * *'   # 00:17 TSI Günün Spor Özeti
+    # SON DAKİKA & ANLIK BÜYÜK KULÜP SKOR TARAMASI (2 saatte bir, :56; haber botunun :00 taramasıyla çakışmasın)
+    - cron: '56 */2 * * *'
 
   workflow_dispatch:
     inputs:
@@ -113,20 +115,20 @@ jobs:
           else
             C="${{ github.event.schedule }}"
             case "$C" in
-              '37 5 * * *'|'7 7 * * *'|'37 8 * * *'|'49 9 * * *'|'19 11 * * *'|'37 12 * * *'|'49 13 * * *'|'7 15 * * *'|'37 16 * * *'|'49 17 * * *'|'7 19 * * *'|'49 20 * * *')
+              '42 5 * * *'|'12 7 * * *'|'42 8 * * *'|'24 9 * * *'|'27 11 * * *'|'42 12 * * *'|'24 13 * * *'|'12 15 * * *'|'42 16 * * *'|'39 17 * * *'|'12 19 * * *'|'39 20 * * *')
                 echo "mode=reel" >> "$GITHUB_OUTPUT"; echo "title=REEL" >> "$GITHUB_OUTPUT" ;;
-              '3 16 * * *'|'33 6 * * *'|'27 7 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
+              '3 16 * * *'|'33 6 * * *'|'24 7 * * *'|'12 12 * * *'|'33 14 * * *'|'27 17 * * *'|'22 20 * * *')
                 echo "mode=post" >> "$GITHUB_OUTPUT"; echo "title=POST" >> "$GITHUB_OUTPUT" ;;
-              '3 6 * * *'|'41 18 * * *')
+              '12 6 * * *'|'34 18 * * *')
                 echo "mode=original" >> "$GITHUB_OUTPUT"; echo "title=ÖZGÜN CAROUSEL" >> "$GITHUB_OUTPUT" ;;
-              '23 */2 * * *')
+              '56 */2 * * *')
                 echo "mode=breaking" >> "$GITHUB_OUTPUT"; echo "title=SON DAKİKA TARAMASI" >> "$GITHUB_OUTPUT" ;;
               *)
                 echo "mode=story" >> "$GITHUB_OUTPUT"; echo "title=STORY" >> "$GITHUB_OUTPUT" ;;
             esac
             echo "skip_jitter=0" >> "$GITHUB_OUTPUT"
             # Slot kimliği = cron'un UTC saat+dakikası (cron-job.org işleri aynı kimliği gönderir; ilk gelen çalışır)
-            if [ "$C" = '23 */2 * * *' ]; then
+            if [ "$C" = '56 */2 * * *' ]; then
               echo "slot=auto" >> "$GITHUB_OUTPUT"
             else
               set -f; set -- $C; set +f

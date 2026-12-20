@@ -330,10 +330,15 @@ def rotate_hashtags(category: str, extra: Optional[list[str]] = None, count: int
 
 
 # Madde 11: Yayın sonrası (post-publish) doğrulama
+_VERIFIED_MEDIA: dict = {}  # aynı turda aynı gönderi için ikinci GET atılmasın (media_id -> permalink)
+
+
 def verify_published_media(media_id: str, access_token: str, requests_mod=None) -> tuple[bool, str]:
     req = requests_mod or _default_requests
     if not media_id or not access_token or req is None:
         return True, "skipped"
+    if media_id in _VERIFIED_MEDIA:
+        return True, _VERIFIED_MEDIA[media_id]
     try:
         r = req.get(
             f"{GRAPH_BASE}/{media_id}",
@@ -341,7 +346,8 @@ def verify_published_media(media_id: str, access_token: str, requests_mod=None) 
             timeout=15,
         )
         if getattr(r, "status_code", 0) == 200 and r.json().get("id"):
-            return True, r.json().get("permalink", "OK")
+            _VERIFIED_MEDIA[media_id] = r.json().get("permalink", "OK")
+            return True, _VERIFIED_MEDIA[media_id]
         return False, f"HTTP {getattr(r, 'status_code', 0)}"
     except Exception as e:
         return False, str(e)[:100]
@@ -787,9 +793,18 @@ def run_post_publish_team(
     first_comment_fn=None,
     notify_fn=None,
     requests_mod=None,
+    skip_graph: bool = False,
 ) -> dict:
-    """Yayın sonrası 3 ajanı sırayla çalıştırır: Mert -> Selin -> Barış."""
-    mert = mert_verify_live_post(media_id, access_token, requests_mod=requests_mod)
+    """Yayın sonrası 3 ajanı sırayla çalıştırır: Mert -> Selin -> Barış.
+    skip_graph=True: Meta soğuması/limit/yüksek kota durumunda yayın dışı Graph çağrıları (canlı doğrulama,
+    yorum temizliği, ilk yorum) yapılmaz; yalnızca Gemini görsel denetimi çalışır."""
+    if skip_graph:
+        print("Yayın sonrası ekip: Meta API kısıtlı, canlı doğrulama ve yorum çağrıları atlandı.")
+        mert = {"agent": "Mert", "ok": True, "media_id": media_id, "permalink": "", "issue": "", "skipped": True}
+        hide_spam_fn = None
+        first_comment_fn = None
+    else:
+        mert = mert_verify_live_post(media_id, access_token, requests_mod=requests_mod)
     selin = selin_post_publish_quality_and_comments(
         media_id=media_id,
         access_token=access_token,

@@ -256,3 +256,155 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
     wait = int(wait) + random.randint(15, 60)
     return True, wait, f"Son 60 dakikada {len(hour)} yayın ({len(feed_hour)} akış); yığılmamak için {wait // 60} dk {wait % 60} sn ertelenmeli"
 
+
+
+# ---------------------------------------------------------------------------
+# Meta API istek ölçümü ve yayın dışı çağrı kısma (classify_error / soğuma kademelerinden bağımsız)
+# ---------------------------------------------------------------------------
+API_CALLS_KEY = "meta_api_calls"       # posted.json > meta_api_calls[gün] = {publish, other, limit}
+API_CALLS_KEEP_DAYS = 14
+NONESSENTIAL_QUOTA_RATIO = 0.70        # Meta yayın kotası bu orana ulaştıysa yayın dışı çağrılar atlanır
+NONESSENTIAL_QUIET_AFTER_LIMIT_H = 3   # uygulama limiti vurduktan sonra bu kadar saat yayın dışı çağrı yok
+_GRAPH_HOSTS = ("graph.facebook.com", "graph.instagram.com")
+_LIMIT_BODY_RE = re.compile(r'"code"\s*:\s*(4|17|32|613)\b|2207051|Application request limit reached')
+
+_api_delta: dict = {"publish": 0, "other": 0, "limit": 0}
+_api_total: dict = {"publish": 0, "other": 0}
+_last_quota: dict = {"usage": None, "total": None}
+_counter_installed: dict = {"on": False}
+
+
+def _api_kind(method: str, url: str, params=None) -> str:
+    """Yayın zinciri (konteyner oluştur, durum sorgula, media_publish) 'publish'; geri kalanı 'other'."""
+    u = str(url).split("?", 1)[0].rstrip("/")
+    last = u.rsplit("/", 1)[-1]
+    if method == "POST" and last in ("media", "media_publish"):
+        return "publish"
+    if method == "GET" and isinstance(params, dict) and params.get("fields") == "status_code":
+        return "publish"
+    return "other"
+
+
+def count_api_call(method: str, url: str, params=None, resp=None) -> None:
+    """Graph API çağrısını sayar; uygulama limiti yanıtını (code 4/17/32/613, 2207051) işaretler."""
+    if not any(h in str(url) for h in _GRAPH_HOSTS):
+        return
+    kind = _api_kind(method, url, params)
+    _api_delta[kind] += 1
+    _api_total[kind] += 1
+    try:
+        if resp is not None and int(getattr(resp, "status_code", 0) or 0) >= 400:
+            if _LIMIT_BODY_RE.search(getattr(resp, "text", "") or ""):
+                _api_delta["limit"] += 1
+                st = _state()
+                st["last_limit_hit"] = round(time.time(), 1)
+    except Exception:
+        pass
+
+
+def install_api_counter(requests_mod) -> None:
+    """requests.get/post'u sarar; Graph adresine giden her çağrı sayılır. DRY_RUN sahtesinden SONRA çağrılmalı
+    (böylece deneme modunda da sayaç çalışır). Aynı modüle ikinci kez kurulmaz."""
+    if getattr(requests_mod, "_api_counter_installed", False):
+        return
+    real_get, real_post = requests_mod.get, requests_mod.post
+
+    def get(url, *args, **kwargs):
+        resp = real_get(url, *args, **kwargs)
+        try:
+            count_api_call("GET", url, kwargs.get("params"), resp)
+        except Exception:
+            pass  # sayaç hatası yayını asla durdurmasın
+        return resp
+
+    def post(url, *args, **kwargs):
+        resp = real_post(url, *args, **kwargs)
+        try:
+            count_api_call("POST", url, kwargs.get("data") or kwargs.get("params"), resp)
+        except Exception:
+            pass  # sayaç hatası yayını asla durdurmasın
+        return resp
+
+    requests_mod.get = get
+    requests_mod.post = post
+    requests_mod._api_counter_installed = True
+    _counter_installed["on"] = True
+
+
+def api_call_totals() -> tuple[int, int]:
+    """Bu süreçte şimdiye dek sayılan (yayın, diğer) çağrılar."""
+    return _api_total["publish"], _api_total["other"]
+
+
+def flush_api_calls(data: dict | None = None, now_tr: datetime | None = None) -> None:
+    """Henüz yazılmamış sayaç farkını data['meta_api_calls'][gün] içine ekler (son 14 gün tutulur)."""
+    data = _bound["data"] if data is None else data
+    if data is None or not any(_api_delta.values()):
+        return
+    day = (now_tr or datetime.now(TR_TZ)).strftime("%Y-%m-%d")
+    calls = data.setdefault(API_CALLS_KEY, {})
+    rec = calls.setdefault(day, {"publish": 0, "other": 0})
+    for k in ("publish", "other", "limit"):
+        if _api_delta[k]:
+            rec[k] = int(rec.get(k, 0)) + _api_delta[k]
+            _api_delta[k] = 0
+    for d in sorted(calls.keys())[:-API_CALLS_KEEP_DAYS]:
+        calls.pop(d, None)
+
+
+def persist_api_calls() -> None:
+    """Sayaç farkını bellekteki duruma işler ve yalnızca meta_api_calls anahtarını diske yazar."""
+    flush_api_calls()
+    path, data = _bound["path"], _bound["data"]
+    if not path or data is None or API_CALLS_KEY not in data:
+        return
+    try:
+        disk = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        disk[API_CALLS_KEY] = data[API_CALLS_KEY]
+        path.write_text(json.dumps(disk, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as e:
+        print(f"Meta API sayacı yazılamadı: {e}")
+
+
+def log_api_summary(persist: bool = True) -> str:
+    """Tur sonu özeti: 'Meta API çağrısı: N (yayın: x, diğer: y)'. İsteğe bağlı olarak posted.json'a işler."""
+    pub, oth = api_call_totals()
+    line = f"Meta API çağrısı: {pub + oth} (yayın: {pub}, diğer: {oth})"
+    print(line)
+    if persist:
+        persist_api_calls()
+    return line
+
+
+def api_report_line(data: dict, now_tr: datetime) -> str:
+    """Günlük rapor satırı: dünkü toplam çağrı ve son 7 günde uygulama limiti vuruşu."""
+    calls = data.get(API_CALLS_KEY) or {}
+    y = (now_tr - timedelta(days=1)).strftime("%Y-%m-%d")
+    rec = calls.get(y) or {}
+    total = int(rec.get("publish", 0)) + int(rec.get("other", 0))
+    days7 = [(now_tr - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(1, 8)]
+    limit7 = sum(int((calls.get(d) or {}).get("limit", 0)) for d in days7)
+    return f"Dün Meta API çağrısı: {total}, son 7 günde uygulama limiti: {limit7}"
+
+
+def note_quota(usage: int, total: int) -> None:
+    """Tur başında okunan Meta yayın kotası (nonessential_api_allowed bunu kullanır)."""
+    _last_quota["usage"], _last_quota["total"] = usage, total
+
+
+def nonessential_api_allowed(now: float | None = None) -> bool:
+    """Yorum temizliği, yayın sonrası canlı doğrulama, token/istatistik gibi YAYIN DIŞI Graph çağrıları için.
+    Soğuma sürerken, son birkaç saatte uygulama limiti vurduysa ya da Meta kotası yüksekse False."""
+    now = time.time() if now is None else now
+    st = _state()
+    if float(st.get("cooldown_until", 0) or 0) > now:
+        return False
+    if now - float(st.get("last_limit_hit", 0) or 0) < NONESSENTIAL_QUIET_AFTER_LIMIT_H * 3600:
+        return False
+    u, t = _last_quota["usage"], _last_quota["total"]
+    if u is not None and t and u >= int(t * NONESSENTIAL_QUOTA_RATIO):
+        return False
+    return True
+
+
+meta_quiet = lambda now=None: not nonessential_api_allowed(now)  # noqa: E731
