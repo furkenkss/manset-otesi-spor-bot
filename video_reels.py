@@ -55,7 +55,7 @@ _WIKI_OK_RE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pd-|cc[- ]by[- ](
 DEFAULT_FORBIDDEN = (
     "concert", "music", "stage", "singer", "dj", "party", "festival", "dance", "wedding", "guitar",
     "piano", "nightclub", "fireworks", "bikini", "lingerie", "sexy", "beer", "alcohol", "cigarette",
-    "logo", "brand", "advertising",
+    "logo", "brand", "advertising", "advertisement", "sale", "discount", "shopping", "promo", "black friday",
 )
 
 

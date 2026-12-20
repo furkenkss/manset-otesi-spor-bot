@@ -5059,7 +5059,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
             res = video_reels.build_list_reel(
                 items, OUTPUT_REEL, header="GÜNÜN SPOR GÜNDEMİ", brand=SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD,
                 accent_hex=rgb_to_ffmpeg_hex(ACCENT_EMERALD), data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-                queries_for=lambda it: CATEGORY_PIXABAY_QUERIES.get(it.get("category", ""), ["soccer stadium", "football match"]),
+                queries_for=lambda it: pick_pixabay_queries({"title": it.get("title", ""), "summary": it.get("sum", ""),
+                                                             "category": it.get("category", "")}),
                 forbidden_tags=tuple(PIXABAY_FORBIDDEN_TAGS) + video_reels.DEFAULT_FORBIDDEN, pixabay_category="sports")
             if res:
                 cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
