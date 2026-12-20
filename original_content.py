@@ -33,6 +33,9 @@ PAGES = {
         "sister": "@mansetotesispor",
         "sister_line": "Spor tarafı için: @mansetotesispor",
         "bank": "news.json",
+        # Haber hesabının marka rengi (logodaki kırmızı). Kategoriden bağımsız tüm slaytlarda kullanılır;
+        # böylece EKONOMİ gibi yeşil kategoriler spor hesabının yeşil şablonuna benzemez.
+        "accent": (239, 68, 68),
         "extra_tags": ["#bilgi", "#gündem"],
         "follow_lines": [
             "Her gün bir konuyu 1 dakikada anlatıyoruz. Seriyi kaçırmamak için @manset.otesi'yi takip et.",
@@ -136,6 +139,13 @@ def already_on_instagram(item: dict, recent_captions: list[str] | None) -> bool:
     return False
 
 
+# Hesaptan elle silinip yeniden yayınlanacak kartlar. Her biri bir kez öne alınır; yayınlanınca
+# state["republished"] listesine yazılır ve bir daha öne alınmaz.
+REPUBLISH_IDS: tuple[str, ...] = (
+    "eko-enflasyon",  # 20.12: haber hesabında spor yeşili şablonla çıktı, kırmızı tasarımla yeniden
+)
+
+
 def pick_next_item(bank: list[dict], state: dict, recent_captions: list[str] | None = None) -> dict | None:
     """Kullanılmamış kartlardan seçer; aynı seriyi/kategoriyi art arda vermez. Banka biterse en eski
     kullanılanlardan yeniden başlar (son 10 kart hariç), böylece akış hiç durmaz ama yakın tekrar olmaz."""
@@ -145,6 +155,18 @@ def pick_next_item(bank: list[dict], state: dict, recent_captions: list[str] | N
         if already_on_instagram(it, recent_captions) and it["id"] not in state.get("used", []):
             print(f"Özgün kart zaten Instagram'da yayında, kullanıldı sayılıyor: {it['id']}")
             mark_used(it, state)
+    done = set(state.get("republished", []))
+    for rid in REPUBLISH_IDS:
+        if rid in done:
+            continue
+        it = next((x for x in bank if x["id"] == rid), None)
+        if it is None:
+            continue
+        if recent_captions and already_on_instagram(it, recent_captions):
+            # Silinmemiş: yeniden yayınlamaya gerek yok, bir daha denenmesin
+            state["republished"] = list(state.get("republished", [])) + [rid]
+            continue
+        return it
     used = list(state.get("used", []))
     used_set = set(used)
     pool = [it for it in bank if it["id"] not in used_set]
@@ -175,6 +197,8 @@ def pick_next_item(bank: list[dict], state: dict, recent_captions: list[str] | N
 
 def mark_used(item: dict, state: dict) -> None:
     state["used"] = (list(state.get("used", [])) + [item["id"]])[-400:]
+    if item["id"] in REPUBLISH_IDS and item["id"] not in state.get("republished", []):
+        state["republished"] = list(state.get("republished", [])) + [item["id"]]
     state["last_series"] = item["series"]
     state["last_category"] = item["category"]
 
@@ -433,9 +457,17 @@ def render_story_mirror(item: dict, page: dict, accent: tuple, cover_path: Path,
     return out
 
 
+def page_accent(item: dict, page_kind: str) -> tuple:
+    """Sayfanın sabit marka rengi varsa onu, yoksa kategori rengini döner (spor: kategoriye göre)."""
+    fixed = PAGES.get(page_kind, {}).get("accent")
+    if fixed:
+        return fixed
+    return CATEGORY_ACCENTS.get(item.get("category", ""), DEFAULT_ACCENT)
+
+
 def render_carousel(item: dict, page_kind: str, out_dir: Path) -> list[Path]:
     page = PAGES[page_kind]
-    accent = CATEGORY_ACCENTS.get(item.get("category", ""), DEFAULT_ACCENT)
+    accent = page_accent(item, page_kind)
     out_dir.mkdir(parents=True, exist_ok=True)
     total = 6
     slides = [render_cover(item, page, accent, out_dir / "orig_1.jpg", total)]
@@ -579,7 +611,7 @@ def run_original_carousel(
 
     if publish_story_fn and counts.get("stories", 0) < max_daily_stories:
         try:
-            story = render_story_mirror(item, PAGES[page_kind], CATEGORY_ACCENTS.get(item["category"], DEFAULT_ACCENT),
+            story = render_story_mirror(item, PAGES[page_kind], page_accent(item, page_kind),
                                         slides[0], out_dir / "orig_story.jpg")
             if publish_story_fn(upload_fn(story)):
                 counts["stories"] = counts.get("stories", 0) + 1
