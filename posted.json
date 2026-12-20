@@ -49,14 +49,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/19/galatasarayda-roland-sallai-gaziantep-fk-macinda-cezali-duruma-dustu",
     "https://www.sozcu.com.tr/8-gol-yiyen-takimin-teknik-direktorunden-basin-toplantisinda-olay-istek-kimse-ne-oldugunu-anlayamadi-p392063",
     "https://www.cnnturk.com/spor/futbol/okan-buruk-transfer-yapabilmemiz-icin-yer-acmamiz-gerekiyor-3509372",
-    "https://www.aspor.com.tr/futbol/2026/12/19/barcelona-sahasinda-real-sociedadi-3-golle-gecti"
+    "https://www.aspor.com.tr/futbol/2026/12/19/barcelona-sahasinda-real-sociedadi-3-golle-gecti",
+    "https://www.cnnturk.com/spor/futbol/ugur-ucar-galatasarayda-cok-kaliteli-oyuncular-var-3509369"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Beşiktaş'ın borcu açıklandı!"
-    },
     {
       "category": "MİLLİ TAKIM",
       "source": "Hürriyet Spor",
@@ -151,6 +147,11 @@
       "category": "AVRUPA",
       "source": "A Spor",
       "title": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var"
     }
   ],
   "daily_counts": {
@@ -167,16 +168,16 @@
       "breaking": 1
     },
     "2026-12-20": {
-      "reels": 2,
+      "reels": 3,
       "posts": 0,
       "stories": 4,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-20T02:36:15.318379+03:00",
+  "last_post_iso": "2026-12-20T08:37:57.570809+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -461,6 +462,17 @@
         "sociedad"
       ],
       "title": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!"
+    },
+    {
+      "ts": 1797745223.992301,
+      "kw": [
+        "galatasaray",
+        "kaliteli",
+        "oyuncular",
+        "uçar",
+        "uğur"
+      ],
+      "title": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var"
     }
   ],
   "posted_scores": [
@@ -487,7 +499,8 @@
     "2107": 1797724235.7164292,
     "breaking-04": 1797740647.2840967,
     "0504": 1797743089.7746944,
-    "breaking-05": 1797744354.7798088
+    "breaking-05": 1797744354.7798088,
+    "0537": 1797745077.988165
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -495,8 +508,13 @@
       [
         1797743206.2,
         "story"
+      ],
+      [
+        1797745223.7,
+        "feed"
       ]
     ],
     "blocks": []
-  }
+  },
+  "last_motion_style": "pan_left"
 }
