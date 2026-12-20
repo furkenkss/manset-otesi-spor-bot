@@ -79,7 +79,7 @@ def parse_events(payload: dict, league_code: str, label: str) -> list:
 
             def nm(c):
                 t = c.get("team", {})
-                return tr_names.fix_team_name(t.get("shortDisplayName") or t.get("displayName", ""))
+                return tr_names.pick_team_name(t)
 
             out.append({
                 "id": str(ev.get("id", "")), "state": state, "start": start,

@@ -22,11 +22,40 @@ TEAM_FIXES = {
     "istanbul bb": "Başakşehir", "gaziantep fk": "Gaziantep FK", "adana demirspor": "Adana Demirspor",
     "tupras stadyumu": "Tüpraş Stadyumu", "sukru saracoglu": "Şükrü Saracoğlu",
     "erdogan stadium": "Erdoğan Stadyumu",
+    # ESPN kısa/kesik biçimleri ("Genclerbirli" gibi sondan kırpılmış adlar) ve yaygın ASCII yazımlar
+    "genclerbirli": "Gençlerbirliği", "genclerbirligi sk": "Gençlerbirliği", "gencler birligi": "Gençlerbirliği",
+    "genclerbirlig": "Gençlerbirliği", "ankara genclerbirligi": "Gençlerbirliği",
+    "kocaelispor": "Kocaelispor", "basaksehir fk": "Başakşehir", "istanbul basaksehir fk": "Başakşehir",
+    "kayserispor": "Kayserispor", "konyaspor": "Konyaspor", "antalyaspor": "Antalyaspor",
+    "alanyaspor": "Alanyaspor", "samsunspor": "Samsunspor", "rizespor": "Rizespor",
+    "trabzonspor": "Trabzonspor", "galatasaray": "Galatasaray", "erzurumspor": "Erzurumspor",
+    "erzurumspor fk": "Erzurumspor FK", "bodrum fk": "Bodrum FK", "sivasspor": "Sivasspor",
+    "hatayspor": "Hatayspor", "pendikspor": "Pendikspor", "manisa fk": "Manisa FK",
+    "sakaryaspor": "Sakaryaspor", "esenler erokspor": "Esenler Erokspor", "amedspor": "Amedspor",
+    "boluspor": "Boluspor", "corum fk": "Çorum FK", "cokluspor": "Çokluspor",
+    "umraniye": "Ümraniye", "kecioren": "Keçiören", "goztepe sk": "Göztepe", "kasimpasa sk": "Kasımpaşa",
+    "fenerbahce sk": "Fenerbahçe", "besiktas jk": "Beşiktaş", "bandirma": "Bandırma",
+    "sanliurfa": "Şanlıurfa", "yeni malatya": "Yeni Malatya", "gaziantep": "Gaziantep",
 }
 _TEAM_RE = re.compile(
     r"(?<![\wçğıöşüÇĞİÖŞÜ])(" + "|".join(re.escape(k) for k in sorted(TEAM_FIXES, key=len, reverse=True)) + r")(?![\wçğıöşüÇĞİÖŞÜ])",
     re.IGNORECASE,
 )
+
+
+def tr_upper(s: str) -> str:
+    """Türkçe büyük harf: i -> İ, ı -> I (str.upper() 'istanbul' -> 'ISTANBUL' yapar)."""
+    return (s or "").replace("i", "İ").replace("ı", "I").upper()
+
+
+def pick_team_name(team: dict) -> str:
+    """ESPN takım nesnesinden ad: tam displayName tercih edilir (shortDisplayName 'Genclerbirli' gibi
+    kesik gelebiliyor); çok uzunsa kısa ad. Her durumda Türkçe karakterler düzeltilir."""
+    team = team or {}
+    full = (team.get("displayName") or "").strip()
+    short = (team.get("shortDisplayName") or "").strip()
+    name = full if (full and len(full) <= 24) else (short or full)
+    return fix_team_name(name)
 
 
 def fix_team_name(text: str) -> str:

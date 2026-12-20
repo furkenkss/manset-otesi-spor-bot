@@ -52,3 +52,28 @@ for a, b in [("Genclerbirligi", "Gençlerbirliği"), ("Goztepe", "Göztepe"), ("
 check(bot.normalize_tr_sports_name("Genclerbirligi") == "Gençlerbirliği", "bot.normalize_tr_sports_name uygular")
 check(t(t("Besiktas")) == "Beşiktaş", "idempotent")
 print("TÜM TESTLER GEÇTİ")
+
+
+# --- Takım adı: ESPN kesik/ASCII biçimleri ve maç sonu kartı
+f = tr_names.fix_team_name
+for a, b in [("Genclerbirli", "Gençlerbirliği"), ("Genclerbirligi", "Gençlerbirliği"), ("Genclerbirligi SK", "Gençlerbirliği"),
+             ("GENCLERBIRLI", "Gençlerbirliği"), ("Corum FK", "Çorum FK"), ("Fatih Karagumruk", "Fatih Karagümrük"),
+             ("Gençlerbirliği", "Gençlerbirliği"), ("Kocaelispor", "Kocaelispor"), ("Istanbul Basaksehir", "Başakşehir")]:
+    check(f(a) == b, f"takım {a} -> {b}")
+check(f(f("Genclerbirli")) == "Gençlerbirliği", "fix_team_name idempotent")
+check(tr_names.tr_upper("Gençlerbirliği") == "GENÇLERBİRLİĞİ", "tr_upper i->İ")
+check(tr_names.pick_team_name({"displayName": "Genclerbirligi", "shortDisplayName": "Genclerbirli"}) == "Gençlerbirliği", "displayName tercih")
+check(tr_names.pick_team_name({"shortDisplayName": "Genclerbirli"}) == "Gençlerbirliği", "yalnız kısa ad da düzelir")
+
+import sports_cards
+from PIL import Image
+out = Path("/tmp/mac_sonucu_test.png")
+sports_cards.build_match_result_card(
+    bot.normalize_tr_sports_name("Genclerbirli"), bot.normalize_tr_sports_name("Corum FK"), 2, 1, "SÜPER LİG", "20.12.2026", out,
+    goals=[{"minute": "19'", "player": "S. Koita", "side": "home"}, {"minute": "54'", "player": "S. Uçan", "side": "home"},
+           {"minute": "22'", "player": "A. Kyziridis", "side": "away"}],
+    stats=[("Topla Oynama", "52", "48"), ("Şut", "12", "7")], story=True)
+im = Image.open(out)
+check(im.size == (1080, 1920), "Story kartı üretildi")
+# KAZANDI satırı: aynı metni üreten kodun girdisi düzeltilmiş olmalı
+check(tr_names.tr_upper(bot.normalize_tr_sports_name("Genclerbirli")) + " KAZANDI" == "GENÇLERBİRLİĞİ KAZANDI", "KAZANDI satırı")

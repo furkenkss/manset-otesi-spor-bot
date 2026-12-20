@@ -1969,8 +1969,8 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 "home_full": tr_names.fix_team_name(home.get("team", {}).get("displayName", "")),
                 "away_full": tr_names.fix_team_name(away.get("team", {}).get("displayName", "")),
                 "goals": goals,
-                "home": tr_names.fix_team_name(home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName", "")),
-                "away": tr_names.fix_team_name(away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", "")),
+                "home": (tr_names.pick_team_name(home.get("team", {})) if sport == "soccer" else tr_names.fix_team_name(home.get("team", {}).get("shortDisplayName") or home.get("team", {}).get("displayName", ""))),
+                "away": (tr_names.pick_team_name(away.get("team", {})) if sport == "soccer" else tr_names.fix_team_name(away.get("team", {}).get("shortDisplayName") or away.get("team", {}).get("displayName", ""))),
                 "home_score": str(home.get("score", "")),
                 "away_score": str(away.get("score", "")),
                 "state": state,  # pre, in, post
@@ -2057,7 +2057,7 @@ def fetch_superlig_standings(limit: int | None = 6) -> list:
         entries = sorted(entries, key=_rank)
         rows = []
         for idx, ent in enumerate(entries if limit is None else entries[:limit], start=1):
-            team_name = tr_names.fix_team_name(ent.get("team", {}).get("shortDisplayName") or ent.get("team", {}).get("displayName", ""))
+            team_name = tr_names.pick_team_name(ent.get("team", {}))
             stats = {s.get("name"): s.get("displayValue", "0") for s in ent.get("stats", [])}
             rows.append({
                 "pos": str(idx),
@@ -2542,16 +2542,16 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         ]:
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
-                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
+                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
-                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
-                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
+                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
@@ -2613,16 +2613,16 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         ]:
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
-                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
+                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
-                    h_tr = normalize_tr_sports_name(ev["home"])[:12]
-                    a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
+                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
@@ -2688,8 +2688,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             ]:
                 for ev in fetch_espn_scoreboard(sport, lg, d_espn):
                     if ev["tr_date"] == d_key or ev["state"] == "pre":
-                        h_tr = normalize_tr_sports_name(ev["home"])[:12]
-                        a_tr = normalize_tr_sports_name(ev["away"])[:12]
+                        h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
+                        a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                         line = f"{d_lbl} {ev['tr_time']} | {h_tr}-{a_tr} ({l_lbl})"
                         is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                         wk_matches.append((0 if is_big else 1, d_key, ev["tr_time"], line))
@@ -4135,6 +4135,15 @@ CLUB_PRIMARY_HEX = [
     (("başakşehir", "basaksehir"), (234, 88, 12), (23, 37, 84)),
     (("anadolu efes",), (37, 99, 235), (15, 23, 42)),
 ]
+
+
+def _short_team(name: str, n: int = 16) -> str:
+    """Satır listesi için kısa takım adı; kelimeyi asla ortadan kesmez (uzunsa son boşlukta keser, tek kelimeyse bütün bırakır)."""
+    name = (name or "").strip()
+    if len(name) <= n:
+        return name
+    cut = name[:n].rsplit(" ", 1)[0]
+    return cut if " " in name[:n] else name
 
 
 def normalize_tr_sports_name(name: str) -> str:
