@@ -2442,6 +2442,19 @@ def story_from_post(post_path: Path, story_path: Path, note: str = "YENİ POST Y
     canvas.save(story_path, format="JPEG", quality=92)
 
 
+def _special_post_done(data: dict, done_specials: list, key: str, count_key: str, post_ok) -> bool:
+    """Post/carousel yayınlandığı AN özel paylaşımı 'yapıldı' işaretler ve posted.json'a yazar. Sonraki Story adımı
+    Meta hatasıyla sys.exit etse bile aynı özel paylaşım ertesi turda ikinci kez yayınlanmaz (Maç Günü çift paylaşım
+    hatası: Post çıkıp Story rate-limit'e takılınca anahtar yazılmıyor, sonraki tur Post'u tekrar atıyordu)."""
+    if not post_ok:
+        return False
+    if key not in done_specials:
+        done_specials.append(key)
+    data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
+    save_posted(data)
+    return True
+
+
 def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str: str) -> bool:
     """Maç Günü, Maç Sonuçları, Puan Durumu veya Efsaneler özel kartını üretip yayınlar. Başarılıysa True döner."""
     # GitHub zamanlanmış çalıştırmaları saatlerce gecikebiliyor; özel paylaşımlar tam saat yerine zaman
@@ -2476,12 +2489,14 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
             )
             p_url = upload_to_imgbb(POST_IMAGE)
-            publish_feed_post(p_url, sanitize_and_validate_caption(caption))
+            _p_ok = publish_feed_post(p_url, sanitize_and_validate_caption(caption))
+            _special_post_done(data, done_specials, "nba_fixture_night", count_key, _p_ok)
             sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str, "Yeni post yayında", story=True)
-            publish_story(upload_to_imgbb(STORY_IMAGE))
-            done_specials.append("nba_fixture_night")
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
-            data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            if "nba_fixture_night" not in done_specials:
+                done_specials.append("nba_fixture_night")
+            if _s_ok:
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("POST+STORY - NBA FİKSTÜR", "Gece NBA Fikstürü", f"{len(rows)} maç")
             return True
@@ -2501,11 +2516,12 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             urls = [upload_to_imgbb(p) for p in slides]
             ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
             if ok:
-                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
+                _special_post_done(data, done_specials, "nba_results_morning", count_key, ok)
                 story_from_post(slides[0], STORY_IMAGE)
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
-            done_specials.append("nba_results_morning")
+            if "nba_results_morning" not in done_specials:
+                done_specials.append("nba_results_morning")
             save_posted(data)
             write_step_summary("POST - NBA SONUÇLARI", "Gecenin Sonuçları", f"{len(nba_yest)} maç, {len(slides)} slayt")
             return True
@@ -2566,15 +2582,17 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Tüm başlama saatleri TSİ",
                 rows, "", date_str, POST_IMAGE, is_story=False
             )
-            publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True
             )
-            publish_story(upload_to_imgbb(STORY_IMAGE))
-            done_specials.append("daily_fixture_noon")
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
-            data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            if "daily_fixture_noon" not in done_specials:
+                done_specials.append("daily_fixture_noon")
+            if _s_ok:
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("POST+STORY - GÜNÜN FİKSTÜRÜ", "Öğlen Günlük Maç Fikstürü", f"{len(rows)} maç")
             return True
@@ -2619,9 +2637,10 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
                 rows, "", date_str, STORY_IMAGE, is_story=True
             )
-            publish_story(upload_to_imgbb(STORY_IMAGE))
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("matchday")
-            data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            if _s_ok:
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("STORY - MAÇ GÜNÜ", "Günün Öne Çıkan Maçları", f"{len(rows)} maç listelendi")
             return True
@@ -2699,15 +2718,17 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "HAFTA SONU REHBERİ", "HAFTA SONU HANGİ MAÇLAR VAR?", "Cumartesi & Pazar • Saatler TSİ",
                 rows, "", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248)
             )
-            publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            _special_post_done(data, done_specials, "weekend_guide", count_key, _p_ok)
             build_table_card_image(
                 "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248)
             )
-            publish_story(upload_to_imgbb(STORY_IMAGE))
-            done_specials.append("weekend_guide")
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
-            data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            if "weekend_guide" not in done_specials:
+                done_specials.append("weekend_guide")
+            if _s_ok:
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("POST+STORY - HAFTA SONU REHBERİ", "Hafta Sonu Maç Rehberi", f"{len(rows)} maç")
             return True
@@ -2726,9 +2747,9 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 + random.choice(SHARE_CTAS)
                 + "\n@mansetotesispor\n#süperlig #puandurumu #futbol #galatasaray #fenerbahçe #beşiktaş #trabzonspor"
             )
-            if publish_feed_post(upload_to_imgbb(POST_IMAGE), caption):
-                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
-            done_specials.append("standings")
+            _special_post_done(data, done_specials, "standings", count_key, publish_feed_post(upload_to_imgbb(POST_IMAGE), caption))
+            if "standings" not in done_specials:
+                done_specials.append("standings")
             save_posted(data)
             write_step_summary("POST - PUAN DURUMU", "Süper Lig Puan Durumu", "Haftalık tam tablo")
             return True
@@ -2868,8 +2889,13 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             else:
                 scores_ok = publish_feed_post(slide_urls[0], caption)
                 summary_label = "POST - MAÇ SONUÇLARI"
-            if scores_ok and standings_path and any(ls[0] == "TÜRKİYE SÜPER LİG" for ls in league_slides):
-                done_specials.append("standings_daily")
+            if scores_ok:
+                # Post yayınlandığı an işaretle: ardındaki Story Meta hatasıyla çıksa bile skorlar tekrar paylaşılmaz
+                done_specials.append("daily_scores")
+                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
+                if standings_path and any(ls[0] == "TÜRKİYE SÜPER LİG" for ls in league_slides):
+                    done_specials.append("standings_daily")
+                save_posted(data)
 
             # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
             if data["daily_counts"][count_key].get("stories", 0) < MAX_DAILY_STORIES:
@@ -2877,9 +2903,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
 
-            done_specials.append("daily_scores")
-            if scores_ok:
-                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
+            if "daily_scores" not in done_specials:
+                done_specials.append("daily_scores")
             save_posted(data)
             write_step_summary(summary_label, "Günün Maç Sonuçları", f"{len(league_slides)} lig")
             return True
@@ -3869,6 +3894,89 @@ def upload_to_imgbb(image_path: Path) -> str:
     raise RuntimeError("IMGBB_API_KEY tanımlı değil ve ImgBB erişilemiyor.")
 
 
+# --- YAYIN DOĞRULAMA (Meta hata döndü ama gönderi yayınlanmış olabilir) ---
+# 20.12.2026: media_publish 403 / code 4 / 2207051 dönse de gönderi bazen yayınlanıyordu; bot başarısız sanıp özel
+# paylaşımı işaretlemiyor ve sonraki turda yeniden paylaşıyordu (Maç Günü iki kez). Hata anında tek hafif GET ile bakılır.
+VERIFY_WINDOW_SEC = 600
+_PUBLISH_CTX: dict = {"caption": "", "started": 0.0}   # yayın fonksiyonları doldurur
+_PUBLISHED_IDS: set = set()                            # bu turda yayınlandığını bildiğimiz medya id'leri
+_PUBLISH_HALTED = False                                # doğrulamayla yayın bulundu: tur içinde başka yayın yapılmaz
+
+
+def _note_publish_attempt(caption: str = "") -> None:
+    _PUBLISH_CTX["caption"] = caption or ""
+    _PUBLISH_CTX["started"] = time.time()
+
+
+def _norm_caption(t: str) -> str:
+    return re.sub(r"\s+", "", (t or "")).lower()[:60]
+
+
+def _parse_ig_ts(ts: str) -> float:
+    return datetime.strptime(ts.replace("Z", "+0000"), "%Y-%m-%dT%H:%M:%S%z").timestamp()
+
+
+def _verify_publish_after_limit(step: str) -> str:
+    """Rate-limit/403 sonrası gönderi gerçekten yayınlandı mı? Yayınlandıysa medya id'sini, değilse (ya da emin
+    olunamazsa / hata olursa) boş metin döner. Asla istisna fırlatmaz."""
+    try:
+        if DRY_RUN or not IG_USER_ID or not IG_ACCESS_TOKEN:
+            return ""
+        is_story = step.startswith("story")
+        if is_story:
+            url, fields = f"{GRAPH_BASE}/{IG_USER_ID}/stories", "id,timestamp"
+        else:
+            url, fields = f"{GRAPH_BASE}/{IG_USER_ID}/media", "id,caption,timestamp,media_product_type"
+        r = requests.get(url, params={"fields": fields, "limit": 5, "access_token": IG_ACCESS_TOKEN}, timeout=15)
+        if getattr(r, "status_code", 0) != 200:
+            return ""
+        now = time.time()
+        floor = max(now - VERIFY_WINDOW_SEC, float(_PUBLISH_CTX.get("started") or 0) - 60)
+        want = _norm_caption(_PUBLISH_CTX.get("caption", ""))
+        for m in (r.json() or {}).get("data", []):
+            mid = str(m.get("id", ""))
+            if not mid or mid in _PUBLISHED_IDS or not m.get("timestamp"):
+                continue
+            try:
+                ts = _parse_ig_ts(m["timestamp"])
+            except Exception:
+                continue
+            if ts < floor:
+                continue
+            if not is_story:
+                if not want or _norm_caption(m.get("caption", "")) != want:
+                    continue
+            return mid
+    except Exception as exc:
+        print(f"Yayın doğrulama çağrısı yapılamadı ({exc}); eski davranışa dönülüyor.")
+    return ""
+
+
+def _publish_despite_error(step: str, block_kind: str, status: str) -> dict | None:
+    """Rate-limit hatası sonrası gönderi yayındaysa başarılı yayın gibi kaydeder, soğumayı başlatır ve
+    {"id": ...} döner; değilse None."""
+    global _PUBLISH_HALTED
+    if not step.endswith("_publish"):
+        return None
+    mid = _verify_publish_after_limit(step)
+    if not mid:
+        return None
+    print(f"::notice::Meta hata döndü ({status}) ama gönderi yayınlanmış (id={mid}, adım={step}); başarılı sayılıyor, hesap soğumaya alınıyor.")
+    _PUBLISHED_IDS.add(mid)
+    try:
+        account_guard.record_publish("story" if step.startswith("story") else "feed")
+        _cool_h = account_guard.record_block(block_kind or "app", step)
+        send_ops_notification(
+            "Instagram hata verdi ama gönderi yayınlandı",
+            f"Adım: {step} | Gönderi yayında doğrulandı, tekrar paylaşılmayacak. Hesap koruma: {_cool_h:g} saat paylaşım yapılmayacak.",
+            level="warn",
+        )
+    except Exception:
+        pass
+    _PUBLISH_HALTED = True
+    return {"id": mid}
+
+
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
         body = resp.text or ""
@@ -3880,6 +3988,9 @@ def ig_check_response(resp: requests.Response, step: str):
         )
         print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
         if is_rate_limit:
+            _ok_payload = _publish_despite_error(step, block_kind, f"HTTP {resp.status_code}")
+            if _ok_payload is not None:
+                return _ok_payload
             print("::warning::Meta geçici istek/eylem sınırı (rate-limit). Kırmızı hata maili yerine bu tur güvenli şekilde atlanıyor.")
             # Engel sürerken her turda yeniden denemek incelemeyi ağırlaştırır: hesabı soğumaya al
             _cool_h = account_guard.record_block(block_kind or "app", step)
@@ -3917,6 +4028,9 @@ def ig_check_response(resp: requests.Response, step: str):
         print(f"Instagram API Hatası [{step}]: {err}")
         _bk = account_guard.classify_error("", str(err.get("code", "")), str(err.get("error_subcode", "")))
         if _bk:
+            _ok_payload = _publish_despite_error(step, _bk, "yanıt gövdesinde hata")
+            if _ok_payload is not None:
+                return _ok_payload
             print("::warning::Meta geçici rate-limit tespit edildi; bu tur güvenli şekilde atlanıyor.")
             _cool_h = account_guard.record_block(_bk, step)
             try:
@@ -3939,6 +4053,7 @@ def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "fe
     resp = _post_media_publish_raw(creation_id, max_attempts)
     try:
         if resp is not None and resp.status_code < 400 and resp.json().get("id"):
+            _PUBLISHED_IDS.add(str(resp.json().get("id")))
             account_guard.record_publish(kind)
     except Exception:
         pass
@@ -3963,14 +4078,16 @@ def _post_media_publish_raw(creation_id: str, max_attempts: int):
     return resp
 
 
-# Konteyner durum sorgusu bekleme aralıkları (sn). Toplam 120 sn (eski: 24 x 5 sn) ama en çok 11 sorgu (eski: 24).
-# Görsel genelde ilk 3-8 sn'de hazır olur; video Reels için aralık 15 sn'e çıkar.
-CONTAINER_POLL_SCHEDULE = (3, 5, 8, 12, 15, 15, 15, 15, 15, 15, 2)
+# Konteyner durum sorgusu bekleme aralıkları (sn). Her sorgu Meta uygulama istek limitinden yer; bu yüzden
+# aralıklar geniş ve sorgu sayısı az: görsel en çok 7 sorgu / 110 sn (eski: 11 sorgu / 120 sn),
+# video (Reels) en çok 6 sorgu / 150 sn. Görsel genelde ilk 5 sn'de hazır olur.
+CONTAINER_POLL_SCHEDULE = (5, 10, 15, 20, 20, 20, 20)
+CONTAINER_POLL_SCHEDULE_VIDEO = (15, 20, 25, 30, 30, 30)
 
 
-def wait_for_container(creation_id: str):
+def wait_for_container(creation_id: str, video: bool = False):
     url = f"{GRAPH_BASE}/{creation_id}"
-    for _wait in CONTAINER_POLL_SCHEDULE:
+    for _wait in (CONTAINER_POLL_SCHEDULE_VIDEO if video else CONTAINER_POLL_SCHEDULE):
         time.sleep(_wait)
         r = requests.get(url, params={"fields": "status_code", "access_token": IG_ACCESS_TOKEN}, timeout=20)
         data = ig_check_response(r, "status_check")
@@ -4197,15 +4314,21 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
                 f"Bugün saat {ev['tr_time']} TSİ'de başlayacak karşılaşmada skor tahmininizi yorumlarda paylaşın.\n\n"
                 f"@mansetotesispor\n#maçgünü #süperlig #futbol #ManşetÖtesiSpor"
             )
-            publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+            _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+            if _p_ok:
+                # Post çıktığı an kaydet: Story adımı Meta hatasıyla (sys.exit) biterse aynı maç tekrar paylaşılmasın
+                data.setdefault("posted_matchdays", []).append(md_key)
+                data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
+                save_posted(data)
             build_matchday_poster_image(
                 home_tr, away_tr, lg_label, ev['tr_time'], ev.get('venue', ''),
                 date_str, STORY_IMAGE, ev.get('home_logo', ''), ev.get('away_logo', ''), is_story=True
             )
-            publish_story(upload_to_imgbb(STORY_IMAGE))
-            data.setdefault("posted_matchdays", []).append(md_key)
-            data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
-            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            if md_key not in data.get("posted_matchdays", []):
+                data.setdefault("posted_matchdays", []).append(md_key)
+            if _s_ok:
+                data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("EDİTÖR MAÇ GÜNÜ", headline, f"{lg_label} • {ev['tr_time']} TSİ (Post + Story)")
             return True
@@ -4268,6 +4391,10 @@ def publish_feed_post(image_url: str, caption: str):
             caption = _board["caption"]
     except Exception as _be:
         print(f"Yönetim Kurulu (Post) yedek geçiş: {_be}")
+    if _PUBLISH_HALTED:
+        print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Post).")
+        return False
+    _note_publish_attempt(caption)
     c_resp = requests.post(
         f"{GRAPH_BASE}/{IG_USER_ID}/media",
         data={"image_url": image_url, "caption": caption, "access_token": IG_ACCESS_TOKEN},
@@ -4290,7 +4417,7 @@ def publish_feed_post(image_url: str, caption: str):
             image_path=POST_IMAGE if POST_IMAGE.exists() else "",
             title=(caption or "").splitlines()[0][:120], caption=caption,
             bot_label="Manşet Ötesi Spor",
-            hide_spam_fn=hide_spam_comments_via_api,
+            hide_spam_fn=None,  # yeni yayınlanan gönderide yorum yoktur: boşuna Graph çağrısı yapma
             first_comment_fn=post_first_summary_comment,
             notify_fn=send_ops_notification,
             skip_graph=not account_guard.nonessential_api_allowed(),
@@ -4324,6 +4451,10 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
             caption = _cboard["caption"]
     except Exception as _cbe:
         print(f"Yönetim Kurulu (Carousel) yedek geçiş: {_cbe}")
+    if _PUBLISH_HALTED:
+        print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
+        return ""
+    _note_publish_attempt(sanitize_and_validate_caption(caption))
     child_ids = []
     for url in image_urls[:10]:
         c_resp = requests.post(
@@ -4392,6 +4523,10 @@ def publish_story(image_url: str):
             return False
     except Exception as _sbe:
         print(f"Yönetim Kurulu (Story) yedek geçiş: {_sbe}")
+    if _PUBLISH_HALTED:
+        print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Story).")
+        return False
+    _note_publish_attempt("")
     target_url = image_url
     if not _ensure_public_image_ok(target_url, wait_sec=3) and STORY_IMAGE.exists() and GITHUB_REPOSITORY:
         print("ImgBB URL dogrulamasi basarisiz, GitHub Raw URL deneniyor...")
@@ -4433,6 +4568,10 @@ def publish_story(image_url: str):
 
 
 def publish_reel(video_url: str, caption: str):
+    if _PUBLISH_HALTED:
+        print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
+        return False
+    _note_publish_attempt(caption)
     c_resp = requests.post(
         f"{GRAPH_BASE}/{IG_USER_ID}/media",
         data={
@@ -4446,7 +4585,7 @@ def publish_reel(video_url: str, caption: str):
         timeout=30,
     )
     creation_id = ig_check_response(c_resp, "reel_create")["id"]
-    wait_for_container(creation_id)
+    wait_for_container(creation_id, video=True)
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
@@ -4542,9 +4681,16 @@ def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
             write_step_summary("HESAP KORUMA - ATLANDI", cool)
             return False, 0
         return True, 0
-    quota = account_guard.fetch_meta_quota(GRAPH_BASE, IG_USER_ID, IG_ACCESS_TOKEN, requests)
+    # Kota sorgusu saatte en çok bir kez (önbellek posted.json > account_guard > quota_cache)
+    quota = account_guard.cached_quota()
     if quota:
-        print(f"Meta yayın kotası (son 24 saat): {quota[0]}/{quota[1]}")
+        print(f"Meta yayın kotası (önbellek, son 24 saat): {quota[0]}/{quota[1]}")
+    else:
+        quota = account_guard.fetch_meta_quota(GRAPH_BASE, IG_USER_ID, IG_ACCESS_TOKEN, requests)
+        if quota:
+            print(f"Meta yayın kotası (son 24 saat): {quota[0]}/{quota[1]}")
+            account_guard.store_quota(quota[0], quota[1])
+    if quota:
         account_guard.note_quota(quota[0], quota[1])
     ok, wait, why = account_guard.check_turn(mode, now_tr, quota)
     if ok and wait > GUARD_MAX_WAIT_SEC:
