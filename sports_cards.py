@@ -453,3 +453,112 @@ def build_league_results_cards(league: str, matches: list[dict], date_str: str, 
         img.save(p, format="JPEG", quality=93)
         paths.append(p)
     return paths
+
+
+def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, subtitle: str,
+                           story: bool = False, max_games: int = 8,
+                           highlight_terms: tuple = ("houston", "rockets")) -> Path:
+    """Gece NBA fikstürü: deplasman @ ev sahibi, TSİ saat, yayıncı şeridi.
+    games: [{tr_time, away, away_abbr, away_full, away_color, home, home_abbr, home_full, home_color}]
+    Satır yüksekliği maç sayısına göre büyür; az maçta kart boş kalmaz, blok dikeyde ortalanır.
+    highlight_terms geçen maç (Alperen Şengün'ün takımı) altın çerçeveyle vurgulanır."""
+    Hh = 1920 if story else H
+    img = Image.new("RGB", (W, Hh), BG_TOP)
+    d = ImageDraw.Draw(img)
+    for y in range(Hh):
+        t = y / Hh
+        d.line([(0, y), (W, y)], fill=tuple(int(BG_TOP[i] * (1 - t) + BG_BOTTOM[i] * t) for i in range(3)))
+    accent = NBA_BLUE
+    d.rectangle([(0, 0), (W, 10)], fill=accent)
+
+    hy = 200 if story else 52
+    fb = _font(28, True)
+    badge = "NBA GECE FİKSTÜRÜ"
+    bw = int(d.textlength(badge, font=fb)) + 64
+    d.rounded_rectangle([(64, hy), (64 + bw, hy + 56)], radius=28, fill=accent)
+    d.text((64 + bw // 2, hy + 28), badge, font=fb, fill=WHITE, anchor="mm")
+    d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
+    t_txt, t_font = _fit(d, "BU GECE PARKEDE KİMLER VAR?", 50, W - 128)
+    d.text((64, hy + 88), t_txt, font=t_font, fill=WHITE)
+    d.text((64, hy + 156), subtitle, font=_font(28, True), fill=(96, 165, 250))
+    d.line([(64, hy + 208), (W - 64, hy + 208)], fill=LINE, width=2)
+    d.line([(64, hy + 208), (200, hy + 208)], fill=accent, width=4)
+
+    shown = list(games[:max_games])
+    extra = max(0, len(games) - len(shown))
+    footer_top = Hh - (300 if story else 112)
+    strip_h = 70
+    area_top = hy + 236
+    area_bot = footer_top - strip_h - 28
+    n = max(1, len(shown))
+    gap = 16
+    row_h = int(min(420 if story else 360, max(80, (area_bot - area_top - 40 - gap * (n - 1)) / n)))
+    block_h = 40 + n * row_h + gap * (n - 1)
+    y0 = area_top + max(0, (area_bot - area_top - block_h) // 2)
+
+    d.text((64, y0), "DEPLASMAN", font=_font(20, True), fill=DIM)
+    d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
+    y = y0 + 40
+    k = row_h / 120.0  # yazı ölçeği
+    for i, g in enumerate(shown):
+        top = y + i * (row_h + gap)
+        hl = any(term in f"{g.get('home_full', '')} {g.get('away_full', '')} {g.get('home', '')} {g.get('away', '')}".lower()
+                 for term in highlight_terms)
+        d.rounded_rectangle([(64, top), (W - 64, top + row_h)], radius=18,
+                            fill=(30, 27, 20) if hl else (CARD if i % 2 == 0 else CARD_ALT),
+                            outline=GOLD if hl else None, width=3 if hl else 1)
+        ac, hc = _hex_to_rgb(g.get("away_color", "")), _hex_to_rgb(g.get("home_color", ""))
+        d.rounded_rectangle([(64, top), (76, top + row_h)], radius=6, fill=ac)
+        d.rounded_rectangle([(W - 76, top), (W - 64, top + row_h)], radius=6, fill=hc)
+        cy = top + row_h // 2
+        ab_sz = int(min(96, max(30, 38 * k)))
+        nm_sz = int(min(38, max(20, 21 * k)))
+        two_line = row_h >= 110
+        a_abbr = (g.get("away_abbr") or g.get("away", ""))[:4].upper()
+        h_abbr = (g.get("home_abbr") or g.get("home", ""))[:4].upper()
+        lab_f = _font(min(24, max(16, nm_sz - 6)), True)
+        lab = "★ ALPEREN ŞENGÜN"
+        name_w = 300 if not hl else int(W // 2 - 100 - d.textlength(lab, font=lab_f) / 2 - 18)
+        if two_line:
+            d.text((100, cy - int(row_h * 0.14)), a_abbr, font=_font(ab_sz, True), fill=WHITE, anchor="lm")
+            an, af = _fit(d, g.get("away_full") or g.get("away", ""), nm_sz, name_w, bold=False)
+            d.text((100, cy + int(row_h * 0.22)), an, font=af, fill=MUTED, anchor="lm")
+            d.text((W - 100, cy - int(row_h * 0.14)), h_abbr, font=_font(ab_sz, True), fill=WHITE, anchor="rm")
+            hn, hf = _fit(d, g.get("home_full") or g.get("home", ""), nm_sz, name_w, bold=False)
+            d.text((W - 100, cy + int(row_h * 0.22)), hn, font=hf, fill=MUTED, anchor="rm")
+        else:
+            an, af = _fit(d, g.get("away") or a_abbr, 32, 300)
+            d.text((100, cy), an, font=af, fill=WHITE, anchor="lm")
+            hn, hf = _fit(d, g.get("home") or h_abbr, 32, 300)
+            d.text((W - 100, cy), hn, font=hf, fill=WHITE, anchor="rm")
+        # Orta: TSİ saat hapı ve @
+        tf = _font(int(min(60, max(26, 30 * k))), True)
+        tt = str(g.get("tr_time", "")) or "--:--"
+        tw = int(d.textlength(tt, font=tf)) + 40
+        th = int(tf.size * 1.5)
+        ty = cy - (th // 2 if not two_line else int(row_h * 0.16) + th // 2)
+        d.rounded_rectangle([(W // 2 - tw // 2, ty), (W // 2 + tw // 2, ty + th)], radius=th // 2, fill=accent)
+        d.text((W // 2, ty + th // 2), tt, font=tf, fill=WHITE, anchor="mm")
+        if two_line and hl:
+            # Vurgulu maçta "@" yerine Türk oyuncu etiketi
+            d.text((W // 2, cy + int(row_h * 0.22)), lab, font=lab_f, fill=GOLD, anchor="mm")
+        elif two_line:
+            d.text((W // 2, cy + int(row_h * 0.22)), "@", font=_font(nm_sz + 4, True), fill=DIM, anchor="mm")
+
+    # Yayıncı şeridi (2026-27: NBA = S Sport)
+    sy = footer_top - strip_h - 8
+    d.rounded_rectangle([(64, sy), (W - 64, sy + strip_h)], radius=20, fill=CARD_ALT)
+    info = "Yayın: S Sport  •  Tüm saatler TSİ"
+    if extra:
+        info += f"  •  +{extra} maç daha"
+    d.text((W // 2, sy + strip_h // 2), info, font=_font(26, True), fill=MUTED, anchor="mm")
+
+    # Altlık
+    fy = Hh - (300 if story else 112)
+    d.line([(64, fy), (W - 64, fy)], fill=LINE, width=2)
+    d.rounded_rectangle([(64, fy + 26), (114, fy + 76)], radius=10, fill=accent)
+    d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=WHITE, anchor="mm")
+    d.text((130, fy + 51), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
+    d.text((W - 64, fy + 51), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
+    img.save(out_path, format="JPEG", quality=93)
+    return out_path
