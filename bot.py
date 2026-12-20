@@ -592,7 +592,7 @@ def build_dynamic_hashtags(category: str, title: str, is_breaking: bool = False)
     for base_tag in CATEGORY_HASHTAGS.get(category, ["#spor", "#futbol"]):
         if base_tag not in tags:
             tags.append(base_tag)
-    return " ".join(tags[:7])
+    return " ".join(tags[:5])
 
 
 
@@ -1037,8 +1037,8 @@ def build_caption(article: dict, is_breaking: bool = False, reel: bool = False) 
     tone = detect_article_tone(article)
     question = build_contextual_cta(article, tone)
     hashtags = build_dynamic_hashtags(article["category"], article["title"], is_breaking=is_breaking)
-    # Hashtagleri en fazla 7 alakalı etiketle sınırla
-    tags_list = [t for t in hashtags.split() if t.startswith("#")][:7]
+    # Hashtagleri en fazla 5 alakalı etiketle sınırla (account_guard.HASHTAG_MAX)
+    tags_list = [t for t in hashtags.split() if t.startswith("#")][:5]
     hashtags_clean = " ".join(tags_list)
     body_summary = fit_clean_summary(article["summary"], max_chars=1100, wrap_width=120, max_lines=20, prefer_facts=True)
     parts = [f"[{prefix}] {article['title']}"]
@@ -4052,6 +4052,41 @@ def _note_publish_attempt(caption: str = "") -> None:
     _PUBLISH_CTX["started"] = time.time()
 
 
+def _all_cta_pool() -> list[str]:
+    """Açıklamalarda kullanılan sabit CTA/takip satırları (art arda aynı CTA çıkmasın diye döndürülür)."""
+    from original_content import FOLLOW_CTAS
+    return list(dict.fromkeys(list(SHARE_CTAS) + list(REEL_FOLLOW_LINES) + list(FOLLOW_CTAS.get("sport", ()))))
+
+
+def _guard_caption(caption: str, label: str) -> str | None:
+    """Yayın öncesi otomasyon sinyali azaltma: hashtag <=5 ve karışık, CTA döngüsü, 24 saatte aynı gövde yok.
+    None = bu açıklama zaten yakın zamanda paylaşıldı (yayın yapılmaz)."""
+    if DRY_RUN:
+        return caption
+    try:
+        c = account_guard.limit_hashtags(caption)
+        c = account_guard.rotate_cta(c, _all_cta_pool())
+        if account_guard.caption_is_repeat(c):
+            print(f"::warning::{label}: aynı açıklama son 24 saatte paylaşıldı; tekrar paylaşılmıyor.")
+            return None
+        return c
+    except Exception as e:
+        print(f"Açıklama koruması atlandı ({e})")
+        return caption
+
+
+def _pre_publish_gate(label: str) -> bool:
+    """Her yayından önce (konteyner oluşturmadan): ısınmada tur başına tek yayın; aynı turdaki ikinci yayından önce
+    75-150 sn bekleme (Story konteyneri beklemeden SONRA oluşturulur). False = yayın yapma."""
+    if DRY_RUN:
+        return True
+    if account_guard.warmup_blocks_publish():
+        print(f"::warning::Hesap koruma (ısınma): soğuma sonrası {account_guard.WARMUP_HOURS} saat tur başına tek yayın; {label} sonraki tura kalır.")
+        return False
+    account_guard.pace_before_publish()
+    return True
+
+
 def _norm_caption(t: str) -> str:
     return re.sub(r"\s+", "", (t or "")).lower()[:60]
 
@@ -4549,6 +4584,9 @@ def publish_feed_post(image_url: str, caption: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Post).")
         return False
+    caption = _guard_caption(caption, "Post")
+    if caption is None or not _pre_publish_gate("Post"):
+        return False
     _note_publish_attempt(caption)
     c_resp = requests.post(
         f"{GRAPH_BASE}/{IG_USER_ID}/media",
@@ -4566,6 +4604,7 @@ def publish_feed_post(image_url: str, caption: str):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "post_publish").get("id", "")
     print("Spor gönderisi başarıyla yayınlandı.")
+    account_guard.note_caption(caption)
     try:
         _pp = run_post_publish_team(
             media_id=pub_id, access_token=IG_ACCESS_TOKEN,
@@ -4573,7 +4612,7 @@ def publish_feed_post(image_url: str, caption: str):
             title=(caption or "").splitlines()[0][:120], caption=caption,
             bot_label="Manşet Ötesi Spor",
             hide_spam_fn=None,  # yeni yayınlanan gönderide yorum yoktur: boşuna Graph çağrısı yapma
-            first_comment_fn=post_first_summary_comment,
+            first_comment_fn=post_first_summary_comment if account_guard.first_comment_enabled() else None,  # varsayılan kapalı (ENABLE_FIRST_COMMENT=1)
             notify_fn=send_ops_notification,
             skip_graph=not account_guard.nonessential_api_allowed(),
         )
@@ -4609,7 +4648,10 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
         return ""
-    _note_publish_attempt(sanitize_and_validate_caption(caption))
+    caption = _guard_caption(sanitize_and_validate_caption(caption), "Carousel")
+    if caption is None or not _pre_publish_gate("Carousel"):
+        return ""
+    _note_publish_attempt(caption)
     child_ids = []
     for url in image_urls[:10]:
         c_resp = requests.post(
@@ -4658,6 +4700,7 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     p_pub = _post_media_publish(parent_id)
     pub_id = ig_check_response(p_pub, "carousel_publish").get("id", "")
     print(f"Carousel ({len(child_ids)} slayt) başarıyla yayınlandı.")
+    account_guard.note_caption(caption)
     editor_audit_published_post(pub_id, "CAROUSEL_ALBUM", caption)
     return pub_id
 
@@ -4680,6 +4723,8 @@ def publish_story(image_url: str):
         print(f"Yönetim Kurulu (Story) yedek geçiş: {_sbe}")
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Story).")
+        return False
+    if not _pre_publish_gate("Story"):
         return False
     _note_publish_attempt("")
     target_url = image_url
@@ -4726,6 +4771,9 @@ def publish_reel(video_url: str, caption: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
         return False
+    caption = _guard_caption(caption, "Reels")
+    if caption is None or not _pre_publish_gate("Reels"):
+        return False
     _note_publish_attempt(caption)
     c_resp = requests.post(
         f"{GRAPH_BASE}/{IG_USER_ID}/media",
@@ -4744,6 +4792,7 @@ def publish_reel(video_url: str, caption: str):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
+    account_guard.note_caption(caption)
     editor_audit_published_post(pub_id, "REELS", caption)
     return True
 
@@ -4830,7 +4879,7 @@ def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
     if SKIP_JITTER:  # elle çalıştırma / deneme modu: kullanıcı bilerek tetikledi
         # Tempo ve gece kuralları elle çalıştırmaya uygulanmaz, ama Meta engeli sonrası soğuma uygulanır:
         # engel sürerken yapılan her yeni deneme engeli uzatıyor (20.12.2026'da 3 saatlik soğuma 12 saate çıktı).
-        cool = "" if DRY_RUN else account_guard.cooldown_message()
+        cool = "" if DRY_RUN else (account_guard.cooldown_message() or account_guard.warmup_gate_message())
         if cool:
             print(f"::warning::Hesap koruma (elle çalıştırma): tur atlanıyor. {cool}")
             write_step_summary("HESAP KORUMA - ATLANDI", cool)

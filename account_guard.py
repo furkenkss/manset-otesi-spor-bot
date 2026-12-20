@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 import re
 import time
@@ -33,7 +34,20 @@ DAILY_SOFT_CAP = 60            # kendi sayacımız: 24 saatte en çok API yayın
 META_QUOTA_STOP_RATIO = 0.85   # Meta kotasının %85'i dolduysa tur atlanır
 QUIET_START = (2, 30)          # TSİ gece sessiz saatleri başlangıcı
 QUIET_END = (7, 0)             # TSİ gece sessiz saatleri bitişi
-SAME_RUN_GAP_SEC = (20, 45)    # aynı turda iki yayın arası (Post + Story ayna) rastgele bekleme
+SAME_RUN_GAP_SEC = (75, 150)   # aynı turda iki media_publish arası rastgele bekleme (Post+Story, carousel+Story vb.)
+# --- Otomasyon sinyali azaltma (hesap yayın kısıtı 2207051 sonrası, tempoyu kısmadan) ---
+WARMUP_HOURS = 3               # hesap engeli/yayın kısıtı soğuması bittikten sonraki ısınma süresi (saat)
+WARMUP_MIN_GAP_MIN = 25        # ısınmada iki yayın arası en az dakika (tur başında; yoksa ertele/atla)
+WARMUP_FIRST_DELAY_MIN = 15    # soğuma bittikten en az bu kadar dakika sonra ilk yayın (bitiş dakikasında yayın yok)
+WARMUP_MAX_PER_RUN = 1         # ısınmada tur başına en çok yayın (eşli Story sonraki Story turuna kalır)
+COMMENT_CLEANUP_MIN_INTERVAL_H = 6    # spam yorum temizliği en sık 6 saatte bir
+COMMENT_CLEANUP_MIN_AFTER_PUBLISH_MIN = 30  # son yayından sonra en az 30 dk geçmeden yorum temizliği yok
+HASHTAG_MAX = 5                # açıklamada en çok hashtag (sabit uzun set spam sinyali)
+HASHTAG_ANCHOR = 2             # etiket kısaltılırken baştaki (konuya özgü) etiketler korunur
+CTA_RECENT_KEEP = 6            # son kullanılan CTA satırları (posted.json'da)
+CTA_AVOID_LAST = 3             # son bu kadar CTA tekrar seçilmez (art arda aynı CTA yok)
+CAPTION_REPEAT_HOURS = 24      # aynı açıklama gövdesi bu süre içinde ikinci kez paylaşılmaz
+FIRST_COMMENT_ENV = "ENABLE_FIRST_COMMENT"  # "1" ise yayın sonrası otomatik ilk yorum açılır (varsayılan KAPALI)
 APP_LIMIT_COOLDOWN_H = 1       # uygulama düzeyi istek limiti (code 4/17/32/613)
 BLOCK_COOLDOWN_STEPS_H = (3, 12, 24)  # hesap düzeyi eylem engeli; 24 saatte tekrarlarsa uzar
 # code 4 + 2207051 ("Application request limit reached"): Instagram hesap yayın kısıtı (spam koruması). Hesaba
@@ -50,6 +64,7 @@ _SUBCODE_RE = re.compile(r'"error_subcode"\s*:\s*(\d+)')
 
 _bound: dict = {"data": None, "path": None}
 _last_publish_mono: float = 0.0
+_run_publishes: int = 0   # bu süreçte (turda) başarılı media_publish sayısı
 
 
 def bind(data: dict, posted_path) -> None:
@@ -132,9 +147,10 @@ def in_quiet_hours(now_tr: datetime) -> bool:
 
 def record_publish(kind: str = "feed", now: float | None = None) -> None:
     """Başarılı her media_publish sonrası çağrılır (kind: feed | story)."""
-    global _last_publish_mono
+    global _last_publish_mono, _run_publishes
     now = time.time() if now is None else now
     _last_publish_mono = time.monotonic()
+    _run_publishes += 1
     st = _state()
     st["log"].append([round(now, 1), "story" if kind == "story" else "feed"])
     _prune(st, now)
@@ -152,6 +168,152 @@ def pace_before_publish(sleep_fn=None) -> None:
         if wait > 0:
             print(f"Hesap koruma: aynı turdaki iki yayın arasında {wait} sn bekleniyor.")
             (sleep_fn or time.sleep)(wait)
+
+
+def warmup_until(now: float | None = None) -> float:
+    """Hesap engeli / yayın kısıtı soğuması son WARMUP_HOURS saat içinde bittiyse ısınma bitiş zamanı, yoksa 0.
+    Soğuma sürerken 0 döner (zaten yayın yok). Saf uygulama limiti soğuması ısınma sayılmaz."""
+    now = time.time() if now is None else now
+    st = _state()
+    until = float(st.get("cooldown_until", 0) or 0)
+    if until <= 0 or until > now:
+        return 0.0
+    warm = st.get("cooldown_warmup")
+    if warm is None:  # eski kayıt: nedene bak
+        warm = "(hesap" in str(st.get("cooldown_reason", ""))
+    if not warm or now - until >= WARMUP_HOURS * 3600:
+        return 0.0
+    return until + WARMUP_HOURS * 3600
+
+
+def warmup_blocks_publish(now: float | None = None) -> bool:
+    """Isınmada bu turda zaten WARMUP_MAX_PER_RUN yayın yapıldıysa True (eşli Story/ikinci yayın atlanır)."""
+    return bool(warmup_until(now)) and _run_publishes >= WARMUP_MAX_PER_RUN
+
+
+def warmup_gate_message(now: float | None = None) -> str:
+    """Elle çalıştırma için: soğuma bitiş dakikasında yayın yapılmaz. Boş metin = serbest."""
+    now = time.time() if now is None else now
+    if warmup_until(now):
+        until = float(_state().get("cooldown_until", 0) or 0)
+        if now < until + WARMUP_FIRST_DELAY_MIN * 60:
+            return f"Soğuma {_fmt_tr(until)} TSİ'de bitti; ilk yayın en az {WARMUP_FIRST_DELAY_MIN} dk sonra"
+    return ""
+
+
+def first_comment_enabled() -> bool:
+    """Yayın sonrası otomatik ilk yorum (kendi gönderimize hemen yorum) güçlü bir spam sinyali: varsayılan KAPALI."""
+    return os.environ.get(FIRST_COMMENT_ENV, "0").strip() == "1"
+
+
+def _last_publish_ts() -> float:
+    log = _state().get("log") or []
+    return max((float(e[0]) for e in log), default=0.0)
+
+
+def comment_cleanup_allowed(now: float | None = None) -> bool:
+    """Spam yorum gizleme (Graph yazma çağrısı): en sık 6 saatte bir ve son yayından en az 30 dk sonra."""
+    now = time.time() if now is None else now
+    st = _state()
+    if now - float(st.get("last_comment_cleanup", 0) or 0) < COMMENT_CLEANUP_MIN_INTERVAL_H * 3600:
+        return False
+    if now - _last_publish_ts() < COMMENT_CLEANUP_MIN_AFTER_PUBLISH_MIN * 60:
+        return False
+    return True
+
+
+def note_comment_cleanup(now: float | None = None) -> None:
+    _state()["last_comment_cleanup"] = round(time.time() if now is None else now, 1)
+    _persist()
+
+
+_HASHTAG_RE = re.compile(r"#[\wçğıöşüÇĞİÖŞÜ]+")
+
+
+def limit_hashtags(caption: str, max_tags: int | None = None, rng=None) -> str:
+    """Yalnızca hashtag'lerden oluşan satırları en çok max_tags etikete indirir ve karıştırır.
+    Baştaki HASHTAG_ANCHOR etiket (konuya özgü) korunur, kalanlar rastgele örneklenir/sıralanır; böylece
+    her gönderide birebir aynı etiket dizisi çıkmaz. Önceki gönderiyle aynı küme çıkarsa bir etiket atılır."""
+    rng = rng or random
+    max_tags = max_tags or HASHTAG_MAX
+    lines = (caption or "").split("\n")
+    idx = [i for i, ln in enumerate(lines) if ln.strip() and not _HASHTAG_RE.sub("", ln).strip()]
+    if not idx:
+        return caption
+    tags: list[str] = []
+    seen = set()
+    for i in idx:
+        for t in _HASHTAG_RE.findall(lines[i]):
+            if t.lower() not in seen:
+                seen.add(t.lower())
+                tags.append(t)
+    anchor, rest = tags[:HASHTAG_ANCHOR], tags[HASHTAG_ANCHOR:]
+    rng.shuffle(rest)
+    room = max_tags - len(anchor)
+    chosen = anchor + rest[:max(room, 0)]
+    st = _state()
+    key = hashlib.sha1(" ".join(sorted(t.lower() for t in chosen)).encode()).hexdigest()[:10]
+    if st.get("last_tagset") == key and len(chosen) > HASHTAG_ANCHOR + 1:
+        chosen.pop()  # üst üste aynı küme: bir etiket eksilt
+        key = hashlib.sha1(" ".join(sorted(t.lower() for t in chosen)).encode()).hexdigest()[:10]
+    st["last_tagset"] = key
+    first = idx[0]
+    out = []
+    for i, ln in enumerate(lines):
+        if i == first:
+            out.append(" ".join(chosen))
+        elif i in idx:
+            continue
+        else:
+            out.append(ln)
+    return "\n".join(out)
+
+
+def rotate_cta(caption: str, pool: list[str], rng=None) -> str:
+    """Açıklamadaki bilinen CTA satırı (pool'dan biri) son CTA_AVOID_LAST kullanılanlardan biriyse havuzdan
+    farklı birine çevirir; kullanılan CTA'yı posted.json'a (CTA_RECENT_KEEP) yazar. Aynı CTA art arda iki kez çıkmaz."""
+    rng = rng or random
+    st = _state()
+    recent = list(st.get("recent_ctas") or [])
+    lines = (caption or "").split("\n")
+    pool_set = {p.strip() for p in pool}
+    hit = [i for i, ln in enumerate(lines) if ln.strip() in pool_set]
+    if not hit:
+        return caption
+    i = hit[0]
+    cur = lines[i].strip()
+    if cur in recent[-CTA_AVOID_LAST:]:
+        alts = [p for p in pool if p.strip() not in recent[-CTA_AVOID_LAST:] and p.strip() != cur]
+        if not alts:
+            alts = [p for p in pool if p.strip() != recent[-1]] if recent else []
+        if alts:
+            cur = rng.choice(alts).strip()
+            lines[i] = cur
+    recent.append(cur)
+    st["recent_ctas"] = recent[-CTA_RECENT_KEEP:]
+    return "\n".join(lines)
+
+
+def _body_key(caption: str) -> str:
+    return hashlib.sha1(re.sub(r"\W+", "", (caption or "").lower()).encode()).hexdigest()[:16]
+
+
+def caption_is_repeat(caption: str, now: float | None = None) -> bool:
+    """Aynı açıklama gövdesi (hashtag/boşluk farkı yok sayılır) son CAPTION_REPEAT_HOURS içinde paylaşıldıysa True."""
+    now = time.time() if now is None else now
+    body = _HASHTAG_RE.sub("", caption or "")
+    key = _body_key(body)
+    return any(k == key and now - float(t) < CAPTION_REPEAT_HOURS * 3600 for t, k in _state().get("recent_captions", []))
+
+
+def note_caption(caption: str, now: float | None = None) -> None:
+    """Yayın başarılı olunca çağrılır: gövde özetini (24 saat) saklar."""
+    now = time.time() if now is None else now
+    st = _state()
+    rc = [[t, k] for t, k in st.get("recent_captions", []) if now - float(t) < CAPTION_REPEAT_HOURS * 3600]
+    rc.append([round(now, 1), _body_key(_HASHTAG_RE.sub("", caption or ""))])
+    st["recent_captions"] = rc[-40:]
+    _persist()
 
 
 def classify_error(body: str, code: str = "", subcode: str = "") -> str:
@@ -187,6 +349,7 @@ def record_block(kind: str, step: str = "", now: float | None = None) -> float:
     until = now + hours * 3600
     if until > float(st.get("cooldown_until", 0) or 0):
         st["cooldown_until"] = round(until, 1)
+        st["cooldown_warmup"] = kind in ("account", "app_block")  # saf istek limitinde ısınma yok
         st["cooldown_reason"] = f"{step} ({ {'account': 'hesap engeli', 'app_block': 'hesap yayın kısıtı'}.get(kind, 'istek limiti') })"
         st.pop("cooldown_notified", None)
     _persist()
@@ -250,6 +413,12 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
     if until > now:
         return False, 0, f"Hesap soğumada ({st.get('cooldown_reason', 'Meta engeli')}); {_fmt_tr(until)} TSİ'ye kadar paylaşım yok"
 
+    # Soğuma yeni bittiyse (ısınma): bitiş dakikasında yayın yok, ilk yayın en az WARMUP_FIRST_DELAY_MIN dk sonra
+    warm_until = warmup_until(now)
+    if warm_until and now < until + WARMUP_FIRST_DELAY_MIN * 60:
+        return False, 0, (f"Soğuma yeni bitti ({_fmt_tr(until)} TSİ); ilk yayın en az {WARMUP_FIRST_DELAY_MIN} dk sonra, "
+                          "bitiş dakikasında paylaşım yapılmıyor")
+
     # Engel bittikten sonraki gece (23:00-07:00) paylaşım yapılmaz: hesap sabahki normal akışla geri döner
     if (now_tr.hour >= 23 or now_tr.hour < 7) and cooldown_ended_within(8, now):
         return False, 0, "Meta soğuması yeni bitti; gece paylaşımı yapılmıyor, hesap sabah turlarıyla dönecek"
@@ -280,6 +449,9 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
             waits.append(feed_hour[-1] + MIN_FEED_GAP_MIN * 60 - now)
         if len(feed_hour) >= MAX_FEED_PER_HOUR:
             waits.append(feed_hour[-MAX_FEED_PER_HOUR] + 3600 - now)
+    if warm_until and st["log"]:
+        # Isınma: son yayından en az WARMUP_MIN_GAP_MIN dk (ertelenir; GUARD_MAX_WAIT_SEC aşılırsa tur atlanır)
+        waits.append(max(float(e[0]) for e in st["log"]) + WARMUP_MIN_GAP_MIN * 60 - now)
     wait = max(waits)
     if wait <= 0:
         return True, 0, ""
