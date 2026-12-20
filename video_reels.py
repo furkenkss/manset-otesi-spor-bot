@@ -4,7 +4,7 @@ Ne yapar:
 - Stok video: Pexels, Pixabay ve Coverr API'lerinden (ücretsiz anahtar: PEXELS_API_KEY, PIXABAY_API_KEY, COVERR_API_KEY), açık lisanslı
   arşivlerden (Wikimedia Commons yalnızca CC0 / kamu malı / CC BY, NASA) konuya uygun kısa klipler indirir,
   2-3 klibi hızlı geçişlerle birleştirip haber yazısını üstüne basar. Görüntü temsilidir, videoda
-  sağ altta küçük "Temsili görüntü" notu bulunur (kaynak adı açıklamada).
+  görsele not yazılmaz (atfı şart olan kaynak açıklamada).
 - Liste videosu: "Günün 5 manşeti" gibi hızlı geçişli geri sayım; her madde ayrı klip üstünde.
 - Müzik: önce repodaki `music/manifest.json` kütüphanesi (Pixabay Music gibi telifsiz parçalar), sonra
   Freesound CC0 (FREESOUND_API_KEY varsa), en son botun kendi ürettiği sentez müzik.
@@ -621,18 +621,10 @@ def _shade_layer() -> Image.Image:
     return img
 
 
-def build_badge_png(out_png: Path, providers: list[str] | None = None, y_bottom: int = 850, **_ignored) -> Path:
-    """Görüntü alanının sağ altına küçük, sade "Temsili görüntü" notu. Kaynak adı görsele yazılmaz:
-    Pexels/Pixabay/Coverr/Unsplash lisansları görselde atıf istemez; atıf açıklamada (credit_line)."""
-    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    f = _font(19, True)
-    t = "Temsili görüntü"
-    tw = int(d.textlength(t, font=f))
-    x1, y1 = W - 36, y_bottom
-    d.rounded_rectangle([(x1 - tw - 20, y1 - 30), (x1, y1)], radius=8, fill=(7, 11, 22, 120))
-    d.text((x1 - 10, y1 - 15), t, font=f, fill=(255, 255, 255, 200), anchor="rm")
-    img.save(out_png)
+def build_badge_png(out_png: Path, providers: list[str] | None = None, **_ignored) -> Path:
+    """Boş (şeffaf) rozet katmanı. Görsele kaynak adı ya da "temsili görüntü" notu yazılmaz: Pexels/Pixabay/
+    Coverr/Unsplash lisansları görselde not istemiyor (kullanıcı isteği). Gerekli atıf açıklamada (credit_line)."""
+    Image.new("RGBA", (W, H), (0, 0, 0, 0)).save(out_png)
     return out_png
 
 
@@ -753,7 +745,7 @@ def record_licenses(data: dict, records: list[dict], context: str) -> None:
 
 
 def credit_line(records: list[dict]) -> str:
-    """Açıklamaya eklenecek atıf satırı. CC BY gerektiren kayıtlarda sahibin adı zorunlu yazılır."""
+    """Açıklamaya eklenecek atıf satırı; yalnızca atfı şart olan kaynaklar. CC BY'de sahibin adı zorunlu yazılır."""
     names = {"pexels": "Pexels", "pixabay": "Pixabay", "nasa": "NASA", "wikimedia": "Wikimedia Commons",
              "freesound": "Freesound", "library": "Müzik", "unsplash": "Unsplash",
              "coverr": "Videos by Coverr (coverr.co)"}
@@ -766,18 +758,23 @@ def credit_line(records: list[dict]) -> str:
         label = names.get(p, p or "")
         if p == "wikimedia":
             label = f"{who or 'Wikimedia'} / Wikimedia Commons ({r.get('license', '')})"
-        elif who and p in ("pexels", "pixabay", "unsplash"):
-            label = f"{who} / {label}"
+        elif p == "unsplash":
+            label = f"Foto: {who + ' / ' if who else ''}Unsplash"
+        # Pexels/Pixabay lisansı atıf istemez: açıklamaya da yazılmaz (kullanıcı isteği). Coverr (Demo şartı),
+        # Unsplash (API kuralı), Wikimedia CC BY ve NASA kayıtları yazılır; lisans kaydı yine posted.json'da.
+        if p in ("pexels", "pixabay"):
+            continue
         if p in ("freesound", "library"):
             lic = r.get("license", "")
             t = r.get("title") or ""
             needs_by = "by" in lic.lower() and "cc0" not in lic.lower()
-            music.append(f"{t} – {who} ({lic})" if needs_by and who else (f"{t} ({names.get(p, p)})" if t else names.get(p, p)))
+            if needs_by:  # CC0 / atıfsız müzik açıklamaya yazılmaz
+                music.append(f"{t} – {who} ({lic})" if who else (f"{t} ({names.get(p, p)})" if t else names.get(p, p)))
         else:
             vids.append(label)
     parts = []
     if vids:
-        parts.append("🎞️ Temsili görüntü: " + ", ".join(dict.fromkeys(vids)))
+        parts.append("🎞️ " + ", ".join(dict.fromkeys(vids)))
     if music:
         parts.append("🎵 Müzik: " + ", ".join(dict.fromkeys(music)))
     return "\n".join(parts)
@@ -1073,7 +1070,7 @@ def fetch_fx_history(base: str, days: int = 30, symbol: str = "TRY") -> list[tup
 # ==========================================================
 # Unsplash fotoğrafları (UNSPLASH_ACCESS_KEY, ücretsiz). Video değil, yüksek çözünürlüklü fotoğraf.
 # Kurallar: fotoğrafçı adı + Unsplash atfı, kullanılan fotoğraf için download_location çağrısı.
-# Haberin kendi fotoğrafı yoksa/kalitesizse yedek olarak kullanılır; sağ altta küçük "Temsili görüntü" notu, fotoğrafçı atfı açıklamada.
+# Haberin kendi fotoğrafı yoksa/kalitesizse yedek olarak kullanılır; fotoğrafçı atfı açıklamada.
 # ==========================================================
 UNSPLASH_UTM = "utm_source=manset_otesi&utm_medium=referral"
 PENDING_LICENSES: list = []
@@ -1144,26 +1141,14 @@ def _used_from_posted() -> set:
 
 
 def stamp_representative_label(path: Path, rec: dict | None = None) -> None:
-    """Fotoğrafın sağ altına (kırpımda kesilmesin diye içeride) küçük "Temsili görüntü" notu basar.
-    Fotoğrafçı adı görsele yazılmaz; Unsplash atfı açıklamada (pending_credit)."""
-    with Image.open(path) as im:
-        img = im.convert("RGB")
-    w, h = img.size
-    fs = max(13, int(w / 95))
-    f = _font(fs, True)
-    t = "Temsili görüntü"
-    d = ImageDraw.Draw(img, "RGBA")
-    tw = int(d.textlength(t, font=f))
-    x1, y1 = int(w * 0.90), int(h * 0.93)
-    d.rounded_rectangle([(x1 - tw - fs, y1 - int(fs * 1.6)), (x1, y1)], radius=max(4, fs // 2), fill=(7, 11, 22, 120))
-    d.text((x1 - fs // 2, y1 - int(fs * 0.8)), t, font=f, fill=(255, 255, 255, 205), anchor="rm")
-    img.save(path, format="JPEG", quality=94)
+    """Eskiden fotoğrafa "temsili görüntü" notu basardı; not zorunlu olmadığı için artık görsele dokunmaz."""
+    return None
 
 
 def fetch_unsplash_photo(queries: list[str], out_path: Path, used: set | None = None,
                          forbidden_tags: tuple = DEFAULT_FORBIDDEN, stamp: bool = True) -> dict | None:
     """Sorgulara uyan bir Unsplash fotoğrafı indirir (en az 1080 px genişlik), indirme bildirimini gönderir,
-    üstüne temsili görüntü etiketini basar ve lisans kaydını PENDING_LICENSES'a ekler. Anahtar yoksa None."""
+    ve lisans kaydını PENDING_LICENSES'a ekler. Anahtar yoksa None."""
     if not os.environ.get("UNSPLASH_ACCESS_KEY", "").strip():
         return None
     used = set(used or ()) | _used_from_posted() | {_clip_key(r) for r in PENDING_LICENSES if r.get("id")}

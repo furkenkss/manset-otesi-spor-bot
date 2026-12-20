@@ -3130,7 +3130,7 @@ def fetch_article_image_with_backup(article: dict, out_img: Path, backup_article
 def _unsplash_fallback_image(article: dict, out_img: Path) -> bool:
     """Haberin ve yedek haberlerin fotoğrafı yoksa/kalitesizse Unsplash'ten konuya uygun yüksek çözünürlüklü
     temsili fotoğraf (UNSPLASH_ACCESS_KEY varsa). Ölüm/afet/suç gibi hassas haberde temsili fotoğraf yanıltıcı
-    olur: kullanılmaz. Sağ altta küçük "Temsili görüntü" notu; fotoğrafçı atfı açıklamada."""
+    olur: kullanılmaz. Fotoğrafçı atfı açıklamada (Unsplash API kuralı)."""
     try:
         import video_reels as _vr
         text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
