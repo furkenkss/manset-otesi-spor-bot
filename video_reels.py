@@ -981,6 +981,10 @@ def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dic
         segs.append({"clip": clip["path"] if clip else None, "probe_duration": clip["probe_duration"] if clip else 0, "overlay": ov})
     if len(segs) < 3:
         return None
+    # Üstü boş (koyu zemin) maddeler çoğunluktaysa video "görselsiz" görünür: liste videosu yapılmaz
+    if sum(1 for sg in segs if sg.get("clip")) < max(3, len(segs) - 1):
+        print("Liste videosu: konuya uyan klip yetersiz (boş üst görünür), atlanıyor.")
+        return None
     duration = round(per_item * len(segs) - 0.35 * (len(segs) - 1), 2)
     music = work / "music.m4a"
     try:
