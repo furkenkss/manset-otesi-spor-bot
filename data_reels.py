@@ -1288,10 +1288,126 @@ def _parse_minute(txt):
     return m + min(extra, 5) * 0.02
 
 
+def _team_initials(name):
+    """Rozet harfleri: tek kelimede ilk 3 harf (GAL, BAŞ), çok kelimede ilk iki kelimenin baş harfi."""
+    words = []
+    for w in re.split(r"[\s\-_/]+", str(name or "")):
+        w = "".join(ch for ch in w if ch.isalpha())
+        if w:
+            words.append(w)
+    if not words:
+        return "?"
+    if len(words) == 1:
+        return _tr_upper(words[0][:3])
+    return _tr_upper(words[0][0] + words[1][0])
+
+
+def _contrast(c1, c2):
+    a, b = _lum(c1) + 0.05, _lum(c2) + 0.05
+    return max(a, b) / min(a, b)
+
+
+def _text_on(c):
+    """Zemin rengi üzerinde en yüksek kontrastlı metin rengi (koyu lacivert ya da beyaz)."""
+    dark = (7, 11, 22)
+    return dark if _contrast(c, dark) > _contrast(c, WHITE) else WHITE
+
+
+def _cdist(a, b):
+    return math.sqrt(2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2)
+
+
+def _stat_num(v):
+    """İstatistik değeri -> (sayı, görünen metin); okunamıyorsa (None, "")."""
+    if isinstance(v, bool):
+        return None, ""
+    if isinstance(v, (int, float)):
+        f = float(v)
+        if not math.isfinite(f):
+            return None, ""
+        return f, (str(int(f)) if f == int(f) else _fmt_tr(f, 1))
+    s = " ".join(str(v if v is not None else "").split())
+    core = s.replace("%", "").strip()
+    if not core:
+        return None, ""
+    if "," in core and "." in core:
+        core = core.replace(".", "")
+    core = core.replace(",", ".")
+    try:
+        f = float(core)
+    except ValueError:
+        return None, ""
+    if not math.isfinite(f):
+        return None, ""
+    return f, s
+
+
+def _prep_stats(stats, max_rows=5):
+    rows = []
+    for it in (stats or []):
+        if not isinstance(it, (tuple, list)) or len(it) < 3:
+            continue
+        label = " ".join(str(it[0] if it[0] is not None else "").split())
+        hv, ht = _stat_num(it[1])
+        av, at = _stat_num(it[2])
+        if not label or hv is None or av is None or hv < 0 or av < 0:
+            continue
+        tot = hv + av
+        rows.append({"label": label, "ht": ht, "at": at, "hv": hv, "av": av,
+                     "ratio": 0.5 if tot <= 0 else hv / tot})
+        if len(rows) >= max_rows:
+            break
+    return rows
+
+
+_PITCH_CACHE = {}
+
+
+def _draw_pitch(im, alpha=0.06):
+    """Çok silik saha çizgileri (orta çember, orta çizgi, ceza sahaları); bir kez çizilir."""
+    s = 2
+    key = (alpha,)
+    m = _PITCH_CACHE.get(key)
+    if m is None:
+        big = Image.new("L", (W * s, H * s), 0)
+        bd = ImageDraw.Draw(big)
+        lw = 4 * s
+        x0, x1, y0, y1 = 70 * s, (W - 70) * s, 400 * s, 1480 * s
+        ym = (y0 + y1) // 2
+        cx = W * s // 2
+        bd.rectangle([x0, y0, x1, y1], outline=255, width=lw)
+        bd.line([(x0, ym), (x1, ym)], fill=255, width=lw)
+        r = 150 * s
+        bd.ellipse([cx - r, ym - r, cx + r, ym + r], outline=255, width=lw)
+        bd.ellipse([cx - 9 * s, ym - 9 * s, cx + 9 * s, ym + 9 * s], fill=255)
+        for sgn, yy in ((1, y0), (-1, y1)):
+            bw, bh = 560 * s, 210 * s          # ceza sahası
+            sw_, sh_ = 250 * s, 75 * s         # altıpas
+            ya, yb = sorted((yy, yy + sgn * bh))
+            bd.rectangle([cx - bw // 2, ya, cx + bw // 2, yb], outline=255, width=lw)
+            ya, yb = sorted((yy, yy + sgn * sh_))
+            bd.rectangle([cx - sw_ // 2, ya, cx + sw_ // 2, yb], outline=255, width=lw)
+            pr = 110 * s                        # ceza yayı
+            py = yy + sgn * 150 * s
+            if sgn == 1:
+                bd.arc([cx - pr, py - pr, cx + pr, py + pr], 35, 145, fill=255, width=lw)
+            else:
+                bd.arc([cx - pr, py - pr, cx + pr, py + pr], 215, 325, fill=255, width=lw)
+        m = big.resize((W, H), Image.LANCZOS).point([int(i * alpha) for i in range(256)])
+        _PITCH_CACHE.clear()
+        _PITCH_CACHE[key] = m
+    im.paste((203, 213, 225), (0, 0), m)
+
+
 def render_match_flow_reel(out_path, home, away, home_score, away_score, competition, goals, brand,
                            home_color=None, away_color=None, date_str="", source_note="Veri: ESPN",
-                           duration=14.0, audio_path=None):
-    """Maç akışı: skor 0-0'dan başlar, zaman çizelgesi imleci gole ulaştıkça artar."""
+                           duration=14.0, audio_path=None, stats=None):
+    """Maç akışı: skor 0-0'dan başlar, zaman çizelgesi imleci gole ulaştıkça artar.
+
+    stats: [(etiket, ev_değer, deplasman_değer), ...] (en çok 5 satır, okunamayan satır atlanır);
+    verilirse çizelge imleci 90'a varınca "MAÇ İSTATİSTİKLERİ" çubukları açılır, verilmezse
+    aynı alanda gol listesi gösterilir.
+    """
     brand = _check_brand(brand)
     duration = _check_duration(duration, 8.0)
     home, away = str(home or "").strip(), str(away or "").strip()
@@ -1306,6 +1422,8 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
     accent = brand["accent"]
     hc = _lighten(_parse_color(home_color, accent), 0.45)
     ac = _lighten(_parse_color(away_color, WHITE), 0.45)
+    if _cdist(hc, ac) < 90:   # iki takım rengi birbirine çok yakınsa deplasmanı ayır
+        ac = (96, 165, 250) if _lum(hc) > 0.6 else WHITE
     hct, act = _lighten(hc, 0.6), _lighten(ac, 0.6)
 
     gl = []
@@ -1329,73 +1447,119 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
     M = 95.0 if any(g["pos"] > 90 for g in gl) else 90.0
 
     base = _make_base(brand, source_note, [(0.5, 0.36, 480, 0.4), (0.1, 0.8, 260, 0.18)])
+    _draw_pitch(base)
     comp_txt = " · ".join(x for x in (str(competition or "").strip(), str(date_str or "").strip()) if x)
     cmp_f, cmp_l, _ = _fit_text(comp_txt, CONTENT_W, 32, 20, True, 1)
 
-    # Takım blokları
-    name_w = 470 - 56
-    hf, hl, hsz = _fit_text(home, name_w, 46, 26, True, 2)
-    af, al_, asz = _fit_text(away, name_w, 46, 26, True, 2)
+    # Takım blokları: rozet + isim
+    BR = 46
+    NY = 486
+    name_w = W // 2 - SAFE_X - 2 * BR - 30
+    hf, hl, hsz = _fit_text(home, name_w, 44, 24, True, 2)
+    af, al_, asz = _fit_text(away, name_w, 44, 24, True, 2)
+    h_ini, a_ini = _team_initials(home), _team_initials(away)
+    h_bf = _fit_text(h_ini, 2 * BR - 22, 34, 18, True, 1)[0]
+    a_bf = _fit_text(a_ini, 2 * BR - 22, 34, 18, True, 1)[0]
+    h_bt, a_bt = _text_on(hc), _text_on(ac)
 
     # Zaman çizelgesi geometrisi
     LX0, LX1 = 100, 980
-    LY = 1200
 
     def mx_(m):
         return LX0 + (LX1 - LX0) * m / M
 
-    bd = ImageDraw.Draw(base)
-    _rr(base, LX0 - 4, LY - 4, LX1 + 4, LY + 4, 4, LINE)
-    tickf = _font(22, False)
-    for mm_ in range(0, int(M) + 1, 15):
-        x = mx_(mm_)
-        ht = mm_ == 45
-        bd.line([(x, LY - (20 if ht else 11)), (x, LY + (20 if ht else 11))], fill=(100, 116, 139) if ht else (71, 85, 105),
-                width=3 if ht else 2)
-        if mm_ in (0, 45, 90):
-            lab = f"{mm_}'" + ("  İY" if mm_ == 45 else "")
-            bd.text((x, LY + 34), lab, font=tickf, fill=GREY, anchor="ma")
-
-    # Gol yerleşimi (satır atama; üst üste binmeyecek şekilde)
+    stat_rows = _prep_stats(stats)
     lab_f = _font(26, True)
     lab_r = _font(26, False)
-    sides = {"home": [], "away": []}
-    for gi, g in enumerate(gl):
-        mw = _tw(lab_f, g["minute"])
-        txt2 = (" " + g["player"] + g["tag"]).rstrip()
-        f2, pl2, _ = _fit_text(txt2.strip(), 440 - mw - 28, 26, 17, False, 1) if txt2.strip() else (lab_r, [""], 26)
-        pw = _tw(f2, (" " + pl2[0]) if pl2[0] else "")
-        total = mw + pw + 24
-        cx = mx_(g["pos"])
-        x0 = min(max(cx - total / 2, SAFE_X + 4), W - SAFE_X - 4 - total)
-        g.update({"cx": cx, "lx0": x0, "lw": total, "f2": f2, "ptxt": pl2[0], "mw": mw, "gi": gi})
-        sides[g["side"]].append(g)
-    nrows_max = 1
-    for sd, lst in sides.items():
-        placed = []  # (row, x0, x1)
-        for g in lst:
-            row = 0
-            while row < 4:
-                ok = True
-                for (r_, a0, a1) in placed:
-                    if r_ == row and not (g["lx0"] + g["lw"] + 10 < a0 or g["lx0"] - 10 > a1):
-                        ok = False
+
+    def layout_labels(full):
+        """Gol etiketlerini satırlara yerleştirir; (üst satır sayısı, alt satır sayısı) döner."""
+        sides = {"home": [], "away": []}
+        for gi, g in enumerate(gl):
+            mw = _tw(lab_f, g["minute"])
+            txt2 = (" " + g["player"] + g["tag"]).rstrip() if full else ""
+            if txt2.strip():
+                f2, pl2, _ = _fit_text(txt2.strip(), 440 - mw - 28, 26, 17, False, 1)
+            else:
+                f2, pl2 = lab_r, [""]
+            pw = _tw(f2, (" " + pl2[0]) if pl2[0] else "")
+            total = mw + pw + 24
+            cx = mx_(g["pos"])
+            x0 = min(max(cx - total / 2, SAFE_X + 4), W - SAFE_X - 4 - total)
+            g.update({"cx": cx, "lx0": x0, "lw": total, "f2": f2, "ptxt": pl2[0], "mw": mw, "gi": gi})
+            sides[g["side"]].append(g)
+        cnt = {}
+        for sd, lst in sides.items():
+            placed = []  # (satır, x0, x1)
+            nrow = 1
+            for g in lst:
+                row = 0
+                while row < 4:
+                    ok = True
+                    for (r_, a0, a1) in placed:
+                        if r_ == row and not (g["lx0"] + g["lw"] + 10 < a0 or g["lx0"] - 10 > a1):
+                            ok = False
+                            break
+                        if r_ < row and a0 - 6 <= g["cx"] <= a1 + 6:  # sap başka etiketin içinden geçmesin
+                            ok = False
+                            break
+                    if ok:
                         break
-                    if r_ < row and a0 - 6 <= g["cx"] <= a1 + 6:  # sap başka etiketin içinden geçmesin
-                        ok = False
-                        break
-                if ok:
-                    break
-                row += 1
-            g["row"] = row
-            placed.append((row, g["lx0"], g["lx0"] + g["lw"]))
-            nrows_max = max(nrows_max, row + 1)
-    sp = min(46, 150 / max(nrows_max - 1, 1))
+                    row += 1
+                g["row"] = row
+                placed.append((row, g["lx0"], g["lx0"] + g["lw"]))
+                nrow = max(nrow, row + 1)
+            cnt[sd] = nrow
+        return cnt["home"], cnt["away"]
+
+    full_labels = bool(stat_rows)
+    rh, ra = layout_labels(full_labels)
+    if full_labels and max(rh, ra) > 2:      # alan daralıyor: yalnız dakika rozetleri
+        full_labels = False
+        rh, ra = layout_labels(False)
+    sp = 44
+    SLOT_Y = 850
+    LY = 992 + (rh - 1) * sp
     for g in gl:
-        if g["side"] == "home":
-            g["ly"] = LY - 70 - g["row"] * sp
-        else:
-            g["ly"] = LY + 100 + g["row"] * sp
+        g["ly"] = LY - 70 - g["row"] * sp if g["side"] == "home" else LY + 100 + g["row"] * sp
+    zone_top = LY + 100 + (ra - 1) * sp + 22 + 38      # alt bölümün üst çizgisi
+    z_rows_y = zone_top + 52                            # satırların başladığı çizgi
+    z_avail = CONTENT_BOTTOM - 14 - z_rows_y
+
+    # Alt bölüm: istatistik ya da gol listesi
+    mode = "goals"
+    if stat_rows:
+        n = len(stat_rows)
+        while n > 0 and z_avail / n < 56:
+            n -= 1
+        if n > 0:
+            stat_rows = stat_rows[:n]
+            mode = "stats"
+    stat_pitch = min(78, z_avail / max(1, len(stat_rows)))
+
+    list_items = {"home": [], "away": []}
+    more_note = {}
+    if mode == "goals" and gl:
+        col_w = 440
+        per = {"home": [g for g in gl if g["side"] == "home"], "away": [g for g in gl if g["side"] == "away"]}
+        cap = max(1, int(z_avail // 40))
+        for sd, lst in per.items():
+            show = lst if len(lst) <= cap else lst[:cap - 1]
+            if len(lst) > cap:
+                more_note[sd] = (len(lst) - len(show), lst[len(show)]["t"] if "t" in lst[len(show)] else 0)
+            list_items[sd] = show
+        rows_n = max(len(list_items["home"]) + (1 if "home" in more_note else 0),
+                     len(list_items["away"]) + (1 if "away" in more_note else 0), 1)
+        list_pitch = min(54, z_avail / rows_n)
+        for sd, lst in list_items.items():
+            for g in lst:
+                mw = _tw(_font(28, True), g["minute"])
+                txt = (g["player"] + g["tag"]).strip()
+                f2 = _font(28, False)
+                pl = [""]
+                if txt:
+                    f2, pl, _ = _fit_text(txt, col_w - 30 - mw - 14, 28, 18, False, 1)
+                g["lf"], g["lpl"], g["lmw"] = f2, pl[0], mw
 
     # Zamanlama
     T0 = 1.0
@@ -1403,36 +1567,127 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
     t_run_end = T0 + M / rate
     for g in gl:
         g["t"] = T0 + g["pos"] / rate
+    for sd in more_note:
+        n_more, _t = more_note[sd]
+        lst = [g for g in gl if g["side"] == sd]
+        more_note[sd] = (n_more, lst[len(list_items[sd])]["t"])
     t_final = t_run_end + 0.25
     final_t = t_final + 1.0
+    t_stats = min(t_run_end, 0.62 * duration)
 
     digits_big = max(hs, as_, len(gl)) >= 10
-    dsize = 150 if digits_big else 230
-    SB_Y = 750
+    dsize = 150 if digits_big else 210
+    SB_Y = 680
+    SC_DX = 190 if digits_big else 175
+
+    bd = ImageDraw.Draw(base)
+    _rr(base, LX0 - 4, LY - 4, LX1 + 4, LY + 4, 4, LINE)
+    tickf = _font(22, False)
+    for mm_ in range(0, int(M) + 1, 15):
+        x = mx_(mm_)
+        ht = mm_ == 45
+        bd.line([(x, LY - (20 if ht else 11)), (x, LY + (20 if ht else 11))],
+                fill=(100, 116, 139) if ht else (71, 85, 105), width=3 if ht else 2)
+        if mm_ in (0, 45, 90):
+            lab = f"{mm_}'" + ("  İY" if mm_ == 45 else "")
+            bd.text((x, LY + 34), lab, font=tickf, fill=GREY, anchor="ma")
+
+    def badge(im, d, cx, cy, col, ini, bf, tcol, a):
+        _disc(im, cx, cy, BR + 4, WHITE, 0.9 * a)
+        _disc(im, cx, cy, BR, col, a)
+        _text(d, (cx, cy + 1), ini, bf, tcol, a, anchor="mm")
+
+    def section_header(im, d, text, a):
+        hf_ = _font(26, True)
+        tw_ = _tw(hf_, text)
+        y = zone_top + 10
+        _text(d, (W / 2, y), text, hf_, GREY, a, anchor="mm")
+        for x0_, x1_ in ((SAFE_X, W / 2 - tw_ / 2 - 24), (W / 2 + tw_ / 2 + 24, W - SAFE_X)):
+            if x1_ - x0_ > 6:
+                _rr(im, x0_, y - 1, x1_, y + 2, 1, LINE, a)
 
     def intro(im, d, t):
         a = _ease(_seg(t, 0.05, 0.6))
         _text(d, (W // 2, 352 + (1 - a) * 14), cmp_l[0], cmp_f, GREY, a, anchor="mm")
         a2 = _ease(_seg(t, 0.25, 0.7))
         off = (1 - a2) * 40
-        _text(d, (SAFE_X, 426), "EV SAHİBİ", _font(20, True), DIM, a2, anchor="la")
-        _text(d, (W - SAFE_X, 426), "DEPLASMAN", _font(20, True), DIM, a2, anchor="ra")
-        ny = 462
+        _text(d, (SAFE_X, 414), "EV SAHİBİ", _font(20, True), DIM, a2, anchor="la")
+        _text(d, (W - SAFE_X, 414), "DEPLASMAN", _font(20, True), DIM, a2, anchor="ra")
         # sol takım
-        _disc(im, SAFE_X + 20, ny + 36, 20, hc, a2)
-        _disc(im, SAFE_X + 20, ny + 36, 8, WHITE, 0.9 * a2)
-        yy = ny
+        bcx = SAFE_X + BR
+        badge(im, d, bcx, NY + 8, hc, h_ini, h_bf, h_bt, a2)
+        lh = int(hsz * 1.2)
+        yy = NY + 8 - lh * len(hl) / 2 + lh / 2
         for ln in hl:
-            _text(d, (SAFE_X + 56 - off, yy), ln, hf, WHITE, a2, anchor="la")
-            yy += int(hsz * 1.2)
+            _text(d, (bcx + BR + 22 - off, yy), ln, hf, WHITE, a2, anchor="lm")
+            yy += lh
         # sağ takım
-        _disc(im, W - SAFE_X - 20, ny + 36, 20, ac, a2)
-        _disc(im, W - SAFE_X - 20, ny + 36, 8, WHITE, 0.9 * a2)
-        yy = ny
+        bcx = W - SAFE_X - BR
+        badge(im, d, bcx, NY + 8, ac, a_ini, a_bf, a_bt, a2)
+        lh = int(asz * 1.2)
+        yy = NY + 8 - lh * len(al_) / 2 + lh / 2
         for ln in al_:
-            _text(d, (W - SAFE_X - 56 + off, yy), ln, af, WHITE, a2, anchor="ra")
-            yy += int(asz * 1.2)
+            _text(d, (bcx - BR - 22 + off, yy), ln, af, WHITE, a2, anchor="rm")
+            yy += lh
         _rr(im, W // 2 - 24, SB_Y - 5, W // 2 + 24, SB_Y + 5, 5, (71, 85, 105), a2)
+
+    def draw_stats(im, d, t):
+        ha = 0.55 + 0.45 * _ease(_seg(t, t_stats, 0.5))
+        section_header(im, d, "MAÇ İSTATİSTİKLERİ", _ease(_seg(t, 0.9, 0.6)) * ha)
+        L = (W - 2 * SAFE_X) - 8
+        bh = 10
+        for i, r in enumerate(stat_rows):
+            top = z_rows_y + i * stat_pitch
+            sk = _ease(_seg(t, 1.2 + 0.12 * i, 0.6))          # iskelet (soluk)
+            rv = _ease(_seg(t, t_stats + 0.14 * i, 0.8))      # değerler ve çubuk
+            ya = top + 22
+            by = top + 44
+            la = sk * (0.5 + 0.5 * rv)
+            if la <= 0.01:
+                continue
+            lf, ll, _ = _fit_text(r["label"], W - 2 * SAFE_X - 2 * 190, 26, 17, False, 1)
+            _text(d, (W / 2, ya), ll[0], lf, (203, 213, 225), la, anchor="mm")
+            _rr(im, SAFE_X, by, W - SAFE_X, by + bh, bh // 2, LINE, sk)
+            if rv > 0.01:
+                hw_, aw_ = L * r["ratio"] * rv, L * (1 - r["ratio"]) * rv
+                if hw_ >= 2:
+                    _rr(im, SAFE_X, by, SAFE_X + hw_, by + bh, bh // 2, hc)
+                if aw_ >= 2:
+                    _rr(im, W - SAFE_X - aw_, by, W - SAFE_X, by + bh, bh // 2, ac)
+                win_h = r["hv"] > r["av"]
+                win_a = r["av"] > r["hv"]
+                vf = _fit_text(max(r["ht"], r["at"], key=len), 170, 36, 22, True, 1)[0]
+                _text(d, (SAFE_X, ya), r["ht"], vf, hct if win_h else WHITE, rv, anchor="lm")
+                _text(d, (W - SAFE_X, ya), r["at"], vf, act if win_a else WHITE, rv, anchor="rm")
+
+    def draw_goal_list(im, d, t):
+        section_header(im, d, "GOLLER", _ease(_seg(t, 0.9, 0.6)))
+        if not gl:
+            a = _ease(_seg(t, T0 + 0.6, 0.6))
+            ch = 110
+            cy = z_rows_y + min(z_avail, 200) / 2 - 10
+            _rr(im, SAFE_X, cy - ch / 2, W - SAFE_X, cy + ch / 2, 26, CARD, a)
+            _text(d, (W / 2, cy + 1), "Karşılaşmada gol çıkmadı", _font(34, True), GREY, a, anchor="mm")
+            return
+        mf = _font(28, True)
+        _rr(im, W // 2 - 1, z_rows_y - 6, W // 2 + 1, z_rows_y + list_pitch * rows_n - 14, 1, LINE,
+            _ease(_seg(t, 1.0, 0.5)))
+        for sd, x0_ in (("home", SAFE_X), ("away", W // 2 + 34)):
+            col, colt = (hc, hct) if sd == "home" else (ac, act)
+            for i, g in enumerate(list_items[sd]):
+                a = _ease(_seg(t, g["t"] + 0.15, 0.45))
+                if a <= 0.01:
+                    continue
+                cy = z_rows_y + i * list_pitch + 20 + (1 - a) * 10
+                _disc(im, x0_ + 8, cy, 8, col, a)
+                _text(d, (x0_ + 28, cy), g["minute"], mf, colt, a, anchor="lm")
+                if g["lpl"]:
+                    _text(d, (x0_ + 28 + g["lmw"] + 12, cy), g["lpl"], g["lf"], WHITE, a, anchor="lm")
+            if sd in more_note:
+                n_more, tm = more_note[sd]
+                a = _ease(_seg(t, tm + 0.15, 0.45))
+                cy = z_rows_y + len(list_items[sd]) * list_pitch + 20
+                _text(d, (x0_ + 28, cy), f"+{n_more} gol daha", _font(26, False), GREY, a, anchor="lm")
 
     def dyn(im, d, t):
         cur_min = min(M, max(0.0, (t - T0) * rate))
@@ -1452,22 +1707,36 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
         if ended:
             sh, sa = hs, as_
         em = _ease(_seg(t, t_final, 0.7))   # son vurgu
+
+        # Gol anı ışıması: önce arkada yumuşak ışık ve genişleyen halka (düşük alfa), sonra rakamlar
+        for side_i, (col, ft) in enumerate(((hc, flash_h), (ac, flash_a))):
+            if ft is None:
+                continue
+            pr = _seg(t, ft, 0.6)
+            if pr >= 1:
+                continue
+            gx = W // 2 + (-1 if side_i == 0 else 1) * SC_DX
+            fa = _ease(_seg(t, ft, 0.08)) * (1 - _ease(pr))
+            _paste_c(im, col, _glow_mask(360), gx, SB_Y, 0.34 * fa)
+            rr_ = 90 + int(_ease(pr) * 28) * 4 + 0
+            _paste_c(im, col, _ring_mask(rr_, 5), gx, SB_Y, 0.5 * (1 - pr) ** 2)
+
         for side_i, (val, col, ft) in enumerate(((sh, hc, flash_h), (sa, ac, flash_a))):
             size = dsize * (1 + 0.12 * em)
             c = WHITE
             if ft is not None:
                 pr = _seg(t, ft, 0.6)
-                size *= 1 + 0.28 * math.sin(math.pi * pr) if pr < 1 else 1
+                if pr < 1:
+                    size *= 1 + 0.30 * math.sin(math.pi * min(1.0, pr * 1.15))
                 c = _mix(col, WHITE, _ease(pr))
             if ended:
-                c = _mix(WHITE, _lighten(accent, 0.5), 0.0)
-            cx = W // 2 + (-1 if side_i == 0 else 1) * (170 if not digits_big else 190)
+                c = WHITE
+            cx = W // 2 + (-1 if side_i == 0 else 1) * SC_DX
             d.text((cx, SB_Y), str(val), font=_font(size, True), fill=c, anchor="mm")
         if em > 0:
             _paste_c(im, accent, _glow_mask(300), W // 2, SB_Y, 0.22 * em)
 
-        # Alt şerit: sayaç / gol / MAÇ SONU
-        slot_y = 928
+        # Alt şerit: sayaç / GOL! / MAÇ SONU
         shown_goal = None
         for g in gl:
             if g["t"] <= t < g["t"] + 1.8 and not ended:
@@ -1478,17 +1747,21 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
             bw = int(_tw(bf, "MAÇ SONU") + 56)
             sc_ = 0.85 + 0.15 * ba
             w_, h_ = int(bw * sc_), int(58 * sc_)
-            _rr(im, W / 2 - w_ / 2, slot_y - h_ / 2, W / 2 + w_ / 2, slot_y + h_ / 2, h_ // 2, accent, ba)
-            _text(d, (W / 2, slot_y + 1), "MAÇ SONU", bf, _on_color(accent), ba, anchor="mm")
+            _rr(im, W / 2 - w_ / 2, SLOT_Y - h_ / 2, W / 2 + w_ / 2, SLOT_Y + h_ / 2, h_ // 2, accent, ba)
+            _text(d, (W / 2, SLOT_Y + 1), "MAÇ SONU", bf, _on_color(accent), ba, anchor="mm")
         elif shown_goal is not None:
             g = shown_goal
-            col = hct if g["side"] == "home" else act
-            ga = _ease(_seg(t, g["t"], 0.25)) * (1 - _seg(t, g["t"] + 1.5, 0.3))
+            col = hc if g["side"] == "home" else ac
+            pa = _seg(t, g["t"], 0.3)
+            ga = _clamp01(pa * 3) * (1 - _seg(t, g["t"] + 1.45, 0.35))
             gtxt = f"GOL!  {g['minute']} {g['player']}{g['tag']}".strip()
-            gf, gl_, _ = _fit_text(gtxt, CONTENT_W, 36, 22, True, 1)
-            _text(d, (W / 2, slot_y), gl_[0], gf, col, ga, anchor="mm")
+            gf, gl_, _ = _fit_text(gtxt, CONTENT_W - 80, 36, 22, True, 1)
+            pw_ = int(_tw(gf, gl_[0]) + 64) * (0.8 + 0.2 * _bounce(pa))
+            ph_ = 64 * (0.8 + 0.2 * _bounce(pa))
+            _rr(im, W / 2 - pw_ / 2, SLOT_Y - ph_ / 2, W / 2 + pw_ / 2, SLOT_Y + ph_ / 2, int(ph_ // 2), col, ga)
+            _text(d, (W / 2, SLOT_Y + 1), gl_[0], gf, _text_on(col), ga, anchor="mm")
         else:
-            _text(d, (W / 2, slot_y), f"{int(cur_min) if cur_min < 90 else 90}'", _font(38, True), GREY,
+            _text(d, (W / 2, SLOT_Y), f"{int(cur_min) if cur_min < 90 else 90}'", _font(38, True), GREY,
                   1.0 if t > T0 - 0.2 else 0, anchor="mm")
 
         # Zaman çizelgesi: ilerleme dolgusu ve imleç
@@ -1520,7 +1793,6 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
             la = _ease(_seg(t, g["t"] + 0.1, 0.4))
             sgn = -1 if g["side"] == "home" else 1
             ly = g["ly"] + sgn * (1 - la) * 12
-            # etiket
             _rr(im, g["lx0"], ly - 20, g["lx0"] + g["lw"], ly + 20, 14, CARD, la)
             tx = g["lx0"] + 12
             _text(d, (tx, ly + 1), g["minute"], lab_f, colt, la, anchor="lm")
@@ -1528,8 +1800,12 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
                 _text(d, (tx + g["mw"], ly + 1), " " + g["ptxt"], g["f2"], WHITE, la, anchor="lm")
             _disc(im, g["cx"], LY, rad + 2.5, WHITE)
             _disc(im, g["cx"], LY, rad, col)
-        if not gl:
-            _text(d, (W / 2, LY + 130), "Gol yok", _font(36, True), GREY, _ease(_seg(t, T0 + 1.0, 0.6)), anchor="mm")
+
+        # Alt bölüm
+        if mode == "stats":
+            draw_stats(im, d, t)
+        else:
+            draw_goal_list(im, d, t)
 
     return _run(out_path, duration, base, intro, 1.0, dyn, final_t, brand, audio_path)
 
