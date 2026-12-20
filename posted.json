@@ -191,7 +191,7 @@
     },
     "2026-12-20": {
       "reels": 4,
-      "posts": 0,
+      "posts": 1,
       "stories": 6,
       "breaking": 0
     }
@@ -213,90 +213,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797696348.9782755,
-      "kw": [
-        "botaş",
-        "mersin",
-        "sonucu",
-        "çimsa"
-      ],
-      "title": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75"
-    },
-    {
-      "ts": 1797697717.5712965,
-      "kw": [
-        "ağırlayacak",
-        "beşiktaş",
-        "rizespor",
-        "süper",
-        "yarın",
-        "çaykur"
-      ],
-      "title": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak"
-    },
-    {
-      "ts": 1797700771.7548444,
-      "kw": [
-        "city",
-        "hull",
-        "manchester",
-        "premier"
-      ],
-      "title": "Manchester City 2-1 Hull City (Premier Lig)"
-    },
-    {
-      "ts": 1797700874.0465248,
-      "kw": [
-        "city",
-        "hull",
-        "manchester",
-        "premier"
-      ],
-      "title": "Manchester City 2-1 Hull City (Premier Lig)"
-    },
-    {
-      "ts": 1797701930.538173,
-      "kw": [
-        "alanyaspor",
-        "alkış",
-        "büyük",
-        "destek",
-        "futbolcuya",
-        "galatasaray",
-        "koptu",
-        "oyundan",
-        "taraftarından",
-        "tufanı",
-        "çıkarken"
-      ],
-      "title": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu"
-    },
-    {
-      "ts": 1797703226.4432182,
-      "kw": [
-        "değil",
-        "manchester",
-        "para",
-        "pochettino",
-        "united",
-        "yolu",
-        "çıkış"
-      ],
-      "title": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\""
-    },
-    {
-      "ts": 1797707277.5957782,
-      "kw": [
-        "bölgede",
-        "daha",
-        "keskin",
-        "olmalıydık",
-        "uğurcan",
-        "çakır"
-      ],
-      "title": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!"
-    },
     {
       "ts": 1797707935.4573514,
       "kw": [
@@ -388,7 +304,8 @@
   "posted_scores": [
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
     "2026-12-19|tur.1|Galatasaray|Alanyaspor",
-    "2026-12-20|tur.1|Genclerbirli|Çorum FK"
+    "2026-12-20|tur.1|Genclerbirli|Çorum FK",
+    "2026-12-20|tur.1|Beşiktaş|Çaykur Rizespor"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -419,7 +336,8 @@
     "breaking-14": 1797776636.122235,
     "1427": 1797776873.8190742,
     "1433": 1797777251.3816729,
-    "1603": 1797782758.9372268
+    "1603": 1797782758.9372268,
+    "1912": 1797793975.7260764
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -443,18 +361,23 @@
       [
         1797776991.5,
         "story"
+      ],
+      [
+        1797794079.0,
+        "feed"
       ]
     ],
     "blocks": [],
-    "cooldown_until": 1797793722.0,
-    "cooldown_reason": "post_publish (uygulama istek limiti)",
+    "cooldown_until": 1797815679.0,
+    "cooldown_reason": "post_publish (hesap yayın kısıtı)",
     "app_blocks": [
       1797777362.0,
       1797782689.2,
-      1797782922.0
+      1797782922.0,
+      1797794079.0
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797782922.0,
+    "last_limit_hit": 1797794078.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
       "ts": 1797791271.1,
@@ -600,13 +523,24 @@
       "a": "Çorum FK",
       "hs": 2,
       "as": 1
+    },
+    {
+      "d": "2026-12-20",
+      "t": "Beşiktaş 3-0 Çaykur Rizespor",
+      "s": "",
+      "c": "SÜPER LİG",
+      "k": "score",
+      "h": "Beşiktaş",
+      "a": "Çaykur Rizespor",
+      "hs": 3,
+      "as": 0
     }
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 23,
-      "other": 15,
-      "limit": 3
+      "publish": 26,
+      "other": 16,
+      "limit": 4
     }
   },
   "video_specials": {
