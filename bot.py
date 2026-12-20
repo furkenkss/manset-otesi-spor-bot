@@ -2404,8 +2404,9 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
     today_espn = day.strftime("%Y%m%d")
     yest_espn = (day - timedelta(days=1)).strftime("%Y%m%d")
 
-    # 0A. GECE NBA FİKSTÜRÜ POST + STORY AYNA (01 TSİ, maçlar başlamadan önce)
-    if mode == "post" and h in (23, 0, 1, 2) and ("daily_scores" in done_specials or h in (1, 2)) and "nba_fixture_night" not in done_specials:
+    # 0A. NBA BU GECENİN FİKSTÜRÜ POST + STORY AYNA (19:03 TSİ; kullanıcı isteği: gece değil gün içinde,
+    # sabah da sonuçlar). Pencere 18-21: GitHub/cron-job.org gecikirse sonraki post turu dener.
+    if mode == "post" and 18 <= h <= 21 and "nba_fixture_night" not in done_specials:
         nba_games = fetch_espn_scoreboard("basketball", "nba", today_espn)
         upcoming = [ev for ev in nba_games if ev["state"] == "pre"]
         if upcoming:
