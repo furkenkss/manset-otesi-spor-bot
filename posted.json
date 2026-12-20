@@ -214,16 +214,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797707935.4573514,
-      "kw": [
-        "dakikada",
-        "galatasaray",
-        "kaybetti",
-        "puan"
-      ],
-      "title": "Galatasaray son dakikada 2 puan kaybetti"
-    },
-    {
       "ts": 1797717703.2512414,
       "kw": [
         "cezalı",
@@ -380,8 +370,8 @@
     "last_limit_hit": 1797794078.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797795770.4,
-      "usage": 12,
+      "ts": 1797801467.6,
+      "usage": 9,
       "total": 100
     }
   },
@@ -541,6 +531,10 @@
       "publish": 26,
       "other": 17,
       "limit": 4
+    },
+    "2026-12-21": {
+      "publish": 0,
+      "other": 1
     }
   },
   "video_specials": {
@@ -574,5 +568,7 @@
   ],
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452
-  }
+  },
+  "insights_weekly": {},
+  "channel_summary_sent": "2026-12-20"
 }
