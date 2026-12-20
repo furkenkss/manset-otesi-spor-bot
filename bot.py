@@ -59,6 +59,7 @@ from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
 import account_guard
+import sports_history
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -476,28 +477,6 @@ def detect_official_transfer(article: dict) -> bool:
     official_kws = ("kap bildirimi", "kap'a bildirdi", "resmi açıklama", "imzayı attı", "kadrosuna kattı", "anlaşma sağladı", "sözleşme imzaladı", "resmen açıkladı")
     transfer_kws = ("transfer", "bonservis", "kiralık", "sözleşme", "imza", "kadrosuna")
     return any(k in text_l for k in official_kws) and any(k in text_l for k in transfer_kws)
-
-
-SPORTS_HISTORY_BY_DATE = {
-    (12, 17): [
-        ("1997", "Galatasaray, UEFA Kupası yolunda unutulmaz kadrosunu oluşturdu."),
-        ("2011", "Süper Lig tarihinde derbilerde oynanan yüksek tempolu maçlar iz bıraktı."),
-        ("2022", "Dünya Kupası finalleri öncesinde futbol gündemi zirveye çıktı."),
-    ],
-    (5, 17): [("2000", "Galatasaray, Arsenal'i penaltılarla yenerek UEFA Kupası'nı kazandı.")],
-    (8, 25): [("2000", "Galatasaray, Real Madrid'i yenerek UEFA Süper Kupa'nın sahibi oldu.")],
-    (5, 19): [("1919", "Türk sporunun ve gençliğinin simgesi 19 Mayıs tarihi."),],
-    (5, 29): [("2009", "İstanbul'da Avrupa kupası finalleri futbol tarihine geçti.")],
-}
-
-SPORTS_HISTORY_FALLBACK = [
-    ("2000", "UEFA Kupası & Süper Kupa zaferleri Türk futbolunun Avrupa zirvesi oldu."),
-    ("2002", "A Milli Takım, Dünya Kupası'nda dünya 3.'sü olarak tarih yazdı."),
-    ("2008", "Ay-Yıldızlılar, EURO 2008'de son dakika dönüşleriyle yarı finale yükseldi."),
-    ("2017", "Fenerbahçe Basketbol, EuroLeague şampiyonluğunu kazanan ilk Türk takımı oldu."),
-    ("2021", "Anadolu Efes, üst üste iki kez EuroLeague şampiyonu olarak tarihe geçti."),
-    ("2023", "Filenin Sultanları, Milletler Ligi ve Avrupa Şampiyonluğu'nu kazandı."),
-]
 
 
 def write_step_summary(kind: str, title: str, detail: str = ""):
@@ -2591,24 +2570,33 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("STORY - MAÇ GÜNÜ", "Günün Öne Çıkan Maçları", f"{len(rows)} maç listelendi")
             return True
 
-    # 0D. SABAH SPORDA TARİHTE BUGÜN STORY (08 TSİ)
-    if mode == "story" and 7 <= h <= 11 and "history_today" not in done_specials:
-        key_md = (now_tr.month, now_tr.day)
-        hist_items = SPORTS_HISTORY_BY_DATE.get(key_md)
-        if not hist_items:
-            day_idx = now_tr.timetuple().tm_yday % len(SPORTS_HISTORY_FALLBACK)
-            hist_items = [SPORTS_HISTORY_FALLBACK[(day_idx + k) % len(SPORTS_HISTORY_FALLBACK)] for k in range(3)]
-        rows = [f"{yr} • {txt}"[:46] for yr, txt in hist_items]
-        build_table_card_image(
-            "TARİHTE BUGÜN", "SPORDA UNUTULMAYAN ANLAR", now_tr.strftime("%d.%m ARŞİVİ"),
-            rows, "MÖ Spor Arşivi", date_str, STORY_IMAGE, is_story=True, accent=ACCENT_GOLD
-        )
-        publish_story(upload_to_imgbb(STORY_IMAGE))
-        done_specials.append("history_today")
-        data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
-        save_posted(data)
-        write_step_summary("STORY - TARİHTE BUGÜN", "Sporda Tarihte Bugün", f"{len(rows)} kayıt")
-        return True
+    # 0D. SPORDA TARİHTE BUGÜN (07-16 TSİ): her olay ayrı, fotoğraflı Story; her Story turunda bir olay
+    # (08:04, 12:04, 13:43...). Olaylar assets/spor_tarihte_bugun.json, durum posted.json > sports_history.
+    if mode == "story" and 7 <= h <= 16:
+        try:
+            hist = sports_history.build_next_story(data, now_tr, STORY_IMAGE, accent=ACCENT_GOLD)
+        except Exception as _he:
+            print(f"Tarihte bugün kartı üretilemedi: {_he}")
+            hist = None
+        if hist:
+            ev = hist["event"]
+            ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            # Kurul reddetse de olay işaretlenir (her turda takılmasın); sayaç yalnız yayında artar
+            sports_history.mark_done(data, ev["id"], now_tr)
+            if ok:
+                if hist.get("record"):
+                    try:
+                        video_reels.record_licenses(data, [hist["record"]], f"Tarihte bugün: {ev['title']}")
+                    except Exception as _le:
+                        print(f"Lisans kaydı uyarısı: {_le}")
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            save_posted(data)
+            write_step_summary(
+                "STORY - TARİHTE BUGÜN",
+                f"{ev['year']} • {ev['title']}",
+                f"{hist['index']}/{hist['total']} • {hist['kind']} • görsel: {(hist.get('record') or {}).get('provider', 'yok')}",
+            )
+            return True
 
     # 2A. CUMA AKŞAMI HAFTA SONU MAÇ REHBERİ POST + STORY AYNA (20 TSİ)
     if mode == "post" and day.weekday() == 4 and 18 <= h <= 23 and "weekend_guide" not in done_specials:
