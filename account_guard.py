@@ -25,6 +25,7 @@ TR_TZ = timezone(timedelta(hours=3))
 STATE_KEY = "account_guard"
 
 # --- Ayarlar (normal günde tempoyu kısmayacak şekilde seçildi) ---
+MIN_ANY_GAP_MIN = 8            # turlar arası: son yayından (Story dahil) bu yana en az dakika (yalnız tur başında)
 MIN_FEED_GAP_MIN = 10          # iki akış gönderisi (Reels/Post/Carousel) arasında en az dakika
 MAX_FEED_PER_HOUR = 3          # kayan 60 dakikada en çok akış gönderisi
 MAX_TOTAL_PER_HOUR = 6         # kayan 60 dakikada en çok yayın (Story dahil)
@@ -35,9 +36,9 @@ QUIET_END = (7, 0)             # TSİ gece sessiz saatleri bitişi
 SAME_RUN_GAP_SEC = (20, 45)    # aynı turda iki yayın arası (Post + Story ayna) rastgele bekleme
 APP_LIMIT_COOLDOWN_H = 1       # uygulama düzeyi istek limiti (code 4/17/32/613)
 BLOCK_COOLDOWN_STEPS_H = (3, 12, 24)  # hesap düzeyi eylem engeli; 24 saatte tekrarlarsa uzar
-# code 4 + 2207051 ("Application request limit reached"): uygulamanın API çağrı limiti. Instagram uygulamasında
-# hesapta kısıt görünmez, iki hesap aynı uygulamayı paylaştığı için ikisini birden durdurur. Saatlik pencereyle
-# sıfırlandığından kısa ve kademeli bekle (20.12.2026: 12 saatlik bekleme iki hesabı gün boyu durdurdu).
+# code 4 + 2207051 ("Application request limit reached"): Instagram hesap yayın kısıtı (spam koruması). Hesaba
+# bağlıdır; yeni token/uygulama kaldırmaz (20.12.2026: yeni uygulamada ~37 çağrıyla, 70 dk içinde 3 yayından sonra
+# yine geldi). Kısa ve kademeli bekle (12 saatlik bekleme hesabı gün boyu durduruyordu).
 APP_BLOCK_STEPS_H = (1, 3, 6)
 
 # Hesap düzeyinde engel/şüphe anlamına gelen Meta hata işaretleri
@@ -66,7 +67,7 @@ def _state() -> dict:
     st.setdefault("blocks", [])
     st.setdefault("app_blocks", [])
     if not st.get("policy_v2"):
-        # Eski sürüm code 4 + 2207051'i hesap engeli sayıp 12-24 saat bekletiyordu: kayıtları uygulama limitine
+        # Eski sürüm code 4 + 2207051'i hesap engeli sayıp 12-24 saat bekletiyordu: kayıtları hesap yayın kısıtına
         # taşı ve süren beklemeyi yeni kademeye göre (son engelden 1/3/6 saat) kısalt
         if st["blocks"]:
             last = max(float(b) for b in st["blocks"])
@@ -75,7 +76,7 @@ def _state() -> dict:
             cap = last + APP_BLOCK_STEPS_H[min(len(st["app_blocks"]), len(APP_BLOCK_STEPS_H)) - 1] * 3600
             if float(st.get("cooldown_until", 0) or 0) > cap:
                 st["cooldown_until"] = round(cap, 1)
-                st["cooldown_reason"] = "post_publish (uygulama istek limiti)"
+                st["cooldown_reason"] = "post_publish (hesap yayın kısıtı)"
         st["policy_v2"] = True
     return st
 
@@ -154,7 +155,7 @@ def pace_before_publish(sleep_fn=None) -> None:
 
 
 def classify_error(body: str, code: str = "", subcode: str = "") -> str:
-    """'account' (hesap düzeyi engel/spam şüphesi/kota), 'app' (uygulama istek limiti) veya ''."""
+    """'account' (hesap düzeyi engel/spam şüphesi/kota), 'app_block' (hesap yayın kısıtı: code 4 + 2207051), 'app' (saf uygulama istek limiti) veya ''."""
     body = body or ""
     codes = {str(code)} | set(_CODE_RE.findall(body))
     subcodes = {str(subcode)} | set(_SUBCODE_RE.findall(body))
@@ -186,7 +187,7 @@ def record_block(kind: str, step: str = "", now: float | None = None) -> float:
     until = now + hours * 3600
     if until > float(st.get("cooldown_until", 0) or 0):
         st["cooldown_until"] = round(until, 1)
-        st["cooldown_reason"] = f"{step} ({ {'account': 'hesap engeli', 'app_block': 'uygulama istek limiti'}.get(kind, 'istek limiti') })"
+        st["cooldown_reason"] = f"{step} ({ {'account': 'hesap engeli', 'app_block': 'hesap yayın kısıtı'}.get(kind, 'istek limiti') })"
         st.pop("cooldown_notified", None)
     _persist()
     return hours
@@ -269,6 +270,9 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
     hour = sorted(float(e[0]) for e in st["log"] if now - float(e[0]) < 3600)
     feed_hour = sorted(float(e[0]) for e in st["log"] if e[1] == "feed" and now - float(e[0]) < 3600)
     waits = [0.0]
+    if st["log"]:
+        # Story dahil herhangi iki yayın arası en az MIN_ANY_GAP_MIN (tur başında; tur içi Post+Story eşi etkilenmez)
+        waits.append(max(float(e[0]) for e in st["log"]) + MIN_ANY_GAP_MIN * 60 - now)
     if len(hour) >= MAX_TOTAL_PER_HOUR:
         waits.append(hour[-MAX_TOTAL_PER_HOUR] + 3600 - now)
     if kind == "feed":
@@ -437,8 +441,9 @@ meta_quiet = lambda now=None: not nonessential_api_allowed(now)  # noqa: E731
 
 
 def note_token(token: str, unknown_means_changed: bool = False, now: float | None = None) -> bool:
-    """Token'ın parmak izini saklar. Token değiştiyse (ör. yeni Meta uygulaması) yalnızca UYGULAMA istek limiti
-    soğumasını kaldırır: o limit eski uygulamaya aittir. Hesap engeli (blocks) varsa dokunmaz.
+    """Token'ın parmak izini saklar. Token değiştiyse (ör. yeni Meta uygulaması) yalnızca SAF uygulama istek limiti
+    soğumasını (17/32/613, subcode'suz code 4) kaldırır. Code 4 + 2207051 (hesap yayın kısıtı, app_block) ve hesap
+    engeli (blocks) hesaba bağlıdır; token değişince kalkmaz.
     Parmak izi tokenın sha256 özetinin ilk 12 karakteridir; token'ın kendisi saklanmaz. Soğuma kaldırıldıysa True."""
     if not token:
         return False
@@ -450,7 +455,9 @@ def note_token(token: str, unknown_means_changed: bool = False, now: float | Non
     changed = (old != fp) if old else unknown_means_changed
     if not changed:
         return False
-    app_cooldown = "uygulama istek limiti" in str(st.get("cooldown_reason", ""))
+    reason = str(st.get("cooldown_reason", ""))
+    # Saf uygulama limiti nedeni "(istek limiti)"; hesap yayın kısıtı "(hesap yayın kısıtı)" (eski kayıt: "uygulama istek limiti")
+    app_cooldown = "(istek limiti)" in reason
     if app_cooldown and float(st.get("cooldown_until", 0) or 0) > now and not st.get("blocks"):
         st["cooldown_until"] = 0
         st["app_blocks"] = []
