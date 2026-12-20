@@ -34,6 +34,10 @@ QUIET_END = (7, 0)             # TSİ gece sessiz saatleri bitişi
 SAME_RUN_GAP_SEC = (20, 45)    # aynı turda iki yayın arası (Post + Story ayna) rastgele bekleme
 APP_LIMIT_COOLDOWN_H = 1       # uygulama düzeyi istek limiti (code 4/17/32/613)
 BLOCK_COOLDOWN_STEPS_H = (3, 12, 24)  # hesap düzeyi eylem engeli; 24 saatte tekrarlarsa uzar
+# code 4 + 2207051 ("Application request limit reached"): uygulamanın API çağrı limiti. Instagram uygulamasında
+# hesapta kısıt görünmez, iki hesap aynı uygulamayı paylaştığı için ikisini birden durdurur. Saatlik pencereyle
+# sıfırlandığından kısa ve kademeli bekle (20.12.2026: 12 saatlik bekleme iki hesabı gün boyu durdurdu).
+APP_BLOCK_STEPS_H = (1, 3, 6)
 
 # Hesap düzeyinde engel/şüphe anlamına gelen Meta hata işaretleri
 ACCOUNT_BLOCK_CODES = ("368",)
@@ -59,6 +63,19 @@ def _state() -> dict:
     st = data.setdefault(STATE_KEY, {})
     st.setdefault("log", [])
     st.setdefault("blocks", [])
+    st.setdefault("app_blocks", [])
+    if not st.get("policy_v2"):
+        # Eski sürüm code 4 + 2207051'i hesap engeli sayıp 12-24 saat bekletiyordu: kayıtları uygulama limitine
+        # taşı ve süren beklemeyi yeni kademeye göre (son engelden 1/3/6 saat) kısalt
+        if st["blocks"]:
+            last = max(float(b) for b in st["blocks"])
+            st["app_blocks"] = sorted(set(st["app_blocks"]) | set(st["blocks"]))
+            st["blocks"] = []
+            cap = last + APP_BLOCK_STEPS_H[min(len(st["app_blocks"]), len(APP_BLOCK_STEPS_H)) - 1] * 3600
+            if float(st.get("cooldown_until", 0) or 0) > cap:
+                st["cooldown_until"] = round(cap, 1)
+                st["cooldown_reason"] = "post_publish (uygulama istek limiti)"
+        st["policy_v2"] = True
     return st
 
 
@@ -79,6 +96,7 @@ def _persist() -> None:
 def _prune(st: dict, now: float) -> None:
     st["log"] = [e for e in st["log"] if now - float(e[0]) < 48 * 3600][-200:]
     st["blocks"] = [b for b in st["blocks"] if now - float(b) < 24 * 3600]
+    st["app_blocks"] = [b for b in st.get("app_blocks", []) if now - float(b) < 24 * 3600]
 
 
 def _fmt_tr(ts: float) -> str:
@@ -139,6 +157,9 @@ def classify_error(body: str, code: str = "", subcode: str = "") -> str:
     body = body or ""
     codes = {str(code)} | set(_CODE_RE.findall(body))
     subcodes = {str(subcode)} | set(_SUBCODE_RE.findall(body))
+    app_limit = "4" in codes or "Application request limit reached" in body
+    if app_limit and ("2207051" in subcodes or "2207051" in body):
+        return "app_block"
     if codes & set(ACCOUNT_BLOCK_CODES) or subcodes & set(ACCOUNT_BLOCK_SUBCODES) or any(s in body for s in ACCOUNT_BLOCK_SUBCODES):
         return "account"
     if codes & set(APP_LIMIT_CODES) or "Application request limit reached" in body:
@@ -155,12 +176,16 @@ def record_block(kind: str, step: str = "", now: float | None = None) -> float:
         st["blocks"].append(round(now, 1))
         n = len(st["blocks"])
         hours = BLOCK_COOLDOWN_STEPS_H[min(n, len(BLOCK_COOLDOWN_STEPS_H)) - 1]
+    elif kind == "app_block":
+        st["app_blocks"].append(round(now, 1))
+        n = len(st["app_blocks"])
+        hours = APP_BLOCK_STEPS_H[min(n, len(APP_BLOCK_STEPS_H)) - 1]
     else:
         hours = APP_LIMIT_COOLDOWN_H
     until = now + hours * 3600
     if until > float(st.get("cooldown_until", 0) or 0):
         st["cooldown_until"] = round(until, 1)
-        st["cooldown_reason"] = f"{step} ({'hesap engeli' if kind == 'account' else 'istek limiti'})"
+        st["cooldown_reason"] = f"{step} ({ {'account': 'hesap engeli', 'app_block': 'uygulama istek limiti'}.get(kind, 'istek limiti') })"
         st.pop("cooldown_notified", None)
     _persist()
     return hours

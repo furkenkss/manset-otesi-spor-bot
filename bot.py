@@ -3743,7 +3743,7 @@ def ig_check_response(resp: requests.Response, step: str):
         body = resp.text or ""
         # Hesap düzeyi engel (368 / 2207051 spam şüphesi / 2207042 günlük kota) her HTTP kodunda yakalanır
         block_kind = account_guard.classify_error(body)
-        is_rate_limit = block_kind == "account" or (
+        is_rate_limit = block_kind in ("account", "app_block") or (
             resp.status_code in (403, 429)
             and any(k in body for k in ("2207051", "Application request limit reached", '"code":4', '"code":17', '"code":32', '"code":613'))
         )
