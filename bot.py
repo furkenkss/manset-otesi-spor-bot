@@ -2469,6 +2469,46 @@ def _mark_armed_special_attempted(step: str) -> None:
         print(f"Özel paylaşım işareti yazılamadı: {exc}")
 
 
+_FIXTURE_ROW_RE = re.compile(r"^\s*(\d{1,2}[:.]\d{2})\s*\|\s*(.+?)\s+-\s+(.+?)\s*\(([^)]+)\)|^\s*(\d{1,2}[:.]\d{2})\s*\|\s*(.+?)-(.+?)\s*\(([^)]+)\)")
+
+
+def _fixture_rows_to_dicts(rows: list) -> list:
+    """"20:00 | Galatasaray-Fenerbahçe (Süper Lig)" satırlarını animasyon girdisine çevirir; okunamayan satır atlanır."""
+    out = []
+    for r in rows or []:
+        m = _FIXTURE_ROW_RE.match(str(r))
+        if not m:
+            continue
+        g = [x for x in m.groups() if x is not None]
+        t, home, away, lg = (x.strip() for x in g[:4])
+        out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": lg,
+                    "tv": get_league_tv_channel(lg) or ""})
+    return out[:8]
+
+
+def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict):
+    """Günün fikstürünü animasyonlu Reels olarak yayınlar. Dönen: yayın sonucu ya da video üretilemezse None."""
+    items = _fixture_rows_to_dicts(rows)
+    if not items or len(items) < len(rows) // 2:
+        print("Fikstür Reels: satırlar okunamadı, kart Post'una dönülüyor.")
+        return None
+    try:
+        res = video_reels.render_data_reel(
+            data_reels.render_fixture_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+            duration=12.0, rows=items, title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?",
+            date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
+            brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)))
+    except Exception as exc:
+        print(f"::warning::Fikstür Reels üretilemedi, kart Post'una dönülüyor: {exc}")
+        return None
+    if not res:
+        return None
+    ok = publish_reel(push_reel_to_github(), video_reels.append_credit(caption, res.get("credit", "")))
+    if ok:
+        video_reels.record_licenses(data, res.get("records", []), "günün fikstürü")
+    return ok
+
+
 def _special_post_done(data: dict, done_specials: list, key: str, count_key: str, post_ok) -> bool:
     """Post/carousel yayınlandığı AN özel paylaşımı 'yapıldı' işaretler ve posted.json'a yazar. Sonraki Story adımı
     Meta hatasıyla sys.exit etse bile aynı özel paylaşım ertesi turda ikinci kez yayınlanmaz (Maç Günü çift paylaşım
@@ -2612,7 +2652,11 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 rows, "", date_str, POST_IMAGE, is_story=False
             )
             _arm_special(data, done_specials, "daily_fixture_noon")
-            _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            # Kullanıcı isteği: fikstür animasyonlu Reels olarak (Reels daha çok etkileşim alıyor). Tek paylaşım:
+            # video üretilemezse eski kart Post'u. Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez).
+            _p_ok = _publish_fixture_reel(rows, now_tr, sanitize_and_validate_caption(caption), data)
+            if _p_ok is None:
+                _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
