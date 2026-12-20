@@ -50,15 +50,10 @@
     "https://www.sozcu.com.tr/8-gol-yiyen-takimin-teknik-direktorunden-basin-toplantisinda-olay-istek-kimse-ne-oldugunu-anlayamadi-p392063",
     "https://www.cnnturk.com/spor/futbol/okan-buruk-transfer-yapabilmemiz-icin-yer-acmamiz-gerekiyor-3509372",
     "https://www.aspor.com.tr/futbol/2026/12/19/barcelona-sahasinda-real-sociedadi-3-golle-gecti",
-    "https://www.cnnturk.com/spor/futbol/ugur-ucar-galatasarayda-cok-kaliteli-oyuncular-var-3509369"
+    "https://www.cnnturk.com/spor/futbol/ugur-ucar-galatasarayda-cok-kaliteli-oyuncular-var-3509369",
+    "https://www.aspor.com.tr/basketbol/2026/12/20/besiktas-reggie-perryyi-kadrosuna-katti"
   ],
   "today_items": [
-    {
-      "category": "MİLLİ TAKIM",
-      "source": "Hürriyet Spor",
-      "title": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!",
-      "d": "2026-12-20"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -172,6 +167,13 @@
       "source": "CNN Türk Spor",
       "title": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var",
       "d": "2026-12-20"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "A Spor",
+      "title": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
+      "sum": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
+      "d": "2026-12-20"
     }
   ],
   "daily_counts": {
@@ -188,16 +190,16 @@
       "breaking": 1
     },
     "2026-12-20": {
-      "reels": 3,
+      "reels": 4,
       "posts": 0,
       "stories": 4,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-20T08:37:57.570809+03:00",
+  "last_post_iso": "2026-12-20T16:25:21.799089+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -211,51 +213,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797683195.2369218,
-      "kw": [
-        "beşiktaş",
-        "borcu"
-      ],
-      "title": "Beşiktaş'ın borcu açıklandı!"
-    },
-    {
-      "ts": 1797684060.691361,
-      "kw": [
-        "alperen",
-        "grizzlies",
-        "memphis",
-        "potasına",
-        "sayı",
-        "şengün"
-      ],
-      "title": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!"
-    },
-    {
-      "ts": 1797685715.242674,
-      "kw": [
-        "beşiktaş",
-        "galatasaray",
-        "oynayacak",
-        "stoper",
-        "transferde",
-        "yarışı",
-        "yerinden"
-      ],
-      "title": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak"
-    },
-    {
-      "ts": 1797686659.7802715,
-      "kw": [
-        "başladı",
-        "beşiktaş",
-        "divan",
-        "kulübü",
-        "kurulu",
-        "toplantısı"
-      ],
-      "title": "Beşiktaş Kulübü divan kurulu toplantısı başladı"
-    },
     {
       "ts": 1797690386.777689,
       "kw": [
@@ -465,6 +422,17 @@
         "uğur"
       ],
       "title": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var"
+    },
+    {
+      "ts": 1797773373.7572474,
+      "kw": [
+        "beşiktaş",
+        "kadrosuna",
+        "kattı",
+        "perry",
+        "reggie"
+      ],
+      "title": "Beşiktaş, Reggie Perry'yi kadrosuna kattı"
     }
   ],
   "posted_scores": [
@@ -495,7 +463,8 @@
     "0537": 1797745077.988165,
     "0603": 1797746628.7270904,
     "breaking-06": 1797747855.2712452,
-    "breaking-12": 1797769423.7830684
+    "breaking-12": 1797769423.7830684,
+    "1324": 1797773122.3410487
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -507,18 +476,19 @@
       [
         1797745223.7,
         "feed"
+      ],
+      [
+        1797773373.8,
+        "feed"
       ]
     ],
     "blocks": [],
-    "cooldown_until": 1797791040.7,
-    "cooldown_reason": "post_publish (uygulama istek limiti)",
-    "app_blocks": [
-      1797747883.8,
-      1797755292.7,
-      1797769440.7
-    ],
+    "cooldown_until": 0,
+    "cooldown_reason": "token değişti: uygulama limiti soğuması kaldırıldı",
+    "app_blocks": [],
     "policy_v2": true,
-    "last_limit_hit": 1797769440.7
+    "last_limit_hit": 1797769440.7,
+    "token_fp": "d2a7298a0f63"
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
@@ -641,13 +611,48 @@
       "t": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var",
       "s": "",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-20",
+      "t": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
+      "s": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
+      "c": "RESMİ TRANSFER"
     }
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 3,
-      "other": 4,
+      "publish": 11,
+      "other": 5,
       "limit": 1
     }
-  }
+  },
+  "video_specials": {
+    "2026-12-20": []
+  },
+  "media_licenses": [
+    {
+      "at": "2026-12-20T13:29:33Z",
+      "context": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
+      "provider": "pixabay",
+      "id": "202760",
+      "page_url": "https://pixabay.com/videos/id-202760/",
+      "author": "Matthias_Groeneveld",
+      "license": "Pixabay İçerik Lisansı (ücretsiz, ticari kullanım serbest)",
+      "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2026-12-20T13:29:33Z",
+      "context": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
+      "provider": "pixabay",
+      "id": "103462",
+      "page_url": "https://pixabay.com/videos/id-103462/",
+      "author": "ahrr_791",
+      "license": "Pixabay İçerik Lisansı (ücretsiz, ticari kullanım serbest)",
+      "license_url": "https://pixabay.com/service/license-summary/"
+    }
+  ],
+  "video_clips_used": [
+    "pixabay:202760",
+    "pixabay:103462"
+  ]
 }
