@@ -62,6 +62,7 @@ from media_host import publish_media
 from category_desks import desk_review
 import account_guard
 import sports_history
+import match_preview
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -4781,6 +4782,16 @@ def main():
 
     today_key = now_tr.strftime("%Y-%m-%d")
     data["daily_counts"].setdefault(today_key, {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
+
+    # Maç önü "Kim kazanır?" Story'si: normal Story'nin yerine geçer, sayı artmaz (match_preview.py)
+    if mode == "story" and data["daily_counts"][today_key].get("stories", 0) < MAX_DAILY_STORIES:
+        if match_preview.try_publish(now_tr, data, date_str, STORY_IMAGE, big_clubs=TURKISH_BIG_CLUBS,
+                                     upload=upload_to_imgbb, publish=publish_story,
+                                     standings_fn=fetch_superlig_standings, color_fn=get_club_poster_color):
+            data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            save_posted(data)
+            write_step_summary("MAÇ ÖNÜ STORY", "Kim kazanır?", "Maç önü Story yayınlandı")
+            return
 
     # Özel spor kartları (Tarihte Bugün, Hafta Sonu Rehberi, Maç Günü, Puan Durumu, Efsaneler, NBA, Gün Sonu Skorları)
     if mode in ("post", "story"):
