@@ -83,6 +83,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Varsayılan checkout, tetiklendiği andaki commit'i (github.sha) alır. Aynı concurrency grubunda bekleyen
+          # ikinci tur, birincinin commit ettiği posted.json (slot kilidi, özel paylaşım anahtarları) olmadan
+          # eski dosyayla çalışıp aynı gönderiyi tekrar atıyordu (20.12.2026 çift NBA fikstürü). Her zaman
+          # varsayılan dalın GÜNCEL ucunu al.
+          # Deneme modunda (dry_run) seçilen dal korunur: değişiklik dalında test edilebilsin.
+          ref: ${{ inputs.dry_run && github.ref_name || github.event.repository.default_branch }}
 
       - name: Set up Python
         uses: actions/setup-python@v5

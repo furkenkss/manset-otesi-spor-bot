@@ -35,6 +35,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 ## Workflow'lar (`.github/workflows/`)
 - `spor_bot.yml`: 12 Reels, 7 Post/özel kart (NBA, günün fikstürü, skor carousel, haber), 12 Story, 2 saatte bir son dakika/anlık büyük kulüp skor taraması (:56; haber botunun cron pencereleriyle çakışmasın diye cron dakikaları kaydırıldı, bkz. spor_bot.yml başlığı). Saatler TSİ = UTC+3, dakikalar GitHub yoğunluğundan kaçınmak için kasıtlı "tuhaf" (37, 7, 49...).
   Bot kendi içinde 45–150 sn rastgele bekler; `timeout-minutes: 10`. Tek `concurrency` grubu (`cancel-in-progress: false`; GitHub grupta yalnızca 1 bekleyen çalıştırma tutar).
+- Checkout `ref` her zaman varsayılan dalın güncel ucudur (dry_run'da seçilen dal): varsayılan checkout tetik anındaki commit'i alır, concurrency'de bekleyen ikinci tur eski `posted.json` ile (slot kilidi yok) çalışıp çift paylaşım yapıyordu (20.12.2026). Özel paylaşım yayınında Meta rate-limit çıkar ve doğrulama sonuçsuzsa anahtar `_arm_special` ile 'yapıldı' yazılır; maç sonucu kartı yazılmaz, soğuma sonrası yeniden denenir (kickoff+11 sa, ertesi sabah 07–11 arası maçın tarihiyle).
 - `posted.json` commit adımı `if: always()` ve çakışmada uzak sürümle birleştirip yeniden dener. Bu, yayın sonrası hata olsa bile tekrar paylaşımı önler; bozma.
 - Telegram köprüsü ve `GH_SYNC_PAT` haber reposundadır; o köprü bu repoyu da günceller.
 
