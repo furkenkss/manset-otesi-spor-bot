@@ -18,6 +18,7 @@ Seslendirme yoktur.
 from __future__ import annotations
 
 import html
+import io
 import json
 import os
 import random
@@ -404,6 +405,31 @@ def _clip_key(c: dict) -> str:
     return f"{c['provider']}:{c['id']}"
 
 
+def _clip_looks_blank(path: Path, duration: float) -> bool:
+    """Klibin %25/%50/%75 karelerine bakar: hepsi neredeyse detaysız (düz renk, bulanık beyaz ekran) ise True.
+    Böyle klip Reels'in üstünü boş gösterir (20.12.2026 deneme turu: beyaz bulanık ekran klibi)."""
+    try:
+        from PIL import ImageFilter, ImageStat
+        flat = 0
+        for frac in (0.25, 0.5, 0.75):
+            r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0.0, duration * frac):.2f}", "-i", str(path),
+                                "-frames:v", "1", "-vf", "scale=160:-2", "-f", "image2pipe", "-vcodec", "png", "-"],
+                               capture_output=True, timeout=30)
+            if r.returncode != 0 or not r.stdout:
+                return False
+            g = Image.open(io.BytesIO(r.stdout)).convert("L")
+            sd = ImageStat.Stat(g).stddev[0]
+            e = g.filter(ImageFilter.GaussianBlur(1)).filter(ImageFilter.FIND_EDGES)
+            edges = ImageStat.Stat(e.crop((3, 3, e.width - 3, e.height - 3))).mean[0]  # kenar çerçevesi hariç
+            mean = ImageStat.Stat(g).mean[0]
+            # düz renk ya da odak dışı açık renk ekran (yazı katmanının altında "boş" görünür)
+            if (sd < 14 and edges < 4.0) or (mean > 165 and sd < 30 and edges < 3.0):
+                flat += 1
+        return flat >= 2
+    except Exception:
+        return False
+
+
 def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 3, used: set | None = None,
                       forbidden_tags: tuple = DEFAULT_FORBIDDEN, prefer_tags: tuple = (), pixabay_category: str = "",
                       archive_queries: list[str] | None = None, min_seconds: float = 3.0,
@@ -481,6 +507,10 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
         v = info.get("video") if info else None
         if not v or info.get("duration", 0) < min_seconds or min(v["w"], v["h"]) < 360:
             print(f"Klip reddedildi ({_clip_key(c)}): okunamadı veya çok kısa/küçük")
+            dest.unlink(missing_ok=True)
+            continue
+        if _clip_looks_blank(dest, info.get("duration", 0)):
+            print(f"Klip reddedildi ({_clip_key(c)}): neredeyse boş/düz görüntü (bulanık beyaz, düz renk)")
             dest.unlink(missing_ok=True)
             continue
         c = dict(c, path=str(dest), probe_duration=info["duration"],
