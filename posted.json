@@ -456,7 +456,8 @@
     "breaking-12": 1797769423.7830684,
     "1324": 1797773122.3410487,
     "breaking-14": 1797776636.122235,
-    "1427": 1797776873.8190742
+    "1427": 1797776873.8190742,
+    "1433": 1797777251.3816729
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -483,11 +484,13 @@
       ]
     ],
     "blocks": [],
-    "cooldown_until": 0,
-    "cooldown_reason": "token değişti: uygulama limiti soğuması kaldırıldı",
-    "app_blocks": [],
+    "cooldown_until": 1797780962.0,
+    "cooldown_reason": "post_publish (uygulama istek limiti)",
+    "app_blocks": [
+      1797777362.0
+    ],
     "policy_v2": true,
-    "last_limit_hit": 1797769440.7,
+    "last_limit_hit": 1797777362.0,
     "token_fp": "d2a7298a0f63"
   },
   "last_motion_style": "pan_left",
@@ -632,9 +635,9 @@
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 17,
-      "other": 7,
-      "limit": 1
+      "publish": 20,
+      "other": 8,
+      "limit": 2
     }
   },
   "video_specials": {
