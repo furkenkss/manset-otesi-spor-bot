@@ -85,6 +85,17 @@ def _fmt_tr(ts: float) -> str:
     return datetime.fromtimestamp(ts, TR_TZ).strftime("%d.%m %H:%M")
 
 
+def cooldown_message(now: float | None = None) -> str:
+    """Meta engeli sonrası soğuma sürüyorsa açıklama döner, yoksa boş metin. Elle çalıştırmalar da buna uyar."""
+    import time as _time
+    now = _time.time() if now is None else now
+    st = _state()
+    until = float(st.get("cooldown_until", 0) or 0)
+    if until > now:
+        return f"Hesap soğumada ({st.get('cooldown_reason', 'Meta engeli')}); {_fmt_tr(until)} TSİ'ye kadar paylaşım yok"
+    return ""
+
+
 def in_quiet_hours(now_tr: datetime) -> bool:
     hm = (now_tr.hour, now_tr.minute)
     return QUIET_START <= hm < QUIET_END

@@ -2432,7 +2432,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             return True
 
     # 0B. SABAH NBA SONUÇLARI POST/STORY AYNA (09 TSİ, maçlar bittikten sonra)
-    if mode == "post" and 8 <= h <= 12 and "nba_results_morning" not in done_specials:
+    # Pencere 15:59'a kadar: sabah turu Meta soğumasına denk gelirse 15:03 turu yine paylaşır
+    if mode == "post" and 8 <= h <= 15 and "nba_results_morning" not in done_specials and "nba_results" not in done_specials:
         nba_yest = [ev for ev in fetch_espn_scoreboard("basketball", "nba", yest_espn) if ev["state"] == "post"]
         if nba_yest:
             night_label = f"{(day - timedelta(days=1)).day} {TR_MONTHS[(day - timedelta(days=1)).month - 1]} gecesi" if "TR_MONTHS" in globals() else "Dün gece"
@@ -3761,6 +3762,14 @@ def ig_check_response(resp: requests.Response, step: str):
             except Exception:
                 pass
             sys.exit(0)
+        if resp.status_code == 400 and ("2207052" in body or '"code":9004' in body):
+            # Meta medyayı barındırma adresinden (ImgBB vb.) indiremedi: hesap sorunu değil, botu kırmızıya düşürme
+            print("::warning::Instagram medyayı barındırma adresinden indiremedi (9004/2207052). Bu tur güvenli şekilde atlanıyor.")
+            try:
+                send_ops_notification("Instagram medya indiremedi (9004)", f"Adım: {step} | Bu tur atlandı, sonraki turda devam eder.", level="warn")
+            except Exception:
+                pass
+            sys.exit(0)
         if resp.status_code == 400 and ("2207027" in body or '"code":9007' in body):
             # Yeniden denemelere rağmen "Media ID is not available": Instagram tarafında geçici; botu kırmızıya düşürme
             print("::warning::Instagram medyayı yeniden denemelerden sonra da hazırlamadı (9007). Bu tur güvenli şekilde atlanıyor.")
@@ -4388,6 +4397,13 @@ GUARD_MAX_WAIT_SEC = 4 * 60
 def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
     """Zamanlanmış turda bot/spam incelemesine karşı kontrol (account_guard.py). (devam_et, en_az_bekleme_sn)."""
     if SKIP_JITTER:  # elle çalıştırma / deneme modu: kullanıcı bilerek tetikledi
+        # Tempo ve gece kuralları elle çalıştırmaya uygulanmaz, ama Meta engeli sonrası soğuma uygulanır:
+        # engel sürerken yapılan her yeni deneme engeli uzatıyor (20.12.2026'da 3 saatlik soğuma 12 saate çıktı).
+        cool = "" if DRY_RUN else account_guard.cooldown_message()
+        if cool:
+            print(f"::warning::Hesap koruma (elle çalıştırma): tur atlanıyor. {cool}")
+            write_step_summary("HESAP KORUMA - ATLANDI", cool)
+            return False, 0
         return True, 0
     quota = account_guard.fetch_meta_quota(GRAPH_BASE, IG_USER_ID, IG_ACCESS_TOKEN, requests)
     if quota:
