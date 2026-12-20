@@ -2431,11 +2431,10 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         upcoming = [ev for ev in nba_games if ev["state"] == "pre"]
         if upcoming:
             upcoming.sort(key=lambda e: (0 if any(b in f"{e['home']} {e['away']}".lower() for b in ("houston", "rockets", "76ers", "philadelphia")) else 1, e["tr_time"]))
-            rows = [f"{ev['tr_time']} | {ev['home'][:14]} - {ev['away'][:14]}" for ev in upcoming[:8]]
-            build_table_card_image(
-                "NBA GECE FİKSTÜRÜ", "BU GECE PARKEDE KİMLER VAR?", "Tüm maç saatleri TSİ",
-                rows, "", date_str, POST_IMAGE, is_story=False
-            )
+            import sports_cards
+            # NBA geleneği: deplasman @ ev sahibi
+            rows = [f"{ev['tr_time']} | {ev['away']} @ {ev['home']}" for ev in upcoming[:8]]
+            sports_cards.build_nba_fixture_card(upcoming, POST_IMAGE, date_str, "Tüm maç saatleri TSİ", story=False)
             caption = (
                 f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
                 + "\n".join(rows)
@@ -2444,10 +2443,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             )
             p_url = upload_to_imgbb(POST_IMAGE)
             publish_feed_post(p_url, sanitize_and_validate_caption(caption))
-            build_table_card_image(
-                "NBA GECE FİKSTÜRÜ", "BU GECE PARKEDE KİMLER VAR?", "Yeni post yayında • Saatler TSİ",
-                rows, "", date_str, STORY_IMAGE, is_story=True
-            )
+            sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str, "Yeni post yayında", story=True)
             publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("nba_fixture_night")
             data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
