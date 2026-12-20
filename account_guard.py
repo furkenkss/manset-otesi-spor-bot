@@ -13,6 +13,7 @@ Bu modül iki repoda da aynıdır.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 import re
@@ -408,3 +409,28 @@ def nonessential_api_allowed(now: float | None = None) -> bool:
 
 
 meta_quiet = lambda now=None: not nonessential_api_allowed(now)  # noqa: E731
+
+
+def note_token(token: str, unknown_means_changed: bool = False, now: float | None = None) -> bool:
+    """Token'ın parmak izini saklar. Token değiştiyse (ör. yeni Meta uygulaması) yalnızca UYGULAMA istek limiti
+    soğumasını kaldırır: o limit eski uygulamaya aittir. Hesap engeli (blocks) varsa dokunmaz.
+    Parmak izi tokenın sha256 özetinin ilk 12 karakteridir; token'ın kendisi saklanmaz. Soğuma kaldırıldıysa True."""
+    if not token:
+        return False
+    now = time.time() if now is None else now
+    st = _state()
+    fp = hashlib.sha256(token.encode("utf-8")).hexdigest()[:12]
+    old = st.get("token_fp")
+    st["token_fp"] = fp
+    changed = (old != fp) if old else unknown_means_changed
+    if not changed:
+        return False
+    app_cooldown = "uygulama istek limiti" in str(st.get("cooldown_reason", ""))
+    if app_cooldown and float(st.get("cooldown_until", 0) or 0) > now and not st.get("blocks"):
+        st["cooldown_until"] = 0
+        st["app_blocks"] = []
+        st["cooldown_reason"] = "token değişti: uygulama limiti soğuması kaldırıldı"
+        print("Hesap koruma: yeni token algılandı, eski uygulamanın istek limiti soğuması kaldırıldı.")
+        _persist()
+        return True
+    return False
