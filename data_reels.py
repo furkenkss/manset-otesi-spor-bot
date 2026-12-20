@@ -2027,7 +2027,7 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
         if c > 0:
             off = (1 - c) * 30
             _rr(im, SAFE_X, close_y + off, W - SAFE_X, close_y + close_h + off, 20, accent, c)
-            cf, cl, _ = _fit_text("Hangi maçı izleyeceksin? Yorumlara yaz", CONTENT_W - 40, 36, 22, True, 1)
+            cf, cl, _ = _fit_text("Maç sonu skor tahminini yorumlara yaz!", CONTENT_W - 40, 36, 22, True, 1)
             _text(d, (W / 2, close_y + close_h / 2 + off + 1), cl[0], cf, _on_color(accent), c, anchor="mm")
 
     return _run(out_path, duration, base, intro, 1.0, dyn, None, brand, audio_path)
