@@ -1937,12 +1937,14 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
             dt_str = ev.get("date", "")
             tr_time = ""
             tr_date = ""
+            start_ts = 0.0
             if dt_str:
                 try:
                     dt_utc = datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
                     dt_tr = dt_utc.astimezone(TR_TZ)
                     tr_time = dt_tr.strftime("%H:%M")
                     tr_date = dt_tr.strftime("%Y-%m-%d")
+                    start_ts = dt_utc.timestamp()
                 except Exception:
                     pass
             goals = []
@@ -1976,6 +1978,7 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                 "state": state,  # pre, in, post
                 "tr_time": tr_time,
                 "tr_date": tr_date,
+                "start_ts": start_ts,
                 "venue": comp.get("venue", {}).get("fullName", ""),
                 "home_logo": home.get("team", {}).get("logo", ""),
                 "away_logo": away.get("team", {}).get("logo", ""),
@@ -2442,6 +2445,30 @@ def story_from_post(post_path: Path, story_path: Path, note: str = "YENİ POST Y
     canvas.save(story_path, format="JPEG", quality=92)
 
 
+def _arm_special(data: dict, done_specials: list, key: str) -> None:
+    """Özel paylaşım yayına gitmeden hemen önce çağrılır. Yayın adımı Meta rate-limit (403 code 4 / 2207051) ile
+    kesilir ve yayının gerçekten çıkıp çıkmadığı doğrulanamazsa (doğrulama GET'i de aynı limite takılabiliyor),
+    ig_check_response bu anahtarı 'yapıldı' sayar: Instagram çoğu zaman gönderiyi yine de yayınlıyor ve ikinci
+    bir turda tekrar atmak (20.12.2026 çift NBA fikstürü) kaçırılan bir özel paylaşımdan daha kötü.
+    Maç sonucu kartı bunun dışındadır (try_instant_big_club_score_card kendi anahtarıyla soğuma sonrası yeniden dener)."""
+    _ARMED_SPECIAL.clear()
+    _ARMED_SPECIAL.update({"data": data, "done": done_specials, "key": key})
+
+
+def _mark_armed_special_attempted(step: str) -> None:
+    """Rate-limit ile kesilen *_publish adımında doğrulama sonuçsuzsa silahlı özel paylaşımı 'yapıldı' yazar ve kaydeder."""
+    if not step.endswith("_publish") or not _ARMED_SPECIAL:
+        return
+    try:
+        key, done = _ARMED_SPECIAL["key"], _ARMED_SPECIAL["done"]
+        if key not in done:
+            done.append(key)
+        save_posted(_ARMED_SPECIAL["data"])
+        print(f"::notice::Özel paylaşım '{key}' rate-limit sonrası 'denendi' olarak kaydedildi (çift paylaşımı önler).")
+    except Exception as exc:
+        print(f"Özel paylaşım işareti yazılamadı: {exc}")
+
+
 def _special_post_done(data: dict, done_specials: list, key: str, count_key: str, post_ok) -> bool:
     """Post/carousel yayınlandığı AN özel paylaşımı 'yapıldı' işaretler ve posted.json'a yazar. Sonraki Story adımı
     Meta hatasıyla sys.exit etse bile aynı özel paylaşım ertesi turda ikinci kez yayınlanmaz (Maç Günü çift paylaşım
@@ -2489,6 +2516,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
             )
             p_url = upload_to_imgbb(POST_IMAGE)
+            _arm_special(data, done_specials, "nba_fixture_night")
             _p_ok = publish_feed_post(p_url, sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "nba_fixture_night", count_key, _p_ok)
             sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str, "Yeni post yayında", story=True)
@@ -2514,6 +2542,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
             )
             urls = [upload_to_imgbb(p) for p in slides]
+            _arm_special(data, done_specials, "nba_results_morning")
             ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
             if ok:
                 _special_post_done(data, done_specials, "nba_results_morning", count_key, ok)
@@ -2582,6 +2611,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Tüm başlama saatleri TSİ",
                 rows, "", date_str, POST_IMAGE, is_story=False
             )
+            _arm_special(data, done_specials, "daily_fixture_noon")
             _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
@@ -2718,6 +2748,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "HAFTA SONU REHBERİ", "HAFTA SONU HANGİ MAÇLAR VAR?", "Cumartesi & Pazar • Saatler TSİ",
                 rows, "", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248)
             )
+            _arm_special(data, done_specials, "weekend_guide")
             _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "weekend_guide", count_key, _p_ok)
             build_table_card_image(
@@ -2747,6 +2778,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 + random.choice(SHARE_CTAS)
                 + "\n@mansetotesispor\n#süperlig #puandurumu #futbol #galatasaray #fenerbahçe #beşiktaş #trabzonspor"
             )
+            _arm_special(data, done_specials, "standings")
             _special_post_done(data, done_specials, "standings", count_key, publish_feed_post(upload_to_imgbb(POST_IMAGE), caption))
             if "standings" not in done_specials:
                 done_specials.append("standings")
@@ -2771,6 +2803,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             + random.choice(SHARE_CTAS)
             + "\n#efsaneler #futbol #süperlig #nostalji #spor"
         )
+        _arm_special(data, done_specials, "legends")
         _leg_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
         done_specials.append("legends")
         data["used_legends"] = (data.get("used_legends", []) + [leg["name"]])[-len(LEGENDS_DATA):]
@@ -2884,9 +2917,11 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             )
 
             if len(slide_urls) >= 2:
+                _arm_special(data, done_specials, "daily_scores")
                 scores_ok = publish_carousel_post(slide_urls, caption, review_image=Path("carousel_slide_0.jpg"))
                 summary_label = f"CAROUSEL ({len(slide_urls)} Lig)"
             else:
+                _arm_special(data, done_specials, "daily_scores")
                 scores_ok = publish_feed_post(slide_urls[0], caption)
                 summary_label = "POST - MAÇ SONUÇLARI"
             if scores_ok:
@@ -3064,11 +3099,27 @@ def fetch_match_stats(sport: str, league: str, event_id: str, home_id: str = "")
         print(f"Maç istatistiği alınamadı: {exc}")
         return []
 
+def _result_window_ok(ev: dict, now_tr: datetime) -> bool:
+    """Biten maçın sonucu ne zamana kadar paylaşılabilir: başlangıçtan 11 saat (maç ~2 sa + 8 saat Meta soğuması/
+    gece payı). Gece sessizliği ya da soğuma yüzünden akşam çıkamayan sonuç ertesi sabah 07:00-11:00 turlarında
+    (başlangıçtan en çok 20 saat) maçın tarihiyle çıkar."""
+    ts = float(ev.get("start_ts") or 0)
+    if not ts:
+        return ev.get("tr_date") == now_tr.strftime("%Y-%m-%d")
+    age_h = (now_tr.timestamp() - ts) / 3600
+    if age_h < 0:
+        return False
+    return age_h <= 11 or (7 <= now_tr.hour < 11 and age_h <= 20)
+
+
 def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str, big_only: bool = False) -> bool:
     """Türk büyük kulüplerinin yeni biten maçını Türkçe isimler + gerçek istatistiklerle yayınlar."""
+    _ARMED_SPECIAL.clear()  # maç sonucu kartı rate-limitte "yapıldı" sayılmaz: soğuma sonrası yeniden denenir
     today_key = now_tr.strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
+    yest_espn = (now_tr - timedelta(days=1)).strftime("%Y%m%d")
     posted_scores = set(data.get("posted_scores", []))
+    _orig_date_str = date_str
     target_leagues = [
         ("soccer", "tur.1", "SÜPER LİG"),
         ("soccer", "uefa.champions", "ŞAMPİYONLAR LİGİ"),
@@ -3076,16 +3127,26 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
         ("soccer", "uefa.europa.conf", "KONFERANS LİGİ"),
     ]
     for sport, lg, lg_label in target_leagues:
-        for ev in fetch_espn_scoreboard(sport, lg, today_espn):
-            if ev["state"] != "post" or ev["tr_date"] != today_key:
+        # Bugün + dün: gece yarısını aşan ya da Meta soğuması/gece sessizliği yüzünden bekleyen sonuç kaybolmasın
+        _evs = fetch_espn_scoreboard(sport, lg, today_espn)
+        _seen_ids = {e.get("id") for e in _evs}
+        _evs += [e for e in fetch_espn_scoreboard(sport, lg, yest_espn) if e.get("id") not in _seen_ids]
+        for ev in _evs:
+            if ev["state"] != "post" or not ev.get("tr_date"):
+                continue
+            if not _result_window_ok(ev, now_tr):
                 continue
             match_text = f"{ev['home']} {ev['away']}".lower()
             is_big = any(b in match_text for b in ("galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "trabzonspor", "başakşehir", "basaksehir"))
             if not is_big and (lg != "tur.1" or big_only):
                 continue
-            score_key = f"{today_key}|{lg}|{ev['home']}|{ev['away']}"
+            score_key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"  # maçın kendi günü: tek seferlik anahtar
             if score_key in posted_scores:
                 continue
+            date_str = _orig_date_str
+            if ev["tr_date"] != today_key:  # ertesi sabah paylaşılan sonuç: kartta maçın tarihi yazar
+                _d = datetime.strptime(ev["tr_date"], "%Y-%m-%d")
+                date_str = f"{_d:%d.%m.%Y}" + date_str[10:]
             if not is_big:
                 # Diğer Süper Lig maçları: maç sonunda yalnızca Story (Post akışını doldurmasın)
                 if data["daily_counts"][today_key].get("stories", 0) >= MAX_DAILY_STORIES:
@@ -3900,6 +3961,7 @@ def upload_to_imgbb(image_path: Path) -> str:
 VERIFY_WINDOW_SEC = 600
 _PUBLISH_CTX: dict = {"caption": "", "started": 0.0}   # yayın fonksiyonları doldurur
 _PUBLISHED_IDS: set = set()                            # bu turda yayınlandığını bildiğimiz medya id'leri
+_ARMED_SPECIAL: dict = {}                              # yayın öncesi "denendi" işaretlenecek özel paylaşım (data, liste, anahtar)
 _PUBLISH_HALTED = False                                # doğrulamayla yayın bulundu: tur içinde başka yayın yapılmaz
 
 
@@ -3992,6 +4054,7 @@ def ig_check_response(resp: requests.Response, step: str):
             if _ok_payload is not None:
                 return _ok_payload
             print("::warning::Meta geçici istek/eylem sınırı (rate-limit). Kırmızı hata maili yerine bu tur güvenli şekilde atlanıyor.")
+            _mark_armed_special_attempted(step)
             # Engel sürerken her turda yeniden denemek incelemeyi ağırlaştırır: hesabı soğumaya al
             _cool_h = account_guard.record_block(block_kind or "app", step)
             try:
@@ -4032,6 +4095,7 @@ def ig_check_response(resp: requests.Response, step: str):
             if _ok_payload is not None:
                 return _ok_payload
             print("::warning::Meta geçici rate-limit tespit edildi; bu tur güvenli şekilde atlanıyor.")
+            _mark_armed_special_attempted(step)
             _cool_h = account_guard.record_block(_bk, step)
             try:
                 send_ops_notification("Instagram Rate Limit / Eylem Kısıtı",
