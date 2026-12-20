@@ -119,11 +119,32 @@ def load_bank(page_kind: str, bank_dir: Path | None = None) -> list[dict]:
     return good
 
 
-def pick_next_item(bank: list[dict], state: dict) -> dict | None:
+def _norm(t: str) -> str:
+    return re.sub(r"\s+", " ", (t or "").strip().lower())
+
+
+def already_on_instagram(item: dict, recent_captions: list[str] | None) -> bool:
+    """Kartın kancası/başlığı son gönderilerin açıklamasında geçiyorsa True. Meta yayını tamamlayıp yine de hata
+    döndürdüğünde (ör. 2207051) durum kaydı kaçabiliyor; bu kontrol aynı kartın ikinci kez paylaşılmasını önler."""
+    if not recent_captions:
+        return False
+    hook, title = _norm(item.get("hook", "")), _norm(item.get("title", ""))
+    for cap in recent_captions:
+        c = _norm(cap)
+        if (hook and hook in c) or (title and f"• {title}" in c):
+            return True
+    return False
+
+
+def pick_next_item(bank: list[dict], state: dict, recent_captions: list[str] | None = None) -> dict | None:
     """Kullanılmamış kartlardan seçer; aynı seriyi/kategoriyi art arda vermez. Banka biterse en eski
     kullanılanlardan yeniden başlar (son 10 kart hariç), böylece akış hiç durmaz ama yakın tekrar olmaz."""
     if not bank:
         return None
+    for it in bank:
+        if already_on_instagram(it, recent_captions) and it["id"] not in state.get("used", []):
+            print(f"Özgün kart zaten Instagram'da yayında, kullanıldı sayılıyor: {it['id']}")
+            mark_used(it, state)
     used = list(state.get("used", []))
     used_set = set(used)
     pool = [it for it in bank if it["id"] not in used_set]
@@ -307,7 +328,7 @@ def render_cover(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     d.rounded_rectangle([(W - MARGIN - pw, py), (W - MARGIN, py + 70)], radius=35, outline=(*accent, 255), width=3)
     d.text((W - MARGIN - pw // 2, py + 35), label, font=pf, fill=WHITE, anchor="mm")
     d.text((MARGIN, py + 35), "KAYDET", font=_font(26, True), fill=MUTED, anchor="lm")
-    _footer(d, W, H, page, accent, "ÖZGÜN BİLGİ KARTI")
+    _footer(d, W, H, page, accent, "")
     im.convert("RGB").save(out, "JPEG", quality=94)
     return out
 
@@ -493,6 +514,8 @@ def run_original_carousel(
     max_daily_stories: int = 16,
     out_dir: Path = Path("."),
     force: bool = False,
+    recent_captions: list[str] | None = None,
+    save_fn: Callable[[dict], None] | None = None,
 ) -> tuple[bool, str]:
     """Günde en çok 2 (sabah/akşam) özgün carousel yayınlar. Durum `data` içinde tutulur:
     data['original_content'] = {used, last_series, last_category}; slot kilidi data['special_days'][gün].
@@ -509,7 +532,7 @@ def run_original_carousel(
 
     state = data.setdefault("original_content", {})
     bank = load_bank(page_kind)
-    item = pick_next_item(bank, state)
+    item = pick_next_item(bank, state, recent_captions)
     if not item:
         return False, "özgün içerik bankası boş"
 
@@ -528,10 +551,14 @@ def run_original_carousel(
     urls = [upload_fn(p) for p in slides]
     if not all(urls):
         return False, "görsel yükleme başarısız"
-    pub_id = publish_carousel_fn(urls, caption, review_image=slides[0])
+    # Kart ve slot yayından ÖNCE kullanıldı sayılır ve kaydedilir: yayın fonksiyonu Meta hatasında süreci sonlandırsa
+    # (sys.exit) bile durum kaybolmaz, aynı kart bir sonraki turda tekrar paylaşılmaz.
     mark_used(item, state)
     if slot not in done:
         done.append(slot)
+    if save_fn:
+        save_fn(data)
+    pub_id = publish_carousel_fn(urls, caption, review_image=slides[0])
     if not pub_id:
         return False, f"kurul reddetti [{item['id']}]"
     counts["originals"] = counts.get("originals", 0) + 1
