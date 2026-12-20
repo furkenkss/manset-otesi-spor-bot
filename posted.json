@@ -419,7 +419,7 @@
     "breaking-14": 1797776636.122235,
     "1427": 1797776873.8190742,
     "1433": 1797777251.3816729,
-    "1603": 1797782625.7924669
+    "1603": 1797782758.9372268
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -446,14 +446,15 @@
       ]
     ],
     "blocks": [],
-    "cooldown_until": 1797793489.2,
+    "cooldown_until": 1797793722.0,
     "cooldown_reason": "post_publish (uygulama istek limiti)",
     "app_blocks": [
       1797777362.0,
-      1797782689.2
+      1797782689.2,
+      1797782922.0
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797782689.2,
+    "last_limit_hit": 1797782922.0,
     "token_fp": "d2a7298a0f63"
   },
   "last_motion_style": "pan_left",
