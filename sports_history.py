@@ -314,8 +314,11 @@ def credit_text(rec: dict | None) -> str:
     who = (rec.get("author") or "").strip()
     if rec.get("provider") == "wikimedia":
         return f"Fotoğraf: {who + ' / ' if who else ''}Wikimedia Commons ({rec.get('license', '')})"
-    site = {"pexels": "Pexels", "pixabay": "Pixabay", "unsplash": "Unsplash"}.get(rec.get("provider"), "Pixabay")
-    return f"Fotoğraf: {who + ' / ' if who else ''}{site}"
+    if rec.get("provider") == "unsplash":
+        # Story'de açıklama yok; Unsplash API kuralı fotoğrafçı atfını görüntülendiği yerde ister
+        return f"Foto: {who + ' / ' if who else ''}Unsplash"
+    # Pexels/Pixabay lisansı atıf istemez: kaynak adı görsele yazılmaz
+    return ""
 
 
 # ---------------------------------------------------------------- çizim

@@ -4,7 +4,7 @@ Ne yapar:
 - Stok video: Pexels, Pixabay ve Coverr API'lerinden (ücretsiz anahtar: PEXELS_API_KEY, PIXABAY_API_KEY, COVERR_API_KEY), açık lisanslı
   arşivlerden (Wikimedia Commons yalnızca CC0 / kamu malı / CC BY, NASA) konuya uygun kısa klipler indirir,
   2-3 klibi hızlı geçişlerle birleştirip haber yazısını üstüne basar. Görüntü temsilidir, videoda
-  "TEMSİLİ GÖRÜNTÜ" etiketi bulunur.
+  sağ altta küçük "Temsili görüntü" notu bulunur (kaynak adı açıklamada).
 - Liste videosu: "Günün 5 manşeti" gibi hızlı geçişli geri sayım; her madde ayrı klip üstünde.
 - Müzik: önce repodaki `music/manifest.json` kütüphanesi (Pixabay Music gibi telifsiz parçalar), sonra
   Freesound CC0 (FREESOUND_API_KEY varsa), en son botun kendi ürettiği sentez müzik.
@@ -56,6 +56,58 @@ DEFAULT_FORBIDDEN = (
     "piano", "nightclub", "fireworks", "bikini", "lingerie", "sexy", "beer", "alcohol", "cigarette",
     "logo", "brand", "advertising",
 )
+
+
+# ==========================================================
+# Branş eşleşmesi: basketbol haberine futbol stadyumu gelmesin
+# ==========================================================
+# Sıra önemli: kulüp adları (Beşiktaş vb.) futbolla da eşleşir, önce özel branşlar denenir.
+_SPORT_PATTERNS = (
+    ("basketball", r"basketbol|\bbasket\b|\bnba\b|euroleague|euroli[gk]|eurocup|\bbsl\b|ribaund|potaya|üçlük|oyun kurucu"
+                   r"|\bpivot\b|beko\b|anadolu efes|\bkbsl\b|fiba"),
+    ("volleyball", r"voleybol|filenin|sultanlar ligi|efeler ligi|\bcev\b|\bfivb\b"),
+    ("tennis", r"\btenis|wimbledon|roland garros|\batp\b|\bwta\b|us open|avustralya açık"),
+    ("racing", r"formula ?1|\bf1\b|grand prix|motogp|\bralli|pit stop|sıralama turları"),
+    ("handball", r"hentbol"),
+    # Stok karşılığı olmayan branşlar: yanlış görüntü yerine haberin kendi fotoğrafı kullanılır
+    ("other", r"güreş|\bboks|atletizm|yüzme|\bjudo|tekvando|halter|okçuluk|bisiklet|\bkayak\b|\bgolf|e-?spor|satranç"
+              r"|buz hokeyi|amerikan futbolu|\bnfl\b|\bufc\b|\bmma\b|kick ?boks|eskrim|jimnastik|kürek|yelken|binicilik"),
+    ("football", r"futbol|süper lig|\bgoll?e?r?i?\b|golü|\bstoper|forvet|kaleci|teknik direktör|şampiyonlar ligi|avrupa ligi"
+                 r"|konferans ligi|\buefa\b|\bfifa\b|derbi|\btff\b|premier lig|la liga|serie a|bundesliga|penaltı|ofsayt"),
+)
+# Branş → (stok arama sorguları, klipte bulunması gereken etiketlerden en az biri)
+SPORT_STOCK = {
+    "football": (["soccer stadium", "football match", "soccer ball"], ("soccer", "football", "stadium", "pitch")),
+    "basketball": (["basketball court", "basketball game", "basketball hoop"], ("basketball", "hoop", "basket")),
+    "volleyball": (["volleyball match", "volleyball", "volleyball net"], ("volleyball",)),
+    "tennis": (["tennis court", "tennis match", "tennis ball"], ("tennis",)),
+    "racing": (["formula racing", "race car track", "motorsport"], ("race", "racing", "motorsport", "formula", "car")),
+    "handball": (["handball match", "handball"], ("handball",)),
+}
+
+
+def detect_sport(text: str, default: str = "") -> str:
+    """Başlık + özetten branşı bulur ("football", "basketball", ..., stok karşılığı yoksa "other").
+    Hiçbir branş kelimesi yoksa `default` döner."""
+    t = (text or "").lower()
+    for sport, pat in _SPORT_PATTERNS:
+        if re.search(pat, t):
+            return sport
+    return default
+
+
+def sport_queries(sport: str) -> list[str]:
+    """Branşın stok sorguları; branş bilinmiyorsa/stok karşılığı yoksa boş liste (stok kullanılmaz)."""
+    return list(SPORT_STOCK.get(sport, ([], ()))[0])
+
+
+def _required_tags_for(queries: list[str]) -> tuple:
+    """Sorgular bir branşın sorgularıysa klipte o branşın etiketi aranır (futbol klibi basketbol haberine düşmesin)."""
+    qs = set(q for q in queries if q)
+    for qlist, tags in SPORT_STOCK.values():
+        if qs and qs <= set(qlist):
+            return tags
+    return ()
 
 
 # ==========================================================
@@ -354,7 +406,8 @@ def _clip_key(c: dict) -> str:
 
 def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 3, used: set | None = None,
                       forbidden_tags: tuple = DEFAULT_FORBIDDEN, prefer_tags: tuple = (), pixabay_category: str = "",
-                      archive_queries: list[str] | None = None, min_seconds: float = 3.0) -> list[dict]:
+                      archive_queries: list[str] | None = None, min_seconds: float = 3.0,
+                      require_tags: tuple = ()) -> list[dict]:
     """Sorgulara uyan `need` adet klip indirir. Her klip ayrı sağlayıcı/çekimden gelir, son kullanılanlar tekrar
     edilmez. Dönen her sözlük: lisans bilgisi + `path` + `probe_duration`. Hiç anahtar yoksa ve arşiv de boşsa []."""
     used = set(used or ())
@@ -362,6 +415,7 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
     coverr_key = os.environ.get("COVERR_API_KEY", "").strip()
     forbidden = tuple(t.lower() for t in (forbidden_tags or ()))
+    required = tuple(t.lower() for t in (require_tags or _required_tags_for(queries)))
     _ensure_dir(out_dir)
 
     pool: list[dict] = []
@@ -376,6 +430,8 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
             if k in seen or k in used:
                 continue
             if any(re.search(rf"\b{re.escape(b)}\b", c["tags"]) for b in forbidden):
+                continue
+            if required and not any(t in c["tags"] for t in required):
                 continue
             if c["duration"] and c["duration"] < min_seconds:
                 continue
@@ -565,23 +621,17 @@ def _shade_layer() -> Image.Image:
     return img
 
 
-def build_badge_png(out_png: Path, providers: list[str], y: int = 345) -> Path:
-    """Sağ üstte "TEMSİLİ GÖRÜNTÜ" etiketi ve kaynak (Pexels / Pixabay / NASA / Wikimedia)."""
+def build_badge_png(out_png: Path, providers: list[str] | None = None, y_bottom: int = 850, **_ignored) -> Path:
+    """Görüntü alanının sağ altına küçük, sade "Temsili görüntü" notu. Kaynak adı görsele yazılmaz:
+    Pexels/Pixabay/Coverr/Unsplash lisansları görselde atıf istemez; atıf açıklamada (credit_line)."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    f1, f2 = _font(24, True), _font(21, False)
-    names = {"pexels": "Pexels", "pixabay": "Pixabay", "nasa": "NASA", "wikimedia": "Wikimedia Commons"}
-    src = " / ".join(dict.fromkeys(names.get(p, p) for p in providers)) or ""
-    t1 = "TEMSİLİ GÖRÜNTÜ"
-    w1 = int(d.textlength(t1, font=f1))
-    w2 = int(d.textlength(src, font=f2)) if src else 0
-    bw = max(w1, w2) + 40
-    bh = 48 if not src else 82
-    x0 = W - 70 - bw
-    d.rounded_rectangle([(x0, y), (W - 70, y + bh)], radius=12, fill=(7, 11, 22, 175), outline=(255, 255, 255, 70), width=2)
-    d.text((W - 70 - 20, y + 12), t1, font=f1, fill=(255, 255, 255, 235), anchor="ra")
-    if src:
-        d.text((W - 70 - 20, y + 46), src, font=f2, fill=(190, 200, 215, 230), anchor="ra")
+    f = _font(19, True)
+    t = "Temsili görüntü"
+    tw = int(d.textlength(t, font=f))
+    x1, y1 = W - 36, y_bottom
+    d.rounded_rectangle([(x1 - tw - 20, y1 - 30), (x1, y1)], radius=8, fill=(7, 11, 22, 120))
+    d.text((x1 - 10, y1 - 15), t, font=f, fill=(255, 255, 255, 200), anchor="rm")
     img.save(out_png)
     return out_png
 
@@ -751,13 +801,14 @@ def append_credit(caption: str, credit: str) -> str:
 def build_stock_news_reel(article: dict, out_mp4: Path, *, text_overlay_fn, queries: list[str], duration: float,
                           accent_hex: str, data: dict, profile: str, synth_wav_fn=None,
                           forbidden_tags: tuple = DEFAULT_FORBIDDEN, prefer_tags: tuple = (), pixabay_category: str = "",
-                          archive_queries: list[str] | None = None, clips_needed: int = 3) -> dict | None:
+                          archive_queries: list[str] | None = None, clips_needed: int = 3,
+                          require_tags: tuple = ()) -> dict | None:
     """Haberi 2-3 telifsiz stok klip üstünde anlatan Reels. Başarılıysa {"credit", "records"}; klip bulunamaz veya
     video doğrulanamazsa None (bot eski fotoğraflı Reels'e döner). `text_overlay_fn(out_png)` botun yazı katmanını çizer."""
     work = _ensure_dir(WORK_DIR)
     clips = fetch_stock_clips(queries, work, need=clips_needed, used=set(data.get("video_clips_used", [])),
                               forbidden_tags=forbidden_tags, prefer_tags=prefer_tags, pixabay_category=pixabay_category,
-                              archive_queries=archive_queries)
+                              archive_queries=archive_queries, require_tags=require_tags)
     if len(clips) < 2:
         print("Stok video: yeterli telifsiz klip yok, fotoğraflı Reels'e dönülüyor.")
         return None
@@ -765,7 +816,7 @@ def build_stock_news_reel(article: dict, out_mp4: Path, *, text_overlay_fn, quer
         txt = work / "text_overlay.png"
         text_overlay_fn(txt)
         ov = compose_overlay_with_shade(txt, work / "overlay_full.png")
-        badge = build_badge_png(work / "badge.png", [c["provider"] for c in clips])
+        badge = build_badge_png(work / "badge.png")
         music = work / "music.m4a"
         music_rec = prepare_music(music, duration, synth_wav_fn, data, profile)
         segs = [{"clip": c["path"], "probe_duration": c["probe_duration"]} for c in clips]
@@ -907,7 +958,7 @@ def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dic
     music = work / "music.m4a"
     try:
         music_rec = prepare_music(music, duration, synth_wav_fn, data, profile)
-        badge = build_badge_png(work / "badge.png", [r["provider"] for r in records], y=320) if records else None
+        badge = build_badge_png(work / "badge.png") if records else None
         compose_segments_reel(segs, out_mp4, music, duration, accent_hex, global_png=badge)
         ok, why = verify_reel(out_mp4, duration)
         print(f"Liste videosu doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
@@ -1022,7 +1073,7 @@ def fetch_fx_history(base: str, days: int = 30, symbol: str = "TRY") -> list[tup
 # ==========================================================
 # Unsplash fotoğrafları (UNSPLASH_ACCESS_KEY, ücretsiz). Video değil, yüksek çözünürlüklü fotoğraf.
 # Kurallar: fotoğrafçı adı + Unsplash atfı, kullanılan fotoğraf için download_location çağrısı.
-# Haberin kendi fotoğrafı yoksa/kalitesizse yedek olarak kullanılır; görselin üstünde "TEMSİLİ GÖRÜNTÜ" etiketi.
+# Haberin kendi fotoğrafı yoksa/kalitesizse yedek olarak kullanılır; sağ altta küçük "Temsili görüntü" notu, fotoğrafçı atfı açıklamada.
 # ==========================================================
 UNSPLASH_UTM = "utm_source=manset_otesi&utm_medium=referral"
 PENDING_LICENSES: list = []
@@ -1092,22 +1143,20 @@ def _used_from_posted() -> set:
         return set()
 
 
-def stamp_representative_label(path: Path, rec: dict) -> None:
-    """Fotoğrafın üst ortasına "TEMSİLİ GÖRÜNTÜ • Foto: Ad / Unsplash" etiketi basar (her kırpımda görünür)."""
+def stamp_representative_label(path: Path, rec: dict | None = None) -> None:
+    """Fotoğrafın sağ altına (kırpımda kesilmesin diye içeride) küçük "Temsili görüntü" notu basar.
+    Fotoğrafçı adı görsele yazılmaz; Unsplash atfı açıklamada (pending_credit)."""
     with Image.open(path) as im:
         img = im.convert("RGB")
     w, h = img.size
-    fs = max(16, int(w / 62))
-    f1, f2 = _font(fs, True), _font(int(fs * 0.85), False)
-    who = (rec.get("author") or "").strip()
-    t1, t2 = "TEMSİLİ GÖRÜNTÜ", f"Foto: {who + ' / ' if who else ''}Unsplash"
+    fs = max(13, int(w / 95))
+    f = _font(fs, True)
+    t = "Temsili görüntü"
     d = ImageDraw.Draw(img, "RGBA")
-    tw = int(max(d.textlength(t1, font=f1), d.textlength(t2, font=f2))) + fs * 2
-    th = int(fs * 3.2)
-    x0, y0 = (w - tw) // 2, int(h * 0.035)
-    d.rounded_rectangle([(x0, y0), (x0 + tw, y0 + th)], radius=fs // 2, fill=(7, 11, 22, 180), outline=(255, 255, 255, 80))
-    d.text((w // 2, y0 + int(fs * 0.35)), t1, font=f1, fill=(255, 255, 255, 240), anchor="ma")
-    d.text((w // 2, y0 + int(fs * 1.75)), t2, font=f2, fill=(200, 210, 225, 235), anchor="ma")
+    tw = int(d.textlength(t, font=f))
+    x1, y1 = int(w * 0.90), int(h * 0.93)
+    d.rounded_rectangle([(x1 - tw - fs, y1 - int(fs * 1.6)), (x1, y1)], radius=max(4, fs // 2), fill=(7, 11, 22, 120))
+    d.text((x1 - fs // 2, y1 - int(fs * 0.8)), t, font=f, fill=(255, 255, 255, 205), anchor="rm")
     img.save(path, format="JPEG", quality=94)
 
 
