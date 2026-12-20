@@ -2872,9 +2872,23 @@ PIXABAY_SPORTS_TAGS = (
 )
 
 
+# Kategori → varsayılan branş (başlık/özette branş kelimesi yoksa)
+_CATEGORY_SPORT = {
+    "SÜPER LİG": "football", "1. LİG": "football", "RESMİ TRANSFER": "football", "TRANSFER": "football",
+    "AVRUPA": "football", "MİLLİ TAKIM": "football", "FUTBOL": "football", "KADIN FUTBOLU": "football",
+    "BASKETBOL": "basketball", "NBA": "basketball", "KADIN BASKETBOLU": "basketball",
+    "VOLEYBOL": "volleyball", "KADIN VOLEYBOLU": "volleyball", "FORMULA 1": "racing",
+}
+
+
 def pick_pixabay_queries(article: dict) -> list:
+    """Stok görüntü sorguları haberin branşına göre (başlık + özet, yoksa kategori). Basketbol haberine
+    basketbol, voleybola voleybol; branşın stok karşılığı yoksa boş liste döner ve haberin kendi fotoğrafı kullanılır."""
+    import video_reels as _vr
     cat = article.get("category", "FUTBOL")
-    return CATEGORY_PIXABAY_QUERIES.get(cat, ["soccer stadium", "football match", "sports arena"])
+    text = f"{article.get('title', '')} {article.get('summary', '')}"
+    sport = _vr.detect_sport(text, default=_CATEGORY_SPORT.get(cat, ""))
+    return _vr.sport_queries(sport)
 
 
 
@@ -3116,7 +3130,7 @@ def fetch_article_image_with_backup(article: dict, out_img: Path, backup_article
 def _unsplash_fallback_image(article: dict, out_img: Path) -> bool:
     """Haberin ve yedek haberlerin fotoğrafı yoksa/kalitesizse Unsplash'ten konuya uygun yüksek çözünürlüklü
     temsili fotoğraf (UNSPLASH_ACCESS_KEY varsa). Ölüm/afet/suç gibi hassas haberde temsili fotoğraf yanıltıcı
-    olur: kullanılmaz. Görselin üstünde "TEMSİLİ GÖRÜNTÜ • Foto: Ad / Unsplash" etiketi bulunur."""
+    olur: kullanılmaz. Sağ altta küçük "Temsili görüntü" notu; fotoğrafçı atfı açıklamada."""
     try:
         import video_reels as _vr
         text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
