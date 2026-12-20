@@ -4420,6 +4420,22 @@ def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
     return True, wait
 
 
+def fetch_recent_captions(limit: int = 30) -> list[str]:
+    """Hesaptaki son gönderilerin açıklamaları (özgün kart tekrar kontrolü için). Hata olursa boş liste."""
+    try:
+        r = requests.get(
+            f"{GRAPH_BASE}/{IG_USER_ID}/media",
+            params={"fields": "caption", "limit": limit, "access_token": IG_ACCESS_TOKEN},
+            timeout=20,
+        )
+        if r.status_code >= 400:
+            return []
+        return [m.get("caption", "") or "" for m in (r.json() or {}).get("data", [])]
+    except Exception as exc:
+        print(f"Son gönderi açıklamaları alınamadı: {exc}")
+        return []
+
+
 def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None:
     """Telifsiz özgün bilgi carousel'ı (original_content.py + content_bank/). Günde en çok 2 (sabah/akşam)."""
     from original_content import run_original_carousel
@@ -4435,6 +4451,8 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
         sanitize_fn=sanitize_and_validate_caption,
         max_daily_stories=MAX_DAILY_STORIES,
         force=SKIP_JITTER,
+        recent_captions=fetch_recent_captions(),
+        save_fn=save_posted,
     )
     print(("Özgün carousel yayınlandı: " if ok else "Özgün carousel yayınlanmadı: ") + msg)
     write_step_summary("CAROUSEL - ÖZGÜN BİLGİ" if ok else "ÖZGÜN İÇERİK ATLANDI", msg)
