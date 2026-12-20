@@ -3380,6 +3380,32 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     img.save(out_png, format="PNG")
 
 
+class ReelImageError(RuntimeError):
+    """Reels'te kullanılabilir fotoğraf/video yok veya kare bozuk: görselsiz (üstü boş) Reels yayınlanmaz, tur atlanır."""
+
+
+def _render_static_photo_reel(use_bg: Path, accent_hex: str) -> tuple[bool, str]:
+    """Kamera hareketi olmadan (sabit fotoğraf) Reels üretir ve kareyi doğrular. Hareketli kodlama doğrulamadan
+    geçemezse (pan/zoom kareyi kaynaktan kaydırdığı için sahte alarm dahil) fotoğrafı kaybetmemek için kullanılır."""
+    subprocess.run([
+        "ffmpeg", "-y",
+        "-loop", "1", "-i", str(use_bg),
+        "-i", str(OVERLAY_PNG),
+        "-i", str(MUSIC_M4A),
+        "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
+        "-t", f"{REEL_DURATION_SEC:.2f}",
+        "-filter_complex",
+        f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=25[bg];[bg][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
+        "-map", "[v]", "-map", "2:a",
+        "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-shortest", "-movflags", "+faststart",
+        str(OUTPUT_REEL),
+    ], check=True)
+    ok, why = reel_video_matches_source(OUTPUT_REEL, use_bg)
+    print(f"Reels sabit fotoğraf doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+    return ok, why
+
+
 def build_reel_video(article: dict, date_str: str, backup_articles: list | None = None, data: dict | None = None):
     generate_sports_music(BED_WAV, duration_sec=REEL_DURATION_SEC)
     fade_out_start = max(1.0, REEL_DURATION_SEC - 1.0)
@@ -3442,50 +3468,12 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
         _ok, _why = reel_video_matches_source(OUTPUT_REEL, use_bg)
         print(f"Reels çıktı doğrulaması: {'OK' if _ok else 'BOZUK'} ({_why})")
         if not _ok:
-            print("::warning::Reels karesi bozuk çıktı; FOTOĞRAFSIZ yedek tasarıma geçiliyor (üst alan boş kalacak).")
-            subprocess.run([
-                "ffmpeg", "-y",
-                "-f", "lavfi", "-i", f"color=c=0x0F172A:s=1080x1920:d={REEL_DURATION_SEC:.2f}",
-                "-i", str(OVERLAY_PNG),
-                "-i", str(MUSIC_M4A),
-                "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
-                "-filter_complex",
-                f"[0:v][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
-                "-map", "[v]", "-map", "2:a",
-                "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-shortest", "-movflags", "+faststart",
-                str(OUTPUT_REEL),
-            ], check=True)
-    elif False:
-        subprocess.run([
-            "ffmpeg", "-y",
-            "-stream_loop", "-1", "-i", str(STOCK_MP4),
-            "-i", str(OVERLAY_PNG),
-            "-i", str(MUSIC_M4A),
-            "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
-            "-t", f"{REEL_DURATION_SEC:.2f}",
-            "-filter_complex",
-            f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1[bg];[bg][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
-            "-map", "[v]", "-map", "2:a",
-            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-shortest", "-movflags", "+faststart",
-            str(OUTPUT_REEL),
-        ], check=True)
+            print("::warning::Hareketli Reels karesi doğrulamadan geçmedi; fotoğraf sabit olarak yeniden kodlanıyor.")
+            if not _render_static_photo_reel(use_bg, accent_hex)[0]:
+                raise ReelImageError("Reels fotoğrafı iki denemede de bozuk çıktı")
     else:
-        subprocess.run([
-            "ffmpeg", "-y",
-            "-f", "lavfi", "-i", f"color=c=0x0F172A:s=1080x1920:d={REEL_DURATION_SEC:.2f}",
-            "-i", str(OVERLAY_PNG),
-            "-i", str(MUSIC_M4A),
-            "-f", "lavfi", "-i", f"color=c={accent_hex}:s=1080x10:d={REEL_DURATION_SEC:.2f}",
-            "-filter_complex",
-            f"[0:v][1:v]overlay=0:0[v1];[v1][3:v]overlay=x='-W+(W*t/{REEL_DURATION_SEC:.2f})':y=H-10:shortest=1[v]",
-            "-map", "[v]", "-map", "2:a",
-            "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-shortest", "-movflags", "+faststart",
-            str(OUTPUT_REEL),
-        ], check=True)
-
+        # Görselsiz (üstü boş) Reels yayınlanmaz
+        raise ReelImageError("Reels için kullanılabilir fotoğraf/video bulunamadı")
 
 
 def _photo_base_layer(im, W: int, H: int, photo_window_end: float = 0.36) -> Image.Image:
@@ -4853,7 +4841,15 @@ def main():
         write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
         return
 
-    stock_video = build_reel_with_stock_video(article, date_str, candidates, data)
+    try:
+        stock_video = build_reel_with_stock_video(article, date_str, candidates, data)
+    except ReelImageError as _rie:
+        # Görselsiz (üstü boş) Reels yayınlanmaz: haber işaretlenir (her turda takılmasın), sayaç artmaz
+        print(f"::warning::Reels atlandı, görselsiz paylaşılmayacak: {_rie} | {article['title'][:70]}")
+        data["urls"].append(article["link"])
+        save_posted(data)
+        write_step_summary("ATLANDI", "Görselsiz Reels engellendi", article["title"])
+        return
     if stock_video:
         caption = video_reels.append_credit(caption, stock_video["credit"])
     video_url = push_reel_to_github()
