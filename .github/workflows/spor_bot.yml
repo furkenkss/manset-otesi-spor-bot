@@ -146,6 +146,8 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           IMGBB_API_KEY: ${{ secrets.IMGBB_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}  # opsiyonel: yüksek kaliteli yedek fotoğraf
+          COVERR_API_KEY: ${{ secrets.COVERR_API_KEY }}  # opsiyonel: Coverr stok video (Demo: saatte 50 istek)
           # Telifsiz video Reels (opsiyonel, ücretsiz anahtarlar): Pexels stok video, Freesound CC0 müzik
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}

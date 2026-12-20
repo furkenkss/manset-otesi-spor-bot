@@ -1,7 +1,7 @@
 """Telifsiz gerçek video Reels altyapısı (iki botta ortak dosya).
 
 Ne yapar:
-- Stok video: Pexels ve Pixabay API'lerinden (ücretsiz anahtar: PEXELS_API_KEY, PIXABAY_API_KEY), açık lisanslı
+- Stok video: Pexels, Pixabay ve Coverr API'lerinden (ücretsiz anahtar: PEXELS_API_KEY, PIXABAY_API_KEY, COVERR_API_KEY), açık lisanslı
   arşivlerden (Wikimedia Commons yalnızca CC0 / kamu malı / CC BY, NASA) konuya uygun kısa klipler indirir,
   2-3 klibi hızlı geçişlerle birleştirip haber yazısını üstüne basar. Görüntü temsilidir, videoda
   "TEMSİLİ GÖRÜNTÜ" etiketi bulunur.
@@ -45,6 +45,8 @@ LICENSES = {
     "nasa": ("NASA medya kuralları (kamu malı; NASA logosu/kişi tanıtımı hariç)",
              "https://www.nasa.gov/nasa-brand-center/images-and-media/"),
     "freesound": ("Creative Commons 0 (kamu malı)", "https://creativecommons.org/publicdomain/zero/1.0/"),
+    "unsplash": ("Unsplash Lisansı (ücretsiz, ticari kullanım serbest)", "https://unsplash.com/license"),
+    "coverr": ("Coverr Lisansı (ücretsiz, ticari kullanım serbest)", "https://coverr.co/license"),
 }
 # Wikimedia'da kabul edilen lisanslar: türev video lisans dayatmasın diye SA/NC/ND reddedilir
 _WIKI_OK_RE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pd-|cc[- ]by[- ](1\.0|2\.0|2\.5|3\.0|4\.0)$|cc[- ]by$)", re.I)
@@ -220,6 +222,62 @@ def search_pixabay(query: str, key: str, category: str = "", per_page: int = 15)
         return []
 
 
+def search_coverr(query: str, key: str, per_page: int = 15) -> list[dict]:
+    """Coverr stok videoları (COVERR_API_KEY; ücretsiz Demo uygulaması saatte 50 istek). Anahtar yoksa []."""
+    if not key:
+        return []
+    try:
+        r = requests.get("https://api.coverr.co/videos", params={"query": query, "page_size": per_page, "urls": "true"},
+                         headers={"x-api-key": key, "User-Agent": UA}, timeout=20)
+        if r.status_code != 200:
+            print(f"Coverr arama uyarısı ({query}): HTTP {r.status_code}")
+            return []
+        out = []
+        lic, lic_url = LICENSES["coverr"]
+        for hit in r.json().get("hits", []) or []:
+            urls = hit.get("urls") or {}
+            # Web sürümü (mp4) daha küçük; yoksa indirme sürümü
+            url = urls.get("mp4") or urls.get("mp4_download")
+            if not url or not hit.get("id"):
+                continue
+            w = int(hit.get("max_width") or 0)
+            ar = str(hit.get("aspect_ratio") or "")
+            h = 0
+            m = re.match(r"^\s*(\d+(?:\.\d+)?)\s*[:/x]\s*(\d+(?:\.\d+)?)\s*$", ar)
+            if w and m and float(m.group(1)) > 0:
+                h = int(w * float(m.group(2)) / float(m.group(1)))
+            elif w:
+                h = int(w * (16 / 9 if hit.get("is_vertical") else 9 / 16))
+            if w and min(w, h or w) < 640:
+                continue
+            tags = hit.get("tags") or []
+            if isinstance(tags, list):
+                tags = ", ".join(str(t) for t in tags)
+            out.append({
+                "provider": "coverr", "id": str(hit.get("id")), "download_url": url,
+                "page_url": f"https://coverr.co/videos/{hit.get('slug') or hit.get('id')}",
+                "author": "", "author_url": "", "license": lic, "license_url": lic_url,
+                "duration": float(hit.get("duration") or 0), "width": w, "height": h,
+                "tags": f"{hit.get('title') or ''} {tags}".lower(),
+            })
+        return out
+    except Exception as exc:
+        print(f"Coverr arama uyarısı ({query}): {exc}")
+        return []
+
+
+def coverr_track_download(rec: dict) -> None:
+    """Coverr'ın önerdiği indirme sayacı (zorunlu değil; hata yutulur)."""
+    key = os.environ.get("COVERR_API_KEY", "").strip()
+    if not key or rec.get("provider") != "coverr":
+        return
+    try:
+        requests.patch(f"https://api.coverr.co/videos/{rec['id']}/stats/downloads",
+                       headers={"x-api-key": key, "User-Agent": UA}, timeout=10)
+    except Exception:
+        pass
+
+
 def search_wikimedia(query: str, limit: int = 12) -> list[dict]:
     """Wikimedia Commons videoları; yalnızca CC0 / kamu malı / CC BY (SA, NC, ND reddedilir)."""
     try:
@@ -302,6 +360,7 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
     used = set(used or ())
     pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
     pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    coverr_key = os.environ.get("COVERR_API_KEY", "").strip()
     forbidden = tuple(t.lower() for t in (forbidden_tags or ()))
     _ensure_dir(out_dir)
 
@@ -310,7 +369,8 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
     qs = list(dict.fromkeys(q for q in queries if q))
     random.shuffle(qs)
     for q in qs:
-        found = search_pexels(q, pexels_key) + search_pixabay(q, pixabay_key, pixabay_category)
+        found = (search_pexels(q, pexels_key) + search_pixabay(q, pixabay_key, pixabay_category)
+                 + search_coverr(q, coverr_key))
         for c in found:
             k = _clip_key(c)
             if k in seen or k in used:
@@ -370,6 +430,7 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
         c = dict(c, path=str(dest), probe_duration=info["duration"],
                  fetched_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         clips.append(c)
+        coverr_track_download(c)
         used_queries[c["query"]] = used_queries.get(c["query"], 0) + 1
     print(f"Stok video: {len(clips)}/{need} klip hazır " + ", ".join(_clip_key(c) for c in clips))
     return clips
@@ -636,7 +697,7 @@ def record_licenses(data: dict, records: list[dict], context: str) -> None:
             "page_url": r.get("page_url", ""), "author": (r.get("author") or "")[:80],
             "license": r.get("license", ""), "license_url": r.get("license_url", ""),
         })
-        if r.get("provider") in ("pexels", "pixabay", "wikimedia", "nasa"):
+        if r.get("provider") in ("pexels", "pixabay", "wikimedia", "nasa", "unsplash", "coverr"):
             data["video_clips_used"] = (data.get("video_clips_used", []) + [_clip_key(r)])[-400:]
     data["media_licenses"] = log[-400:]
 
@@ -644,7 +705,8 @@ def record_licenses(data: dict, records: list[dict], context: str) -> None:
 def credit_line(records: list[dict]) -> str:
     """Açıklamaya eklenecek atıf satırı. CC BY gerektiren kayıtlarda sahibin adı zorunlu yazılır."""
     names = {"pexels": "Pexels", "pixabay": "Pixabay", "nasa": "NASA", "wikimedia": "Wikimedia Commons",
-             "freesound": "Freesound", "library": "Müzik"}
+             "freesound": "Freesound", "library": "Müzik", "unsplash": "Unsplash",
+             "coverr": "Videos by Coverr (coverr.co)"}
     vids, music = [], []
     for r in records:
         if not r:
@@ -654,7 +716,7 @@ def credit_line(records: list[dict]) -> str:
         label = names.get(p, p or "")
         if p == "wikimedia":
             label = f"{who or 'Wikimedia'} / Wikimedia Commons ({r.get('license', '')})"
-        elif who and p in ("pexels", "pixabay"):
+        elif who and p in ("pexels", "pixabay", "unsplash"):
             label = f"{who} / {label}"
         if p in ("freesound", "library"):
             lic = r.get("license", "")
@@ -955,3 +1017,145 @@ def fetch_fx_history(base: str, days: int = 30, symbol: str = "TRY") -> list[tup
         except Exception as exc:
             print(f"Döviz geçmişi alınamadı ({url}): {exc}")
     return []
+
+
+# ==========================================================
+# Unsplash fotoğrafları (UNSPLASH_ACCESS_KEY, ücretsiz). Video değil, yüksek çözünürlüklü fotoğraf.
+# Kurallar: fotoğrafçı adı + Unsplash atfı, kullanılan fotoğraf için download_location çağrısı.
+# Haberin kendi fotoğrafı yoksa/kalitesizse yedek olarak kullanılır; görselin üstünde "TEMSİLİ GÖRÜNTÜ" etiketi.
+# ==========================================================
+UNSPLASH_UTM = "utm_source=manset_otesi&utm_medium=referral"
+PENDING_LICENSES: list = []
+
+
+def _utm(url: str) -> str:
+    if not url:
+        return ""
+    return url + ("&" if "?" in url else "?") + UNSPLASH_UTM
+
+
+def search_unsplash_photos(query: str, orientation: str | None = None, per_page: int = 15) -> list[dict]:
+    key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    if not key:
+        return []
+    params = {"query": query, "per_page": per_page, "content_filter": "high"}
+    if orientation:
+        params["orientation"] = orientation
+    try:
+        r = requests.get("https://api.unsplash.com/search/photos", params=params,
+                         headers={"Authorization": f"Client-ID {key}", "Accept-Version": "v1", "User-Agent": UA}, timeout=20)
+        if r.status_code != 200:
+            print(f"Unsplash arama uyarısı ({query}): HTTP {r.status_code}")
+            return []
+        out = []
+        lic, lic_url = LICENSES["unsplash"]
+        for p in r.json().get("results", []) or []:
+            urls, user, links = p.get("urls") or {}, p.get("user") or {}, p.get("links") or {}
+            raw = urls.get("raw") or ""
+            if not raw or not links.get("download_location"):
+                continue
+            if int(p.get("width") or 0) < 1080:
+                continue
+            out.append({
+                "provider": "unsplash", "id": str(p.get("id")),
+                "download_url": raw + ("&" if "?" in raw else "?") + "w=1600&q=85&fm=jpg&fit=max",
+                "alt_url": urls.get("regular") or "",
+                "download_location": links["download_location"],
+                "page_url": _utm(links.get("html") or ""), "author": (user.get("name") or "")[:60],
+                "author_url": _utm((user.get("links") or {}).get("html") or ""),
+                "license": lic, "license_url": lic_url, "width": int(p.get("width") or 0),
+                "height": int(p.get("height") or 0), "stock": True,
+                "tags": " ".join(x for x in (p.get("alt_description"), p.get("description")) if x).lower(),
+            })
+        return out
+    except Exception as exc:
+        print(f"Unsplash arama uyarısı ({query}): {exc}")
+        return []
+
+
+def unsplash_track_download(rec: dict) -> None:
+    """Unsplash API kuralı: fotoğraf kullanıldığında download_location uç noktası çağrılır."""
+    key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
+    if not key or not rec.get("download_location"):
+        return
+    try:
+        requests.get(rec["download_location"], headers={"Authorization": f"Client-ID {key}", "Accept-Version": "v1",
+                                                         "User-Agent": UA}, timeout=10)
+    except Exception as exc:
+        print(f"Unsplash indirme bildirimi gönderilemedi: {exc}")
+
+
+def _used_from_posted() -> set:
+    try:
+        return set(json.loads(Path("posted.json").read_text(encoding="utf-8")).get("video_clips_used", []))
+    except Exception:
+        return set()
+
+
+def stamp_representative_label(path: Path, rec: dict) -> None:
+    """Fotoğrafın üst ortasına "TEMSİLİ GÖRÜNTÜ • Foto: Ad / Unsplash" etiketi basar (her kırpımda görünür)."""
+    with Image.open(path) as im:
+        img = im.convert("RGB")
+    w, h = img.size
+    fs = max(16, int(w / 62))
+    f1, f2 = _font(fs, True), _font(int(fs * 0.85), False)
+    who = (rec.get("author") or "").strip()
+    t1, t2 = "TEMSİLİ GÖRÜNTÜ", f"Foto: {who + ' / ' if who else ''}Unsplash"
+    d = ImageDraw.Draw(img, "RGBA")
+    tw = int(max(d.textlength(t1, font=f1), d.textlength(t2, font=f2))) + fs * 2
+    th = int(fs * 3.2)
+    x0, y0 = (w - tw) // 2, int(h * 0.035)
+    d.rounded_rectangle([(x0, y0), (x0 + tw, y0 + th)], radius=fs // 2, fill=(7, 11, 22, 180), outline=(255, 255, 255, 80))
+    d.text((w // 2, y0 + int(fs * 0.35)), t1, font=f1, fill=(255, 255, 255, 240), anchor="ma")
+    d.text((w // 2, y0 + int(fs * 1.75)), t2, font=f2, fill=(200, 210, 225, 235), anchor="ma")
+    img.save(path, format="JPEG", quality=94)
+
+
+def fetch_unsplash_photo(queries: list[str], out_path: Path, used: set | None = None,
+                         forbidden_tags: tuple = DEFAULT_FORBIDDEN, stamp: bool = True) -> dict | None:
+    """Sorgulara uyan bir Unsplash fotoğrafı indirir (en az 1080 px genişlik), indirme bildirimini gönderir,
+    üstüne temsili görüntü etiketini basar ve lisans kaydını PENDING_LICENSES'a ekler. Anahtar yoksa None."""
+    if not os.environ.get("UNSPLASH_ACCESS_KEY", "").strip():
+        return None
+    used = set(used or ()) | _used_from_posted() | {_clip_key(r) for r in PENDING_LICENSES if r.get("id")}
+    forbidden = tuple(t.lower() for t in (forbidden_tags or ()))
+    for q in [q for q in dict.fromkeys(queries) if q]:
+        cands = [c for c in search_unsplash_photos(q, orientation="landscape")
+                 if _clip_key(c) not in used and not any(re.search(rf"\b{re.escape(b)}\b", c["tags"]) for b in forbidden)]
+        random.shuffle(cands)
+        for c in cands[:4]:
+            try:
+                r = requests.get(c["download_url"], headers={"User-Agent": UA}, timeout=30)
+                if r.status_code != 200 or len(r.content) < 30_000 or len(r.content) > 20_000_000:
+                    continue
+                Path(out_path).write_bytes(r.content)
+                with Image.open(out_path) as im:
+                    im.load()
+                    ok = im.width >= 800 and im.height >= 450
+                    if im.mode != "RGB" or im.format != "JPEG":
+                        im.convert("RGB").save(out_path, format="JPEG", quality=94)
+                if not ok:
+                    continue
+            except Exception as exc:
+                print(f"Unsplash fotoğrafı indirilemedi ({c['id']}): {exc}")
+                continue
+            unsplash_track_download(c)
+            if stamp:
+                stamp_representative_label(Path(out_path), c)
+            c = dict(c, query=q, fetched_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+            PENDING_LICENSES.append(c)
+            print(f"Unsplash yedek fotoğrafı kullanılıyor: {c['author']} ({c['page_url'][:80]})")
+            return c
+    return None
+
+
+def pending_credit() -> str:
+    """Bu turda kullanılan (henüz kaydedilmemiş) Unsplash fotoğraflarının açıklama atfı."""
+    return credit_line([r for r in PENDING_LICENSES if r.get("provider") == "unsplash"])
+
+
+def flush_pending_licenses(data: dict, context: str = "foto yedek") -> None:
+    """Bekleyen lisans kayıtlarını posted.json'a yazar (save_posted çağırır)."""
+    if PENDING_LICENSES:
+        record_licenses(data, list(PENDING_LICENSES), context)
+        PENDING_LICENSES.clear()

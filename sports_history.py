@@ -279,7 +279,7 @@ def find_photo(event: dict, used_keys: set | None = None) -> tuple[Image.Image |
         if len(cands) >= 3:
             break
     for q in STOCK_QUERIES.get(event.get("sport", ""), ["stadium"]):
-        cands += search_pexels_photos(q) + search_pixabay_photos(q)
+        cands += search_pexels_photos(q) + search_pixabay_photos(q) + search_unsplash_photos(q)
     seen = set()
     for c in cands:
         key = f"{c['provider']}:{c['id']}"
@@ -290,8 +290,22 @@ def find_photo(event: dict, used_keys: set | None = None) -> tuple[Image.Image |
         if img is None and c.get("alt_url") and c["alt_url"] != c["download_url"]:
             img = _download_image(c["alt_url"])
         if img is not None:
+            if c.get("provider") == "unsplash":
+                import video_reels
+                video_reels.unsplash_track_download(c)  # Unsplash API kuralı: kullanılan fotoğraf bildirilir
             return img, c
     return None, None
+
+
+def search_unsplash_photos(query: str) -> list[dict]:
+    """Unsplash (UNSPLASH_ACCESS_KEY varsa) dikey yüksek çözünürlüklü stok fotoğraf."""
+    try:
+        import video_reels
+        return [c for c in video_reels.search_unsplash_photos(query, orientation="portrait")
+                if not _STOCK_BAD_RE.search(c.get("tags") or "")]
+    except Exception as exc:
+        print(f"Unsplash fotoğraf araması uyarısı ({query}): {exc}")
+        return []
 
 
 def credit_text(rec: dict | None) -> str:
@@ -300,7 +314,8 @@ def credit_text(rec: dict | None) -> str:
     who = (rec.get("author") or "").strip()
     if rec.get("provider") == "wikimedia":
         return f"Fotoğraf: {who + ' / ' if who else ''}Wikimedia Commons ({rec.get('license', '')})"
-    return f"Fotoğraf: {who + ' / ' if who else ''}{'Pexels' if rec.get('provider') == 'pexels' else 'Pixabay'}"
+    site = {"pexels": "Pexels", "pixabay": "Pixabay", "unsplash": "Unsplash"}.get(rec.get("provider"), "Pixabay")
+    return f"Fotoğraf: {who + ' / ' if who else ''}{site}"
 
 
 # ---------------------------------------------------------------- çizim
