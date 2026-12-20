@@ -192,7 +192,7 @@
     "2026-12-20": {
       "reels": 4,
       "posts": 0,
-      "stories": 4,
+      "stories": 6,
       "breaking": 0
     }
   },
@@ -213,56 +213,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797690386.777689,
-      "kw": [
-        "başladı",
-        "hazırlıklarına",
-        "kocaelispor",
-        "maçının",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı"
-    },
-    {
-      "ts": 1797690963.1744936,
-      "kw": [
-        "cezası",
-        "marsilya",
-        "olimpik",
-        "turnuvadan",
-        "uefa"
-      ],
-      "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası"
-    },
-    {
-      "ts": 1797693362.037603,
-      "kw": [
-        "galatasaray",
-        "madeş",
-        "mobilya",
-        "vermedi"
-      ],
-      "title": "Galatasaray Madeş Mobilya set vermedi"
-    },
-    {
-      "ts": 1797694725.2716684,
-      "kw": [
-        "müjdeli",
-        "salah",
-        "trabzonspor"
-      ],
-      "title": "Salah'tan Trabzonspor'a müjdeli haber"
-    },
-    {
-      "ts": 1797695966.1770668,
-      "kw": [
-        "galibiyet",
-        "gollük",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor'dan 5 gollük galibiyet!"
-    },
     {
       "ts": 1797696348.9782755,
       "kw": [
@@ -437,7 +387,8 @@
   ],
   "posted_scores": [
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
-    "2026-12-19|tur.1|Galatasaray|Alanyaspor"
+    "2026-12-19|tur.1|Galatasaray|Alanyaspor",
+    "2026-12-20|tur.1|Genclerbirli|Çorum FK"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -464,7 +415,11 @@
     "0603": 1797746628.7270904,
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
-    "1324": 1797773122.3410487
+    "1324": 1797773122.3410487,
+    "breaking-14": 1797776636.122235,
+    "1427": 1797776873.8190742,
+    "1433": 1797777251.3816729,
+    "1603": 1797782758.9372268
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -480,14 +435,26 @@
       [
         1797773373.8,
         "feed"
+      ],
+      [
+        1797776655.0,
+        "story"
+      ],
+      [
+        1797776991.5,
+        "story"
       ]
     ],
     "blocks": [],
-    "cooldown_until": 0,
-    "cooldown_reason": "token değişti: uygulama limiti soğuması kaldırıldı",
-    "app_blocks": [],
+    "cooldown_until": 1797793722.0,
+    "cooldown_reason": "post_publish (uygulama istek limiti)",
+    "app_blocks": [
+      1797777362.0,
+      1797782689.2,
+      1797782922.0
+    ],
     "policy_v2": true,
-    "last_limit_hit": 1797769440.7,
+    "last_limit_hit": 1797782922.0,
     "token_fp": "d2a7298a0f63"
   },
   "last_motion_style": "pan_left",
@@ -617,13 +584,24 @@
       "t": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
       "s": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
       "c": "RESMİ TRANSFER"
+    },
+    {
+      "d": "2026-12-20",
+      "t": "Genclerbirli 2-1 Çorum FK",
+      "s": "",
+      "c": "SÜPER LİG",
+      "k": "score",
+      "h": "Genclerbirli",
+      "a": "Çorum FK",
+      "hs": 2,
+      "as": 1
     }
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 11,
-      "other": 5,
-      "limit": 1
+      "publish": 23,
+      "other": 13,
+      "limit": 3
     }
   },
   "video_specials": {
@@ -654,5 +632,8 @@
   "video_clips_used": [
     "pixabay:202760",
     "pixabay:103462"
-  ]
+  ],
+  "match_previews": {
+    "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452
+  }
 }
