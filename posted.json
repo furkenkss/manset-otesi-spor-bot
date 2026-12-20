@@ -214,45 +214,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797690963.1744936,
-      "kw": [
-        "cezası",
-        "marsilya",
-        "olimpik",
-        "turnuvadan",
-        "uefa"
-      ],
-      "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası"
-    },
-    {
-      "ts": 1797693362.037603,
-      "kw": [
-        "galatasaray",
-        "madeş",
-        "mobilya",
-        "vermedi"
-      ],
-      "title": "Galatasaray Madeş Mobilya set vermedi"
-    },
-    {
-      "ts": 1797694725.2716684,
-      "kw": [
-        "müjdeli",
-        "salah",
-        "trabzonspor"
-      ],
-      "title": "Salah'tan Trabzonspor'a müjdeli haber"
-    },
-    {
-      "ts": 1797695966.1770668,
-      "kw": [
-        "galibiyet",
-        "gollük",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor'dan 5 gollük galibiyet!"
-    },
-    {
       "ts": 1797696348.9782755,
       "kw": [
         "botaş",
@@ -457,7 +418,8 @@
     "1324": 1797773122.3410487,
     "breaking-14": 1797776636.122235,
     "1427": 1797776873.8190742,
-    "1433": 1797777251.3816729
+    "1433": 1797777251.3816729,
+    "1603": 1797782625.7924669
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -484,13 +446,14 @@
       ]
     ],
     "blocks": [],
-    "cooldown_until": 1797780962.0,
+    "cooldown_until": 1797793489.2,
     "cooldown_reason": "post_publish (uygulama istek limiti)",
     "app_blocks": [
-      1797777362.0
+      1797777362.0,
+      1797782689.2
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797777362.0,
+    "last_limit_hit": 1797782689.2,
     "token_fp": "d2a7298a0f63"
   },
   "last_motion_style": "pan_left",
@@ -635,9 +598,9 @@
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 20,
-      "other": 10,
-      "limit": 2
+      "publish": 23,
+      "other": 11,
+      "limit": 3
     }
   },
   "video_specials": {
