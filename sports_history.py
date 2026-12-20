@@ -23,6 +23,8 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from contrast import readable_on_dark, text_on
+
 BANK_PATH = Path(__file__).with_name("assets") / "spor_tarihte_bugun.json"
 W, H = 1080, 1920
 BG = (9, 14, 27)
@@ -435,7 +437,7 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     bf = _font(30, True)
     bw = int(d.textlength(badge, font=bf)) + 56
     d.rounded_rectangle([(margin, 96), (margin + bw, 156)], radius=30, fill=(*accent, 255))
-    d.text((margin + bw // 2, 126), badge, font=bf, fill=(7, 11, 22), anchor="mm")
+    d.text((margin + bw // 2, 126), badge, font=bf, fill=text_on(accent), anchor="mm")
     if total > 1:
         ct = f"{index}/{total}"
         cf = _font(28, True)
@@ -454,7 +456,7 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     # --- içerik
     y = content_top
     yf = _font(150, True)
-    d.text((margin - 6, y), str(event["year"]), font=yf, fill=(*accent, 255))
+    d.text((margin - 6, y), str(event["year"]), font=yf, fill=(*readable_on_dark(accent), 255))
     yw = int(d.textlength(str(event["year"]), font=yf))
     side_x = margin + yw + 34
     d.text((side_x, y + 38), tr_upper(date_label(event).rsplit(" ", 1)[0]), font=_font(40, True), fill=WHITE)
@@ -468,7 +470,7 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     tw = int(d.textlength(tag, font=tf2)) + 40
     tw = min(tw, max_w)
     d.rounded_rectangle([(margin, y), (margin + tw, y + tag_h)], radius=12, fill=(*accent, 40), outline=(*accent, 200), width=2)
-    d.text((margin + 20, y + tag_h // 2), tag, font=tf2, fill=(*accent, 255), anchor="lm")
+    d.text((margin + 20, y + tag_h // 2), tag, font=tf2, fill=(*readable_on_dark(accent), 255), anchor="lm")
     y += tag_h + 30
 
     for ln in title_l:
@@ -482,7 +484,7 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
         d.rounded_rectangle([(margin, y), (margin + 10, y + box_h)], radius=5, fill=(*accent, 255))
         d.text((W // 2, y + 24 + score_f.size // 2), tr_upper(score), font=score_f, fill=WHITE, anchor="mm")
         if note:
-            d.text((W // 2, y + 24 + score_f.size + 26), tr_upper(note), font=_font(26, True), fill=(*accent, 255), anchor="mm")
+            d.text((W // 2, y + 24 + score_f.size + 26), tr_upper(note), font=_font(26, True), fill=(*readable_on_dark(accent), 255), anchor="mm")
         y += box_h + 30
 
     for ln in det_l:
@@ -491,11 +493,11 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
 
     # --- alt imza
     q = "Bu anı hatırlıyor musun?" if event.get("tag") != "ANMA" else "Saygıyla anıyoruz."
-    d.text((margin, footer_top - 6), q, font=_font(30, True), fill=(*accent, 255), anchor="ls")
+    d.text((margin, footer_top - 6), q, font=_font(30, True), fill=(*readable_on_dark(accent), 255), anchor="ls")
     d.line([(margin, footer_top + 14), (W - margin, footer_top + 14)], fill=(255, 255, 255, 50), width=1)
     fy = footer_top + 40
     d.rounded_rectangle([(margin, fy), (margin + 56, fy + 56)], radius=12, fill=(*accent, 255))
-    d.text((margin + 28, fy + 28), "MÖ", font=_font(24, True), fill=(7, 11, 22), anchor="mm")
+    d.text((margin + 28, fy + 28), "MÖ", font=_font(24, True), fill=text_on(accent), anchor="mm")
     d.text((margin + 74, fy + 28), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - margin, fy + 28), "MANŞET ÖTESİ SPOR", font=_font(22, True), fill=MUTED, anchor="rm")
 

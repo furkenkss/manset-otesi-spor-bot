@@ -25,6 +25,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+from contrast import readable_on_dark
+
 # ----------------------------------------------------------------------------
 # Sabitler
 # ----------------------------------------------------------------------------
@@ -99,7 +101,7 @@ def _lum(c):
 
 def _on_color(c):
     """Verilen zemin rengi üzerinde okunur metin rengi."""
-    return (7, 11, 22) if _lum(c) > 0.6 else WHITE
+    return _text_on(c)
 
 
 def _tr_lower(s):
@@ -2021,7 +2023,7 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
             _text(d, (CX + dx, top), "-", dash_f, GREY, e, anchor="mm")
             _text(d, (CX + 24 + dx, top), at, f, WHITE, e, anchor="lm")
             if itxt:
-                _text(d, (CX + dx, y + ch * 0.77), itxt, inf, accent if is_hl else GREY, e, anchor="mm")
+                _text(d, (CX + dx, y + ch * 0.77), itxt, inf, readable_on_dark(accent) if is_hl else GREY, e, anchor="mm")
         # Kapanış şeridi
         c = _ease(_seg(t, close_t, 0.6))
         if c > 0:

@@ -25,6 +25,8 @@ from typing import Callable
 
 from PIL import Image, ImageDraw
 
+from contrast import readable_on_dark, text_on
+
 import original_content as oc
 from original_content import (
     CATEGORY_ACCENTS, DEFAULT_ACCENT, DIM, H, MARGIN, MUTED, PAGES, W, WHITE,
@@ -477,7 +479,7 @@ def render_quiz_cover(page_kind: str, n: int, accent: tuple, out: Path, total: i
     f, lines, lh = _fit_block(d, head, W - 2 * MARGIN, 300, (92, 84, 76, 68, 62, 56), True, 1.18)
     y = _draw_lines(d, (MARGIN, y), lines, f, lh, WHITE)
     f1, l1, lh1 = _fit_block(d, tail, W - 2 * MARGIN, 150, (76, 68, 60, 54), True, 1.18)
-    y = _draw_lines(d, (MARGIN, y + 10), l1, f1, lh1, (*accent, 255))
+    y = _draw_lines(d, (MARGIN, y + 10), l1, f1, lh1, (*readable_on_dark(accent), 255))
     y += 34
     d.rectangle([(MARGIN, y), (MARGIN + 140, y + 8)], fill=(*accent, 255))
     y += 44
@@ -506,12 +508,11 @@ def render_question(q: dict, idx: int, n: int, page_kind: str, accent: tuple, ou
     fq, lq, lhq, q_h, opts, gap, block_h = _question_layout(d, q)
     top, bottom = 200, H - 170
     y = top + max(0, (bottom - top - block_h) // 2)
-    d.text((MARGIN, y), f"SORU {idx + 1}/{n}", font=_font(34, True), fill=(*accent, 255))
+    d.text((MARGIN, y), f"SORU {idx + 1}/{n}", font=_font(34, True), fill=(*readable_on_dark(accent), 255))
     y += 48
     y = _draw_lines(d, (MARGIN, y), lq, fq, lhq, WHITE)
     y += 56
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    fg = (8, 12, 22) if lum > 150 else WHITE
+    fg = text_on(accent)
     for i, (fo, lo, lho, box_h) in enumerate(opts):
         d.rounded_rectangle([(MARGIN, y), (W - MARGIN, y + box_h)], radius=24, fill=(255, 255, 255, 16),
                             outline=(255, 255, 255, 70), width=2)
@@ -534,8 +535,7 @@ def render_answers(questions: list[dict], page_kind: str, accent: tuple, out: Pa
     _badge(d, MARGIN, 92, "CEVAP ANAHTARI", accent, 24)
     _progress(d, W, 116, total - 2, total, accent)
     d.text((MARGIN, 200), "DOĞRU CEVAPLAR", font=_font(56, True), fill=WHITE)
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    fg = (8, 12, 22) if lum > 150 else WHITE
+    fg = text_on(accent)
     inner = W - 2 * MARGIN - 120
     rows = []
     for q in questions:
@@ -580,8 +580,7 @@ def render_quiz_outro(n: int, page_kind: str, accent: tuple, out: Path, total: i
     _draw_lines(d, (MARGIN, y), lb, fb, lhb, (226, 232, 240))
     cy = H - 470
     d.rounded_rectangle([(MARGIN, cy), (W - MARGIN, cy + 250)], radius=30, fill=(*accent, 255))
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    fg = (8, 12, 22) if lum > 150 else WHITE
+    fg = text_on(accent)
     d.text((W // 2, cy + 62), "TAKİP ET", font=_font(56, True), fill=fg, anchor="mm")
     d.text((W // 2, cy + 132), page["handle"], font=_font(44, True), fill=fg, anchor="mm")
     d.text((W // 2, cy + 200), "Kaydet  •  Paylaş  •  Her hafta yeni test", font=_font(30, True), fill=fg, anchor="mm")
