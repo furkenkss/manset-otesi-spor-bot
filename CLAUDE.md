@@ -22,6 +22,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `cronjob_sync.py` + `cronjob_sync.yml` | cron-job.org köprüsü: workflow'daki her cron slotu için cron-job.org'da `workflow_dispatch` işi kurar (GitHub cron gecikmesine karşı). Elle çalışır: plan/sync/refresh/remove |
 | `category_desks.py` | Kategori masaları (kural tabanlı, Gemini harcamaz): "O anlar kamerada" gibi video vaadini başlık/özetten siler, taze büyük depremi (TR ≥5.0, dünya ≥6.5) SON DAKİKA olarak işaretler (`desk_major_event`) |
 | `account_guard.py` | Hesap koruma (bot/spam incelemesine karşı): yayın günlüğü, akış gönderileri arası en az 10 dk, saatte en çok 3 akış / 6 toplam yayın (gerekirse turu birkaç dk erteler, sığmazsa atlar), 02:30–07:00 TSİ gece sessizliği, Meta `content_publishing_limit` kotasının %85'inde durma, Meta engeli (368 / 2207051 / 2207042) sonrası 3 → 12 → 24 saat soğuma (uygulama limiti 4/17/32/613: 1 saat). Durum `posted.json` > `account_guard`. Elle çalıştırma ve deneme modu muaf |
+| `video_reels.py` + `data_reels.py` + `assets/` + `music/` | Telifsiz gerçek video Reels: Pexels/Pixabay stok klipleri (hassas haberde fotoğrafa döner, videoda "TEMSİLİ GÖRÜNTÜ"), uzay/bilimde NASA ve Wikimedia (yalnız CC0/PD/CC BY), hızlı geçişli liste videosu, veri animasyonları (haber: AFAD/USGS deprem haritası, Frankfurter dolar/euro grafiği; spor: maç akışı, puan durumu). Müzik: `music/manifest.json` > Freesound CC0 > sentez. Lisanslar `posted.json` > `media_licenses`, kullanılan klipler `video_clips_used`, özel video durumları `video_specials`. TV/kulüp/yayıncı videosu ve seslendirme yok |
 | `dry_run.py` | `DRY_RUN=1` deneme modu: Instagram/ImgBB/Telegram/Discord sahte, çıktılar `dryrun_out/` → `media` dalı |
 | `sports_cards.py` | NBA gece sonuçları, tam Süper Lig puan durumu ve maç sonu kartı tasarımları (ağ çağrısı yok) |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |
@@ -50,7 +51,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - Secret'lar: `CRONJOB_API_KEY`, `CRONJOB_GH_TOKEN` (yalnızca Actions yazma izni olan ayrı fine-grained token; cron-job.org istek başlığında saklar). Ücretsiz kota günde 100 API isteği; senkron kaldığı yerden devam eder.
 
 ## Secret'lar ve değişkenler
-Secret: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `GEMINI_API_KEY`, `IMGBB_API_KEY`, `PIXABAY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DISCORD_WEBHOOK_URL` (spor workflow'unda kullanılanlar için `spor_bot.yml`'e bak).
+Secret: `IG_USER_ID`, `IG_ACCESS_TOKEN`, `GEMINI_API_KEY`, `IMGBB_API_KEY`, `PIXABAY_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DISCORD_WEBHOOK_URL`, opsiyonel `PEXELS_API_KEY` ve `FREESOUND_API_KEY` (ücretsiz) (spor workflow'unda kullanılanlar için `spor_bot.yml`'e bak).
 Opsiyonel repo değişkenleri (Settings > Secrets and variables > Actions > Variables; boşsa kod varsayılanı):
 - `GEMINI_MODEL`: virgüllü model listesi, başa eklenir (varsayılan zincir `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` → `gemini-3.8-flash`; `gemini-2.5-flash` Aralık 2026 itibarıyla 404 veriyor)
 - `GRAPH_API_VERSION`: varsayılan `v25.0` (v21.0 21 Ocak 2027'de kapanıyor)

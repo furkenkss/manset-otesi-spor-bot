@@ -1,0 +1,957 @@
+"""Telifsiz gerçek video Reels altyapısı (iki botta ortak dosya).
+
+Ne yapar:
+- Stok video: Pexels ve Pixabay API'lerinden (ücretsiz anahtar: PEXELS_API_KEY, PIXABAY_API_KEY), açık lisanslı
+  arşivlerden (Wikimedia Commons yalnızca CC0 / kamu malı / CC BY, NASA) konuya uygun kısa klipler indirir,
+  2-3 klibi hızlı geçişlerle birleştirip haber yazısını üstüne basar. Görüntü temsilidir, videoda
+  "TEMSİLİ GÖRÜNTÜ" etiketi bulunur.
+- Liste videosu: "Günün 5 manşeti" gibi hızlı geçişli geri sayım; her madde ayrı klip üstünde.
+- Müzik: önce repodaki `music/manifest.json` kütüphanesi (Pixabay Music gibi telifsiz parçalar), sonra
+  Freesound CC0 (FREESOUND_API_KEY varsa), en son botun kendi ürettiği sentez müzik.
+- Lisans kaydı: her klip ve müzik için sağlayıcı, id, sayfa, sahip, lisans `posted.json` içinde
+  `media_licenses` listesine yazılır (son 400 kayıt). Kullanılan klipler `video_clips_used` ile tekrar edilmez.
+- Veri: AFAD (yedek USGS) depremleri, Avrupa Merkez Bankası (Frankfurter) döviz geçmişi.
+
+TV kanalı, kulüp, yayıncı veya haber sitesi videosu ASLA kullanılmaz: yalnızca aşağıdaki sağlayıcılar.
+Seslendirme yoktur.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import random
+import re
+import shutil
+import subprocess
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+FPS = 30
+UA = "MansetOtesiBot/1.0 (GitHub Actions; telifsiz video arayici)"
+WORK_DIR = Path("video_work")
+MUSIC_DIR = Path("music")
+MAX_CLIP_BYTES = 45 * 1024 * 1024
+
+# Lisans metinleri (kayıt ve açıklama satırı için)
+LICENSES = {
+    "pexels": ("Pexels Lisansı (ücretsiz, ticari kullanım serbest)", "https://www.pexels.com/license/"),
+    "pixabay": ("Pixabay İçerik Lisansı (ücretsiz, ticari kullanım serbest)", "https://pixabay.com/service/license-summary/"),
+    "nasa": ("NASA medya kuralları (kamu malı; NASA logosu/kişi tanıtımı hariç)",
+             "https://www.nasa.gov/nasa-brand-center/images-and-media/"),
+    "freesound": ("Creative Commons 0 (kamu malı)", "https://creativecommons.org/publicdomain/zero/1.0/"),
+}
+# Wikimedia'da kabul edilen lisanslar: türev video lisans dayatmasın diye SA/NC/ND reddedilir
+_WIKI_OK_RE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pd-|cc[- ]by[- ](1\.0|2\.0|2\.5|3\.0|4\.0)$|cc[- ]by$)", re.I)
+
+DEFAULT_FORBIDDEN = (
+    "concert", "music", "stage", "singer", "dj", "party", "festival", "dance", "wedding", "guitar",
+    "piano", "nightclub", "fireworks", "bikini", "lingerie", "sexy", "beer", "alcohol", "cigarette",
+    "logo", "brand", "advertising",
+)
+
+
+# ==========================================================
+# Yardımcılar
+# ==========================================================
+def _ensure_dir(p: Path) -> Path:
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def _strip_html(s: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def _font(size: int, bold: bool = True):
+    for p in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ):
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size=size)
+    return ImageFont.load_default()
+
+
+def probe_media(path: Path) -> dict:
+    """ffprobe ile süre/boyut/video akışı bilgisi. Okunamayan dosyada boş sözlük."""
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,pix_fmt,codec_name",
+             "-of", "json", str(path)],
+            capture_output=True, text=True, timeout=30,
+        )
+        if r.returncode != 0:
+            return {}
+        js = json.loads(r.stdout or "{}")
+        info = {"duration": float((js.get("format") or {}).get("duration") or 0.0), "video": None, "audio": False}
+        for s in js.get("streams", []):
+            if s.get("codec_type") == "video" and info["video"] is None:
+                info["video"] = {"w": int(s.get("width") or 0), "h": int(s.get("height") or 0),
+                                 "codec": s.get("codec_name", ""), "pix_fmt": s.get("pix_fmt", "")}
+            elif s.get("codec_type") == "audio":
+                info["audio"] = True
+        return info
+    except Exception:
+        return {}
+
+
+def verify_reel(path: Path, duration: float) -> tuple[bool, str]:
+    """Çıktı videosu: 1080x1920 h264, süre doğru, sesli, kareler simsiyah değil."""
+    info = probe_media(path)
+    v = info.get("video") if info else None
+    if not v:
+        return False, "video akışı okunamadı"
+    if (v["w"], v["h"]) != (W, H):
+        return False, f"boyut {v['w']}x{v['h']}"
+    if abs(info["duration"] - duration) > 0.6:
+        return False, f"süre {info['duration']:.2f}s (beklenen {duration:.1f}s)"
+    if not info.get("audio"):
+        return False, "ses yok"
+    tmp = Path(str(path) + ".chk.png")
+    try:
+        for ts in (duration * 0.25, duration * 0.7):
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{ts:.2f}", "-i", str(path), "-frames:v", "1",
+                            "-vf", "scale=108:192", str(tmp)], check=True, timeout=60)
+            with Image.open(tmp) as im:
+                ext = im.convert("L").getextrema()
+            if ext[1] < 25:
+                return False, f"{ts:.1f}. saniye karesi simsiyah"
+    except Exception as exc:
+        return False, f"kare çıkarılamadı: {exc}"
+    finally:
+        tmp.unlink(missing_ok=True)
+    return True, f"{info['duration']:.1f}s 1080x1920 sesli"
+
+
+# ==========================================================
+# Stok video sağlayıcıları
+# ==========================================================
+def _pick_pexels_file(files: list) -> dict | None:
+    """Dikey ve 720-1920 px arası dosyayı tercih eder (4K indirmesi gereksiz büyük)."""
+    good = [f for f in files or [] if (f.get("file_type") or "").endswith("mp4") and f.get("link") and f.get("width") and f.get("height")]
+    if not good:
+        return None
+
+    def score(f):
+        w, h = int(f["width"]), int(f["height"])
+        portrait = h >= w
+        short = min(w, h)
+        size_ok = 700 <= short <= 1300
+        return (portrait, size_ok, -abs(short - 1080))
+    return max(good, key=score)
+
+
+def search_pexels(query: str, key: str, per_page: int = 15) -> list[dict]:
+    if not key:
+        return []
+    out = []
+    for orientation in ("portrait", None):
+        params = {"query": query, "per_page": per_page, "size": "medium"}
+        if orientation:
+            params["orientation"] = orientation
+        try:
+            r = requests.get("https://api.pexels.com/videos/search", params=params,
+                             headers={"Authorization": key, "User-Agent": UA}, timeout=20)
+            if r.status_code != 200:
+                print(f"Pexels arama uyarısı ({query}): HTTP {r.status_code}")
+                return out
+            for v in r.json().get("videos", []) or []:
+                f = _pick_pexels_file(v.get("video_files"))
+                if not f:
+                    continue
+                user = v.get("user") or {}
+                page = v.get("url") or ""
+                lic, lic_url = LICENSES["pexels"]
+                out.append({
+                    "provider": "pexels", "id": str(v.get("id")), "download_url": f["link"],
+                    "page_url": page, "author": user.get("name") or "", "author_url": user.get("url") or "",
+                    "license": lic, "license_url": lic_url, "duration": float(v.get("duration") or 0),
+                    "width": int(f["width"]), "height": int(f["height"]),
+                    # Pexels etiket vermez; sayfa adresindeki açıklama kelimeleri filtrede kullanılır
+                    "tags": page.rstrip("/").rsplit("/", 1)[-1].replace("-", " ").lower(),
+                })
+        except Exception as exc:
+            print(f"Pexels arama uyarısı ({query}): {exc}")
+            return out
+        if len(out) >= 4:
+            break
+    return out
+
+
+def search_pixabay(query: str, key: str, category: str = "", per_page: int = 15) -> list[dict]:
+    if not key:
+        return []
+    params = {"key": key, "q": query, "per_page": per_page, "safesearch": "true", "video_type": "film"}
+    if category:
+        params["category"] = category
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", params=params, headers={"User-Agent": UA}, timeout=20)
+        if r.status_code != 200:
+            print(f"Pixabay arama uyarısı ({query}): HTTP {r.status_code}")
+            return []
+        out = []
+        for hit in r.json().get("hits", []) or []:
+            vids = hit.get("videos") or {}
+            f = None
+            for k in ("medium", "large", "small"):
+                c = vids.get(k) or {}
+                if c.get("url") and int(c.get("width") or 0) >= 640 and int(c.get("size") or 0) <= MAX_CLIP_BYTES:
+                    f = c
+                    break
+            if not f:
+                continue
+            lic, lic_url = LICENSES["pixabay"]
+            out.append({
+                "provider": "pixabay", "id": str(hit.get("id")), "download_url": f["url"],
+                "page_url": hit.get("pageURL") or "", "author": hit.get("user") or "", "author_url": "",
+                "license": lic, "license_url": lic_url, "duration": float(hit.get("duration") or 0),
+                "width": int(f.get("width") or 0), "height": int(f.get("height") or 0),
+                "tags": (hit.get("tags") or "").lower(),
+            })
+        return out
+    except Exception as exc:
+        print(f"Pixabay arama uyarısı ({query}): {exc}")
+        return []
+
+
+def search_wikimedia(query: str, limit: int = 12) -> list[dict]:
+    """Wikimedia Commons videoları; yalnızca CC0 / kamu malı / CC BY (SA, NC, ND reddedilir)."""
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": f"filetype:video {query}", "gsrlimit": limit,
+            "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
+        }, headers={"User-Agent": UA}, timeout=20)
+        if r.status_code != 200:
+            return []
+        pages = ((r.json().get("query") or {}).get("pages") or {}).values()
+        out = []
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            meta = ii.get("extmetadata") or {}
+            lic = _strip_html((meta.get("LicenseShortName") or {}).get("value", ""))
+            if not lic or not _WIKI_OK_RE.match(lic.strip()):
+                continue
+            if int(ii.get("size") or 0) > MAX_CLIP_BYTES or not ii.get("url"):
+                continue
+            if not (ii.get("mime") or "").startswith("video/"):
+                continue
+            out.append({
+                "provider": "wikimedia", "id": str(p.get("pageid")), "download_url": ii["url"],
+                "page_url": ii.get("descriptionurl") or "", "author": _strip_html((meta.get("Artist") or {}).get("value", ""))[:80],
+                "author_url": "", "license": lic, "license_url": _strip_html((meta.get("LicenseUrl") or {}).get("value", "")),
+                "duration": 0.0, "width": int(ii.get("width") or 0), "height": int(ii.get("height") or 0),
+                "tags": (p.get("title") or "").lower(),
+            })
+        return out
+    except Exception as exc:
+        print(f"Wikimedia arama uyarısı ({query}): {exc}")
+        return []
+
+
+def search_nasa(query: str, limit: int = 8) -> list[dict]:
+    """NASA görüntü arşivi (uzay/bilim konuları). Mobil boy mp4 seçilir."""
+    try:
+        r = requests.get("https://images-api.nasa.gov/search", params={"q": query, "media_type": "video"},
+                         headers={"User-Agent": UA}, timeout=20)
+        if r.status_code != 200:
+            return []
+        out = []
+        for item in ((r.json().get("collection") or {}).get("items") or [])[:limit]:
+            d = (item.get("data") or [{}])[0]
+            nid = d.get("nasa_id")
+            if not nid or not item.get("href"):
+                continue
+            try:
+                m = requests.get(item["href"], headers={"User-Agent": UA}, timeout=15)
+                urls = m.json() if m.status_code == 200 else []
+            except Exception:
+                continue
+            mp4 = next((u for u in urls if isinstance(u, str) and u.endswith("~mobile.mp4")), None) \
+                or next((u for u in urls if isinstance(u, str) and u.endswith("~small.mp4")), None)
+            if not mp4:
+                continue
+            lic, lic_url = LICENSES["nasa"]
+            out.append({
+                "provider": "nasa", "id": str(nid), "download_url": mp4.replace("http://", "https://"),
+                "page_url": f"https://images.nasa.gov/details/{nid}", "author": d.get("center") or "NASA",
+                "author_url": "", "license": lic, "license_url": lic_url, "duration": 0.0, "width": 0, "height": 0,
+                "tags": " ".join([d.get("title") or ""] + list(d.get("keywords") or [])).lower(),
+            })
+        return out
+    except Exception as exc:
+        print(f"NASA arama uyarısı ({query}): {exc}")
+        return []
+
+
+def _clip_key(c: dict) -> str:
+    return f"{c['provider']}:{c['id']}"
+
+
+def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 3, used: set | None = None,
+                      forbidden_tags: tuple = DEFAULT_FORBIDDEN, prefer_tags: tuple = (), pixabay_category: str = "",
+                      archive_queries: list[str] | None = None, min_seconds: float = 3.0) -> list[dict]:
+    """Sorgulara uyan `need` adet klip indirir. Her klip ayrı sağlayıcı/çekimden gelir, son kullanılanlar tekrar
+    edilmez. Dönen her sözlük: lisans bilgisi + `path` + `probe_duration`. Hiç anahtar yoksa ve arşiv de boşsa []."""
+    used = set(used or ())
+    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
+    pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    forbidden = tuple(t.lower() for t in (forbidden_tags or ()))
+    _ensure_dir(out_dir)
+
+    pool: list[dict] = []
+    seen: set = set()
+    qs = list(dict.fromkeys(q for q in queries if q))
+    random.shuffle(qs)
+    for q in qs:
+        found = search_pexels(q, pexels_key) + search_pixabay(q, pixabay_key, pixabay_category)
+        for c in found:
+            k = _clip_key(c)
+            if k in seen or k in used:
+                continue
+            if any(re.search(rf"\b{re.escape(b)}\b", c["tags"]) for b in forbidden):
+                continue
+            if c["duration"] and c["duration"] < min_seconds:
+                continue
+            seen.add(k)
+            c["query"] = q
+            pool.append(c)
+        if len(pool) >= need * 4:
+            break
+    for q in (archive_queries or []):
+        for c in search_nasa(q) + search_wikimedia(q):
+            k = _clip_key(c)
+            if k not in seen and k not in used and not any(re.search(rf"\b{re.escape(b)}\b", c["tags"]) for b in forbidden):
+                seen.add(k)
+                c["query"] = q
+                pool.append(c)
+
+    def rank(c):
+        tag_hit = any(t in c["tags"] for t in prefer_tags) if prefer_tags else True
+        return (tag_hit, c["height"] >= c["width"], random.random())
+    pool.sort(key=rank, reverse=True)
+
+    clips: list[dict] = []
+    used_queries: dict = {}
+    for c in pool:
+        if len(clips) >= need:
+            break
+        # Çeşitlilik: aynı sorgudan en fazla 2 klip
+        if used_queries.get(c["query"], 0) >= 2 and len(pool) > need * 2:
+            continue
+        dest = out_dir / f"clip_{len(clips)}_{c['provider']}.mp4"
+        try:
+            with requests.get(c["download_url"], headers={"User-Agent": UA}, timeout=60, stream=True) as resp:
+                if resp.status_code != 200:
+                    continue
+                total = 0
+                with open(dest, "wb") as fh:
+                    for chunk in resp.iter_content(1 << 16):
+                        total += len(chunk)
+                        if total > MAX_CLIP_BYTES:
+                            raise ValueError("klip çok büyük")
+                        fh.write(chunk)
+        except Exception as exc:
+            print(f"Klip indirme uyarısı ({_clip_key(c)}): {exc}")
+            dest.unlink(missing_ok=True)
+            continue
+        info = probe_media(dest)
+        v = info.get("video") if info else None
+        if not v or info.get("duration", 0) < min_seconds or min(v["w"], v["h"]) < 360:
+            print(f"Klip reddedildi ({_clip_key(c)}): okunamadı veya çok kısa/küçük")
+            dest.unlink(missing_ok=True)
+            continue
+        c = dict(c, path=str(dest), probe_duration=info["duration"],
+                 fetched_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        clips.append(c)
+        used_queries[c["query"]] = used_queries.get(c["query"], 0) + 1
+    print(f"Stok video: {len(clips)}/{need} klip hazır " + ", ".join(_clip_key(c) for c in clips))
+    return clips
+
+
+# ==========================================================
+# Müzik
+# ==========================================================
+def _music_from_library(profile: str, last: str) -> tuple[Path, dict] | None:
+    manifest = MUSIC_DIR / "manifest.json"
+    if not manifest.exists():
+        return None
+    try:
+        items = json.loads(manifest.read_text(encoding="utf-8")).get("tracks", [])
+    except Exception as exc:
+        print(f"Müzik kütüphanesi okunamadı: {exc}")
+        return None
+    ok = []
+    for t in items:
+        f = MUSIC_DIR / str(t.get("file", ""))
+        if not f.exists() or not t.get("license"):
+            continue
+        if t.get("profiles") and profile not in t["profiles"]:
+            continue
+        ok.append((f, t))
+    if not ok:
+        return None
+    fresh = [x for x in ok if x[1].get("file") != last] or ok
+    f, t = random.choice(fresh)
+    return f, {"provider": "library", "id": t.get("file"), "page_url": t.get("source_url", ""),
+               "author": t.get("artist", ""), "license": t.get("license"), "license_url": t.get("license_url", ""),
+               "title": t.get("title", "")}
+
+
+def _music_from_freesound(out_dir: Path, profile: str, used: set) -> tuple[Path, dict] | None:
+    key = os.environ.get("FREESOUND_API_KEY", "").strip()
+    if not key:
+        return None
+    query = random.choice(["upbeat news background", "corporate news loop", "energetic electronic loop"]
+                          if profile == "news" else
+                          ["sport energetic loop", "stadium drums loop", "epic sport trailer", "energetic rock loop"])
+    try:
+        r = requests.get("https://freesound.org/apiv2/search/text/", params={
+            "query": query, "token": key, "page_size": 20,
+            "filter": 'license:"Creative Commons 0" duration:[12 TO 180]',
+            "fields": "id,name,username,license,previews,url,duration",
+        }, headers={"User-Agent": UA}, timeout=20)
+        if r.status_code != 200:
+            print(f"Freesound uyarısı: HTTP {r.status_code}")
+            return None
+        res = []
+        for x in r.json().get("results", []) or []:
+            lic = (x.get("license") or "").lower()
+            if str(x.get("id")) in used or not ("publicdomain/zero" in lic or "creative commons 0" in lic):
+                continue
+            res.append(x)
+        random.shuffle(res)
+        for x in res[:4]:
+            url = (x.get("previews") or {}).get("preview-hq-mp3")
+            if not url:
+                continue
+            d = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+            if d.status_code != 200 or len(d.content) < 30_000:
+                continue
+            dest = _ensure_dir(out_dir) / "freesound.mp3"
+            dest.write_bytes(d.content)
+            if not probe_media(dest).get("audio"):
+                continue
+            lic, lic_url = LICENSES["freesound"]
+            return dest, {"provider": "freesound", "id": str(x.get("id")), "page_url": x.get("url", ""),
+                          "author": x.get("username", ""), "license": lic, "license_url": lic_url,
+                          "title": x.get("name", "")}
+    except Exception as exc:
+        print(f"Freesound uyarısı: {exc}")
+    return None
+
+
+def prepare_music(out_m4a: Path, duration: float, synth_wav_fn=None, data: dict | None = None,
+                  profile: str = "news", out_dir: Path = WORK_DIR) -> dict | None:
+    """Reels müziğini hazırlar (m4a). Sıra: repo kütüphanesi > Freesound CC0 > botun sentez müziği.
+    Dönen lisans kaydı sentez müzikte None'dır (kendi üretimimiz)."""
+    data = data if data is not None else {}
+    last = data.get("last_music_file", "")
+    used = set(data.get("music_used", [])[-30:])
+    src, rec = None, None
+    picked = _music_from_library(profile, last) or _music_from_freesound(out_dir, profile, used)
+    if picked:
+        src, rec = picked
+    elif synth_wav_fn is not None:
+        src = _ensure_dir(out_dir) / "synth_bed.wav"
+        synth_wav_fn(src, duration)
+    if src is None:
+        # Son çare: sessiz değil, yumuşak bir taban ton (Instagram sessiz Reels'i daha az öne çıkarır)
+        src = _ensure_dir(out_dir) / "tone.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"sine=f=110:d={duration + 1:.1f}",
+                        "-af", "volume=0.05", str(src)], check=True)
+    src_len = probe_media(src).get("duration", 0.0) or duration
+    start = random.uniform(0, max(0.0, src_len - duration - 1.0)) if src_len > duration + 4 else 0.0
+    fade_st = max(0.5, duration - 1.2)
+    loop = ["-stream_loop", "-1"] if src_len < duration else []
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{duration:.2f}",
+                    "-af", f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_st:.2f}:d=1.2,volume=0.9",
+                    "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "44100", str(out_m4a)], check=True)
+    if rec:
+        data["last_music_file"] = rec.get("id", "")
+        if rec["provider"] == "freesound":
+            data["music_used"] = (data.get("music_used", []) + [rec["id"]])[-60:]
+        print(f"Müzik: {rec['provider']} • {rec.get('title', '')} • {rec['license']}")
+    else:
+        print("Müzik: botun kendi sentez müziği")
+    return rec
+
+
+# ==========================================================
+# Kompozisyon
+# ==========================================================
+def _shade_layer() -> Image.Image:
+    """Videonun üst ve alt yazı alanlarını okunur yapan koyu degrade (stok klip ne kadar parlak olursa olsun)."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        if y < 380:
+            a = int(150 * (1 - y / 380))
+        elif y < 820:
+            a = 0
+        elif y < 1060:
+            a = int(225 * (y - 820) / 240)
+        else:
+            a = 225
+        if a:
+            d.line([(0, y), (W, y)], fill=(7, 11, 22, a))
+    return img
+
+
+def build_badge_png(out_png: Path, providers: list[str], y: int = 345) -> Path:
+    """Sağ üstte "TEMSİLİ GÖRÜNTÜ" etiketi ve kaynak (Pexels / Pixabay / NASA / Wikimedia)."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    f1, f2 = _font(24, True), _font(21, False)
+    names = {"pexels": "Pexels", "pixabay": "Pixabay", "nasa": "NASA", "wikimedia": "Wikimedia Commons"}
+    src = " / ".join(dict.fromkeys(names.get(p, p) for p in providers)) or ""
+    t1 = "TEMSİLİ GÖRÜNTÜ"
+    w1 = int(d.textlength(t1, font=f1))
+    w2 = int(d.textlength(src, font=f2)) if src else 0
+    bw = max(w1, w2) + 40
+    bh = 48 if not src else 82
+    x0 = W - 70 - bw
+    d.rounded_rectangle([(x0, y), (W - 70, y + bh)], radius=12, fill=(7, 11, 22, 175), outline=(255, 255, 255, 70), width=2)
+    d.text((W - 70 - 20, y + 12), t1, font=f1, fill=(255, 255, 255, 235), anchor="ra")
+    if src:
+        d.text((W - 70 - 20, y + 46), src, font=f2, fill=(190, 200, 215, 230), anchor="ra")
+    img.save(out_png)
+    return out_png
+
+
+def compose_overlay_with_shade(text_png: Path, out_png: Path) -> Path:
+    """Botun yazı katmanını (şeffaf PNG) koyu degradeyle birleştirir."""
+    base = _shade_layer()
+    with Image.open(text_png) as im:
+        txt = im.convert("RGBA").resize((W, H))
+    Image.alpha_composite(base, txt).save(out_png)
+    return out_png
+
+
+_TRANSITIONS = ("slideleft", "smoothleft", "fade", "wipeup", "circleopen", "slideup", "fadeblack")
+
+
+def compose_segments_reel(segments: list[dict], out_mp4: Path, music_m4a: Path, duration: float,
+                          accent_hex: str = "0xD61F26", global_png: Path | None = None,
+                          xfade: float = 0.35) -> Path:
+    """Her segment: {"clip": klip yolu veya None, "probe_duration": float, "overlay": PNG (opsiyonel)}.
+    Klipler 1080x1920'ye kırpılır, hafif renk/zoom verilir, segmentler hızlı geçişlerle (xfade) bağlanır.
+    Klip yoksa koyu degrade zemin kullanılır. Alt kenarda vurgu renginde ilerleme çubuğu."""
+    n = len(segments)
+    if n < 1:
+        raise ValueError("Segment yok")
+    if n == 1:
+        xfade = 0.0
+    seg_len = (duration + (n - 1) * xfade) / n
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    idx = 0
+    vin, oin = [], []
+    for s in segments:
+        clip = s.get("clip")
+        if clip:
+            cd = float(s.get("probe_duration") or 0)
+            start = random.uniform(0, max(0.0, cd - seg_len - 0.3)) if cd > seg_len + 0.6 else 0.0
+            if cd and cd < seg_len + 0.3:
+                cmd += ["-stream_loop", "-1"]
+            cmd += ["-ss", f"{start:.2f}", "-t", f"{seg_len + 0.3:.2f}", "-i", str(clip)]
+        else:
+            cmd += ["-f", "lavfi", "-t", f"{seg_len + 0.3:.2f}", "-i", f"color=c=0x0F172A:s={W}x{H}:r={FPS}"]
+        vin.append(idx)
+        idx += 1
+    for s in segments:
+        if s.get("overlay"):
+            cmd += ["-loop", "1", "-t", f"{seg_len + 0.3:.2f}", "-i", str(s["overlay"])]
+            oin.append(idx)
+            idx += 1
+        else:
+            oin.append(None)
+    g_idx = None
+    if global_png:
+        cmd += ["-loop", "1", "-t", f"{duration:.2f}", "-i", str(global_png)]
+        g_idx = idx
+        idx += 1
+    cmd += ["-i", str(music_m4a)]
+    a_idx = idx
+    idx += 1
+    cmd += ["-f", "lavfi", "-i", f"color=c={accent_hex}:s={W}x10:d={duration:.2f}:r={FPS}"]
+    bar_idx = idx
+
+    fc = []
+    for i, s in enumerate(segments):
+        zoom = random.choice([1.0, 1.04, 1.08])
+        zw, zh = int(W * zoom) // 2 * 2, int(H * zoom) // 2 * 2
+        base = (f"[{vin[i]}:v]scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
+                f"eq=contrast=1.05:saturation=1.08,format=yuv420p,trim=duration={seg_len:.3f},setpts=PTS-STARTPTS")
+        if oin[i] is not None:
+            fc.append(base + f"[b{i}]")
+            fc.append(f"[{oin[i]}:v]format=rgba,fade=t=in:st=0:d=0.35:alpha=1,trim=duration={seg_len:.3f},setpts=PTS-STARTPTS[o{i}]")
+            fc.append(f"[b{i}][o{i}]overlay=0:0:format=auto,format=yuv420p[s{i}]")
+        else:
+            fc.append(base + f"[s{i}]")
+    last = "s0"
+    for i in range(1, n):
+        offset = i * (seg_len - xfade)
+        tr = random.choice(_TRANSITIONS)
+        fc.append(f"[{last}][s{i}]xfade=transition={tr}:duration={xfade:.3f}:offset={offset:.3f}[x{i}]")
+        last = f"x{i}"
+    if g_idx is not None:
+        fc.append(f"[{last}][{g_idx}:v]overlay=0:0:format=auto[g]")
+        last = "g"
+    fc.append(f"[{last}][{bar_idx}:v]overlay=x='-W+(W*t/{duration:.2f})':y=H-10:format=auto,format=yuv420p[v]")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{a_idx}:a", "-t", f"{duration:.2f}", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError(f"ffmpeg segment birleştirme hatası: {r.stderr[-800:]}")
+    return out_mp4
+
+
+def mux_music(video_mp4: Path, music_m4a: Path, out_mp4: Path, duration: float) -> Path:
+    """Sessiz veri animasyonuna müziği ekler (yeniden kodlamadan)."""
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video_mp4), "-i", str(music_m4a), "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-t", f"{duration:.2f}", "-movflags", "+faststart",
+                    str(out_mp4)], check=True, timeout=120)
+    return out_mp4
+
+
+# ==========================================================
+# Lisans kaydı ve açıklama satırı
+# ==========================================================
+def record_licenses(data: dict, records: list[dict], context: str) -> None:
+    """Her klibin/müziğin lisansını posted.json'a yazar (son 400 kayıt) ve klipleri tekrar kullanılmaz yapar."""
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    log = data.setdefault("media_licenses", [])
+    for r in records:
+        if not r:
+            continue
+        log.append({
+            "at": now, "context": (context or "")[:90], "provider": r.get("provider"), "id": r.get("id"),
+            "page_url": r.get("page_url", ""), "author": (r.get("author") or "")[:80],
+            "license": r.get("license", ""), "license_url": r.get("license_url", ""),
+        })
+        if r.get("provider") in ("pexels", "pixabay", "wikimedia", "nasa"):
+            data["video_clips_used"] = (data.get("video_clips_used", []) + [_clip_key(r)])[-400:]
+    data["media_licenses"] = log[-400:]
+
+
+def credit_line(records: list[dict]) -> str:
+    """Açıklamaya eklenecek atıf satırı. CC BY gerektiren kayıtlarda sahibin adı zorunlu yazılır."""
+    names = {"pexels": "Pexels", "pixabay": "Pixabay", "nasa": "NASA", "wikimedia": "Wikimedia Commons",
+             "freesound": "Freesound", "library": "Müzik"}
+    vids, music = [], []
+    for r in records:
+        if not r:
+            continue
+        p = r.get("provider")
+        who = (r.get("author") or "").strip()
+        label = names.get(p, p or "")
+        if p == "wikimedia":
+            label = f"{who or 'Wikimedia'} / Wikimedia Commons ({r.get('license', '')})"
+        elif who and p in ("pexels", "pixabay"):
+            label = f"{who} / {label}"
+        if p in ("freesound", "library"):
+            lic = r.get("license", "")
+            t = r.get("title") or ""
+            needs_by = "by" in lic.lower() and "cc0" not in lic.lower()
+            music.append(f"{t} – {who} ({lic})" if needs_by and who else (f"{t} ({names.get(p, p)})" if t else names.get(p, p)))
+        else:
+            vids.append(label)
+    parts = []
+    if vids:
+        parts.append("🎞️ Temsili görüntü: " + ", ".join(dict.fromkeys(vids)))
+    if music:
+        parts.append("🎵 Müzik: " + ", ".join(dict.fromkeys(music)))
+    return "\n".join(parts)
+
+
+def append_credit(caption: str, credit: str) -> str:
+    """Atıfı açıklamanın hashtag satırından önce ekler (2200 karakter sınırını aşmadan)."""
+    if not credit or credit in caption:
+        return caption
+    lines = caption.rstrip().split("\n")
+    cut = len(lines)
+    while cut > 0 and (lines[cut - 1].startswith("#") or lines[cut - 1].startswith("@") or not lines[cut - 1].strip()):
+        cut -= 1
+    out = "\n".join(lines[:cut]).rstrip() + "\n\n" + credit + ("\n\n" + "\n".join(lines[cut:]).strip() if cut < len(lines) else "")
+    return out if len(out) <= 2150 else caption
+
+
+# ==========================================================
+# Yüksek seviye üreticiler (botların çağırdığı)
+# ==========================================================
+def build_stock_news_reel(article: dict, out_mp4: Path, *, text_overlay_fn, queries: list[str], duration: float,
+                          accent_hex: str, data: dict, profile: str, synth_wav_fn=None,
+                          forbidden_tags: tuple = DEFAULT_FORBIDDEN, prefer_tags: tuple = (), pixabay_category: str = "",
+                          archive_queries: list[str] | None = None, clips_needed: int = 3) -> dict | None:
+    """Haberi 2-3 telifsiz stok klip üstünde anlatan Reels. Başarılıysa {"credit", "records"}; klip bulunamaz veya
+    video doğrulanamazsa None (bot eski fotoğraflı Reels'e döner). `text_overlay_fn(out_png)` botun yazı katmanını çizer."""
+    work = _ensure_dir(WORK_DIR)
+    clips = fetch_stock_clips(queries, work, need=clips_needed, used=set(data.get("video_clips_used", [])),
+                              forbidden_tags=forbidden_tags, prefer_tags=prefer_tags, pixabay_category=pixabay_category,
+                              archive_queries=archive_queries)
+    if len(clips) < 2:
+        print("Stok video: yeterli telifsiz klip yok, fotoğraflı Reels'e dönülüyor.")
+        return None
+    try:
+        txt = work / "text_overlay.png"
+        text_overlay_fn(txt)
+        ov = compose_overlay_with_shade(txt, work / "overlay_full.png")
+        badge = build_badge_png(work / "badge.png", [c["provider"] for c in clips])
+        music = work / "music.m4a"
+        music_rec = prepare_music(music, duration, synth_wav_fn, data, profile)
+        segs = [{"clip": c["path"], "probe_duration": c["probe_duration"]} for c in clips]
+        _compose_with_persistent_overlay(segs, ov, out_mp4, music, duration, accent_hex, badge)
+        ok, why = verify_reel(out_mp4, duration)
+        print(f"Stok video Reels doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+        if not ok:
+            return None
+        records = clips + ([music_rec] if music_rec else [])
+        return {"credit": credit_line(records), "records": records}
+    except Exception as exc:
+        print(f"::warning::Stok video Reels üretilemedi, fotoğraflı Reels'e dönülüyor: {exc}")
+        return None
+
+
+def _compose_with_persistent_overlay(segs, overlay_png, out_mp4, music, duration, accent_hex, badge_png):
+    """Klipler arası geçiş yapılırken haber yazısı sabit kalır: önce klipler birleştirilir, sonra yazı tek seferde
+    (ilk 0,4 sn'de belirerek) üstüne basılır. Tek ffmpeg çağrısı."""
+    n = len(segs)
+    xfade = 0.35
+    seg_len = (duration + (n - 1) * xfade) / n
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for s in segs:
+        cd = float(s.get("probe_duration") or 0)
+        start = random.uniform(0, max(0.0, cd - seg_len - 0.3)) if cd > seg_len + 0.6 else 0.0
+        if cd and cd < seg_len + 0.3:
+            cmd += ["-stream_loop", "-1"]
+        cmd += ["-ss", f"{start:.2f}", "-t", f"{seg_len + 0.3:.2f}", "-i", str(s["clip"])]
+    cmd += ["-loop", "1", "-t", f"{duration:.2f}", "-i", str(overlay_png)]
+    cmd += ["-loop", "1", "-t", f"{duration:.2f}", "-i", str(badge_png)]
+    cmd += ["-i", str(music)]
+    cmd += ["-f", "lavfi", "-i", f"color=c={accent_hex}:s={W}x10:d={duration:.2f}:r={FPS}"]
+    o, b, a, bar = n, n + 1, n + 2, n + 3
+    fc = []
+    for i in range(n):
+        zoom = random.choice([1.0, 1.05, 1.1])
+        zw, zh = int(W * zoom) // 2 * 2, int(H * zoom) // 2 * 2
+        fc.append(f"[{i}:v]scale={zw}:{zh}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS},"
+                  f"eq=contrast=1.05:saturation=1.08,format=yuv420p,trim=duration={seg_len:.3f},setpts=PTS-STARTPTS[s{i}]")
+    last = "s0"
+    for i in range(1, n):
+        fc.append(f"[{last}][s{i}]xfade=transition={random.choice(_TRANSITIONS)}:duration={xfade:.3f}:"
+                  f"offset={i * (seg_len - xfade):.3f}[x{i}]")
+        last = f"x{i}"
+    fc.append(f"[{o}:v]format=rgba,fade=t=in:st=0.1:d=0.4:alpha=1[ov]")
+    fc.append(f"[{last}][ov]overlay=0:0:format=auto[v1]")
+    fc.append(f"[v1][{b}:v]overlay=0:0:format=auto[v2]")
+    fc.append(f"[v2][{bar}:v]overlay=x='-W+(W*t/{duration:.2f})':y=H-10:format=auto,format=yuv420p[v]")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{a}:a", "-t", f"{duration:.2f}", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError(f"ffmpeg stok video hatası: {r.stderr[-800:]}")
+    return out_mp4
+
+
+def _wrap_px(text: str, font, max_w: int, max_lines: int) -> list[str] | None:
+    words, lines, cur = (text or "").split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if font.getlength(t) <= max_w:
+            cur = t
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines if len(lines) <= max_lines and all(font.getlength(l) <= max_w for l in lines) else None
+
+
+def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, category: str, header: str,
+                       brand: dict, accent: tuple) -> Path | None:
+    """Geri sayım listesinin bir maddesi: büyük sıra numarası + başlık. Sığmayan başlıkta None (madde atlanır)."""
+    img = _shade_layer()
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([(70, 240), (70 + int(_font(30).getlength(brand["label"])) + 44, 302)], radius=10, fill=(*accent, 255))
+    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
+    d.text((92, 271), brand["label"], font=_font(30), fill=(7, 11, 20, 255) if lum > 150 else (255, 255, 255, 255), anchor="lm")
+    d.text((70, 360), header, font=_font(46), fill=(255, 255, 255, 255))
+    d.text((70, 1040), f"{rank}", font=_font(220), fill=(*accent, 255), anchor="ls")
+    d.text((70 + int(_font(220).getlength(str(rank))) + 24, 1032), f"/ {total}", font=_font(44, False),
+           fill=(200, 210, 225, 230), anchor="ls")
+    if category:
+        d.text((70, 1090), category.upper(), font=_font(34), fill=(*accent, 255))
+    lines = None
+    for size in (60, 54, 48, 44):
+        lines = _wrap_px(title, _font(size), W - 140, 5)
+        if lines:
+            break
+    if not lines:
+        return None
+    y = 1150
+    for ln in lines:
+        d.text((70, y), ln, font=_font(size), fill=(255, 255, 255, 255))
+        y += int(size * 1.22)
+    d.text((70, 1585), brand["handle"], font=_font(30), fill=(255, 255, 255, 240), anchor="lm")
+    img.save(out_png)
+    return out_png
+
+
+def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dict, accent: tuple, accent_hex: str,
+                    queries_for, data: dict, profile: str, synth_wav_fn=None, per_item: float = 2.8,
+                    forbidden_tags: tuple = DEFAULT_FORBIDDEN, pixabay_category: str = "") -> dict | None:
+    """Hızlı geçişli geri sayım listesi (5..1). `items`: [{"title", "category"}] (1. madde en önemli).
+    Her madde kendi telifsiz klibi üstünde; klip bulunamayan maddede koyu zemin. Başarılıysa {"credit", "records"}."""
+    work = _ensure_dir(WORK_DIR / "list")
+    items = [it for it in items if (it.get("title") or "").strip()][:5]
+    if len(items) < 3:
+        return None
+    total = len(items)
+    order = list(reversed(list(enumerate(items, 1))))  # 5'ten 1'e
+    used = set(data.get("video_clips_used", []))
+    segs, records = [], []
+    for rank, it in order:
+        ov = _list_item_overlay(work / f"item_{rank}.png", rank, total, it["title"], it.get("category", ""), header, brand, accent)
+        if ov is None:
+            print(f"Liste videosu: başlık sığmadı, madde atlandı: {it['title'][:50]}")
+            continue
+        clip = None
+        try:
+            got = fetch_stock_clips(queries_for(it), work, need=1, used=used, forbidden_tags=forbidden_tags,
+                                    pixabay_category=pixabay_category)
+            if got:
+                clip = got[0]
+                used.add(_clip_key(clip))
+                records.append(clip)
+                # Aynı dosya adı sonraki indirmede ezilmesin
+                dst = work / f"list_clip_{rank}.mp4"
+                shutil.move(clip["path"], dst)
+                clip["path"] = str(dst)
+        except Exception as exc:
+            print(f"Liste klip uyarısı: {exc}")
+        segs.append({"clip": clip["path"] if clip else None, "probe_duration": clip["probe_duration"] if clip else 0, "overlay": ov})
+    if len(segs) < 3:
+        return None
+    duration = round(per_item * len(segs) - 0.35 * (len(segs) - 1), 2)
+    music = work / "music.m4a"
+    try:
+        music_rec = prepare_music(music, duration, synth_wav_fn, data, profile)
+        badge = build_badge_png(work / "badge.png", [r["provider"] for r in records], y=320) if records else None
+        compose_segments_reel(segs, out_mp4, music, duration, accent_hex, global_png=badge)
+        ok, why = verify_reel(out_mp4, duration)
+        print(f"Liste videosu doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+        if not ok:
+            return None
+    except Exception as exc:
+        print(f"::warning::Liste videosu üretilemedi: {exc}")
+        return None
+    records = records + ([music_rec] if music_rec else [])
+    return {"credit": credit_line(records), "records": records, "duration": duration}
+
+
+def render_data_reel(render_fn, out_mp4: Path, *, data: dict, profile: str, synth_wav_fn=None, duration: float, **kwargs) -> dict | None:
+    """data_reels içindeki bir çizimi (sessiz) üretir, müziği ekler, doğrular. Başarılıysa {"credit", "records"}."""
+    work = _ensure_dir(WORK_DIR)
+    silent = work / "data_silent.mp4"
+    try:
+        render_fn(silent, duration=duration, **kwargs)
+        music = work / "music.m4a"
+        music_rec = prepare_music(music, duration, synth_wav_fn, data, profile)
+        mux_music(silent, music, out_mp4, duration)
+        ok, why = verify_reel(out_mp4, duration)
+        print(f"Veri animasyonu doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+        if not ok:
+            return None
+        recs = [music_rec] if music_rec else []
+        return {"credit": credit_line(recs), "records": recs}
+    except Exception as exc:
+        print(f"::warning::Veri animasyonu üretilemedi ({getattr(render_fn, '__name__', render_fn)}): {exc}")
+        return None
+
+
+# ==========================================================
+# Veri kaynakları (ücretsiz, anahtarsız)
+# ==========================================================
+def fetch_recent_quakes(hours: float = 24.0, min_mag: float = 3.0) -> tuple[list[dict], str]:
+    """Türkiye ve çevresi depremleri. Önce AFAD, olmazsa USGS. Saatler TSİ. Dönen: (liste, kaynak notu)."""
+    now = datetime.now(timezone.utc)
+    start = now - timedelta(hours=hours)
+    tr = timezone(timedelta(hours=3))
+    out = []
+    try:
+        r = requests.get("https://deprem.afad.gov.tr/apiv2/event/filter", params={
+            "start": start.strftime("%Y-%m-%dT%H:%M:%S"), "end": now.strftime("%Y-%m-%dT%H:%M:%S"),
+            "minmag": min_mag, "orderby": "timedesc", "format": "json",
+            "minlat": 35.0, "maxlat": 43.0, "minlon": 25.0, "maxlon": 45.5,
+        }, headers={"User-Agent": UA}, timeout=20)
+        if r.status_code == 200 and isinstance(r.json(), list):
+            for e in r.json():
+                try:
+                    # AFAD tarihleri UTC verir
+                    t = datetime.fromisoformat(str(e["date"]).replace("Z", "")).replace(tzinfo=timezone.utc)
+                    if t > now + timedelta(minutes=15):  # yerel saat gelirse düzelt
+                        t = t - timedelta(hours=3)
+                    if t < start:
+                        continue
+                    out.append({"id": f"afad:{e.get('eventID')}", "lat": float(e["latitude"]), "lon": float(e["longitude"]),
+                                "mag": float(e["magnitude"]), "depth_km": float(e.get("depth") or 0),
+                                "place": str(e.get("location") or e.get("province") or "").strip()[:60],
+                                "time_tr": t.astimezone(tr).strftime("%d.%m %H:%M"), "ts": t.timestamp()})
+                except Exception:
+                    continue
+            if out:
+                out.sort(key=lambda q: q["ts"])
+                return out, "Veri: AFAD"
+    except Exception as exc:
+        print(f"AFAD deprem verisi alınamadı: {exc}")
+    try:
+        r = requests.get("https://earthquake.usgs.gov/fdsnws/event/1/query", params={
+            "format": "geojson", "starttime": start.strftime("%Y-%m-%dT%H:%M:%S"), "minmagnitude": min_mag,
+            "minlatitude": 35.0, "maxlatitude": 43.0, "minlongitude": 25.0, "maxlongitude": 45.5, "orderby": "time-asc",
+        }, headers={"User-Agent": UA}, timeout=20)
+        if r.status_code == 200:
+            for f in r.json().get("features", []) or []:
+                p, g = f.get("properties") or {}, (f.get("geometry") or {}).get("coordinates") or [0, 0, 0]
+                t = datetime.fromtimestamp((p.get("time") or 0) / 1000, tz=timezone.utc)
+                place = re.sub(r"^\d+\s*km\s+[NSEW]+\s+of\s+", "", p.get("place") or "").replace(", Turkey", "").replace(", Türkiye", "")
+                out.append({"id": f"usgs:{f.get('id')}", "lat": float(g[1]), "lon": float(g[0]), "mag": float(p.get("mag") or 0),
+                            "depth_km": float(g[2] or 0), "place": place[:60], "time_tr": t.astimezone(tr).strftime("%d.%m %H:%M"),
+                            "ts": t.timestamp()})
+            return out, "Veri: USGS"
+    except Exception as exc:
+        print(f"USGS deprem verisi alınamadı: {exc}")
+    return [], ""
+
+
+def fetch_fx_history(base: str, days: int = 30, symbol: str = "TRY") -> list[tuple[str, float]]:
+    """Avrupa Merkez Bankası referans kurları (Frankfurter, anahtarsız). [("19.11", 41.2), ...]"""
+    end = datetime.now(timezone.utc).date()
+    start = end - timedelta(days=days + 4)
+    for url, params in (
+        (f"https://api.frankfurter.dev/v1/{start}..{end}", {"base": base, "symbols": symbol}),
+        (f"https://api.frankfurter.app/{start}..{end}", {"from": base, "to": symbol}),
+    ):
+        try:
+            r = requests.get(url, params=params, headers={"User-Agent": UA}, timeout=20)
+            if r.status_code != 200:
+                continue
+            rates = r.json().get("rates") or {}
+            pts = []
+            for day in sorted(rates):
+                v = (rates[day] or {}).get(symbol)
+                if v:
+                    pts.append((f"{day[8:10]}.{day[5:7]}", float(v)))
+            if len(pts) >= 5:
+                return pts[-days:]
+        except Exception as exc:
+            print(f"Döviz geçmişi alınamadı ({url}): {exc}")
+    return []

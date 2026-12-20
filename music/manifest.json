@@ -1,0 +1,5 @@
+{
+  "_aciklama": "Telifsiz Reels müzik kütüphanesi. Dosyayı music/ klasörüne koy, buraya bir satır ekle. Boşsa bot Freesound CC0'ya, o da yoksa kendi sentez müziğine döner. profiles: news ve/veya sport.",
+  "_ornek": {"file": "parca-adi.mp3", "title": "Parça adı", "artist": "Sanatçı", "source_url": "https://pixabay.com/music/...", "license": "Pixabay İçerik Lisansı", "license_url": "https://pixabay.com/service/license-summary/", "profiles": ["news", "sport"]},
+  "tracks": []
+}
