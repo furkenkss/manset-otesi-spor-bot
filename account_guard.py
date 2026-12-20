@@ -96,6 +96,15 @@ def cooldown_message(now: float | None = None) -> str:
     return ""
 
 
+def cooldown_ended_within(hours: float, now: float | None = None) -> bool:
+    """Meta soğuması son `hours` saat içinde bittiyse (ya da sürüyorsa) True. Engel sonrası hesabı gece
+    paylaşımıyla değil, sabahki normal akışla geri döndürmek için kullanılır."""
+    import time as _time
+    now = _time.time() if now is None else now
+    until = float(_state().get("cooldown_until", 0) or 0)
+    return until > 0 and now - until < hours * 3600
+
+
 def in_quiet_hours(now_tr: datetime) -> bool:
     hm = (now_tr.hour, now_tr.minute)
     return QUIET_START <= hm < QUIET_END
@@ -188,6 +197,10 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
     until = float(st.get("cooldown_until", 0) or 0)
     if until > now:
         return False, 0, f"Hesap soğumada ({st.get('cooldown_reason', 'Meta engeli')}); {_fmt_tr(until)} TSİ'ye kadar paylaşım yok"
+
+    # Engel bittikten sonraki gece (23:00-07:00) paylaşım yapılmaz: hesap sabahki normal akışla geri döner
+    if (now_tr.hour >= 23 or now_tr.hour < 7) and cooldown_ended_within(8, now):
+        return False, 0, "Meta soğuması yeni bitti; gece paylaşımı yapılmıyor, hesap sabah turlarıyla dönecek"
 
     if in_quiet_hours(now_tr):
         return False, 0, f"Gece sessiz saatleri ({QUIET_START[0]:02d}:{QUIET_START[1]:02d}-{QUIET_END[0]:02d}:{QUIET_END[1]:02d} TSİ)"
