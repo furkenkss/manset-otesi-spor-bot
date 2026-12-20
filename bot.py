@@ -33,6 +33,7 @@ from ops_plus import (
     filter_toxic_or_spam_comment, hide_spam_comments_via_api, post_first_summary_comment,
 )
 
+import follow_outro
 from original_content import follow_cta_line
 from growth_and_ops import (
     check_token_expiry_warning, is_duplicate_image_dhash, record_image_dhash,
@@ -369,7 +370,30 @@ SHARE_CTAS = [
     "Bu haberi görmesi gereken arkadaşına gönder.",
     "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
     "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+    # Takip içeren seçenek 2/3 ağırlıkta çıksın (büyüme: izleyiciyi takipçiye çevirmek)
+    "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+    "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
 ]
+
+# Reels açıklamasında haberin hemen ardından gelen takip + neden satırı (Instagram "...devamı" kesiminden önce görünsün)
+REEL_FOLLOW_LINES = [
+    "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+    "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+    "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+]
+
+
+def reel_follow_line(seed: str = "") -> str:
+    """Reels açıklaması için her zaman takip nedeni içeren tek satır (aynı haber için aynı cümle)."""
+    return REEL_FOLLOW_LINES[sum(map(ord, seed or "")) % len(REEL_FOLLOW_LINES)]
+
+
+def put_reel_follow_line(caption: str, seed: str = "") -> str:
+    """Açıklamanın 2. paragrafına takip satırı koyar (zaten ilk 300 karakterde takip çağrısı varsa dokunmaz)."""
+    if not caption or "takip et" in caption[:300].lower():
+        return caption
+    first, sep, rest = caption.partition("\n\n")
+    return f"{first}\n\n{reel_follow_line(seed or first)}" + (f"\n\n{rest}" if sep else "")
 
 BREAKING_KEYWORDS = [
     "son dakika", "resmi açıklama", "kap bildirimi", "imzayı attı",
@@ -1008,7 +1032,7 @@ def is_valid_article_photo(img_path: Path) -> bool:
     except Exception:
         return False
 
-def build_caption(article: dict, is_breaking: bool = False) -> str:
+def build_caption(article: dict, is_breaking: bool = False, reel: bool = False) -> str:
     prefix = "SON DAKİKA" if is_breaking else article["category"]
     tone = detect_article_tone(article)
     question = build_contextual_cta(article, tone)
@@ -1017,10 +1041,14 @@ def build_caption(article: dict, is_breaking: bool = False) -> str:
     tags_list = [t for t in hashtags.split() if t.startswith("#")][:7]
     hashtags_clean = " ".join(tags_list)
     body_summary = fit_clean_summary(article["summary"], max_chars=1100, wrap_width=120, max_lines=20, prefer_facts=True)
-    parts = [f"[{prefix}] {article['title']}", body_summary]
+    parts = [f"[{prefix}] {article['title']}"]
+    if reel and tone != "sensitive":
+        # Reels: kanca (haberin kendisi) hemen ardından takip nedeni, "...devamı" kesiminden önce görünür
+        parts.append(reel_follow_line(article.get("title", "")))
+    parts.append(body_summary)
     if question:
         parts.append(question)
-    if tone != "sensitive":
+    if tone != "sensitive" and not reel:
         parts.append(follow_cta_line("sport", article.get("title", "")))
     if should_show_source("news", article):
         parts.append(f"Kaynak: {article['source']} • @mansetotesispor\n{hashtags_clean}")
@@ -3430,6 +3458,9 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     _fg = (7, 11, 20, 255) if _lum > 150 else (*TEXT_WHITE, 255)
     draw.text((95, 1737), "MÖ", font=load_font(26, bold=True), fill=_fg, anchor="mm")
     draw.text((138, 1737), "@mansetotesispor", font=font_credit, fill=(*TEXT_WHITE, 245), anchor="lm")
+    # İlk karede marka etiketi: izleyici videonun kimin olduğunu hemen görsün (rozetin üstünde, küçük ve okunur)
+    draw.text((72, 212), "@mansetotesispor", font=load_font(30, bold=True), fill=(*TEXT_WHITE, 245), anchor="lm",
+              stroke_width=2, stroke_fill=(7, 11, 22, 220))
     if source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source}):
         draw.text((W - 70, 1737), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255), anchor="rm")
     img.save(out_png, format="PNG")
@@ -4411,6 +4442,9 @@ def publish_reel(video_url: str, caption: str):
 
 def push_reel_to_github() -> str:
     """Reels videosunu `media` dalına yayınlar ve Instagram'ın indireceği raw URL'yi döner."""
+    # Tüm Reels türleri (fotoğraflı, stok video, liste, veri animasyonları) buradan geçer: takip kapanışı tek noktada eklenir.
+    # Hata/aşırı süre olursa orijinal video kullanılır (Reels düşmez).
+    follow_outro.append_follow_outro(OUTPUT_REEL, "sport")
     url = publish_media(OUTPUT_REEL, GITHUB_REPOSITORY)
     time.sleep(15)
     return url
@@ -4607,7 +4641,7 @@ def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, 
 
 def _publish_video_special(data: dict, now_tr: datetime, caption: str, res: dict, context: str) -> bool:
     """Üretilmiş özel Reels'i yayınlar; yalnızca yayın başarılıysa sayaç ve lisans kaydı."""
-    caption = video_reels.append_credit(sanitize_and_validate_caption(caption), res.get("credit", ""))
+    caption = video_reels.append_credit(sanitize_and_validate_caption(put_reel_follow_line(caption)), res.get("credit", ""))
     video_url = push_reel_to_github()
     ok = publish_reel(video_url, caption)
     today_key = now_tr.strftime("%Y-%m-%d")
@@ -4992,7 +5026,7 @@ def main():
         if not chosen_reel:
             break
         tried_reel_links.add(chosen_reel.get("link"))
-        caption = build_caption(chosen_reel)
+        caption = build_caption(chosen_reel, reel=True)
         ok_ed, caption, ed_reason = editorial_review_before_publish(chosen_reel, caption, is_breaking=False, content_kind="news")
         if ok_ed:
             article = chosen_reel
