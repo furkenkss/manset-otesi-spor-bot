@@ -125,3 +125,17 @@ def fix_player_name(name: str) -> str:
 
 def fix_all(text: str) -> str:
     return fix_team_name(text)
+
+
+_FOLD = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u",
+                       "Ç": "c", "Ğ": "g", "İ": "i", "I": "i", "Ö": "o", "Ş": "s", "Ü": "u"})
+
+
+def norm_key(key: str) -> str:
+    """Yayın anahtarını yazım farkından bağımsız karşılaştırır: her '|' parçasında takım adı düzeltilir,
+    Türkçe harfler ASCII'ye indirilir, küçük harfe çevrilir, harf/rakam dışı atılır."""
+    parts = []
+    for part in str(key or "").split("|"):
+        part = fix_team_name(part).translate(_FOLD).replace("i̇", "i").lower()
+        parts.append(re.sub(r"[^a-z0-9]", "", part))
+    return "|".join(parts)
