@@ -16,7 +16,7 @@ on:
     - cron: '7 19 * * *'   # 22:07 TSI
     - cron: '49 20 * * *'  # 23:49 TSI
     # POST & ÖZEL KARTLAR (7/gün: NBA, Öğlen Fikstür, Cuma Rehberi/Pzt Puan, Gün Sonu Skor Carousel)
-    - cron: '33 22 * * *'  # 01:33 TSI NBA Gece Fikstürü (+ Story ayna)
+    - cron: '3 16 * * *'   # 19:03 TSI NBA Bu Gecenin Fikstürü (+ Story ayna; gece değil gün içinde)
     - cron: '33 6 * * *'   # 09:33 TSI Sabah NBA Sonuçları (+ Story ayna)
     - cron: '27 7 * * *'   # 10:27 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
     - cron: '3 12 * * *'   # 15:03 TSI Haber Post (Pazar: Efsaneler)
@@ -115,7 +115,7 @@ jobs:
             case "$C" in
               '37 5 * * *'|'7 7 * * *'|'37 8 * * *'|'49 9 * * *'|'19 11 * * *'|'37 12 * * *'|'49 13 * * *'|'7 15 * * *'|'37 16 * * *'|'49 17 * * *'|'7 19 * * *'|'49 20 * * *')
                 echo "mode=reel" >> "$GITHUB_OUTPUT"; echo "title=REEL" >> "$GITHUB_OUTPUT" ;;
-              '33 22 * * *'|'33 6 * * *'|'27 7 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
+              '3 16 * * *'|'33 6 * * *'|'27 7 * * *'|'3 12 * * *'|'33 14 * * *'|'17 17 * * *'|'13 20 * * *')
                 echo "mode=post" >> "$GITHUB_OUTPUT"; echo "title=POST" >> "$GITHUB_OUTPUT" ;;
               '3 6 * * *'|'41 18 * * *')
                 echo "mode=original" >> "$GITHUB_OUTPUT"; echo "title=ÖZGÜN CAROUSEL" >> "$GITHUB_OUTPUT" ;;
