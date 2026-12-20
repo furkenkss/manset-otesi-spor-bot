@@ -273,12 +273,18 @@ def install_api_counter(requests_mod) -> None:
 
     def get(url, *args, **kwargs):
         resp = real_get(url, *args, **kwargs)
-        count_api_call("GET", url, kwargs.get("params"), resp)
+        try:
+            count_api_call("GET", url, kwargs.get("params"), resp)
+        except Exception:
+            pass  # sayaç hatası yayını asla durdurmasın
         return resp
 
     def post(url, *args, **kwargs):
         resp = real_post(url, *args, **kwargs)
-        count_api_call("POST", url, kwargs.get("data") or kwargs.get("params"), resp)
+        try:
+            count_api_call("POST", url, kwargs.get("data") or kwargs.get("params"), resp)
+        except Exception:
+            pass  # sayaç hatası yayını asla durdurmasın
         return resp
 
     requests_mod.get = get
