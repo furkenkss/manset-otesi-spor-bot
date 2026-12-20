@@ -3708,6 +3708,10 @@ def _ensure_public_image_ok(url: str, wait_sec: int = 3) -> bool:
         return False
 
 
+# ImgBB URL'si -> yerel dosya: Instagram ImgBB'den çekemezse (2207052) aynı dosya GitHub Raw'dan sunulur
+_HOSTED_LOCAL_PATHS: dict = {}
+
+
 def upload_to_imgbb(image_path: Path) -> str:
     if IMGBB_API_KEY:
         last_exc = None
@@ -3721,7 +3725,9 @@ def upload_to_imgbb(image_path: Path) -> str:
                         timeout=60,
                     )
                 r.raise_for_status()
-                return r.json()["data"]["url"]
+                _url = r.json()["data"]["url"]
+                _HOSTED_LOCAL_PATHS[_url] = Path(image_path)
+                return _url
             except Exception as exc:
                 last_exc = exc
                 print(f"ImgBB yükleme denemesi {attempt}/3 başarısız: {exc}")
@@ -4190,6 +4196,28 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
             data={"image_url": url, "is_carousel_item": "true", "access_token": IG_ACCESS_TOKEN},
             timeout=30,
         )
+        if _is_media_fetch_error(c_resp):
+            # Instagram ImgBB görselini indiremedi (2207052): aynı slaytı GitHub Raw (media dalı) ile yeniden dene
+            _local = _HOSTED_LOCAL_PATHS.get(url)
+            if _local is not None and Path(_local).exists() and GITHUB_REPOSITORY:
+                print("Instagram 2207052 (Carousel slaytı) — GitHub Raw ile tekrar deneniyor...")
+                try:
+                    _fb_url = upload_image_to_github_raw(Path(_local))
+                    time.sleep(6)
+                    c_resp = requests.post(
+                        f"{GRAPH_BASE}/{IG_USER_ID}/media",
+                        data={"image_url": _fb_url, "is_carousel_item": "true", "access_token": IG_ACCESS_TOKEN},
+                        timeout=30,
+                    )
+                except Exception as _fbe:
+                    print(f"GitHub Raw yedek hatası (carousel): {_fbe}")
+            if _is_media_fetch_error(c_resp):
+                print(f"::warning::Carousel slaytı indirilemedi (2207052), bu tur güvenli şekilde atlanıyor: {c_resp.text[:220]}")
+                try:
+                    send_ops_notification("Manşet Ötesi Spor • Carousel Yayınlanamadı (2207052)", f"Instagram slayt görselini indiremedi: {url}", level="warn")
+                except Exception:
+                    pass
+                return ""
         cid = ig_check_response(c_resp, "carousel_item")["id"]
         wait_for_container(cid)
         child_ids.append(cid)
