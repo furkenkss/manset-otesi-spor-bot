@@ -10,6 +10,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import tr_names
+
 W, H = 1080, 1350
 BG_TOP = (11, 17, 32)
 BG_BOTTOM = (6, 10, 20)
@@ -211,6 +213,7 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     goals: [{minute, player, side: 'home'|'away', tag}]  stats: [(etiket, ev_değer, dep_değer)]
     story=True: 1080x1920 Story. İçerik (goller + istatistik) boş alanı dolduracak şekilde büyütülür ve dikey ortalanır;
     Instagram arayüzü için üst/alt ~190 px güvenli bırakılır."""
+    home, away = tr_names.fix_team_name(home), tr_names.fix_team_name(away)  # son savunma: kesik/ASCII ad kalmasın
     Hh = 1920 if story else H
     img = Image.new("RGB", (W, Hh), BG_TOP)
     d = ImageDraw.Draw(img)
@@ -249,7 +252,7 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     d.text((90, ny + 42), "EV SAHİBİ", font=_font(18, True), fill=DIM, anchor="lm")
     d.text((W - 90, ny), an, font=af, fill=WHITE, anchor="rm")
     d.text((W - 90, ny + 42), "DEPLASMAN", font=_font(18, True), fill=DIM, anchor="rm")
-    result = "BERABERE" if hs == as_ else (f"{home.upper()} KAZANDI" if hs > as_ else f"{away.upper()} KAZANDI")
+    result = "BERABERE" if hs == as_ else (f"{tr_names.tr_upper(home)} KAZANDI" if hs > as_ else f"{tr_names.tr_upper(away)} KAZANDI")
     rt, rf = _fit(d, result, 28 if story else 24, W - 260)
     d.text((W // 2, top + blk - (40 if story else 38)), rt, font=rf, fill=GOLD, anchor="mm")
 
