@@ -3263,8 +3263,32 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
         enhance_image_to_hd(src_img_path, min_w=1280, min_h=720)
         with Image.open(src_img_path) as raw:
             im = ImageOps.exif_transpose(raw).convert("RGB")
-        # Tam genişlikte, kafa/yüz kesmeyen üst-orta odaklı (0.5, 0.25) keskin kırpma
-        hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
+        # Tam genişlikte, kafa/yüz kesmeyen üst-orta odaklı (0.5, 0.25) kırpma. Yatay fotoğrafı (ör. 1280x720)
+        # 1080x980'e doldurmak ~1,4 kat büyütme ve yanları kesmek demek, sonuç bulanık/kırçıllı: o durumda fotoğraf
+        # kendi oranında tam genişlikte (küçültülerek, keskin) gösterilir, üst/alt boşluğu aynı fotoğrafın bulanık fonu doldurur.
+        fill_scale = max(W / max(im.width, 1), hero_h / max(im.height, 1))
+        if fill_scale > 1.15 and im.width > im.height:
+            from PIL import ImageFilter as _IF
+            amb = ImageOps.fit(im, (W // 4, hero_h // 4), method=Image.Resampling.BILINEAR)
+            amb = amb.filter(_IF.GaussianBlur(9)).resize((W, hero_h), Image.Resampling.BICUBIC)
+            amb = ImageEnhance.Brightness(amb).enhance(0.5)
+            ph = int(round(im.height * W / im.width))
+            photo = im.resize((W, ph), Image.Resampling.LANCZOS)
+            top = max(0, min(330, hero_h - ph - 20))  # marka şeridinin altı; fotoğrafın altı panele değmeden
+            # Fotoğrafın üst/alt kenarı bulanık fona yumuşak geçsin (sert çizgi olmasın)
+            edge = Image.new("L", (W, ph), 255)
+            ed = ImageDraw.Draw(edge)
+            fe = max(1, min(48, ph // 10))
+            for i in range(fe):
+                a = int(255 * (i + 1) / fe)
+                ed.line([(0, i), (W, i)], fill=a)
+                ed.line([(0, ph - 1 - i), (W, ph - 1 - i)], fill=a)
+            amb.paste(photo, (0, top), edge)
+            hero = amb
+            ref_hero = hero.copy()  # gürültü kıyası aynı kompozisyon üzerinden
+            print(f"Reels fotoğrafı tam genişlikte (kırpmasız, {im.width}x{im.height} → {W}x{ph}) + bulanık fon")
+        else:
+            hero = ImageOps.fit(im, (W, hero_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.25))
         _hero_noisy, _hero_why = image_has_color_noise(hero) if check_noise else (False, "kontrol_kapali")
         if _hero_noisy:
             # Sarı forma/neon gibi doğal olarak doygun fotoğraflar sahte alarm verir (eski hâli fotoğrafı atıp
@@ -3275,8 +3299,7 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
             else:
                 print(f"Reels fotoğrafı gürültülü, kare reddedildi ({_hero_why}; kaynak temiz: {_ref_why})")
                 return False
-        hero = ImageEnhance.Sharpness(hero).enhance(1.15)
-        hero = ImageEnhance.Contrast(hero).enhance(1.06)
+        # Ek keskinleştirme yok: fotoğraf zaten HD denetiminden geçti, ikinci kez keskinleştirmek hale yapıyordu
         base.paste(hero.convert("RGBA"), (0, 0))
 
         # Üstte hafif rozet okunurluk gölgesi + fotoğrafın altından koyu panele kusursuz yumuşak geçiş
@@ -3285,7 +3308,7 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
         for y in range(0, 290):
             a = int(175 * (1 - y / 290) ** 1.1)
             sd.line([(0, y), (W, y)], fill=(7, 11, 20, a))
-        fade_start = 600
+        fade_start = 600 if fill_scale <= 1.15 or im.width <= im.height else 860  # kırpmasız fotoğrafın altı kararmasın
         for y in range(fade_start, hero_h + 2):
             t = (y - fade_start) / max((hero_h - fade_start), 1)
             a = int(255 * (t ** 1.55))
@@ -4523,7 +4546,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
                 competition=lg_title, goals=goals, brand=dict(brand, accent=get_dynamic_accent(lg_label, "")),
                 home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
-                date_str=now_tr.strftime("%d.%m.%Y"), source_note="Veri: ESPN")
+                date_str=now_tr.strftime("%d.%m.%Y"), source_note="Veri: ESPN",
+                stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")))
             done.append("match_flow")
             if res:
                 headline = f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}"
@@ -4896,13 +4920,23 @@ def measure_image_sharpness(img_path: Path) -> float:
         return 0.0
 
 
+_HD_PROCESSED: dict = {}
+
+
 def enhance_image_to_hd(img_path: Path, min_w: int = 1280, min_h: int = 720) -> tuple[bool, str]:
-    """Görsel 1280x720 HD altındaysa Lanczos büyütme + UnsharpMask netleştirme + kontrast/renk iyileştirme uygular.
-    Çok düşük çözünürlüklü (< 800x450) veya aşırı bulanık görselleri reddeder."""
+    """Görsel 1280x720 HD altındaysa Lanczos büyütme + ölçülü UnsharpMask netleştirme uygular; zaten HD ise
+    yalnızca denetler, dokunmaz. Çok düşük çözünürlüklü (< 800x450) veya aşırı bulanık görselleri reddeder.
+    Aynı dosya bir turda birkaç kez denetlenir (indirme, kurul, Reels): her seferinde yeniden keskinleştirip
+    JPEG'i tekrar kaydetmek fotoğrafı "kırçıllı" ve haleli yapıyordu; işlenmiş dosya ikinci kez işlenmez."""
     try:
         from PIL import ImageFilter, ImageEnhance, ImageOps, ImageStat
         if not img_path or not img_path.exists():
             return False, "Görsel dosyası yok"
+        _key = str(Path(img_path).resolve())
+        _st = Path(img_path).stat()
+        _prev = _HD_PROCESSED.get(_key)
+        if _prev and _prev[0] == (_st.st_mtime_ns, _st.st_size):
+            return _prev[1]
         with Image.open(img_path) as raw:
             im = ImageOps.exif_transpose(raw).convert("RGB")
             w, h = im.size
@@ -4924,16 +4958,17 @@ def enhance_image_to_hd(img_path: Path, min_w: int = 1280, min_h: int = 720) -> 
             else:
                 nw, nh = w, h
 
-            # Kontrollü keskinlik, kontrast ve renk iyileştirmesi (HD canlı görünüm)
-            im = im.filter(ImageFilter.UnsharpMask(radius=1.35, percent=128 if upgraded else 90, threshold=3))
-            im = ImageEnhance.Contrast(im).enhance(1.06)
-            im = ImageEnhance.Color(im).enhance(1.05)
-            im.save(img_path, format="JPEG", quality=95, optimize=True)
+            if upgraded:
+                # Yalnızca büyütülen görsele ölçülü netlik (kaynak JPEG gürültüsünü büyütmemek için eşik yüksek)
+                im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=70, threshold=4))
+                im.save(img_path, format="JPEG", quality=95)
 
         sharp = measure_image_sharpness(img_path)
         if sharp < 8.5:
             return False, f"Aşırı bulanık görsel (netlik={sharp:.1f})"
         status = f"HD İYİLEŞTİRİLDİ ({w}x{h}→{nw}x{nh}, netlik={sharp:.1f})" if upgraded else f"HD ONAY ({nw}x{nh}, netlik={sharp:.1f})"
+        _st = Path(img_path).stat()
+        _HD_PROCESSED[_key] = ((_st.st_mtime_ns, _st.st_size), (True, status))
         return True, status
     except Exception as exc:
         return False, f"Görsel işleme hatası: {exc}"
