@@ -1923,6 +1923,117 @@ def render_standings_reel(out_path, rows, title, subtitle, source_note, brand, h
 
 
 # ----------------------------------------------------------------------------
+# Günün fikstürü (animasyonlu maç listesi)
+# ----------------------------------------------------------------------------
+
+
+def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, brand,
+                        duration=14.0, audio_path=None,
+                        highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "başakşehir")):
+    """Günün fikstürü: maç satırları sırayla sağdan kayarak gelir, büyük takımlar parlar.
+
+    rows: en çok 8 sözlük {"time", "home", "away", "league", "tv"(ops.)}; saat sırasına göre.
+    """
+    brand = _check_brand(brand)
+    duration = _check_duration(duration, 8.0)
+    if not isinstance(rows, (list, tuple)) or len(rows) == 0:
+        raise ValueError("Fikstür için en az bir maç satırı gerekli.")
+    rs = []
+    for r in list(rows)[:8]:
+        if not isinstance(r, dict) or not str(r.get("home", "")).strip() or not str(r.get("away", "")).strip():
+            raise ValueError("Her satırda 'home' ve 'away' bulunmalı.")
+        cl = lambda k: " ".join(str(r.get(k) or "").split())
+        rs.append({"time": cl("time") or "--:--", "home": cl("home"), "away": cl("away"),
+                   "league": cl("league"), "tv": cl("tv")})
+    n = len(rs)
+    accent = brand["accent"]
+    hl = [_tr_lower(str(h)).strip() for h in (highlight or ()) if str(h).strip()]
+
+    base = _make_base(brand, source_note, [(0.88, 0.17, 320, 0.5), (0.05, 0.85, 260, 0.2)])
+    tf, tl, ts = _fit_text(title or "GÜNÜN FİKSTÜRÜ", CONTENT_W, 64, 40, True, 1)
+    sub = " • ".join(x for x in (" ".join(str(subtitle or "").split()), str(date_str or "").strip()) if x)
+    sf, sl, ss = _fit_text(sub, CONTENT_W, 32, 22, False, 1) if sub else (_font(32, False), [], 32)
+    tend = TITLE_Y + int(ts * 1.2) * len(tl) + 6 + int(ss * 1.25) * len(sl)
+
+    close_h = 84
+    close_y = CONTENT_BOTTOM - close_h
+    rows_top = tend + 26
+    row_h = int(min(128, (close_y - 18 - rows_top) / n))
+    ch = row_h - 10
+
+    TIME_W = 164
+    X_MID0 = SAFE_X + TIME_W + 24          # orta alanın sol kenarı
+    X_MID1 = W - SAFE_X - 22
+    CX = (X_MID0 + X_MID1) // 2
+    side_w = (X_MID1 - X_MID0) // 2 - 34
+
+    # Satır başına yazı tipleri (bir kez hesaplanır)
+    big = int(min(40, max(24, ch * 0.36)))
+    small = int(min(26, max(17, ch * 0.22)))
+    prep = []
+    for r in rs:
+        fh, lh_, sh = _fit_text(r["home"], side_w, big, 18, True, 1)
+        fa, la_, sa = _fit_text(r["away"], side_w, big, 18, True, 1)
+        s_ = min(sh, sa)
+        f = _font(s_, True)
+        home_t, away_t = _ellipsize(r["home"], f, side_w), _ellipsize(r["away"], f, side_w)
+        info = " • ".join(x for x in (r["league"], r["tv"]) if x)
+        inf, il, _ = _fit_text(info, X_MID1 - X_MID0, small, 14, False, 1) if info else (_font(small, False), [""], small)
+        name_l = _tr_lower(r["home"] + " " + r["away"])
+        prep.append((f, home_t, away_t, inf, il[0], any(h in name_l for h in hl)))
+
+    tmf = _font(int(min(46, max(26, ch * 0.42))), True)
+    dash_f = _font(big, False)
+
+    T0 = 0.9
+    stag = min(0.35, (duration - 6.0) / n)
+    starts = [T0 + i * stag for i in range(n)]
+    close_t = starts[-1] + 1.4
+
+    def intro(im, d, t):
+        _draw_title(im, d, t, tl, tf, ts, sl, sf, ss)
+
+    def dyn(im, d, t):
+        pulse = 0.5 + 0.5 * math.sin(t * 4.2)
+        for i, r in enumerate(rs):
+            st = starts[i]
+            if t < st:
+                continue
+            e = _ease(_seg(t, st, 0.45))
+            dx = (1 - e) * 260
+            y = rows_top + i * row_h
+            f, ht, at, inf, itxt, is_hl = prep[i]
+            bgc = CARD_ALT if i % 2 else CARD
+            if is_hl:
+                bgc = _mix(bgc, accent, 0.16 + 0.07 * pulse)
+            _rr(im, SAFE_X + dx, y, W - SAFE_X + dx, y + ch, 14, bgc, e)
+            if is_hl:
+                _rr_outline(im, SAFE_X + dx, y, W - SAFE_X + dx, y + ch, 14, accent, 3, e * (0.55 + 0.45 * pulse))
+            # Saat rozeti
+            bx0, bx1 = SAFE_X + 12 + dx, SAFE_X + 12 + TIME_W + dx
+            bc = accent if is_hl else _mix(CARD, WHITE, 0.14)
+            _rr(im, bx0, y + 12, bx1, y + ch - 12, 12, bc, e)
+            tc = _on_color(accent) if is_hl else WHITE
+            _text(d, ((bx0 + bx1) / 2, y + ch / 2 + 1), r["time"], tmf, tc, e, anchor="mm")
+            # Takımlar
+            top = y + (ch * 0.38 if itxt else ch * 0.5)
+            _text(d, (CX - 24 + dx, top), ht, f, WHITE, e, anchor="rm")
+            _text(d, (CX + dx, top), "-", dash_f, GREY, e, anchor="mm")
+            _text(d, (CX + 24 + dx, top), at, f, WHITE, e, anchor="lm")
+            if itxt:
+                _text(d, (CX + dx, y + ch * 0.77), itxt, inf, accent if is_hl else GREY, e, anchor="mm")
+        # Kapanış şeridi
+        c = _ease(_seg(t, close_t, 0.6))
+        if c > 0:
+            off = (1 - c) * 30
+            _rr(im, SAFE_X, close_y + off, W - SAFE_X, close_y + close_h + off, 20, accent, c)
+            cf, cl, _ = _fit_text("Hangi maçı izleyeceksin? Yorumlara yaz", CONTENT_W - 40, 36, 22, True, 1)
+            _text(d, (W / 2, close_y + close_h / 2 + off + 1), cl[0], cf, _on_color(accent), c, anchor="mm")
+
+    return _run(out_path, duration, base, intro, 1.0, dyn, None, brand, audio_path)
+
+
+# ----------------------------------------------------------------------------
 # Demo
 # ----------------------------------------------------------------------------
 
