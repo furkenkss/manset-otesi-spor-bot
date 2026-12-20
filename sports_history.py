@@ -4,8 +4,8 @@
 - Seçim: önce bugünün tarihi (TARİHTE BUGÜN). Yoksa ±7 gün içindeki en yakın olaylar (TARİHTE BU HAFTA),
   o da yoksa arşivden (SPOR ARŞİVİ). Kart her zaman olayın gerçek tarihini yazar; başka günün olayı "bugün" diye sunulmaz.
 - Görsel: Wikimedia Commons (yalnız CC0 / kamu malı / CC BY, dosya adında olayla ilgili kelime şartı) →
-  Pexels / Pixabay stok fotoğraf → çizilmiş yedek zemin. Tüm fotoğraflar "TEMSİLİ GÖRÜNTÜ" etiketlidir ve
-  sahibine kart üzerinde atıf yapılır.
+  Pexels / Pixabay stok fotoğraf → çizilmiş yedek zemin. Görsele not yazılmaz; atfı şart olan kaynakta (Wikimedia CC BY, Unsplash)
+  sahibine kart üzerinde küçük atıf yapılır.
 - Metin asla yarıda kesilmez: sığmazsa yazı küçülür, yine sığmazsa render_story ValueError fırlatır
   (testler arşivdeki her olayı çizer).
 - Durum posted.json > sports_history: {"day", "plan", "done", "used"}.
@@ -443,20 +443,13 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
         d.rounded_rectangle([(W - margin - cw, 98), (W - margin, 154)], radius=28, fill=(10, 15, 28, 190), outline=(255, 255, 255, 90), width=2)
         d.text((W - margin - cw // 2, 126), ct, font=cf, fill=WHITE, anchor="mm")
 
-    # --- fotoğraf etiketleri (alt kenar)
-    if photo is not None:
-        tf = _font(21, True)
-        lbl = "TEMSİLİ GÖRÜNTÜ"
-        lw = int(d.textlength(lbl, font=tf)) + 28
-        ly = photo_h - 150
-        d.rounded_rectangle([(margin, ly), (margin + lw, ly + 38)], radius=8, fill=(0, 0, 0, 150))
-        d.text((margin + 14, ly + 19), lbl, font=tf, fill=(226, 232, 240), anchor="lm")
-        if credit:
-            crf = _font(19, False)
-            c = credit
-            while c and d.textlength(c, font=crf) > max_w - lw - 24:
-                c = c[:-2].rstrip() + "…"
-            d.text((W - margin, ly + 19), c, font=crf, fill=(203, 213, 225), anchor="rm")
+    # --- fotoğraf atfı (alt kenar, yalnız şart olan kaynaklarda: Wikimedia CC BY, Unsplash)
+    if photo is not None and credit:
+        crf = _font(19, False)
+        c = credit
+        while c and d.textlength(c, font=crf) > max_w:
+            c = c[:-2].rstrip() + "…"
+        d.text((W - margin, photo_h - 131), c, font=crf, fill=(203, 213, 225), anchor="rm")
 
     # --- içerik
     y = content_top
