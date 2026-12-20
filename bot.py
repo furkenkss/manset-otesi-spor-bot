@@ -3140,13 +3140,18 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
     return ok
 
 
+def _norm_key(key: str) -> str:
+    """Takım adı yazımı değişse de (Genclerbirli/Gençlerbirliği, Besiktas/Beşiktaş) aynı anahtar çıkar."""
+    return tr_names.norm_key(key)
+
+
 def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str, big_only: bool = False) -> bool:
     """Türk büyük kulüplerinin yeni biten maçını Türkçe isimler + gerçek istatistiklerle yayınlar."""
     _ARMED_SPECIAL.clear()  # maç sonucu kartı rate-limitte "yapıldı" sayılmaz: soğuma sonrası yeniden denenir
     today_key = now_tr.strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
     yest_espn = (now_tr - timedelta(days=1)).strftime("%Y%m%d")
-    posted_scores = set(data.get("posted_scores", []))
+    posted_scores = {_norm_key(k) for k in data.get("posted_scores", [])}
     _orig_date_str = date_str
     target_leagues = [
         ("soccer", "tur.1", "SÜPER LİG"),
@@ -3169,7 +3174,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
             if not is_big and (lg != "tur.1" or big_only):
                 continue
             score_key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"  # maçın kendi günü: tek seferlik anahtar
-            if score_key in posted_scores:
+            if _norm_key(score_key) in posted_scores:
                 continue
             date_str = _orig_date_str
             if ev["tr_date"] != today_key:  # ertesi sabah paylaşılan sonuç: kartta maçın tarihi yazar
@@ -4390,7 +4395,7 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
         return False
     today_key = now_tr.strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
-    posted_md = set(data.get("posted_matchdays", []))
+    posted_md = {_norm_key(k) for k in data.get("posted_matchdays", [])}
     target_leagues = [
         ("soccer", "tur.1", "SÜPER LİG"),
         ("soccer", "uefa.champions", "ŞAMPİYONLAR LİGİ"),
@@ -4406,7 +4411,7 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
             if not any(b in match_text for b in big_kws):
                 continue
             md_key = f"{today_key}|{lg}|{ev['home']}|{ev['away']}"
-            if md_key in posted_md:
+            if _norm_key(md_key) in posted_md:
                 continue
             home_tr = normalize_tr_sports_name(ev['home'])
             away_tr = normalize_tr_sports_name(ev['away'])

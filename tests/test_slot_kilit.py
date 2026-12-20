@@ -102,6 +102,7 @@ bot.fetch_espn_scoreboard = lambda sport, lg, d: [dict(ev)] if lg == "tur.1" els
 bot.normalize_tr_sports_name = lambda n: n
 bot.fetch_match_stats = lambda *a, **k: []
 bot.upload_to_imgbb = lambda p: "http://x/i.jpg"
+bot._publish_match_end_reel = lambda *a, **k: None  # #40 sonrası video yolu: bu test kart Post yolunu sınar
 bot.get_dynamic_accent = lambda *a, **k: (200, 0, 0)
 bot._quiz_score = lambda *a, **k: None
 bot.write_step_summary = lambda *a, **k: None

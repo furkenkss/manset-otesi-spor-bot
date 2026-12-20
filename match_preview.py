@@ -121,6 +121,7 @@ def prune_state(data: dict, now_ts: float | None = None) -> dict:
 def pick_event(events: list, now_tr: datetime, done: dict, big_clubs: tuple) -> dict | None:
     """1-4 saat içinde başlayacak, büyük kulüplü, daha önce işlenmemiş en yakın maç."""
     best = None
+    done_norm = {tr_names.norm_key(k) for k in done}
     for ev in events:
         if ev["state"] != "pre":
             continue
@@ -129,7 +130,7 @@ def pick_event(events: list, now_tr: datetime, done: dict, big_clubs: tuple) -> 
             continue
         if not (_is_big(ev["home"], ev["league_code"], big_clubs) or _is_big(ev["away"], ev["league_code"], big_clubs)):
             continue
-        if match_key(ev) in done:
+        if match_key(ev) in done or tr_names.norm_key(match_key(ev)) in done_norm:
             continue
         if best is None or ev["start"] < best["start"]:
             best = ev
