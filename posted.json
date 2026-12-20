@@ -192,7 +192,7 @@
     "2026-12-20": {
       "reels": 4,
       "posts": 0,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
@@ -437,7 +437,8 @@
   ],
   "posted_scores": [
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
-    "2026-12-19|tur.1|Galatasaray|Alanyaspor"
+    "2026-12-19|tur.1|Galatasaray|Alanyaspor",
+    "2026-12-20|tur.1|Genclerbirli|Çorum FK"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -464,7 +465,8 @@
     "0603": 1797746628.7270904,
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
-    "1324": 1797773122.3410487
+    "1324": 1797773122.3410487,
+    "breaking-14": 1797776636.122235
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -480,6 +482,10 @@
       [
         1797773373.8,
         "feed"
+      ],
+      [
+        1797776655.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -617,12 +623,23 @@
       "t": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
       "s": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
       "c": "RESMİ TRANSFER"
+    },
+    {
+      "d": "2026-12-20",
+      "t": "Genclerbirli 2-1 Çorum FK",
+      "s": "",
+      "c": "SÜPER LİG",
+      "k": "score",
+      "h": "Genclerbirli",
+      "a": "Çorum FK",
+      "hs": 2,
+      "as": 1
     }
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 11,
-      "other": 5,
+      "publish": 14,
+      "other": 6,
       "limit": 1
     }
   },
