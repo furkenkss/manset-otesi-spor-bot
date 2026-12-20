@@ -56,6 +56,7 @@ import feedparser
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
+from contrast import readable_on_dark, text_on
 import insights_weekly
 import tr_names
 from gemini_client import generate_content
@@ -2217,7 +2218,7 @@ def build_table_card_image(
     badge_tw = bbox[2] - bbox[0]
     badge_x2 = min(W - 300, max(340, 76 + badge_tw + 62))
     draw.rounded_rectangle([(76, top_y), (badge_x2, top_y + 58)], radius=29, fill=(*accent, 255))
-    draw.text(((76 + badge_x2) // 2, top_y + 29), badge, font=font_brand, fill=(7, 11, 22), anchor="mm")
+    draw.text(((76 + badge_x2) // 2, top_y + 29), badge, font=font_brand, fill=text_on(accent), anchor="mm")
     draw.text((badge_x2 + 24, top_y + 29), date_str, font=font_meta, fill=(186, 200, 220), anchor="lm")
 
     # Güçlü başlık & alt başlık
@@ -2230,7 +2231,7 @@ def build_table_card_image(
             break
     draw.text((76, y), title, font=title_f, fill=TEXT_WHITE)
     y += 74 if is_story else 66
-    draw.text((76, y), subtitle, font=font_sub, fill=(*accent, 255))
+    draw.text((76, y), subtitle, font=font_sub, fill=(*readable_on_dark(accent), 255))
     y += 48
     draw.rectangle([(76, y), (200, y + 5)], fill=(*accent, 255))
     draw.rectangle([(200, y + 2), (W - 76, y + 3)], fill=(255, 255, 255, 28))
@@ -2267,7 +2268,7 @@ def build_table_card_image(
             if last_day is not None:
                 y += 10
             lbl = day_full_map.get(d_code, d_code)
-            draw.text((84, y + day_hdr_h // 2 - 2), lbl, font=font_day, fill=(*accent, 235), anchor="lm")
+            draw.text((84, y + day_hdr_h // 2 - 2), lbl, font=font_day, fill=(*readable_on_dark(accent), 235), anchor="lm")
             lbl_w = draw.textbbox((0, 0), lbl, font=font_day)[2]
             draw.line([(98 + lbl_w, y + day_hdr_h // 2 - 2), (W - 76, y + day_hdr_h // 2 - 2)], fill=(255, 255, 255, 26), width=1)
             y += day_hdr_h
@@ -2339,7 +2340,7 @@ def build_table_card_image(
     footer_y = 1715 if is_story else 1218
     draw.line([(76, footer_y), (W - 76, footer_y)], fill=(255, 255, 255, 36), width=1)
     draw.rounded_rectangle([(76, footer_y + 24), (126, footer_y + 74)], radius=12, fill=(*accent, 255))
-    draw.text((101, footer_y + 49), "MÖ", font=font_mono, fill=(7, 11, 22), anchor="mm")
+    draw.text((101, footer_y + 49), "MÖ", font=font_mono, fill=text_on(accent), anchor="mm")
     _fl = (footer_note or "").lower()
     footer_line = f"{footer_note}  •  @mansetotesispor" if (footer_note and not any(k in _fl for k in ("arşivi", "veri:", "fikstür:", "espn"))) else "@mansetotesispor"
     draw.text((144, footer_y + 49), footer_line, font=font_credit, fill=TEXT_WHITE, anchor="lm")
@@ -3645,13 +3646,13 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     badge_lbl = "RESMİ TRANSFER" if category == "RESMİ TRANSFER" else "MÖ SPOR"
     badge_x2 = 385 if category == "RESMİ TRANSFER" else 320
     draw.rounded_rectangle([(70, 250), (badge_x2, 318)], radius=10, fill=(*accent, 255))
-    draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*BG_DARK, 255), anchor="mm")
+    draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*text_on(accent), 255), anchor="mm")
     # Tarih yazısı fotoğraf üstünde okunsun: yarı saydam koyu hap (Post/Story ile aynı)
     draw_date_pill(img, (badge_x2 + 40, 284), date_str, font_meta)
 
     y_cursor = 985
     draw.rectangle([(70, y_cursor), (82, y_cursor + 46)], fill=(*accent, 255))
-    draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*accent, 255))
+    draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*readable_on_dark(accent), 255))
     y_cursor += 68
 
     for line in wrap_title_lines(title, 25, 5):
@@ -3667,8 +3668,7 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
 
     draw.line([(70, 1690), (W - 70, 1690)], fill=(255, 255, 255, 36), width=1)
     draw.rounded_rectangle([(70, 1712), (120, 1762)], radius=12, fill=(*accent, 255))
-    _lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    _fg = (7, 11, 20, 255) if _lum > 150 else (*TEXT_WHITE, 255)
+    _fg = (*text_on(accent), 255)
     draw.text((95, 1737), "MÖ", font=load_font(26, bold=True), fill=_fg, anchor="mm")
     draw.text((138, 1737), "@mansetotesispor", font=font_credit, fill=(*TEXT_WHITE, 245), anchor="lm")
     # İlk karede marka etiketi: izleyici videonun kimin olduğunu hemen görsün (rozetin üstünde, küçük ve okunur)
@@ -3852,7 +3852,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
 
     accent = get_dynamic_accent(category, title, is_breaking=is_breaking)
     badge_text = "SON DAKİKA" if is_breaking else ("RESMİ TRANSFER" if category == "RESMİ TRANSFER" else "MÖ SPOR")
-    badge_fg = TEXT_WHITE if is_breaking else BG_DARK
+    badge_fg = text_on(accent)
     badge_w = 400 if category == "RESMİ TRANSFER" and not is_breaking else 340
     draw.rounded_rectangle([(80, 90), (badge_w, 152)], radius=8, fill=accent)
     draw.text(((80 + badge_w) // 2, 121), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
@@ -3861,7 +3861,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
 
     y = 415 if (bg_image and bg_image.exists()) else 240
     draw.rectangle([(80, y), (92, y + 42)], fill=accent)
-    draw.text((110, y + 4), category, font=font_cat, fill=accent)
+    draw.text((110, y + 4), category, font=font_cat, fill=readable_on_dark(accent))
     y += 68
 
     for line in wrap_title_lines(title, 25, 5):
@@ -3886,7 +3886,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
         if _st_lines:
             _ly = y + box_h + 4
             draw.line([(112, _ly), (W - 112, _ly)], fill=(51, 65, 85), width=2)
-            draw.text((112, _ly + 20), "PUAN DURUMU", font=load_font(25, bold=True), fill=accent)
+            draw.text((112, _ly + 20), "PUAN DURUMU", font=load_font(25, bold=True), fill=readable_on_dark(accent))
             _wy = _ly + 20 + 40
             for line in _st_lines:
                 draw.text((112, _wy), line, font=load_font(29, bold=False), fill=TEXT_WHITE)
@@ -3914,7 +3914,7 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
 
     accent = get_dynamic_accent(article["category"], article["title"], is_breaking=is_breaking)
     badge_text = "SON DAKİKA" if is_breaking else ("RESMİ TRANSFER" if article["category"] == "RESMİ TRANSFER" else "MÖ SPOR")
-    badge_fg = TEXT_WHITE if is_breaking else BG_DARK
+    badge_fg = text_on(accent)
     draw.rounded_rectangle([(80, 140), (360, 212)], radius=10, fill=accent)
     draw.text((220, 176), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
     draw_date_pill(img, (96, 266), date_str, font_meta)
@@ -3922,7 +3922,7 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
 
     y = 740 if (bg_image and bg_image.exists()) else 480
     draw.rectangle([(80, y), (94, y + 48)], fill=accent)
-    draw.text((116, y + 4), article["category"], font=font_cat, fill=accent)
+    draw.text((116, y + 4), article["category"], font=font_cat, fill=readable_on_dark(accent))
     y += 80
 
     for line in textwrap.wrap(article["title"], width=23)[:6]:
@@ -4465,7 +4465,7 @@ def build_matchday_poster_image(
     draw.rounded_rectangle([(80, top_y), (360, top_y + 62)], radius=12, fill=(255, 255, 255, 245))
     draw.text((220, top_y + 31), "MAÇ GÜNÜ", font=f_badge, fill=(10, 14, 26, 255), anchor="mm")
     draw.rounded_rectangle([(380, top_y), (710, top_y + 62)], radius=12, fill=(*c_right, 235))
-    draw.text((545, top_y + 31), league_label[:18], font=f_badge, fill=(10, 14, 26, 255), anchor="mm")
+    draw.text((545, top_y + 31), league_label[:18], font=f_badge, fill=(*text_on(c_right), 255), anchor="mm")
     draw.text((735, top_y + 18), date_str.split("•")[0].strip(), font=f_meta, fill=(220, 230, 245, 235))
 
     center_y = int(H * 0.43)

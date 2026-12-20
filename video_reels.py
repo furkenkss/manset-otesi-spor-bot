@@ -32,6 +32,8 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+from contrast import readable_on_dark, text_on
+
 W, H = 1080, 1920
 FPS = 30
 UA = "MansetOtesiBot/1.0 (GitHub Actions; telifsiz video arayici)"
@@ -922,14 +924,13 @@ def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, categor
     img = _shade_layer()
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([(70, 240), (70 + int(_font(30).getlength(brand["label"])) + 44, 302)], radius=10, fill=(*accent, 255))
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    d.text((92, 271), brand["label"], font=_font(30), fill=(7, 11, 20, 255) if lum > 150 else (255, 255, 255, 255), anchor="lm")
+    d.text((92, 271), brand["label"], font=_font(30), fill=(*text_on(accent), 255), anchor="lm")
     d.text((70, 360), header, font=_font(46), fill=(255, 255, 255, 255))
-    d.text((70, 1040), f"{rank}", font=_font(220), fill=(*accent, 255), anchor="ls")
+    d.text((70, 1040), f"{rank}", font=_font(220), fill=(*readable_on_dark(accent), 255), anchor="ls")
     d.text((70 + int(_font(220).getlength(str(rank))) + 24, 1032), f"/ {total}", font=_font(44, False),
            fill=(200, 210, 225, 230), anchor="ls")
     if category:
-        d.text((70, 1090), category.upper(), font=_font(34), fill=(*accent, 255))
+        d.text((70, 1090), category.upper(), font=_font(34), fill=(*readable_on_dark(accent), 255))
     lines = None
     for size in (60, 54, 48, 44):
         lines = _wrap_px(title, _font(size), W - 140, 5)

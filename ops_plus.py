@@ -22,6 +22,7 @@ from typing import Optional
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from graph_config import GRAPH_BASE
+from contrast import readable_on_dark, text_on
 
 try:
     import requests as _default_requests
@@ -191,8 +192,7 @@ def render_interactive_poll_story(spec: dict, out_path: Path | str) -> Path:
     bw = bb[2] - bb[0] + 64
     bx, by = 80, 180
     draw.rounded_rectangle([bx, by, bx + bw, by + 68], radius=34, fill=accent)
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    btext_col = (10, 14, 24) if lum > 155 else (255, 255, 255)
+    btext_col = text_on(accent)
     draw.text((bx + 32, by + 15), cat, font=f_badge, fill=btext_col)
 
     f_q = _load_font(68, bold=True)
@@ -336,8 +336,7 @@ def generate_reels_cover_image(
     bx = (w - bw) // 2
     by = 700
     draw.rounded_rectangle([bx, by, bx + bw, by + 64], radius=32, fill=accent)
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    bcol = (10, 14, 24) if lum > 155 else (255, 255, 255)
+    bcol = text_on(accent)
     draw.text((bx + 28, by + 13), btxt, font=f_badge, fill=bcol)
 
     f_title = _load_font(62, bold=True)
@@ -383,7 +382,7 @@ def build_title_and_relegation_chart(
     draw.text((72, 148), league_title.upper()[:28], font=_load_font(54, bold=True), fill=(250, 252, 255))
 
     def _draw_group(title_lbl: str, rows: list[dict], start_y: int, bar_color: tuple[int, int, int]):
-        draw.text((72, start_y), title_lbl, font=_load_font(30, bold=True), fill=bar_color)
+        draw.text((72, start_y), title_lbl, font=_load_font(30, bold=True), fill=readable_on_dark(bar_color))
         y = start_y + 52
         max_pts = max((int(r.get("points", 0)) for r in rows), default=1) or 1
         bar_max_w = 500
@@ -539,8 +538,7 @@ def build_weekly_economy_delta_card(
         draw.text((530, y + 36), val, font=_load_font(38, bold=True), fill=(255, 255, 255))
 
         draw.rounded_rectangle([790, y + 30, w - 98, y + 92], radius=31, fill=col)
-        lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]
-        tcol = (10, 14, 24) if lum > 155 else (255, 255, 255)
+        tcol = text_on(col)
         pb = draw.textbbox((0, 0), pct_txt, font=_load_font(30, bold=True))
         pw = pb[2] - pb[0]
         draw.text((790 + ((w - 98 - 790) - pw) // 2, y + 43), pct_txt, font=_load_font(30, bold=True), fill=tcol)

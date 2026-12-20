@@ -14,6 +14,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from contrast import text_on
+
 OUTRO_SEC = 1.8
 MAX_TOTAL_SEC = 90.0
 W, H = 1080, 1920
@@ -95,8 +97,7 @@ def render_outro_frame(profile: str = "sport", pulse: float = 1.0) -> Image.Imag
     r = 96
     cy = 640
     d.ellipse([(cx - r, cy - r), (cx + r, cy + r)], fill=(*accent, 255))
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    fg = (7, 11, 20) if lum > 150 else WHITE
+    fg = text_on(accent)
     d.text((cx, cy), cfg["badge"], font=_font(72, True), fill=fg, anchor="mm")
 
     # Hesap adı
@@ -114,7 +115,7 @@ def render_outro_frame(profile: str = "sport", pulse: float = 1.0) -> Image.Imag
     bw, bh = int(640 * pulse), int(150 * pulse)
     by = 1250
     d.rounded_rectangle([(cx - bw // 2, by - bh // 2), (cx + bw // 2, by + bh // 2)], radius=bh // 2, fill=(*accent, 255))
-    bfg = (7, 11, 20) if lum > 150 else WHITE
+    bfg = text_on(accent)
     d.text((cx, by), "+ TAKİP ET", font=_font(int(66 * pulse), True), fill=bfg, anchor="mm")
     return img.convert("RGB")
 

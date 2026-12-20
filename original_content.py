@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Callable
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from contrast import readable_on_dark, text_on
 
 W, H = 1080, 1350
 SW, SH = 1080, 1920
@@ -296,8 +297,7 @@ def _badge(draw, x: int, y: int, text: str, accent: tuple, size: int = 26) -> in
     tw = _text_w(draw, text, f)
     x2 = x + tw + 44
     draw.rounded_rectangle([(x, y), (x2, y + size + 26)], radius=(size + 26) // 2, fill=(*accent, 255))
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    fg = (8, 12, 22) if lum > 150 else WHITE
+    fg = text_on(accent)
     draw.text(((x + x2) // 2, y + (size + 26) // 2), text, font=f, fill=fg, anchor="mm")
     return x2
 
@@ -306,8 +306,7 @@ def _footer(draw, w: int, h: int, page: dict, accent: tuple, right_text: str) ->
     fy = h - 128
     draw.line([(MARGIN, fy), (w - MARGIN, fy)], fill=(255, 255, 255, 40), width=1)
     draw.rounded_rectangle([(MARGIN, fy + 30), (MARGIN + 52, fy + 82)], radius=12, fill=(*accent, 255))
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    draw.text((MARGIN + 26, fy + 56), page["mono"], font=_font(24, True), fill=(8, 12, 22) if lum > 150 else WHITE, anchor="mm")
+    draw.text((MARGIN + 26, fy + 56), page["mono"], font=_font(24, True), fill=text_on(accent), anchor="mm")
     draw.text((MARGIN + 70, fy + 56), page["handle"], font=_font(28, True), fill=WHITE, anchor="lm")
     draw.text((w - MARGIN, fy + 56), right_text, font=_font(24, True), fill=MUTED, anchor="rm")
 
@@ -343,7 +342,7 @@ def render_cover(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     d.rectangle([(MARGIN, y), (MARGIN + 140, y + 8)], fill=(*accent, 255))
     y += 44
     f2, l2, lh2 = _fit_block(d, item["title"], W - 2 * MARGIN, 140, (44, 40, 36), True)
-    _draw_lines(d, (MARGIN, y), l2, f2, lh2, (*accent, 255))
+    _draw_lines(d, (MARGIN, y), l2, f2, lh2, (*readable_on_dark(accent), 255))
     # Kaydır çağrısı
     py = H - 250
     pf = _font(30, True)
@@ -388,7 +387,7 @@ def render_point(item: dict, idx: int, page: dict, accent: tuple, out: Path, tot
     block_h = num_h + head_h + 76 + len(lb) * lhb
     # İçerik bloğunu dikeyde ortala (kısa metinlerde alt yarı boş kalmasın)
     y = top + max(0, (bottom - top - block_h) // 2)
-    d.text((MARGIN - 6, y), num, font=_font(210, True), fill=(*accent, 255))
+    d.text((MARGIN - 6, y), num, font=_font(210, True), fill=(*readable_on_dark(accent), 255))
     y += num_h
     y = _draw_lines(d, (MARGIN, y), lines, f, lh, _verdict_color(slide["head"]))
     y += 30
@@ -413,7 +412,7 @@ def render_outro(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     d.rounded_rectangle([(MARGIN, y), (W - MARGIN, y + box_h)], radius=26, fill=(255, 255, 255, 16), outline=(*accent, 255), width=3)
     _draw_lines(d, (MARGIN + 36, y + 36), lt, ft, lht, WHITE)
     y += box_h + 54
-    d.text((MARGIN, y), "SENCE?", font=_font(30, True), fill=(*accent, 255))
+    d.text((MARGIN, y), "SENCE?", font=_font(30, True), fill=(*readable_on_dark(accent), 255))
     y += 52
     fq, lq, lhq = _fit_block(d, item["question"], W - 2 * MARGIN, 190, (42, 38, 35, 32), False, 1.3)
     y = _draw_lines(d, (MARGIN, y), lq, fq, lhq, (226, 232, 240))
@@ -421,8 +420,7 @@ def render_outro(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     # Takip et / kaydet bloğu
     cy = H - 470
     d.rounded_rectangle([(MARGIN, cy), (W - MARGIN, cy + 250)], radius=30, fill=(*accent, 255))
-    lum = 0.299 * accent[0] + 0.587 * accent[1] + 0.114 * accent[2]
-    fg = (8, 12, 22) if lum > 150 else WHITE
+    fg = text_on(accent)
     d.text((W // 2, cy + 62), "TAKİP ET", font=_font(56, True), fill=fg, anchor="mm")
     hf = _font(44, True)
     d.text((W // 2, cy + 132), page["handle"], font=hf, fill=fg, anchor="mm")
@@ -452,7 +450,7 @@ def render_story_mirror(item: dict, page: dict, accent: tuple, cover_path: Path,
     d = ImageDraw.Draw(im, "RGBA")
     ty = cy + ch + 70
     d.text((SW // 2, ty), "Profilde: kaydır, kaydet", font=_font(44, True), fill=WHITE, anchor="mm")
-    d.text((SW // 2, ty + 70), page["handle"], font=_font(38, True), fill=(*accent, 255), anchor="mm")
+    d.text((SW // 2, ty + 70), page["handle"], font=_font(38, True), fill=(*readable_on_dark(accent), 255), anchor="mm")
     im.convert("RGB").save(out, "JPEG", quality=93)
     return out
 

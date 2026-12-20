@@ -11,6 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 import tr_names
+from contrast import readable_on_dark, text_on
 
 W, H = 1080, 1350
 BG_TOP = (11, 17, 32)
@@ -87,12 +88,12 @@ def _base(accent: tuple, badge: str, date_str: str, title: str, subtitle: str) -
     fb = _font(28, True)
     bw = int(d.textlength(badge, font=fb)) + 64
     d.rounded_rectangle([(64, 52), (64 + bw, 108)], radius=28, fill=accent)
-    d.text((64 + bw // 2, 80), badge, font=fb, fill=WHITE, anchor="mm")
+    d.text((64 + bw // 2, 80), badge, font=fb, fill=text_on(accent), anchor="mm")
     d.text((64 + bw + 22, 80), date_str, font=_font(25), fill=MUTED, anchor="lm")
 
     t_txt, t_font = _fit(d, title, 52, W - 128)
     d.text((64, 140), t_txt, font=t_font, fill=WHITE)
-    d.text((64, 210), subtitle, font=_font(28, True), fill=accent)
+    d.text((64, 210), subtitle, font=_font(28, True), fill=readable_on_dark(accent))
     d.line([(64, 262), (W - 64, 262)], fill=LINE, width=2)
     d.line([(64, 262), (200, 262)], fill=accent, width=4)
     return img, d, 286
@@ -101,7 +102,7 @@ def _base(accent: tuple, badge: str, date_str: str, title: str, subtitle: str) -
 def _footer(d: ImageDraw.ImageDraw, accent: tuple, source: str) -> None:
     d.line([(64, H - 112), (W - 64, H - 112)], fill=LINE, width=2)
     d.rounded_rectangle([(64, H - 86), (114, H - 36)], radius=10, fill=accent)
-    d.text((89, H - 61), "MÖ", font=_font(22, True), fill=WHITE, anchor="mm")
+    d.text((89, H - 61), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, H - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - 64, H - 61), source, font=_font(24), fill=MUTED, anchor="rm")
 
@@ -226,9 +227,9 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     badge = "MAÇ SONUCU"
     bw = int(d.textlength(badge, font=fb)) + 64
     d.rounded_rectangle([(64, hy), (64 + bw, hy + 56)], radius=28, fill=accent)
-    d.text((64 + bw // 2, hy + 28), badge, font=fb, fill=WHITE, anchor="mm")
+    d.text((64 + bw // 2, hy + 28), badge, font=fb, fill=text_on(accent), anchor="mm")
     d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
-    d.text((W // 2, hy + 116), league, font=_font(34 if story else 30, True), fill=accent, anchor="mm")
+    d.text((W // 2, hy + 116), league, font=_font(34 if story else 30, True), fill=readable_on_dark(accent), anchor="mm")
 
     # Skor bloğu
     top = hy + 160
@@ -327,7 +328,7 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     base = Hh if not story else fy + 118
     d.line([(64, base - 112), (W - 64, base - 112)], fill=LINE, width=2)
     d.rounded_rectangle([(64, base - 86), (114, base - 36)], radius=10, fill=accent)
-    d.text((89, base - 61), "MÖ", font=_font(22, True), fill=WHITE, anchor="mm")
+    d.text((89, base - 61), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, base - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     img.save(out_path, format="JPEG", quality=93)
     return out_path
@@ -479,7 +480,7 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     badge = "NBA GECE FİKSTÜRÜ"
     bw = int(d.textlength(badge, font=fb)) + 64
     d.rounded_rectangle([(64, hy), (64 + bw, hy + 56)], radius=28, fill=accent)
-    d.text((64 + bw // 2, hy + 28), badge, font=fb, fill=WHITE, anchor="mm")
+    d.text((64 + bw // 2, hy + 28), badge, font=fb, fill=text_on(accent), anchor="mm")
     d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
     t_txt, t_font = _fit(d, "BU GECE PARKEDE KİMLER VAR?", 50, W - 128)
     d.text((64, hy + 88), t_txt, font=t_font, fill=WHITE)
@@ -541,7 +542,7 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
         th = int(tf.size * 1.5)
         ty = cy - (th // 2 if not two_line else int(row_h * 0.16) + th // 2)
         d.rounded_rectangle([(W // 2 - tw // 2, ty), (W // 2 + tw // 2, ty + th)], radius=th // 2, fill=accent)
-        d.text((W // 2, ty + th // 2), tt, font=tf, fill=WHITE, anchor="mm")
+        d.text((W // 2, ty + th // 2), tt, font=tf, fill=text_on(accent), anchor="mm")
         if two_line and hl:
             # Vurgulu maçta "@" yerine Türk oyuncu etiketi
             d.text((W // 2, cy + int(row_h * 0.22)), lab, font=lab_f, fill=GOLD, anchor="mm")
@@ -560,7 +561,7 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     fy = Hh - (300 if story else 112)
     d.line([(64, fy), (W - 64, fy)], fill=LINE, width=2)
     d.rounded_rectangle([(64, fy + 26), (114, fy + 76)], radius=10, fill=accent)
-    d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=WHITE, anchor="mm")
+    d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, fy + 51), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - 64, fy + 51), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
     img.save(out_path, format="JPEG", quality=93)
