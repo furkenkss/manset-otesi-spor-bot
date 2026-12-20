@@ -3112,6 +3112,34 @@ def _result_window_ok(ev: dict, now_tr: datetime) -> bool:
     return age_h <= 11 or (7 <= now_tr.hour < 11 and age_h <= 20)
 
 
+def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
+                            accent, date_str: str, caption: str, data: dict):
+    """Büyük kulüp maç sonucunu maç akışı videosu (Reels) olarak yayınlar. Dönen: yayın sonucu (truthy/False) ya da
+    video üretilemediyse None (çağıran kart Post'una döner)."""
+    try:
+        lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
+        res = video_reels.render_data_reel(
+            data_reels.render_match_flow_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+            duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
+            competition=lg_title, goals=goals, brand=dict(SPORT_VIDEO_BRAND, accent=accent),
+            home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
+            date_str=date_str[:10], source_note="Veri: ESPN", stats=stats)
+    except Exception as exc:
+        print(f"::warning::Maç sonu videosu üretilemedi, kart Post'una dönülüyor: {exc}")
+        return None
+    if not res:
+        print("Maç sonu videosu doğrulanamadı, kart Post'una dönülüyor.")
+        return None
+    key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
+    # Ayrı "maç akışı" özel videosu aynı maçı ikinci kez paylaşmasın
+    if key not in data.get("video_matches_done", []):
+        data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
+    ok = publish_reel(push_reel_to_github(), video_reels.append_credit(caption, res.get("credit", "")))
+    if ok:
+        video_reels.record_licenses(data, res.get("records", []), f"maç sonu {home_tr}-{away_tr}")
+    return ok
+
+
 def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str, big_only: bool = False) -> bool:
     """Türk büyük kulüplerinin yeni biten maçını Türkçe isimler + gerçek istatistiklerle yayınlar."""
     _ARMED_SPECIAL.clear()  # maç sonucu kartı rate-limitte "yapıldı" sayılmaz: soğuma sonrası yeniden denenir
@@ -3191,7 +3219,12 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
                 f"@mansetotesispor\n#maçsonucu #{hashtag_lg} #futbol #ManşetÖtesiSpor"
             )
-            post_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+            # Maç sonu artık videolu Reels (Reels daha çok etkileşim alıyor): skor sayacı gol dakikalarında artar,
+            # golcüler ve istatistikler ekranda kalır. Tek paylaşım: video üretilemezse eski kart Post'u yayınlanır.
+            # Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez). Aynı maçın ayrı "maç akışı" videosu çıkmaz.
+            post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data)
+            if post_ok is None:
+                post_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
             if post_ok:
                 # Story adımı Instagram hatasıyla çıkış yapsa bile maç tekrar paylaşılmasın: hemen kaydet
                 data.setdefault("posted_scores", []).append(score_key)
@@ -3199,7 +3232,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 _quiz_score(data, home_tr, away_tr, ev, lg_label)
                 data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
                 save_posted(data)
-            story_from_post(POST_IMAGE, STORY_IMAGE, note="MAÇ SONUCU • YENİ POST" if post_ok else "MAÇ SONUCU")
+            story_from_post(POST_IMAGE, STORY_IMAGE, note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
             story_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if story_ok:
                 data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
@@ -3217,7 +3250,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
             if story_ok:
                 (data.get("score_retries") or {}).pop(score_key, None)
             save_posted(data)
-            write_step_summary("POST+STORY - ANLIK SKOR", headline, lg_label)
+            write_step_summary("REELS/POST+STORY - ANLIK SKOR", headline, lg_label)
             return True
     return False
 
@@ -4916,8 +4949,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
             if not any(b in match_text for b in _VIDEO_BIG_FOOTBALL):
                 continue
             key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
-            if key in matches_done:
-                continue
+            if key in matches_done or key in data.get("posted_scores", []):
+                continue  # maç sonu zaten Reels/kart olarak paylaşıldı
             data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
             home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
             goals = [{"minute": g.get("minute", ""), "player": g["player"],
