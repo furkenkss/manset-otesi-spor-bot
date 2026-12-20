@@ -517,10 +517,11 @@
       ]
     ],
     "blocks": [
-      1797747883.8
+      1797747883.8,
+      1797755292.7
     ],
-    "cooldown_until": 1797758683.8,
-    "cooldown_reason": "post_publish (hesap engeli)"
+    "cooldown_until": 1797798492.7,
+    "cooldown_reason": "carousel_publish (hesap engeli)"
   },
   "last_motion_style": "pan_left"
 }
