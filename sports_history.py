@@ -42,7 +42,7 @@ KIND_BADGE = {"today": "TARİHTE BUGÜN", "week": "TARİHTE BU HAFTA", "archive"
 SPORT_LABEL = {"futbol": "FUTBOL", "basketbol": "BASKETBOL", "voleybol": "VOLEYBOL", "okculuk": "OKÇULUK",
                "atletizm": "ATLETİZM", "f1": "FORMULA 1", "tenis": "TENİS", "boks": "BOKS"}
 STOCK_QUERIES = {
-    "futbol": ["football stadium night", "soccer stadium crowd", "soccer ball grass"],
+    "futbol": ["soccer stadium", "soccer ball goal net", "soccer match"],
     "basketbol": ["basketball arena", "basketball hoop"],
     "voleybol": ["volleyball net", "volleyball match"],
     "okculuk": ["archery target", "archery"],
@@ -52,6 +52,8 @@ STOCK_QUERIES = {
     "boks": ["boxing ring", "boxing gloves"],
 }
 _WIKI_OK_RE = re.compile(r"^(cc0|cc[- ]zero|public domain|pd\b|pd-|cc[- ]by[- ](1\.0|2\.0|2\.5|3\.0|4\.0)$|cc[- ]by$)", re.I)
+# Stok aramada "football" Amerikan futbolu da getiriyor: etiket/açıklamada bunlar varsa ele
+_STOCK_BAD_RE = re.compile(r"(american football|nfl|rugby|baseball|helmet|quarterback|touchdown|cricket)", re.I)
 _WIKI_BAD_TITLE_RE = re.compile(r"(logo|crest|badge|emblem|map|kit|signature|flag|seal|diagram|chart|\.svg|\.gif|\.tif)", re.I)
 
 
@@ -166,8 +168,9 @@ def mark_done(data: dict, event_id: str, now_tr: datetime) -> None:
 
 
 # ---------------------------------------------------------------- telifsiz fotoğraf
-def search_wikimedia_photos(query: str, keywords: list[str], limit: int = 20) -> list[dict]:
-    """Commons fotoğrafları: yalnız CC0/PD/CC BY, en az 900 px, dosya adında anahtar kelime."""
+def search_wikimedia_photos(query: str, keywords: list[str], limit: int = 20, context: list[str] | None = None) -> list[dict]:
+    """Commons fotoğrafları: yalnız CC0/PD/CC BY, en az 900 px, dosya adında anahtar kelime.
+    context verilirse dosya adında bunlardan biri de geçmeli (ör. Messi + 'argentina': kulüp forması elenir)."""
     try:
         r = requests.get("https://commons.wikimedia.org/w/api.php", params={
             "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
@@ -181,6 +184,7 @@ def search_wikimedia_photos(query: str, keywords: list[str], limit: int = 20) ->
         print(f"Wikimedia fotoğraf araması uyarısı ({query}): {exc}")
         return []
     kws = [_ascii(k) for k in keywords if k]
+    ctx = [_ascii(k) for k in (context or []) if k]
     out = []
     for p in pages:
         title = p.get("title") or ""
@@ -197,8 +201,11 @@ def search_wikimedia_photos(query: str, keywords: list[str], limit: int = 20) ->
             continue
         if kws and not any(k in _ascii(title) for k in kws):
             continue
+        if ctx and not any(k in _ascii(title) for k in ctx):
+            continue
         out.append({
             "provider": "wikimedia", "id": str(p.get("pageid")), "download_url": ii.get("thumburl") or ii.get("url"),
+            "alt_url": ii.get("url") if int(ii.get("size") or 0) <= 15_000_000 else "",
             "page_url": ii.get("descriptionurl") or "", "author": _strip_html((meta.get("Artist") or {}).get("value", ""))[:60],
             "license": lic, "license_url": _strip_html((meta.get("LicenseUrl") or {}).get("value", "")),
             "width": int(ii.get("width") or 0), "height": int(ii.get("height") or 0), "stock": False,
@@ -220,7 +227,7 @@ def search_pexels_photos(query: str) -> list[dict]:
             "provider": "pexels", "id": str(p.get("id")), "download_url": (p.get("src") or {}).get("large2x") or (p.get("src") or {}).get("large"),
             "page_url": p.get("url", ""), "author": (p.get("photographer") or "")[:60], "license": "Pexels License",
             "license_url": "https://www.pexels.com/license/", "width": p.get("width", 0), "height": p.get("height", 0), "stock": True,
-        } for p in r.json().get("photos", []) if (p.get("src") or {}).get("large")]
+        } for p in r.json().get("photos", []) if (p.get("src") or {}).get("large") and not _STOCK_BAD_RE.search(p.get("alt") or "")]
     except Exception as exc:
         print(f"Pexels fotoğraf araması uyarısı ({query}): {exc}")
         return []
@@ -240,7 +247,7 @@ def search_pixabay_photos(query: str) -> list[dict]:
             "page_url": h.get("pageURL", ""), "author": (h.get("user") or "")[:60], "license": "Pixabay Content License",
             "license_url": "https://pixabay.com/service/license-summary/", "width": h.get("imageWidth", 0),
             "height": h.get("imageHeight", 0), "stock": True,
-        } for h in r.json().get("hits", []) if h.get("largeImageURL")]
+        } for h in r.json().get("hits", []) if h.get("largeImageURL") and not _STOCK_BAD_RE.search(h.get("tags") or "")]
     except Exception as exc:
         print(f"Pixabay fotoğraf araması uyarısı ({query}): {exc}")
         return []
@@ -250,6 +257,7 @@ def _download_image(url: str) -> Image.Image | None:
     try:
         r = requests.get(url, headers={"User-Agent": UA}, timeout=25)
         if r.status_code != 200 or len(r.content) > 20_000_000:
+            print(f"Fotoğraf indirilemedi (HTTP {r.status_code}): {url[:90]}")
             return None
         img = Image.open(io.BytesIO(r.content))
         img.load()
@@ -267,7 +275,7 @@ def find_photo(event: dict, used_keys: set | None = None) -> tuple[Image.Image |
     used_keys = used_keys or set()
     cands: list[dict] = []
     for q in event.get("wiki", [])[:3]:
-        cands += search_wikimedia_photos(q, event.get("kw", []))
+        cands += search_wikimedia_photos(q, event.get("kw", []), context=event.get("kw_ctx"))
         if len(cands) >= 3:
             break
     for q in STOCK_QUERIES.get(event.get("sport", ""), ["stadium"]):
@@ -279,6 +287,8 @@ def find_photo(event: dict, used_keys: set | None = None) -> tuple[Image.Image |
             continue
         seen.add(key)
         img = _download_image(c["download_url"])
+        if img is None and c.get("alt_url") and c["alt_url"] != c["download_url"]:
+            img = _download_image(c["alt_url"])
         if img is not None:
             return img, c
     return None, None

@@ -55,7 +55,7 @@
      "tag": "EURO 2024 GRUP MAÇI", "title": "Mert Müldür ve Arda Güler'den unutulmaz goller",
      "score": "Türkiye 3–1 Gürcistan", "score_note": "",
      "detail": "Mert Müldür'ün voleyi ve Arda Güler'in ceza sahası dışından plaseli şutu ağları buldu. Kerem Aktürkoğlu son dakikada fişi çekti.",
-     "wiki": ["Arda Güler", "Westfalenstadion"], "kw": ["arda", "guler", "westfalen"]},
+     "wiki": ["Arda Güler Turkey", "Türkiye Euro 2024"], "kw": ["arda", "guler", "westfalen"], "kw_ctx": ["turkey", "turkiye", "euro"]},
     {"id": "tr-cekya-2024", "md": "06-26", "year": 2024, "place": "Hamburg", "sport": "futbol", "tr": true,
      "tag": "EURO 2024 GRUP MAÇI", "title": "Cenk Tosun 90+4'te Türkiye'yi son 16'ya taşıdı",
      "score": "Çekya 1–2 Türkiye", "score_note": "",
@@ -95,7 +95,7 @@
      "tag": "ŞAMPİYONLAR LİGİ GRUP MAÇI", "title": "Old Trafford'da Icardi'nin galibiyet golü",
      "score": "Manchester United 2–3 Galatasaray", "score_note": "",
      "detail": "İki kez geriye düşen Galatasaray, Zaha ve Kerem Aktürkoğlu ile denge kurdu. Mauro Icardi 81'de galibiyeti getirdi.",
-     "wiki": ["Mauro Icardi", "Old Trafford"], "kw": ["icardi", "old trafford"]},
+     "wiki": ["Mauro Icardi Galatasaray", "Galatasaray Manchester United 2023"], "kw": ["icardi", "old trafford"], "kw_ctx": ["galatasaray"]},
     {"id": "istanbul-2005", "md": "05-25", "year": 2005, "place": "İstanbul", "sport": "futbol", "tr": false,
      "tag": "ŞAMPİYONLAR LİGİ FİNALİ", "title": "İstanbul Mucizesi: Liverpool 0–3'ten döndü",
      "score": "Milan 3–3 Liverpool", "score_note": "Penaltılar: 2–3",
@@ -200,7 +200,7 @@
      "tag": "DÜNYA KUPASI FİNALİ", "title": "Messi, Dünya Kupası'nı sonunda kaldırdı",
      "score": "Arjantin 3–3 Fransa", "score_note": "Penaltılar: 4–2",
      "detail": "Kylian Mbappé hat-trick yaptı ama penaltılarda Arjantin kazandı. Lionel Messi iki gol attı ve turnuvanın en iyi oyuncusu seçildi.",
-     "wiki": ["Lionel Messi", "Lusail Stadium"], "kw": ["messi", "lusail"]},
+     "wiki": ["Lionel Messi Argentina", "Messi Argentina World Cup", "Messi Copa America"], "kw": ["messi", "lusail"], "kw_ctx": ["argentin", "world cup", "copa", "mundial", "seleccion", "afa"]},
     {"id": "bra-ger-2014", "md": "07-08", "year": 2014, "place": "Belo Horizonte", "sport": "futbol", "tr": false,
      "tag": "DÜNYA KUPASI YARI FİNAL", "title": "Mineirazo: Almanya, ev sahibi Brezilya'yı 7–1 yendi",
      "score": "Brezilya 1–7 Almanya", "score_note": "",
@@ -230,7 +230,7 @@
      "tag": "TAKVİM YILI GOL REKORU", "title": "Messi, Gerd Müller'in 40 yıllık rekorunu kırdı",
      "score": "Real Betis 1–2 Barcelona", "score_note": "",
      "detail": "Betis'e iki gol atan Lionel Messi bir takvim yılındaki gol sayısını 86'ya çıkardı. Yılı 91 golle tamamladı.",
-     "wiki": ["Lionel Messi"], "kw": ["messi"]},
+     "wiki": ["Lionel Messi Barcelona", "Messi FC Barcelona 2012"], "kw": ["messi"], "kw_ctx": ["barcelona", "barca", "fcb"]},
     {"id": "mu-cwc-2008", "md": "12-21", "year": 2008, "place": "Yokohama", "sport": "futbol", "tr": false,
      "tag": "FIFA KULÜPLER DÜNYA KUPASI", "title": "Manchester United dünyanın en iyi kulübü oldu",
      "score": "Manchester United 1–0 LDU Quito", "score_note": "",
@@ -345,6 +345,6 @@
      "tag": "BALLON D'OR", "title": "Lionel Messi sekizinci Ballon d'Or'unu kazandı",
      "score": "", "score_note": "",
      "detail": "Dünya Kupası zaferiyle öne çıkan Messi, Erling Haaland'ı geride bırakıp ödülü rekor sekizinci kez aldı.",
-     "wiki": ["Lionel Messi"], "kw": ["messi"]}
+     "wiki": ["Messi Ballon d'Or", "Lionel Messi Argentina"], "kw": ["messi"], "kw_ctx": ["ballon", "argentin"]}
   ]
 }
