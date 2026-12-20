@@ -192,7 +192,7 @@
     "2026-12-20": {
       "reels": 4,
       "posts": 0,
-      "stories": 5,
+      "stories": 6,
       "breaking": 0
     }
   },
@@ -213,17 +213,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797690386.777689,
-      "kw": [
-        "başladı",
-        "hazırlıklarına",
-        "kocaelispor",
-        "maçının",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı"
-    },
     {
       "ts": 1797690963.1744936,
       "kw": [
@@ -466,7 +455,8 @@
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
     "1324": 1797773122.3410487,
-    "breaking-14": 1797776636.122235
+    "breaking-14": 1797776636.122235,
+    "1427": 1797776873.8190742
   },
   "daily_report_sent": "2026-12-19",
   "account_guard": {
@@ -485,6 +475,10 @@
       ],
       [
         1797776655.0,
+        "story"
+      ],
+      [
+        1797776991.5,
         "story"
       ]
     ],
@@ -638,8 +632,8 @@
   ],
   "meta_api_calls": {
     "2026-12-20": {
-      "publish": 14,
-      "other": 6,
+      "publish": 17,
+      "other": 7,
       "limit": 1
     }
   },
@@ -671,5 +665,8 @@
   "video_clips_used": [
     "pixabay:202760",
     "pixabay:103462"
-  ]
+  ],
+  "match_previews": {
+    "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452
+  }
 }
