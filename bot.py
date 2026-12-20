@@ -61,6 +61,7 @@ import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
+import spor_metin
 import account_guard
 import sports_history
 import match_preview
@@ -1046,6 +1047,8 @@ def build_caption(article: dict, is_breaking: bool = False, reel: bool = False) 
         # Reels: kanca (haberin kendisi) hemen ardından takip nedeni, "...devamı" kesiminden önce görünür
         parts.append(reel_follow_line(article.get("title", "")))
     parts.append(body_summary)
+    if article.get("standing_line"):
+        parts.append("📊 " + article["standing_line"])   # puan durumuna etkisi (yalnız doğrulanmış tabloyla)
     if question:
         parts.append(question)
     if tone != "sensitive" and not reel:
@@ -1792,7 +1795,7 @@ def _is_duplicate_event_24h(title: str, summary: str, today_items: list | None) 
     for it in (today_items or []):
         if not isinstance(it, dict):
             continue
-        p_title = str(it.get("title", ""))
+        p_title = str(it.get("title_orig") or it.get("title", ""))   # tekrar kontrolü orijinal başlıkla
         p_sum = str(it.get("summary", ""))
         p_combined = f"{p_title} {p_sum}".strip()
         recent_texts.append(p_combined)
@@ -2426,6 +2429,7 @@ def build_superlig_standings_slide(data: dict, date_str: str, subtitle: str, out
     prev = data.get("prev_standings", {}) or {}
     sports_cards.build_standings_card(st, out_path, date_str, subtitle, prev_positions=prev,
                                       highlight_teams=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"))
+    spor_metin.record_standings(data, st)   # "puan durumuna etkisi" satırı için maç öncesi kıyas görüntüsü
     data["prev_standings"] = {r["team"]: int(r["pos"]) for r in st}
     return st
 
@@ -3807,7 +3811,7 @@ def compose_photo_background(W: int, H: int, bg_image: Path | None, photo_window
     return img
 
 
-def build_feed_post_image(category: str, title: str, summary: str, source: str, date_str: str, is_breaking: bool = False, bg_image: Path | None = None):
+def build_feed_post_image(category: str, title: str, summary: str, source: str, date_str: str, is_breaking: bool = False, bg_image: Path | None = None, standing: str = ""):
     W, H = 1080, 1350
     img = compose_photo_background(W, H, bg_image, photo_window_end=0.28)
     draw = ImageDraw.Draw(img)
@@ -3842,11 +3846,24 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
         lines = pixel_wrap(draw, clean_sum, font_sum, W - 80 - 112 - 32)
         box_h = max(170, 56 + len(lines) * 46)
         y += 26
-        draw.rounded_rectangle([(80, y), (W - 80, y + box_h)], radius=14, fill=CARD_DARK)
+        # "PUAN DURUMU" bloğu: sığmazsa kesilmez, hiç çizilmez (alt çizgi y=1210, 24 px pay)
+        _st_lines = pixel_wrap(draw, standing, load_font(29, bold=False), W - 80 - 112 - 32) if standing else []
+        _st_h = (34 + 40 + len(_st_lines) * 40 + 6) if _st_lines else 0
+        if _st_lines and (len(_st_lines) > 3 or y + box_h + _st_h > 1186):
+            _st_lines, _st_h = [], 0
+        draw.rounded_rectangle([(80, y), (W - 80, y + box_h + _st_h)], radius=14, fill=CARD_DARK)
         sy = y + 30
         for line in lines:
             draw.text((112, sy), line, font=font_sum, fill=TEXT_MUTED)
             sy += 46
+        if _st_lines:
+            _ly = y + box_h + 4
+            draw.line([(112, _ly), (W - 112, _ly)], fill=(51, 65, 85), width=2)
+            draw.text((112, _ly + 20), "PUAN DURUMU", font=load_font(25, bold=True), fill=accent)
+            _wy = _ly + 20 + 40
+            for line in _st_lines:
+                draw.text((112, _wy), line, font=load_font(29, bold=False), fill=TEXT_WHITE)
+                _wy += 40
 
     draw.line([(80, 1210), (W - 80, 1210)], fill=(51, 65, 85), width=2)
     post_footer = f"Kaynak: {source}  •  @mansetotesispor" if (source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source})) else "@mansetotesispor"
@@ -5072,6 +5089,55 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     return False
 
 
+def _spor_metin_hazirla(article: dict, data: dict, now_tr: datetime) -> bool:
+    """Tarafsız başlık + kapalı ifade açıcı + skorsuz maç başlığı + puan durumu satırı (spor_metin.py).
+    False: haber bu tur basılmaz; link işaretlenir (her turda takılmasın), sayaç artmaz. Hata olursa yayını bozmaz (True)."""
+    try:
+        res = spor_metin.prepare_article(
+            article, data=data, now=now_tr, fetch_scoreboard=fetch_espn_scoreboard,
+            fetch_standings=fetch_superlig_standings, generate=generate_content)
+    except Exception as exc:
+        print(f"[SPOR-METIN] hata, haber olduğu gibi kullanılıyor: {str(exc)[:120]}")
+        return True
+    for _n in res.notes:
+        print(f"[SPOR-METIN] {_n}")
+    if res.ok:
+        return True
+    print(f"[SPOR-METIN] Haber atlandı: {res.reason}")
+    if article.get("link"):
+        data["urls"].append(article["link"])
+    save_posted(data)
+    write_step_summary("ATLANDI", "Kapalı/eksik başlık", res.reason[:120])
+    return False
+
+
+def _pick_prepared(pool: list, data: dict, now_tr: datetime, tried: set | None = None, first: dict | None = None, attempts: int = 3) -> dict | None:
+    """pick_verified_article + desk_review + metin hazırlığı; hazırlanamayan haber işaretlenip sıradaki denenir."""
+    tried = tried if tried is not None else set()
+    art = first
+    for _i in range(attempts):
+        if art is None:
+            nxt = [c for c in pool if c.get("link") not in tried]
+            if not nxt:
+                return None
+            art = pick_verified_article(nxt, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", []))
+            if not art:
+                return None
+            for _n in desk_review(art):
+                print(f"[KATEGORİ MASASI] {_n}")
+        tried.add(art.get("link"))
+        if _spor_metin_hazirla(art, data, now_tr):
+            if art.get("score_enriched") and _is_duplicate_event_24h(art.get("title", ""), art.get("summary", ""), data.get("today_items", [])):
+                print(f"[SPOR-METIN] Skorlu başlık bugün paylaşılanla aynı olay, atlandı: {art.get('title','')[:70]}")
+                data["urls"].append(art["link"])
+                save_posted(data)
+                art = None
+                continue
+            return art
+        art = None
+    return None
+
+
 def main():
     if not IG_USER_ID or not IG_ACCESS_TOKEN:
         print("IG_USER_ID veya IG_ACCESS_TOKEN eksik.")
@@ -5200,6 +5266,9 @@ def main():
             for _n in desk_review(b_article):
                 print(f"[KATEGORİ MASASI] {_n}")
             b_article["summary"] = enrich_summary_from_url(b_article["link"], b_article["summary"])
+            if not _spor_metin_hazirla(b_article, data, now_tr):
+                b_article = None
+        if b_article:
             if not verify_sports_relevance(b_article):
                 b_article = None
         if not b_article:
@@ -5214,7 +5283,8 @@ def main():
 
         if is_major:
             build_feed_post_image(
-                b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg
+                b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg,
+                standing=b_article.get("standing_line", "")
             )
             p_url = upload_to_imgbb(POST_IMAGE)
             b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
@@ -5225,11 +5295,12 @@ def main():
             print("Son dakika yayınlanamadı (kurul reddi); sayaçlar artırılmadı.")
             save_posted(data)
             return
-        record_recent_topic(data, b_article["title"])
+        record_recent_topic(data, b_article.get("title_orig") or b_article["title"])
         data["today_items"].append({
             "category": b_article["category"],
             "source": b_article["source"],
             "title": b_article["title"],
+            **({"title_orig": b_article["title_orig"]} if b_article.get("title_orig") else {}),
             "sum": str(b_article.get("summary", ""))[:240],
         })
         data["daily_counts"][today_key]["breaking"] = data["daily_counts"][today_key].get("breaking", 0) + 1
@@ -5248,6 +5319,11 @@ def main():
     for _n in desk_review(article):
         print(f"[KATEGORİ MASASI] {_n}")
         write_step_summary("KATEGORİ MASASI", article.get("title", "")[:60], _n)
+    article = _pick_prepared(candidates, data, now_tr, first=article)
+    if not article:
+        print("Metin hazırlığından geçen uygun spor haberi bulunamadı.")
+        write_step_summary("BOŞ", "Kapalı/eksik başlık nedeniyle haber atlandı")
+        return
 
     if mode == "story":
         summary_done = set(data.get("daily_summary_posted_dates", []))
@@ -5263,11 +5339,12 @@ def main():
             build_single_story_image(article, date_str, bg_image=art_bg)
             summary_title = article["title"]
             data["urls"].append(article["link"])
-            record_recent_topic(data, article["title"])
+            record_recent_topic(data, article.get("title_orig") or article["title"])
             data["today_items"].append({
                 "category": article["category"],
                 "source": article["source"],
                 "title": article["title"],
+                **({"title_orig": article["title_orig"]} if article.get("title_orig") else {}),
                 "sum": str(article.get("summary", ""))[:240],
             })
             data["last_source"] = article["source"]
@@ -5296,15 +5373,12 @@ def main():
                 break
             print(f"Editör yönlendirmesi [POST] reddetti ({ed_reason}), sıradaki haber deneniyor: {chosen_post.get('title','')[:60]}")
             next_pool = [c for c in candidates if c.get("link") not in tried_links]
-            chosen_post = pick_verified_article(next_pool, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", [])) if next_pool else None
-            if chosen_post:
-                for _n in desk_review(chosen_post):
-                    print(f"[KATEGORİ MASASI] {_n}")
+            chosen_post = _pick_prepared(next_pool, data, now_tr, tried=tried_links) if next_pool else None
         if not ok_ed:
             write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
             return
         art_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) else None
-        build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg)
+        build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg, standing=article.get("standing_line", ""))
         img_url = upload_to_imgbb(POST_IMAGE)
         print(f"Kontrol editörü onayı [POST]: {ed_reason}")
         post_ok = publish_feed_post(img_url, caption)
@@ -5313,11 +5387,12 @@ def main():
             print("Post yayınlanamadı (kurul reddi); link işaretlendi, sayaç artırılmadı.")
             save_posted(data)
             return
-        record_recent_topic(data, article["title"])
+        record_recent_topic(data, article.get("title_orig") or article["title"])
         data["today_items"].append({
             "category": article["category"],
             "source": article["source"],
             "title": article["title"],
+            **({"title_orig": article["title_orig"]} if article.get("title_orig") else {}),
             "sum": str(article.get("summary", ""))[:240],
         })
         data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
@@ -5348,10 +5423,7 @@ def main():
             break
         print(f"Editör yönlendirmesi [REEL] reddetti ({ed_reason}), sıradaki haber deneniyor: {chosen_reel.get('title','')[:60]}")
         next_pool = [c for c in candidates if c.get("link") not in tried_reel_links]
-        chosen_reel = pick_verified_article(next_pool, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", [])) if next_pool else None
-        if chosen_reel:
-            for _n in desk_review(chosen_reel):
-                print(f"[KATEGORİ MASASI] {_n}")
+        chosen_reel = _pick_prepared(next_pool, data, now_tr, tried=tried_reel_links) if next_pool else None
     if not ok_ed:
         write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
         return
@@ -5383,11 +5455,12 @@ def main():
     if stock_video:
         video_reels.record_licenses(data, stock_video["records"], article["title"])
     data["urls"].append(article["link"])
-    record_recent_topic(data, article["title"])
+    record_recent_topic(data, article.get("title_orig") or article["title"])
     data["today_items"].append({
         "category": article["category"],
         "source": article["source"],
         "title": article["title"],
+        **({"title_orig": article["title_orig"]} if article.get("title_orig") else {}),
         "sum": str(article.get("summary", ""))[:240],
     })
     data["daily_counts"][today_key]["reels"] = data["daily_counts"][today_key].get("reels", 0) + 1
