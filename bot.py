@@ -4403,6 +4403,170 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
     save_posted(data)
 
 
+# ==========================================================
+# TELİFSİZ GERÇEK VİDEO REELS (video_reels.py + data_reels.py)
+# Stok klipler: Pexels / Pixabay (spor kategorisi, konser/müzik filtreli). TV/kulüp/yayıncı videosu YOK.
+# Veri animasyonları: büyük kulüp maç akışı (gol dakikaları), Süper Lig puan durumu, günün spor manşetleri.
+# Bunlar mevcut Reels slotlarının yerine geçer; günlük Reels sayısı ve tempo değişmez.
+# ==========================================================
+import video_reels
+import data_reels
+
+SPORT_VIDEO_BRAND = {"label": "MANŞET ÖTESİ SPOR", "handle": "@mansetotesispor"}
+_SPORT_STOCK_SENSITIVE_RE = re.compile(r"\b(?:hayatını kaybetti|öldü|vefat|kalp krizi|yaralandı|kavga|saldırı|olaylı|şiddet|tutuklandı|gözaltı|bahis soruşturması)")
+MAX_DAILY_VIDEO_SPECIALS = 3
+VIDEO_MATCH_LEAGUES = (
+    ("soccer", "tur.1", "SÜPER LİG", "Süper Lig"),
+    ("soccer", "uefa.champions", "ŞAMPİYONLAR LİGİ", "Şampiyonlar Ligi"),
+    ("soccer", "uefa.europa", "AVRUPA LİGİ", "Avrupa Ligi"),
+    ("soccer", "uefa.europa.conf", "KONFERANS LİGİ", "Konferans Ligi"),
+)
+_VIDEO_BIG_FOOTBALL = ("galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "trabzonspor", "başakşehir", "basaksehir")
+
+
+def _video_synth_wav(out_wav: Path, duration: float) -> None:
+    generate_sports_music(out_wav, duration_sec=duration)
+
+
+def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, data: dict) -> dict | None:
+    """Önce telifsiz spor stok klipleriyle Reels üretir; olmazsa eski fotoğraflı Reels'e döner.
+    Ölüm/şiddet/soruşturma haberinde stok görüntü yanıltıcı olur: haber fotoğrafı kullanılır.
+    Dönen: {"credit", "records"} (stok video) veya None (fotoğraflı Reels)."""
+    text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
+    res = None
+    if not _SPORT_STOCK_SENSITIVE_RE.search(text):
+        accent = get_dynamic_accent(article["category"], article["title"])
+        res = video_reels.build_stock_news_reel(
+            article, OUTPUT_REEL,
+            text_overlay_fn=lambda p: create_reel_overlay_png(article["category"], article["title"], article["summary"],
+                                                              article["source"], date_str, p, accent=accent),
+            queries=pick_pixabay_queries(article), duration=REEL_DURATION_SEC, accent_hex=rgb_to_ffmpeg_hex(accent),
+            data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+            forbidden_tags=tuple(PIXABAY_FORBIDDEN_TAGS) + video_reels.DEFAULT_FORBIDDEN,
+            prefer_tags=PIXABAY_SPORTS_TAGS, pixabay_category="sports",
+        )
+    if res is None:
+        build_reel_video(article, date_str, backup_articles=candidates, data=data)
+    return res
+
+
+def _publish_video_special(data: dict, now_tr: datetime, caption: str, res: dict, context: str) -> bool:
+    """Üretilmiş özel Reels'i yayınlar; yalnızca yayın başarılıysa sayaç ve lisans kaydı."""
+    caption = video_reels.append_credit(sanitize_and_validate_caption(caption), res.get("credit", ""))
+    video_url = push_reel_to_github()
+    ok = publish_reel(video_url, caption)
+    today_key = now_tr.strftime("%Y-%m-%d")
+    if ok:
+        video_reels.record_licenses(data, res.get("records", []), context)
+        counts = data["daily_counts"].setdefault(today_key, {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
+        counts["reels"] = counts.get("reels", 0) + 1
+        data["last_post_iso"] = now_tr.isoformat()
+    else:
+        print(f"Özel video Reels yayınlanamadı (kurul reddi): {context}")
+    save_posted(data)
+    return bool(ok)
+
+
+def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
+    """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > Salı akşamı
+    Süper Lig puan durumu animasyonu > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
+    day = now_tr.strftime("%Y-%m-%d")
+    vs = data.setdefault("video_specials", {})
+    for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
+        vs.pop(k, None)
+    done = vs.setdefault(day, [])
+    if len(done) >= MAX_DAILY_VIDEO_SPECIALS:
+        return False
+    h = now_tr.hour
+    brand = dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD)
+
+    # 1. Maç akışı: skor sayacı gol dakikasında artar (ESPN gerçek verisi)
+    matches_done = set(data.get("video_matches_done", []))
+    # Avrupa maçları gece yarısından sonra biter; sabah turları dünün maçlarını da yakalar
+    match_days = [now_tr] + ([now_tr - timedelta(days=1)] if h < 12 else [])
+    for sport, lg, lg_label, lg_title in VIDEO_MATCH_LEAGUES:
+        events = [ev for d in match_days for ev in fetch_espn_scoreboard(sport, lg, d.strftime("%Y%m%d"))
+                  if ev.get("tr_date") == d.strftime("%Y-%m-%d")]
+        for ev in events:
+            if ev["state"] != "post":
+                continue
+            match_text = f"{ev['home']} {ev['away']}".lower()
+            if not any(b in match_text for b in _VIDEO_BIG_FOOTBALL):
+                continue
+            key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
+            if key in matches_done:
+                continue
+            data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
+            home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
+            goals = [{"minute": g.get("minute", ""), "player": g["player"],
+                      "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
+                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
+                     for g in (ev.get("goals") or []) if g.get("player")]
+            res = video_reels.render_data_reel(
+                data_reels.render_match_flow_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+                duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
+                competition=lg_title, goals=goals, brand=dict(brand, accent=get_dynamic_accent(lg_label, "")),
+                home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
+                date_str=now_tr.strftime("%d.%m.%Y"), source_note="Veri: ESPN")
+            done.append("match_flow")
+            if res:
+                headline = f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}"
+                goal_txt = "\n".join(f"⚽ {g['minute']} {g['player']}{g['tag']} ({home_tr if g['side'] == 'home' else away_tr})" for g in goals[:8])
+                tag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_label.lower())
+                cap = (f"MAÇIN AKIŞI | {headline} ({lg_label})\n\n" + (goal_txt + "\n\n" if goal_txt else "Golsüz bitti.\n\n")
+                       + "Maçın kırılma anı hangi goldü? Yorumlarda yaz.\n\n"
+                       f"@mansetotesispor\n#maçsonucu #{tag_lg} #futbol #ManşetÖtesiSpor")
+                if _publish_video_special(data, now_tr, cap, res, f"match_flow {headline}"):
+                    write_step_summary("REEL - MAÇ AKIŞI", headline, lg_label)
+                return True
+            save_posted(data)
+
+    # 2. Süper Lig puan durumu (Salı 17-23, haftada bir)
+    week = now_tr.strftime("%G-%V")
+    if now_tr.weekday() == 1 and 17 <= h <= 23 and data.get("video_standings_week") != week:
+        rows = fetch_superlig_standings(limit=None)
+        data["video_standings_week"] = week
+        if len(rows) >= 10:
+            for r in rows:
+                r["team"] = normalize_tr_sports_name(r["team"])
+                gd = str(r.get("gd", "0"))
+                r["gd"] = gd if gd.startswith(("-", "+")) or gd == "0" else f"+{gd}"
+            res = video_reels.render_data_reel(
+                data_reels.render_standings_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+                duration=14.0, rows=rows, title="Süper Lig puan durumu", subtitle=f"{rows[0].get('p', '')}. hafta sonrası",
+                source_note="Veri: ESPN", brand=brand, highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"))
+            done.append("standings")
+            if res:
+                top = "\n".join(f"{r['pos']}. {r['team']} {r['pts']} puan" for r in rows[:5])
+                cap = (f"[SÜPER LİG PUAN DURUMU]\n\n{top}\n\nŞampiyonluk yarışını kim kazanır? Yorumlara yaz.\n\n"
+                       "@mansetotesispor\n#süperlig #puandurumu #futbol #ManşetÖtesiSpor")
+                if _publish_video_special(data, now_tr, cap, res, "standings"):
+                    write_step_summary("REEL - PUAN DURUMU", "Süper Lig", f"{len(rows)} takım")
+                return True
+        save_posted(data)
+
+    # 3. Günün spor manşetleri: hızlı geçişli geri sayım (her madde ayrı telifsiz spor klibi)
+    if (h >= 21 or h <= 2) and "day_list" not in done:
+        items = [it for it in data.get("today_items", [])[-8:] if it.get("title")]
+        items = list({it["title"]: it for it in items}.values())[-5:][::-1]
+        if len(items) >= 4:
+            done.append("day_list")
+            res = video_reels.build_list_reel(
+                items, OUTPUT_REEL, header="GÜNÜN SPOR GÜNDEMİ", brand=SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD,
+                accent_hex=rgb_to_ffmpeg_hex(ACCENT_EMERALD), data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+                queries_for=lambda it: CATEGORY_PIXABAY_QUERIES.get(it.get("category", ""), ["soccer stadium", "football match"]),
+                forbidden_tags=tuple(PIXABAY_FORBIDDEN_TAGS) + video_reels.DEFAULT_FORBIDDEN, pixabay_category="sports")
+            if res:
+                cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
+                       + "\n\nBugünün en büyük spor haberi hangisiydi? Numarasını yaz.\n\n"
+                       "@mansetotesispor\n#spor #futbol #günözeti #ManşetÖtesiSpor")
+                if _publish_video_special(data, now_tr, cap, res, "day_list"):
+                    write_step_summary("REEL - GÜNÜN LİSTESİ", f"{len(items)} manşet", "Telifsiz stok video")
+                return True
+            save_posted(data)
+    return False
+
+
 def main():
     if not IG_USER_ID or not IG_ACCESS_TOKEN:
         print("IG_USER_ID veya IG_ACCESS_TOKEN eksik.")
@@ -4486,6 +4650,9 @@ def main():
     elif mode == "reel":
         # Akşam en sık Reels turları var: büyük kulüp maçı yeni bittiyse sonucu bekletme; diğer işler Reels'i bozmaz
         if try_instant_big_club_score_card(now_tr, data, date_str, big_only=True):
+            return
+        # Telifsiz veri animasyonu / liste Reels'i (maç akışı, puan durumu, günün listesi)
+        if try_video_special_reel(now_tr, data, date_str):
             return
 
     candidates = fetch_candidate_news(set(data["urls"]))
@@ -4658,7 +4825,9 @@ def main():
         write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
         return
 
-    build_reel_video(article, date_str, backup_articles=candidates, data=data)
+    stock_video = build_reel_with_stock_video(article, date_str, candidates, data)
+    if stock_video:
+        caption = video_reels.append_credit(caption, stock_video["credit"])
     video_url = push_reel_to_github()
 
     print(f"Kontrol editörü onayı [REEL]: {ed_reason}")
@@ -4670,6 +4839,8 @@ def main():
         save_posted(data)
         return
 
+    if stock_video:
+        video_reels.record_licenses(data, stock_video["records"], article["title"])
     data["urls"].append(article["link"])
     record_recent_topic(data, article["title"])
     data["today_items"].append({
