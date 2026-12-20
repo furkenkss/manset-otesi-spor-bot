@@ -1465,6 +1465,11 @@ def load_posted() -> dict:
 def save_posted(data: dict):
     data["urls"] = data["urls"][-500:]
     data["today_items"] = data["today_items"][-20:]
+    try:
+        import weekly_quiz
+        weekly_quiz.harvest(data)
+    except Exception as _wq:
+        print(f"Haftalık havuz atlandı: {_wq}")
     dates = sorted(data.get("daily_counts", {}).keys())[-14:]
     data["daily_counts"] = {d: data["daily_counts"][d] for d in dates}
     s_days = sorted(data.get("special_days", {}).keys())[-14:]
@@ -1475,6 +1480,15 @@ def save_posted(data: dict):
     data["score_retries"] = dict(list((data.get("score_retries") or {}).items())[-40:])
     data["posted_matchdays"] = data.get("posted_matchdays", [])[-120:]
     POSTED_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def _quiz_score(data: dict, home: str, away: str, ev: dict, league: str) -> None:
+    """Haftalık test havuzuna maç sonucu ekler (hata verirse yayın akışını etkilemez)."""
+    try:
+        import weekly_quiz
+        weekly_quiz.record_score(data, home, away, ev["home_score"], ev["away_score"], league)
+    except Exception as exc:
+        print(f"Haftalık test skor kaydı atlandı: {exc}")
 
 
 def check_safety_limits(data: dict, mode: str, now_tr: datetime) -> bool:
@@ -3006,6 +3020,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
                 data.setdefault("posted_scores", []).append(score_key)
+                _quiz_score(data, home_tr, away_tr, ev, lg_label)
                 save_posted(data)
                 write_step_summary("STORY - MAÇ SONUCU", f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}", lg_label)
                 return True
@@ -3040,6 +3055,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 # Story adımı Instagram hatasıyla çıkış yapsa bile maç tekrar paylaşılmasın: hemen kaydet
                 data.setdefault("posted_scores", []).append(score_key)
                 (data.get("score_retries") or {}).pop(score_key, None)
+                _quiz_score(data, home_tr, away_tr, ev, lg_label)
                 data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
                 save_posted(data)
             story_from_post(POST_IMAGE, STORY_IMAGE, note="MAÇ SONUCU • YENİ POST" if post_ok else "MAÇ SONUCU")
@@ -4453,6 +4469,7 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
         force=SKIP_JITTER,
         recent_captions=fetch_recent_captions(),
         save_fn=save_posted,
+        fix_fn=fix_mojibake,
     )
     print(("Özgün carousel yayınlandı: " if ok else "Özgün carousel yayınlanmadı: ") + msg)
     write_step_summary("CAROUSEL - ÖZGÜN BİLGİ" if ok else "ÖZGÜN İÇERİK ATLANDI", msg)
@@ -4764,6 +4781,7 @@ def main():
             "category": b_article["category"],
             "source": b_article["source"],
             "title": b_article["title"],
+            "sum": str(b_article.get("summary", ""))[:240],
         })
         data["daily_counts"][today_key]["breaking"] = data["daily_counts"][today_key].get("breaking", 0) + 1
         data["last_breaking_iso"] = now_tr.isoformat()
@@ -4801,6 +4819,7 @@ def main():
                 "category": article["category"],
                 "source": article["source"],
                 "title": article["title"],
+                "sum": str(article.get("summary", ""))[:240],
             })
             data["last_source"] = article["source"]
             data["last_category"] = article["category"]
@@ -4850,6 +4869,7 @@ def main():
             "category": article["category"],
             "source": article["source"],
             "title": article["title"],
+            "sum": str(article.get("summary", ""))[:240],
         })
         data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
         data["last_post_iso"] = now_tr.isoformat()
@@ -4917,6 +4937,7 @@ def main():
         "category": article["category"],
         "source": article["source"],
         "title": article["title"],
+        "sum": str(article.get("summary", ""))[:240],
     })
     data["daily_counts"][today_key]["reels"] = data["daily_counts"][today_key].get("reels", 0) + 1
     data["last_post_iso"] = now_tr.isoformat()
