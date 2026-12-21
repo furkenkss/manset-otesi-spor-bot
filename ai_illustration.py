@@ -420,8 +420,9 @@ def generate_photo_drawings(photo_paths: list, text: str, work_dir, data: dict |
     import cizim_denetcisi
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
-    home, away = kits_for(text)
-    kits = f"{home} for one team, {away} for the other" if club_positions(text) else "the original kit colours"
+    # Forma renkleri fotoğraftan korunur: kulüp tablosundan renk dayatmak (ör. bilinmeyen rakibe varsayılan mavi)
+    # modelin Beşiktaş'ı gri/mavi boyamasına yol açtı (21.12.2026 denemesi)
+    kits = "exactly the same shirt and shorts colours and stripes as in the photo"
     made = []
     for i, src in enumerate(photo_paths):
         if len(made) >= max_out:
