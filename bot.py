@@ -2671,12 +2671,53 @@ def fetch_mackolik_fixtures(date_iso: str, tries: int = 3) -> list | None:
                     "away": str((m.get("awayTeam") or {}).get("name", "")).strip(),
                     "tr_time": dt_tr.strftime("%H:%M"), "tr_date": dt_tr.strftime("%Y-%m-%d"),
                     "state": str(m.get("state", "")),
+                    # Maçkolik ertelenen maçı state="pre", substate="postponed" verir (gözlem 20.12.2026)
+                    "substate": str(m.get("substate") or ""),
+                    "home_score": str((m.get("score") or {}).get("home", "") or ""),
+                    "away_score": str((m.get("score") or {}).get("away", "") or ""),
+                    "pen": (m.get("score") or {}).get("pen") or None,
                 })
             return [x for x in out if x["home"] and x["away"]]
         except Exception as exc:
             print(f"Maçkolik fikstür denemesi {attempt + 1}/{tries} başarısız: {exc}")
             time.sleep(2 + 3 * attempt)
     return None
+
+
+# Oynanmayacak maçlar (Maçkolik substate): fikstürde ve Maç Günü'nde gösterilmez
+MACKOLIK_SKIP_SUBSTATES = ("postponed", "cancelled", "canceled", "abandoned")
+# ESPN'de olmayan yarışmalar: Maç Günü Story'si ve gün sonu skorları bunları Maçkolik'ten ekler
+MACKOLIK_ONLY_LABELS = ("Türkiye Kupası", "TFF Süper Kupa")
+
+
+def mackolik_upcoming(ev: dict, day_key: str) -> bool:
+    """Maçkolik maçı o gün oynanacak/oynanıyor mu (bitmiş, ertelenmiş, iptal değil)."""
+    return (ev.get("tr_date") == day_key and ev.get("state") not in ("post", "postponed", "cancelled")
+            and ev.get("substate") not in MACKOLIK_SKIP_SUBSTATES)
+
+
+def mackolik_finished(ev: dict, day_key: str) -> bool:
+    """Maçkolik maçı o gün bitmiş ve skoru belli mi."""
+    return (ev.get("tr_date") == day_key and ev.get("state") == "post"
+            and ev.get("substate") not in MACKOLIK_SKIP_SUBSTATES
+            and str(ev.get("home_score", "")).isdigit() and str(ev.get("away_score", "")).isdigit())
+
+
+def mackolik_pen_note(ev: dict) -> str:
+    """Penaltılarla biten maçta 'Penaltılar: 4-3', yoksa boş."""
+    pen = ev.get("pen") or {}
+    if isinstance(pen, dict) and str(pen.get("home", "")).isdigit() and str(pen.get("away", "")).isdigit():
+        return f"Penaltılar: {pen['home']}-{pen['away']}"
+    return ""
+
+
+def mackolik_score_line(ev: dict) -> str:
+    """'Ev 2 - 1 Dep' (penaltılarda '(P 4-3)' eki)."""
+    line = f"{ev['home']} {ev['home_score']} - {ev['away_score']} {ev['away']}"
+    note = mackolik_pen_note(ev)
+    if note:
+        line += " (P " + note.split(": ", 1)[1] + ")"
+    return line
 
 
 def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8, max_slides: int = 10):
@@ -2800,7 +2841,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         # Ana kaynak Maçkolik (Türkiye Kupası dahil); bir yarışma orada yoksa ESPN'den tamamlanır
         mk = fetch_mackolik_fixtures(today_key)
         for ev in mk or []:
-            if ev["tr_date"] == today_key and ev["state"] not in ("post", "postponed", "cancelled"):
+            if mackolik_upcoming(ev, today_key):
                 _add_fixture(ev["label"], ev["home"], ev["away"], ev["tr_time"])
         print(f"Günün fikstürü: Maçkolik {'yanıt vermedi' if mk is None else f'{sum(len(v) for v in groups.values())} maç'}")
         for sport, lg, label in [("soccer", slug, lbl) for slug, lbl, _t in FIXTURE_COMPETITIONS]:
@@ -2906,6 +2947,14 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
+        # ESPN'de olmayan Türkiye Kupası / TFF Süper Kupa maçları Maçkolik'ten
+        for ev in fetch_mackolik_fixtures(today_key) or []:
+            if ev["label"] in MACKOLIK_ONLY_LABELS and mackolik_upcoming(ev, today_key):
+                h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
+                a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({ev['label']})"
+                is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
+                matches.append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
@@ -3111,6 +3160,24 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             if lg_rows:
                 # Maçlar kartta gol atanlarla birlikte gösterilir; çok maç varsa kart birden çok slayta bölünür
                 league_slides.append((lg_name, [r[1] for r in lg_rows[:12]], "", [r[2] for r in lg_rows[:12]]))
+            if lg_slug == "tur.1":
+                # ESPN'de olmayan Ziraat Türkiye Kupası / TFF Süper Kupa skorları Maçkolik'ten (gol dakikası yok)
+                _mk_day = fetch_mackolik_fixtures(today_key) or []
+                for mk_label, mk_title in (("Türkiye Kupası", "ZİRAAT TÜRKİYE KUPASI"), ("TFF Süper Kupa", "TFF SÜPER KUPA")):
+                    mk_rows = []
+                    for ev in [e for e in _mk_day if e["label"] == mk_label]:
+                        if not mackolik_finished(ev, today_key):
+                            continue
+                        line = mackolik_score_line(ev)
+                        is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
+                        mk_rows.append((0 if is_big else 1, line[:44], {
+                            "home": ev["home"], "away": ev["away"],
+                            "home_score": ev["home_score"], "away_score": ev["away_score"], "goals": [],
+                            "note": mackolik_pen_note(ev),
+                        }))
+                    mk_rows.sort(key=lambda x: x[0])
+                    if mk_rows:
+                        league_slides.append((mk_title, [r[1] for r in mk_rows[:12]], "", [r[2] for r in mk_rows[:12]]))
 
         # EuroLeague (yalnızca bugün tamamlanan maçlar; Efes & Fenerbahçe aynı gün oynadıysa aynı slaytta)
         el_games = fetch_euroleague_games(day)
