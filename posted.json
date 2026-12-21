@@ -67,15 +67,10 @@
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/21/8-gollu-macta-kazanan-manisa-fk",
     "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846",
     "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528",
-    "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri"
+    "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri",
+    "https://ajansspor.com/haber/fifadan-kayserispora-agir-fatura-faiz-de-isleyecek-741548"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "TRT Haber",
-      "title": "Galatasaray son dakikada 2 puan kaybetti",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -228,6 +223,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri",
       "img": "https://iaaspr.tmgrup.com.tr/4d5df7/1200/1200/543/0/1074/531?u=https://iaspr.tmgrup.com.tr/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri-1797884691655.jpg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "AjansSpor",
+      "title": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek",
+      "title_orig": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek!",
+      "sum": "Dış Haber Haberleri FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Kayserispor TFF 1. Lig FIFA FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Editör: Orhan Gülek FIFA, Kayserispor'un eski futbolcuları João Mendes ve Majid Ho",
+      "link": "https://ajansspor.com/haber/fifadan-kayserispora-agir-fatura-faiz-de-isleyecek-741548",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/84d5565c-d2a9-4555-9305-f36de08f7707.png",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -259,14 +264,14 @@
     "2026-12-22": {
       "reels": 0,
       "posts": 0,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-21T23:39:48.858250+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_source": "AjansSpor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -447,6 +452,18 @@
         "united"
       ],
       "title": "Manchester United efsanelerinden Osimhen sözleri!"
+    },
+    {
+      "ts": 1797891224.5515401,
+      "kw": [
+        "ağır",
+        "faiz",
+        "fatura",
+        "fifa",
+        "işleyecek",
+        "kayserispor"
+      ],
+      "title": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek!"
     }
   ],
   "posted_scores": [
@@ -471,7 +488,6 @@
   ],
   "score_retries": {},
   "run_slots": {
-    "1907": 1797717567.1608968,
     "1934": 1797719287.6636546,
     "2013": 1797721105.6107724,
     "breaking-23": 1797722052.9098127,
@@ -486,7 +502,7 @@
     "breaking-12": 1797769423.7830684,
     "1324": 1797859488.685909,
     "breaking-14": 1797863032.9723244,
-    "1427": 1797776873.8190742,
+    "1427": 1797891120.5509918,
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
     "1912": 1797880375.213046,
@@ -623,6 +639,10 @@
       ],
       [
         1797889364.0,
+        "story"
+      ],
+      [
+        1797891250.2,
         "story"
       ]
     ],
@@ -967,6 +987,12 @@
       "t": "Manchester United efsanelerinden Osimhen sözleri",
       "s": "Manchester United'lı eski futbolcular Rio Ferdinand, Ryan Giggs ve Patrice Evra, Carlos Tevez'in veda maçı için Arjantin'de buluştu. Üç efsane, kaldıkları otelin odasında bir araya gelerek Kırmızı Şeytanlar'ın gündemine dair değerlendirmele",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek",
+      "s": "Dış Haber Haberleri FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Kayserispor TFF 1. Lig FIFA FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Editör: Orhan Gülek FIFA, Kayserispor'un eski futbolcuları João Mendes ve Majid Ho",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -981,7 +1007,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 6,
+      "publish": 9,
       "other": 1
     }
   },
