@@ -1,0 +1,88 @@
+name: YouTube Shorts Otomatik Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Video türü"
+        required: true
+        type: choice
+        default: "news"
+        options:
+          - news
+          - comparison
+          - quiz
+          - derby
+          - record
+      privacy:
+        description: "Görünürlük"
+        required: false
+        type: choice
+        default: "public"
+        options:
+          - public
+          - unlisted
+          - private
+  schedule:
+    # Günde 3 kez (TSİ: 13:00 news, 17:30 comparison, 21:00 quiz)
+    - cron: "0 10 * * *"
+    - cron: "30 14 * * *"
+    - cron: "0 18 * * *"
+
+jobs:
+  publish_short:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gerekli paketleri kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow requests edge-tts google-api-python-client google-auth-oauthlib
+
+      - name: Videoyu üret ve YouTube Shorts'a yükle
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ inputs.privacy || 'public' }}
+          SHORTS_TELEGRAM: "0"
+        run: |
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            HOUR=$(date -u +%H)
+            if [ "$HOUR" -lt 12 ]; then MODE="news"
+            elif [ "$HOUR" -lt 16 ]; then MODE="comparison"
+            else MODE="quiz"
+            fi
+          fi
+
+          OUT="shorts_${MODE}.mp4"
+          python3 shorts_generator.py --mode "$MODE" --out "$OUT"
+
+          if [ -f "$OUT" ]; then
+            TITLE=$(python3 -c "import os,datetime; m='$MODE'; print({'news':'Güncel Spor Gündemi','comparison':'Dev Spor Karşılaştırması','quiz':'Hızlı Spor Quiz','derby':'Derbi Özel','record':'Tarihi Spor Rekoru'}.get(m,'Spor Shorts') + ' | ' + datetime.date.today().strftime('%d.%m.%Y') + ' #Shorts')")
+            DESC="Günlük spor Shorts videosu. (Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Spor #Futbol #Basketbol #Shorts"
+            python3 yt_uploader.py --video "$OUT" --title "$TITLE" --description "$DESC" --privacy "$YT_PRIVACY"
+          fi
+
+      - name: Tekrar önleyici geçmişi kaydet
+        run: |
+          if [ -f .shorts_history.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add .shorts_history.json
+            git diff --cached --quiet || git commit -m "chore: update shorts history"
+            git push || true
+          fi
