@@ -91,7 +91,7 @@ data, calls = setup([{"id": "999", "caption": CAPTION, "timestamp": ts(30), "med
 r = run_publish()
 check(r == ("ret", True), f"(a) yayınlanmış sayıldı: {r}")
 check(calls["verify"] == 1, "(a) tek doğrulama GET'i")
-check(account_guard.cooldown_message() != "", "(a) soğuma başladı")
+check(account_guard.cooldown_message() == "" and account_guard.feed_paused(), "(a) hesap soğuması yok, akış duraklatıldı")
 check(bot._PUBLISH_HALTED is True, "(a) tur içi ek yayın durduruldu")
 check(any(e[1] == "feed" for e in account_guard._state()["log"]), "(a) record_publish yazıldı")
 check(bot.publish_story("http://x/s.jpg") is False, "(a) aynı turda ikinci yayın yapılmıyor")
