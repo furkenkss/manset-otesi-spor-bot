@@ -271,11 +271,13 @@ def actions_hatalari(anahtar: str, simdi: float, token: str) -> list[dict]:
         deneme = any(s.get("name") == DENEME_ADIMI and s.get("conclusion") not in (None, "skipped") for s in adimlar)
         if r.get("name", "").lower().startswith(("deneme", "dry", "test")):
             deneme = True
+        ana_is = r.get("path", "").split("@")[0] in ("", BOTS[anahtar]["wf"])  # geçici/yardımcı iş akışı mı?
         dusen = next((s.get("name") for s in adimlar if s.get("conclusion") == "failure"), "")
         t = datetime.strptime(r["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
         sonuc.append({
             "zaman": saat(t, simdi), "is_akisi": r.get("name", ""), "tetik": r.get("event", ""),
-            "tur": "deneme turu (hiçbir şey paylaşmaz)" if deneme else "canlı tur",
+            "tur": ("yardımcı/geçici iş akışı (paylaşım yapmaz)" if not ana_is
+                    else "deneme turu (hiçbir şey paylaşmaz)" if deneme else "canlı tur"),
             "dusen_adim": dusen, "link": r.get("html_url", ""),
         })
     return sonuc
@@ -298,7 +300,8 @@ def metin(d: dict) -> str:
             k += f", {d['hesap_engeli_24s']} hesap engeli"
         satir.append(k + (f"; {d['sonraki_kisit']}." if d["sonraki_kisit"] else "."))
     for h in d.get("hatalar", []):
-        satir.append(f"Hata {h['zaman']}: {h['tur']}, düşen adım: {h['dusen_adim'] or '?'} {h['link']}")
+        ek = f" ({h['is_akisi']})" if not h["tur"].startswith(("canlı", "deneme")) else ""
+        satir.append(f"Hata {h['zaman']}: {h['tur']}{ek}, düşen adım: {h['dusen_adim'] or '?'} {h['link']}")
     if "hatalar" in d and not d["hatalar"]:
         satir.append("Son 24 saatte hatalı Actions turu yok.")
     return "\n".join(satir)
