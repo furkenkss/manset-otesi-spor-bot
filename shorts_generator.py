@@ -268,79 +268,104 @@ _THEME_BG_QUERIES = {
 }
 
 
-def _fetch_stock_bg_photo(theme_name: str) -> Optional[Image.Image]:
-    """Fetches a vertical/crop-fitted sports photo from local assets/, Pixabay, or Pexels."""
-    if theme_name in _BG_PHOTO_CACHE:
-        return _BG_PHOTO_CACHE[theme_name]
+_CUSTOM_BG_URL: str = ""
+_CUSTOM_BG_QUERY: str = ""
+_CUSTOM_BG_REQUIRED: Tuple[str, ...] = ()
 
-    # 1. Local override in assets/
+
+def _download_hd_image(url: str, min_width: int = 800) -> Optional[Image.Image]:
+    if not url or requests is None:
+        return None
+    try:
+        r = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200 or not r.content:
+            return None
+        im = Image.open(io.BytesIO(r.content)).convert("RGB")
+        if im.width < min_width or im.height < 450:
+            return None
+        return im
+    except Exception:
+        return None
+
+
+def _fetch_match_og_image(query: str, required_terms: Sequence[str]) -> Optional[Image.Image]:
+    """Finds a real HD match photo (og:image) strictly matching the required team/topic terms."""
+    if not query or requests is None:
+        return None
+    try:
+        import urllib.parse
+        import xml.etree.ElementTree as ET
+
+        rss_url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=tr&gl=TR&ceid=TR:tr"
+        )
+        r = requests.get(rss_url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            return None
+        root = ET.fromstring(r.content)
+        req_norm = [_norm_key(t) for t in required_terms if t.strip()]
+        for item in root.findall(".//item")[:10]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            t_norm = _norm_key(title)
+            if req_norm and not all(term in t_norm for term in req_norm):
+                continue
+            if not link:
+                continue
+            try:
+                page = requests.get(link, timeout=8, headers={"User-Agent": "Mozilla/5.0"}, allow_redirects=True)
+                if page.status_code != 200:
+                    continue
+                m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', page.text, re.I)
+                if not m:
+                    m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', page.text, re.I)
+                if not m:
+                    continue
+                img_url = m.group(1).strip()
+                if any(bad in img_url.lower() for bad in ("logo", "googleusercontent", "gstatic", "avatar")):
+                    continue
+                im = _download_hd_image(img_url, min_width=900)
+                if im is not None:
+                    print(f"İlgili maç görseli bulundu ({im.width}x{im.height}): {title[:60]}")
+                    return im
+            except Exception:
+                continue
+    except Exception as exc:
+        print(f"Maç görseli araması atlandı: {str(exc)[:80]}")
+    return None
+
+
+def _fetch_stock_bg_photo(theme_name: str) -> Optional[Image.Image]:
+    """Priority: 1) --bg-url  2) assets/bg_<theme>.*  3) matching HD news og:image  4) studio graphic."""
+    cache_key = f"{theme_name}|{_CUSTOM_BG_URL}|{_CUSTOM_BG_QUERY}"
+    if cache_key in _BG_PHOTO_CACHE:
+        return _BG_PHOTO_CACHE[cache_key]
+
+    if _CUSTOM_BG_URL:
+        im = _download_hd_image(_CUSTOM_BG_URL, min_width=640)
+        if im is not None:
+            _BG_PHOTO_CACHE[cache_key] = im
+            return im
+
     for ext in ("jpg", "jpeg", "png", "webp"):
         local = os.path.join("assets", f"bg_{theme_name}.{ext}")
         if os.path.isfile(local):
             try:
                 im = Image.open(local).convert("RGB")
-                _BG_PHOTO_CACHE[theme_name] = im
+                _BG_PHOTO_CACHE[cache_key] = im
                 return im
             except Exception:
                 pass
 
-    query = _THEME_BG_QUERIES.get(theme_name, "football stadium night")
+    if _CUSTOM_BG_QUERY:
+        im = _fetch_match_og_image(_CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED)
+        if im is not None:
+            _BG_PHOTO_CACHE[cache_key] = im
+            return im
 
-    # 2. Pexels (optional secret)
-    pexels_key = os.environ.get("PEXELS_API_KEY", "").strip()
-    if pexels_key and requests is not None:
-        try:
-            r = requests.get(
-                "https://api.pexels.com/v1/search",
-                params={"query": query, "orientation": "portrait", "per_page": 6},
-                headers={"Authorization": pexels_key},
-                timeout=10,
-            )
-            if r.status_code == 200:
-                photos = r.json().get("photos") or []
-                if photos:
-                    pick = random.choice(photos)
-                    img_url = pick.get("src", {}).get("large2x") or pick.get("src", {}).get("large")
-                    if img_url:
-                        ir = requests.get(img_url, timeout=10)
-                        if ir.status_code == 200 and ir.content:
-                            im = Image.open(io.BytesIO(ir.content)).convert("RGB")
-                            _BG_PHOTO_CACHE[theme_name] = im
-                            return im
-        except Exception as exc:
-            print(f"Pexels arka plan atlandı: {str(exc)[:80]}")
-
-    # 3. Pixabay (optional secret)
-    pixabay_key = os.environ.get("PIXABAY_API_KEY", "").strip()
-    if pixabay_key and requests is not None:
-        try:
-            r = requests.get(
-                "https://pixabay.com/api/",
-                params={
-                    "key": pixabay_key,
-                    "q": query,
-                    "image_type": "photo",
-                    "orientation": "vertical",
-                    "safesearch": "true",
-                    "per_page": 6,
-                },
-                timeout=10,
-            )
-            if r.status_code == 200:
-                hits = r.json().get("hits") or []
-                if hits:
-                    pick = random.choice(hits)
-                    img_url = pick.get("largeImageURL") or pick.get("webformatURL")
-                    if img_url:
-                        ir = requests.get(img_url, timeout=10)
-                        if ir.status_code == 200 and ir.content:
-                            im = Image.open(io.BytesIO(ir.content)).convert("RGB")
-                            _BG_PHOTO_CACHE[theme_name] = im
-                            return im
-        except Exception as exc:
-            print(f"Pixabay arka plan atlandı: {str(exc)[:80]}")
-
-    _BG_PHOTO_CACHE[theme_name] = None
+    _BG_PHOTO_CACHE[cache_key] = None
     return None
 
 
@@ -552,8 +577,20 @@ async def _edge_tts_async(text: str, out_mp3: str, voice: str) -> bool:
     return os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0
 
 
+def _phonetic_tr_sports(text: str) -> str:
+    rep = {
+        "S Sport Plus": "Es Sport Plus",
+        "S Sport": "Es Sport",
+        "EuroLeague": "Euro Lig",
+    }
+    for k, v in rep.items():
+        text = text.replace(k, v)
+    return text
+
+
 def _synthesize_tts(text: str, out_base_no_ext: str) -> Optional[str]:
     """Tries natural Gemini TTS first, falls back to natural-paced edge-tts."""
+    text = _phonetic_tr_sports(text)
     wav_path = out_base_no_ext + ".wav"
     if _synthesize_gemini_tts(text, wav_path):
         return wav_path
@@ -990,7 +1027,20 @@ def main() -> None:
     parser.add_argument("--mode", choices=["quiz", "derby", "record"], default="quiz")
     parser.add_argument("--send", action="store_true", help="Üretilen videoyu shorts_telegram ile Telegram'a gönder")
     parser.add_argument("--out", default="shorts_out.mp4")
+    parser.add_argument("--bg-url", default="", help="Özel Full HD arka plan görsel URL'si")
     args = parser.parse_args()
+
+    global _CUSTOM_BG_URL, _CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED
+    _CUSTOM_BG_URL = (args.bg_url or "").strip()
+    if args.mode == "derby":
+        _CUSTOM_BG_QUERY = "Fenerbahçe Beşiktaş basketbol maçı"
+        _CUSTOM_BG_REQUIRED = ("fenerbahce", "besiktas")
+    elif args.mode == "record":
+        _CUSTOM_BG_QUERY = "Beşiktaş Vlahovic gol"
+        _CUSTOM_BG_REQUIRED = ("besiktas",)
+    else:
+        _CUSTOM_BG_QUERY = ""
+        _CUSTOM_BG_REQUIRED = ()
 
     if args.mode == "quiz":
         q = _generate_verified_quiz_with_gemini() or random.choice(FALLBACK_QUIZZES)
