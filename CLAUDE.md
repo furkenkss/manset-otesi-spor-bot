@@ -63,7 +63,7 @@ Opsiyonel repo değişkenleri (Settings > Secrets and variables > Actions > Vari
 - `GRAPH_API_VERSION`: varsayılan `v25.0` (v21.0 21 Ocak 2027'de kapanıyor)
 - `MEDIA_BLOCKLIST_SOURCES`: virgüllü kaynak adları; bu yayıncıların fotoğraf/videosu kullanılmaz (itiraz gelirse)
 - `SHOW_SOURCE_CREDIT`: `1` ise kart/açıklamalarda `Kaynak:` satırı geri gelir (varsayılan kapalı, kullanıcı isteği)
-- `ALLOW_PUBLISHER_VIDEO`: `1` ise haber sayfasındaki yayıncı .mp4'ü Reels'te kullanılır (varsayılan kapalı: TRT vb. videolar telifli)
+- `ALLOW_PUBLISHER_VIDEO`: spor botunda varsayılan AÇIK (kullanıcı kararı 21.12.2026): kişi/kulüp haberinde (`names_specific_subject`) Reels önce haber sayfasındaki yayıncı .mp4'ünü (ses atılır, kendi müziğimiz) kullanır; beIN/Digiturk/DAZN görüntüsü hiç kullanılmaz (`PUBLISHER_VIDEO_BLOCK`). Video yoksa 2-5 güncel haber fotoğrafından hızlı kurgu (`build_photo_montage_reel`), o da yoksa tek fotoğraf; bu haberlerde stok video/Unsplash yok. `0` kapatır
 Secret değerlerini sohbete/loga yazma.
 
 ## Çalışma kuralları (Claude için)
