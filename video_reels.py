@@ -947,32 +947,88 @@ def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, categor
     return out_png
 
 
-def _motion_zoompan(motion: str, frames: int, size: str) -> str:
-    """zoompan ifadesi: zoom_in / zoom_out / pan_left / pan_right (bilinmeyen: zoom_in)."""
+_YUNET_MODEL = Path(__file__).resolve().parent / "assets" / "face_detection_yunet_2023mar.onnx"  # OpenCV Zoo, MIT
+
+
+def find_focus(img_path: Path, default: tuple = (0.5, 0.3)) -> tuple:
+    """Yakınlaştırma odağı (0-1 oranı). Sıra: en büyük yüzün merkezi (OpenCV YuNet; küçük ve yan dönük yüzde
+    Haar'dan çok daha iyi) → en büyük insan gövdesinin baş hizası (HOG; kutunun üst %12'si) → `default`
+    (üst-orta). Eski davranış kare ortasına yakınlaşıyordu: dikey zeminde bu, oyuncunun bacakları demekti."""
+    try:
+        import cv2
+        img = cv2.imread(str(img_path))
+        if img is None:
+            return default
+        h, w = img.shape[:2]
+        if _YUNET_MODEL.exists() and hasattr(cv2, "FaceDetectorYN"):
+            scale = min(1.0, 1280 / max(w, h))
+            small = cv2.resize(img, (int(w * scale), int(h * scale))) if scale < 1.0 else img
+            det = cv2.FaceDetectorYN.create(str(_YUNET_MODEL), "", (small.shape[1], small.shape[0]), 0.75, 0.3, 50)
+            _, faces = det.detect(small)
+            if faces is not None and len(faces):
+                # Büyük, kendinden emin ve kenara yapışık olmayan yüz (tribündeki küçük yüzler elensin)
+                def _score(f):
+                    cx = (f[0] + f[2] / 2) / small.shape[1]
+                    return f[2] * f[3] * float(f[14]) * (0.6 if cx < 0.08 or cx > 0.92 else 1.0)
+                x, y, fw, fh = max(faces, key=_score)[:4]
+                return (round(float(x + fw / 2) / small.shape[1], 3), round(float(y + fh / 2) / small.shape[0], 3))
+        hog = cv2.HOGDescriptor()
+        hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+        scale = min(1.0, 800 / max(w, h))
+        small = cv2.resize(img, (int(w * scale), int(h * scale))) if scale < 1.0 else img
+        rects, weights = hog.detectMultiScale(small, winStride=(8, 8), padding=(8, 8), scale=1.05)
+        if len(rects):
+            best = max(zip(rects, weights), key=lambda rw: rw[0][2] * rw[0][3] * float(rw[1]))[0]
+            x, y, bw, bh = [int(v) for v in best]
+            return (round((x + bw / 2) / small.shape[1], 3), round((y + bh * 0.12) / small.shape[0], 3))
+        return default
+    except Exception:
+        return default
+
+
+def _motion_zoompan(motion: str, frames: int, size: str, focus: tuple = (0.5, 0.5)) -> str:
+    """zoompan ifadesi: zoom_in / zoom_out / pan_left / pan_right (bilinmeyen: zoom_in).
+    `focus` (0-1): yakınlaştırmanın merkezi (yüz); kenarlardan taşmayacak şekilde sınırlanır."""
+    fx, fy = focus
+    xf = f"max(0,min(iw-iw/zoom,{fx:.3f}*iw-iw/zoom/2))"
+    yf = f"max(0,min(ih-ih/zoom,{fy:.3f}*ih-ih/zoom/2))"
     if motion == "zoom_out":
-        z = "z='if(lte(on,1),1.12,max(zoom-0.0009,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+        z = f"z='if(lte(on,1),1.18,max(zoom-0.0012,1.0))':x='{xf}':y='{yf}'"
     elif motion == "pan_left":
-        z = f"z='1.10':x='max(0,(iw-iw/zoom)*(1-on/{frames}))':y='ih/2-(ih/zoom/2)'"
+        z = f"z='1.12':x='max(0,(iw-iw/zoom)*(1-on/{frames}))':y='{yf}'"
     elif motion == "pan_right":
-        z = f"z='1.10':x='min(iw-iw/zoom,(iw-iw/zoom)*(on/{frames}))':y='ih/2-(ih/zoom/2)'"
+        z = f"z='1.12':x='min(iw-iw/zoom,(iw-iw/zoom)*(on/{frames}))':y='{yf}'"
     else:
-        z = "z='min(zoom+0.0009,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+        z = f"z='min(zoom+0.0012,1.18)':x='{xf}':y='{yf}'"
     return f"zoompan={z}:d={frames}:s={size}:fps={FPS}"
 
 
-def photo_to_clip(img: Path, out_mp4: Path, duration: float, motion: str = "zoom_in", framed: bool = False) -> Path | None:
+def photo_to_clip(img: Path, out_mp4: Path, duration: float, motion: str = "zoom_in", framed: bool = False,
+                  focus: tuple | None = None) -> Path | None:
     """Haber fotoğrafından dikey kısa klip: arkada fotoğrafın bulanık hâli, önde tam genişlikte fotoğraf
     (yatay haber fotoğrafı dikeye büyütülüp bulanıklaşmasın). motion: zoom_in / zoom_out / pan_left / pan_right.
     framed=True: img zaten 1080x1920 hazır kare (ör. bot'un çerçeveli Reels zemini); yalnız hareket uygulanır."""
     frames = max(1, int(duration * FPS))
     if framed:
+        # Çerçeveli zeminde fotoğraf üst yarıda: yüz yoksa odak fotoğraf bölgesinin üst-ortası (bacaklar değil)
+        focus = focus or find_focus(img, default=(0.5, 0.22))
         fc = (f"[0:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},setsar=1,"
-              f"{_motion_zoompan(motion, frames, f'{W}x{H}')},setsar=1,format=yuv420p[v]")
+              f"{_motion_zoompan(motion, frames, f'{W}x{H}', focus)},setsar=1,format=yuv420p[v]")
     else:
+        if focus is None:
+            sfx, sfy = find_focus(img, default=(0.5, 0.3))
+            try:
+                from PIL import Image as _Im
+                with _Im.open(img) as _p:
+                    pw, ph_ = _p.size
+                fh_ = W * ph_ / max(pw, 1)
+                focus = (sfx, min(1.0, ((H - fh_) * 0.32 + sfy * fh_) / H))
+            except Exception:
+                focus = (0.5, 0.4)
         fc = (f"[0:v]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
               f"scale={W}:{H},eq=brightness=-0.18[bg];"
               f"[0:v]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)*0.32,setsar=1,"
-              f"{_motion_zoompan(motion, frames, f'{W}x{H}')},"
+              f"{_motion_zoompan(motion, frames, f'{W}x{H}', focus)},"
               f"format=yuv420p[v]")
     try:
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(img), "-filter_complex", fc,

@@ -100,7 +100,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
-          pip install -q requests feedparser pillow numpy
+          pip install -q requests feedparser pillow numpy opencv-python-headless
 
       - name: Determine mode
         id: meta
@@ -158,6 +158,9 @@ jobs:
           # Telifsiz video Reels (opsiyonel, ücretsiz anahtarlar): Pexels stok video, Freesound CC0 müzik
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          # Opsiyonel: Cloudflare Workers AI (FLUX) çizim görselleri, ücretsiz katman
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           FORCE_MODE: ${{ steps.meta.outputs.mode }}
           SKIP_JITTER: ${{ steps.meta.outputs.skip_jitter }}
           RUN_SLOT: ${{ steps.meta.outputs.slot }}
