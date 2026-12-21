@@ -17,6 +17,8 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 
+import caption_label
+
 TR_TZ = timezone(timedelta(hours=3))
 HANDLE = "@mansetotesispor"
 # Yayın günü sınırı: gece yarısından sonraki turlar önceki güne ait sayılır
@@ -139,11 +141,12 @@ def _first_line(caption: str) -> str:
 
 
 def caption_category(caption: str) -> str:
-    """Caption'dan kategori: baştaki [ETİKET] varsa o, yoksa ilk anlamlı hashtag."""
+    """Caption'dan kategori: baştaki eski [ETİKET] ya da sondaki hashtag satırının ilk etiketi; yoksa ilk anlamlı hashtag."""
     cap = (caption or "").strip()
-    m = re.match(r"\[([^\]\n]{2,40})\]", cap)
-    if m:
-        return m.group(1).strip().upper()
+    # Eski '[GÜNDEM]' ve yeni sondaki '#gündem' aynı anahtara düşer (caption_label)
+    key = caption_label.caption_category_key(cap)
+    if key:
+        return key
     for tag in re.findall(r"#[\wçğıöşüÇĞİÖŞÜ]+", cap):
         if tag.lower() not in GENERIC_TAGS:
             return tag.lower()

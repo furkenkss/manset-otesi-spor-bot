@@ -64,6 +64,7 @@ from media_host import publish_media
 from category_desks import desk_review
 import spor_metin
 import account_guard
+import caption_label
 import sports_history
 import match_preview
 import ai_illustration
@@ -733,6 +734,8 @@ def sanitize_and_validate_caption(caption: str) -> str:
     lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
     cleaned = "\n".join(lines)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    # İlk satırdaki [ETİKET] sona hashtag olarak taşınır: ilk satır haberin kendisi olsun (kullanıcı isteği 21.12.2026)
+    cleaned = caption_label.move_label_to_hashtag(cleaned)
     if len(cleaned) > 2100:
         cleaned = cleaned[:2100].rsplit("\n", 1)[0].strip()
     # Sayfa imzası yoksa hashtag satırının önüne ekle (editör denetimi imzasız açıklamayı uyarıyordu)
