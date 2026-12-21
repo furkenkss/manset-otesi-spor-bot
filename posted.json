@@ -194,6 +194,12 @@
       "posts": 1,
       "stories": 6,
       "breaking": 0
+    },
+    "2026-12-21": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-20T16:25:21.799089+03:00",
@@ -240,7 +246,8 @@
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
     "2026-12-19|tur.1|Galatasaray|Alanyaspor",
     "2026-12-20|tur.1|Genclerbirli|Çorum FK",
-    "2026-12-20|tur.1|Beşiktaş|Çaykur Rizespor"
+    "2026-12-20|tur.1|Beşiktaş|Çaykur Rizespor",
+    "2026-12-20|tur.1|Samsunspor|Gaziantep FK"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -260,7 +267,7 @@
     "breaking-23": 1797722052.9098127,
     "2049": 1797723375.3185725,
     "2107": 1797724235.7164292,
-    "breaking-04": 1797740647.2840967,
+    "breaking-04": 1797827036.9861126,
     "0504": 1797743089.7746944,
     "breaking-05": 1797744354.7798088,
     "0537": 1797745077.988165,
@@ -274,7 +281,7 @@
     "1603": 1797782758.9372268,
     "1912": 1797793975.7260764
   },
-  "daily_report_sent": "2026-12-19",
+  "daily_report_sent": "2026-12-20",
   "account_guard": {
     "log": [
       [
@@ -300,6 +307,10 @@
       [
         1797794079.0,
         "feed"
+      ],
+      [
+        1797827057.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -315,7 +326,7 @@
     "last_limit_hit": 1797794078.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797817639.6,
+      "ts": 1797827037.0,
       "usage": 5,
       "total": 100
     }
@@ -469,6 +480,17 @@
       "a": "Çaykur Rizespor",
       "hs": 3,
       "as": 0
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Samsunspor 1-1 Gaziantep",
+      "s": "",
+      "c": "SÜPER LİG",
+      "k": "score",
+      "h": "Samsunspor",
+      "a": "Gaziantep",
+      "hs": 1,
+      "as": 1
     }
   ],
   "meta_api_calls": {
@@ -478,8 +500,8 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 0,
-      "other": 7
+      "publish": 3,
+      "other": 9
     }
   },
   "video_specials": {
