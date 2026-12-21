@@ -62,15 +62,10 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/21/trabzonspordan-filistine-destek-mesaji-1-ocakta-filistin-icin-galatadayiz",
     "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654",
     "https://www.aspor.com.tr/kocaelispor/2026/12/21/tayfur-bingolden-trabzonspor-galibiyeti-sonrasi-aciklama-salahin-oynayacagini-son-dakika-ogrendik",
-    "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama"
+    "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama",
+    "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Hürriyet Spor",
-      "title": "Manchester City 2-1 Hull City (Premier Lig)",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -211,6 +206,15 @@
       "link": "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama",
       "img": "https://iaaspr.tmgrup.com.tr/44845a/0/0/0/0/1500/1028?u=https://iaspr.tmgrup.com.tr/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama-1797878083171.jpeg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "AjansSpor",
+      "title": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
+      "sum": "Futbol Haberleri Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Trabzonspor Kocaelispor Süper Lig Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Editör: Orhan Gülek Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardın",
+      "link": "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/fc9cfd33-39c9-4ed0-94e3-fc84d53b244e.jpeg",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -242,8 +246,8 @@
   },
   "last_post_iso": "2026-12-21T22:12:54.348098+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "AjansSpor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -379,6 +383,19 @@
         "sheva"
       ],
       "title": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama!"
+    },
+    {
+      "ts": 1797883118.7845373,
+      "kw": [
+        "berkan",
+        "itirafı",
+        "kutlu",
+        "maçı",
+        "sonrası",
+        "trabzonspor",
+        "transfer"
+      ],
+      "title": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı"
     }
   ],
   "posted_scores": [
@@ -434,7 +451,8 @@
     "0842": 1797876759.316715,
     "1827": 1797877680.8013022,
     "0912": 1797879165.5523205,
-    "1942": 1797882183.9903686
+    "1942": 1797882183.9903686,
+    "1039": 1797883042.1663609
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -845,6 +863,12 @@
       "t": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama",
       "s": "Beşiktaş Kulübü, Hapoel Beer-Sheva maçı ile ilgili UEFA nezdinde yürütülen soruşturmayla ilgili açıklama yayınladı. Yapılan açıklamada, \"26 Kasım 2026 tarihinde Batum'da oynanan Beşiktaş –Hapoel Beer-Sheva karşılaşması sırasında tribünlerde",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
+      "s": "Futbol Haberleri Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Trabzonspor Kocaelispor Süper Lig Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Editör: Orhan Gülek Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardın",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
