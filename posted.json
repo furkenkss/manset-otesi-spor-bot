@@ -59,15 +59,10 @@
     "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503",
     "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari",
     "https://www.cnnturk.com/spor/futbol/trabzonsporun-muhtemel-rakipleri-uefa-konferans-liginde-trabzonsporun-muhtemel-rakipleri-kimler-temsilcimiz-son-16da-3508845",
-    "https://www.aspor.com.tr/trabzonspor/2026/12/21/trabzonspordan-filistine-destek-mesaji-1-ocakta-filistin-icin-galatadayiz"
+    "https://www.aspor.com.tr/trabzonspor/2026/12/21/trabzonspordan-filistine-destek-mesaji-1-ocakta-filistin-icin-galatadayiz",
+    "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "AjansSpor",
-      "title": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -202,6 +197,14 @@
       "link": "https://www.aspor.com.tr/trabzonspor/2026/12/21/trabzonspordan-filistine-destek-mesaji-1-ocakta-filistin-icin-galatadayiz",
       "img": "https://iaaspr.tmgrup.com.tr/c0e8b4/1200/1200/142/0/675/533?u=https://iaspr.tmgrup.com.tr/2026/12/21/1797874805482.jpeg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "VOLEYBOL",
+      "source": "Anadolu Ajansı",
+      "title": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak",
+      "sum": "Brezilya'nın Sao Paulo kentinde düzenlenen FIVB Kadınlar Kulüpler Dünya Şampiyonası'nda sarı-siyahlı takımla şampiyonluk yaşayan Aylin, VakıfBank Spor Sarayı'nda AA muhabirinin sorularını yanıtladı. 2026 yılının kendisi için ayrı bir yere s",
+      "link": "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -224,17 +227,17 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 6,
+      "reels": 7,
       "posts": 4,
       "stories": 6,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T21:12:37.872365+03:00",
+  "last_post_iso": "2026-12-21T22:12:54.348098+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "VOLEYBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -342,6 +345,22 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor'dan Filistin'e destek mesajı! \"1 Ocak'ta Filistin için Galata'dayız\""
+    },
+    {
+      "ts": 1797880746.8927846,
+      "kw": [
+        "aylin",
+        "genç",
+        "hayali",
+        "ilham",
+        "olmak",
+        "pasör",
+        "uysalcan",
+        "vakıfbank",
+        "voleybolculara",
+        "çaprazı"
+      ],
+      "title": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak"
     }
   ],
   "posted_scores": [
@@ -383,7 +402,7 @@
     "1427": 1797776873.8190742,
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
-    "1912": 1797793975.7260764,
+    "1912": 1797880375.213046,
     "0542": 1797831767.5913465,
     "0612": 1797833567.35042,
     "1242": 1797856999.1569822,
@@ -488,31 +507,34 @@
       [
         1797879523.7,
         "story"
+      ],
+      [
+        1797880746.9,
+        "feed"
       ]
     ],
     "blocks": [],
     "cooldown_until": 1797855404.7,
     "cooldown_reason": "carousel_publish (hesap yayın kısıtı)",
     "app_blocks": [
-      1797794079.0,
       1797833804.7
     ],
     "policy_v2": true,
     "last_limit_hit": 1797874147.6,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797876759.3,
-      "usage": 9,
+      "ts": 1797880375.2,
+      "usage": 13,
       "total": 100
     },
-    "last_tagset": "75d95213c0",
+    "last_tagset": "ce925215cc",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -554,6 +576,10 @@
       [
         1797879400.3,
         "c500624b6181a27f"
+      ],
+      [
+        1797880746.9,
+        "1c53c9785726a1b7"
       ]
     ],
     "cooldown_warmup": true,
@@ -571,7 +597,7 @@
     ],
     "feed_pause_until": 1797895747.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -784,6 +810,12 @@
       "a": "Kocaelispor",
       "hs": 0,
       "as": 1
+    },
+    {
+      "d": "2026-12-21",
+      "t": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak",
+      "s": "Brezilya'nın Sao Paulo kentinde düzenlenen FIVB Kadınlar Kulüpler Dünya Şampiyonası'nda sarı-siyahlı takımla şampiyonluk yaşayan Aylin, VakıfBank Spor Sarayı'nda AA muhabirinin sorularını yanıtladı. 2026 yılının kendisi için ayrı bir yere s",
+      "c": "VOLEYBOL"
     }
   ],
   "meta_api_calls": {
@@ -793,8 +825,8 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 70,
-      "other": 31,
+      "publish": 74,
+      "other": 32,
       "limit": 3
     }
   },
@@ -1023,12 +1055,12 @@
     "last_category": "BASKETBOL"
   },
   "ai_illustrations": {
-    "2026-12-21": 9
+    "2026-12-21": 12
   },
   "cizim_denetcisi": {
     "2026-12-21": {
       "onay": 1,
-      "red": 8
+      "red": 11
     }
   },
   "video_matches_done": [
