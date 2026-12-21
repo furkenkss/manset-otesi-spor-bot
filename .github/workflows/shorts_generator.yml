@@ -1,0 +1,47 @@
+name: YouTube Shorts Üretici
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Video türü"
+        required: true
+        type: choice
+        default: "quiz"
+        options:
+          - quiz
+          - derby
+          - record
+  # İstersen her gün 17:00 TSİ'de otomatik quiz için aşağıdaki 2 satırın başındaki # işaretini kaldır:
+  # schedule:
+  #   - cron: "0 14 * * *"
+
+jobs:
+  make_short:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gerekli paketleri kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow requests edge-tts
+
+      - name: Shorts videosunu üret ve Telegram'a gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SHORTS_TELEGRAM: "1"
+          SHORTS_STRICT: "1"
+        run: |
+          MODE="${{ inputs.mode || 'quiz' }}"
+          python3 shorts_generator.py --mode "$MODE" --send --out "shorts_${MODE}.mp4"
