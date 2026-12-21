@@ -416,6 +416,8 @@ BOARD_MEMBERS = {
     "KEREM": {"name": "Kerem", "title": "İçerik ve Teyit Şefi"},
     "ECE": {"name": "Ece", "title": "Dil ve Açıklama Editörü"},
     "KAAN": {"name": "Kaan", "title": "Yayın Kurulu Başkanı"},
+    # Yapay zekâ çizimlerini yayından önce denetler (cizim_denetcisi.py); onaylamadığı çizim paylaşılmaz
+    "DEFNE": {"name": "Defne", "title": "Çizim Denetçisi"},
 }
 
 # --- Ece (Dil & Açıklama Editörü) ---

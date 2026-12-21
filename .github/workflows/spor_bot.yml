@@ -57,6 +57,7 @@ on:
           - story
           - breaking
           - original
+          - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
       slot:
         description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
         required: false
