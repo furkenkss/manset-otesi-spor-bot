@@ -82,8 +82,8 @@ def cf_generate(prompt: str, out_path, seed: int | None = None, steps: int = 6) 
     tok = os.environ.get("CF_API_TOKEN", "").strip()
     if not acc or not tok:
         return False
-    body = {"prompt": prompt, "steps": max(1, min(int(steps), 8)),
-            "seed": int(seed) if seed is not None else random.randint(1, 2 ** 31 - 1)}
+    # Not: flux-1-schnell REST şeması "seed" kabul etmiyor (400 "Additional properties '/seed' not allowed")
+    body = {"prompt": prompt, "steps": max(1, min(int(steps), 8))}
     headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
     for attempt in range(2):
         try:
@@ -96,7 +96,7 @@ def cf_generate(prompt: str, out_path, seed: int | None = None, steps: int = 6) 
                     continue
                 return False
             if code != 200:
-                print(f"Workers AI yanıt vermedi ({code}).")
+                print(f"Workers AI yanıt vermedi ({code}): {_redact(str(getattr(r, 'text', ''))[:300])}")
                 return False
             raw = _decode_image(r.json())
             im = _image_ok(raw) if raw else None
