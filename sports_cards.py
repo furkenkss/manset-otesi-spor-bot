@@ -391,7 +391,8 @@ def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int
 def build_league_results_cards(league: str, matches: list[dict], date_str: str, out_prefix: str,
                                accent: tuple = SUPERLIG_RED, src_note: str = "") -> list[Path]:
     """Bir ligin biten maçları: skor satırı + altında gol atanlar ve dakikalar. Gerekirse birden çok slayta bölünür.
-    matches: [{home, away, home_score, away_score, goals: [{minute, player, side, tag}]}]
+    matches: [{home, away, home_score, away_score, goals: [{minute, player, side, tag}], note?}]
+    note (isteğe bağlı): skorun altında küçük satır, ör. penaltı sonucu "Penaltılar: 4-3".
     Tüm içerik 1080x1350 güvenli alanda (üst başlık ile alt imza arası) kalır. Dönen: üretilen dosya yolları."""
     probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     f_sc = _font(22)
@@ -401,7 +402,7 @@ def build_league_results_cards(league: str, matches: list[dict], date_str: str, 
         hl = _wrap_px(probe, _merge_scorers(m.get("goals"), "home"), f_sc, col_w, 3)
         al = _wrap_px(probe, _merge_scorers(m.get("goals"), "away"), f_sc, col_w, 3)
         n = max(len(hl), len(al))
-        h = 84 + (n * 29 + 12 if n else 0) + 12
+        h = 84 + (n * 29 + 12 if n else 0) + 12 + (30 if m.get("note") else 0)
         blocks.append((m, hl, al, h))
     y_start, y_end = 286 + 12, H - 130
     cap = y_end - y_start
@@ -447,10 +448,14 @@ def build_league_results_cards(league: str, matches: list[dict], date_str: str, 
             d.text((W // 2 - 26, cy), str(hs), font=sf, fill=WHITE if hs >= as_ else MUTED, anchor="rm")
             d.text((W // 2, cy - 2), "-", font=_font(38, True), fill=DIM, anchor="mm")
             d.text((W // 2 + 26, cy), str(as_), font=sf, fill=WHITE if as_ >= hs else MUTED, anchor="lm")
+            note_h = 0
+            if m.get("note"):
+                d.text((W // 2, cy + 32), str(m["note"]), font=f_sc, fill=MUTED, anchor="mt")
+                note_h = 30
             for j, line in enumerate(hl):
-                d.text((90, y + 84 + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="la")
+                d.text((90, y + 84 + note_h + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="la")
             for j, line in enumerate(al):
-                d.text((W - 90, y + 84 + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="ra")
+                d.text((W - 90, y + 84 + note_h + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="ra")
             y += h
         _footer(d, accent, src_note)
         p = Path(f"{out_prefix}_{pi}.jpg")
