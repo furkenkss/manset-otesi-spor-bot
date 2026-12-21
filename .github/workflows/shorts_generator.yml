@@ -42,6 +42,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SHORTS_TELEGRAM: "1"
           SHORTS_STRICT: "1"
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           MODE="${{ inputs.mode || 'quiz' }}"
           python3 shorts_generator.py --mode "$MODE" --send --out "shorts_${MODE}.mp4"
