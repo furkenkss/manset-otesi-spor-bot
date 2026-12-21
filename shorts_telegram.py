@@ -5,7 +5,6 @@ import requests
 MAX_BYTES = 48 * 1024 * 1024  # Telegram Bot API 50 MB limiti için güvenli pay
 TITLE_MAX = 100
 
-# Düşük izlenmeli fixture / standings çıkarıldı.
 ELIGIBLE_KINDS = {
     "match_end",
     "match_flow",
@@ -15,10 +14,8 @@ ELIGIBLE_KINDS = {
     "quiz",
 }
 
-# Her zaman yüksek potansiyelli kabul edilen Shorts-native türler
 ALWAYS_WORTHY_KINDS = {"derby", "record", "comparison", "quiz"}
 
-# Maç sonu / maç akışı için kanca (hook) anahtar kelimeleri
 HOOK_RE = re.compile(
     r"(derbi|rekor|ilk kez|tarih[iî]|sürpriz|mucize|son dakika|90\+|uzatma|"
     r"kırmızı kart|penaltı|fark|hezi[m]?et|geri dönüş|şok|yıllar sonra|sezon sonra|"
@@ -40,18 +37,15 @@ def is_shorts_worthy(title: str, kind: str) -> bool:
     k = (kind or "").strip().lower()
     if k not in ELIGIBLE_KINDS:
         return False
-
     if os.environ.get("SHORTS_STRICT", "1").strip() == "0":
         return True
-
     if k in ALWAYS_WORTHY_KINDS:
         return True
-
     return bool(HOOK_RE.search(title or ""))
 
 
-def send_reel_for_shorts(video_path: str, title: str, kind: str) -> bool:
-    """Uygun ve ilgi çekici Reels'i önerilen YouTube başlığıyla Telegram'a yollar."""
+def send_reel_for_shorts(video_path: str, title: str, kind: str, description: str = "") -> bool:
+    """Uygun ve ilgi çekici Reels'i hazır YouTube Shorts başlık + açıklamasıyla Telegram'a yollar."""
     if os.environ.get("SHORTS_TELEGRAM", "1").strip() == "0":
         return False
 
@@ -74,11 +68,10 @@ def send_reel_for_shorts(video_path: str, title: str, kind: str) -> bool:
         return False
 
     yt_title = _clean_title(title)
-    caption = (
-        f"🎬 YouTube Shorts Adayı ({kind})\n\n"
-        f"Başlık:\n{yt_title}\n\n"
-        "💡 İpucu: İlk 1,5 saniye kancalı ve sesli yükle."
-    )[:1024]
+    parts = [f"🎬 YouTube Shorts Hazır ({kind})", f"Başlık:\n{yt_title}"]
+    if (description or "").strip():
+        parts.append(f"Açıklama:\n{description.strip()}")
+    caption = "\n\n".join(parts)[:1024]
 
     url = f"https://api.telegram.org/bot{token}/sendVideo"
     try:
