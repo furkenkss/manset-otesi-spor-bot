@@ -3305,6 +3305,10 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
             # Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez). Aynı maçın ayrı "maç akışı" videosu çıkmaz.
             post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data)
             if post_ok is None:
+                if _feed_paused():
+                    # Akış duraklatması: kart Post'u çıkmaz; sonuç 'paylaşıldı' sayılmaz, duraklama sonrası penceresinde denenir
+                    print(f"Akış duraklatıldı: maç sonucu kartı bekletiliyor ({headline}).")
+                    continue
                 post_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
             if post_ok:
                 # Story adımı Instagram hatasıyla çıkış yapsa bile maç tekrar paylaşılmasın: hemen kaydet
@@ -4188,10 +4192,14 @@ def _publish_despite_error(step: str, block_kind: str, status: str) -> dict | No
     _PUBLISHED_IDS.add(mid)
     try:
         account_guard.record_publish("story" if step.startswith("story") else "feed")
-        _cool_h = account_guard.record_block(block_kind or "app", step)
+        if block_kind == "app_block" and step in account_guard.FEED_PAUSE_STEPS:
+            # code 4 + 2207051 yalnız akış yayınında ve gönderi doğrulandı: hesabı değil yalnız akışı duraklat (Story/Reels sürer)
+            _cool_txt = account_guard.feed_pause_notice(account_guard.record_feed_pause(step))
+        else:
+            _cool_txt = f"Hesap koruma: {account_guard.record_block(block_kind or 'app', step):g} saat paylaşım yapılmayacak."
         send_ops_notification(
             "Instagram hata verdi ama gönderi yayınlandı",
-            f"Adım: {step} | Gönderi yayında doğrulandı, tekrar paylaşılmayacak. Hesap koruma: {_cool_h:g} saat paylaşım yapılmayacak.",
+            f"Adım: {step} | Gönderi yayında doğrulandı, tekrar paylaşılmayacak. {_cool_txt}",
             level="warn",
         )
     except Exception:
@@ -4605,7 +4613,15 @@ def editor_audit_published_post(media_id: str, expected_type: str, caption: str 
         write_step_summary("EDİTÖR YAYIN DENETİMİ ✅", f"{expected_type} TEMİZ", permalink or media_id)
 
 
+def _feed_paused() -> bool:
+    """Akış gönderisi duraklatması (doğrulanmış 2207051 sonrası): Post/Carousel yayınlanmaz, Story/Reels sürer."""
+    return (not DRY_RUN) and account_guard.feed_paused()
+
+
 def publish_feed_post(image_url: str, caption: str):
+    if _feed_paused():
+        print("Akış gönderileri duraklatıldı (2207051 sonrası); Post başlatılmıyor.")
+        return False
     # --- 7 AJANLI YÖNETİM KURULU (YAYIN ÖNCESİ: DENİZ, KEREM, ECE, KAAN) ---
     try:
         _title_hint = (caption or "").splitlines()[0][:120]
@@ -4671,6 +4687,9 @@ def publish_feed_post(image_url: str, caption: str):
 
 def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None):
     """Birden fazla görseli Instagram Carousel (çoklu fotoğraf) gönderisi olarak yayınlar."""
+    if _feed_paused():
+        print("Akış gönderileri duraklatıldı (2207051 sonrası); carousel başlatılmıyor.")
+        return ""
     # Yönetim Kurulu carousel'ı da denetler (ilk slayt + açıklama); reddederse yayın yapılmaz
     try:
         _cboard = run_management_board_review(
@@ -4924,6 +4943,8 @@ def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
         # Tempo ve gece kuralları elle çalıştırmaya uygulanmaz, ama Meta engeli sonrası soğuma uygulanır:
         # engel sürerken yapılan her yeni deneme engeli uzatıyor (20.12.2026'da 3 saatlik soğuma 12 saate çıktı).
         cool = "" if DRY_RUN else (account_guard.cooldown_message() or account_guard.warmup_gate_message())
+        if not cool and not DRY_RUN and mode in account_guard.FEED_PAUSE_MODES:
+            cool = account_guard.feed_pause_message()  # akış duraklatması: Story/Reels kipleri etkilenmez
         if cool:
             print(f"::warning::Hesap koruma (elle çalıştırma): tur atlanıyor. {cool}")
             write_step_summary("HESAP KORUMA - ATLANDI", cool)
@@ -5313,10 +5334,15 @@ def main():
     if mode in ("post", "story"):
         if try_special_post_or_story(mode, now_tr, data, date_str):
             return
+    _feed_skip = _feed_paused()
+    if _feed_skip and mode in ("breaking", "post", "story"):
+        # Akış duraklatması: maç günü Post kartı bu turda denenmez ('yapıldı' işaretlenmez, pencerede yeniden denenir);
+        # maç sonucu Reels'i sürer, Post'a düşecekse atlanır (try_instant_big_club_score_card). Story/Reels etkilenmez.
+        print(f"Akış duraklatıldı: {account_guard.feed_pause_message()}; maç günü Post kartı atlandı.")
     if mode in ("breaking", "post", "story"):
         if try_instant_big_club_score_card(now_tr, data, date_str):
             return
-        if try_big_club_matchday_card(now_tr, data, date_str):
+        if not _feed_skip and try_big_club_matchday_card(now_tr, data, date_str):
             return
     elif mode == "reel":
         # Akşam en sık Reels turları var: büyük kulüp maçı yeni bittiyse sonucu bekletme; diğer işler Reels'i bozmaz
