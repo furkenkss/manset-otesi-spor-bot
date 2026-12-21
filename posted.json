@@ -51,15 +51,10 @@
     "https://www.cnnturk.com/spor/futbol/okan-buruk-transfer-yapabilmemiz-icin-yer-acmamiz-gerekiyor-3509372",
     "https://www.aspor.com.tr/futbol/2026/12/19/barcelona-sahasinda-real-sociedadi-3-golle-gecti",
     "https://www.cnnturk.com/spor/futbol/ugur-ucar-galatasarayda-cok-kaliteli-oyuncular-var-3509369",
-    "https://www.aspor.com.tr/basketbol/2026/12/20/besiktas-reggie-perryyi-kadrosuna-katti"
+    "https://www.aspor.com.tr/basketbol/2026/12/20/besiktas-reggie-perryyi-kadrosuna-katti",
+    "https://www.sozcu.com.tr/arda-guler-yuzyilin-en-yuksek-rakamina-ulasti-ronaldo-nun-rekorunu-kirdi-p392345"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -174,6 +169,13 @@
       "title": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
       "sum": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
       "d": "2026-12-20"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Sözcü Spor",
+      "title": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
+      "sum": "La Liga'da 21 net gol fırsatına ulaşan Arda Güler, Cristiano Ronaldo'nun rekorunu kırarak Real Madrid'de 2000'li yılların en yüksek rakamına ulaştı. Real Madrid 'deki en etkileyici sezonunu geçiren Arda Güler, İspanya'da tarih yazmaya devam",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -196,16 +198,16 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-20T16:25:21.799089+03:00",
+  "last_post_iso": "2026-12-21T08:42:47.265648+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "RESMİ TRANSFER",
+  "last_source": "Sözcü Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -221,17 +223,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797745223.992301,
-      "kw": [
-        "galatasaray",
-        "kaliteli",
-        "oyuncular",
-        "uçar",
-        "uğur"
-      ],
-      "title": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var"
-    },
-    {
       "ts": 1797773373.7572474,
       "kw": [
         "beşiktaş",
@@ -241,6 +232,21 @@
         "reggie"
       ],
       "title": "Beşiktaş, Reggie Perry'yi kadrosuna kattı"
+    },
+    {
+      "ts": 1797831967.9643447,
+      "kw": [
+        "arda",
+        "güler",
+        "kırdı",
+        "rakamına",
+        "rekorunu",
+        "ronaldo",
+        "ulaştı",
+        "yüksek",
+        "yüzyılın"
+      ],
+      "title": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı"
     }
   ],
   "posted_scores": [
@@ -280,7 +286,8 @@
     "1427": 1797776873.8190742,
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
-    "1912": 1797793975.7260764
+    "1912": 1797793975.7260764,
+    "0542": 1797831767.5913465
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -316,6 +323,10 @@
       [
         1797829629.3,
         "story"
+      ],
+      [
+        1797831967.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -331,10 +342,20 @@
     "last_limit_hit": 1797794078.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797827037.0,
+      "ts": 1797831767.6,
       "usage": 5,
       "total": 100
-    }
+    },
+    "last_tagset": "59d402d8bf",
+    "recent_ctas": [
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+    ],
+    "recent_captions": [
+      [
+        1797831967.8,
+        "ce017fa173654781"
+      ]
+    ]
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
@@ -496,6 +517,12 @@
       "a": "Gaziantep",
       "hs": 1,
       "as": 1
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
+      "s": "La Liga'da 21 net gol fırsatına ulaşan Arda Güler, Cristiano Ronaldo'nun rekorunu kırarak Real Madrid'de 2000'li yılların en yüksek rakamına ulaştı. Real Madrid 'deki en etkileyici sezonunu geçiren Arda Güler, İspanya'da tarih yazmaya devam",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -505,12 +532,13 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 6,
-      "other": 10
+      "publish": 11,
+      "other": 12
     }
   },
   "video_specials": {
-    "2026-12-20": []
+    "2026-12-20": [],
+    "2026-12-21": []
   },
   "media_licenses": [
     {
@@ -542,12 +570,34 @@
       "author": "3093594",
       "license": "Pixabay Content License",
       "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2026-12-21T05:46:07Z",
+      "context": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
+      "provider": "pixabay",
+      "id": "202759",
+      "page_url": "https://pixabay.com/videos/id-202759/",
+      "author": "Matthias_Groeneveld",
+      "license": "Pixabay İçerik Lisansı (ücretsiz, ticari kullanım serbest)",
+      "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2026-12-21T05:46:07Z",
+      "context": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
+      "provider": "coverr",
+      "id": "NmMcoUvLql",
+      "page_url": "https://coverr.co/videos/wall-mounted-tv-showing-packed-soccer-stadium-with-fan-reaction",
+      "author": "",
+      "license": "Coverr Lisansı (ücretsiz, ticari kullanım serbest)",
+      "license_url": "https://coverr.co/license"
     }
   ],
   "video_clips_used": [
     "pixabay:202760",
     "pixabay:103462",
-    "pixabay:1590576"
+    "pixabay:1590576",
+    "pixabay:202759",
+    "coverr:NmMcoUvLql"
   ],
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452
