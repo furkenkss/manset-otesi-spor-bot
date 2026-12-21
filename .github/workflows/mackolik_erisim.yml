@@ -1,0 +1,42 @@
+name: mackolik-erisim (gecici, yayinlamaz)
+on:
+  push:
+    branches: [claude/mackolik-erisim-testi]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Maçkolik erişimi (5 tur x 3 gün)
+        shell: python
+        run: |
+          import requests, time, datetime
+          url = "https://www.mackolik.com/perform/p0/ajax/components/competition/livescores/json"
+          h = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+               "Accept": "application/json", "X-Requested-With": "XMLHttpRequest"}
+          today = datetime.date.today()
+          ok = fail = 0
+          for rnd in range(5):
+              for d in range(3):
+                  day = (today + datetime.timedelta(days=d)).isoformat()
+                  try:
+                      r = requests.get(url, params={"sports[]": "Soccer", "matchDate": day}, headers=h, timeout=15)
+                      try:
+                          p = r.json()
+                      except Exception:
+                          p = None
+                      good = bool(p) and p.get("status") == "success"
+                      data = (p or {}).get("data") or {}
+                      comps = [str(c.get("name")) for c in (data.get("competitions") or {}).values()]
+                      kupa = [c for c in comps if "Kupa" in c and "Türkiye" in c]
+                      print(f"tur{rnd} {day}: HTTP {r.status_code} ct={r.headers.get('content-type')} ok={good} mac={len(data.get('matches') or {})} kupa={kupa}")
+                      if not good:
+                          print("   ilk 200 karakter:", r.text[:200].replace("\n", " "))
+                      ok += good; fail += (not good)
+                  except Exception as e:
+                      print(f"tur{rnd} {day}: HATA {e}"); fail += 1
+              time.sleep(20)
+          print(f"SONUC ok={ok} fail={fail}")
