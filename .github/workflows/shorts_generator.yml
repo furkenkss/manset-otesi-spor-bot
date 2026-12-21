@@ -9,6 +9,8 @@ on:
         type: choice
         default: "quiz"
         options:
+          - news
+          - comparison
           - quiz
           - derby
           - record
