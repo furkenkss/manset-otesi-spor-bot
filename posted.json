@@ -66,15 +66,10 @@
     "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/21/8-gollu-macta-kazanan-manisa-fk",
     "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846",
-    "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528"
+    "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528",
+    "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!",
-      "d": "2026-12-20"
-    },
     {
       "category": "AVRUPA",
       "source": "TRT Haber",
@@ -223,6 +218,16 @@
       "link": "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/28a5cfcb-e2f6-44d5-bdd6-f029a58d8765.jpg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Manchester United efsanelerinden Osimhen sözleri",
+      "title_orig": "Manchester United efsanelerinden Osimhen sözleri!",
+      "sum": "Manchester United'lı eski futbolcular Rio Ferdinand, Ryan Giggs ve Patrice Evra, Carlos Tevez'in veda maçı için Arjantin'de buluştu. Üç efsane, kaldıkları otelin odasında bir araya gelerek Kırmızı Şeytanlar'ın gündemine dair değerlendirmele",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri",
+      "img": "https://iaaspr.tmgrup.com.tr/4d5df7/1200/1200/543/0/1074/531?u=https://iaspr.tmgrup.com.tr/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri-1797884691655.jpg",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -254,14 +259,14 @@
     "2026-12-22": {
       "reels": 0,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-21T23:39:48.858250+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -431,6 +436,17 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor 0-1 Kocaelispor maç sonucu"
+    },
+    {
+      "ts": 1797889337.363036,
+      "kw": [
+        "efsanelerinden",
+        "manchester",
+        "osimhen",
+        "sözleri",
+        "united"
+      ],
+      "title": "Manchester United efsanelerinden Osimhen sözleri!"
     }
   ],
   "posted_scores": [
@@ -491,7 +507,8 @@
     "1039": 1797883042.1663609,
     "1127": 1797884472.1468315,
     "2039": 1797885588.8587425,
-    "2117": 1797887865.3593452
+    "2117": 1797887865.3593452,
+    "1313": 1797889248.9572885
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -603,6 +620,10 @@
       [
         1797887962.2,
         "story"
+      ],
+      [
+        1797889364.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -615,8 +636,8 @@
     "last_limit_hit": 1797874147.6,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797884472.1,
-      "usage": 15,
+      "ts": 1797889249.0,
+      "usage": 18,
       "total": 100
     },
     "last_tagset": "df772c82a2",
@@ -940,6 +961,12 @@
       "t": "Trabzonspor 0-1 Kocaelispor maç sonucu",
       "s": "Futbol Haberleri Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Trabzonspor Kocaelispor Süper Lig Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Editör: Orhan Gülek Trabzonspor, Süper Lig'in 16. haftasında saha",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Manchester United efsanelerinden Osimhen sözleri",
+      "s": "Manchester United'lı eski futbolcular Rio Ferdinand, Ryan Giggs ve Patrice Evra, Carlos Tevez'in veda maçı için Arjantin'de buluştu. Üç efsane, kaldıkları otelin odasında bir araya gelerek Kırmızı Şeytanlar'ın gündemine dair değerlendirmele",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -954,8 +981,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 3,
-      "other": 0
+      "publish": 6,
+      "other": 1
     }
   },
   "video_specials": {
