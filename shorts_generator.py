@@ -1103,9 +1103,205 @@ def _generate_verified_quiz_with_gemini() -> Optional[dict]:
         return None
 
 
+
+
+HISTORY_FILE = os.environ.get("SHORTS_HISTORY_FILE", ".shorts_history.json")
+
+
+def _load_history() -> List[str]:
+    try:
+        if os.path.exists(HISTORY_FILE):
+            with open(HISTORY_FILE, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+                if isinstance(data, list):
+                    return [str(x) for x in data[-80:]]
+    except Exception:
+        pass
+    return []
+
+
+def _save_history(key: str) -> None:
+    if not key:
+        return
+    items = _load_history()
+    if key not in items:
+        items.append(key)
+        try:
+            with open(HISTORY_FILE, "w", encoding="utf-8") as fh:
+                json.dump(items[-80:], fh, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+
+
+def _fetch_fresh_sports_headline(query: str = "Fenerbahçe OR Galatasaray OR Beşiktaş OR Trabzonspor OR Arda Güler OR EuroLeague") -> Optional[dict]:
+    """Pulls the freshest unseen Turkish sports headline from Google News RSS + article og:image."""
+    if requests is None:
+        return None
+    try:
+        import urllib.parse
+        import xml.etree.ElementTree as ET
+
+        rss_url = (
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote(query)
+            + "&hl=tr&gl=TR&ceid=TR:tr"
+        )
+        r = requests.get(rss_url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            return None
+        root = ET.fromstring(r.content)
+        seen = set(_load_history())
+        for item in root.findall(".//item")[:20]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            desc = re.sub(r"<[^>]+>", " ", (item.findtext("description") or "")).strip()
+            norm = _norm_key(title)[:80]
+            if not title or norm in seen:
+                continue
+            return {"title": title, "link": link, "summary": desc[:500], "norm": norm}
+    except Exception as exc:
+        print(f"Güncel spor haberi alınamadı: {str(exc)[:80]}")
+    return None
+
+
+def _build_dynamic_script_with_gemini(headline: str, summary: str, mode: str) -> Optional[dict]:
+    """Turns a fresh headline into a punchy Shorts hook + 3 bullets + CTA + clubs + person + hashtags."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or requests is None:
+        return None
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    prompt = (
+        f"Türk spor severler için YouTube Shorts ({mode}) metni yaz.\n"
+        f"Başlık: {headline}\nÖzet: {summary}\n"
+        "Kurallar: Tık tuzağı yok, emoji yok, en net gerçek isim/skor/rakam yaz, her madde en fazla 11 kelime.\n"
+        "Sadece JSON döndür:\n"
+        '{"badge":"GÜNDEM veya REKOR veya DERBİ","hook":"kısa güçlü başlık","bullets":["madde 1","madde 2","madde 3"],'
+        '"cta":"yoruma çağıran kısa soru","clubs":["fenerbahce/besiktas/galatasaray/trabzonspor içinden varsa"],'
+        '"person_name":"ana sporcu varsa tam adı","title":"YouTube Shorts başlığı (max 85 karakter)",'
+        '"description":"2 cümlelik açıklama","hashtags":"#Etiket1 #Etiket2 #Shorts"}'
+    )
+    try:
+        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=20)
+        if resp.status_code != 200:
+            return None
+        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        data = json.loads(raw)
+        if data.get("hook") and isinstance(data.get("bullets"), list) and len(data["bullets"]) >= 2:
+            return data
+    except Exception:
+        return None
+    return None
+
+
+def _render_comparison_frame(
+    badge: str,
+    heading: str,
+    left_name: str,
+    right_name: str,
+    stats: Sequence[Tuple[str, float, float]],
+    cta: str = "",
+    clubs: Sequence[str] = (),
+    progress: float = 1.0,
+) -> Image.Image:
+    """Animated side-by-side stat race ('Kim Daha İyi?') frame (1080x1920)."""
+    theme = THEMES["derby"]
+    img = _make_background("derby")
+    draw = ImageDraw.Draw(img)
+
+    y = _draw_badge(draw, badge, 150, theme)
+    if len(clubs) >= 2:
+        logo_cy = y + 112
+        _paste_logo_circle(img, _fetch_club_logo(clubs[0], 170), WIDTH // 2 - 220, logo_cy, 162)
+        vs_font = _load_font(52, bold=True)
+        vb = draw.textbbox((0, 0), "VS", font=vs_font)
+        draw.text(((WIDTH - (vb[2] - vb[0])) // 2, logo_cy - 28), "VS", font=vs_font, fill=theme["accent"])
+        _paste_logo_circle(img, _fetch_club_logo(clubs[1], 170), WIDTH // 2 + 220, logo_cy, 162)
+        y = logo_cy + 108
+    else:
+        y += 45
+
+    t_font = _load_font(50, bold=True)
+    y = _draw_centered_wrapped(draw, heading, y + 20, t_font, theme["accent"], max_chars=24, line_gap=12)
+
+    # Team/player labels
+    name_font = _load_font(36, bold=True)
+    y += 28
+    draw.text((90, y), left_name, font=name_font, fill=(255, 220, 70))
+    rb = draw.textbbox((0, 0), right_name, font=name_font)
+    draw.text((WIDTH - 90 - (rb[2] - rb[0]), y), right_name, font=name_font, fill=(100, 210, 255))
+    y += 68
+
+    label_font = _load_font(34, bold=True)
+    val_font = _load_font(34, bold=True)
+    bar_w = WIDTH - 180
+    for stat_label, lv, rv in stats[:4]:
+        total = max(0.01, float(lv) + float(rv))
+        l_ratio = (float(lv) / total) * progress
+        r_ratio = (float(rv) / total) * progress
+
+        # Card backdrop
+        draw.rounded_rectangle([72, y, WIDTH - 72, y + 132], radius=22, fill=(14, 22, 46))
+        lb = draw.textbbox((0, 0), stat_label, font=label_font)
+        draw.text(((WIDTH - (lb[2] - lb[0])) // 2, y + 14), stat_label, font=label_font, fill=(235, 242, 255))
+
+        lv_txt = f"{lv:g}"
+        rv_txt = f"{rv:g}"
+        draw.text((96, y + 14), lv_txt, font=val_font, fill=(255, 220, 70))
+        rvb = draw.textbbox((0, 0), rv_txt, font=val_font)
+        draw.text((WIDTH - 96 - (rvb[2] - rvb[0]), y + 14), rv_txt, font=val_font, fill=(100, 210, 255))
+
+        by = y + 72
+        draw.rounded_rectangle([90, by, WIDTH - 90, by + 34], radius=14, fill=(32, 44, 78))
+        lw = max(8, int(bar_w * l_ratio))
+        rw = max(8, int(bar_w * r_ratio))
+        draw.rounded_rectangle([90, by, 90 + lw, by + 34], radius=14, fill=(255, 204, 0))
+        draw.rounded_rectangle([WIDTH - 90 - rw, by, WIDTH - 90, by + 34], radius=14, fill=(0, 195, 255))
+        y += 158
+
+    if cta:
+        cta_y = max(y + 30, 1480)
+        cta_font = _load_font(40, bold=True)
+        draw.rounded_rectangle([90, cta_y - 16, WIDTH - 90, cta_y + 84], radius=24, fill=(35, 45, 78), outline=theme["accent"], width=3)
+        _draw_centered_wrapped(draw, cta, cta_y + 10, cta_font, theme["accent"], max_chars=28)
+
+    _render_brand_footer(img, draw, theme)
+    return img
+
+
+def build_comparison_short(
+    heading: str,
+    left_name: str,
+    right_name: str,
+    stats: Sequence[Tuple[str, float, float]],
+    cta: str = "Sence hangisi daha iyi? Yorumlara yaz!",
+    clubs: Sequence[str] = (),
+    out_path: str = "shorts_comparison.mp4",
+) -> str:
+    """Animated bar-race comparison Short (1080x1920)."""
+    tmp_dir = tempfile.mkdtemp(prefix="shorts_cmp_")
+    try:
+        speech = f"{heading}. {left_name} ile {right_name} karşılaştırması. {cta}"
+        seg_audio = _synthesize_tts(speech, os.path.join(tmp_dir, "voice"))
+        total_dur = max(8.5, (_probe_duration(seg_audio) + 0.8) if seg_audio else 9.0)
+
+        slides: List[Tuple[str, float]] = []
+        steps = 8
+        for s in range(1, steps + 1):
+            p = os.path.join(tmp_dir, f"c_{s}.png")
+            _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, "", clubs=clubs, progress=s / float(steps)).save(p)
+            slides.append((p, 0.14))
+        p_hold = os.path.join(tmp_dir, "c_hold.png")
+        _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, cta, clubs=clubs, progress=1.0).save(p_hold)
+        slides.append((p_hold, max(3.5, total_dur - steps * 0.14)))
+        return _encode_slides_to_mp4(slides, out_path, audio_path=seg_audio)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="YouTube Shorts / Reels vertical video generator v2")
-    parser.add_argument("--mode", choices=["quiz", "derby", "record"], default="quiz")
+    parser = argparse.ArgumentParser(description="YouTube Shorts / Reels vertical video generator v5")
+    parser.add_argument("--mode", choices=["quiz", "news", "comparison", "derby", "record"], default="news")
     parser.add_argument("--send", action="store_true", help="Üretilen videoyu shorts_telegram ile Telegram'a gönder")
     parser.add_argument("--out", default="shorts_out.mp4")
     parser.add_argument("--bg-url", default="", help="Özel Full HD arka plan görsel URL'si")
@@ -1113,15 +1309,12 @@ def main() -> None:
 
     global _CUSTOM_BG_URL, _CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
-    if args.mode == "derby":
-        _CUSTOM_BG_QUERY = "Beşiktaş Fenerbahçe basketbol EuroLeague maç"
-        _CUSTOM_BG_REQUIRED = ("fenerbahce", "besiktas", "basket")
-    elif args.mode == "record":
-        _CUSTOM_BG_QUERY = "Beşiktaş Vlahovic gol"
-        _CUSTOM_BG_REQUIRED = ("besiktas",)
-    else:
-        _CUSTOM_BG_QUERY = ""
-        _CUSTOM_BG_REQUIRED = ()
+    _CUSTOM_BG_QUERY = ""
+    _CUSTOM_BG_REQUIRED = ()
+
+    desc = ""
+    title = ""
+    kind = args.mode
 
     if args.mode == "quiz":
         q = _generate_verified_quiz_with_gemini() or random.choice(FALLBACK_QUIZZES)
@@ -1130,8 +1323,71 @@ def main() -> None:
             clubs=q.get("clubs", ()), out_path=args.out,
         )
         title = f"Spor Quiz: {q['question']}"
-        kind = "quiz"
+        desc = (
+            f"{q['question']}\n\nDoğru cevabı kaç saniyede bildin? Yorumlara yaz!\n"
+            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#SporQuiz #Futbol #Basketbol #Shorts"
+        )
+    elif args.mode == "comparison":
+        presets = [
+            (
+                "Süper Lig Zirve Karşılaştırması!",
+                "Galatasaray", "Fenerbahçe",
+                [("Şampiyonluk", 24, 19), ("Lig Gol Kralı", 18, 16), ("Türkiye Kupası", 19, 7)],
+                ["galatasaray", "fenerbahce"],
+            ),
+            (
+                "Türk Basketbolunda Dev Rekabet!",
+                "Anadolu Efes", "Fenerbahçe",
+                [("EuroLeague", 2, 2), ("Lig Şampiyonluğu", 16, 13), ("Türkiye Kupası", 12, 10)],
+                ["", "fenerbahce basket"],
+            ),
+        ]
+        pick = random.choice(presets)
+        clubs = [c for c in pick[4] if c]
+        out = build_comparison_short(
+            pick[0], pick[1], pick[2], pick[3],
+            cta="Sence hangisi daha büyük? Yorumlara yaz!",
+            clubs=clubs if len(clubs) == 2 else (),
+            out_path=args.out,
+        )
+        title = f"{pick[1]} vs {pick[2]} | {pick[0]}"
+        desc = (
+            f"{pick[1]} ve {pick[2]} karşılaştırması. Sence hangisi önde? Yorumlara yaz!\n"
+            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Futbol #Karşılaştırma #SüperLig #Shorts"
+        )
+    elif args.mode == "news":
+        news = _fetch_fresh_sports_headline()
+        script = _build_dynamic_script_with_gemini(news["title"], news["summary"], "news") if news else None
+        if news and script:
+            _CUSTOM_BG_QUERY = news["title"][:60]
+            _CUSTOM_BG_REQUIRED = tuple(c for c in script.get("clubs", [])[:2] if c)
+            out = build_hook_short(
+                badge=str(script.get("badge") or "GÜNDEM").upper()[:12],
+                hook=str(script["hook"]),
+                bullets=[str(b) for b in script["bullets"][:3]],
+                cta=str(script.get("cta") or "Sence ne olur? Yorumlara yaz!"),
+                clubs=[str(c) for c in script.get("clubs", [])[:2]],
+                person_name=str(script.get("person_name") or ""),
+                out_path=args.out,
+                kind="record",
+            )
+            _save_history(news["norm"])
+            title = str(script.get("title") or script["hook"])
+            desc = (
+                f"{script.get('description', news['title'])}\n"
+                "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n"
+                f"{script.get('hashtags', '#Spor #Haber #Shorts')}"
+            )
+            kind = "record"
+        else:
+            q = _generate_verified_quiz_with_gemini() or random.choice(FALLBACK_QUIZZES)
+            out = build_quiz_short(q["question"], q["options"], q["correct_index"], q["fact"], clubs=q.get("clubs", ()), out_path=args.out)
+            title = f"Spor Quiz: {q['question']}"
+            desc = f"{q['question']}\n(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#SporQuiz #Shorts"
+            kind = "quiz"
     elif args.mode == "derby":
+        _CUSTOM_BG_QUERY = "Beşiktaş Fenerbahçe basketbol EuroLeague maç"
+        _CUSTOM_BG_REQUIRED = ("fenerbahce", "besiktas", "basket")
         today = datetime.date.today().strftime("%d.%m.%Y")
         out = build_hook_short(
             badge="DERBİ",
@@ -1147,14 +1403,20 @@ def main() -> None:
             kind="derby",
         )
         title = f"13 Sezon Sonra EuroLeague'de Derbi! | Beşiktaş - Fenerbahçe ({today})"
-        kind = "derby"
+        desc = (
+            "Beşiktaş Fuzul ile Fenerbahçe Tarfin, 13 sezon sonra EuroLeague'de karşı karşıya! "
+            "22 Aralık Salı 20:00 — Turkcell Basketbol Gelişim Merkezi, S Sport / S Sport Plus.\n"
+            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Fenerbahçe #Beşiktaş #EuroLeague #Derbi #Shorts"
+        )
     else:
+        _CUSTOM_BG_QUERY = "Beşiktaş Vlahovic gol"
+        _CUSTOM_BG_REQUIRED = ("besiktas",)
         out = build_hook_short(
             badge="REKOR",
             hook="Vlahović'ten 38 Yıl Sonra Tarihi Seri!",
             bullets=[
                 "Dušan Vlahović, Beşiktaş formasıyla 7 maç üst üste gol attı.",
-                "1987-88 sezonundaki Ali Gültiken rekorunun ardından bunu başaran ikinci isim.",
+                "1987-88 sezonundaki Ali Gültiken rekorunun ardından ikinci isim.",
                 "Bu seri Beşiktaş'a sezon sonunda ne kazandırır?",
             ],
             cta="Tahminini yorumlara bırak!",
@@ -1164,29 +1426,13 @@ def main() -> None:
             kind="record",
         )
         title = "Dušan Vlahović'ten 38 Yıl Sonra Tarihi Seri! | Beşiktaş"
-        kind = "record"
-
-    descriptions = {
-        "quiz": (
-            f"{q['question']}\n\nDoğru cevabı kaç saniyede bildin? Yorumlara yaz!\n"
-            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#SporQuiz #Futbol #Basketbol #Shorts"
-        ) if args.mode == "quiz" else "",
-        "derby": (
-            "Beşiktaş Fuzul ile Fenerbahçe Tarfin, 13 sezon sonra EuroLeague'de karşı karşıya! "
-            "22 Aralık Salı 20:00 — Turkcell Basketbol Gelişim Merkezi, S Sport / S Sport Plus.\n"
-            "Sence kim kazanır? Yorumlara yaz!\n(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n"
-            "#Fenerbahçe #Beşiktaş #EuroLeague #Derbi #Shorts"
-        ),
-        "record": (
+        desc = (
             "Dušan Vlahović, Beşiktaş formasıyla 7 maç üst üste gol atarak 1987-88 sezonundaki "
             "Ali Gültiken rekorunun ardından bunu başaran ikinci isim oldu!\n"
-            "Tahminini yorumlara yaz!\n(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n"
-            "#Beşiktaş #Vlahovic #SüperLig #Rekor #Shorts"
-        ),
-    }
-    desc = descriptions.get(args.mode, "")
+            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Beşiktaş #Vlahovic #SüperLig #Rekor #Shorts"
+        )
 
-    print(f"Shorts v3 üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB)")
+    print(f"Shorts v5 üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB)")
     if args.send and send_reel_for_shorts is not None:
         try:
             send_reel_for_shorts(out, title, kind, description=desc)
