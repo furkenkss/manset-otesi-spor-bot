@@ -63,15 +63,11 @@
     "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654",
     "https://www.aspor.com.tr/kocaelispor/2026/12/21/tayfur-bingolden-trabzonspor-galibiyeti-sonrasi-aciklama-salahin-oynayacagini-son-dakika-ogrendik",
     "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama",
-    "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539"
+    "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539",
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/21/8-gollu-macta-kazanan-manisa-fk",
+    "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu",
-      "d": "2026-12-20"
-    },
     {
       "category": "FUTBOL",
       "source": "Fotospor",
@@ -215,6 +211,14 @@
       "link": "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/fc9cfd33-39c9-4ed0-94e3-fc84d53b244e.jpeg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Fotospor",
+      "title": "Thomas Reis: 5 puan fazla gibi gözüküyor ama...",
+      "sum": "Süper Lig'in 16. haftasında Trabzonspor zirve yarışında Kocaelispor'a 1-0'lık skorla mağlup oldu. Karşılaşmanın ardından bordo-mavililerde teknik direktör Thomas Reis açıklamalarda bulundu.",
+      "link": "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -237,17 +241,17 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 7,
+      "reels": 8,
       "posts": 4,
       "stories": 7,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T22:12:54.348098+03:00",
+  "last_post_iso": "2026-12-21T23:21:11.670324+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "TRANSFER",
+  "last_source": "Fotospor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -396,6 +400,18 @@
         "transfer"
       ],
       "title": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı"
+    },
+    {
+      "ts": 1797884802.5431647,
+      "kw": [
+        "fazla",
+        "gibi",
+        "gözüküyor",
+        "puan",
+        "reis",
+        "thomas"
+      ],
+      "title": "Thomas Reis: 5 puan fazla gibi gözüküyor ama..."
     }
   ],
   "posted_scores": [
@@ -452,7 +468,8 @@
     "1827": 1797877680.8013022,
     "0912": 1797879165.5523205,
     "1942": 1797882183.9903686,
-    "1039": 1797883042.1663609
+    "1039": 1797883042.1663609,
+    "1127": 1797884472.1468315
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -552,6 +569,10 @@
       [
         1797882273.5,
         "story"
+      ],
+      [
+        1797884802.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -564,18 +585,18 @@
     "last_limit_hit": 1797874147.6,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797880375.2,
-      "usage": 13,
+      "ts": 1797884472.1,
+      "usage": 15,
       "total": 100
     },
-    "last_tagset": "ce925215cc",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -621,6 +642,10 @@
       [
         1797880746.9,
         "1c53c9785726a1b7"
+      ],
+      [
+        1797884802.5,
+        "5ee306b63d840dc9"
       ]
     ],
     "cooldown_warmup": true,
@@ -638,7 +663,7 @@
     ],
     "feed_pause_until": 1797895747.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -869,6 +894,12 @@
       "t": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
       "s": "Futbol Haberleri Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Trabzonspor Kocaelispor Süper Lig Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Editör: Orhan Gülek Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardın",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Thomas Reis: 5 puan fazla gibi gözüküyor ama...",
+      "s": "Süper Lig'in 16. haftasında Trabzonspor zirve yarışında Kocaelispor'a 1-0'lık skorla mağlup oldu. Karşılaşmanın ardından bordo-mavililerde teknik direktör Thomas Reis açıklamalarda bulundu.",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -878,8 +909,8 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 77,
-      "other": 32,
+      "publish": 83,
+      "other": 33,
       "limit": 3
     }
   },
