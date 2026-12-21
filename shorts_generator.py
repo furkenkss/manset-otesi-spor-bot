@@ -361,6 +361,8 @@ def _fetch_stock_bg_photo(theme_name: str) -> Optional[Image.Image]:
 
     if _CUSTOM_BG_QUERY:
         im = _fetch_match_og_image(_CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED)
+        if im is None and len(_CUSTOM_BG_REQUIRED) > 2:
+            im = _fetch_match_og_image(_CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED[:2])
         if im is not None:
             _BG_PHOTO_CACHE[cache_key] = im
             return im
@@ -880,52 +882,112 @@ def build_quiz_short(
 def _render_hook_slide(
     badge: str,
     title: str,
-    body: str,
-    footer_hint: str,
-    theme_name: str,
+    body: str = "",
+    footer_hint: str = "",
+    theme_name: str = "record",
     clubs: Sequence[str] = (),
     person_name: str = "",
     highlight: bool = False,
+    visible_bullets: Sequence[str] = (),
+    anim_progress: float = 1.0,
 ) -> Image.Image:
+    """Renders cumulative stacked info cards (previous bullets stay visible, newest animates in below)."""
     theme = THEMES.get(theme_name, THEMES["record"])
     img = _make_background(theme_name)
     draw = ImageDraw.Draw(img)
 
-    y = _draw_badge(draw, badge, 190, theme)
+    y = _draw_badge(draw, badge, 150, theme)
 
-    # Real club logos (VS layout for derby, single crest for record)
+    # Real club logos (VS layout for derby, person + crest for record)
     if clubs:
-        logo_cy = y + 145
+        logo_cy = y + 122
         shown = list(clubs[:2])
         if len(shown) == 2:
-            _paste_logo_circle(img, _fetch_club_logo(shown[0], 210), WIDTH // 2 - 220, logo_cy, 200)
-            vs_font = _load_font(62, bold=True)
+            _paste_logo_circle(img, _fetch_club_logo(shown[0], 185), WIDTH // 2 - 205, logo_cy, 176)
+            vs_font = _load_font(56, bold=True)
             vs_bbox = draw.textbbox((0, 0), "VS", font=vs_font)
-            draw.text(((WIDTH - (vs_bbox[2] - vs_bbox[0])) // 2, logo_cy - 34), "VS", font=vs_font, fill=theme["accent"])
-            _paste_logo_circle(img, _fetch_club_logo(shown[1], 210), WIDTH // 2 + 220, logo_cy, 200)
+            draw.text(((WIDTH - (vs_bbox[2] - vs_bbox[0])) // 2, logo_cy - 30), "VS", font=vs_font, fill=theme["accent"])
+            _paste_logo_circle(img, _fetch_club_logo(shown[1], 185), WIDTH // 2 + 205, logo_cy, 176)
         else:
             person_im = _fetch_person_photo(person_name) if person_name else None
             if person_im is not None:
-                _paste_person_circle(img, person_im, WIDTH // 2 - 125, logo_cy, 205)
-                _paste_logo_circle(img, _fetch_club_logo(shown[0], 170), WIDTH // 2 + 135, logo_cy, 165)
+                _paste_person_circle(img, person_im, WIDTH // 2 - 115, logo_cy, 180)
+                _paste_logo_circle(img, _fetch_club_logo(shown[0], 155), WIDTH // 2 + 125, logo_cy, 150)
             else:
-                _paste_logo_circle(img, _fetch_club_logo(shown[0], 210), WIDTH // 2, logo_cy, 200)
-        y = logo_cy + 140
+                _paste_logo_circle(img, _fetch_club_logo(shown[0], 185), WIDTH // 2, logo_cy, 176)
+        y = logo_cy + 115
     else:
-        y += 80
+        y += 50
 
-    t_font = _load_font(66 if highlight else 56, bold=True)
+    # Hook title always stays pinned at top so viewer never loses context
+    t_font = _load_font(56 if highlight else 48, bold=True)
     y = _draw_centered_wrapped(
-        draw, title, y + 40, t_font, theme["accent"] if highlight else (255, 255, 255), max_chars=20, line_gap=20
+        draw, title, y + 26, t_font, theme["accent"], max_chars=24, line_gap=14
     )
 
-    if body:
-        b_font = _load_font(46, bold=False)
-        y = _draw_centered_wrapped(draw, body, y + 65, b_font, (235, 240, 250), max_chars=28, line_gap=18)
+    # Support legacy single-body caller gracefully
+    cards = list(visible_bullets)
+    if not cards and body:
+        cards = [body]
+
+    # Cumulative stacked rounded cards (previous cards stay locked, newest slides up & fades in)
+    card_y = y + 40
+    card_font = _load_font(38, bold=False)
+    for idx, line in enumerate(cards[:3]):
+        is_newest = (idx == len(cards[:3]) - 1)
+        alpha_f = anim_progress if is_newest else 1.0
+        y_off = int((1.0 - alpha_f) * 52) if is_newest else 0
+
+        wrapped = textwrap.wrap(line.strip(), width=34) or [line]
+        line_h = 50
+        card_h = max(112, len(wrapped) * line_h + 44)
+
+        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        bg_alpha = int(218 * alpha_f)
+        bar_alpha = int(255 * alpha_f)
+        txt_alpha = int(255 * alpha_f)
+
+        cy1 = card_y + y_off
+        cy2 = cy1 + card_h
+        od.rounded_rectangle(
+            [74, cy1, WIDTH - 74, cy2],
+            radius=24,
+            fill=(12, 20, 44, bg_alpha),
+            outline=(theme["accent"][0], theme["accent"][1], theme["accent"][2], int(95 * alpha_f)),
+            width=2,
+        )
+        # Accent left stripe
+        od.rounded_rectangle(
+            [74, cy1, 90, cy2],
+            radius=8,
+            fill=(theme["accent"][0], theme["accent"][1], theme["accent"][2], bar_alpha),
+        )
+        ty = cy1 + (card_h - len(wrapped) * line_h) // 2 + 4
+        for wl in wrapped:
+            od.text((118, ty), wl, font=card_font, fill=(242, 246, 255, txt_alpha))
+            ty += line_h
+
+        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        card_y += card_h + 26
 
     if footer_hint:
-        h_font = _load_font(42, bold=True)
-        _draw_centered_wrapped(draw, footer_hint, max(y + 90, 1460), h_font, theme["accent"], max_chars=26)
+        h_font = _load_font(40, bold=True)
+        cta_y = max(card_y + 34, 1460)
+        cta_alpha = int(255 * anim_progress)
+        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        od.rounded_rectangle(
+            [90, cta_y - 18, WIDTH - 90, cta_y + 84],
+            radius=24,
+            fill=(theme["accent"][0], theme["accent"][1], theme["accent"][2], int(42 * anim_progress)),
+            outline=(theme["accent"][0], theme["accent"][1], theme["accent"][2], cta_alpha),
+            width=3,
+        )
+        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        draw = ImageDraw.Draw(img)
+        _draw_centered_wrapped(draw, footer_hint, cta_y + 8, h_font, theme["accent"], max_chars=28)
 
     _render_brand_footer(img, draw, theme)
     return img
@@ -941,28 +1003,47 @@ def build_hook_short(
     out_path: str = "shorts_hook.mp4",
     kind: str = "record",
 ) -> str:
-    """Per-slide synced TTS + logo/person showcase + CTA vertical video (1080x1920)."""
+    """Cumulative animated stacking cards + per-slide synced TTS (1080x1920)."""
     theme_name = kind if kind in ("derby", "record") else "record"
     tmp_dir = tempfile.mkdtemp(prefix="shorts_hook_")
     try:
-        items = [(hook, "", "", True, hook)]
         shown_bullets = list(bullets[:3])
-        for i, line in enumerate(shown_bullets, start=1):
-            items.append((f"{i} / {len(shown_bullets)}", line, "", False, line))
-        items.append((hook, "", cta, False, cta))
+        stages = [([], "", True, hook)]
+        for i in range(1, len(shown_bullets) + 1):
+            stages.append((shown_bullets[:i], "", False, shown_bullets[i - 1]))
+        stages.append((shown_bullets, cta, False, cta))
 
         slides: List[Tuple[str, float]] = []
         audio_parts: List[str] = []
-        for idx, (s_title, s_body, s_cta, is_hl, speech_txt) in enumerate(items):
+        anim_steps = 6
+        anim_step_dur = 0.06  # 0.36s crisp slide-up + fade-in transition
+
+        for idx, (vis_bullets, s_cta, is_hl, speech_txt) in enumerate(stages):
             seg_audio = _synthesize_tts(speech_txt, os.path.join(tmp_dir, f"a_{idx}"))
-            dur = max(2.2, (_probe_duration(seg_audio) + 0.25) if seg_audio else 3.0)
-            p = os.path.join(tmp_dir, f"s_{idx}.png")
+            full_dur = max(2.2, (_probe_duration(seg_audio) + 0.25) if seg_audio else 3.0)
+
+            if idx > 0:
+                for step in range(1, anim_steps):
+                    prog = step / float(anim_steps)
+                    pa = os.path.join(tmp_dir, f"s_{idx}_a{step}.png")
+                    _render_hook_slide(
+                        badge, hook, "", s_cta, theme_name,
+                        clubs=clubs, person_name=person_name,
+                        highlight=is_hl, visible_bullets=vis_bullets, anim_progress=prog,
+                    ).save(pa)
+                    slides.append((pa, anim_step_dur))
+                hold_dur = max(0.8, full_dur - (anim_steps - 1) * anim_step_dur)
+            else:
+                hold_dur = full_dur
+
+            pf = os.path.join(tmp_dir, f"s_{idx}_full.png")
             _render_hook_slide(
-                badge, s_title, s_body, s_cta, theme_name,
-                clubs=clubs, person_name=person_name, highlight=is_hl,
-            ).save(p)
-            slides.append((p, dur))
-            audio_parts.append(seg_audio if seg_audio else _make_silence_wav(os.path.join(tmp_dir, f"sil_{idx}.wav"), dur))
+                badge, hook, "", s_cta, theme_name,
+                clubs=clubs, person_name=person_name,
+                highlight=is_hl, visible_bullets=vis_bullets, anim_progress=1.0,
+            ).save(pf)
+            slides.append((pf, hold_dur))
+            audio_parts.append(seg_audio if seg_audio else _make_silence_wav(os.path.join(tmp_dir, f"sil_{idx}.wav"), full_dur))
 
         full_audio = _concat_audio(audio_parts, os.path.join(tmp_dir, "full_voice.wav"))
         return _encode_slides_to_mp4(slides, out_path, audio_path=full_audio)
@@ -1033,8 +1114,8 @@ def main() -> None:
     global _CUSTOM_BG_URL, _CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
     if args.mode == "derby":
-        _CUSTOM_BG_QUERY = "Fenerbahçe Beşiktaş basketbol maçı"
-        _CUSTOM_BG_REQUIRED = ("fenerbahce", "besiktas")
+        _CUSTOM_BG_QUERY = "Beşiktaş Fenerbahçe basketbol EuroLeague maç"
+        _CUSTOM_BG_REQUIRED = ("fenerbahce", "besiktas", "basket")
     elif args.mode == "record":
         _CUSTOM_BG_QUERY = "Beşiktaş Vlahovic gol"
         _CUSTOM_BG_REQUIRED = ("besiktas",)
