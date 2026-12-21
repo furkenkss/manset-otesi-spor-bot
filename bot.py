@@ -2182,6 +2182,14 @@ _LEAGUE_BADGE_COLORS = {
     "avrupa ligi": (245, 158, 11),
     "konf. ligi": (16, 185, 129),
     "euroleague": (249, 115, 22),
+    # Kupalar: liginin rengi
+    "türkiye kupası": (225, 29, 72),
+    "fa cup": (124, 58, 237),
+    "efl kupası": (124, 58, 237),
+    "kral kupası": (234, 88, 12),
+    "almanya kupası": (220, 38, 38),
+    "İtalya Kupası".lower(): (37, 99, 235),  # Python: "İ".lower() birleşik nokta üretir
+    "fransa kupası": (16, 185, 129),
 }
 
 
@@ -2557,6 +2565,66 @@ def _special_post_done(data: dict, done_specials: list, key: str, count_key: str
     return True
 
 
+# Günün fikstürü carousel'i: ESPN slug, satır etiketi (kısa, kart rozetinde), slayt başlığı.
+# Kupa slug'ları ESPN'de yoksa fetch_espn_scoreboard boş döner (zararsız).
+FIXTURE_COMPETITIONS = [
+    ("tur.1", "Süper Lig", "SÜPER LİG"),
+    ("tur.cup", "Türkiye Kupası", "TÜRKİYE KUPASI"),
+    ("eng.1", "PL", "PREMIER LİG"),
+    ("eng.fa", "FA Cup", "FA CUP"),
+    ("eng.league_cup", "EFL Kupası", "İNGİLTERE LİG KUPASI"),
+    ("esp.1", "La Liga", "LA LIGA"),
+    ("esp.copa_del_rey", "Kral Kupası", "İSPANYA KRAL KUPASI"),
+    ("ger.1", "Bundesliga", "BUNDESLIGA"),
+    ("ger.dfb_pokal", "Almanya Kupası", "ALMANYA KUPASI"),
+    ("ita.1", "Serie A", "SERIE A"),
+    ("ita.coppa_italia", "İtalya Kupası", "İTALYA KUPASI"),
+    ("fra.1", "Ligue 1", "LIGUE 1"),
+    ("fra.coupe_de_france", "Fransa Kupası", "FRANSA KUPASI"),
+    ("uefa.champions", "Şamp. Ligi", "ŞAMPİYONLAR LİGİ"),
+    ("uefa.europa", "Avrupa Ligi", "AVRUPA LİGİ"),
+    ("uefa.europa.conf", "Konf. Ligi", "KONFERANS LİGİ"),
+]
+FIXTURE_TITLES = {lbl: title for _s, lbl, title in FIXTURE_COMPETITIONS}
+FIXTURE_TITLES["EuroLeague"] = "EUROLEAGUE"
+_FIXTURE_ORDER = [lbl for _s, lbl, _t in FIXTURE_COMPETITIONS] + ["EuroLeague"]
+
+
+def groups_in_order(groups: dict) -> list:
+    """Maçı olan lig etiketleri, FIXTURE_COMPETITIONS sırasıyla (Süper Lig önce)."""
+    return [lbl for lbl in _FIXTURE_ORDER if groups.get(lbl)] + [lbl for lbl in groups if groups[lbl] and lbl not in _FIXTURE_ORDER]
+
+
+def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8, max_slides: int = 10):
+    """groups: etiket -> [(büyük_kulüp 0/1, 'HH:MM', satır)].
+    Dönen: (öne çıkanlar [(…)] saat sıralı, lig sayfaları [(başlık, alt başlık, satırlar)]).
+    Öne çıkanlar: önce Türk büyük kulüpleri, sonra her ligin en erken maçı sırayla (tek lig slaytı doldurmasın).
+    Lig sayfaları yalnız birden çok lig varsa ya da maç sayısı öne çıkanlara sığmıyorsa; carousel 10 görseli aşmaz."""
+    order = groups_in_order(groups)
+    ranked = []
+    for lbl in order:
+        for rank, m in enumerate(sorted(groups[lbl], key=lambda x: (x[0], x[1]))):
+            ranked.append(((m[0], rank, m[1]), m))
+    ranked.sort(key=lambda x: x[0])
+    highlight = sorted([m for _k, m in ranked[:highlight_n]], key=lambda x: x[1])
+    total = sum(len(groups[lbl]) for lbl in order)
+    pages = []
+    if len(order) >= 2 or total > highlight_n:
+        for lbl in order:
+            lg_rows = [m[2][:52] for m in sorted(groups[lbl], key=lambda x: x[1])]
+            # Dengeli bölme (9 maç -> 5+4; 8+1 gibi yarım slayt olmasın)
+            n_chunks = -(-len(lg_rows) // per_slide)
+            size = -(-len(lg_rows) // n_chunks)
+            chunks = [lg_rows[i:i + size] for i in range(0, len(lg_rows), size)]
+            for ci, chunk in enumerate(chunks):
+                sub = f"{len(lg_rows)} maç • Saatler TSİ"
+                if len(chunks) > 1:
+                    sub = f"{ci + 1}/{len(chunks)} • " + sub
+                pages.append((FIXTURE_TITLES.get(lbl, lbl.upper()), sub, chunk))
+        pages = pages[:max_slides - 1]
+    return highlight, pages
+
+
 def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str: str) -> bool:
     """Maç Günü, Maç Sonuçları, Puan Durumu veya Efsaneler özel kartını üretip yayınlar. Başarılıysa True döner."""
     # GitHub zamanlanmış çalıştırmaları saatlerce gecikebiliyor; özel paylaşımlar tam saat yerine zaman
@@ -2630,27 +2698,20 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("POST - NBA SONUÇLARI", "Gecenin Sonuçları", f"{len(nba_yest)} maç, {len(slides)} slayt")
             return True
 
-    # 0C. SABAH GÜNLÜK MAÇ FİKSTÜRÜ POST + STORY AYNA (10-11 TSİ — TÜM LİGLER)
+    # 0C. SABAH GÜNLÜK MAÇ FİKSTÜRÜ (9-13 TSİ — TÜM LİGLER + KUPALAR)
+    # Kullanıcı isteği (21.12.2026): fikstür yalnız Süper Lig'le dolmasın; diğer ligler ve liglerin kupa maçları da
+    # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her lig/kupa için ayrı slayt. Tek lig ve ≤8 maç
+    # varsa ya da akış duraklatıldıysa eski animasyonlu Reels (o da olmazsa kart Post'u).
     if mode == "post" and 9 <= h <= 13 and "daily_fixture_noon" not in done_specials:
-        matches = []
-        for sport, lg, label in [
-            ("soccer", "tur.1", "Süper Lig"),
-            ("soccer", "eng.1", "PL"),
-            ("soccer", "esp.1", "La Liga"),
-            ("soccer", "ger.1", "Bundesliga"),
-            ("soccer", "ita.1", "Serie A"),
-            ("soccer", "fra.1", "Ligue 1"),
-            ("soccer", "uefa.champions", "Şamp. Ligi"),
-            ("soccer", "uefa.europa", "Avrupa Ligi"),
-            ("soccer", "uefa.europa.conf", "Konf. Ligi"),
-        ]:
+        groups = {}  # lig etiketi -> [(büyük_kulüp, saat, satır)]
+        for sport, lg, label in [("soccer", slug, lbl) for slug, lbl, _t in FIXTURE_COMPETITIONS]:
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
                     h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
                     a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    matches.append((0 if is_big else 1, ev["tr_time"], line))
+                    groups.setdefault(label, []).append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
@@ -2658,20 +2719,23 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                     a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    matches.append((0 if is_big else 1, ev["tr_time"], line))
+                    groups.setdefault("EuroLeague", []).append((0 if is_big else 1, ev["tr_time"], line))
         except Exception:
             pass
-        # Önce öne çıkan 8 maçı seç, SONRA kesinlikle saat sırasına diz
-        matches.sort(key=lambda x: (x[0], x[1]))
-        selected_m = matches[:8]
-        selected_m.sort(key=lambda x: x[1])
+        selected_m, league_pages = plan_fixture_carousel(groups)
         if selected_m:
             rows = [m[2][:52] for m in selected_m]
+            n_total = sum(len(v) for v in groups.values())
+            use_carousel = bool(league_pages) and not _feed_paused()
+            caption_rows = "\n".join(append_tv_channel_to_row(r) for r in rows)
+            if use_carousel:
+                caption_rows = "ÖNE ÇIKANLAR:\n" + caption_rows + "\n\nKaydır, tüm maçlar slaytlarda: " + ", ".join(
+                    f"{lbl} ({len(groups[lbl])})" for lbl in groups_in_order(groups))
             caption = (
                 f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
-                + "\n".join(append_tv_channel_to_row(r) for r in rows)
+                + caption_rows
                 + "\n\nBugün en çok hangi maçı takip edeceksiniz?\n\n"
-                "@mansetotesispor\n#GününFikstürü #MaçProgramı #SüperLig #Futbol #EuroLeague #ManşetÖtesiSpor"
+                "@mansetotesispor\n#GününFikstürü #MaçProgramı #SüperLig #Futbol #ManşetÖtesiSpor"
             )
             qa_ok, qa_data, qa_reason = qa_auditor_assistant(
                 "Günün Fikstürü", title="BUGÜN HANGİ MAÇLAR VAR?",
@@ -2683,15 +2747,29 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             rows = qa_data["rows"]
             caption = qa_data["caption"]
             build_table_card_image(
-                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Tüm başlama saatleri TSİ",
+                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?",
+                (f"Öne çıkanlar • {n_total} maç, kaydır" if use_carousel else "Tüm başlama saatleri TSİ"),
                 rows, "", date_str, POST_IMAGE, is_story=False
             )
-            _arm_special(data, done_specials, "daily_fixture_noon")
-            # Kullanıcı isteği: fikstür animasyonlu Reels olarak (Reels daha çok etkileşim alıyor). Tek paylaşım:
-            # video üretilemezse eski kart Post'u. Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez).
-            _p_ok = _publish_fixture_reel(rows, now_tr, sanitize_and_validate_caption(caption), data)
-            if _p_ok is None:
-                _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
+            _p_ok = None
+            if use_carousel:
+                slide_paths = [POST_IMAGE]
+                for idx_s, (pg_title, pg_sub, pg_rows) in enumerate(league_pages):
+                    sp = Path(f"fixture_slide_{idx_s}.jpg")
+                    build_table_card_image("GÜNÜN FİKSTÜRÜ", pg_title, pg_sub, pg_rows, "", date_str, sp, is_story=False)
+                    slide_paths.append(sp)
+                urls = [upload_to_imgbb(p) for p in slide_paths]
+                _arm_special(data, done_specials, "daily_fixture_noon")
+                _p_ok = publish_carousel_post(urls, sanitize_and_validate_caption(caption), review_image=POST_IMAGE)
+                write_step_summary("CAROUSEL - GÜNÜN FİKSTÜRÜ", "Lig lig maç programı",
+                                   f"{n_total} maç, {len(slide_paths)} slayt")
+            else:
+                _arm_special(data, done_specials, "daily_fixture_noon")
+                # Kullanıcı isteği: fikstür animasyonlu Reels olarak (Reels daha çok etkileşim alıyor). Tek paylaşım:
+                # video üretilemezse eski kart Post'u. Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez).
+                _p_ok = _publish_fixture_reel(rows, now_tr, sanitize_and_validate_caption(caption), data)
+                if _p_ok is None:
+                    _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
