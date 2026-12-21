@@ -33,12 +33,12 @@ STYLE = ("flat vector sports illustration, bold clean comic style, cel shading, 
 CF_EDIT_MODEL = os.environ.get("CF_IMG2IMG_MODEL", "").strip() or "@cf/black-forest-labs/flux-2-klein-4b"
 CF_EDIT_URL = "https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
 EDIT_PROMPT = (
-    "Redraw image 0 as a flat vector football illustration in a bold clean comic style with cel shading. "
-    "Keep the exact composition of the photo: the same player poses and positions, the ball, the goal and the "
-    "camera angle. Keep the shirt colours ({kits}) but make the shirts plain. Turn every person into a faceless "
-    "mannequin figure with a smooth featureless head. Remove ALL text, numbers, sponsor logos, crests, badges, "
-    "stars, advertising boards, scoreboards and watermarks. Clean anatomy, two arms and two legs per player. "
-    "No real faces, no photorealism.")
+    "Turn image 0 into a clean flat 2D vector illustration, bold comic style with simple cel shading. "
+    "Keep the same composition, camera angle, player poses and positions, the ball and the goal. "
+    "Draw every person with simple correct anatomy (one head, two arms, two hands, two legs) and a smooth blank "
+    "head without eyes, nose or mouth. Shirts and shorts are plain solid colours ({kits}) with no numbers, no "
+    "letters, no crests, no badges, no stars and no sponsor logos. Replace advertising boards, scoreboards and "
+    "crowds with simple blurred colour shapes. No text anywhere, no watermark, not photorealistic.")
 
 
 def enabled() -> bool:
@@ -364,7 +364,7 @@ def _edit_input_jpeg(src_path, max_side: int = 511) -> bytes:
     return buf.getvalue()
 
 
-def cf_photo_to_drawing(src_path, out_path, kits: str = "", size: int = 1024) -> bool:
+def cf_photo_to_drawing(src_path, out_path, kits: str = "", size: int = 1024, seed: int | None = None) -> bool:
     """Gerçek fotoğrafı (pozisyon/duruş korunarak) yüzsüz çizime çevirir (FLUX.2, multipart). Başarısızlıkta False."""
     acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
     tok = os.environ.get("CF_API_TOKEN", "").strip()
@@ -378,6 +378,8 @@ def cf_photo_to_drawing(src_path, out_path, kits: str = "", size: int = 1024) ->
     fields = {"prompt": (None, EDIT_PROMPT.format(kits=kits or "the original kit colours")),
               "width": (None, str(size)), "height": (None, str(size)),
               "input_image_0": ("input.jpg", img, "image/jpeg")}
+    if seed is not None:
+        fields["seed"] = (None, str(int(seed)))
     url = CF_EDIT_URL.format(acc=acc, model=CF_EDIT_MODEL)
     for attempt in range(2):
         try:
@@ -411,29 +413,38 @@ def cf_photo_to_drawing(src_path, out_path, kits: str = "", size: int = 1024) ->
 
 
 def generate_photo_drawings(photo_paths: list, text: str, work_dir, data: dict | None = None,
-                            audit_log: list | None = None, max_out: int = 4) -> list:
+                            audit_log: list | None = None, max_out: int = 4, tries: int = 2) -> list:
     """Onaylı gerçek maç fotoğraflarını çizime çevirir; yalnız Çizim Denetçisi'nin onayladıkları döner.
+    Denetçi reddederse aynı fotoğraf farklı tohumla bir kez daha denenir (tries). Her deneme kotadan düşer.
     Dönen: [(çizim yolu, kaynak foto yolu)], en çok max_out."""
     import cizim_denetcisi
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
     home, away = kits_for(text)
-    kits = f"{home} for one team, {away} for the other" if club_positions(text) else ""
+    kits = f"{home} for one team, {away} for the other" if club_positions(text) else "the original kit colours"
     made = []
     for i, src in enumerate(photo_paths):
         if len(made) >= max_out:
             break
-        if not consume_quota(data, 1):
-            print("Yapay zekâ çizim günlük kotası doldu.")
-            break
-        out = work / f"pos_{i}.jpg"
-        if not cf_photo_to_drawing(src, out, kits):
-            continue
-        ok, _ = cizim_denetcisi.audit_drawings(
-            [out], [""], ["a football match moment drawn from a real photo (players on the pitch)"],
-            data=data, log=audit_log)
-        if ok:
-            made.append((out, Path(src)))
+        for t in range(max(1, tries)):
+            if not consume_quota(data, 1):
+                print("Yapay zekâ çizim günlük kotası doldu.")
+                return made
+            out = work / f"pos_{i}_{t}.jpg"
+            if not cf_photo_to_drawing(src, out, kits, seed=random.randint(1, 2_000_000_000)):
+                break  # model hatası/içerik bayrağı: bu fotoğrafı bırak
+            n_before = len(audit_log) if audit_log is not None else 0
+            ok, _ = cizim_denetcisi.audit_drawings(
+                [out], [""], ["a football scene drawn from a real match photo (one or more players, a goalkeeper, "
+                              "a celebration or a coach on the touchline)"],
+                data=data, log=audit_log)
+            if audit_log is not None:
+                for row in audit_log[n_before:]:
+                    row["src"] = str(src)
+                    row["out"] = str(out)
+            if ok:
+                made.append((out, Path(src)))
+                break
     return made
 
 
