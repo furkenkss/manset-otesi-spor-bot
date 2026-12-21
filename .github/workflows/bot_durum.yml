@@ -1,0 +1,22 @@
+# İki botun durum raporu (araclar/bot_durum.py). Telefondan GitHub uygulamasında
+# Actions > Bot durumu > Run workflow ile elle çalışır, raporu mevcut Telegram botuna yollar.
+# Yalnız okur: posted.json'a yazmaz, Instagram'a dokunmaz, botların concurrency grubuna girmez.
+name: Bot durumu
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  durum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: araclar
+      - name: Durum raporu
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 araclar/bot_durum.py --actions --telegram
