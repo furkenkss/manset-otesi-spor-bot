@@ -56,15 +56,10 @@
     "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
     "https://www.aspor.com.tr/goztepe/2026/12/21/goztepe-brezilyali-futbolcu-jonathan-costayi-transfer-etti",
     "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor",
-    "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503"
+    "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503",
+    "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Galatasaray Madeş Mobilya set vermedi",
-      "d": "2026-12-20"
-    },
     {
       "category": "AVRUPA",
       "source": "Sözcü Spor",
@@ -188,6 +183,16 @@
       "link": "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/04b02e8b-df9f-469e-a68e-9251610faaf1.png",
       "d": "2026-12-21"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "TFF'den olağanüstü toplantı kararı",
+      "title_orig": "TFF'den olağanüstü toplantı kararı!",
+      "sum": "Türkiye Futbol Federasyonu (TFF) Yönetim Kurulu, 22 Aralık Salı günü saat 11.00'de olağanüstü gündemle toplanacak. Toplantının ardından saat 15.00'te Riva Hasan Doğan Millî Takımlar Kamp ve Eğitim Merkezi'nde basın toplantısı düzenlenecek. ",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari",
+      "img": "https://iaaspr.tmgrup.com.tr/8b220b/1200/1200/159/0/542/383?u=https://iaspr.tmgrup.com.tr/2026/12/21/tffden-olaganustu-toplanti-karari-1797872853958.jpeg",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -212,15 +217,15 @@
     "2026-12-21": {
       "reels": 4,
       "posts": 2,
-      "stories": 3,
+      "stories": 4,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-21T19:42:51.867967+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -289,6 +294,15 @@
         "öncesi"
       ],
       "title": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu"
+    },
+    {
+      "ts": 1797873288.8342743,
+      "kw": [
+        "kararı",
+        "olağanüstü",
+        "toplantı"
+      ],
+      "title": "TFF'den olağanüstü toplantı kararı!"
     }
   ],
   "posted_scores": [
@@ -336,7 +350,8 @@
     "1512": 1797866032.2362113,
     "1524": 1797866694.1455448,
     "breaking-16": 1797870227.6996922,
-    "1642": 1797871372.5579062
+    "1642": 1797871372.5579062,
+    "0742": 1797873131.7440333
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -400,6 +415,10 @@
       [
         1797871606.6,
         "feed"
+      ],
+      [
+        1797873308.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -644,6 +663,12 @@
       "t": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu",
       "s": "Basketbol Haberleri Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Fenerbahçe Erkek Basketbol Takımı Beşiktaş Erkek Basketbol Takımı EuroLeague Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Editör: Orhan Gülek Fener",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "TFF'den olağanüstü toplantı kararı",
+      "s": "Türkiye Futbol Federasyonu (TFF) Yönetim Kurulu, 22 Aralık Salı günü saat 11.00'de olağanüstü gündemle toplanacak. Toplantının ardından saat 15.00'te Riva Hasan Doğan Millî Takımlar Kamp ve Eğitim Merkezi'nde basın toplantısı düzenlenecek.",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -653,7 +678,7 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 46,
+      "publish": 49,
       "other": 29,
       "limit": 2
     }
