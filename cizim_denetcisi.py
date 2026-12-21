@@ -1,0 +1,174 @@
+"""Defne — Çizim Denetçisi (Gemini Vision).
+
+Yapay zekâ ile üretilen HER çizimi yayından önce denetler; onaylamadığı görsel paylaşılmaz.
+Ayrıca fotoğraftan çizime çevrilecek kaynak fotoğrafları eler (yalnız gerçek maç fotoğrafı geçer;
+kulüp logolu kadro grafiği, infografik, TV ekran görüntüsü, basın toplantısı vb. reddedilir).
+
+Kural: denetim yapılamazsa (anahtar yok, ağ/HTTP hatası, bozuk yanıt) görsel ONAYLANMAMIŞ sayılır (kapalı hata).
+Diğer kurul ajanlarının aksine burada "emin değilsem geçir" yok: kullanıcı kararı (21.12.2026), soldaki "üç yıldız"
+gibi bozuk çizimler yayına çıkmasın.
+"""
+from __future__ import annotations
+
+import base64
+import io
+import json
+import os
+import re
+import time
+from pathlib import Path
+
+from PIL import Image
+
+from gemini_client import generate_content
+
+AGENT = {"name": "Defne", "title": "Çizim Denetçisi"}
+_MAX_SIDE = 768  # Gemini'ye giden kopya: küçük tutulur (ücretsiz katman, hızlı yanıt)
+
+DRAWING_RULES = (
+    "REJECT the image (approve=false) if ANY of these is visible, even small or in a corner:\n"
+    "1. Stars (one or several, e.g. a row of three stars), crests, club badges, emblems, logos, sponsor marks, "
+    "watermarks or signatures.\n"
+    "2. Any letters, words, numbers, shirt numbers, scoreboards or text-like scribbles.\n"
+    "3. A realistic or detailed human face (eyes, nose, mouth, beard). People must be faceless mannequin-like "
+    "figures with smooth featureless heads.\n"
+    "4. Broken anatomy: extra or missing arms/legs/heads, fused or melted bodies, twisted joints, deformed hands or "
+    "feet, floating body parts, a body cut in half.\n"
+    "5. Cartoon characters, mascots, animals or objects unrelated to football; a collage or several unrelated scenes.\n"
+    "6. Glitches, heavy blur, half-rendered areas, duplicated balls stuck to bodies, warped goal posts or pitch lines "
+    "that make the scene look broken.\n"
+    "7. It looks like a real photograph instead of a clean drawing/illustration.\n"
+    "8. It does not show the expected scene described below.\n"
+    "Approve only a clean, coherent football illustration with none of the above."
+)
+
+SOURCE_RULES = (
+    "For EACH photo decide if it is a REAL PHOTOGRAPH taken during a football match on the pitch (players in action, "
+    "a shot, a header, a tackle, a goalkeeper save, a goal celebration on the pitch). Mark ok=false for: logos, club "
+    "badges, line-up or squad graphics, infographics, posters, anything mostly text or numbers, TV broadcast "
+    "screenshots with score bugs or channel logos, press conferences, studio shots, single-person portrait/headshot "
+    "close-ups, empty stadiums, crowd-only shots, collages, cartoons or drawings."
+)
+
+
+def _img_part(path) -> dict | None:
+    """Görseli küçültüp JPEG olarak inline_data parçasına çevirir; açılamazsa None."""
+    try:
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+            im.thumbnail((_MAX_SIDE, _MAX_SIDE), Image.LANCZOS)
+            buf = io.BytesIO()
+            im.save(buf, "JPEG", quality=85)
+        return {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode("ascii")}}
+    except Exception:
+        return None
+
+
+def _ask(parts: list, requests_mod=None, timeout: int = 40):
+    """Gemini'ye sorar; ayrıştırılmış JSON ya da (None, sebep) döner."""
+    if not os.getenv("GEMINI_API_KEY", "").strip():
+        return None, "no_api_key"
+    try:
+        r, _model = generate_content(
+            {"contents": [{"parts": parts}],
+             "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json"}},
+            timeout=timeout, requests_mod=requests_mod)
+        if r is None or getattr(r, "status_code", 0) != 200:
+            return None, f"http_{getattr(r, 'status_code', 0)}"
+        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.I | re.S).strip()
+        return json.loads(raw), ""
+    except Exception as exc:
+        return None, f"parse:{str(exc)[:60]}"
+
+
+def review_drawing(path, expected_scene: str = "", requests_mod=None) -> dict:
+    """Tek çizimi denetler. Dönen: {"approve": bool, "issues": [..], "fallback": bool}.
+    fallback=True: denetim yapılamadı, görsel onaylanmadı."""
+    part = _img_part(path)
+    if part is None:
+        return {"approve": False, "issues": ["görsel açılamadı"], "fallback": True}
+    prompt = (
+        f"You are {AGENT['name']}, the strict drawing inspector of a football news Instagram page. "
+        "Inspect this AI-generated illustration before it is published.\n"
+        f"{DRAWING_RULES}\n\nEXPECTED SCENE: {expected_scene or 'a football match scene'}\n\n"
+        'Answer ONLY JSON: {"approve": true/false, "issues": ["short Turkish reason"]}'
+    )
+    js, why = _ask([{"text": prompt}, part], requests_mod=requests_mod)
+    if not isinstance(js, dict):
+        return {"approve": False, "issues": [f"denetim yapılamadı ({why or 'yanıt yok'})"], "fallback": True}
+    issues = [str(x)[:120] for x in (js.get("issues") or []) if str(x).strip()]
+    return {"approve": js.get("approve") is True, "issues": issues, "fallback": False}
+
+
+def review_source_photos(paths: list, context: str = "", requests_mod=None) -> list[dict]:
+    """Fotoğraftan çizime çevrilecek adayları tek istekle eler. Her yol için {"ok": bool, "reason": str}.
+    Denetim yapılamazsa hepsi ok=False."""
+    parts: list = []
+    idx_map = []
+    for i, p in enumerate(paths):
+        part = _img_part(p)
+        if part is None:
+            continue
+        parts.append({"text": f"PHOTO {len(idx_map)}:"})
+        parts.append(part)
+        idx_map.append(i)
+    out = [{"ok": False, "reason": "açılamadı"} for _ in paths]
+    if not idx_map:
+        return out
+    prompt = (
+        f"You are {AGENT['name']}, photo editor of a football news page. {SOURCE_RULES}\n"
+        f"Match context: {context}\n"
+        f"There are {len(idx_map)} photos, numbered from 0. "
+        'Answer ONLY JSON: {"photos": [{"index": 0, "ok": true/false, "reason": "short Turkish reason"}]}'
+    )
+    js, why = _ask([{"text": prompt}] + parts, requests_mod=requests_mod, timeout=60)
+    items = (js or {}).get("photos") if isinstance(js, dict) else (js if isinstance(js, list) else None)
+    if not isinstance(items, list):
+        return [{"ok": False, "reason": f"denetim yapılamadı ({why or 'yanıt yok'})"} for _ in paths]
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        try:
+            k = int(it.get("index"))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= k < len(idx_map):
+            out[idx_map[k]] = {"ok": it.get("ok") is True, "reason": str(it.get("reason", ""))[:120]}
+    return out
+
+
+def note_stats(data: dict | None, approved: int, rejected: int) -> None:
+    """posted.json > cizim_denetcisi[gün] = {onay, red} (7 gün)."""
+    if data is None:
+        return
+    box = data.setdefault("cizim_denetcisi", {})
+    day = time.strftime("%Y-%m-%d")
+    for k in sorted(box)[:-7]:
+        box.pop(k, None)
+    cur = box.setdefault(day, {"onay": 0, "red": 0})
+    cur["onay"] = int(cur.get("onay", 0)) + approved
+    cur["red"] = int(cur.get("red", 0)) + rejected
+
+
+def audit_drawings(paths: list, captions: list, scenes: list | None = None, data: dict | None = None,
+                   requests_mod=None, log: list | None = None) -> tuple[list, list]:
+    """Yalnız denetçinin onayladığı çizimleri (ve caption'larını) döndürür. scenes[i]: beklenen sahne (İngilizce)."""
+    keep_p, keep_c = [], []
+    rej = 0
+    for i, (p, c) in enumerate(zip(paths, captions)):
+        exp = (scenes or [""] * len(paths))[i] if scenes and i < len(scenes) else ""
+        res = review_drawing(p, exp, requests_mod=requests_mod)
+        line = f"{AGENT['name']} ({AGENT['title']}): {Path(p).name} {'ONAY' if res['approve'] else 'RED'}"
+        if not res["approve"]:
+            line += f" ({'; '.join(res['issues'])[:160]})"
+            rej += 1
+        else:
+            keep_p.append(p)
+            keep_c.append(c)
+        print(line)
+        if log is not None:
+            log.append({"file": Path(p).name, "approve": res["approve"], "issues": res["issues"],
+                        "fallback": res.get("fallback", False)})
+    note_stats(data, len(keep_p), rej)
+    return keep_p, keep_c

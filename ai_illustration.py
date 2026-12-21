@@ -25,8 +25,20 @@ DAILY_CAP = 24
 GOLD = (232, 185, 60)
 
 STYLE = ("flat vector sports illustration, bold clean comic style, cel shading, stylized faceless mannequin "
-         "footballers with smooth featureless heads, no facial features, no text, no letters, no logos, "
-         "no watermark, dramatic stadium floodlights, vertical composition")
+         "footballers with smooth featureless heads, no facial features, no text, no letters, no numbers, no logos, "
+         "no stars, no crests, no badges, no emblems, no watermark, dramatic stadium floodlights, vertical composition")
+
+# Fotoğraftan çizim (img2img): FLUX.2 [klein] 4B, girdi görselli düzenleme (ücretsiz katmanda ~110 nöron/görsel).
+# Girdi görseli 512x512'den küçük olmalı (Workers AI sınırı). Model adı CF_IMG2IMG_MODEL ile değiştirilebilir.
+CF_EDIT_MODEL = os.environ.get("CF_IMG2IMG_MODEL", "").strip() or "@cf/black-forest-labs/flux-2-klein-4b"
+CF_EDIT_URL = "https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+EDIT_PROMPT = (
+    "Redraw image 0 as a flat vector football illustration in a bold clean comic style with cel shading. "
+    "Keep the exact composition of the photo: the same player poses and positions, the ball, the goal and the "
+    "camera angle. Keep the shirt colours ({kits}) but make the shirts plain. Turn every person into a faceless "
+    "mannequin figure with a smooth featureless head. Remove ALL text, numbers, sponsor logos, crests, badges, "
+    "stars, advertising boards, scoreboards and watermarks. Clean anatomy, two arms and two legs per player. "
+    "No real faces, no photorealism.")
 
 
 def enabled() -> bool:
@@ -307,7 +319,7 @@ def classify_news_scenes(title: str, summary: str = "") -> list[tuple[str, str]]
     if not scenes:
         return []
     club = club_label(raw)
-    pads = [("crowd", club or "TRİBÜNLER"), ("coach_sideline", "GÜNCEL HABER")]
+    pads = [("crowd", club or "TRİBÜNLER"), ("coach_sideline", "SAHA KENARI")]
     for kind, cap in pads:
         if len(scenes) >= 4:
             break
@@ -318,12 +330,15 @@ def classify_news_scenes(title: str, summary: str = "") -> list[tuple[str, str]]
     return scenes[:4]
 
 
-def generate_scene_images(scenes: list, text: str, work_dir, data: dict | None = None) -> tuple[list, list]:
-    """Sahneler için görsel üretir (kota içinde). (görsel yolları, caption'lar) döner; başarısızlar atlanır."""
+def generate_scene_images(scenes: list, text: str, work_dir, data: dict | None = None,
+                          audit_log: list | None = None) -> tuple[list, list]:
+    """Sahneler için görsel üretir (kota içinde). (görsel yolları, caption'lar) döner; başarısızlar atlanır.
+    Üretilen her çizim Çizim Denetçisi'nden (Gemini Vision) geçer; onaylanmayan atılır."""
+    import cizim_denetcisi
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
     home, away = kits_for(text)
-    paths, caps = [], []
+    paths, caps, expected = [], [], []
     for i, (kind, cap) in enumerate(scenes):
         if not consume_quota(data, 1):
             print("Yapay zekâ çizim günlük kotası doldu.")
@@ -332,7 +347,134 @@ def generate_scene_images(scenes: list, text: str, work_dir, data: dict | None =
         if cf_generate(scene_prompt(kind, home, away), p):
             paths.append(p)
             caps.append(cap)
-    return paths, caps
+            expected.append((_SCENES.get(kind) or _SCENES["crowd"]).format(home=home, away=away))
+    return cizim_denetcisi.audit_drawings(paths, caps, expected, data=data, log=audit_log)
+
+
+# ==========================================================
+# Fotoğraftan çizim (gerçek maç pozisyonu -> çizim)
+# ==========================================================
+def _edit_input_jpeg(src_path, max_side: int = 511) -> bytes:
+    """Workers AI girdi sınırı (<512x512) için küçültülmüş JPEG baytları."""
+    with Image.open(src_path) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im.thumbnail((max_side, max_side), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=92)
+    return buf.getvalue()
+
+
+def cf_photo_to_drawing(src_path, out_path, kits: str = "", size: int = 1024) -> bool:
+    """Gerçek fotoğrafı (pozisyon/duruş korunarak) yüzsüz çizime çevirir (FLUX.2, multipart). Başarısızlıkta False."""
+    acc = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    tok = os.environ.get("CF_API_TOKEN", "").strip()
+    if not acc or not tok:
+        return False
+    try:
+        img = _edit_input_jpeg(src_path)
+    except Exception as exc:
+        print(f"Çizime çevrilecek fotoğraf açılamadı: {exc}")
+        return False
+    fields = {"prompt": (None, EDIT_PROMPT.format(kits=kits or "the original kit colours")),
+              "width": (None, str(size)), "height": (None, str(size)),
+              "input_image_0": ("input.jpg", img, "image/jpeg")}
+    url = CF_EDIT_URL.format(acc=acc, model=CF_EDIT_MODEL)
+    for attempt in range(2):
+        try:
+            r = requests.post(url, headers={"Authorization": f"Bearer {tok}"}, files=fields, timeout=90)
+            code = getattr(r, "status_code", 0)
+            if code == 429 or code >= 500:
+                print(f"Workers AI (çizime çevirme) geçici hata ({code}); "
+                      f"{'yeniden denenecek' if attempt == 0 else 'vazgeçildi'}.")
+                if attempt == 0:
+                    time.sleep(5)
+                    continue
+                return False
+            if code != 200:
+                print(f"Workers AI (çizime çevirme) yanıt vermedi ({code}): {_redact(str(getattr(r, 'text', ''))[:300])}")
+                return False
+            raw = _decode_image(r.json())
+            im = _image_ok(raw) if raw else None
+            if im is None:
+                print("Workers AI çizimi geçersiz/boş; atlandı.")
+                return False
+            Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+            im.save(out_path, "JPEG", quality=92)
+            return True
+        except Exception as exc:
+            print(f"Workers AI (çizime çevirme) hatası: {_redact(exc)}")
+            if attempt == 0:
+                time.sleep(5)
+                continue
+            return False
+    return False
+
+
+def generate_photo_drawings(photo_paths: list, text: str, work_dir, data: dict | None = None,
+                            audit_log: list | None = None, max_out: int = 4) -> list:
+    """Onaylı gerçek maç fotoğraflarını çizime çevirir; yalnız Çizim Denetçisi'nin onayladıkları döner.
+    Dönen: [(çizim yolu, kaynak foto yolu)], en çok max_out."""
+    import cizim_denetcisi
+    work = Path(work_dir)
+    work.mkdir(parents=True, exist_ok=True)
+    home, away = kits_for(text)
+    kits = f"{home} for one team, {away} for the other" if club_positions(text) else ""
+    made = []
+    for i, src in enumerate(photo_paths):
+        if len(made) >= max_out:
+            break
+        if not consume_quota(data, 1):
+            print("Yapay zekâ çizim günlük kotası doldu.")
+            break
+        out = work / f"pos_{i}.jpg"
+        if not cf_photo_to_drawing(src, out, kits):
+            continue
+        ok, _ = cizim_denetcisi.audit_drawings(
+            [out], [""], ["a football match moment drawn from a real photo (players on the pitch)"],
+            data=data, log=audit_log)
+        if ok:
+            made.append((out, Path(src)))
+    return made
+
+
+def _surname(player: str) -> str:
+    """'A. Rafa Silva' -> 'RAFA SILVA' gibi kısa ad: baştaki tek harfli kısaltmalar atılır."""
+    parts = [p for p in re.split(r"\s+", (player or "").strip()) if p]
+    while len(parts) > 1 and re.fullmatch(r"\w\.?", parts[0]):
+        parts.pop(0)
+    return upper_tr(" ".join(parts[-2:]) if len(" ".join(parts)) > 16 else " ".join(parts))
+
+
+def _minute_num(m: str) -> float:
+    mm = re.match(r"\s*(\d+)(?:\s*\+\s*(\d+))?", str(m or ""))
+    if not mm:
+        return 999.0
+    return int(mm.group(1)) + (int(mm.group(2)) / 100.0 if mm.group(2) else 0.0)
+
+
+def match_captions(goals: list, home_score, away_score, n_panels: int) -> list:
+    """Maç verisinden panel başlıkları (uydurma yok): gol dakikası + atan oyuncu, son panel maç sonu skoru.
+    goals: [{minute, player, tag}] (ESPN). n_panels kadar başlık döner; goller panelden fazlaysa ilkleri
+    gösterilir (tüm goller son karttaki maç sonu kartında yazar)."""
+    try:
+        final = f"MAÇ SONU {int(home_score)}-{int(away_score)}"
+    except (TypeError, ValueError):
+        final = "MAÇ SONU"
+    if n_panels <= 0:
+        return []
+    caps = []
+    for g in sorted([g for g in (goals or []) if g.get("player")], key=lambda g: _minute_num(g.get("minute"))):
+        minute = re.sub(r"[^0-9+']", "", str(g.get("minute") or "")).strip()
+        if minute and not minute.endswith("'"):
+            minute += "'"
+        tag = str(g.get("tag") or "")
+        kind = "PENALTI" if "pen" in tag else ("KENDİ KALESİNE" if "k.k" in tag else "GOL")
+        caps.append(upper_tr(f"{minute} {kind} {_surname(g['player'])}".strip()))
+    if not caps:
+        caps = ["GOLSÜZ BİTTİ"] if final.endswith("0-0") else []
+    caps = caps[:max(0, n_panels - 1)]
+    caps.append(final)
+    return caps[:n_panels]
 
 
 # ==========================================================
@@ -469,14 +611,15 @@ def _brand_band(W: int, H: int, text: str) -> Image.Image:
 
 
 def build_grid_reel(images: list, captions: list, out_mp4, duration: float = 10.0, music_m4a=None,
-                    brand_text: str = "@mansetotesispor", accent=GOLD, work_dir=None) -> Path:
+                    brand_text: str = "@mansetotesispor", accent=GOLD, work_dir=None, final_image=None,
+                    min_images: int = 3) -> Path:
     """Dikey 1080x1920 Reels: her panel (Ken Burns, alt kısımda caption) sırayla, en sonda 2x2 ızgara.
     Segmentler eşit uzunlukta (n panel + 1 ızgara); 4 panelde ızgara ≈ son 2 sn. Doğrulama başarısızsa RuntimeError."""
     import video_reels as vr
     W, H = vr.W, vr.H
     n = len(images)
-    if n < 3:
-        raise ValueError("En az 3 görsel gerekli")
+    if n < min_images:
+        raise ValueError(f"En az {min_images} görsel gerekli")
     work = Path(work_dir or "ill_work")
     work.mkdir(parents=True, exist_ok=True)
     seg_len = (duration + n * 0.35) / (n + 1)
@@ -509,7 +652,8 @@ def build_grid_reel(images: list, captions: list, out_mp4, duration: float = 10.
         ov.alpha_composite(band)
         _add(frame, ov, i, motions[i % len(motions)])
 
-    gpath = build_grid(images, captions, work / "grid.jpg", accent=accent)
+    # Son kare: 2x2 ızgara ya da verilmişse hazır kart (maç sonu: skor + goller + istatistik kartı)
+    gpath = Path(final_image) if final_image else build_grid(images, captions, work / "grid.jpg", accent=accent)
     # Izgara overlay olarak konur (zoom/kaydırma kenarları kırpıp yazıyı kesmesin); zemin yalnız bulanık
     gframe = _blur_bg(images[0], W, H)
     gov = Image.new("RGBA", (W, H), (0, 0, 0, 0))

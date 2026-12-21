@@ -3370,10 +3370,171 @@ def _result_window_ok(ev: dict, now_tr: datetime) -> bool:
     return age_h <= 11 or (7 <= now_tr.hour < 11 and age_h <= 20)
 
 
+_MATCH_RSS_CACHE: list = []
+MATCH_DRAWING_WORK = Path("pos_work")
+
+
+def _team_token(name: str) -> str:
+    """Takım adından haber eşleştirme anahtarı (ASCII küçük harf, en uzun ≥4 harfli sözcük)."""
+    words = [w for w in re.split(r"[^a-z0-9]+", ai_illustration._ascii(name or "")) if len(w) >= 4]
+    return max(words, key=len) if words else ai_illustration._ascii(name or "").strip()
+
+
+def _match_rss_entries() -> list:
+    """Türkçe 1./2. kademe RSS kayıtları (tur başına bir kez çekilir): [{title, summary, link, source, image_url, pub_ts}]."""
+    if _MATCH_RSS_CACHE:
+        return _MATCH_RSS_CACHE
+    for src in RSS_SOURCES:
+        if src.get("lang") != "tr" or src.get("tier", 2) not in (1, 2):
+            continue
+        try:
+            feed = feedparser.parse(src["url"])
+        except Exception as exc:
+            print(f"RSS hatası ({src['source']}): {exc}")
+            continue
+        for entry in (getattr(feed, "entries", None) or [])[:40]:
+            pt = entry.get("published_parsed") or entry.get("updated_parsed")
+            try:
+                pub_ts = time.mktime(pt) if pt else 0.0
+            except Exception:
+                pub_ts = 0.0
+            _MATCH_RSS_CACHE.append({
+                "title": clean_html(entry.get("title", "")),
+                "summary": clean_html(entry.get("summary") or entry.get("description") or ""),
+                "link": (entry.get("link") or "").strip(), "source": src["source"],
+                "image_url": extract_rss_image_url(entry), "pub_ts": pub_ts})
+    return _MATCH_RSS_CACHE
+
+
+def find_match_articles(ev: dict, home_tr: str, away_tr: str, limit: int = 3) -> list:
+    """Bu maçı anlatan güncel haberler: başlık/özette iki takım da geçer, maç başladıktan sonra (en çok 36 sa)
+    yayımlanmış; beIN/Digiturk/DAZN ve MEDIA_BLOCKLIST_SOURCES kaynakları dışarıda. Yeniden eskiye."""
+    toks = [_team_token(home_tr), _team_token(away_tr)]
+    start = float(ev.get("start_ts") or 0)
+    out = []
+    for a in _match_rss_entries():
+        text = ai_illustration._ascii(f"{a['title']} {a['summary']}")
+        if not all(t and t in text for t in toks):
+            continue
+        if start and a["pub_ts"] and not (start <= a["pub_ts"] <= start + 36 * 3600):
+            continue
+        if _publisher_video_blocked(a["source"], a["link"], a["image_url"]) or _media_blocked_for_source(a):
+            continue
+        out.append(a)
+    out.sort(key=lambda a: -a["pub_ts"])
+    return out[:limit]
+
+
+def collect_match_photos(ev: dict, home_tr: str, away_tr: str, work: Path, max_photos: int = 8) -> list:
+    """Maç haberlerinin fotoğrafları (haber görseli + sayfadaki ek fotoğraflar), benzerleri elenmiş."""
+    arts = find_match_articles(ev, home_tr, away_tr)
+    print(f"Maç fotoğrafı için {len(arts)} haber bulundu: " + "; ".join(f"{a['source']}: {a['title'][:50]}" for a in arts))
+    got, hashes = [], []
+    for k, a in enumerate(arts):
+        if len(got) >= max_photos:
+            break
+        for p in collect_article_photos(a, [], work / f"art_{k}", max_photos=4):
+            if _publisher_video_blocked(str(p)):
+                continue
+            hh = _ahash(p)
+            if hh is None or any(bin(hh ^ o).count("1") <= 6 for o in hashes):
+                continue
+            hashes.append(hh)
+            got.append(p)
+            if len(got) >= max_photos:
+                break
+    return got
+
+
+def _dryrun_drawing_debug(pairs: list, audit_log: list, src_verdicts: list) -> None:
+    """Deneme modunda önce/sonra karşılaştırmasını ve denetçi kararlarını dryrun_out'a yazar (yayın yok)."""
+    if not DRY_RUN:
+        return
+    try:
+        out = Path("dryrun_out")
+        out.mkdir(exist_ok=True)
+        (out / "cizim_denetcisi.json").write_text(
+            json.dumps({"kaynak_fotograflar": src_verdicts, "cizimler": audit_log}, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+        if not pairs:
+            return
+        cw = 540
+        sheet = Image.new("RGB", (cw * 2, cw * len(pairs)), (9, 14, 28))
+        for i, (drawing, src) in enumerate(pairs):
+            for j, path in enumerate((src, drawing)):
+                with Image.open(path) as im:
+                    sheet.paste(ImageOps.fit(im.convert("RGB"), (cw, cw), Image.LANCZOS), (j * cw, i * cw))
+        sheet.save(out / "cizim_once_sonra.jpg", "JPEG", quality=88)
+    except Exception as exc:
+        print(f"Deneme çıktısı (önce/sonra) yazılamadı: {exc}")
+
+
+def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, accent, data: dict,
+                             final_card: Path | None = None) -> bool:
+    """Maç sonu Reels'i: maçın gerçek fotoğraflarındaki pozisyonlar çizime çevrilir (FLUX.2, yüzsüz figürler),
+    her kare Çizim Denetçisi'nden (Gemini Vision) geçer, başlıklar maç verisinden (gol dakikası, atan oyuncu, skor).
+    Son kare maç sonu kartıdır. Kaynak foto Defne'den geçmezse, onaylı çizim 2'den azsa ya da CF/Gemini anahtarı
+    yoksa False (çağıran maç akışı videosuna döner). Onaylanmayan çizim asla Reels'e girmez."""
+    try:
+        if not ai_illustration.enabled() or not os.environ.get("GEMINI_API_KEY", "").strip():
+            return False
+        import cizim_denetcisi
+        work = MATCH_DRAWING_WORK
+        photos = collect_match_photos(ev, home_tr, away_tr, work)
+        if len(photos) < 2:
+            print(f"Maç sonu çizimi: yeterli maç fotoğrafı yok ({len(photos)}).")
+            return False
+        verdicts = cizim_denetcisi.review_source_photos(
+            photos, f"{home_tr} {ev.get('home_score')}-{ev.get('away_score')} {away_tr}")
+        src_log = [{"file": p.name, **v} for p, v in zip(photos, verdicts)]
+        for row in src_log:
+            print(f"Defne (kaynak foto): {row['file']} {'UYGUN' if row['ok'] else 'RED'} {row.get('reason', '')}")
+        good = [p for p, v in zip(photos, verdicts) if v.get("ok")][:5]
+        if len(good) < 2:
+            _dryrun_drawing_debug([], [], src_log)
+            print("Maç sonu çizimi: gerçek maç fotoğrafı 2'den az, maç akışı videosuna dönülüyor.")
+            return False
+        n_goal_caps = len(ai_illustration.match_captions(goals, ev.get("home_score"), ev.get("away_score"), 4))
+        want = max(2, min(4, n_goal_caps))
+        if ai_illustration.quota_remaining(data) < want:
+            print("Yapay zekâ çizim günlük kotası yetersiz.")
+            return False
+        audit_log: list = []
+        pairs = ai_illustration.generate_photo_drawings(good, f"{home_tr} {away_tr}", work, data,
+                                                        audit_log=audit_log, max_out=want)
+        _dryrun_drawing_debug(pairs, audit_log, src_log)
+        caps = ai_illustration.match_captions(goals, ev.get("home_score"), ev.get("away_score"), len(pairs))
+        if len(pairs) < 2 or len(caps) < 2:
+            print(f"Maç sonu çizimi: denetçinin onayladığı çizim yetersiz ({len(pairs)}).")
+            return False
+        imgs = [d for d, _src in pairs][:len(caps)]
+        generate_sports_music(BED_WAV, duration_sec=14.0)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(BED_WAV),
+            "-af", "acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st=13.00:d=1.0",
+            "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
+        ], check=True)
+        ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, 14.0, MUSIC_M4A,
+                                        brand_text="@mansetotesispor • MAÇ SONU", accent=accent, work_dir=work,
+                                        final_image=final_card if final_card and Path(final_card).exists() else None,
+                                        min_images=2)
+        print(f"Maç sonu çizim Reels'i hazır: {len(imgs)} onaylı çizim + maç sonu kartı ({', '.join(caps)}).")
+        return True
+    except Exception as exc:
+        print(f"Maç sonu çizim Reels'i üretilemedi, maç akışı videosuna dönülüyor: {ai_illustration._redact(exc)}")
+        return False
+
+
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
                             accent, date_str: str, caption: str, data: dict):
     """Büyük kulüp maç sonucunu maç akışı videosu (Reels) olarak yayınlar. Dönen: yayın sonucu (truthy/False) ya da
-    video üretilemediyse None (çağıran kart Post'una döner)."""
+    video üretilemediyse None (çağıran kart Post'una döner).
+    Önce gerçek pozisyon çizimli Reels denenir (Çizim Denetçisi onaylı); olmazsa maç akışı animasyonu."""
+    key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
+    if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
+        if key not in data.get("video_matches_done", []):
+            data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
+        return publish_reel(push_reel_to_github(), caption)
     try:
         lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
         res = video_reels.render_data_reel(
@@ -5795,6 +5956,53 @@ def _pick_prepared(pool: list, data: dict, now_tr: datetime, tried: set | None =
     return None
 
 
+def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
+    """Yalnız deneme modu (workflow: mode=mac_sonu_cizim + dry_run): son 3 günün biten büyük kulüp maçlarından
+    yeniden eskiye, maç sonu çizim Reels'ini üretir ve sahte yayına verir. posted.json'a hiçbir şey yazılmaz."""
+    if not DRY_RUN:
+        print("::error::mac_sonu_cizim modu yalnız deneme modunda (dry_run) çalışır.")
+        return False
+    evs = []
+    for sport, lg, lg_label, _t in VIDEO_MATCH_LEAGUES:
+        for back in range(0, 4):
+            d = (now_tr - timedelta(days=back)).strftime("%Y%m%d")
+            for ev in fetch_espn_scoreboard(sport, lg, d):
+                txt = f"{ev['home']} {ev['away']}".lower()
+                if ev.get("state") == "post" and any(b in txt for b in _VIDEO_BIG_FOOTBALL):
+                    if all(e["id"] != ev["id"] for e, _l, _ll in evs):
+                        evs.append((ev, lg, lg_label))
+    evs.sort(key=lambda x: -float(x[0].get("start_ts") or 0))
+    print(f"Deneme: {len(evs)} biten büyük kulüp maçı bulundu.")
+    for ev, lg, lg_label in evs[:3]:
+        home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
+        headline = f"{home_tr} {ev['home_score']} - {ev['away_score']} {away_tr}"
+        print(f"Deneme maçı: {headline} ({lg_label}, {ev.get('tr_date')})")
+        accent = get_dynamic_accent(lg_label, headline)
+        goals = [{"minute": g.get("minute", ""), "player": g["player"],
+                  "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
+                  "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
+                 for g in (ev.get("goals") or []) if g.get("player")]
+        stats = fetch_match_stats("soccer", lg, ev.get("id", ""), ev.get("home_id", ""))
+        import sports_cards
+        _d = datetime.strptime(ev["tr_date"], "%Y-%m-%d")
+        sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
+                                             f"{_d:%d.%m.%Y}" + date_str[10:], POST_IMAGE, goals=goals, stats=stats,
+                                             accent=accent)
+        if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
+            goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
+            caption = sanitize_and_validate_caption(
+                f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
+                + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+                + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
+                "@mansetotesispor\n#maçsonucu #futbol #ManşetÖtesiSpor")
+            publish_reel(push_reel_to_github(), caption)
+            write_step_summary("DENEME - MAÇ SONU ÇİZİM REELS", headline, lg_label)
+            return True
+    print("Deneme: hiçbir maç için onaylı çizim Reels'i üretilemedi (ayrıntı yukarıda).")
+    write_step_summary("DENEME - MAÇ SONU ÇİZİM REELS", "Üretilemedi", "Ayrıntı logda")
+    return False
+
+
 def main():
     if not IG_USER_ID or not IG_ACCESS_TOKEN:
         print("IG_USER_ID veya IG_ACCESS_TOKEN eksik.")
@@ -5813,6 +6021,9 @@ def main():
 
     data = load_posted()
     account_guard.bind(data, POSTED_FILE)
+    if FORCE_MODE == "mac_sonu_cizim":
+        run_match_drawing_demo(now_tr, date_str, data)
+        return
     try:
         account_guard.note_token(IG_ACCESS_TOKEN, unknown_means_changed=True)
     except Exception as e:
