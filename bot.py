@@ -3362,8 +3362,8 @@ def _unsplash_fallback_image(article: dict, out_img: Path) -> bool:
     try:
         import video_reels as _vr
         text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
-        if _SPORT_STOCK_SENSITIVE_RE.search(text):
-            return False
+        if _SPORT_STOCK_SENSITIVE_RE.search(text) or names_specific_subject(article):
+            return False  # temsili foto belirli kişi/kulüp haberinde yanıltıcı
         return _vr.fetch_unsplash_photo(pick_pixabay_queries(article), out_img) is not None
     except Exception as exc:
         print(f"Unsplash yedeği atlandı: {exc}")
@@ -5025,13 +5025,65 @@ def _video_synth_wav(out_wav: Path, duration: float) -> None:
     generate_sports_music(out_wav, duration_sec=duration)
 
 
+# Büyük harfle başlasa da belirli bir kişi/kulübü işaret etmeyen sözcükler (ay/gün adları, genel unvanlar)
+_GENERIC_CAPITALIZED = {
+    "ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık",
+    "pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar", "son", "dakika", "flaş", "resmi",
+    "tsi", "video", "foto", "galeri", "i̇şte", "işte",
+}
+_SENTENCE_START_RE = re.compile(r"(?:^|[.!?:;\n\"“'‘(\-–—|]\s*)$")
+
+
+def names_specific_subject(article: dict) -> bool:
+    """Haber belirli bir sporcu/kulüp/kişi hakkında mı? Türkçe başlık ve özetler cümle düzeninde yazılır:
+    cümle başı dışında büyük harfle başlayan sözcük (Güler, Ronaldo'nun, NBA) özel isimdir. Büyük kulüp adı
+    cümle başında da yakalanır. Böyle haberde stok video/foto haberle ilgisiz görünür: haberin kendi fotoğrafı."""
+    title = article.get("title_orig") or article.get("title", "")
+    text = f"{title}. {article.get('summary', '')}"
+    if any(b in text.lower() for b in _VIDEO_BIG_FOOTBALL):
+        return True
+    for m in re.finditer(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû][\wÇĞİÖŞÜçğıöşüâîû'’.]*", text):
+        w = m.group(0)
+        if not w[0].isupper():
+            continue
+        base = re.split(r"['’]", w)[0].rstrip(".")
+        # Cümle başında: yalnız kesme işaretli (Türkçede yalnız özel isim alır: NBA'de) ya da kısaltma (UEFA) sayılır
+        if _SENTENCE_START_RE.search(text[:m.start()]) and not (re.search(r"['’]", w) or (len(base) >= 2 and base.isupper())):
+            continue
+        base = base.lower()
+        if len(base) < 2 or base in _GENERIC_CAPITALIZED:
+            continue
+        return True
+    return False
+
+
+def _list_item_photo(it: dict, out_img: Path):
+    """Gece listesi videosunda madde belirli kişi/kulüp hakkındaysa haberin kendi fotoğrafı (True/False);
+    genel konuysa None (stok klip denenir)."""
+    art = {"title": it.get("title_orig") or it.get("title", ""), "summary": it.get("sum", ""),
+           "source": it.get("source", ""), "link": it.get("link", ""), "image_url": it.get("img", "")}
+    if not names_specific_subject(art):
+        return None
+    if not (art["link"] or art["image_url"]):
+        return False
+    try:
+        return bool(fetch_article_image(art, out_img))
+    except Exception as exc:
+        print(f"Liste maddesi fotoğrafı alınamadı: {exc}")
+        return False
+
+
 def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, data: dict) -> dict | None:
     """Önce telifsiz spor stok klipleriyle Reels üretir; olmazsa eski fotoğraflı Reels'e döner.
     Ölüm/şiddet/soruşturma haberinde stok görüntü yanıltıcı olur: haber fotoğrafı kullanılır.
+    Belirli bir sporcu/kulüp haberinde (Arda Güler, Beşiktaş...) stok görüntü alakasız durur: yalnız haberin
+    (ya da aynı konudaki yedek haberin) güncel fotoğrafı kullanılır; o da yoksa Reels atlanır (ReelImageError).
     Dönen: {"credit", "records"} (stok video) veya None (fotoğraflı Reels)."""
     text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
     res = None
-    if not _SPORT_STOCK_SENSITIVE_RE.search(text):
+    if names_specific_subject(article):
+        print("Haber belirli bir kişi/kulüp hakkında: stok video yerine haberin kendi fotoğrafıyla Reels.")
+    elif not _SPORT_STOCK_SENSITIVE_RE.search(text):
         accent = get_dynamic_accent(article["category"], article["title"])
         res = video_reels.build_stock_news_reel(
             article, OUTPUT_REEL,
@@ -5154,7 +5206,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 accent_hex=rgb_to_ffmpeg_hex(ACCENT_EMERALD), data=data, profile="sport", synth_wav_fn=_video_synth_wav,
                 queries_for=lambda it: pick_pixabay_queries({"title": it.get("title", ""), "summary": it.get("sum", ""),
                                                              "category": it.get("category", "")}),
-                forbidden_tags=tuple(PIXABAY_FORBIDDEN_TAGS) + video_reels.DEFAULT_FORBIDDEN, pixabay_category="sports")
+                forbidden_tags=tuple(PIXABAY_FORBIDDEN_TAGS) + video_reels.DEFAULT_FORBIDDEN, pixabay_category="sports",
+                photo_for=_list_item_photo)
             if res:
                 cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
                        + "\n\nBugünün en büyük spor haberi hangisiydi? Numarasını yaz.\n\n"
@@ -5379,6 +5432,8 @@ def main():
             "title": b_article["title"],
             **({"title_orig": b_article["title_orig"]} if b_article.get("title_orig") else {}),
             "sum": str(b_article.get("summary", ""))[:240],
+            "link": b_article.get("link", ""),
+            **({"img": b_article["image_url"]} if b_article.get("image_url") else {}),
         })
         data["daily_counts"][today_key]["breaking"] = data["daily_counts"][today_key].get("breaking", 0) + 1
         data["last_breaking_iso"] = now_tr.isoformat()
@@ -5423,6 +5478,8 @@ def main():
                 "title": article["title"],
                 **({"title_orig": article["title_orig"]} if article.get("title_orig") else {}),
                 "sum": str(article.get("summary", ""))[:240],
+                "link": article.get("link", ""),
+                **({"img": article["image_url"]} if article.get("image_url") else {}),
             })
             data["last_source"] = article["source"]
             data["last_category"] = article["category"]
@@ -5471,6 +5528,8 @@ def main():
             "title": article["title"],
             **({"title_orig": article["title_orig"]} if article.get("title_orig") else {}),
             "sum": str(article.get("summary", ""))[:240],
+            "link": article.get("link", ""),
+            **({"img": article["image_url"]} if article.get("image_url") else {}),
         })
         data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
         data["last_post_iso"] = now_tr.isoformat()
@@ -5539,6 +5598,8 @@ def main():
         "title": article["title"],
         **({"title_orig": article["title_orig"]} if article.get("title_orig") else {}),
         "sum": str(article.get("summary", ""))[:240],
+        "link": article.get("link", ""),
+        **({"img": article["image_url"]} if article.get("image_url") else {}),
     })
     data["daily_counts"][today_key]["reels"] = data["daily_counts"][today_key].get("reels", 0) + 1
     data["last_post_iso"] = now_tr.isoformat()
