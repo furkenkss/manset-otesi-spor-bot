@@ -3520,24 +3520,35 @@ def collect_match_photos(ev: dict, home_tr: str, away_tr: str, work: Path, max_p
 
 
 def _dryrun_drawing_debug(pairs: list, audit_log: list, src_verdicts: list) -> None:
-    """Deneme modunda önce/sonra karşılaştırmasını ve denetçi kararlarını dryrun_out'a yazar (yayın yok)."""
+    """Deneme modunda önce/sonra karşılaştırmasını (onaylı ve reddedilen tüm çizimler, karar yazılı) ve denetçi
+    kararlarını dryrun_out'a yazar (yayın yok)."""
     if not DRY_RUN:
         return
     try:
         out = Path("dryrun_out")
         out.mkdir(exist_ok=True)
-        (out / "cizim_denetcisi.json").write_text(
+        tag = time.strftime("%H%M%S")
+        (out / f"cizim_denetcisi_{tag}.json").write_text(
             json.dumps({"kaynak_fotograflar": src_verdicts, "cizimler": audit_log}, ensure_ascii=False, indent=1),
             encoding="utf-8")
-        if not pairs:
+        rows = [r for r in audit_log if r.get("src") and r.get("out") and Path(r["out"]).exists()]
+        if not rows:
+            rows = [{"src": str(s_), "out": str(d), "approve": True, "issues": []} for d, s_ in pairs]
+        if not rows:
             return
         cw = 540
-        sheet = Image.new("RGB", (cw * 2, cw * len(pairs)), (9, 14, 28))
-        for i, (drawing, src) in enumerate(pairs):
-            for j, path in enumerate((src, drawing)):
+        sheet = Image.new("RGB", (cw * 2, (cw + 70) * len(rows)), (9, 14, 28))
+        d = ImageDraw.Draw(sheet)
+        f = ai_illustration._font(22)
+        for i, r in enumerate(rows):
+            y = i * (cw + 70)
+            for j, path in enumerate((r["src"], r["out"])):
                 with Image.open(path) as im:
-                    sheet.paste(ImageOps.fit(im.convert("RGB"), (cw, cw), Image.LANCZOS), (j * cw, i * cw))
-        sheet.save(out / "cizim_once_sonra.jpg", "JPEG", quality=88)
+                    sheet.paste(ImageOps.fit(im.convert("RGB"), (cw, cw), Image.LANCZOS), (j * cw, y))
+            verdict = ("ONAY" if r.get("approve") else "RED: " + "; ".join(r.get("issues") or []))[:95]
+            d.text((12, y + cw + 10), f"{Path(r['out']).name}  {verdict}", font=f,
+                   fill=(120, 230, 140) if r.get("approve") else (255, 120, 120))
+        sheet.save(out / f"cizim_once_sonra_{tag}.jpg", "JPEG", quality=85)
     except Exception as exc:
         print(f"Deneme çıktısı (önce/sonra) yazılamadı: {exc}")
 

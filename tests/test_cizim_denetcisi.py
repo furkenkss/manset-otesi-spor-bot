@@ -148,7 +148,7 @@ def fake_post(url, headers=None, files=None, timeout=None, **kw):
 
 orig_post = ai.requests.post
 ai.requests.post = fake_post
-ok = ai.cf_photo_to_drawing(big, "out/d.jpg", "black and white for one team")
+ok = ai.cf_photo_to_drawing(big, "out/d.jpg", "black and white for one team", seed=7)
 ai.requests.post = orig_post
 check(ok and Path("out/d.jpg").exists(), "fotoğraf çizime çevrilir")
 c = calls[0]
@@ -157,8 +157,9 @@ fname, raw, mime = c["files"]["input_image_0"]
 with Image.open(io.BytesIO(raw)) as im:
     check(max(im.size) < 512, f"girdi görseli 512'den küçük ({im.size})")
 prompt = c["files"]["prompt"][1]
-check("faceless" in prompt and "stars" in prompt and "black and white" in prompt, "çevirme istemi: yüzsüz, yıldızsız, forma rengi")
+check("blank" in prompt and "stars" in prompt and "black and white" in prompt, "çevirme istemi: yüzsüz, yıldızsız, forma rengi")
 check("tok" not in json.dumps(c["files"]["prompt"]), "token isteme yazılmaz")
+check(c["files"]["seed"][1] == "7", "tohum gönderilir")
 
 ai.requests.post = lambda *a, **k: Resp(400, text="bad acc tok")
 check(ai.cf_photo_to_drawing(big, "out/e.jpg") is False, "CF hatasında False")
@@ -166,14 +167,14 @@ ai.requests.post = orig_post
 
 # --- generate_photo_drawings: onaysız çizim düşer ---
 orig_conv = ai.cf_photo_to_drawing
-ai.cf_photo_to_drawing = lambda src, out, kits="", size=1024: make_img(out) and True
-verd = iter([True, False, True])
+ai.cf_photo_to_drawing = lambda src, out, kits="", size=1024, seed=None: make_img(out) and True
+verd = iter([True, False, False, True])
 cd.audit_drawings = lambda paths, caps, scenes=None, data=None, requests_mod=None, log=None: (
     (paths, caps) if next(verd) else ([], []))
 data = {}
 pairs = ai.generate_photo_drawings([img, p2, p3], "Beşiktaş Rizespor", "w2", data, max_out=4)
 check([s.name for _d, s in pairs] == ["a.jpg", "c.jpg"], "fotoğraftan çizimde yalnız onaylılar kalır")
-check(sum(data["ai_illustrations"].values()) == 3, "her çevirme kotadan düşer")
+check(sum(data["ai_illustrations"].values()) == 4, "her deneme kotadan düşer (reddedilen foto 2 kez denendi)")
 ai.cf_photo_to_drawing, cd.audit_drawings = orig_conv, orig_audit
 
 # --- maç verisinden başlıklar ---
@@ -241,7 +242,7 @@ card = make_img("latest_post.jpg", size=(1080, 1350), color=(10, 20, 40))
 os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"], os.environ["GEMINI_API_KEY"] = "a", "b", "c"
 ok = bot.build_match_drawing_reel(ev, "Beşiktaş", "Rizespor", goals, (232, 185, 60), {}, final_card=card)
 check(ok and bot.OUTPUT_REEL.exists() and bot.OUTPUT_REEL.stat().st_size > 10000, "maç sonu çizim Reels'i üretildi")
-check(Path("dryrun_out/cizim_once_sonra.jpg").exists() and Path("dryrun_out/cizim_denetcisi.json").exists(),
+check(list(Path("dryrun_out").glob("cizim_once_sonra_*.jpg")) and list(Path("dryrun_out").glob("cizim_denetcisi_*.json")),
       "deneme modunda önce/sonra ve denetçi kararları yazılır")
 ai.generate_photo_drawings = lambda *a, **k: [(photos[0], photos[0])]
 check(bot.build_match_drawing_reel(ev, "Beşiktaş", "Rizespor", goals, (1, 2, 3), {}) is False,
