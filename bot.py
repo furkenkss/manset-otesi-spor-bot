@@ -65,6 +65,7 @@ from category_desks import desk_review
 import spor_metin
 import account_guard
 import caption_label
+import shorts_telegram
 import sports_history
 import match_preview
 import ai_illustration
@@ -2557,6 +2558,8 @@ def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict
     ok = publish_reel(push_reel_to_github(), video_reels.append_credit(caption, res.get("credit", "")))
     if ok:
         video_reels.record_licenses(data, res.get("records", []), "günün fikstürü")
+        shorts_telegram.send_reel_for_shorts(
+            OUTPUT_REEL, f"Günün Fikstürü {now_tr.strftime('%d.%m.%Y')} | Bugün hangi maçlar var?", "fixture")
     return ok
 
 
@@ -3604,7 +3607,12 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
     if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
         if key not in data.get("video_matches_done", []):
             data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
-        return publish_reel(push_reel_to_github(), caption)
+        ok = publish_reel(push_reel_to_github(), caption)
+        if ok:
+            shorts_telegram.send_reel_for_shorts(
+                OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
+                "match_end")
+        return ok
     try:
         lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
         res = video_reels.render_data_reel(
@@ -3626,6 +3634,9 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
     ok = publish_reel(push_reel_to_github(), video_reels.append_credit(caption, res.get("credit", "")))
     if ok:
         video_reels.record_licenses(data, res.get("records", []), f"maç sonu {home_tr}-{away_tr}")
+        shorts_telegram.send_reel_for_shorts(
+            OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_title})",
+            "match_end")
     return ok
 
 
@@ -5926,6 +5937,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                        f"@mansetotesispor\n#maçsonucu #{tag_lg} #futbol #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, f"match_flow {headline}"):
                     write_step_summary("REEL - MAÇ AKIŞI", headline, lg_label)
+                    shorts_telegram.send_reel_for_shorts(
+                        OUTPUT_REEL, f"{headline} | Maçın Akışı ({lg_title})", "match_flow")
                 return True
             save_posted(data)
 
@@ -5950,6 +5963,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                        "@mansetotesispor\n#süperlig #puandurumu #futbol #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, "standings"):
                     write_step_summary("REEL - PUAN DURUMU", "Süper Lig", f"{len(rows)} takım")
+                    shorts_telegram.send_reel_for_shorts(
+                        OUTPUT_REEL, f"Süper Lig Puan Durumu | {rows[0].get('p', '')}. Hafta Sonrası", "standings")
                 return True
         save_posted(data)
 
