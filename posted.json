@@ -65,15 +65,10 @@
     "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama",
     "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/21/8-gollu-macta-kazanan-manisa-fk",
-    "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846"
+    "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846",
+    "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "Fotospor",
-      "title": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\"",
-      "d": "2026-12-20"
-    },
     {
       "category": "AVRUPA",
       "source": "A Spor",
@@ -219,6 +214,15 @@
       "sum": "Süper Lig'in 16. haftasında Trabzonspor zirve yarışında Kocaelispor'a 1-0'lık skorla mağlup oldu. Karşılaşmanın ardından bordo-mavililerde teknik direktör Thomas Reis açıklamalarda bulundu.",
       "link": "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846",
       "d": "2026-12-21"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "AjansSpor",
+      "title": "Trabzonspor 0-1 Kocaelispor maç sonucu",
+      "sum": "Futbol Haberleri Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Trabzonspor Kocaelispor Süper Lig Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Editör: Orhan Gülek Trabzonspor, Süper Lig'in 16. haftasında saha",
+      "link": "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/28a5cfcb-e2f6-44d5-bdd6-f029a58d8765.jpg",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -241,16 +245,16 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 8,
+      "reels": 9,
       "posts": 4,
       "stories": 7,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T23:21:11.670324+03:00",
+  "last_post_iso": "2026-12-21T23:39:48.858250+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Fotospor",
+  "last_source": "AjansSpor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -412,6 +416,15 @@
         "thomas"
       ],
       "title": "Thomas Reis: 5 puan fazla gibi gözüküyor ama..."
+    },
+    {
+      "ts": 1797885988.8143237,
+      "kw": [
+        "kocaelispor",
+        "sonucu",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor 0-1 Kocaelispor maç sonucu"
     }
   ],
   "posted_scores": [
@@ -469,7 +482,8 @@
     "0912": 1797879165.5523205,
     "1942": 1797882183.9903686,
     "1039": 1797883042.1663609,
-    "1127": 1797884472.1468315
+    "1127": 1797884472.1468315,
+    "2039": 1797885588.8587425
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -573,6 +587,10 @@
       [
         1797884802.5,
         "feed"
+      ],
+      [
+        1797885988.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -589,14 +607,14 @@
       "usage": 15,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -646,6 +664,10 @@
       [
         1797884802.5,
         "5ee306b63d840dc9"
+      ],
+      [
+        1797885988.8,
+        "721d10c3f3ef089d"
       ]
     ],
     "cooldown_warmup": true,
@@ -663,7 +685,7 @@
     ],
     "feed_pause_until": 1797895747.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -900,6 +922,12 @@
       "t": "Thomas Reis: 5 puan fazla gibi gözüküyor ama...",
       "s": "Süper Lig'in 16. haftasında Trabzonspor zirve yarışında Kocaelispor'a 1-0'lık skorla mağlup oldu. Karşılaşmanın ardından bordo-mavililerde teknik direktör Thomas Reis açıklamalarda bulundu.",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Trabzonspor 0-1 Kocaelispor maç sonucu",
+      "s": "Futbol Haberleri Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Trabzonspor Kocaelispor Süper Lig Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Editör: Orhan Gülek Trabzonspor, Süper Lig'in 16. haftasında saha",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -909,7 +937,7 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 83,
+      "publish": 89,
       "other": 33,
       "limit": 3
     }
@@ -1139,7 +1167,7 @@
     "last_category": "BASKETBOL"
   },
   "ai_illustrations": {
-    "2026-12-21": 12
+    "2026-12-21": 16
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1149,5 +1177,103 @@
   },
   "video_matches_done": [
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
+  ],
+  "standings_snap": [
+    {
+      "ts": 1797885588.85825,
+      "total": 288,
+      "rows": {
+        "galatasaray": [
+          16,
+          39,
+          1
+        ],
+        "besiktas": [
+          16,
+          35,
+          2
+        ],
+        "trabzonspor": [
+          16,
+          34,
+          3
+        ],
+        "amed sfk": [
+          16,
+          33,
+          4
+        ],
+        "kocaelispor": [
+          16,
+          30,
+          5
+        ],
+        "fenerbahce": [
+          16,
+          28,
+          6
+        ],
+        "kasimpasa": [
+          16,
+          28,
+          7
+        ],
+        "basaksehir": [
+          16,
+          25,
+          8
+        ],
+        "caykur rizespor": [
+          16,
+          23,
+          9
+        ],
+        "goztepe": [
+          16,
+          22,
+          10
+        ],
+        "genclerbirligi": [
+          16,
+          18,
+          11
+        ],
+        "konyaspor": [
+          16,
+          17,
+          12
+        ],
+        "corum fk": [
+          16,
+          16,
+          13
+        ],
+        "erzurum bb": [
+          16,
+          16,
+          14
+        ],
+        "alanyaspor": [
+          16,
+          14,
+          15
+        ],
+        "samsunspor": [
+          16,
+          14,
+          16
+        ],
+        "gaziantep fk": [
+          16,
+          9,
+          17
+        ],
+        "eyupspor": [
+          16,
+          4,
+          18
+        ]
+      }
+    }
   ]
 }
