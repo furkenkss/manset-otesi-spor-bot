@@ -69,7 +69,7 @@ r = cd.review_drawing(img, "goal scene", requests_mod=fr)
 check(r["approve"] is True and not r["fallback"], "temiz çizim onaylanır")
 sent = fr.calls[0]["json"]["contents"][0]["parts"]
 check(any("inline_data" in p for p in sent), "görsel Gemini'ye gönderilir")
-check("three stars" in sent[0]["text"] and "faceless" in sent[0]["text"], "istem yıldız ve yüz kuralını içerir")
+check("three stars" in sent[0]["text"] and "eyes" in sent[0]["text"] and "Hair, ears" in sent[0]["text"], "istem yıldız ve yüz kuralını içerir (saç/kulak serbest)")
 check(fr.calls[0]["headers"]["x-goog-api-key"] == "test-key" and "key=" not in fr.calls[0]["url"], "anahtar başlıkta")
 
 fr = FakeReq([gemini_json({"approve": False, "issues": ["solda üç yıldız var"]})])
