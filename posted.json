@@ -216,7 +216,7 @@
     },
     "2026-12-21": {
       "reels": 4,
-      "posts": 2,
+      "posts": 3,
       "stories": 4,
       "breaking": 0,
       "originals": 1
@@ -237,7 +237,8 @@
       "history_today"
     ],
     "2026-12-21": [
-      "original_am"
+      "original_am",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
@@ -351,7 +352,8 @@
     "1524": 1797866694.1455448,
     "breaking-16": 1797870227.6996922,
     "1642": 1797871372.5579062,
-    "0742": 1797873131.7440333
+    "0742": 1797873131.7440333,
+    "1727": 1797874070.0719557
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -419,6 +421,10 @@
       [
         1797873308.8,
         "story"
+      ],
+      [
+        1797874147.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -429,14 +435,14 @@
       1797833804.7
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797863052.5,
+    "last_limit_hit": 1797874147.6,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
       "ts": 1797871372.6,
       "usage": 6,
       "total": 100
     },
-    "last_tagset": "88079f71da",
+    "last_tagset": "940d340031",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -467,6 +473,10 @@
       [
         1797871606.6,
         "94870198d29e1ecc"
+      ],
+      [
+        1797874148.3,
+        "c42948125ec4fa1d"
       ]
     ],
     "cooldown_warmup": true,
@@ -475,9 +485,14 @@
         "ts": 1797863052.8,
         "step": "post_publish",
         "hours": 3
+      },
+      {
+        "ts": 1797874147.9,
+        "step": "post_publish",
+        "hours": 6
       }
     ],
-    "feed_pause_until": 1797873852.8
+    "feed_pause_until": 1797895747.9
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
@@ -678,9 +693,9 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 49,
-      "other": 29,
-      "limit": 2
+      "publish": 52,
+      "other": 30,
+      "limit": 3
     }
   },
   "video_specials": {
