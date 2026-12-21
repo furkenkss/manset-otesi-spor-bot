@@ -199,9 +199,10 @@
     },
     "2026-12-21": {
       "reels": 1,
-      "posts": 0,
+      "posts": 1,
       "stories": 2,
-      "breaking": 0
+      "breaking": 0,
+      "originals": 1
     }
   },
   "last_post_iso": "2026-12-21T08:42:47.265648+03:00",
@@ -218,7 +219,9 @@
     "2026-12-20": [
       "history_today"
     ],
-    "2026-12-21": []
+    "2026-12-21": [
+      "original_am"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
@@ -287,7 +290,8 @@
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
     "1912": 1797793975.7260764,
-    "0542": 1797831767.5913465
+    "0542": 1797831767.5913465,
+    "0612": 1797833567.35042
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -327,26 +331,31 @@
       [
         1797831967.8,
         "feed"
+      ],
+      [
+        1797833804.7,
+        "feed"
       ]
     ],
     "blocks": [],
-    "cooldown_until": 1797815679.0,
-    "cooldown_reason": "post_publish (hesap yayın kısıtı)",
+    "cooldown_until": 1797855404.7,
+    "cooldown_reason": "carousel_publish (hesap yayın kısıtı)",
     "app_blocks": [
       1797777362.0,
       1797782689.2,
       1797782922.0,
-      1797794079.0
+      1797794079.0,
+      1797833804.7
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797794078.7,
+    "last_limit_hit": 1797833804.4,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
       "ts": 1797831767.6,
       "usage": 5,
       "total": 100
     },
-    "last_tagset": "59d402d8bf",
+    "last_tagset": "d29c94825e",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
@@ -354,8 +363,13 @@
       [
         1797831967.8,
         "ce017fa173654781"
+      ],
+      [
+        1797833805.1,
+        "b186e7b0f1e7a633"
       ]
-    ]
+    ],
+    "cooldown_warmup": true
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
@@ -532,8 +546,9 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 11,
-      "other": 12
+      "publish": 26,
+      "other": 14,
+      "limit": 1
     }
   },
   "video_specials": {
@@ -748,5 +763,13 @@
     "used": {
       "mu-cwc-2008": "2026-12-21"
     }
+  },
+  "original_content": {
+    "used": [
+      "kural-ofsayt",
+      "basket-24-saniye"
+    ],
+    "last_series": "BASKETBOL REHBERİ",
+    "last_category": "BASKETBOL"
   }
 }
