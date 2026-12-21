@@ -947,11 +947,36 @@ def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, categor
     return out_png
 
 
+def photo_to_clip(img: Path, out_mp4: Path, duration: float) -> Path | None:
+    """Haber fotoğrafından dikey, hafif yakınlaşan kısa klip: arkada fotoğrafın bulanık hâli, önde tam genişlikte
+    fotoğraf (yatay haber fotoğrafı dikeye büyütülüp bulanıklaşmasın)."""
+    frames = max(1, int(duration * FPS))
+    fc = (f"[0:v]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
+          f"scale={W}:{H},eq=brightness=-0.18[bg];"
+          f"[0:v]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)*0.32,setsar=1,"
+          f"zoompan=z='min(zoom+0.0009,1.08)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},"
+          f"format=yuv420p[v]")
+    try:
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(img), "-filter_complex", fc,
+                            "-map", "[v]", "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "20", "-pix_fmt", "yuv420p", str(out_mp4)], capture_output=True, text=True, timeout=120)
+        if r.returncode != 0 or not out_mp4.exists():
+            print(f"Fotoğraf klibi üretilemedi: {r.stderr[-300:]}")
+            return None
+        return out_mp4
+    except Exception as exc:
+        print(f"Fotoğraf klibi üretilemedi: {exc}")
+        return None
+
+
 def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dict, accent: tuple, accent_hex: str,
                     queries_for, data: dict, profile: str, synth_wav_fn=None, per_item: float = 2.8,
-                    forbidden_tags: tuple = DEFAULT_FORBIDDEN, pixabay_category: str = "") -> dict | None:
+                    forbidden_tags: tuple = DEFAULT_FORBIDDEN, pixabay_category: str = "",
+                    photo_for=None) -> dict | None:
     """Hızlı geçişli geri sayım listesi (5..1). `items`: [{"title", "category"}] (1. madde en önemli).
-    Her madde kendi telifsiz klibi üstünde; klip bulunamayan maddede koyu zemin. Başarılıysa {"credit", "records"}."""
+    Her madde kendi telifsiz klibi üstünde; klip bulunamayan maddede koyu zemin. Başarılıysa {"credit", "records"}.
+    `photo_for(item, out_img)`: True → maddede haberin kendi fotoğrafı (hareketli) kullanılır; False → madde belirli
+    kişi/kulüp hakkında ama fotoğraf yok (alakasız stok klip konmaz); None → stok klip denenir."""
     work = _ensure_dir(WORK_DIR / "list")
     items = [it for it in items if (it.get("title") or "").strip()][:5]
     if len(items) < 3:
@@ -966,6 +991,21 @@ def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dic
             print(f"Liste videosu: başlık sığmadı, madde atlandı: {it['title'][:50]}")
             continue
         clip = None
+        if photo_for is not None:
+            img = work / f"list_photo_{rank}.jpg"
+            try:
+                own = photo_for(it, img)
+            except Exception as exc:
+                print(f"Liste maddesi fotoğraf uyarısı: {exc}")
+                own = False
+            if own:
+                pclip = photo_to_clip(img, work / f"list_photo_{rank}.mp4", per_item + 0.6)
+                segs.append({"clip": str(pclip) if pclip else None, "probe_duration": per_item + 0.6 if pclip else 0,
+                             "overlay": ov})
+                continue
+            if own is False:
+                segs.append({"clip": None, "probe_duration": 0, "overlay": ov})
+                continue
         try:
             got = fetch_stock_clips(queries_for(it), work, need=1, used=used, forbidden_tags=forbidden_tags,
                                     pixabay_category=pixabay_category)
