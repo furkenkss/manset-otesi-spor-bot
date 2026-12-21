@@ -55,15 +55,10 @@
     "https://www.sozcu.com.tr/arda-guler-yuzyilin-en-yuksek-rakamina-ulasti-ronaldo-nun-rekorunu-kirdi-p392345",
     "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
     "https://www.aspor.com.tr/goztepe/2026/12/21/goztepe-brezilyali-futbolcu-jonathan-costayi-transfer-etti",
-    "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor"
+    "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor",
+    "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Anadolu Ajansı",
-      "title": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -184,6 +179,15 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor",
       "img": "https://iaaspr.tmgrup.com.tr/aa12e5/1200/1200/33/0/564/531?u=https://iaspr.tmgrup.com.tr/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor-1797860632157.jpeg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "AjansSpor",
+      "title": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu",
+      "sum": "Basketbol Haberleri Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Fenerbahçe Erkek Basketbol Takımı Beşiktaş Erkek Basketbol Takımı EuroLeague Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Editör: Orhan Gülek Fener",
+      "link": "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/04b02e8b-df9f-469e-a68e-9251610faaf1.png",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -206,17 +210,17 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 3,
+      "reels": 4,
       "posts": 2,
       "stories": 3,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T18:13:52.235884+03:00",
+  "last_post_iso": "2026-12-21T19:42:51.867967+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "AjansSpor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -273,6 +277,18 @@
         "çalışmaları"
       ],
       "title": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor"
+    },
+    {
+      "ts": 1797871606.6052177,
+      "kw": [
+        "belli",
+        "beşiktaş",
+        "derbisi",
+        "eksik",
+        "fenerbahçe",
+        "öncesi"
+      ],
+      "title": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu"
     }
   ],
   "posted_scores": [
@@ -319,7 +335,8 @@
     "1242": 1797856999.1569822,
     "1512": 1797866032.2362113,
     "1524": 1797866694.1455448,
-    "breaking-16": 1797870227.6996922
+    "breaking-16": 1797870227.6996922,
+    "1642": 1797871372.5579062
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -379,6 +396,10 @@
       [
         1797866886.9,
         "story"
+      ],
+      [
+        1797871606.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -392,15 +413,16 @@
     "last_limit_hit": 1797863052.5,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797866694.1,
-      "usage": 5,
+      "ts": 1797871372.6,
+      "usage": 6,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "88079f71da",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -422,6 +444,10 @@
       [
         1797866361.4,
         "80e2ff529f268637"
+      ],
+      [
+        1797871606.6,
+        "94870198d29e1ecc"
       ]
     ],
     "cooldown_warmup": true,
@@ -612,6 +638,12 @@
       "t": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor",
       "s": "Trendyol Süper Lig'in 16. haftasında Galatasaray, sahasında karşılaştığı Corendon Alanyaspor ile 1-1 berabere kaldı. Mücadelenin hemen ardından RAMS Park'ta zemin yenileme çalışmaları için harekete geçildi. Mücadelenin bitiş düdüğüyle birli",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu",
+      "s": "Basketbol Haberleri Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Fenerbahçe Erkek Basketbol Takımı Beşiktaş Erkek Basketbol Takımı EuroLeague Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Editör: Orhan Gülek Fener",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -621,8 +653,8 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 42,
-      "other": 28,
+      "publish": 46,
+      "other": 29,
       "limit": 2
     }
   },
@@ -849,12 +881,12 @@
     "last_category": "BASKETBOL"
   },
   "ai_illustrations": {
-    "2026-12-21": 6
+    "2026-12-21": 9
   },
   "cizim_denetcisi": {
     "2026-12-21": {
       "onay": 1,
-      "red": 5
+      "red": 8
     }
   }
 }
