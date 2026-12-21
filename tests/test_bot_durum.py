@@ -85,12 +85,15 @@ class Actions(unittest.TestCase):
             {"name": "Manşet Ötesi Haber Bot", "event": "workflow_dispatch", "created_at": "2026-12-21T09:42:00Z",
              "jobs_url": "J1", "html_url": "https://github.com/x/1"},
             {"name": "Manşet Ötesi Haber Bot", "event": "schedule", "created_at": "2026-12-21T10:00:00Z",
-             "jobs_url": "J2", "html_url": "https://github.com/x/2"}]}
+             "jobs_url": "J2", "html_url": "https://github.com/x/2", "path": ".github/workflows/instagram_news_bot.yml"},
+            {"name": "ornek-cizim (gecici, yayinlamaz)", "event": "workflow_dispatch", "created_at": "2026-12-21T10:30:00Z",
+             "jobs_url": "J3", "html_url": "https://github.com/x/3", "path": ".github/workflows/ornek_cizim.yml"}]}
         jobs = {
             "J1?per_page=10": {"jobs": [{"steps": [{"name": "Run News Bot", "conclusion": "failure"},
                                                    {"name": bd.DENEME_ADIMI, "conclusion": "success"}]}]},
             "J2?per_page=10": {"jobs": [{"steps": [{"name": "Run News Bot", "conclusion": "failure"},
-                                                   {"name": bd.DENEME_ADIMI, "conclusion": "skipped"}]}]}}
+                                                   {"name": bd.DENEME_ADIMI, "conclusion": "skipped"}]}]},
+            "J3?per_page=10": {"jobs": [{"steps": [{"name": "Run python tools/ornek_cizim.py", "conclusion": "failure"}]}]}}
         def sahte(url, token="", timeout=20):
             return json.dumps(runs if "api.github.com" in url else jobs[url]).encode()
         eski, bd._http = bd._http, sahte
@@ -101,6 +104,7 @@ class Actions(unittest.TestCase):
         self.assertTrue(h[0]["tur"].startswith("deneme"))
         self.assertEqual(h[1]["tur"], "canlı tur")
         self.assertEqual(h[1]["dusen_adim"], "Run News Bot")
+        self.assertTrue(h[2]["tur"].startswith("yardımcı"))
 
 
 if __name__ == "__main__":
