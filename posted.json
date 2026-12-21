@@ -52,15 +52,10 @@
     "https://www.aspor.com.tr/futbol/2026/12/19/barcelona-sahasinda-real-sociedadi-3-golle-gecti",
     "https://www.cnnturk.com/spor/futbol/ugur-ucar-galatasarayda-cok-kaliteli-oyuncular-var-3509369",
     "https://www.aspor.com.tr/basketbol/2026/12/20/besiktas-reggie-perryyi-kadrosuna-katti",
-    "https://www.sozcu.com.tr/arda-guler-yuzyilin-en-yuksek-rakamina-ulasti-ronaldo-nun-rekorunu-kirdi-p392345"
+    "https://www.sozcu.com.tr/arda-guler-yuzyilin-en-yuksek-rakamina-ulasti-ronaldo-nun-rekorunu-kirdi-p392345",
+    "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Beşiktaş Kulübü divan kurulu toplantısı başladı",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -176,6 +171,14 @@
       "title": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
       "sum": "La Liga'da 21 net gol fırsatına ulaşan Arda Güler, Cristiano Ronaldo'nun rekorunu kırarak Real Madrid'de 2000'li yılların en yüksek rakamına ulaştı. Real Madrid 'deki en etkileyici sezonunu geçiren Arda Güler, İspanya'da tarih yazmaya devam",
       "d": "2026-12-21"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı",
+      "sum": "Türkiye Basketbol Federasyonu (TBF) Başkanı Hidayet Türkoğlu, 21 Aralık Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -198,17 +201,17 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 2,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T08:42:47.265648+03:00",
+  "last_post_iso": "2026-12-21T15:43:19.156586+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -250,6 +253,18 @@
         "yüzyılın"
       ],
       "title": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı"
+    },
+    {
+      "ts": 1797857552.92635,
+      "kw": [
+        "basketbol",
+        "başkanı",
+        "dünya",
+        "günü",
+        "kutladı",
+        "türkoğlu"
+      ],
+      "title": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı"
     }
   ],
   "posted_scores": [
@@ -291,7 +306,8 @@
     "1603": 1797782758.9372268,
     "1912": 1797793975.7260764,
     "0542": 1797831767.5913465,
-    "0612": 1797833567.35042
+    "0612": 1797833567.35042,
+    "1242": 1797856999.1569822
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -335,6 +351,10 @@
       [
         1797833804.7,
         "feed"
+      ],
+      [
+        1797857552.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -355,9 +375,10 @@
       "usage": 6,
       "total": 100
     },
-    "last_tagset": "d29c94825e",
+    "last_tagset": "1d337e239b",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -367,12 +388,16 @@
       [
         1797833805.1,
         "b186e7b0f1e7a633"
+      ],
+      [
+        1797857552.7,
+        "3aaa7b4fe2742c0e"
       ]
     ],
     "cooldown_warmup": true,
     "feed_pauses": []
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -538,6 +563,12 @@
       "t": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
       "s": "La Liga'da 21 net gol fırsatına ulaşan Arda Güler, Cristiano Ronaldo'nun rekorunu kırarak Real Madrid'de 2000'li yılların en yüksek rakamına ulaştı. Real Madrid 'deki en etkileyici sezonunu geçiren Arda Güler, İspanya'da tarih yazmaya devam",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı",
+      "s": "Türkiye Basketbol Federasyonu (TBF) Başkanı Hidayet Türkoğlu, 21 Aralık Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -547,8 +578,8 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 26,
-      "other": 23,
+      "publish": 30,
+      "other": 24,
       "limit": 1
     }
   },
