@@ -55,6 +55,16 @@ BLOCK_COOLDOWN_STEPS_H = (3, 12, 24)  # hesap düzeyi eylem engeli; 24 saatte te
 # yine geldi). Kısa ve kademeli bekle (12 saatlik bekleme hesabı gün boyu durduruyordu).
 APP_BLOCK_STEPS_H = (1, 3, 6)
 
+# Akış (Post/Carousel) yayın kısıtı duraklatması: code 4 + 2207051 yalnızca akış yayınında (post_publish/carousel_publish)
+# gelir, gönderi doğrulanınca yayında çıkmış oluyor; Story/Reels hiç takılmıyor. Böyle durumda hesabın tamamı
+# soğumaya alınmaz, yalnızca Post/Carousel/özgün carousel duraklatılır; Story ve Reels sürer.
+FEED_PAUSE_H = 3                 # akış gönderisi duraklatması (saat)
+FEED_PAUSE_REPEAT_H = 6          # 24 saat içinde ikinci akış kısıtında duraklatma (saat)
+FEED_PAUSE_REPEAT_WINDOW_H = 24
+FEED_PAUSE_KEEP_DAYS = 14        # posted.json > account_guard > feed_pauses kayıt süresi
+FEED_PAUSE_MODES = ("post", "original")   # akış gönderisi yapan tur kipleri (Reels ve Story duraklatılmaz)
+FEED_PAUSE_STEPS = ("post_publish", "carousel_publish")  # doğrulanmış yayında hesabı değil yalnız akışı duraklatan adımlar
+
 # Hesap düzeyinde engel/şüphe anlamına gelen Meta hata işaretleri
 ACCOUNT_BLOCK_CODES = ("368",)
 ACCOUNT_BLOCK_SUBCODES = ("2207051", "2207042")
@@ -81,6 +91,7 @@ def _state() -> dict:
     st.setdefault("log", [])
     st.setdefault("blocks", [])
     st.setdefault("app_blocks", [])
+    st.setdefault("feed_pauses", [])
     if not st.get("policy_v2"):
         # Eski sürüm code 4 + 2207051'i hesap engeli sayıp 12-24 saat bekletiyordu: kayıtları hesap yayın kısıtına
         # taşı ve süren beklemeyi yeni kademeye göre (son engelden 1/3/6 saat) kısalt
@@ -114,6 +125,7 @@ def _prune(st: dict, now: float) -> None:
     st["log"] = [e for e in st["log"] if now - float(e[0]) < 48 * 3600][-200:]
     st["blocks"] = [b for b in st["blocks"] if now - float(b) < 24 * 3600]
     st["app_blocks"] = [b for b in st.get("app_blocks", []) if now - float(b) < 24 * 3600]
+    st["feed_pauses"] = [e for e in st.get("feed_pauses", []) if now - float(e.get("ts", 0)) < FEED_PAUSE_KEEP_DAYS * 86400]
 
 
 def _fmt_tr(ts: float) -> str:
@@ -316,6 +328,44 @@ def note_caption(caption: str, now: float | None = None) -> None:
     _persist()
 
 
+def record_feed_pause(step: str = "", now: float | None = None) -> float:
+    """Doğrulanmış akış yayınında code 4 + 2207051: hesabı soğumaya almadan yalnız akış gönderilerini duraklatır.
+    24 saat içinde ikinci akış kısıtında süre FEED_PAUSE_REPEAT_H. Döndürdüğü değer duraklatma süresi (saat)."""
+    now = time.time() if now is None else now
+    st = _state()
+    _prune(st, now)
+    repeat = any(now - float(e.get("ts", 0)) < FEED_PAUSE_REPEAT_WINDOW_H * 3600 for e in st["feed_pauses"])
+    hours = FEED_PAUSE_REPEAT_H if repeat else FEED_PAUSE_H
+    st["feed_pauses"].append({"ts": round(now, 1), "step": step, "hours": hours})
+    until = now + hours * 3600
+    if until > float(st.get("feed_pause_until", 0) or 0):
+        st["feed_pause_until"] = round(until, 1)
+    _persist()
+    return hours
+
+
+def feed_pause_until(now: float | None = None) -> float:
+    """Akış duraklatması sürüyorsa bitiş zamanı (epoch), yoksa 0."""
+    now = time.time() if now is None else now
+    until = float(_state().get("feed_pause_until", 0) or 0)
+    return until if until > now else 0.0
+
+
+def feed_paused(now: float | None = None) -> bool:
+    return bool(feed_pause_until(now))
+
+
+def feed_pause_message(now: float | None = None) -> str:
+    until = feed_pause_until(now)
+    if not until:
+        return ""
+    return f"Akış gönderileri (Post/Carousel) duraklatıldı; {_fmt_tr(until)} TSİ'ye kadar. Story ve Reels devam ediyor"
+
+
+def feed_pause_notice(hours: float) -> str:
+    return f"Akış gönderileri {hours:g} saat duraklatıldı; Story/Reels devam ediyor"
+
+
 def classify_error(body: str, code: str = "", subcode: str = "") -> str:
     """'account' (hesap düzeyi engel/spam şüphesi/kota), 'app_block' (hesap yayın kısıtı: code 4 + 2207051), 'app' (saf uygulama istek limiti) veya ''."""
     body = body or ""
@@ -412,6 +462,10 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
     until = float(st.get("cooldown_until", 0) or 0)
     if until > now:
         return False, 0, f"Hesap soğumada ({st.get('cooldown_reason', 'Meta engeli')}); {_fmt_tr(until)} TSİ'ye kadar paylaşım yok"
+
+    # Akış duraklatması: Post/Carousel turları atlanır (Story/Reels etkilenmez)
+    if mode in FEED_PAUSE_MODES and feed_paused(now):
+        return False, 0, feed_pause_message(now)
 
     # Soğuma yeni bittiyse (ısınma): bitiş dakikasında yayın yok, ilk yayın en az WARMUP_FIRST_DELAY_MIN dk sonra
     warm_until = warmup_until(now)
