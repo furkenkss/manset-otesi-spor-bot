@@ -53,7 +53,8 @@
     "https://www.cnnturk.com/spor/futbol/ugur-ucar-galatasarayda-cok-kaliteli-oyuncular-var-3509369",
     "https://www.aspor.com.tr/basketbol/2026/12/20/besiktas-reggie-perryyi-kadrosuna-katti",
     "https://www.sozcu.com.tr/arda-guler-yuzyilin-en-yuksek-rakamina-ulasti-ronaldo-nun-rekorunu-kirdi-p392345",
-    "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004"
+    "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
+    "https://www.aspor.com.tr/goztepe/2026/12/21/goztepe-brezilyali-futbolcu-jonathan-costayi-transfer-etti"
   ],
   "today_items": [
     {
@@ -299,7 +300,7 @@
     "0603": 1797746628.7270904,
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
-    "1324": 1797773122.3410487,
+    "1324": 1797859488.685909,
     "breaking-14": 1797776636.122235,
     "1427": 1797776873.8190742,
     "1433": 1797777251.3816729,
@@ -803,5 +804,14 @@
     ],
     "last_series": "BASKETBOL REHBERİ",
     "last_category": "BASKETBOL"
+  },
+  "ai_illustrations": {
+    "2026-12-21": 3
+  },
+  "cizim_denetcisi": {
+    "2026-12-21": {
+      "onay": 0,
+      "red": 3
+    }
   }
 }
