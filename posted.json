@@ -203,7 +203,7 @@
     },
     "2026-12-21": {
       "reels": 2,
-      "posts": 1,
+      "posts": 2,
       "stories": 2,
       "breaking": 0,
       "originals": 1
@@ -229,17 +229,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797773373.7572474,
-      "kw": [
-        "beşiktaş",
-        "kadrosuna",
-        "kattı",
-        "perry",
-        "reggie"
-      ],
-      "title": "Beşiktaş, Reggie Perry'yi kadrosuna kattı"
-    },
     {
       "ts": 1797831967.9643447,
       "kw": [
@@ -278,7 +267,8 @@
   "prev_standings": {},
   "posted_matchdays": [
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
-    "2026-12-19|tur.1|Galatasaray|Alanyaspor"
+    "2026-12-19|tur.1|Galatasaray|Alanyaspor",
+    "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
   ],
   "token_check_date": "2026-12-21",
   "daily_summary_posted_dates": [
@@ -301,7 +291,7 @@
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
     "1324": 1797859488.685909,
-    "breaking-14": 1797776636.122235,
+    "breaking-14": 1797863032.9723244,
     "1427": 1797776873.8190742,
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
@@ -356,6 +346,10 @@
       [
         1797857552.7,
         "feed"
+      ],
+      [
+        1797863052.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -369,14 +363,14 @@
       1797833804.7
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797833804.4,
+    "last_limit_hit": 1797863052.5,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797858828.9,
-      "usage": 7,
+      "ts": 1797863033.0,
+      "usage": 6,
       "total": 100
     },
-    "last_tagset": "1d337e239b",
+    "last_tagset": "3acd2ab61d",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
@@ -393,10 +387,21 @@
       [
         1797857552.7,
         "3aaa7b4fe2742c0e"
+      ],
+      [
+        1797863053.3,
+        "54f8e79b169e8d46"
       ]
     ],
     "cooldown_warmup": true,
-    "feed_pauses": []
+    "feed_pauses": [
+      {
+        "ts": 1797863052.8,
+        "step": "post_publish",
+        "hours": 3
+      }
+    ],
+    "feed_pause_until": 1797873852.8
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
@@ -579,9 +584,9 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 30,
-      "other": 25,
-      "limit": 1
+      "publish": 33,
+      "other": 27,
+      "limit": 2
     }
   },
   "video_specials": {
