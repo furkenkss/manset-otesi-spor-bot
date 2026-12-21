@@ -947,15 +947,33 @@ def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, categor
     return out_png
 
 
-def photo_to_clip(img: Path, out_mp4: Path, duration: float) -> Path | None:
-    """Haber fotoğrafından dikey, hafif yakınlaşan kısa klip: arkada fotoğrafın bulanık hâli, önde tam genişlikte
-    fotoğraf (yatay haber fotoğrafı dikeye büyütülüp bulanıklaşmasın)."""
+def _motion_zoompan(motion: str, frames: int, size: str) -> str:
+    """zoompan ifadesi: zoom_in / zoom_out / pan_left / pan_right (bilinmeyen: zoom_in)."""
+    if motion == "zoom_out":
+        z = "z='if(lte(on,1),1.12,max(zoom-0.0009,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    elif motion == "pan_left":
+        z = f"z='1.10':x='max(0,(iw-iw/zoom)*(1-on/{frames}))':y='ih/2-(ih/zoom/2)'"
+    elif motion == "pan_right":
+        z = f"z='1.10':x='min(iw-iw/zoom,(iw-iw/zoom)*(on/{frames}))':y='ih/2-(ih/zoom/2)'"
+    else:
+        z = "z='min(zoom+0.0009,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+    return f"zoompan={z}:d={frames}:s={size}:fps={FPS}"
+
+
+def photo_to_clip(img: Path, out_mp4: Path, duration: float, motion: str = "zoom_in", framed: bool = False) -> Path | None:
+    """Haber fotoğrafından dikey kısa klip: arkada fotoğrafın bulanık hâli, önde tam genişlikte fotoğraf
+    (yatay haber fotoğrafı dikeye büyütülüp bulanıklaşmasın). motion: zoom_in / zoom_out / pan_left / pan_right.
+    framed=True: img zaten 1080x1920 hazır kare (ör. bot'un çerçeveli Reels zemini); yalnız hareket uygulanır."""
     frames = max(1, int(duration * FPS))
-    fc = (f"[0:v]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
-          f"scale={W}:{H},eq=brightness=-0.18[bg];"
-          f"[0:v]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)*0.32,setsar=1,"
-          f"zoompan=z='min(zoom+0.0009,1.08)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={FPS},"
-          f"format=yuv420p[v]")
+    if framed:
+        fc = (f"[0:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},setsar=1,"
+              f"{_motion_zoompan(motion, frames, f'{W}x{H}')},setsar=1,format=yuv420p[v]")
+    else:
+        fc = (f"[0:v]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
+              f"scale={W}:{H},eq=brightness=-0.18[bg];"
+              f"[0:v]scale={W}:-2[fg];[bg][fg]overlay=0:(H-h)*0.32,setsar=1,"
+              f"{_motion_zoompan(motion, frames, f'{W}x{H}')},"
+              f"format=yuv420p[v]")
     try:
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(img), "-filter_complex", fc,
                             "-map", "[v]", "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast",
@@ -966,6 +984,27 @@ def photo_to_clip(img: Path, out_mp4: Path, duration: float) -> Path | None:
         return out_mp4
     except Exception as exc:
         print(f"Fotoğraf klibi üretilemedi: {exc}")
+        return None
+
+
+def video_to_framed_clip(src: Path, out_mp4: Path, duration: float, top: int = 330) -> Path | None:
+    """Yatay haber videosunu dikey Reels düzenine yerleştirir: arkada aynı videonun bulanık hâli, üstte (başlık
+    katmanının boş bıraktığı bölgede) tam genişlikte video. Orijinal ses atılır (yorum/müzik telifli olabilir)."""
+    fc = (f"[0:v]split[a][b];[a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},"
+          f"boxblur=8:2,scale={W}:{H},eq=brightness=-0.3:saturation=0.45,"
+          # Videonun altındaki bölge başlık/özet yazısının zemini: koyulaştırılır ki yazı okunur kalsın
+          f"drawbox=x=0:y={top + 560}:w={W}:h={H}:color=0x050814@0.82:t=fill[bg];[b]scale={W}:-2,setsar=1[fg];"
+          f"[bg][fg]overlay=0:{top},fps={FPS},format=yuv420p[v]")
+    try:
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{duration:.2f}",
+                            "-filter_complex", fc, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "20", "-pix_fmt", "yuv420p", str(out_mp4)], capture_output=True, text=True, timeout=180)
+        if r.returncode != 0 or not out_mp4.exists():
+            print(f"Haber videosu çerçevelenemedi: {r.stderr[-300:]}")
+            return None
+        return out_mp4
+    except Exception as exc:
+        print(f"Haber videosu çerçevelenemedi: {exc}")
         return None
 
 

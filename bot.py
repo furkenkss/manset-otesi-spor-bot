@@ -85,8 +85,10 @@ BREAKING_MAX_AGE_MINUTES = 25
 # yakalanır (aynı link/olay tekrar paylaşılmaz).
 BREAKING_SCAN_MAX_AGE_MINUTES = 130
 MAJOR_EVENT_PRIORITY_MINUTES = 150
-# Yayıncı videoları (TRT vb.) telifli: varsayılan kapalı. Yalnızca açık lisanslı kaynak eklenirse ALLOW_PUBLISHER_VIDEO=1.
-ALLOW_PUBLISHER_VIDEO = os.environ.get("ALLOW_PUBLISHER_VIDEO", "0").strip() == "1"
+# Haber sitesindeki yayıncı videosu (kullanıcı kararı, 21.12.2026): spor botunda varsayılan AÇIK, kişi/kulüp
+# haberinde Reels'te kullanılır. beIN görüntüsü hiçbir koşulda kullanılmaz (PUBLISHER_VIDEO_BLOCK). Kapatmak: ALLOW_PUBLISHER_VIDEO=0.
+ALLOW_PUBLISHER_VIDEO = os.environ.get("ALLOW_PUBLISHER_VIDEO", "1").strip() == "1"
+PUBLISHER_VIDEO_BLOCK = ("bein", "digiturk", "dazn")
 REEL_DURATION_SEC = 10.0
 MOTION_STYLES = ["zoom_in", "zoom_out", "pan_left", "pan_right"]
 
@@ -5094,6 +5096,265 @@ def _list_item_photo(it: dict, out_img: Path):
         return False
 
 
+_MONTAGE_BAD_IMG_RE = re.compile(
+    r"logo|icon|avatar|sprite|favicon|placeholder|default|banner|reklam|\badv|\bads?\b|pixel|tracking|emoji|"
+    r"button|share|social|author|profile|thumb-?small|\.svg|\.gif|\.ico|data:image", re.I)
+
+
+def _page_photo_urls(article: dict, limit: int = 8) -> list:
+    """Haber sayfasındaki ek fotoğraf adayları: og:image, twitter:image, makale gövdesindeki <img> (src/data-src).
+    Logo/ikon/avatar/sprite/svg/gif/reklam adlı ve (belirtilmişse) küçük boyutlu olanlar elenir."""
+    from urllib.parse import urljoin
+    link = article.get("link", "")
+    if not link:
+        return []
+    try:
+        r = requests.get(link, timeout=8, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"})
+        if r.status_code != 200:
+            return []
+        page = r.text
+    except Exception:
+        return []
+    urls = []
+
+    def _add(u):
+        u = html.unescape((u or "").strip())
+        if not u or u.startswith("data:"):
+            return
+        u = urljoin(link, u.split(" ")[0] if " " in u and not u.startswith("http") else u)
+        if u.startswith("http") and u not in urls and not _MONTAGE_BAD_IMG_RE.search(u):
+            urls.append(u)
+
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:image|og:image:secure_url|twitter:image)["\'][^>]+content=["\'](.*?)["\']',
+                r'<meta[^>]+content=["\'](.*?)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']'):
+        for m in re.finditer(pat, page, flags=re.I | re.S):
+            _add(m.group(1))
+    body = page
+    am = re.search(r"<article\b.*?</article>", page, flags=re.I | re.S)
+    if am:
+        body = am.group(0)
+    for m in re.finditer(r"<img\b[^>]*>", body, flags=re.I | re.S):
+        tag = m.group(0)
+        wm = re.search(r'\bwidth=["\']?(\d+)', tag, flags=re.I)
+        hm = re.search(r'\bheight=["\']?(\d+)', tag, flags=re.I)
+        if (wm and int(wm.group(1)) < 300) or (hm and int(hm.group(1)) < 170):
+            continue
+        sm = (re.search(r'\bdata-(?:src|original|lazy-src)=["\'](.*?)["\']', tag, flags=re.I | re.S)
+              or re.search(r'\bsrc=["\'](.*?)["\']', tag, flags=re.I | re.S))
+        if sm:
+            _add(sm.group(1))
+    return urls[:limit]
+
+
+def _ahash(path: Path):
+    """8x8 ortalama hash (64 bit tamsayı); açılamazsa None."""
+    try:
+        with Image.open(path) as im:
+            g = ImageOps.exif_transpose(im).convert("L").resize((8, 8), Image.Resampling.LANCZOS)
+        px = list(g.getdata())
+        avg = sum(px) / 64.0
+        return sum((1 << i) for i, v in enumerate(px) if v >= avg)
+    except Exception:
+        return None
+
+
+def collect_article_photos(article: dict, candidates: list, work_dir: Path, max_photos: int = 5) -> list:
+    """Hızlı kurgu için haberin farklı fotoğraflarını toplar: haberin kendi fotoğrafı, haber sayfasındaki ek
+    fotoğraflar, aynı konudaki yedek haberlerin fotoğrafları (en çok 3). Aynı/benzer fotoğraf (aHash Hamming
+    mesafesi <= 6) tekrar sayılır. Stok/Unsplash kullanılmaz. Dönen: kalıcı dosya yolları (0-max_photos)."""
+    work_dir.mkdir(parents=True, exist_ok=True)
+    got, hashes = [], []
+
+    def _take(src_article: dict) -> bool:
+        if len(got) >= max_photos:
+            return False
+        tmp = work_dir / f"cand_{len(got)}.jpg"
+        try:
+            if not fetch_article_image(src_article, tmp):
+                return False
+            with Image.open(tmp) as im:
+                w, h = im.size
+            if w < 600 or h < 340:
+                return False
+            hh = _ahash(tmp)
+            if hh is None or any(bin(hh ^ o).count("1") <= 6 for o in hashes):
+                print("Montaj: aynı/benzer fotoğraf elendi.")
+                return False
+            hashes.append(hh)
+            got.append(tmp)
+            return True
+        except Exception as exc:
+            print(f"Montaj fotoğrafı atlandı: {exc}")
+            return False
+
+    if _media_blocked_for_source(article):
+        return []
+    _take(article)
+    for u in _page_photo_urls(article):
+        if len(got) >= max_photos:
+            break
+        _take({"title": article.get("title", ""), "source": article.get("source", ""), "link": "", "image_url": u})
+    art_kw = article.get("kw") or extract_keywords(article.get("title", ""))
+    related = [b for b in (candidates or [])
+               if b.get("link") != article.get("link") and len((b.get("kw") or set()) & art_kw) >= 2]
+    for b in related[:3]:
+        if len(got) >= max_photos:
+            break
+        print(f"Montaj: yedek haber fotoğrafı deneniyor ({b.get('source', '')}): {b.get('title', '')[:60]}")
+        _take(b)
+    return got
+
+
+ARTICLE_VIDEO_MP4 = Path("article_video.mp4")
+
+
+def _publisher_video_blocked(*texts: str) -> bool:
+    low = " ".join(t or "" for t in texts).lower()
+    return any(b in low for b in PUBLISHER_VIDEO_BLOCK)
+
+
+def fetch_publisher_video(article: dict, out_mp4: Path) -> bool:
+    """Haber sayfasında yayıncının doğrudan verdiği .mp4 videoyu indirir (m3u8/canlı yayın atlanır).
+    beIN (ve Digiturk/DAZN) görüntüsü kullanılmaz: kaynak, link, video adresi ya da sayfada videonun çevresinde
+    bu adlar geçiyorsa video atlanır. En az 4 sn ve 480 piksel genişlik; ses sonradan atılır."""
+    if not ALLOW_PUBLISHER_VIDEO or _media_blocked_for_source(article):
+        return False
+    link = article.get("link", "")
+    if not link or _publisher_video_blocked(article.get("source", ""), link):
+        return False
+    try:
+        headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
+        r = requests.get(link, timeout=8, headers=headers)
+        if r.status_code != 200:
+            return False
+        page = r.text or ""
+        seen = set()
+        for m in re.finditer(r'https?:(?:\\?/){2}[^"\'\s<>]+?\.mp4(?:\?[^"\'\s<>]*)?', page, flags=re.IGNORECASE):
+            v_url = m.group(0).replace("\\/", "/")
+            if v_url in seen:
+                continue
+            seen.add(v_url)
+            if len(seen) > 4:
+                break
+            near = page[max(0, m.start() - 400): m.end() + 400]
+            if _publisher_video_blocked(v_url, near):
+                print(f"Yayıncı videosu atlandı (beIN/engelli yayıncı): {v_url[:90]}")
+                continue
+            if any(b in v_url.lower() for b in ("reklam", "promo", "/ads", "advert", "logo", "intro", "preroll", "m3u8")):
+                continue
+            vr = requests.get(v_url, timeout=20, headers=headers, stream=True)
+            if vr.status_code != 200:
+                continue
+            buf = bytearray()
+            for chunk in vr.iter_content(chunk_size=65536):
+                buf.extend(chunk)
+                if len(buf) > 25_000_000:
+                    break
+            if not (150_000 <= len(buf) <= 25_000_000):
+                continue
+            out_mp4.write_bytes(bytes(buf))
+            info = video_reels.probe_media(out_mp4)
+            v = info.get("video") or {}
+            if info.get("duration", 0) >= 4.0 and v.get("w", 0) >= 480:
+                print(f"Haberin yayıncı videosu bulundu ({len(buf)//1024} KB, {info['duration']:.1f} sn): {v_url[:90]}")
+                return True
+    except Exception as exc:
+        print(f"Yayıncı videosu alınamadı: {exc}")
+    return False
+
+
+def build_publisher_video_reel(article: dict, date_str: str, candidates: list, data: dict) -> bool:
+    """Kişi/kulüp haberinde haberin (ya da aynı konudaki yedek haberin) yayıncı videosuyla Reels: video üstte,
+    başlık katmanı sabit, kendi müziğimiz (orijinal ses atılır). Video yoksa/üretilemezse False."""
+    art_kw = article.get("kw") or extract_keywords(article.get("title", ""))
+    pool = [article] + [b for b in (candidates or [])
+                        if b.get("link") != article.get("link") and len((b.get("kw") or set()) & art_kw) >= 2][:2]
+    found = any(fetch_publisher_video(a, ARTICLE_VIDEO_MP4) for a in pool)
+    if not found:
+        return False
+    try:
+        work = Path("montage_work")
+        work.mkdir(exist_ok=True)
+        accent = get_dynamic_accent(article["category"], article["title"])
+        framed = video_reels.video_to_framed_clip(ARTICLE_VIDEO_MP4, work / "publisher_framed.mp4", REEL_DURATION_SEC + 0.5)
+        if not framed:
+            return False
+        generate_sports_music(BED_WAV, duration_sec=REEL_DURATION_SEC)
+        fade_out_start = max(1.0, REEL_DURATION_SEC - 1.0)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(BED_WAV),
+            "-af", f"acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st={fade_out_start:.2f}:d=1.0",
+            "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
+        ], check=True)
+        create_reel_overlay_png(article["category"], article["title"], article["summary"], article["source"],
+                                date_str, OVERLAY_PNG, accent=accent)
+        video_reels.compose_segments_reel([{"clip": framed, "probe_duration": REEL_DURATION_SEC + 0.5}], OUTPUT_REEL,
+                                          MUSIC_M4A, REEL_DURATION_SEC, rgb_to_ffmpeg_hex(accent), global_png=OVERLAY_PNG)
+        ok, why = video_reels.verify_reel(OUTPUT_REEL, REEL_DURATION_SEC)
+        print(f"Yayıncı videolu Reels doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+        return ok
+    except Exception as exc:
+        print(f"Yayıncı videolu Reels üretilemedi, fotoğraflara dönülüyor: {exc}")
+        return False
+
+
+def build_photo_montage_reel(article: dict, date_str: str, candidates: list, data: dict) -> bool:
+    """Belirli kişi/kulüp haberinde 2-5 farklı haber fotoğrafıyla hızlı kurgu Reels (zoom/kaydırma + geçişler).
+    Başlık/özet katmanı tüm videoda sabit (global_png). Üretilemez/doğrulanamazsa False (tek fotoğrafa düşülür)."""
+    try:
+        work = Path("montage_work")
+        photos = collect_article_photos(article, candidates, work, max_photos=5)
+        if len(photos) < 2:
+            print(f"Montaj için yeterli farklı fotoğraf yok ({len(photos)}); tek fotoğraflı Reels.")
+            return False
+        accent = get_dynamic_accent(article["category"], article["title"])
+        accent_hex = rgb_to_ffmpeg_hex(accent)
+        n = len(photos)
+        seg_len = (REEL_DURATION_SEC + (n - 1) * 0.35) / n
+        last_motion = data.get("last_motion_style", "") if data is not None else ""
+        motions = MOTION_STYLES[:]
+        random.shuffle(motions)
+        if motions[0] == last_motion:
+            motions.append(motions.pop(0))
+        segs = []
+        for i, ph in enumerate(photos):
+            framed = work / f"framed_{i}.png"
+            if not (compose_framed_reel_bg(ph, framed, accent=accent) or
+                    compose_framed_reel_bg(ph, framed, accent=accent, check_noise=False)):
+                print(f"Montaj: fotoğraf {i} çerçevelenemedi, atlandı.")
+                continue
+            motion = motions[i % len(motions)]
+            clip = video_reels.photo_to_clip(framed, work / f"seg_{i}.mp4", seg_len + 0.5, motion=motion, framed=True)
+            if clip:
+                segs.append({"clip": clip, "probe_duration": seg_len + 0.5})
+                last_motion = motion
+        if len(segs) < 2:
+            return False
+        generate_sports_music(BED_WAV, duration_sec=REEL_DURATION_SEC)
+        fade_out_start = max(1.0, REEL_DURATION_SEC - 1.0)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(BED_WAV),
+            "-af", f"acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st={fade_out_start:.2f}:d=1.0",
+            "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
+        ], check=True)
+        create_reel_overlay_png(article["category"], article["title"], article["summary"], article["source"],
+                                date_str, OVERLAY_PNG, accent=accent)
+        video_reels.compose_segments_reel(segs, OUTPUT_REEL, MUSIC_M4A, REEL_DURATION_SEC, accent_hex,
+                                          global_png=OVERLAY_PNG)
+        ok, why = video_reels.verify_reel(OUTPUT_REEL, REEL_DURATION_SEC)
+        print(f"Fotoğraf montajı Reels doğrulaması: {'OK' if ok else 'BOZUK'} ({why}), {len(segs)} fotoğraf")
+        if not ok:
+            return False
+        if data is not None:
+            data["last_motion_style"] = last_motion
+        return True
+    except Exception as exc:
+        print(f"Fotoğraf montajı üretilemedi, tek fotoğrafa dönülüyor: {exc}")
+        return False
+
+
 def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, data: dict) -> dict | None:
     """Önce telifsiz spor stok klipleriyle Reels üretir; olmazsa eski fotoğraflı Reels'e döner.
     Ölüm/şiddet/soruşturma haberinde stok görüntü yanıltıcı olur: haber fotoğrafı kullanılır.
@@ -5103,7 +5364,11 @@ def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, 
     text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
     res = None
     if names_specific_subject(article):
-        print("Haber belirli bir kişi/kulüp hakkında: stok video yerine haberin kendi fotoğrafıyla Reels.")
+        print("Haber belirli bir kişi/kulüp hakkında: stok video yerine haberin kendi fotoğraflarıyla Reels.")
+        if build_publisher_video_reel(article, date_str, candidates, data):
+            return None  # haberin kendi videosu (beIN hariç)
+        if build_photo_montage_reel(article, date_str, candidates, data):
+            return None  # fotoğraf montajı hazır (stok kaydı/atıf yok)
     elif not _SPORT_STOCK_SENSITIVE_RE.search(text):
         accent = get_dynamic_accent(article["category"], article["title"])
         res = video_reels.build_stock_news_reel(
