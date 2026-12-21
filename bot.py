@@ -66,6 +66,7 @@ import spor_metin
 import account_guard
 import sports_history
 import match_preview
+import ai_illustration
 
 # Türkiye saati (UTC+3)
 TR_TZ = timezone(timedelta(hours=3))
@@ -3746,14 +3747,19 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
         if data is not None:
             data["last_motion_style"] = motion
         frames_cnt = int(REEL_DURATION_SEC * 25)
+        # Yakınlaştırma odağı: oyuncunun yüzü (yoksa fotoğraf bölgesinin üst-ortası; eskiden kare ortası = bacaklar)
+        fx, fy = video_reels.find_focus(use_bg, default=(0.5, 0.22))
+        print(f"Reels yakınlaştırma odağı: ({fx:.2f}, {fy:.2f})")
+        xf = f"max(0,min(iw-iw/zoom,{fx:.3f}*iw-iw/zoom/2))"
+        yf = f"max(0,min(ih-ih/zoom,{fy:.3f}*ih-ih/zoom/2))"
         if motion == "zoom_out":
-            zp = f"zoompan=z='if(lte(on,1),1.16,max(zoom-0.0007,1.0))':d={frames_cnt}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+            zp = f"zoompan=z='if(lte(on,1),1.16,max(zoom-0.0007,1.0))':d={frames_cnt}:x='{xf}':y='{yf}':s=1080x1920:fps=25"
         elif motion == "pan_left":
-            zp = f"zoompan=z='1.12':d={frames_cnt}:x='max(0,(iw-iw/zoom)*(1-on/{frames_cnt}))':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+            zp = f"zoompan=z='1.12':d={frames_cnt}:x='max(0,(iw-iw/zoom)*(1-on/{frames_cnt}))':y='{yf}':s=1080x1920:fps=25"
         elif motion == "pan_right":
-            zp = f"zoompan=z='1.12':d={frames_cnt}:x='min(iw-iw/zoom,(iw-iw/zoom)*(on/{frames_cnt}))':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+            zp = f"zoompan=z='1.12':d={frames_cnt}:x='min(iw-iw/zoom,(iw-iw/zoom)*(on/{frames_cnt}))':y='{yf}':s=1080x1920:fps=25"
         else:
-            zp = f"zoompan=z='min(zoom+0.0008,1.12)':d={frames_cnt}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+            zp = f"zoompan=z='min(zoom+0.0008,1.12)':d={frames_cnt}:x='{xf}':y='{yf}':s=1080x1920:fps=25"
         print(f"Reels kamera hareketi: {motion}")
         subprocess.run([
             "ffmpeg", "-y",
@@ -5355,6 +5361,42 @@ def build_photo_montage_reel(article: dict, date_str: str, candidates: list, dat
         return False
 
 
+def build_illustration_reel(article: dict, date_str: str, data: dict) -> bool:
+    """Kişi/kulüp haberinde görsel anlatıma uygun olay (gol, VAR, transfer, sakatlık...) varsa Cloudflare Workers AI
+    (FLUX) ile çizim/illüstrasyon panelleri üretip Reels yapar: her panel tek tek, sonda 2x2 ızgara. Gerçek kişi adı
+    prompta girmez (yüzsüz manken figürler). CF anahtarı yok/kota dolu/hassas haber/üretilemezse False."""
+    try:
+        if not ai_illustration.enabled():
+            return False
+        text = f"{article.get('title', '')} {article.get('summary', '')}"
+        if _SPORT_STOCK_SENSITIVE_RE.search(text.lower()):
+            return False
+        scenes = ai_illustration.classify_news_scenes(article.get("title", ""), article.get("summary", ""))
+        if len(scenes) < 3 or ai_illustration.quota_remaining(data) < len(scenes):
+            return False
+        work = Path("ill_work")
+        imgs, caps = ai_illustration.generate_scene_images(scenes, text, work, data)
+        if len(imgs) < 3:
+            print(f"Çizim Reels için yeterli görsel üretilemedi ({len(imgs)}).")
+            return False
+        generate_sports_music(BED_WAV, duration_sec=REEL_DURATION_SEC)
+        fade_out_start = max(1.0, REEL_DURATION_SEC - 1.0)
+        subprocess.run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(BED_WAV),
+            "-af", f"acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st={fade_out_start:.2f}:d=1.0",
+            "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
+        ], check=True)
+        accent = get_dynamic_accent(article["category"], article["title"])
+        brand = f"@mansetotesispor • {article.get('category', '')}".strip(" •")
+        ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, REEL_DURATION_SEC, MUSIC_M4A,
+                                        brand_text=brand, accent=accent, work_dir=work)
+        print(f"Yapay zekâ çizimi (FLUX, Cloudflare): {len(imgs)} panel + ızgara Reels hazır.")
+        return True
+    except Exception as exc:
+        print(f"Çizim Reels üretilemedi, fotoğraf montajına dönülüyor: {ai_illustration._redact(exc)}")
+        return False
+
+
 def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, data: dict) -> dict | None:
     """Önce telifsiz spor stok klipleriyle Reels üretir; olmazsa eski fotoğraflı Reels'e döner.
     Ölüm/şiddet/soruşturma haberinde stok görüntü yanıltıcı olur: haber fotoğrafı kullanılır.
@@ -5367,6 +5409,8 @@ def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, 
         print("Haber belirli bir kişi/kulüp hakkında: stok video yerine haberin kendi fotoğraflarıyla Reels.")
         if build_publisher_video_reel(article, date_str, candidates, data):
             return None  # haberin kendi videosu (beIN hariç)
+        if build_illustration_reel(article, date_str, data):
+            return None  # yapay zekâ çizimi (stok kaydı/atıf yok)
         if build_photo_montage_reel(article, date_str, candidates, data):
             return None  # fotoğraf montajı hazır (stok kaydı/atıf yok)
     elif not _SPORT_STOCK_SENSITIVE_RE.search(text):
