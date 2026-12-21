@@ -366,11 +366,20 @@ def feed_pause_notice(hours: float) -> str:
     return f"Akış gönderileri {hours:g} saat duraklatıldı; Story/Reels devam ediyor"
 
 
+API_BLOCKED_COOLDOWN_H = 24
+API_BLOCKED_REASON = "Meta uygulama API erişimi engellendi (code 200/5258005)"
+API_BLOCKED_NOTICE = ("Meta, uygulamanın API erişimini engelledi (code 200 / 5258005). developers.facebook.com > Uygulamanız > "
+                      "Uyarılar/App Review bölümünü kontrol edin ya da yeni token girin. Bot 24 saat deneme yapmayacak; "
+                      "yeni token girilirse hemen döner.")
+
+
 def classify_error(body: str, code: str = "", subcode: str = "") -> str:
-    """'account' (hesap düzeyi engel/spam şüphesi/kota), 'app_block' (hesap yayın kısıtı: code 4 + 2207051), 'app' (saf uygulama istek limiti) veya ''."""
+    """'api_blocked' (uygulamanın API erişimi engelli: code 200 + 5258005), 'account' (hesap düzeyi engel/spam şüphesi/kota), 'app_block' (hesap yayın kısıtı: code 4 + 2207051), 'app' (saf uygulama istek limiti) veya ''."""
     body = body or ""
     codes = {str(code)} | set(_CODE_RE.findall(body))
     subcodes = {str(subcode)} | set(_SUBCODE_RE.findall(body))
+    if "5258005" in subcodes or "5258005" in body or "API access blocked" in body:
+        return "api_blocked"
     app_limit = "4" in codes or "Application request limit reached" in body
     if app_limit and ("2207051" in subcodes or "2207051" in body):
         return "app_block"
@@ -390,6 +399,9 @@ def record_block(kind: str, step: str = "", now: float | None = None) -> float:
         st["blocks"].append(round(now, 1))
         n = len(st["blocks"])
         hours = BLOCK_COOLDOWN_STEPS_H[min(n, len(BLOCK_COOLDOWN_STEPS_H)) - 1]
+    elif kind == "api_blocked":
+        hours = API_BLOCKED_COOLDOWN_H
+        st["api_blocked_at"] = round(now, 1)
     elif kind == "app_block":
         st["app_blocks"].append(round(now, 1))
         n = len(st["app_blocks"])
@@ -400,10 +412,21 @@ def record_block(kind: str, step: str = "", now: float | None = None) -> float:
     if until > float(st.get("cooldown_until", 0) or 0):
         st["cooldown_until"] = round(until, 1)
         st["cooldown_warmup"] = kind in ("account", "app_block")  # saf istek limitinde ısınma yok
-        st["cooldown_reason"] = f"{step} ({ {'account': 'hesap engeli', 'app_block': 'hesap yayın kısıtı'}.get(kind, 'istek limiti') })"
+        st["cooldown_reason"] = API_BLOCKED_REASON if kind == "api_blocked" else f"{step} ({ {'account': 'hesap engeli', 'app_block': 'hesap yayın kısıtı'}.get(kind, 'istek limiti') })"
         st.pop("cooldown_notified", None)
     _persist()
     return hours
+
+
+def api_blocked_should_notify(now: float | None = None) -> bool:
+    """api_blocked bildirimi 24 saatte en çok bir kez. True dönerse zaman damgasını yazar."""
+    now = time.time() if now is None else now
+    st = _state()
+    if now - float(st.get("api_blocked_notified_at", 0) or 0) < 24 * 3600:
+        return False
+    st["api_blocked_notified_at"] = round(now, 1)
+    _persist()
+    return True
 
 
 def fetch_meta_quota(graph_base: str, ig_user_id: str, token: str, requests_mod) -> tuple[int, int] | None:
@@ -682,6 +705,14 @@ def note_token(token: str, unknown_means_changed: bool = False, now: float | Non
     if not changed:
         return False
     reason = str(st.get("cooldown_reason", ""))
+    if reason == API_BLOCKED_REASON and float(st.get("cooldown_until", 0) or 0) > now:
+        # Yeni token/uygulama API erişim engelini aşabilir (2207051'in aksine): soğumayı kaldır, bildirim sayacını sıfırla
+        st["cooldown_until"] = 0
+        st["cooldown_reason"] = "token değişti: API erişim engeli soğuması kaldırıldı"
+        st.pop("api_blocked_notified_at", None)
+        print("Hesap koruma: yeni token algılandı, API erişim engeli soğuması kaldırıldı.")
+        _persist()
+        return True
     # Saf uygulama limiti nedeni "(istek limiti)"; hesap yayın kısıtı "(hesap yayın kısıtı)" (eski kayıt: "uygulama istek limiti")
     app_cooldown = "(istek limiti)" in reason
     if app_cooldown and float(st.get("cooldown_until", 0) or 0) > now and not st.get("blocks"):

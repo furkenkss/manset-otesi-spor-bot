@@ -4216,11 +4216,27 @@ def _publish_despite_error(step: str, block_kind: str, status: str) -> dict | No
     return {"id": mid}
 
 
+def _api_blocked_exit(step: str):
+    """Meta uygulamanın API erişimini engelledi (code 200 / 5258005): doğrulama/kota dahil başka çağrı yapmadan
+    24 saat soğuma kaydeder, günde en çok bir kez bildirir ve kırmızı hata vermeden çıkar."""
+    print("::warning::Meta uygulamanın API erişimini engelledi (code 200 / 5258005). Bu tur atlanıyor, 24 saat deneme yapılmayacak.")
+    account_guard.record_block("api_blocked", step)
+    if account_guard.api_blocked_should_notify():
+        try:
+            send_ops_notification("Meta API erişimi engellendi", account_guard.API_BLOCKED_NOTICE, level="warn")
+        except Exception:
+            pass
+    sys.exit(0)
+
+
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
         body = resp.text or ""
         # Hesap düzeyi engel (368 / 2207051 spam şüphesi / 2207042 günlük kota) her HTTP kodunda yakalanır
         block_kind = account_guard.classify_error(body)
+        if block_kind == "api_blocked":
+            print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
+            _api_blocked_exit(step)
         is_rate_limit = block_kind in ("account", "app_block") or (
             resp.status_code in (403, 429)
             and any(k in body for k in ("2207051", "Application request limit reached", '"code":4', '"code":17', '"code":32', '"code":613'))
@@ -4267,6 +4283,8 @@ def ig_check_response(resp: requests.Response, step: str):
         err = payload["error"]
         print(f"Instagram API Hatası [{step}]: {err}")
         _bk = account_guard.classify_error("", str(err.get("code", "")), str(err.get("error_subcode", "")))
+        if _bk == "api_blocked":
+            _api_blocked_exit(step)
         if _bk:
             _ok_payload = _publish_despite_error(step, _bk, "yanıt gövdesinde hata")
             if _ok_payload is not None:
