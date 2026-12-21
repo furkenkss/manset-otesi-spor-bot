@@ -57,15 +57,10 @@
     "https://www.aspor.com.tr/goztepe/2026/12/21/goztepe-brezilyali-futbolcu-jonathan-costayi-transfer-etti",
     "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor",
     "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503",
-    "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari"
+    "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari",
+    "https://www.cnnturk.com/spor/futbol/trabzonsporun-muhtemel-rakipleri-uefa-konferans-liginde-trabzonsporun-muhtemel-rakipleri-kimler-temsilcimiz-son-16da-3508845"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Sözcü Spor",
-      "title": "Salah'tan Trabzonspor'a müjdeli haber",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -193,6 +188,15 @@
       "link": "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari",
       "img": "https://iaaspr.tmgrup.com.tr/8b220b/1200/1200/159/0/542/383?u=https://iaspr.tmgrup.com.tr/2026/12/21/tffden-olaganustu-toplanti-karari-1797872853958.jpeg",
       "d": "2026-12-21"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "CNN Türk Spor",
+      "title": "Trabzonspor'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da",
+      "title_orig": "TRABZONSPOR'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da!",
+      "sum": "KONFERANS LİGİ'NDE Trabzonspor'UN MUHTEMEL RAKİPLERİ KİMLER? UEFA Konferans Ligi'nde lig aşamasını 7. sırada tamamlayarak ilk 8 takım arasına giren Trabzonspor, doğrudan son 16 turuna yükselme avantajını elde etti. Bordo-mavililer, şubat ay",
+      "link": "https://www.cnnturk.com/spor/futbol/trabzonsporun-muhtemel-rakipleri-uefa-konferans-liginde-trabzonsporun-muhtemel-rakipleri-kimler-temsilcimiz-son-16da-3508845",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -215,17 +219,17 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 4,
+      "reels": 5,
       "posts": 3,
       "stories": 4,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T19:42:51.867967+03:00",
+  "last_post_iso": "2026-12-21T20:39:49.182318+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -304,6 +308,22 @@
         "toplantı"
       ],
       "title": "TFF'den olağanüstü toplantı kararı!"
+    },
+    {
+      "ts": 1797874973.923038,
+      "kw": [
+        "kimler",
+        "konferans",
+        "ligi",
+        "muhtemel",
+        "pleri",
+        "raki",
+        "rakipleri",
+        "temsilcimiz",
+        "trabzonspor",
+        "uefa"
+      ],
+      "title": "TRABZONSPOR'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da!"
     }
   ],
   "posted_scores": [
@@ -353,7 +373,8 @@
     "breaking-16": 1797870227.6996922,
     "1642": 1797871372.5579062,
     "0742": 1797873131.7440333,
-    "1727": 1797874070.0719557
+    "1727": 1797874070.0719557,
+    "1739": 1797874789.1826982
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -425,6 +446,10 @@
       [
         1797874147.9,
         "feed"
+      ],
+      [
+        1797874973.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -442,12 +467,13 @@
       "usage": 6,
       "total": 100
     },
-    "last_tagset": "940d340031",
+    "last_tagset": "3da9647cc4",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -477,6 +503,10 @@
       [
         1797874148.3,
         "c42948125ec4fa1d"
+      ],
+      [
+        1797874973.9,
+        "71f309524b384469"
       ]
     ],
     "cooldown_warmup": true,
@@ -494,7 +524,7 @@
     ],
     "feed_pause_until": 1797895747.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -684,6 +714,12 @@
       "t": "TFF'den olağanüstü toplantı kararı",
       "s": "Türkiye Futbol Federasyonu (TFF) Yönetim Kurulu, 22 Aralık Salı günü saat 11.00'de olağanüstü gündemle toplanacak. Toplantının ardından saat 15.00'te Riva Hasan Doğan Millî Takımlar Kamp ve Eğitim Merkezi'nde basın toplantısı düzenlenecek.",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Trabzonspor'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da",
+      "s": "KONFERANS LİGİ'NDE Trabzonspor'UN MUHTEMEL RAKİPLERİ KİMLER? UEFA Konferans Ligi'nde lig aşamasını 7. sırada tamamlayarak ilk 8 takım arasına giren Trabzonspor, doğrudan son 16 turuna yükselme avantajını elde etti. Bordo-mavililer, şubat ay",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -693,7 +729,7 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 52,
+      "publish": 56,
       "other": 30,
       "limit": 3
     }
