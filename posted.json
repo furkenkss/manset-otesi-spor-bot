@@ -198,7 +198,7 @@
     "2026-12-21": {
       "reels": 0,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -215,7 +215,8 @@
     ],
     "2026-12-20": [
       "history_today"
-    ]
+    ],
+    "2026-12-21": []
   },
   "used_legends": [],
   "recent_topics": [
@@ -268,7 +269,7 @@
     "2049": 1797723375.3185725,
     "2107": 1797724235.7164292,
     "breaking-04": 1797827036.9861126,
-    "0504": 1797743089.7746944,
+    "0504": 1797829492.2138653,
     "breaking-05": 1797744354.7798088,
     "0537": 1797745077.988165,
     "0603": 1797746628.7270904,
@@ -310,6 +311,10 @@
       ],
       [
         1797827057.1,
+        "story"
+      ],
+      [
+        1797829629.3,
         "story"
       ]
     ],
@@ -500,8 +505,8 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 3,
-      "other": 9
+      "publish": 6,
+      "other": 10
     }
   },
   "video_specials": {
@@ -527,11 +532,22 @@
       "author": "ahrr_791",
       "license": "Pixabay İçerik Lisansı (ücretsiz, ticari kullanım serbest)",
       "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2026-12-21T05:07:09Z",
+      "context": "Tarihte bugün: Manchester United dünyanın en iyi kulübü oldu",
+      "provider": "pixabay",
+      "id": "1590576",
+      "page_url": "https://pixabay.com/photos/stadium-olympic-stadium-structure-1590576/",
+      "author": "3093594",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/"
     }
   ],
   "video_clips_used": [
     "pixabay:202760",
-    "pixabay:103462"
+    "pixabay:103462",
+    "pixabay:1590576"
   ],
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452
@@ -667,5 +683,20 @@
       "media_count": 50
     }
   },
-  "channel_summary_sent": "2026-12-20"
+  "channel_summary_sent": "2026-12-20",
+  "sports_history": {
+    "day": "2026-12-21",
+    "plan": [
+      {
+        "id": "mu-cwc-2008",
+        "kind": "today"
+      }
+    ],
+    "done": [
+      "mu-cwc-2008"
+    ],
+    "used": {
+      "mu-cwc-2008": "2026-12-21"
+    }
+  }
 }
