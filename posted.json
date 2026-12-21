@@ -214,61 +214,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797717703.2512414,
-      "kw": [
-        "cezalı",
-        "duruma",
-        "düştü",
-        "galatasaray",
-        "gaziantep",
-        "maçında",
-        "roland",
-        "sallai"
-      ],
-      "title": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!"
-    },
-    {
-      "ts": 1797719446.1831155,
-      "kw": [
-        "anlayamadı",
-        "basın",
-        "direktöründen",
-        "istek",
-        "kimse",
-        "olay",
-        "olduğunu",
-        "takımın",
-        "teknik",
-        "toplantısında",
-        "yiyen"
-      ],
-      "title": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı"
-    },
-    {
-      "ts": 1797723565.1189814,
-      "kw": [
-        "açmamız",
-        "buruk",
-        "gerekiyor",
-        "okan",
-        "transfer",
-        "yapabilmemiz"
-      ],
-      "title": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor"
-    },
-    {
-      "ts": 1797724324.342447,
-      "kw": [
-        "barcelona",
-        "geçti",
-        "golle",
-        "real",
-        "sahasında",
-        "sociedad"
-      ],
-      "title": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!"
-    },
-    {
       "ts": 1797745223.992301,
       "kw": [
         "galatasaray",
@@ -302,7 +247,7 @@
     "2026-12-18|tur.1|Kasimpasa|Fenerbahce",
     "2026-12-19|tur.1|Galatasaray|Alanyaspor"
   ],
-  "token_check_date": "2026-12-20",
+  "token_check_date": "2026-12-21",
   "daily_summary_posted_dates": [
     "2026-12-19",
     "2026-12-20"
@@ -370,8 +315,8 @@
     "last_limit_hit": 1797794078.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797810234.9,
-      "usage": 6,
+      "ts": 1797817639.6,
+      "usage": 5,
       "total": 100
     }
   },
@@ -534,7 +479,7 @@
     },
     "2026-12-21": {
       "publish": 0,
-      "other": 3
+      "other": 7
     }
   },
   "video_specials": {
@@ -569,6 +514,136 @@
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452
   },
-  "insights_weekly": {},
+  "insights_weekly": {
+    "2026-W52": {
+      "media_count_7d": 50,
+      "by_type": {
+        "REELS": {
+          "count": 29,
+          "reach": 195.4,
+          "saved": 0.0,
+          "shares": 0.1,
+          "likes": 0.7,
+          "comments": 0.0
+        },
+        "FEED": {
+          "count": 20,
+          "reach": 1.4,
+          "saved": 0.0,
+          "shares": 0.0,
+          "likes": 0.0,
+          "comments": 0.0
+        },
+        "CAROUSEL_ALBUM": {
+          "count": 1,
+          "reach": 2.0,
+          "saved": 0.0,
+          "shares": 0.0,
+          "likes": 0.0,
+          "comments": 0.0
+        }
+      },
+      "by_slot": {
+        "00-03": {
+          "count": 8,
+          "reach": 162.1
+        },
+        "03-06": {
+          "count": 1,
+          "reach": 127.0
+        },
+        "06-09": {
+          "count": 1,
+          "reach": 180.0
+        },
+        "09-12": {
+          "count": 7,
+          "reach": 48.3
+        },
+        "12-15": {
+          "count": 1,
+          "reach": 2.0
+        },
+        "15-18": {
+          "count": 12,
+          "reach": 112.8
+        },
+        "18-21": {
+          "count": 12,
+          "reach": 100.1
+        },
+        "21-24": {
+          "count": 8,
+          "reach": 149.8
+        }
+      },
+      "top_saved": [
+        {
+          "line": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!",
+          "category": "SÜPER LİG",
+          "kind": "REELS",
+          "saved": 0,
+          "reach": 539
+        },
+        {
+          "line": "Fenerbahçeli yıldız takımı eleştirdi! 'Herkesin bunu kendine sorması gerekiyor'",
+          "category": "SÜPER LİG",
+          "kind": "REELS",
+          "saved": 0,
+          "reach": 538
+        },
+        {
+          "line": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!",
+          "category": "AVRUPA",
+          "kind": "REELS",
+          "saved": 0,
+          "reach": 366
+        },
+        {
+          "line": "Manchester City 2-1 Hull City (Premier Lig)",
+          "category": "AVRUPA",
+          "kind": "REELS",
+          "saved": 0,
+          "reach": 321
+        },
+        {
+          "line": "Beşiktaş'ın borcu açıklandı!",
+          "category": "SÜPER LİG",
+          "kind": "REELS",
+          "saved": 0,
+          "reach": 278
+        }
+      ],
+      "top_categories": [
+        {
+          "category": "SÜPER LİG",
+          "count": 13,
+          "reach": 182.7
+        },
+        {
+          "category": "AVRUPA",
+          "count": 8,
+          "reach": 164.6
+        },
+        {
+          "category": "TRANSFER",
+          "count": 4,
+          "reach": 146.0
+        },
+        {
+          "category": "RESMİ TRANSFER",
+          "count": 2,
+          "reach": 143.5
+        },
+        {
+          "category": "FUTBOL",
+          "count": 2,
+          "reach": 132.5
+        }
+      ],
+      "followers": 5,
+      "media_count": 50
+    }
+  },
   "channel_summary_sent": "2026-12-20"
 }
