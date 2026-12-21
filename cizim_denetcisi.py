@@ -84,19 +84,32 @@ def _ask(parts: list, requests_mod=None, timeout: int = 40):
         return None, f"parse:{str(exc)[:60]}"
 
 
-def review_drawing(path, expected_scene: str = "", requests_mod=None) -> dict:
-    """Tek çizimi denetler. Dönen: {"approve": bool, "issues": [..], "fallback": bool}.
-    fallback=True: denetim yapılamadı, görsel onaylanmadı."""
+SOURCE_COMPARE_RULE = (
+    "9. The SECOND image is the ORIGINAL PHOTO the drawing was made from. The shirt and shorts colours and stripe "
+    "patterns of the main players in the drawing must match the photo (black-and-white stripes stay black-and-white "
+    "stripes, a white shirt must not become blue, red or grey, a team must not get another club's colours). Reject "
+    "if a main player's kit colour or pattern is clearly different, or if the drawing shows a different scene."
+)
+
+
+def review_drawing(path, expected_scene: str = "", requests_mod=None, source_path=None) -> dict:
+    """Tek çizimi denetler. source_path verilirse (fotoğraftan çizim) forma renkleri ve sahne kaynakla karşılaştırılır.
+    Dönen: {"approve": bool, "issues": [..], "fallback": bool}. fallback=True: denetim yapılamadı, görsel onaylanmadı."""
     part = _img_part(path)
     if part is None:
         return {"approve": False, "issues": ["görsel açılamadı"], "fallback": True}
+    src_part = _img_part(source_path) if source_path else None
+    if source_path and src_part is None:
+        return {"approve": False, "issues": ["kaynak fotoğraf açılamadı"], "fallback": True}
     prompt = (
         f"You are {AGENT['name']}, the strict drawing inspector of a football news Instagram page. "
-        "Inspect this AI-generated illustration before it is published.\n"
-        f"{DRAWING_RULES}\n\nEXPECTED SCENE: {expected_scene or 'a football match scene'}\n\n"
+        "Inspect the FIRST image, an AI-generated illustration, before it is published.\n"
+        f"{DRAWING_RULES}\n" + (f"{SOURCE_COMPARE_RULE}\n" if src_part else "") +
+        f"\nEXPECTED SCENE: {expected_scene or 'a football match scene'}\n\n"
         'Answer ONLY JSON: {"approve": true/false, "issues": ["short Turkish reason"]}'
     )
-    js, why = _ask([{"text": prompt}, part], requests_mod=requests_mod)
+    parts = [{"text": prompt}, part] + ([src_part] if src_part else [])
+    js, why = _ask(parts, requests_mod=requests_mod)
     if not isinstance(js, dict):
         return {"approve": False, "issues": [f"denetim yapılamadı ({why or 'yanıt yok'})"], "fallback": True}
     issues = [str(x)[:120] for x in (js.get("issues") or []) if str(x).strip()]
@@ -154,13 +167,15 @@ def note_stats(data: dict | None, approved: int, rejected: int) -> None:
 
 
 def audit_drawings(paths: list, captions: list, scenes: list | None = None, data: dict | None = None,
-                   requests_mod=None, log: list | None = None) -> tuple[list, list]:
-    """Yalnız denetçinin onayladığı çizimleri (ve caption'larını) döndürür. scenes[i]: beklenen sahne (İngilizce)."""
+                   requests_mod=None, log: list | None = None, sources: list | None = None) -> tuple[list, list]:
+    """Yalnız denetçinin onayladığı çizimleri (ve caption'larını) döndürür. scenes[i]: beklenen sahne (İngilizce);
+    sources[i]: çizimin yapıldığı gerçek fotoğraf (forma rengi/sahne karşılaştırması)."""
     keep_p, keep_c = [], []
     rej = 0
     for i, (p, c) in enumerate(zip(paths, captions)):
         exp = (scenes or [""] * len(paths))[i] if scenes and i < len(scenes) else ""
-        res = review_drawing(p, exp, requests_mod=requests_mod)
+        src = sources[i] if sources and i < len(sources) else None
+        res = review_drawing(p, exp, requests_mod=requests_mod, source_path=src)
         line = f"{AGENT['name']} ({AGENT['title']}): {Path(p).name} {'ONAY' if res['approve'] else 'RED'}"
         if not res["approve"]:
             line += f" ({'; '.join(res['issues'])[:160]})"

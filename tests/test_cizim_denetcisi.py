@@ -69,6 +69,8 @@ r = cd.review_drawing(img, "goal scene", requests_mod=fr)
 check(r["approve"] is True and not r["fallback"], "temiz çizim onaylanır")
 sent = fr.calls[0]["json"]["contents"][0]["parts"]
 check(any("inline_data" in p for p in sent), "görsel Gemini'ye gönderilir")
+check(len([p for p in sent if "inline_data" in p]) == 1 and "ORIGINAL PHOTO" not in sent[0]["text"],
+      "kaynaksız denetimde tek görsel")
 check("three stars" in sent[0]["text"] and "eyes" in sent[0]["text"] and "Hair, ears" in sent[0]["text"], "istem yıldız ve yüz kuralını içerir (saç/kulak serbest)")
 check(fr.calls[0]["headers"]["x-goog-api-key"] == "test-key" and "key=" not in fr.calls[0]["url"], "anahtar başlıkta")
 
@@ -76,6 +78,12 @@ fr = FakeReq([gemini_json({"approve": False, "issues": ["solda üç yıldız var
 r = cd.review_drawing(img, requests_mod=fr)
 check(r["approve"] is False and "üç yıldız" in r["issues"][0], "yıldızlı çizim reddedilir")
 
+fr = FakeReq([gemini_json({"approve": False, "issues": ["Beşiktaş forması mavi çizilmiş"]})])
+r = cd.review_drawing(img, requests_mod=fr, source_path=p2 if False else make_img("src.jpg", color=(0, 0, 0)))
+sent = fr.calls[0]["json"]["contents"][0]["parts"]
+check(r["approve"] is False and len([p for p in sent if "inline_data" in p]) == 2 and "ORIGINAL PHOTO" in sent[0]["text"],
+      "fotoğraftan çizimde kaynak foto da gönderilir, forma rengi karşılaştırılır")
+check(cd.review_drawing(img, source_path="yok.jpg")["approve"] is False, "kaynak foto açılamazsa onay yok")
 fr = FakeReq([gemini_json({"approve": "true"})])
 check(cd.review_drawing(img, requests_mod=fr)["approve"] is False, "approve kesin true değilse onay yok")
 
@@ -169,10 +177,10 @@ ai.requests.post = orig_post
 orig_conv = ai.cf_photo_to_drawing
 ai.cf_photo_to_drawing = lambda src, out, kits="", size=1024, seed=None: make_img(out) and True
 verd = iter([True, False, False, True])
-cd.audit_drawings = lambda paths, caps, scenes=None, data=None, requests_mod=None, log=None: (
-    (paths, caps) if next(verd) else ([], []))
+cd.audit_drawings = lambda paths, caps, scenes=None, data=None, requests_mod=None, log=None, sources=None: (
+    (paths, caps) if (sources and next(verd)) else ([], []))
 data = {}
-pairs = ai.generate_photo_drawings([img, p2, p3], "Beşiktaş Rizespor", "w2", data, max_out=4)
+pairs = ai.generate_photo_drawings([img, p2, p3], "Beşiktaş Rizespor", "w2", data, max_out=4, tries=2)
 check([s.name for _d, s in pairs] == ["a.jpg", "c.jpg"], "fotoğraftan çizimde yalnız onaylılar kalır")
 check(sum(data["ai_illustrations"].values()) == 4, "her deneme kotadan düşer (reddedilen foto 2 kez denendi)")
 ai.cf_photo_to_drawing, cd.audit_drawings = orig_conv, orig_audit

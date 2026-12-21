@@ -21,7 +21,7 @@ from contrast import text_on
 
 CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/" + CF_MODEL
-DAILY_CAP = 24
+DAILY_CAP = 40  # FLUX.1 schnell ~80, FLUX.2 klein 4B ~110 nöron/görsel: 40 görsel < 4.500 nöron (ücretsiz günlük 10.000)
 GOLD = (232, 185, 60)
 
 STYLE = ("flat vector sports illustration, bold clean comic style, cel shading, stylized faceless mannequin "
@@ -413,7 +413,7 @@ def cf_photo_to_drawing(src_path, out_path, kits: str = "", size: int = 1024, se
 
 
 def generate_photo_drawings(photo_paths: list, text: str, work_dir, data: dict | None = None,
-                            audit_log: list | None = None, max_out: int = 4, tries: int = 2) -> list:
+                            audit_log: list | None = None, max_out: int = 4, tries: int = 3) -> list:
     """Onaylı gerçek maç fotoğraflarını çizime çevirir; yalnız Çizim Denetçisi'nin onayladıkları döner.
     Denetçi reddederse aynı fotoğraf farklı tohumla bir kez daha denenir (tries). Her deneme kotadan düşer.
     Dönen: [(çizim yolu, kaynak foto yolu)], en çok max_out."""
@@ -438,7 +438,7 @@ def generate_photo_drawings(photo_paths: list, text: str, work_dir, data: dict |
             ok, _ = cizim_denetcisi.audit_drawings(
                 [out], [""], ["a football scene drawn from a real match photo (one or more players, a goalkeeper, "
                               "a celebration or a coach on the touchline)"],
-                data=data, log=audit_log)
+                data=data, log=audit_log, sources=[src])
             if audit_log is not None:
                 for row in audit_log[n_before:]:
                     row["src"] = str(src)
