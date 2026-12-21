@@ -60,15 +60,11 @@
     "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari",
     "https://www.cnnturk.com/spor/futbol/trabzonsporun-muhtemel-rakipleri-uefa-konferans-liginde-trabzonsporun-muhtemel-rakipleri-kimler-temsilcimiz-son-16da-3508845",
     "https://www.aspor.com.tr/trabzonspor/2026/12/21/trabzonspordan-filistine-destek-mesaji-1-ocakta-filistin-icin-galatadayiz",
-    "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654"
+    "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654",
+    "https://www.aspor.com.tr/kocaelispor/2026/12/21/tayfur-bingolden-trabzonspor-galibiyeti-sonrasi-aciklama-salahin-oynayacagini-son-dakika-ogrendik",
+    "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak",
-      "d": "2026-12-20"
-    },
     {
       "category": "AVRUPA",
       "source": "Hürriyet Spor",
@@ -205,6 +201,16 @@
       "sum": "Brezilya'nın Sao Paulo kentinde düzenlenen FIVB Kadınlar Kulüpler Dünya Şampiyonası'nda sarı-siyahlı takımla şampiyonluk yaşayan Aylin, VakıfBank Spor Sarayı'nda AA muhabirinin sorularını yanıtladı. 2026 yılının kendisi için ayrı bir yere s",
       "link": "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654",
       "d": "2026-12-21"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama",
+      "title_orig": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama!",
+      "sum": "Beşiktaş Kulübü, Hapoel Beer-Sheva maçı ile ilgili UEFA nezdinde yürütülen soruşturmayla ilgili açıklama yayınladı. Yapılan açıklamada, \"26 Kasım 2026 tarihinde Batum'da oynanan Beşiktaş –Hapoel Beer-Sheva karşılaşması sırasında tribünlerde",
+      "link": "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama",
+      "img": "https://iaaspr.tmgrup.com.tr/44845a/0/0/0/0/1500/1028?u=https://iaspr.tmgrup.com.tr/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama-1797878083171.jpeg",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -229,15 +235,15 @@
     "2026-12-21": {
       "reels": 7,
       "posts": 4,
-      "stories": 6,
+      "stories": 7,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-21T22:12:54.348098+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "VOLEYBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -361,6 +367,18 @@
         "çaprazı"
       ],
       "title": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak"
+    },
+    {
+      "ts": 1797882252.5368764,
+      "kw": [
+        "açıklama",
+        "beer",
+        "beşiktaş",
+        "hapoel",
+        "maçı",
+        "sheva"
+      ],
+      "title": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama!"
     }
   ],
   "posted_scores": [
@@ -415,7 +433,8 @@
     "1739": 1797874789.1826982,
     "0842": 1797876759.316715,
     "1827": 1797877680.8013022,
-    "0912": 1797879165.5523205
+    "0912": 1797879165.5523205,
+    "1942": 1797882183.9903686
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -511,6 +530,10 @@
       [
         1797880746.9,
         "feed"
+      ],
+      [
+        1797882273.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -816,6 +839,12 @@
       "t": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak",
       "s": "Brezilya'nın Sao Paulo kentinde düzenlenen FIVB Kadınlar Kulüpler Dünya Şampiyonası'nda sarı-siyahlı takımla şampiyonluk yaşayan Aylin, VakıfBank Spor Sarayı'nda AA muhabirinin sorularını yanıtladı. 2026 yılının kendisi için ayrı bir yere s",
       "c": "VOLEYBOL"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama",
+      "s": "Beşiktaş Kulübü, Hapoel Beer-Sheva maçı ile ilgili UEFA nezdinde yürütülen soruşturmayla ilgili açıklama yayınladı. Yapılan açıklamada, \"26 Kasım 2026 tarihinde Batum'da oynanan Beşiktaş –Hapoel Beer-Sheva karşılaşması sırasında tribünlerde",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -825,7 +854,7 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 74,
+      "publish": 77,
       "other": 32,
       "limit": 3
     }
