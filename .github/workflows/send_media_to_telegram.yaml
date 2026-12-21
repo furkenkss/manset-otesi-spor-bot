@@ -1,0 +1,126 @@
+name: Media MP4 -> Telegram (Tek Seferlik)
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_dryrun:
+        description: "dryrun-* deneme videolarını da gönder"
+        required: false
+        type: boolean
+        default: false
+      max_files:
+        description: "En fazla kaç video gönderilsin"
+        required: false
+        type: string
+        default: "10"
+
+jobs:
+  send_media_mp4s:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: media dalını indir
+        uses: actions/checkout@v4
+        with:
+          ref: media
+          fetch-depth: 1
+
+      - name: .mp4 dosyalarını Telegram'a gönder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INCLUDE_DRYRUN: ${{ inputs.include_dryrun }}
+          MAX_FILES: ${{ inputs.max_files }}
+        run: |
+          python3 - << 'EOF'
+          import datetime
+          import glob
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+
+          MAX_BYTES = 48 * 1024 * 1024  # Telegram Bot API 50 MB limiti için güvenli pay
+          TR_TZ = datetime.timezone(datetime.timedelta(hours=3))
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          include_dryrun = os.environ.get("INCLUDE_DRYRUN", "false").lower() == "true"
+          try:
+              max_files = max(1, int(os.environ.get("MAX_FILES", "10").strip()))
+          except ValueError:
+              max_files = 10
+
+          if not token or not chat_id:
+              print("HATA: TELEGRAM_BOT_TOKEN veya TELEGRAM_CHAT_ID secret'ı eksik.")
+              sys.exit(1)
+
+          files = sorted(glob.glob("*.mp4"))
+          if not include_dryrun:
+              files = [f for f in files if not f.startswith("dryrun-")]
+
+          if not files:
+              print("media dalında gönderilecek .mp4 bulunamadı.")
+              sys.exit(0)
+
+          url = f"https://api.telegram.org/bot{token}/sendVideo"
+          sent = 0
+          skipped = 0
+
+          for fname in files[:max_files]:
+              size = os.path.getsize(fname)
+              if size == 0:
+                  print(f"ATLANDI (0 byte): {fname}")
+                  skipped += 1
+                  continue
+              if size > MAX_BYTES:
+                  mb = size / (1024 * 1024)
+                  print(f"ATLANDI ({mb:.1f} MB > 48 MB): {fname}")
+                  skipped += 1
+                  continue
+
+              ts_match = re.search(r"-(\d{10})\.mp4$", fname)
+              if ts_match:
+                  dt = datetime.datetime.fromtimestamp(int(ts_match.group(1)), tz=TR_TZ)
+                  when_str = dt.strftime("%d.%m.%Y %H:%M TSİ")
+              else:
+                  when_str = "tarih bilinmiyor"
+
+              caption = f"🎬 YouTube Shorts için (media dalı)\nDosya: {fname}\nZaman: {when_str}"
+
+              proc = subprocess.run(
+                  [
+                      "curl", "-sS", "-m", "120", "-X", "POST", url,
+                      "-F", f"chat_id={chat_id}",
+                      "-F", f"caption={caption}",
+                      "-F", "supports_streaming=true",
+                      "-F", f"video=@{fname};type=video/mp4",
+                  ],
+                  capture_output=True,
+                  text=True,
+              )
+
+              raw = (proc.stdout or "").strip()
+              ok = False
+              desc = ""
+              try:
+                  payload = json.loads(raw)
+                  ok = bool(payload.get("ok"))
+                  desc = str(payload.get("description", ""))
+              except json.JSONDecodeError:
+                  desc = (proc.stderr or raw or f"exit={proc.returncode}").replace(token, "***")[:120]
+
+              if proc.returncode == 0 and ok:
+                  print(f"GÖNDERİLDİ: {fname} ({size / (1024 * 1024):.1f} MB)")
+                  sent += 1
+                  time.sleep(2)
+              else:
+                  print(f"BAŞARISIZ: {fname} -> {desc.replace(token, '***')[:120]}")
+                  skipped += 1
+
+          print(f"Özet: {sent} gönderildi, {skipped} atlandı/başarısız.")
+          EOF
