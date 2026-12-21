@@ -351,7 +351,7 @@
     "last_limit_hit": 1797833804.4,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797837167.4,
+      "ts": 1797841425.5,
       "usage": 6,
       "total": 100
     },
@@ -369,7 +369,8 @@
         "b186e7b0f1e7a633"
       ]
     ],
-    "cooldown_warmup": true
+    "cooldown_warmup": true,
+    "feed_pauses": []
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
@@ -547,7 +548,7 @@
     },
     "2026-12-21": {
       "publish": 26,
-      "other": 15,
+      "other": 16,
       "limit": 1
     }
   },
