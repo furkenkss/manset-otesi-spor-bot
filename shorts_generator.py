@@ -47,7 +47,7 @@ except ImportError:
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 24
-COUNTDOWN_SECONDS = max(5, int(os.environ.get("SHORTS_QUIZ_SECONDS", "8")))
+COUNTDOWN_SECONDS = max(4, int(os.environ.get("SHORTS_QUIZ_SECONDS", "6")))
 EDGE_VOICE = os.environ.get("SHORTS_TTS_VOICE", "tr-TR-AhmetNeural")
 GEMINI_TTS_VOICE = os.environ.get("SHORTS_GEMINI_TTS_VOICE", "Orus")
 
@@ -262,9 +262,9 @@ def _find_bg_music() -> Optional[str]:
 _BG_PHOTO_CACHE: dict[str, Optional[Image.Image]] = {}
 
 _THEME_BG_QUERIES = {
-    "quiz": "football stadium night lights",
-    "derby": "basketball arena crowd court",
-    "record": "soccer stadium pitch night",
+    "quiz": "empty soccer stadium night lights wide",
+    "derby": "empty basketball arena court lights",
+    "record": "empty football stadium pitch night",
 }
 
 
@@ -353,6 +353,57 @@ def _cover_resize(im: Image.Image, tw: int, th: int) -> Image.Image:
     top = (nh - th) // 2
     return resized.crop((left, top, left + tw, top + th))
 
+
+
+def _fetch_person_photo(person_name: str) -> Optional[Image.Image]:
+    """Fetches a real current photo of an athlete from local assets/ or Wikimedia Commons."""
+    if not person_name:
+        return None
+    key = f"person::{_norm_key(person_name)}"
+    if key in _LOGO_CACHE:
+        return _LOGO_CACHE[key]
+
+    slug = _norm_key(person_name).replace(" ", "_")
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        local = os.path.join("assets", f"{slug}.{ext}")
+        if os.path.isfile(local):
+            try:
+                im = Image.open(local).convert("RGBA")
+                _LOGO_CACHE[key] = im
+                return im
+            except Exception:
+                pass
+
+    if requests is not None:
+        try:
+            r = requests.get(
+                "https://en.wikipedia.org/api/rest_v1/page/summary/" + person_name.replace(" ", "_"),
+                timeout=8,
+                headers={"User-Agent": "MansetOtesiSporBot/1.0"},
+            )
+            if r.status_code == 200:
+                img_url = (r.json().get("thumbnail") or {}).get("source")
+                if img_url:
+                    ir = requests.get(img_url, timeout=10, headers={"User-Agent": "MansetOtesiSporBot/1.0"})
+                    if ir.status_code == 200 and ir.content:
+                        im = Image.open(io.BytesIO(ir.content)).convert("RGBA")
+                        _LOGO_CACHE[key] = im
+                        return im
+        except Exception as exc:
+            print(f"Kişi görseli alınamadı ({person_name}): {str(exc)[:80]}")
+
+    _LOGO_CACHE[key] = None
+    return None
+
+
+def _paste_person_circle(canvas: Image.Image, photo: Image.Image, cx: int, cy: int, diameter: int) -> None:
+    d = ImageDraw.Draw(canvas)
+    r = diameter // 2
+    d.ellipse([cx - r - 6, cy - r - 6, cx + r + 6, cy + r + 6], outline=(0, 230, 150), width=5)
+    cropped = _cover_resize(photo.convert("RGB"), diameter, diameter)
+    mask = Image.new("L", (diameter, diameter), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, diameter, diameter], fill=255)
+    canvas.paste(cropped, (cx - r, cy - r), mask)
 
 def _make_background(theme_name: str) -> Image.Image:
     t = THEMES.get(theme_name, THEMES["record"])
@@ -678,7 +729,7 @@ def _render_quiz_frame(
     img = _make_background("quiz")
     draw = ImageDraw.Draw(img)
 
-    y = _draw_badge(draw, "⚡ HIZLI SPOR QUİZ", 145, theme)
+    y = _draw_badge(draw, "HIZLI SPOR QUİZ", 145, theme)
 
     # Optional club logos above the question
     if clubs:
@@ -709,7 +760,7 @@ def _render_quiz_frame(
 
     if reading_phase:
         h_font = _load_font(42, bold=True)
-        _draw_centered_wrapped(draw, "Dinle ve düşün... 🎧", opt_y + 55, h_font, theme["accent2"], max_chars=28)
+        _draw_centered_wrapped(draw, "Dinle ve düşün...", opt_y + 55, h_font, theme["accent2"], max_chars=28)
     elif not reveal and countdown is not None:
         bar_y = opt_y + 42
         bar_w = WIDTH - 200
@@ -718,7 +769,7 @@ def _render_quiz_frame(
         bar_col = (255, 80, 80) if countdown <= 3 else theme["accent"]
         draw.rounded_rectangle([100, bar_y, 100 + int(bar_w * frac), bar_y + 30], radius=15, fill=bar_col)
         c_font = _load_font(66, bold=True)
-        c_text = f"⏱ {countdown}"
+        c_text = f"SÜRE: {countdown}"
         bbox = draw.textbbox((0, 0), c_text, font=c_font)
         draw.text(((WIDTH - (bbox[2] - bbox[0])) // 2, bar_y + 56), c_text, font=c_font, fill=bar_col)
     elif reveal:
@@ -727,7 +778,7 @@ def _render_quiz_frame(
         cta_font = _load_font(40, bold=True)
         _draw_centered_wrapped(
             draw,
-            "Kaç saniyede bildin? Yorumlara yaz! 👇",
+            "Kaç saniyede bildin? Yorumlara yaz!",
             next_y + 36,
             cta_font,
             theme["accent"],
@@ -796,6 +847,7 @@ def _render_hook_slide(
     footer_hint: str,
     theme_name: str,
     clubs: Sequence[str] = (),
+    person_name: str = "",
     highlight: bool = False,
 ) -> Image.Image:
     theme = THEMES.get(theme_name, THEMES["record"])
@@ -815,7 +867,12 @@ def _render_hook_slide(
             draw.text(((WIDTH - (vs_bbox[2] - vs_bbox[0])) // 2, logo_cy - 34), "VS", font=vs_font, fill=theme["accent"])
             _paste_logo_circle(img, _fetch_club_logo(shown[1], 210), WIDTH // 2 + 220, logo_cy, 200)
         else:
-            _paste_logo_circle(img, _fetch_club_logo(shown[0], 210), WIDTH // 2, logo_cy, 200)
+            person_im = _fetch_person_photo(person_name) if person_name else None
+            if person_im is not None:
+                _paste_person_circle(img, person_im, WIDTH // 2 - 125, logo_cy, 205)
+                _paste_logo_circle(img, _fetch_club_logo(shown[0], 170), WIDTH // 2 + 135, logo_cy, 165)
+            else:
+                _paste_logo_circle(img, _fetch_club_logo(shown[0], 210), WIDTH // 2, logo_cy, 200)
         y = logo_cy + 140
     else:
         y += 80
@@ -841,32 +898,37 @@ def build_hook_short(
     badge: str,
     hook: str,
     bullets: Sequence[str],
-    cta: str = "Sence kim kazanır? Yorumlara yaz! 👇",
+    cta: str = "Sence kim kazanır? Yorumlara yaz!",
     clubs: Sequence[str] = (),
+    person_name: str = "",
     out_path: str = "shorts_hook.mp4",
     kind: str = "record",
 ) -> str:
-    """Fast-paced hook + logo showcase + bullet reveal + CTA vertical video (1080x1920)."""
+    """Per-slide synced TTS + logo/person showcase + CTA vertical video (1080x1920)."""
     theme_name = kind if kind in ("derby", "record") else "record"
     tmp_dir = tempfile.mkdtemp(prefix="shorts_hook_")
     try:
+        items = [(hook, "", "", True, hook)]
+        shown_bullets = list(bullets[:3])
+        for i, line in enumerate(shown_bullets, start=1):
+            items.append((f"{i} / {len(shown_bullets)}", line, "", False, line))
+        items.append((hook, "", cta, False, cta))
+
         slides: List[Tuple[str, float]] = []
-        p0 = os.path.join(tmp_dir, "s0.png")
-        _render_hook_slide(badge, hook, "", "", theme_name, clubs=clubs, highlight=True).save(p0)
-        slides.append((p0, 3.0))
+        audio_parts: List[str] = []
+        for idx, (s_title, s_body, s_cta, is_hl, speech_txt) in enumerate(items):
+            seg_audio = _synthesize_tts(speech_txt, os.path.join(tmp_dir, f"a_{idx}"))
+            dur = max(2.2, (_probe_duration(seg_audio) + 0.25) if seg_audio else 3.0)
+            p = os.path.join(tmp_dir, f"s_{idx}.png")
+            _render_hook_slide(
+                badge, s_title, s_body, s_cta, theme_name,
+                clubs=clubs, person_name=person_name, highlight=is_hl,
+            ).save(p)
+            slides.append((p, dur))
+            audio_parts.append(seg_audio if seg_audio else _make_silence_wav(os.path.join(tmp_dir, f"sil_{idx}.wav"), dur))
 
-        for i, line in enumerate(bullets[:3], start=1):
-            pi = os.path.join(tmp_dir, f"s{i}.png")
-            _render_hook_slide(badge, f"{i} / {min(3, len(bullets))}", line, "", theme_name, clubs=clubs).save(pi)
-            slides.append((pi, 3.2))
-
-        p_end = os.path.join(tmp_dir, "end.png")
-        _render_hook_slide(badge, hook, "", cta, theme_name, clubs=clubs).save(p_end)
-        slides.append((p_end, 3.5))
-
-        narration = " ".join([hook] + list(bullets[:3]) + [cta])
-        audio = _synthesize_tts(narration, os.path.join(tmp_dir, "voice"))
-        return _encode_slides_to_mp4(slides, out_path, audio_path=audio)
+        full_audio = _concat_audio(audio_parts, os.path.join(tmp_dir, "full_voice.wav"))
+        return _encode_slides_to_mp4(slides, out_path, audio_path=full_audio)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -941,14 +1003,14 @@ def main() -> None:
     elif args.mode == "derby":
         today = datetime.date.today().strftime("%d.%m.%Y")
         out = build_hook_short(
-            badge="🔥 DERBİ",
+            badge="DERBİ",
             hook="13 Sezon Sonra EuroLeague'de Derbi!",
             bullets=[
                 "Beşiktaş Fuzul ve Fenerbahçe Tarfin karşı karşıya.",
                 "22 Aralık Salı 20:00 — Turkcell Basketbol Gelişim Merkezi.",
                 "Canlı yayın: S Sport ve S Sport Plus.",
             ],
-            cta="Sence derbiyi kim kazanır? Yorumlara yaz! 👇",
+            cta="Sence derbiyi kim kazanır? Yorumlara yaz!",
             clubs=["besiktas basket", "fenerbahce basket"],
             out_path=args.out,
             kind="derby",
@@ -957,24 +1019,48 @@ def main() -> None:
         kind = "derby"
     else:
         out = build_hook_short(
-            badge="📈 REKOR",
-            hook="38 Yıl Sonra Gelen Tarihi Seri!",
+            badge="REKOR",
+            hook="Vlahović'ten 38 Yıl Sonra Tarihi Seri!",
             bullets=[
-                "Beşiktaş formasıyla 7 maç üst üste gol atan ikinci isim.",
-                "1987-88 sezonundaki Ali Gültiken rekorunun ardından ilk kez.",
-                "Sence bu seri kaç maç daha sürer?",
+                "Dušan Vlahović, Beşiktaş formasıyla 7 maç üst üste gol attı.",
+                "1987-88 sezonundaki Ali Gültiken rekorunun ardından bunu başaran ikinci isim.",
+                "Bu seri Beşiktaş'a sezon sonunda ne kazandırır?",
             ],
-            cta="Tahminini yorumlara bırak! 👇",
+            cta="Tahminini yorumlara bırak!",
             clubs=["besiktas"],
+            person_name="Dušan Vlahović",
             out_path=args.out,
             kind="record",
         )
-        title = "38 Yıl Sonra Gelen Tarihi Seri!"
+        title = "Dušan Vlahović'ten 38 Yıl Sonra Tarihi Seri! | Beşiktaş"
         kind = "record"
 
-    print(f"Shorts v2 üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB)")
+    descriptions = {
+        "quiz": (
+            f"{q['question']}\n\nDoğru cevabı kaç saniyede bildin? Yorumlara yaz!\n"
+            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#SporQuiz #Futbol #Basketbol #Shorts"
+        ) if args.mode == "quiz" else "",
+        "derby": (
+            "Beşiktaş Fuzul ile Fenerbahçe Tarfin, 13 sezon sonra EuroLeague'de karşı karşıya! "
+            "22 Aralık Salı 20:00 — Turkcell Basketbol Gelişim Merkezi, S Sport / S Sport Plus.\n"
+            "Sence kim kazanır? Yorumlara yaz!\n(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n"
+            "#Fenerbahçe #Beşiktaş #EuroLeague #Derbi #Shorts"
+        ),
+        "record": (
+            "Dušan Vlahović, Beşiktaş formasıyla 7 maç üst üste gol atarak 1987-88 sezonundaki "
+            "Ali Gültiken rekorunun ardından bunu başaran ikinci isim oldu!\n"
+            "Tahminini yorumlara yaz!\n(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n"
+            "#Beşiktaş #Vlahovic #SüperLig #Rekor #Shorts"
+        ),
+    }
+    desc = descriptions.get(args.mode, "")
+
+    print(f"Shorts v3 üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB)")
     if args.send and send_reel_for_shorts is not None:
-        send_reel_for_shorts(out, title, kind)
+        try:
+            send_reel_for_shorts(out, title, kind, description=desc)
+        except TypeError:
+            send_reel_for_shorts(out, title, kind)
 
 
 if __name__ == "__main__":
