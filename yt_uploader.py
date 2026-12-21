@@ -1,0 +1,166 @@
+"""
+Zero-cost YouTube Shorts auto-uploader using the official YouTube Data API v3.
+
+Required GitHub Secrets / env vars:
+  - YT_CLIENT_ID
+  - YT_CLIENT_SECRET
+  - YT_REFRESH_TOKEN
+
+Optional env vars:
+  - YT_PRIVACY: "public" (default), "unlisted", or "private"
+  - YT_CATEGORY_ID: "17" (Sports, default)
+  - TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID: optional notification with published link
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import sys
+from typing import Optional
+
+try:
+    import requests
+except ImportError:
+    requests = None  # type: ignore
+
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+TOKEN_URI = "https://oauth2.googleapis.com/token"
+TITLE_MAX = 100
+DESC_MAX = 5000
+
+
+def _ensure_shorts_tag(text: str, max_len: int) -> str:
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    if "#shorts" not in clean.lower() and len(clean) + 8 <= max_len:
+        clean = f"{clean} #Shorts"
+    if len(clean) > max_len:
+        clean = clean[: max_len - 1].rstrip() + "…"
+    return clean
+
+
+def _notify_telegram(message: str) -> None:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id or requests is None:
+        return
+    try:
+        requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": message[:4000], "disable_web_page_preview": False},
+            timeout=15,
+        )
+    except Exception:
+        pass
+
+
+def upload_short(
+    video_path: str,
+    title: str,
+    description: str = "",
+    tags: Optional[list[str]] = None,
+    privacy: Optional[str] = None,
+) -> Optional[str]:
+    """Uploads an MP4 to YouTube Shorts and returns the Shorts URL on success."""
+    client_id = os.environ.get("YT_CLIENT_ID", "").strip()
+    client_secret = os.environ.get("YT_CLIENT_SECRET", "").strip()
+    refresh_token = os.environ.get("YT_REFRESH_TOKEN", "").strip()
+
+    if not (client_id and client_secret and refresh_token):
+        print("HATA: YT_CLIENT_ID, YT_CLIENT_SECRET veya YT_REFRESH_TOKEN secret'ı eksik.")
+        return None
+
+    if not video_path or not os.path.exists(video_path) or os.path.getsize(video_path) == 0:
+        print(f"HATA: Video dosyası bulunamadı veya boş: {video_path}")
+        return None
+
+    yt_privacy = (privacy or os.environ.get("YT_PRIVACY", "public")).strip().lower()
+    if yt_privacy not in ("public", "unlisted", "private"):
+        yt_privacy = "public"
+
+    category_id = os.environ.get("YT_CATEGORY_ID", "17").strip() or "17"
+    final_title = _ensure_shorts_tag(title, TITLE_MAX)
+
+    raw_desc = (description or "").strip()
+    if "#shorts" not in raw_desc.lower():
+        raw_desc = (raw_desc + "\n\n#Shorts #Spor").strip()
+    final_desc = raw_desc[:DESC_MAX]
+
+    final_tags = list(dict.fromkeys((tags or []) + ["Shorts", "Spor", "Futbol", "Basketbol", "Süper Lig"]))[:15]
+
+    creds = Credentials(
+        token=None,
+        refresh_token=refresh_token,
+        token_uri=TOKEN_URI,
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=SCOPES,
+    )
+
+    try:
+        youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+        body = {
+            "snippet": {
+                "title": final_title,
+                "description": final_desc,
+                "tags": final_tags,
+                "categoryId": category_id,
+                "defaultLanguage": "tr",
+                "defaultAudioLanguage": "tr",
+            },
+            "status": {
+                "privacyStatus": yt_privacy,
+                "selfDeclaredMadeForKids": False,
+            },
+        }
+        media = MediaFileUpload(video_path, mimetype="video/mp4", chunksize=5 * 1024 * 1024, resumable=True)
+        req = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+
+        response = None
+        while response is None:
+            _, response = req.next_chunk()
+
+        vid_id = (response or {}).get("id", "")
+        if not vid_id:
+            print("HATA: YouTube API video kimliği döndürmedi.")
+            return None
+
+        url = f"https://youtube.com/shorts/{vid_id}"
+        print(f"YOUTUBE YÜKLENDİ ({yt_privacy}): {url}")
+        _notify_telegram(f"✅ YouTube Shorts yayınlandı ({yt_privacy})\n\n{final_title}\n{url}")
+        return url
+    except HttpError as exc:
+        msg = str(exc)
+        for s in (client_id, client_secret, refresh_token):
+            if s:
+                msg = msg.replace(s, "***")
+        print(f"YouTube API hatası: {msg[:240]}")
+        _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
+        return None
+    except Exception as exc:
+        msg = str(exc)
+        for s in (client_id, client_secret, refresh_token):
+            if s:
+                msg = msg.replace(s, "***")
+        print(f"YouTube yükleme hatası: {msg[:240]}")
+        _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
+        return None
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Upload an MP4 file to YouTube Shorts")
+    parser.add_argument("--video", required=True)
+    parser.add_argument("--title", required=True)
+    parser.add_argument("--description", default="")
+    parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default=None)
+    args = parser.parse_args()
+
+    res = upload_short(args.video, args.title, args.description, privacy=args.privacy)
+    sys.exit(0 if res else 1)
