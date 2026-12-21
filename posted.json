@@ -54,15 +54,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/20/besiktas-reggie-perryyi-kadrosuna-katti",
     "https://www.sozcu.com.tr/arda-guler-yuzyilin-en-yuksek-rakamina-ulasti-ronaldo-nun-rekorunu-kirdi-p392345",
     "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
-    "https://www.aspor.com.tr/goztepe/2026/12/21/goztepe-brezilyali-futbolcu-jonathan-costayi-transfer-etti"
+    "https://www.aspor.com.tr/goztepe/2026/12/21/goztepe-brezilyali-futbolcu-jonathan-costayi-transfer-etti",
+    "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı",
-      "d": "2026-12-20"
-    },
     {
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
@@ -180,6 +175,15 @@
       "sum": "Türkiye Basketbol Federasyonu (TBF) Başkanı Hidayet Türkoğlu, 21 Aralık Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı",
       "link": "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
       "d": "2026-12-21"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor",
+      "sum": "Trendyol Süper Lig'in 16. haftasında Galatasaray, sahasında karşılaştığı Corendon Alanyaspor ile 1-1 berabere kaldı. Mücadelenin hemen ardından RAMS Park'ta zemin yenileme çalışmaları için harekete geçildi. Mücadelenin bitiş düdüğüyle birli",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor",
+      "img": "https://iaaspr.tmgrup.com.tr/aa12e5/1200/1200/33/0/564/531?u=https://iaspr.tmgrup.com.tr/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor-1797860632157.jpeg",
+      "d": "2026-12-21"
     }
   ],
   "daily_counts": {
@@ -202,17 +206,17 @@
       "breaking": 0
     },
     "2026-12-21": {
-      "reels": 2,
+      "reels": 3,
       "posts": 2,
       "stories": 2,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-21T15:43:19.156586+03:00",
+  "last_post_iso": "2026-12-21T18:13:52.235884+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -255,6 +259,20 @@
         "türkoğlu"
       ],
       "title": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı"
+    },
+    {
+      "ts": 1797866361.44384,
+      "kw": [
+        "devam",
+        "ediyor",
+        "park",
+        "rams",
+        "taki",
+        "yenileme",
+        "zemin",
+        "çalışmaları"
+      ],
+      "title": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor"
     }
   ],
   "posted_scores": [
@@ -298,7 +316,8 @@
     "1912": 1797793975.7260764,
     "0542": 1797831767.5913465,
     "0612": 1797833567.35042,
-    "1242": 1797856999.1569822
+    "1242": 1797856999.1569822,
+    "1512": 1797866032.2362113
   },
   "daily_report_sent": "2026-12-20",
   "account_guard": {
@@ -350,13 +369,16 @@
       [
         1797863052.8,
         "feed"
+      ],
+      [
+        1797866361.4,
+        "feed"
       ]
     ],
     "blocks": [],
     "cooldown_until": 1797855404.7,
     "cooldown_reason": "carousel_publish (hesap yayın kısıtı)",
     "app_blocks": [
-      1797777362.0,
       1797782689.2,
       1797782922.0,
       1797794079.0,
@@ -370,10 +392,11 @@
       "usage": 6,
       "total": 100
     },
-    "last_tagset": "3acd2ab61d",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -391,6 +414,10 @@
       [
         1797863053.3,
         "54f8e79b169e8d46"
+      ],
+      [
+        1797866361.4,
+        "80e2ff529f268637"
       ]
     ],
     "cooldown_warmup": true,
@@ -403,7 +430,7 @@
     ],
     "feed_pause_until": 1797873852.8
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -575,6 +602,12 @@
       "t": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı",
       "s": "Türkiye Basketbol Federasyonu (TBF) Başkanı Hidayet Türkoğlu, 21 Aralık Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-21",
+      "t": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor",
+      "s": "Trendyol Süper Lig'in 16. haftasında Galatasaray, sahasında karşılaştığı Corendon Alanyaspor ile 1-1 berabere kaldı. Mücadelenin hemen ardından RAMS Park'ta zemin yenileme çalışmaları için harekete geçildi. Mücadelenin bitiş düdüğüyle birli",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -584,7 +617,7 @@
       "limit": 4
     },
     "2026-12-21": {
-      "publish": 33,
+      "publish": 39,
       "other": 27,
       "limit": 2
     }
@@ -811,12 +844,12 @@
     "last_category": "BASKETBOL"
   },
   "ai_illustrations": {
-    "2026-12-21": 3
+    "2026-12-21": 6
   },
   "cizim_denetcisi": {
     "2026-12-21": {
-      "onay": 0,
-      "red": 3
+      "onay": 1,
+      "red": 5
     }
   }
 }
