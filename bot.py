@@ -2185,6 +2185,10 @@ _LEAGUE_BADGE_COLORS = {
     "euroleague": (249, 115, 22),
     # Kupalar: liginin rengi
     "1. lig": (190, 18, 60),
+    "türkiye kupası": (225, 29, 72),
+    "tff süper kupa": (225, 29, 72),
+    "İspanya Süper Kupası".lower(): (234, 88, 12),
+    "İtalya Süper Kupası".lower(): (37, 99, 235),
     "fa cup": (124, 58, 237),
     "efl kupası": (124, 58, 237),
     "kral kupası": (234, 88, 12),
@@ -2567,7 +2571,8 @@ def _special_post_done(data: dict, done_specials: list, key: str, count_key: str
 
 
 # Günün fikstürü carousel'i: ESPN slug, satır etiketi (kısa, kart rozetinde), slayt başlığı.
-# Slug'lar ESPN'de doğrulandı (21.12.2026). Türkiye Kupası ESPN'de yok (tur.cup 400 veriyor), eklenmedi.
+# Yedek kaynak (Maçkolik yanıt vermezse ya da yarışma orada yoksa). Slug'lar ESPN'de doğrulandı (21.12.2026);
+# Türkiye Kupası ESPN'de yok (tur.cup 400), yalnız Maçkolik'ten gelir.
 FIXTURE_COMPETITIONS = [
     ("tur.1", "Süper Lig", "SÜPER LİG"),
     ("tur.2", "1. Lig", "1. LİG"),
@@ -2587,8 +2592,12 @@ FIXTURE_COMPETITIONS = [
     ("uefa.europa.conf", "Konf. Ligi", "KONFERANS LİGİ"),
 ]
 FIXTURE_TITLES = {lbl: title for _s, lbl, title in FIXTURE_COMPETITIONS}
-FIXTURE_TITLES["EuroLeague"] = "EUROLEAGUE"
-_FIXTURE_ORDER = [lbl for _s, lbl, _t in FIXTURE_COMPETITIONS] + ["EuroLeague"]
+FIXTURE_TITLES.update({"EuroLeague": "EUROLEAGUE", "Türkiye Kupası": "ZİRAAT TÜRKİYE KUPASI", "TFF Süper Kupa": "TFF SÜPER KUPA",
+                       "İspanya Süper Kupası": "İSPANYA SÜPER KUPASI", "İtalya Süper Kupası": "İTALYA SÜPER KUPASI"})
+# Sıra: Türk futbolu önce, sonra Avrupa kupaları, büyük ligler ve kupaları
+_FIXTURE_ORDER = ["Süper Lig", "Türkiye Kupası", "TFF Süper Kupa", "1. Lig", "Şamp. Ligi", "Avrupa Ligi", "Konf. Ligi",
+                  "PL", "FA Cup", "EFL Kupası", "La Liga", "Kral Kupası", "İspanya Süper Kupası", "Bundesliga",
+                  "Almanya Kupası", "Serie A", "İtalya Kupası", "İtalya Süper Kupası", "Ligue 1", "Fransa Kupası", "EuroLeague"]
 
 
 def groups_in_order(groups: dict) -> list:
@@ -2596,11 +2605,85 @@ def groups_in_order(groups: dict) -> list:
     return [lbl for lbl in _FIXTURE_ORDER if groups.get(lbl)] + [lbl for lbl in groups if groups[lbl] and lbl not in _FIXTURE_ORDER]
 
 
+# Maçkolik canlı sonuç JSON'u (kullanıcı önerisi 21.12.2026): Türkçe takım adları ve ESPN'de olmayan Ziraat Türkiye
+# Kupası burada var. Fikstürün ana kaynağı; yanıt vermezse (ara sıra boş/HTML dönüyor) ESPN'e düşülür.
+MACKOLIK_LIVESCORES_URL = "https://www.mackolik.com/perform/p0/ajax/components/competition/livescores/json"
+# (ülke, Maçkolik yarışma adı) -> fikstür etiketi. Lig adları sponsorla değişebildiği için "Trendyol " öneki atılarak bakılır.
+MACKOLIK_COMPETITIONS = {
+    ("Türkiye", "Süper Lig"): "Süper Lig",
+    ("Türkiye", "1. Lig"): "1. Lig",
+    ("Türkiye", "Ziraat Türkiye Kupası"): "Türkiye Kupası",
+    ("Türkiye", "Türkiye Kupası"): "Türkiye Kupası",
+    ("Türkiye", "Süper Kupa"): "TFF Süper Kupa",
+    ("İngiltere", "Premier Lig"): "PL",
+    ("İngiltere", "FA Cup"): "FA Cup",
+    ("İngiltere", "Lig Kupası"): "EFL Kupası",
+    ("İngiltere", "Carabao Kupası"): "EFL Kupası",
+    ("İngiltere", "EFL Kupası"): "EFL Kupası",
+    ("İspanya", "LaLiga"): "La Liga",
+    ("İspanya", "Kral Kupası"): "Kral Kupası",
+    ("İspanya", "Süper Kupa"): "İspanya Süper Kupası",
+    ("Almanya", "Bundesliga"): "Bundesliga",
+    ("Almanya", "Kupa"): "Almanya Kupası",
+    ("Almanya", "DFB Kupası"): "Almanya Kupası",
+    ("İtalya", "Serie A"): "Serie A",
+    ("İtalya", "Kupa"): "İtalya Kupası",
+    ("İtalya", "İtalya Kupası"): "İtalya Kupası",
+    ("İtalya", "Süper Kupa"): "İtalya Süper Kupası",
+    ("Fransa", "Ligue 1"): "Ligue 1",
+    ("Fransa", "Kupa"): "Fransa Kupası",
+    ("Avrupa", "Şampiyonlar Ligi"): "Şamp. Ligi",
+    ("Avrupa", "Avrupa Ligi"): "Avrupa Ligi",
+    ("Avrupa", "Konferans Ligi"): "Konf. Ligi",
+}
+
+
+def fetch_mackolik_fixtures(date_iso: str, tries: int = 3) -> list | None:
+    """Maçkolik'ten o günün futbol maçları (yalnız MACKOLIK_COMPETITIONS'takiler).
+    Dönen: [{label, home, away, tr_time, tr_date, state}] ya da veri alınamazsa None (çağıran ESPN'e düşer)."""
+    for attempt in range(tries):
+        try:
+            r = requests.get(
+                MACKOLIK_LIVESCORES_URL, params={"sports[]": "Soccer", "matchDate": date_iso},
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                         "Accept": "application/json", "X-Requested-With": "XMLHttpRequest"},
+                timeout=15,
+            )
+            payload = r.json() if r.status_code == 200 else None
+            if not payload or payload.get("status") != "success":
+                raise ValueError(f"HTTP {r.status_code}")
+            data = payload.get("data") or {}
+            comps = {}
+            for c in (data.get("competitions") or {}).values():
+                name = re.sub(r"^Trendyol\s+", "", str(c.get("name", "")).strip())
+                label = MACKOLIK_COMPETITIONS.get(((c.get("country") or {}).get("name", ""), name))
+                if label and c.get("sport", "S") == "S":
+                    comps[c.get("id")] = label
+            out = []
+            for m in (data.get("matches") or {}).values():
+                label = comps.get(m.get("competitionId"))
+                if not label or not m.get("mstUtc"):
+                    continue
+                dt_tr = datetime.fromtimestamp(int(m["mstUtc"]) / 1000, tz=timezone.utc).astimezone(TR_TZ)
+                out.append({
+                    "label": label,
+                    "home": str((m.get("homeTeam") or {}).get("name", "")).strip(),
+                    "away": str((m.get("awayTeam") or {}).get("name", "")).strip(),
+                    "tr_time": dt_tr.strftime("%H:%M"), "tr_date": dt_tr.strftime("%Y-%m-%d"),
+                    "state": str(m.get("state", "")),
+                })
+            return [x for x in out if x["home"] and x["away"]]
+        except Exception as exc:
+            print(f"Maçkolik fikstür denemesi {attempt + 1}/{tries} başarısız: {exc}")
+            time.sleep(2 + 3 * attempt)
+    return None
+
+
 def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8, max_slides: int = 10):
     """groups: etiket -> [(büyük_kulüp 0/1, 'HH:MM', satır)].
     Dönen: (öne çıkanlar [(…)] saat sıralı, lig sayfaları [(başlık, alt başlık, satırlar)]).
     Öne çıkanlar: önce Türk büyük kulüpleri, sonra her ligin en erken maçı sırayla (tek lig slaytı doldurmasın).
-    Lig sayfaları yalnız birden çok lig varsa ya da maç sayısı öne çıkanlara sığmıyorsa; carousel 10 görseli aşmaz."""
+    Lig sayfaları yalnız maç sayısı öne çıkanlara sığmıyorsa (tek kart zaten tüm ligleri gösterir); carousel 10 görseli aşmaz."""
     order = groups_in_order(groups)
     ranked = []
     for lbl in order:
@@ -2610,7 +2693,8 @@ def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8
     highlight = sorted([m for _k, m in ranked[:highlight_n]], key=lambda x: x[1])
     total = sum(len(groups[lbl]) for lbl in order)
     pages = []
-    if len(order) >= 2 or total > highlight_n:
+    # Tüm maçlar tek karta sığıyorsa (≤8) lig slaytları 1-2 maçlık boş sayfalar olur: carousel yok, tek kart/Reels
+    if total > highlight_n:
         for lbl in order:
             lg_rows = [m[2][:52] for m in sorted(groups[lbl], key=lambda x: x[1])]
             # Dengeli bölme (9 maç -> 5+4; 8+1 gibi yarım slayt olmasın)
@@ -2701,11 +2785,27 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
 
     # 0C. SABAH GÜNLÜK MAÇ FİKSTÜRÜ (9-13 TSİ — TÜM LİGLER + KUPALAR)
     # Kullanıcı isteği (21.12.2026): fikstür yalnız Süper Lig'le dolmasın; diğer ligler ve liglerin kupa maçları da
-    # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her lig/kupa için ayrı slayt. Tek lig ve ≤8 maç
-    # varsa ya da akış duraklatıldıysa eski animasyonlu Reels (o da olmazsa kart Post'u).
+    # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her lig/kupa için ayrı slayt. Toplam ≤8 maç
+    # varsa (hepsi tek kartta) ya da akış duraklatıldıysa eski animasyonlu Reels (o da olmazsa kart Post'u).
     if mode == "post" and 9 <= h <= 13 and "daily_fixture_noon" not in done_specials:
         groups = {}  # lig etiketi -> [(büyük_kulüp, saat, satır)]
+
+        def _add_fixture(label, home, away, tm):
+            h_tr = _short_team(normalize_tr_sports_name(home))
+            a_tr = _short_team(normalize_tr_sports_name(away))
+            line = f"{tm} | {h_tr}-{a_tr} ({label})"
+            is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
+            groups.setdefault(label, []).append((0 if is_big else 1, tm, line))
+
+        # Ana kaynak Maçkolik (Türkiye Kupası dahil); bir yarışma orada yoksa ESPN'den tamamlanır
+        mk = fetch_mackolik_fixtures(today_key)
+        for ev in mk or []:
+            if ev["tr_date"] == today_key and ev["state"] not in ("post", "postponed", "cancelled"):
+                _add_fixture(ev["label"], ev["home"], ev["away"], ev["tr_time"])
+        print(f"Günün fikstürü: Maçkolik {'yanıt vermedi' if mk is None else f'{sum(len(v) for v in groups.values())} maç'}")
         for sport, lg, label in [("soccer", slug, lbl) for slug, lbl, _t in FIXTURE_COMPETITIONS]:
+            if label in groups:
+                continue
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
                     h_tr = _short_team(normalize_tr_sports_name(ev["home"]))

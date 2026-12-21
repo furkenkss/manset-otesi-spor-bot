@@ -62,7 +62,8 @@ def fix_team_name(text: str) -> str:
     """Metindeki ASCII Türk takım adlarını düzeltir (idempotent; yabancı takımlara dokunmaz)."""
     if not text:
         return text or ""
-    return _TEAM_RE.sub(lambda m: TEAM_FIXES[m.group(1).lower()], text)
+    # Türkçe yazılmış ad (ör. "Sarıyer") IGNORECASE ile ASCII anahtara da uyar; o zaman olduğu gibi bırakılır
+    return _TEAM_RE.sub(lambda m: TEAM_FIXES.get(m.group(1).lower(), m.group(1)), text)
 
 
 # Sık geçen Türk oyuncu soyadı / adları (tam token eşleşmesi)
