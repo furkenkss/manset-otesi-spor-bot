@@ -2148,6 +2148,7 @@ LEAGUE_TV_CHANNELS_TR = {
     "pl": "beIN Sports",
     "premier lig": "beIN Sports",
     "ligue 1": "beIN Sports",
+    "1. lig": "beIN Sports",
     "la liga": "S Sport",
     "bundesliga": "S Sport",
     "serie a": "S Sport",
@@ -2183,7 +2184,7 @@ _LEAGUE_BADGE_COLORS = {
     "konf. ligi": (16, 185, 129),
     "euroleague": (249, 115, 22),
     # Kupalar: liginin rengi
-    "türkiye kupası": (225, 29, 72),
+    "1. lig": (190, 18, 60),
     "fa cup": (124, 58, 237),
     "efl kupası": (124, 58, 237),
     "kral kupası": (234, 88, 12),
@@ -2566,10 +2567,10 @@ def _special_post_done(data: dict, done_specials: list, key: str, count_key: str
 
 
 # Günün fikstürü carousel'i: ESPN slug, satır etiketi (kısa, kart rozetinde), slayt başlığı.
-# Kupa slug'ları ESPN'de yoksa fetch_espn_scoreboard boş döner (zararsız).
+# Slug'lar ESPN'de doğrulandı (21.12.2026). Türkiye Kupası ESPN'de yok (tur.cup 400 veriyor), eklenmedi.
 FIXTURE_COMPETITIONS = [
     ("tur.1", "Süper Lig", "SÜPER LİG"),
-    ("tur.cup", "Türkiye Kupası", "TÜRKİYE KUPASI"),
+    ("tur.2", "1. Lig", "1. LİG"),
     ("eng.1", "PL", "PREMIER LİG"),
     ("eng.fa", "FA Cup", "FA CUP"),
     ("eng.league_cup", "EFL Kupası", "İNGİLTERE LİG KUPASI"),
