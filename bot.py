@@ -55,6 +55,7 @@ from editorial_team import (
 import feedparser
 import requests
 from site_artigi import strip_site_header
+import aciklama_denetcisi
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
@@ -342,11 +343,11 @@ CATEGORY_HASHTAGS = {
     "TRANSFER": ["#transfer", "#futbol", "#süperlig", "#spor"],
     "AVRUPA": ["#avrupa", "#futbol", "#şampiyonlarligi", "#spor"],
     "MİLLİ TAKIM": ["#millitakım", "#bizimçocuklar", "#futbol", "#spor"],
-    "BASKETBOL": ["#basketbol", "#euroleague", "#nba", "#spor"],
+    "BASKETBOL": ["#basketbol", "#euroleague", "#nba", "#spor", "#basket"],
     "VOLEYBOL": ["#voleybol", "#fileninsultanları", "#spor", "#türkiye"],
     "FORMULA 1": ["#formula1", "#f1", "#motorspor", "#spor"],
     "FUTBOL": ["#futbol", "#spor", "#süperlig", "#haber"],
-    "NBA": ["#nba", "#basketbol", "#alperenşengün", "#spor"],
+    "NBA": ["#nba", "#basketbol", "#spor"],
     "KADIN FUTBOLU": ["#kadınfutbolu", "#kadınfutbolsüperligi", "#futbol", "#spor"],
     "KADIN BASKETBOLU": ["#kadınbasketbolu", "#kbsl", "#basketbol", "#spor"],
     "KADIN VOLEYBOLU": ["#voleybol", "#sultanlarligi", "#fileninsultanları", "#spor"],
@@ -614,15 +615,15 @@ def classify_sport_category(title: str, summary: str) -> str:
     return "FUTBOL"
 
 
-def build_dynamic_hashtags(category: str, title: str, is_breaking: bool = False) -> str:
-    lower_title = title.lower()
+def build_dynamic_hashtags(category: str, title: str, is_breaking: bool = False, summary: str = "") -> str:
+    text = f"{title} {summary}"
     tags = ["#sondakika"] if is_breaking else []
     for kw, tag in TOPIC_HASHTAGS.items():
-        if kw in lower_title and tag not in tags:
+        if aciklama_denetcisi.topic_in(kw, title) and tag not in tags:
             tags.append(tag)
         if len(tags) >= 3:
             break
-    for base_tag in CATEGORY_HASHTAGS.get(category, ["#spor", "#futbol"]):
+    for base_tag in aciklama_denetcisi.supported_tags(CATEGORY_HASHTAGS.get(category, ["#spor", "#futbol"]), text):
         if base_tag not in tags:
             tags.append(base_tag)
     return " ".join(tags[:5])
@@ -798,22 +799,36 @@ def detect_article_tone(article: dict) -> str:
         return "match_race"
     return "general"
 
+_CTA_RECORD_RE = re.compile(r"rekor|tarihe geç|tarih yaz|tarihi (?:gece|başarı|an\b)|barajını (?:aş|geç)|kariyer(?:inin|inde)|ödül|yılın (?:futbolcu|oyuncu|sporcu)")
+_CTA_TABLE_RE = re.compile(r"lider|zirve|şampiyonluk|puan (?:durumu|farkı|kayb|cetveli)|averaj")
+_CTA_RESULT_RE = re.compile(r"maç sonucu|yendi|mağlup|berabere|kazandı|galip|devirdi|galibiyet|yenilgi|\b\d{1,3}-\d{1,3}\b(?!\.|\s*hafta)")
+
+
 def build_contextual_cta(article: dict, tone: str) -> str:
-    if tone == "sensitive":
+    """Kapanış sorusu haberin KONUSUNA göre, yani başlığa bakarak seçilir. Özette "yenilgi" ya da "ceza sahası" geçmesi
+    soruyu belirlemez (kariyer rekoru haberine "zirve yarışını nasıl etkiler" sorulmuştu, 22.12.2026)."""
+    if tone == "sensitive" or (tone == "general" and not is_commentary_title_for_cta(article)):
         return ""
-    if tone == "injury_penalty":
-        return "Geçmiş olsun / gelişmeyi nasıl değerlendiriyorsunuz?" if any(k in f"{article.get('title','')} {article.get('summary','')}".lower() for k in ("sakat", "ameliyat")) else "Bu kararı nasıl değerlendiriyorsunuz?"
-    if tone == "transfer":
+    t = _tr_lower(article.get("title", ""))
+    if re.search(r"sakat|ameliyat|sezonu kapattı", t) and not re.search(r"sakat\w* yok|sakatlığı(?:nı)? atlat|iyileş", t):
+        return "Geçmiş olsun. Sizce takım bu eksikliği nasıl kapatır?"
+    if re.search(r"(?<!\w)ceza(?:sı\w*|ya|yı|lar\w*|landır\w*)?(?!\w)(?!\s*saha)|pfdk|men edildi|ihraç|kırmızı kart|doping", t):
+        return "Bu kararı nasıl değerlendiriyorsunuz?"
+    if re.search(r"transfer|teklif|imza|bonservis|kiralık|sözleşme|kadrosuna kat|kap bildirimi", t):
         return "Bu hamleyi nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
-    if any(k in article.get("title", "").lower() for k in ("eleştiri", "yorumcu", "eleştirdi", "tepki", "sert çıkış", "dedi", "açıkladı", "konuştu")):
+    if is_commentary_title_for_cta(article):
         return "Bu açıklamaya katılıyor musunuz?"
-    if tone == "match_race":
-        if any(k in article.get("title", "").lower() for k in ("maç sonucu", "yendi", "mağlup", "berabere", "kazandı")):
-            return "Sizce maçın öne çıkan ismi kimdi? Yorumlarda paylaşın."
+    if _CTA_RECORD_RE.search(t):
+        return "Bu başarıyı nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
+    if _CTA_TABLE_RE.search(t):
         return "Sizce bu sonuç zirve yarışını nasıl etkiler? Yorumlarda paylaşın."
-    if any(k in article.get("title", "").lower() for k in ("dedi", "açıkladı", "konuştu")):
-        return "Bu açıklamaya katılıyor musunuz?"
-    return ""
+    if _CTA_RESULT_RE.search(t):
+        return "Sizce maçın öne çıkan ismi kimdi? Yorumlarda paylaşın."
+    return "Bu gelişmeyi nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
+
+
+def is_commentary_title_for_cta(article: dict) -> bool:
+    return bool(re.search(r"eleştir|yorumcu|tepki|sert çıkış|(?<!\w)dedi|açıkladı|konuştu", _tr_lower(article.get("title", ""))))
 
 def build_reel_hook_text(article: dict, is_breaking: bool = False) -> str:
     tone = detect_article_tone(article)
@@ -903,7 +918,7 @@ def editor_assistant_fix_caption(article: dict, caption: str, is_breaking: bool 
     # 6. Eksik veya az hashtag kontrolü (otomatik 5-7 arası)
     existing_tags = re.findall(r"#[\wçğıöşüÇĞİÖŞÜ]+", cleaned)
     if len(existing_tags) < 3:
-        auto_tags = build_dynamic_hashtags(article.get("category", "FUTBOL"), article.get("title", ""), is_breaking=is_breaking)
+        auto_tags = build_dynamic_hashtags(article.get("category", "FUTBOL"), article.get("title", ""), is_breaking=is_breaking, summary=article.get("summary", ""))
         cleaned = cleaned.rstrip() + "\n" + auto_tags
         fixes.append("eksik hashtagler tamamlandı")
 
@@ -924,8 +939,10 @@ def editorial_review_before_publish(article: dict, caption: str, is_breaking: bo
     tone = detect_article_tone(article)
     title = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(article.get("title", "")))).strip()
     summary = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(article.get("summary", "")))).strip()
+    summary = aciklama_denetcisi.clean_text(summary).strip()
     article["title"] = title
     article["summary"] = summary
+    caption = aciklama_denetcisi.clean_caption(caption)
     if len(title) < 20 or len(summary) < 25:
         return False, caption, "Başlık veya özet eksik"
     bad_art = next((a for a in FORBIDDEN_CARD_ARTIFACTS if a in f"{title} {summary} {caption}".lower()), None)
@@ -953,7 +970,13 @@ def editorial_review_before_publish(article: dict, caption: str, is_breaking: bo
     )
     if not pub_ok:
         return False, qa_data["caption"], pub_reason
-    return True, pub_data["caption"], f"OK (ton={tone}{fix_note}, {pub_reason})"
+    # Son okuma: Reels dahil her haber açıklamasını Gemini okur; yalnız silme yapabilir, okunamazsa yayın durmaz
+    final_cap, removed, notes = aciklama_denetcisi.gemini_audit(
+        title, pub_data["caption"], question=build_contextual_cta(article, tone), handle="@mansetotesispor")
+    for piece in removed:
+        article["summary"] = re.sub(r"\s{2,}", " ", article["summary"].replace(piece, " ")).strip()  # kartta da çıkmasın
+    print(f"Açıklama denetçisi: {', '.join(notes) or 'metin yok'}")
+    return True, final_cap, f"OK (ton={tone}{fix_note}, {pub_reason})"
 
 
 # ==========================================================
@@ -1071,7 +1094,7 @@ def build_caption(article: dict, is_breaking: bool = False, reel: bool = False) 
     prefix = "SON DAKİKA" if is_breaking else article["category"]
     tone = detect_article_tone(article)
     question = build_contextual_cta(article, tone)
-    hashtags = build_dynamic_hashtags(article["category"], article["title"], is_breaking=is_breaking)
+    hashtags = build_dynamic_hashtags(article["category"], article["title"], is_breaking=is_breaking, summary=article.get("summary", ""))
     # Hashtagleri en fazla 5 alakalı etiketle sınırla (account_guard.HASHTAG_MAX)
     tags_list = [t for t in hashtags.split() if t.startswith("#")][:5]
     hashtags_clean = " ".join(tags_list)
@@ -1291,7 +1314,7 @@ def _page_title(page: str) -> str:
 
 def enrich_summary_from_url(link: str, current_summary: str, min_target: int = 900, title: str = "") -> str:
     """Haber sayfasındaki tam metin; baştaki menü/başlık/editör satırı ve sondaki site artıkları temizlenmiş."""
-    return strip_site_header(_fetch_article_summary(link, current_summary, min_target), title)
+    return aciklama_denetcisi.clean_text(strip_site_header(_fetch_article_summary(link, current_summary, min_target), title))
 
 
 def _fetch_article_summary(link: str, current_summary: str, min_target: int = 900) -> str:
@@ -1309,8 +1332,9 @@ def _fetch_article_summary(link: str, current_summary: str, min_target: int = 90
         }
         r = requests.get(link, timeout=8, headers=headers)
         if r.status_code == 200:
-            art_match = re.search(r"<article[^>]*>(.*?)</article>", r.text, flags=re.IGNORECASE | re.DOTALL)
-            scan_html = art_match.group(1) if art_match else r.text
+            page_html = aciklama_denetcisi.strip_embeds(r.text)  # gömülü tweet haber paragrafı sanılmasın
+            art_match = re.search(r"<article[^>]*>(.*?)</article>", page_html, flags=re.IGNORECASE | re.DOTALL)
+            scan_html = art_match.group(1) if art_match else page_html
             # Sayfa içi JavaScript/CSS özet sanılmasın
             scan_html = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", scan_html, flags=re.IGNORECASE | re.DOTALL)
             paras = re.findall(r"<p[^>]*>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
