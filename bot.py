@@ -3394,6 +3394,7 @@ def bein_goals(events: list, home_score, away_score) -> tuple[list, tuple | None
             ht[0 if side == "home" else 1] += 1
         goals.append({"minute": _bein_minute(e), "player": player, "team_id": side,
                       "own_goal": typ.startswith("Own"), "penalty": "Penalty" in typ,
+                      "assist": ((e.get("assistPlayer") or {}).get("name") or "").strip(),
                       "_sort": int(e.get("officialTime") or e.get("minute") or 0)})
     try:
         hs, as_ = int(home_score), int(away_score)
@@ -7215,6 +7216,10 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+# Elle çalıştırmada verilen resmi gol videoları (workflow girdisi video_url; yalnız mode=gol_maket)
+GOAL_VIDEO_URLS = [u.strip() for u in os.getenv("GOAL_VIDEO_URL", "").split(",") if u.strip()][:4]
+
+
 def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
     """Kullanıcının istediği Türkiye Kupası maçından maket gol (gol_maket.CUP_MATCHES). ESPN'de kupa yok: skor Maçkolik,
     golcüler beIN, golün gelişimi maç yazısından. Yazıda gol anlatımı yoksa hiçbir şey uydurulmaz, video çıkmaz."""
@@ -7231,13 +7236,16 @@ def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
                 continue
             home, away = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
             day_text = f"{int(ev['tr_date'][8:])} {TR_MONTHS[int(ev['tr_date'][5:7]) - 1]} {ev['tr_date'][:4]}"
-            links = [a["link"] for a in find_match_articles(ev, home, away, limit=5)]
-            report = gol_maket.veri.find_cup_report(home, away, day_text, links)
-            if not report:
+            report = None
+            if not GOAL_VIDEO_URLS:
+                links = [a["link"] for a in find_match_articles(ev, home, away, limit=5)]
+                report = gol_maket.veri.find_cup_report(home, away, day_text, links)
+            if not report and not GOAL_VIDEO_URLS:
                 print(f"[MAKET] {home}-{away}: gol anlatımı olan maç yazısı henüz yok.")
                 continue
             try:
-                res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, label, report=report)
+                res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, label, report=report,
+                                      videos=GOAL_VIDEO_URLS)
                 if res:
                     ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
                     print(f"[MAKET] {res['title']} ({why})")
@@ -7275,7 +7283,8 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
                     continue
                 home, away = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
                 try:
-                    res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, lg_title)
+                    res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, lg_title,
+                                          videos=GOAL_VIDEO_URLS if demo else ())
                     if res:
                         ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
                         print(f"[MAKET] {res['title']} ({why})")
