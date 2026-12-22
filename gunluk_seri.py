@@ -76,7 +76,7 @@ _NEWS_TOPICS = (
 )
 _NEWS_EXCLUDE = (r"öldü|ölü\b|hayatını|yaralı|cinayet|saldırı|terör|şehit|gözaltı|tutuk|dava|mahkeme|mütalaa|savcı|operasyon|"
                  r"cumhurbaşkanlığı seçim|erken seçim|chp|ak parti|dem parti|mhp|imamoğlu|savaş|füze|deprem|kripto|bitcoin|coin|"
-                 r"avrupa merkez bankası|amb'|\bamb\b|fed\b|ecb\b|hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
+                 r"avrupa merkez bankası|amb'|\bamb\b|fed\b|ecb\b|sendikasyon|tahvil|bono\b|halka arz|bilanço|net kâr|güne (?:yükseliş|düşüş|artı|eksi)|güne .{0,30}başladı|hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
 _SPORT_TOPICS = (
     ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme", 38),
     ("SAKATLIK", r"sakat|ameliyat|sahalardan uzak", 34),
@@ -309,7 +309,8 @@ def match_item(home: str, away: str, hs, as_, league: str, goals: list) -> dict:
 # ---------------------------------------------------------------- metin yazımı (Gemini + kural)
 def _prompt(items: list, kind: str) -> str:
     rows = "\n".join(f"[{i}] BAŞLIK: {it['t']} | METİN: {it.get('s') or '-'}" for i, it in enumerate(items))
-    ask = ("Okuyan, haberin günlük bütçesine etkisini anlasın." if kind == "news" else "Okuyan, ne olduğunu ve kime olduğunu anlasın.")
+    ask = ("Bu serinin adı 'Cebine dokunan 3 gelişme'. YALNIZ sıradan bir vatandaşın gelirini, giderini, borcunu ya da iş "
+           "imkânını doğrudan etkileyen haberleri al; şirket/banka/borsa/kurum haberini atla." if kind == "news" else "Okuyan, ne olduğunu ve kime olduğunu anlasın.")
     return (
         "Türkçe haber editörüsün. Aşağıdaki her haber için bir video kartı metni yaz. " + ask + "\n"
         "KURALLAR:\n"
@@ -320,7 +321,7 @@ def _prompt(items: list, kind: str) -> str:
         "Rakam yoksa boş bırak.\n"
         f"- detay: başlıkta OLMAYAN ek bilgiyi veren tek tam cümle, en çok {MAX_DETAIL - 15} karakter. Ek bilgi yoksa boş bırak.\n"
         "- Haber bir teklif, beklenti ya da görüşmeyse bunu açıkça belirt; kesinleşmiş gibi yazma.\n"
-        "- Metin yetersiz ya da belirsizse o haberi atla.\n"
+        "- Metin yetersiz ya da belirsizse o haberi atla. En çok 5 haber yaz.\n"
         'ÇIKTI: yalnızca JSON dizisi: [{"id":0,"baslik":"...","vurgu":"...","detay":"..."}]\n\nHABERLER:\n' + rows)
 
 
@@ -328,7 +329,7 @@ def _names_ok(text: str, source: str) -> bool:
     """Cümle başı dışındaki her özel ad kaynakta geçmeli."""
     src = re.findall(r"[a-z0-9]+", _fold(source))
     start = True
-    for tok in text.split():
+    for tok in text.replace("-", " ").split():
         core = tok.strip("\"“”'’.,;:!?()")
         first, start = start, tok[-1:] in ".!?:"
         if not core or not core[0].isupper():
@@ -379,7 +380,7 @@ def _rule_text(it: dict, kind: str) -> dict | None:
 def write_texts(items: list, kind: str, generate=None) -> list:
     """Maddelere head/detail/big ekler; yazılamayan ya da doğrulanamayan maddeyi atar. İlk ITEMS madde döner."""
     todo = [it for it in items if not it.get("ready")]
-    ai = {}
+    ai, answered = {}, False
     if todo and generate:
         try:
             r, model = generate({"contents": [{"parts": [{"text": _prompt(todo, kind)}]}],
@@ -390,17 +391,15 @@ def write_texts(items: list, kind: str, generate=None) -> list:
                     i = int(obj.get("id", -1))
                     if 0 <= i < len(todo):
                         ai[i] = validate_ai(obj, todo[i])
+                answered = True
         except Exception as exc:
             print(f"[SERİ] Gemini hatası, kural tabanlı metin kullanılacak: {str(exc)[:100]}")
     for i, it in enumerate(todo):
-        # Gemini yanıt verdiyse atladığı/yanlış yazdığı habere güvenilmez; kural tabanlı metin yalnız Gemini hiç yoksa
-        txt = ai.get(i) if any(ai.values()) else _rule_text(it, kind)
+        # Gemini yanıt verdiyse atladığı/yanlış yazdığı habere güvenilmez; kural tabanlı metin yalnız Gemini hiç yoksa.
+        # Eksik bölüm uygunsuz haberle tamamlanmaz, sonraki turda yeniden denenir
+        txt = ai.get(i) if answered else _rule_text(it, kind)
         if txt:
             it.update(txt)
-    if any(ai.values()) and sum(1 for it in items if it.get("head")) < ITEMS:
-        for it in todo:  # eksik kaldıysa bilgi saklamayan başlıkla tamamla
-            if not it.get("head"):
-                it.update(_rule_text(it, kind) or {})
     return [it for it in items if it.get("head")][:ITEMS]
 
 
@@ -441,10 +440,10 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
     if kind == "news" and is_world:
         for it in pool:
             it["world"] = bool(is_world({"title": it["t"], "summary": it.get("s", ""), "category": it.get("c", "")}))
-    ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=14)
+    ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=18)
     ready = []
     for it in ranked:
-        if len(ready) >= 8:
+        if len(ready) >= 10:
             break
         art = it.get("_art")
         if art is not None and prepare:

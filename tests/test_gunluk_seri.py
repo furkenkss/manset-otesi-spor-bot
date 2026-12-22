@@ -138,7 +138,9 @@ def test_gemini_used_and_broken_json_safe():
     class R:
         def __init__(self, t): self.t = t
         def json(self): return {"candidates": [{"content": {"parts": [{"text": self.t}]}}]}
-    for txt in ("bozuk", json.dumps([{"id": 0}]), json.dumps([None])):
+    # Gemini hiçbirini uygun bulmadıysa kural tabanlı metinle zorlanmaz
+    assert gs.pick_episode(KIND, data(), at(HOUR), generate=lambda *a, **k: (R("[]"), "m")) == []
+    for txt in ("bozuk", json.dumps([None])):
         assert len(gs.pick_episode(KIND, data(), at(HOUR), generate=lambda *a, **k: (R(txt), "m"))) == 3
 
 
