@@ -269,9 +269,10 @@
     },
     "2026-12-22": {
       "reels": 1,
-      "posts": 0,
+      "posts": 1,
       "stories": 4,
-      "breaking": 0
+      "breaking": 0,
+      "originals": 1
     }
   },
   "last_post_iso": "2026-12-22T08:42:53.609682+03:00",
@@ -292,7 +293,9 @@
       "original_am",
       "nba_fixture_night"
     ],
-    "2026-12-22": []
+    "2026-12-22": [
+      "original_am"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
@@ -498,7 +501,6 @@
   "run_slots": {
     "breaking-04": 1797913430.0684943,
     "0504": 1797915912.6943085,
-    "0603": 1797746628.7270904,
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
     "1324": 1797859488.685909,
@@ -508,7 +510,7 @@
     "1603": 1797782758.9372268,
     "1912": 1797880375.213046,
     "0542": 1797918174.052622,
-    "0612": 1797833567.35042,
+    "0612": 1797919974.3095837,
     "1242": 1797856999.1569822,
     "1512": 1797866032.2362113,
     "1524": 1797866694.1455448,
@@ -646,6 +648,10 @@
       [
         1797918444.6,
         "feed"
+      ],
+      [
+        1797920134.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -655,14 +661,14 @@
       1797833804.7
     ],
     "policy_v2": true,
-    "last_limit_hit": 1797874147.6,
+    "last_limit_hit": 1797920134.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
       "ts": 1797918174.1,
       "usage": 19,
       "total": 100
     },
-    "last_tagset": "eb61395493",
+    "last_tagset": "b690f8b754",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
@@ -723,6 +729,10 @@
       [
         1797918444.6,
         "cb694dd1bd8c5b05"
+      ],
+      [
+        1797920135.3,
+        "a5f84299194b69d4"
       ]
     ],
     "cooldown_warmup": true,
@@ -736,9 +746,14 @@
         "ts": 1797874147.9,
         "step": "post_publish",
         "hours": 6
+      },
+      {
+        "ts": 1797920134.9,
+        "step": "carousel_publish",
+        "hours": 6
       }
     ],
-    "feed_pause_until": 1797895747.9
+    "feed_pause_until": 1797941734.9
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
@@ -1015,8 +1030,9 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 16,
-      "other": 10
+      "publish": 31,
+      "other": 12,
+      "limit": 1
     }
   },
   "video_specials": {
@@ -1255,10 +1271,11 @@
   "original_content": {
     "used": [
       "kural-ofsayt",
-      "basket-24-saniye"
+      "basket-24-saniye",
+      "taktik-gegenpress"
     ],
-    "last_series": "BASKETBOL REHBERİ",
-    "last_category": "BASKETBOL"
+    "last_series": "TAKTİK SÖZLÜĞÜ",
+    "last_category": "FUTBOL"
   },
   "ai_illustrations": {
     "2026-12-21": 16,
