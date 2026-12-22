@@ -308,13 +308,13 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-22T23:23:07.453187+03:00",
+  "last_post_iso": "2026-12-23T00:38:05.433976+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
   "last_source": "A Spor",
   "last_category": "FUTBOL",
@@ -614,7 +614,8 @@
     "1732": 1797960810.764601,
     "breaking-18": 1797963828.9905953,
     "1834": 1797964498.4311092,
-    "2022": 1797970987.4538724
+    "2022": 1797970987.4538724,
+    "2137": 1797975485.4350712
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -822,6 +823,10 @@
       [
         1797974466.1,
         "story"
+      ],
+      [
+        1797975667.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -836,7 +841,7 @@
       "usage": 28,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "499c9e3abd",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -846,10 +851,6 @@
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1797885988.8,
-        "721d10c3f3ef089d"
-      ],
       [
         1797918444.6,
         "cb694dd1bd8c5b05"
@@ -913,6 +914,10 @@
       [
         1797971218.2,
         "0b572ad3b7247be3"
+      ],
+      [
+        1797975667.7,
+        "39b9fd2d5df12ac8"
       ]
     ],
     "cooldown_warmup": true,
@@ -1290,7 +1295,7 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 3,
+      "publish": 7,
       "other": 0
     }
   },
@@ -1675,7 +1680,8 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 1
+        "onay": 2,
+        "duzeltme": 1
       }
     }
   },
@@ -1711,6 +1717,10 @@
       [
         1797971254.6,
         "2643416162807840"
+      ],
+      [
+        1797975702.5,
+        "2386764868779099"
       ]
     ]
   },
@@ -1735,5 +1745,17 @@
   "youtube_mac_sonu": {
     "uploaded": {},
     "log": []
+  },
+  "gunluk_seri": {
+    "tries": {
+      "2026-12-22": 1
+    },
+    "no": 1,
+    "last": "2026-12-22",
+    "recent": [
+      "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
+      "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
+      "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı"
+    ]
   }
 }
