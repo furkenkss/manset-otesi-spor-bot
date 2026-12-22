@@ -1,5 +1,5 @@
 // Gol maketi ortak: sahne verisi okuma, zaman haritası, iskelet, yazı yardımcıları
-const W=1080,H=1920,FPS=30;
+const W=1080,H=1920,FPS=24;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, ease=t=>{t=clamp(t);return t*t*(3-2*t)};
 const back=t=>{t=clamp(t)-1;return 1+2.7*t*t*t+1.7*t*t};
 let D; const by={};

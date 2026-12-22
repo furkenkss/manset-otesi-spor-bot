@@ -29,7 +29,7 @@ import takim_logo
 
 STATE_KEY = "gol_maket"
 WEB = Path(__file__).resolve().parent / "assets" / "gol_maket"
-FPS = 30
+FPS = 24            # yazılımsal çizim yavaş: 24 kare, sayfadaki (ortak.js) değerle aynı olmalı
 HOURS = range(9, 24)
 MAX_TRIES = 3                 # maç başına deneme (yazı geç yayımlanabiliyor)
 MAX_GOALS_ASKED = 3           # maç başına Gemini isteği
