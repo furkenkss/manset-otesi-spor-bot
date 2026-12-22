@@ -164,6 +164,15 @@ def test_kanal_kilidi():
     os.environ.pop("YT_CHANNEL_HANDLE")
 
 
+def test_anahtar_bicimi():
+    kimlik, gizli, token = "123-abc.apps.googleusercontent.com", "GOCSPX-" + "a" * 28, "1//0abc"
+    assert "doğru" in yt.key_format_report(kimlik, gizli, token)
+    for kotu, beklenen in (("GOCSPX-****abcd", "gizlenmiş"), (token, "token"), (kimlik, "Client ID"), (gizli[:-3], "32 karakter")):
+        rapor = yt.key_format_report(kimlik, kotu, token)
+        assert beklenen in rapor and kotu not in rapor
+    assert "YT_CLIENT_ID" in yt.key_format_report("x", gizli, token) and "1//" in yt.key_format_report(kimlik, gizli, "ya29.x")
+
+
 def test_cron():
     wf = ROOT / ".github/workflows/youtube_shorts_bot.yml"
     slots = cronjob_sync.parse_workflow(wf)
@@ -176,6 +185,6 @@ def test_cron():
 
 
 if __name__ == "__main__":
-    for fn in (test_kanal_kilidi, test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
+    for fn in (test_kanal_kilidi, test_anahtar_bicimi, test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
         fn()
         print("✓", fn.__name__)
