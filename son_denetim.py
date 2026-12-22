@@ -37,6 +37,8 @@ MIN_CONFIDENCE = 80
 _RESIDUE_RE = re.compile(r"&(?:#\d+|#x[0-9a-fA-F]+|amp|apos|quot|nbsp);|\bNone\b|\bnan\b|\bundefined\b|\{\w+\}|</?\w+[^>\n]*>|https?://(?:t\.co|pic\.twitter)")
 _MOJIBAKE_RE = re.compile(r"Ã[¼¶§œ–‡]|Ä[±Ÿ°ž]|Å[Ÿž]|â€|\ufffd")
 
+_FOREIGN_SCRIPT_RE = re.compile(r"[\u0400-\u04FF\u0590-\u06FF\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]{3,}")  # Kiril, Arap, Uzak Doğu (site dil menüsü)
+
 _data: dict = {}
 _save = None
 _passes = 0
@@ -197,6 +199,9 @@ def rule_issues(kind: str, images: list, caption: str) -> list:
         m = _RESIDUE_RE.search(caption or "")
         if m:
             issues.append(f"açıklamada artık: {m.group(0)[:40]}")
+        m = _FOREIGN_SCRIPT_RE.search(caption or "")
+        if m:
+            issues.append(f"açıklamada yabancı alfabe (site menüsü artığı): {m.group(0)[:40]}")
         if _MOJIBAKE_RE.search(caption or ""):
             issues.append("açıklamada bozuk Türkçe karakter")
     return issues
@@ -204,6 +209,7 @@ def rule_issues(kind: str, images: list, caption: str) -> list:
 
 # ---------------------------------------------------------------- Gemini
 _TYPES = ("kesik_metin", "ust_uste", "bozuk_karakter", "artik", "yabanci_dil", "yer_tutucu", "bozuk_gorsel", "celiski", "alakasiz_gorsel")
+_TEXT_TYPES = ("artik", "yabanci_dil", "bozuk_karakter", "yer_tutucu")
 _PROMPT = """Sen {handle} Instagram sayfasının yayın öncesi son denetçisisin. Ekteki {what} ve aşağıdaki açıklama birazdan yayınlanacak.
 Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun göreceği GERÇEK hataları bildir. Sadece şu JSON'u döndür:
 {{"hatalar": [{{"tur": "...", "yer": "gorsel" ya da "aciklama", "alinti": "hatalı yazının birebir kendisi", "aciklama": "kısa Türkçe neden", "guven": 0-100}}],
@@ -221,7 +227,8 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
 - alakasiz_gorsel: fotoğraf açıkça başka bir konuya ait (futbol haberinde basketbol maçı gibi)
 
 HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MANŞET ÖTESİ", "MANŞET ÖTESİ SPOR" doğru yazımdır), hesap adı, "TAKİP ET" düğmesi, tarih/saat damgası, kategori etiketi, tasarım zevki, boş alan;
-özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı; genel (temsili) stok görüntü;
+özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı; genel (temsili) stok ya da arşiv görüntüsü,
+fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması. {frames}
 Haberler bugüne aittir ve eğitim verinden yenidir: transfer, görev, skor gibi bilgileri kendi bilginle SINAMA.
 "sil" yalnız açıklamadaki artık/yabancı dil parçaları içindir; haber cümlesi, veri satırı, takip çağrısı ve kaynak atfı silinmez.
@@ -281,7 +288,7 @@ def _errors(res: dict) -> list:
         try:
             if isinstance(h, dict) and h.get("tur") in _TYPES and float(h.get("guven", 0)) >= MIN_CONFIDENCE \
                     and not _BRAND_RE.fullmatch(aciklama_denetcisi._low(str(h.get("alinti", ""))).split("\n")[0]):
-                out.append({"tur": h["tur"], "yer": str(h.get("yer", "")), "alinti": str(h.get("alinti", ""))[:200], "aciklama": str(h.get("aciklama", ""))[:160]})
+                out.append({"tur": h["tur"], "yer": str(h.get("yer", "")), "guven": float(h["guven"]), "alinti": str(h.get("alinti", ""))[:200], "aciklama": str(h.get("aciklama", ""))[:160]})
         except (TypeError, ValueError):
             continue
     return out
@@ -324,6 +331,9 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
                     print(f"Son denetim: açıklama düzeltmesi atlandı ({type(exc).__name__})")
             # Açıklamada olup düzeltmeyle ortadan kalkan hata artık hata değildir
             errors = [e for e in _errors(res) if not (e["yer"] == "aciklama" and e["alinti"] and e["alinti"] not in caption)]
+            # Açıklamada birebir duran artık/bozuk metin gözle doğrulama istemez; görsel bulguları ikinci kez okunur
+            sure = [e for e in errors if e["tur"] in _TEXT_TYPES and e["guven"] >= 90 and len(e["alinti"]) >= 8 and e["alinti"] in caption]
+            errors = [e for e in errors if e not in sure]
             if errors:
                 listing = "\n".join(f"{i}. [{e['tur']}, {e['yer']}] \"{e['alinti']}\": {e['aciklama']}" for i, e in enumerate(errors, 1))
                 again = _ask(_CONFIRM.format(what=what, frames=frames, issues=listing, caption=caption or shown), pics, requests_mod, sleep_fn)
@@ -333,6 +343,7 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
                     errors = [e for i, e in enumerate(errors, 1) if str(i) in ids]
                     if dropped:
                         print("Son denetim: ikinci okumada doğrulanmayan: " + " | ".join(f"{e['tur']}: {e['aciklama']}" for e in dropped))
+            errors = sure + errors
     label = KINDS[kind]
     if errors:
         why = "; ".join(f"{e['tur']}: {e['aciklama']}" + (f" (\"{e['alinti'][:60]}\")" if e["alinti"] else "") for e in errors)

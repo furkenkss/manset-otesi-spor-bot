@@ -103,6 +103,11 @@ check(gate(caption=junk, gem=G({**OK_, "sil": ["Editör: Ali Veli"], "hatalar": 
 rows = "NBA'de bu gece\n\n03:00 Lakers - Bulls\n04:30 Heat - Spurs\n\n@x\n#nba #basketbol #spor"
 check(gate(caption=rows, gem=G({**OK_, "sil": ["04:30 Heat - Spurs"]})) == rows, "veri satırı yapay zekâ istese de silinmez")
 
+check(gate(caption=CAP.replace("sahasında", "Français العربية македонски sahasında")) is None, "site dil menüsü engellenir")
+g = G({**OK_, "hatalar": [{**ERR, "tur": "artik", "yer": "aciklama", "alinti": "Spor Futbol Galeri Haberler"}]})
+check(gate(caption=CAP.replace("yükseldi.", "yükseldi. Spor Futbol Galeri Haberler"), gem=g) is None and g.calls == 1,
+      "açıklamada birebir duran artık ikinci okumayı beklemeden engeller")
+
 # bütün slaytlar ve video kareleri okunur
 g = G(OK_)
 check(gate("carousel", [card(f"s{i}.jpg") for i in range(6)], gem=g) and g.images == [6], "carousel'in bütün sayfaları okunur")
