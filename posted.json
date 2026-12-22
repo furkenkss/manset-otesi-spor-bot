@@ -265,7 +265,7 @@
     "2026-12-22": {
       "reels": 0,
       "posts": 0,
-      "stories": 3,
+      "stories": 4,
       "breaking": 0
     }
   },
@@ -286,7 +286,8 @@
     "2026-12-21": [
       "original_am",
       "nba_fixture_night"
-    ]
+    ],
+    "2026-12-22": []
   },
   "used_legends": [],
   "recent_topics": [
@@ -490,7 +491,7 @@
   "score_retries": {},
   "run_slots": {
     "breaking-04": 1797913430.0684943,
-    "0504": 1797829492.2138653,
+    "0504": 1797915912.6943085,
     "breaking-05": 1797744354.7798088,
     "0537": 1797745077.988165,
     "0603": 1797746628.7270904,
@@ -526,10 +527,6 @@
   "daily_report_sent": "2026-12-21",
   "account_guard": {
     "log": [
-      [
-        1797743206.2,
-        "story"
-      ],
       [
         1797745223.7,
         "feed"
@@ -640,6 +637,10 @@
       ],
       [
         1797891250.2,
+        "story"
+      ],
+      [
+        1797916028.5,
         "story"
       ]
     ],
@@ -1004,8 +1005,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 9,
-      "other": 7
+      "publish": 12,
+      "other": 8
     }
   },
   "video_specials": {
@@ -1064,6 +1065,16 @@
       "author": "",
       "license": "Coverr Lisansı (ücretsiz, ticari kullanım serbest)",
       "license_url": "https://coverr.co/license"
+    },
+    {
+      "at": "2026-12-22T05:07:08Z",
+      "context": "Tarihte bugün: Messi, Dünya Kupası'nı sonunda kaldırdı",
+      "provider": "wikimedia",
+      "id": "151165347",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Lionel-Messi-Argentina-2022-FIFA-World-Cup_sharpness.jpg",
+      "author": "Hossein Zohrevand",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
     }
   ],
   "video_clips_used": [
@@ -1071,7 +1082,8 @@
     "pixabay:103462",
     "pixabay:1590576",
     "pixabay:202759",
-    "coverr:NmMcoUvLql"
+    "coverr:NmMcoUvLql",
+    "wikimedia:151165347"
   ],
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452,
@@ -1210,18 +1222,23 @@
   },
   "channel_summary_sent": "2026-12-21",
   "sports_history": {
-    "day": "2026-12-21",
+    "day": "2026-12-22",
     "plan": [
       {
-        "id": "mu-cwc-2008",
-        "kind": "today"
+        "id": "wc-final-2022",
+        "kind": "week"
+      },
+      {
+        "id": "pele-anma-2022",
+        "kind": "week"
       }
     ],
     "done": [
-      "mu-cwc-2008"
+      "wc-final-2022"
     ],
     "used": {
-      "mu-cwc-2008": "2026-12-21"
+      "mu-cwc-2008": "2026-12-21",
+      "wc-final-2022": "2026-12-22"
     }
   },
   "original_content": {
