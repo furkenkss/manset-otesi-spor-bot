@@ -65,7 +65,7 @@ def _week_key(now_tr: datetime) -> str:
 def _cooling(data: dict, now: float) -> bool:
     try:
         st = data.get("account_guard") or {}
-        return float(st.get("cooldown_until", 0) or 0) > now
+        return bool((st.get("access_lost") or {}).get("active")) or float(st.get("cooldown_until", 0) or 0) > now
     except Exception:
         return False
 

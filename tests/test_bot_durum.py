@@ -56,6 +56,14 @@ class Durum(unittest.TestCase):
         self.assertIn("IG_ACCESS_TOKEN", d["senden_gereken"])
         self.assertEqual(d["siradaki"], [])
 
+    def test_erisim_kesintisi(self):
+        now = T("2026-12-22T13:00+03:00")
+        self.yaz({"access_lost": {"active": True, "since": now - 3600}, "log": []})
+        d = bd.bot_durumu("haber", self.dir, now)
+        self.assertEqual(d["kod"], "erisim_yok")
+        self.assertIn("IG_ACCESS_TOKEN", d["senden_gereken"])
+        self.assertEqual(d["siradaki"], [])
+
     def test_soguma_ve_isinma(self):
         bitis = T("2026-12-21T15:16+03:00")
         g = {"cooldown_until": bitis, "cooldown_reason": "carousel_publish (hesap yayın kısıtı)",

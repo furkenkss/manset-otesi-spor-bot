@@ -429,6 +429,74 @@ def api_blocked_should_notify(now: float | None = None) -> bool:
     return True
 
 
+ACCESS_PROBE_GAP_MIN = 60   # erişim kesikken zamanlanmış turlar hesabı en sık saatte bir yoklar (kimlik incelemesi günler sürebilir)
+ACCESS_LOST_NOTICE = ("Meta, token'ın Instagram hesabına erişimini reddediyor (code 100/33 ya da 190). Kod hatası değil. Instagram "
+                      "uygulamasında doğrulama isteği, inceleme ya da kısıtlama olabilir; Facebook sayfası bağı kopmuş ya da token "
+                      "geçersiz olmuş olabilir. Bot paylaşım denemiyor, en sık saatte bir erişimi yokluyor ve düzelince kendiliğinden "
+                      "dönüyor. Doğrulama bittiği halde dönmezse IG_ACCESS_TOKEN'ı yenileyin. Bu uyarı bir kez gönderilir.")
+
+
+def object_missing_error(body: str) -> bool:
+    """Meta 'Object with ID ... does not exist / missing permissions' yanıtı (code 100 + subcode 33) mı?"""
+    body = body or ""
+    return "100" in _CODE_RE.findall(body) and "33" in _SUBCODE_RE.findall(body)
+
+
+def account_access_lost_error(body: str, ig_user_id: str) -> bool:
+    """Token hesaba erişemiyor mu? 100/33 yanıtındaki nesne IG hesabının kendisiyse ya da token geçersizse (code 190; ör.
+    Instagram kimlik doğrulaması isterken). Medya konteyneri için gelen 100/33 hesap sorunu değildir."""
+    if "190" in _CODE_RE.findall(body or ""):
+        return True
+    return bool(ig_user_id) and object_missing_error(body) and str(ig_user_id) in (body or "")
+
+
+def access_lost() -> bool:
+    return bool((_state().get("access_lost") or {}).get("active"))
+
+
+def record_access_lost(now: float | None = None) -> None:
+    """Hesap erişimi kesildi: sonraki turlar içerik üretmeden önce erişimi yoklar. Soğuma başlatmaz (süreye değil erişime bağlı)."""
+    now = time.time() if now is None else now
+    al = _state().setdefault("access_lost", {})
+    if not al.get("active"):
+        al["active"] = True
+        al["since"] = round(now, 1)
+        al["notified"] = False
+    al["probed_at"] = round(now, 1)
+    _persist()
+
+
+def access_lost_should_notify() -> bool:
+    """Her kesinti için tek bildirim. True dönerse bildirildi olarak işaretler."""
+    al = _state().get("access_lost") or {}
+    if not al.get("active") or al.get("notified"):
+        return False
+    al["notified"] = True
+    _persist()
+    return True
+
+
+def access_probe_due(now: float | None = None) -> bool:
+    now = time.time() if now is None else now
+    return now - float((_state().get("access_lost") or {}).get("probed_at", 0) or 0) >= ACCESS_PROBE_GAP_MIN * 60
+
+
+def access_restored(graph_base: str, ig_user_id: str, token: str, requests_mod) -> bool:
+    """Erişim kesintisi kaydı varken tek hafif GET ile yoklar (yayın kotası ucu: yayın izni de gerekir). Hesap yeniden okunabiliyorsa kaydı kapatır ve True döner."""
+    _state()["access_lost"]["probed_at"] = round(time.time(), 1)
+    _persist()
+    try:
+        r = requests_mod.get(f"{graph_base}/{ig_user_id}/content_publishing_limit",
+                             params={"fields": "quota_usage", "access_token": token}, timeout=15)
+        if r.status_code != 200 or not (r.json() or {}).get("data"):
+            return False
+    except Exception:
+        return False
+    _state()["access_lost"]["active"] = False
+    _persist()
+    return True
+
+
 def fetch_meta_quota(graph_base: str, ig_user_id: str, token: str, requests_mod) -> tuple[int, int] | None:
     """Meta'nın resmi yayın kotası: (son 24 saatte kullanılan, toplam). Hata olursa None (tur engellenmez)."""
     try:
@@ -438,6 +506,8 @@ def fetch_meta_quota(graph_base: str, ig_user_id: str, token: str, requests_mod)
             timeout=15,
         )
         if getattr(r, "status_code", 0) != 200:
+            if account_access_lost_error(getattr(r, "text", ""), ig_user_id):
+                record_access_lost()  # içerik üretmeden, tur başında yakalanır
             return None
         rows = (r.json() or {}).get("data") or []
         if not rows:
@@ -676,6 +746,8 @@ def nonessential_api_allowed(now: float | None = None) -> bool:
     Soğuma sürerken, son birkaç saatte uygulama limiti vurduysa ya da Meta kotası yüksekse False."""
     now = time.time() if now is None else now
     st = _state()
+    if (st.get("access_lost") or {}).get("active"):
+        return False
     if float(st.get("cooldown_until", 0) or 0) > now:
         return False
     if now - float(st.get("last_limit_hit", 0) or 0) < NONESSENTIAL_QUIET_AFTER_LIMIT_H * 3600:
@@ -704,6 +776,8 @@ def note_token(token: str, unknown_means_changed: bool = False, now: float | Non
     changed = (old != fp) if old else unknown_means_changed
     if not changed:
         return False
+    if (st.get("access_lost") or {}).get("active"):
+        st["access_lost"]["probed_at"] = 0  # yeni token: erişim bu turda hemen yoklanır
     reason = str(st.get("cooldown_reason", ""))
     if reason == API_BLOCKED_REASON and float(st.get("cooldown_until", 0) or 0) > now:
         # Yeni token/uygulama API erişim engelini aşabilir (2207051'in aksine): soğumayı kaldır, bildirim sayacını sıfırla

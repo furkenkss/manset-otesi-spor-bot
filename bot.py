@@ -4759,6 +4759,51 @@ def _api_blocked_exit(step: str):
     sys.exit(0)
 
 
+def _notify_access_lost() -> None:
+    """Hesap erişimi kesintisini (100/33 ya da 190) Telegram'a kesinti başına bir kez bildirir."""
+    if account_guard.access_lost_should_notify():
+        try:
+            send_ops_notification("Instagram hesabına erişim yok", account_guard.ACCESS_LOST_NOTICE, level="warn")
+        except Exception:
+            pass
+
+
+def _object_missing_exit(step: str, body: str):
+    """code 100 / subcode 33 ya da code 190: hesap erişimi kesildiyse kaydeder ve bildirir; geçici medya nesnesiyse yalnız bu turu atlar.
+    İki durumda da kırmızı hata vermeden çıkar."""
+    if account_guard.account_access_lost_error(body, IG_USER_ID):
+        print("::warning::Token Instagram hesabına erişemiyor (code 100/33 ya da 190). Bu tur atlanıyor; erişim dönene kadar paylaşım denenmeyecek.")
+        account_guard.record_access_lost()
+        _notify_access_lost()
+    else:
+        print("::warning::Instagram medya nesnesini bulamadı (code 100 / subcode 33). Bu tur güvenli şekilde atlanıyor.")
+        try:
+            send_ops_notification("Instagram medya nesnesini bulamadı (100/33)",
+                                  f"Adım: {step} | Bu tur atlandı, sonraki turda devam eder.", level="warn")
+        except Exception:
+            pass
+    sys.exit(0)
+
+
+def _access_gate() -> bool:
+    """Tur başında: önceki turda hesap erişimi kesildiyse içerik üretmeden önce yoklar. False ise tur atlanır."""
+    if DRY_RUN or not account_guard.access_lost():
+        return True
+    # Elle çalıştırma hemen yoklar; zamanlanmış tur en sık saatte bir
+    if (SKIP_JITTER or account_guard.access_probe_due()) and account_guard.access_restored(GRAPH_BASE, IG_USER_ID, IG_ACCESS_TOKEN, requests):
+        print("Instagram hesap erişimi geri geldi; tur normal sürüyor.")
+        try:
+            send_ops_notification("Instagram erişimi geri geldi", "Bot paylaşıma kaldığı yerden devam ediyor.", level="info")
+        except Exception:
+            pass
+        return True
+    why = "Instagram hesabına erişim yok (code 100/33 ya da 190); erişim dönene kadar paylaşım yok"
+    print(f"::warning::Hesap koruma: tur atlanıyor. {why}")
+    write_step_summary("HESAP ERİŞİMİ YOK - ATLANDI", why)
+    _notify_access_lost()
+    return False
+
+
 def ig_check_response(resp: requests.Response, step: str):
     if resp.status_code >= 400:
         body = resp.text or ""
@@ -4767,6 +4812,9 @@ def ig_check_response(resp: requests.Response, step: str):
         if block_kind == "api_blocked":
             print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
             _api_blocked_exit(step)
+        if account_guard.object_missing_error(body) or account_guard.account_access_lost_error(body, IG_USER_ID):
+            print(f"Instagram API Hatası [{step}] HTTP {resp.status_code}: {body}")
+            _object_missing_exit(step, body)
         is_rate_limit = block_kind in ("account", "app_block") or (
             resp.status_code in (403, 429)
             and any(k in body for k in ("2207051", "Application request limit reached", '"code":4', '"code":17', '"code":32', '"code":613'))
@@ -4815,6 +4863,9 @@ def ig_check_response(resp: requests.Response, step: str):
         _bk = account_guard.classify_error("", str(err.get("code", "")), str(err.get("error_subcode", "")))
         if _bk == "api_blocked":
             _api_blocked_exit(step)
+        _err_body = json.dumps(payload)
+        if account_guard.object_missing_error(_err_body) or account_guard.account_access_lost_error(_err_body, IG_USER_ID):
+            _object_missing_exit(step, _err_body)
         if _bk:
             _ok_payload = _publish_despite_error(step, _bk, "yanıt gövdesinde hata")
             if _ok_payload is not None:
@@ -5547,6 +5598,8 @@ GUARD_MAX_WAIT_SEC = 4 * 60
 
 def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
     """Zamanlanmış turda bot/spam incelemesine karşı kontrol (account_guard.py). (devam_et, en_az_bekleme_sn)."""
+    if not _access_gate():
+        return False, 0
     if SKIP_JITTER:  # elle çalıştırma / deneme modu: kullanıcı bilerek tetikledi
         # Tempo ve gece kuralları elle çalıştırmaya uygulanmaz, ama Meta engeli sonrası soğuma uygulanır:
         # engel sürerken yapılan her yeni deneme engeli uzatıyor (20.12.2026'da 3 saatlik soğuma 12 saate çıktı).
@@ -5569,6 +5622,8 @@ def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
             account_guard.store_quota(quota[0], quota[1])
     if quota:
         account_guard.note_quota(quota[0], quota[1])
+    if not _access_gate():  # kota sorgusu hesaba erişilemediğini gösterdi
+        return False, 0
     ok, wait, why = account_guard.check_turn(mode, now_tr, quota)
     if ok and wait > GUARD_MAX_WAIT_SEC:
         ok, why = False, why + f" (en çok {GUARD_MAX_WAIT_SEC // 60} dk beklenebilir)"
