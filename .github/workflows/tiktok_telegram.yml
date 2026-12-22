@@ -7,10 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Değiştirme (cron-job.org köprüsü için)'
+        description: 'tiktok = sıradaki video; hepsi = yalnız denemede her türden bir video'
         required: false
         default: 'tiktok'
-        type: string
+        type: choice
+        options:
+          - tiktok
+          - hepsi
       slot:
         description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
         required: false
@@ -66,8 +69,18 @@ jobs:
 
       - name: Deneme
         if: inputs.dry_run
+        env:
+          MODE: ${{ inputs.mode }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
-          python3 tiktok_telegram.py --dry-run dryrun_out
+          mkdir -p dryrun_out
+          if [ "$MODE" = "hepsi" ]; then TYPES=$(python3 -c "import shorts_oyun; print(*shorts_oyun.GAMES)"); else TYPES=""; fi
+          for t in ${TYPES:-siradaki}; do
+            if [ "$t" = siradaki ]; then ONLY=""; else ONLY="$t"; fi
+            python3 tiktok_telegram.py --only "$ONLY" --dry-run "dryrun_work/$t" || echo "::warning::$t çıkmadı"
+            for f in "dryrun_work/$t"/*; do [ -f "$f" ] && mv "$f" "dryrun_out/$t-$(basename "$f")"; done
+          done
           python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
 
       - name: Üret ve Telegram'a gönder
@@ -75,6 +88,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SLOT: ${{ steps.meta.outputs.slot }}
         run: python3 tiktok_telegram.py --slot "$SLOT"
 
