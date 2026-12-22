@@ -69,15 +69,10 @@
     "https://ajansspor.com/haber/trabzonspor-0-1-kocaelispor-mac-sonucu-or-gulliksenden-3-puan-741528",
     "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri",
     "https://ajansspor.com/haber/fifadan-kayserispora-agir-fatura-faiz-de-isleyecek-741548",
-    "https://www.ntvspor.net/futbol/galeri-besiktastan-batumdaki-olaylar-ve-uefa-sorusturmasi-icin-resmi-aciklama-435197"
+    "https://www.ntvspor.net/futbol/galeri-besiktastan-batumdaki-olaylar-ve-uefa-sorusturmasi-icin-resmi-aciklama-435197",
+    "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -234,6 +229,16 @@
       "link": "https://ajansspor.com/haber/fifadan-kayserispora-agir-fatura-faiz-de-isleyecek-741548",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/84d5565c-d2a9-4555-9305-f36de08f7707.png",
       "d": "2026-12-21"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "NTV Spor",
+      "title": "Richarlison transferi Galatasaray'ın önünü açtı. Sane \"Tamam\" dediği an fitil ateşlenecek",
+      "title_orig": "Richarlison transferi Galatasaray'ın önünü açtı! Sane \"Tamam\" dediği an fitil ateşlenecek",
+      "sum": "Trendyol Süper Lig'de devre arasına lider giren Galatasaray, kış transfer dönemi için çalışmalarına hız verdi. Victor Osimhen'in yokluğunda Deniz Gül'den istediği performansı alamayan sarı-kırmızılılar, golcü transferi yapmaya karar verdi. ",
+      "link": "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187",
+      "img": "https://images.ntvspor.net/images/91232154-519695.jpg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -263,16 +268,16 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 4,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-21T23:39:48.858250+03:00",
+  "last_post_iso": "2026-12-22T08:42:53.609682+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -291,21 +296,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797831967.9643447,
-      "kw": [
-        "arda",
-        "güler",
-        "kırdı",
-        "rakamına",
-        "rekorunu",
-        "ronaldo",
-        "ulaştı",
-        "yüksek",
-        "yüzyılın"
-      ],
-      "title": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı"
-    },
     {
       "ts": 1797857552.92635,
       "kw": [
@@ -466,6 +456,22 @@
         "kayserispor"
       ],
       "title": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek!"
+    },
+    {
+      "ts": 1797918444.9418786,
+      "kw": [
+        "ateşlenecek",
+        "açtı",
+        "dediği",
+        "fitil",
+        "galatasaray",
+        "richarlison",
+        "sane",
+        "tamam",
+        "transferi",
+        "önünü"
+      ],
+      "title": "Richarlison transferi Galatasaray'ın önünü açtı! Sane \"Tamam\" dediği an fitil ateşlenecek"
     }
   ],
   "posted_scores": [
@@ -492,8 +498,6 @@
   "run_slots": {
     "breaking-04": 1797913430.0684943,
     "0504": 1797915912.6943085,
-    "breaking-05": 1797744354.7798088,
-    "0537": 1797745077.988165,
     "0603": 1797746628.7270904,
     "breaking-06": 1797747855.2712452,
     "breaking-12": 1797769423.7830684,
@@ -503,7 +507,7 @@
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
     "1912": 1797880375.213046,
-    "0542": 1797831767.5913465,
+    "0542": 1797918174.052622,
     "0612": 1797833567.35042,
     "1242": 1797856999.1569822,
     "1512": 1797866032.2362113,
@@ -527,10 +531,6 @@
   "daily_report_sent": "2026-12-21",
   "account_guard": {
     "log": [
-      [
-        1797745223.7,
-        "feed"
-      ],
       [
         1797773373.8,
         "feed"
@@ -642,6 +642,10 @@
       [
         1797916028.5,
         "story"
+      ],
+      [
+        1797918444.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -654,24 +658,20 @@
     "last_limit_hit": 1797874147.6,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797913430.1,
-      "usage": 20,
+      "ts": 1797918174.1,
+      "usage": 19,
       "total": 100
     },
-    "last_tagset": "df772c82a2",
+    "last_tagset": "eb61395493",
     "recent_ctas": [
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797831967.8,
-        "ce017fa173654781"
-      ],
       [
         1797833805.1,
         "b186e7b0f1e7a633"
@@ -719,6 +719,10 @@
       [
         1797885988.8,
         "721d10c3f3ef089d"
+      ],
+      [
+        1797918444.6,
+        "cb694dd1bd8c5b05"
       ]
     ],
     "cooldown_warmup": true,
@@ -736,7 +740,7 @@
     ],
     "feed_pause_until": 1797895747.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -991,6 +995,12 @@
       "t": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek",
       "s": "Dış Haber Haberleri FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Kayserispor TFF 1. Lig FIFA FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Editör: Orhan Gülek FIFA, Kayserispor'un eski futbolcuları João Mendes ve Majid Ho",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Richarlison transferi Galatasaray'ın önünü açtı. Sane \"Tamam\" dediği an fitil ateşlenecek",
+      "s": "Trendyol Süper Lig'de devre arasına lider giren Galatasaray, kış transfer dönemi için çalışmalarına hız verdi. Victor Osimhen'in yokluğunda Deniz Gül'den istediği performansı alamayan sarı-kırmızılılar, golcü transferi yapmaya karar verdi.",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1005,15 +1015,16 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 12,
-      "other": 8
+      "publish": 16,
+      "other": 10
     }
   },
   "video_specials": {
     "2026-12-20": [],
     "2026-12-21": [
       "day_list"
-    ]
+    ],
+    "2026-12-22": []
   },
   "media_licenses": [
     {
@@ -1250,12 +1261,17 @@
     "last_category": "BASKETBOL"
   },
   "ai_illustrations": {
-    "2026-12-21": 16
+    "2026-12-21": 16,
+    "2026-12-22": 4
   },
   "cizim_denetcisi": {
     "2026-12-21": {
       "onay": 1,
       "red": 11
+    },
+    "2026-12-22": {
+      "onay": 0,
+      "red": 0
     }
   },
   "video_matches_done": [
