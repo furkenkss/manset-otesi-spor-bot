@@ -88,6 +88,9 @@ check(cap.endswith("@mansetotesispor\n#nba #basketbol #spor"), "ilgisiz etiket d
 check("Soru mu?" not in cap, "uymayan soru çıkar")
 check(run({"sil": ["metinde olmayan uydurma cümle"], "alakasiz_etiketler": [], "soru_uygun": True})[0] == CAP, "metinde olmayan parça yok sayılır")
 check(run({"sil": [HEAD, TAIL], "soru_uygun": True})[0] == CAP, "metnin çoğunu silen yanıt uygulanmaz")
+ISR = "Genelkurmay Başkanı Zamir, İran'la savaşın bitmediğini ve tüm cephelerin açık olduğunu söyledi. Eisenkot bugün Trump ile görüşecek."
+BG = "İsrail'de eski genelkurmay başkanı Eisenkot liderliğindeki koalisyon hükümeti güvenoyu almıştı."
+check(run({"sil": [BG]}, cap=f"İsrail: Savaş bitmedi\n\n{ISR} {BG}\n\n#dünya #haber #gündem")[1] == [], "haberin arka plan cümlesi silinmez")
 for bad in ("bozuk json", "[]", '{"sil": null, "alakasiz_etiketler": [1]}'):
     check(run(bad)[0] == CAP, f"bozuk yanıt metni değiştirmez: {bad[:20]}")
 check(run("{}", code=429)[0] == CAP, "kota dolunca yayın sürer")

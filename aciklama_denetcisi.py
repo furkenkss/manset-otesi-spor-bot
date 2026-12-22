@@ -122,6 +122,7 @@ Metni yeniden YAZMA; yalnız silinmesi gerekenleri bildir. Sadece şu JSON'u dö
 
 "sil" için: gömülü tweet/sosyal medya metni, yabancı dilde cümle, bağlantı, site menüsü, "devamı için tıklayın" türü yönlendirme,
 fotoğraf künyesi, muhabir/editör satırı, reklam, BAŞLIK'taki haberle hiç ilgisi olmayan başka bir haberin cümlesi.
+Haberle aynı kişi, ülke ya da olaydan söz eden arka plan cümlesi haberin parçasıdır, SİLME.
 Haberin kendi cümlelerini, oyuncu/kulüp/kurum adlarını ve istatistikleri SİLME. Emin değilsen silme. Temizse boş liste ver.
 "alakasiz_etiketler": BAŞLIK ve METİN'de hiç geçmeyen bir kişi, kulüp ya da ligi anan etiketler. Genel etiketler (#spor, #haber, #gündem) uygundur.
 "soru_uygun": SORU haberin konusuna uyuyorsa ya da SORU boşsa true. Haber bugüne aittir, doğruluğunu bilginle sınama.
@@ -142,6 +143,19 @@ def clean_caption(caption: str) -> str:
 def _is_tag_line(line: str) -> bool:
     toks = line.split()
     return bool(toks) and all(t.startswith("#") for t in toks)
+
+
+_JUNK_RE = re.compile(r"https?:|@\w|fotoğraf|foto:|tıkla|editör|muhabir|abone|reklam|haberin devamı|ilginizi çek", re.I)
+
+
+def _stems(text: str) -> set:
+    return {w[:5] for w in re.findall(r"[a-zçğıöşüâîû]{4,}", _low(text).split("\n")[0])}
+
+
+def removable(piece: str, rest: str) -> bool:
+    """Gemini haberin arka plan cümlesini de "ilgisiz" sayabiliyor (deneme, 22.12.2026). Haberin kalanıyla en az 2 ortak
+    sözcüğü olan Türkçe cümle, açık bir artık izi taşımıyorsa silinmez."""
+    return is_english(piece) or bool(_JUNK_RE.search(piece)) or len(_stems(piece) & _stems(rest)) < 2
 
 
 def _parts(lines: list, question: str) -> tuple[list, list]:
@@ -174,6 +188,7 @@ def gemini_audit(title: str, caption: str, question: str = "", handle: str = "",
         res = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
         notes: list = []
         removed = [s.strip() for s in (res.get("sil") or []) if isinstance(s, str) and len(s.strip()) >= 8 and s.strip() in body]
+        removed = [s for s in removed if removable(s, title + " " + body.replace(s, " ").replace("\n", " "))]
         new = {i: lines[i] for i in body_idx}
         for s in removed:
             for i in new:
