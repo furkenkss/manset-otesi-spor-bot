@@ -70,7 +70,7 @@ _NEWS_TOPICS = (
     ("KREDİ", r"kredi", 40),
     ("VERGİ", r"vergi|mtv\b|kdv\b|ötv\b|harç|yeniden değerleme", 45),
     ("ALTIN", r"altın(?:ın|da|a|ı)?\b", 35),
-    ("DÖVİZ", r"dolar|euro\b|döviz|kur\b", 32),
+    ("DÖVİZ", r"döviz|(?:dolar|euro)(?:/tl| kuru| ne kadar| \d+[.,]\d+ (?:tl|lira))|kurlar", 32),
     ("FİYAT", r"zam(?:m[ıi]|lı|lan|lar|\b)|fiyat|indirim", 40),
     ("DESTEK", r"destek(?: öde|ler)|hibe|burs\b|sosyal yardım|teşvik", 40),
     ("İŞ İLANI", r"(?:işçi|personel|memur|öğretmen) (?:al|ata)|istihdam|işsizlik", 38),
@@ -80,14 +80,14 @@ _NEWS_EXCLUDE = (r"öldü|ölü\b|hayatını|yaralı|cinayet|saldırı|terör|ş
                  r"cumhurbaşkanlığı seçim|erken seçim|chp|ak parti|dem parti|mhp|imamoğlu|savaş|füze|deprem|kripto|bitcoin|coin|"
                  r"avrupa merkez bankası|amb'|\bamb\b|fed\b|ecb\b|sendikasyon|tahvil|bono\b|halka arz|bilanço|net kâr|güne (?:yükseliş|düşüş|artı|eksi)|güne .{0,30}başladı|hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
 _SPORT_TOPICS = (
+    ("NBA", r"nba\b|lakers|alperen|cedi osman", 28),
+    ("BASKETBOL", r"basketbol|euroleague|potada|mct technic|anadolu efes|fenerbahçe beko|beşiktaş gain", 26),
+    ("VOLEYBOL", r"voleybol|filenin", 26),
     ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme|temasl?ara başla|görüşme", 38),
     ("SAKATLIK", r"sakat|ameliyat|sahalardan uzak", 34),
     ("CEZA", r"ceza(?!yir)|pfdk|tahkim|kırmızı kart|fifa'dan", 34),
     ("MİLLİ TAKIM", r"milli takım|a milli|montella|milliler", 36),
-    ("NBA", r"nba\b|lakers|alperen|cedi osman", 28),
     ("REKOR", r"rekor|tarihi|ilk kez|barajını", 36),
-    ("BASKETBOL", r"basketbol|euroleague|potada", 26),
-    ("VOLEYBOL", r"voleybol|filenin", 26),
     ("AVRUPA", r"uefa|şampiyonlar ligi|avrupa ligi|konferans ligi|real madrid|premier lig|la liga", 30),
     ("SÜPER LİG", r"süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor", 30),
 )
@@ -327,8 +327,8 @@ def fx_item(usd: list, eur: list) -> dict | None:
 # ---------------------------------------------------------------- metin yazımı (Gemini + kural)
 def _prompt(items: list, kind: str) -> str:
     rows = "\n".join(f"[{i}] BAŞLIK: {it['t']} | METİN: {it.get('s') or '-'}" for i, it in enumerate(items))
-    ask = ("etki: haberin sıradan bir vatandaşın gelirine, giderine, borcuna ya da iş imkânına etkisi "
-           "(3 doğrudan, 2 belirgin, 1 dolaylı, 0 yok; şirket, banka, borsa ve kurum içi haber 0)." if kind == "news"
+    ask = ("etki: haberin Türkiye'de yaşayan sıradan bir vatandaşın gelirine, giderine, borcuna ya da iş imkânına etkisi "
+           "(3 doğrudan, 2 belirgin, 1 dolaylı, 0 yok; şirket, banka, borsa, yabancı kuruluş ve kurum içi haber 0)." if kind == "news"
            else "etki: haberin spor izleyicisi için önemi (3 çok önemli: sonuç, imza, sakatlık, ceza; 1 sıradan; 0 haber değeri yok).")
     return (
         "Türkçe haber editörüsün. Aşağıdaki her haber için bir video kartı metni yaz.\n"
@@ -405,7 +405,8 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
         detail = ""
     big = " ".join(str(obj.get("vurgu") or "").split())
     # Büyük rakam başlığın rakamı olmalı: yan bilgi büyüyünce kart yanlış okunuyor (22.12.2026: transfer haberinde "5 gol")
-    if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= _numbers(head):
+    is_clock = re.fullmatch(r"\d{1,2}[.:]\d{2}", big) and "saat" in _low(head)
+    if not re.search(r"\d", big) or is_clock or len(big) > 14 or not _numbers(big) <= _numbers(head):
         big = big_figure(head, kind)
     return {"head": head, "detail": detail, "big": big, "etki": impact}
 
@@ -470,7 +471,9 @@ def write_texts(items: list, kind: str, generate=None) -> list:
             if txt:
                 todo[i].update(txt)
                 # Konu etiketi yazılan başlığa göre: tam metinde geçen yan konu karta büyük yazılmasın
-                todo[i]["topic"] = topic_of(txt["head"], kind)[0] or topic_of(todo[i]["t"], kind)[0] or todo[i].get("topic", "")
+                branch = topic_of(f"{todo[i]['t']} {todo[i].get('s', '')}", kind)[0] if kind == "sport" else ""
+                todo[i]["topic"] = (branch if branch in ("NBA", "BASKETBOL", "VOLEYBOL") else "") or topic_of(txt["head"], kind)[0] \
+                    or topic_of(todo[i]["t"], kind)[0] or todo[i].get("topic", "")
     if not answered:
         for it in items:
             if not it.get("head"):

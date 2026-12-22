@@ -163,6 +163,14 @@ def test_impact_zero_dropped_and_side_figure_not_big():
     assert gs.validate_ai({"etki": 0, "baslik": it["t"]}, it, "sport") is None and it["skip"]
 
 
+def test_basketball_and_clock():
+    assert gs.topic_of("Galatasaray MCT Technic, Cibona Zagreb'i konuk edecek", "sport")[0] == "BASKETBOL"
+    it = {"t": "Galatasaray yarın saat 20.00'de sahada", "s": ""}
+    assert gs.validate_ai({"baslik": it["t"], "vurgu": "20.00"}, it, "sport")["big"] == ""
+    assert gs.topic_of("Kariyer değiştirenlere 200 bin dolar verilecek", "news")[0] != "DÖVİZ"
+    assert gs.topic_of("Dolar kuru haftaya yükselişle girdi", "news")[0] == "DÖVİZ"
+
+
 def test_vague_head_rejected():
     it = {"t": "Emekli zammında ilk oran yüzde 9,49", "s": "Oranlar belli oldu."}
     assert gs.validate_ai({"baslik": "Emekli zammında oranlar belli oldu"}, it) is None
