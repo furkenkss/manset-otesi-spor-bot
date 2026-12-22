@@ -40,7 +40,7 @@ SERIES = {
         "follow": ("Her akşam cebine dokunan 3 gelişme için @manset.otesi'ni takip et.",
                    "Serinin yeni bölümü her akşam @manset.otesi'nde: takip et.",
                    "Zam, maaş, faiz: günün özeti her akşam burada, @manset.otesi'ni takip et."),
-        "tags": "@manset.otesi\n#ekonomi #zam #maaş #emekli #gündem",
+        "handle": "@manset.otesi", "tags": ("#ekonomi", "#gündem"),
     },
     "sport": {
         "name": ("GECENİN", "3 OLAYI"),
@@ -51,7 +51,7 @@ SERIES = {
         "follow": ("Her gece sporun 3 olayı için @mansetotesispor'u takip et.",
                    "Serinin yeni bölümü her gece @mansetotesispor'da: takip et.",
                    "Maçı kaçırsan da özeti her gece burada, @mansetotesispor'u takip et."),
-        "tags": "@mansetotesispor\n#spor #futbol #süperlig #günözeti #ManşetÖtesiSpor",
+        "handle": "@mansetotesispor", "tags": ("#spor", "#ManşetÖtesiSpor"),
     },
 }
 
@@ -65,11 +65,13 @@ _NEWS_TOPICS = (
     ("FATURA", r"elektrik (?:fiyat|tarife|fatura|zamm)|doğalgaz|fatura", 50),
     ("KİRA", r"kira(?:\b|cı|lar|ya|da|sı)|konut|tapu|aidat", 45),
     ("ENFLASYON", r"enflasyon|tüfe\b|tüik", 45),
-    ("FAİZ", r"faiz|merkez bankası|tcmb|kredi|mevduat", 42),
+    ("KART", r"kredi kart|kartlı (?:harcama|ödeme)|kart borc|asgari ödeme", 42),
+    ("FAİZ", r"faiz|merkez bankası|tcmb|mevduat", 42),
+    ("KREDİ", r"kredi", 40),
     ("VERGİ", r"vergi|mtv\b|kdv\b|ötv\b|harç|yeniden değerleme", 45),
     ("ALTIN", r"altın(?:ın|da|a|ı)?\b", 35),
     ("DÖVİZ", r"dolar|euro\b|döviz|kur\b", 32),
-    ("ZAM", r"zam(?:m[ıi]|lı|lan|lar|\b)|fiyat|indirim", 40),
+    ("FİYAT", r"zam(?:m[ıi]|lı|lan|lar|\b)|fiyat|indirim", 40),
     ("DESTEK", r"destek(?: öde|ler)|hibe|burs\b|sosyal yardım|teşvik", 40),
     ("İŞ İLANI", r"(?:işçi|personel|memur|öğretmen) (?:al|ata)|istihdam|işsizlik", 38),
     ("BORSA", r"borsa|bist\b", 15),
@@ -455,6 +457,8 @@ def write_texts(items: list, kind: str, generate=None) -> list:
         for i, txt in ai.items():
             if txt:
                 todo[i].update(txt)
+                # Konu etiketi yazılan başlığa göre: tam metinde geçen yan konu karta büyük yazılmasın
+                todo[i]["topic"] = topic_of(txt["head"], kind)[0] or topic_of(todo[i]["t"], kind)[0] or todo[i].get("topic", "")
     if not answered:
         for it in items:
             if not it.get("head"):
@@ -550,9 +554,12 @@ def build_caption(kind: str, items: list, no: int, now_tr: datetime, follow_line
     for n, it in enumerate(items, 1):
         head = it["t"] if it.get("teams") else it["head"]
         rows.append(f"{n}. {head}." + (f" {it['detail']}" if it.get("detail") else ""))
+    # Hashtag o günün konularından (içerikle ilgisiz etiket yok), toplam en çok 5
+    topics = [re.sub(r"[^a-zçğıöşü0-9]", "", dr._tr_lower(it.get("topic") or "")) for it in items]
+    tags = list(cfg["tags"]) + [f"#{t}" for t in topics if t]
     # İlk satır haberin kendisi: "devamı" kesiminden önce görünen tek yer orası (kullanıcı isteği 21.12.2026)
     return "\n\n".join([rows[0], follow_line, *rows[1:], f"{cfg['caption']} | {date_tr(now_tr)}, Bölüm {no}"]
-                       + ([cfg["note"]] if cfg["note"] else []) + [cfg["tags"]])
+                       + ([cfg["note"]] if cfg["note"] else []) + [f"{cfg['handle']}\n{' '.join(dict.fromkeys(tags))}"])
 
 
 # ---------------------------------------------------------------- çizim (1080x1920, data_reels stili)

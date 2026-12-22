@@ -156,6 +156,13 @@ def test_vague_head_rejected():
     assert gs.validate_ai({"baslik": "Emekli zammında ilk oran yüzde 9,49"}, it)["big"] == "%9,49"
 
 
+def test_topic_label_not_misleading():
+    # Fiyat düşerken karta büyük "ZAM" yazılmıştı (22.12.2026 denemesi)
+    assert gs.topic_of("Palamut bolluğu nedeniyle balık fiyatları üç yıl önceki seviyeye indi", "news")[0] == "FİYAT"
+    assert gs.topic_of("Kasım ayında kartlı ödemelerin tutarı 3 trilyon lirayı aştı", "news")[0] == "KART"
+    assert all(lbl != "ZAM" for lbl, _p, _n in gs._NEWS_TOPICS)
+
+
 def test_fx_filler():
     fx = gs.fx_item([("d", 42.0)] * 5 + [("d", 42.21)], [("d", 50.0)] * 6)
     fx2 = gs.fx_item([("d", 42.0)] * 5 + [("d", 42.21)], [("d", 50.0)] * 5)

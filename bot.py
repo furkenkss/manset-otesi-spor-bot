@@ -5853,6 +5853,7 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
 import video_reels
 import data_reels
 import gunluk_seri
+import oyun_reels
 from neutral_headline import apply_neutral_title
 import foto_uygunluk
 import cizim_denetcisi
@@ -6332,6 +6333,34 @@ def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
     return _publish_daily_series("sport", items, now_tr, data, dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
 
 
+def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """Derbi simülasyonu / kariyerden tahmin (oyun_reels.py): iki günde bir, akşam bir Reels turunun yerine.
+    Üretim ya da yayın başarısızsa False: tur normal haber Reels'iyle sürer."""
+    if not demo and not oyun_reels.due(data, now_tr):
+        return False
+    oyun_reels.note_try(data, now_tr)
+    try:
+        item = oyun_reels.pick(data, now_tr)
+        if not item:
+            print("[OYUN] Yeni içerik kalmadı; tur normal akışla sürüyor.")
+            return False
+        oyun_reels.shorts_oyun.build(item, OUTPUT_REEL, comment_cta=False)
+        ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
+        print(f"[OYUN] {item['title']} ({why})")
+        if not ok:
+            return False
+    except Exception as exc:
+        print(f"::warning::[OYUN] Video üretilemedi, normal akış sürüyor: {str(exc)[:160]}")
+        return False
+    follow_outro.set_next_reason(oyun_reels.OUTRO)
+    if not _publish_video_special(data, now_tr, oyun_reels.caption(item), {"credit": "", "records": []}, item["key"]):
+        return False
+    oyun_reels.mark_done(data, now_tr, item)
+    save_posted(data)
+    write_step_summary("REEL - OYUN", item["title"], item["type"])
+    return True
+
+
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > Salı akşamı
     Süper Lig puan durumu animasyonu > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
@@ -6415,7 +6444,11 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 return True
         save_posted(data)
 
-    # 3. Günlük seri "Gecenin 3 olayı"
+    # 3. Derbi simülasyonu / kariyerden tahmin (19-21, iki günde bir)
+    if try_game_reel(now_tr, data):
+        return True
+
+    # Günlük seri "Gecenin 3 olayı"
     if try_daily_series_reel(now_tr, data):
         return True
 
@@ -6560,6 +6593,12 @@ def main():
 
     data = load_posted()
     account_guard.bind(data, POSTED_FILE)
+    if FORCE_MODE == "oyun":  # yalnız deneme modu
+        if not DRY_RUN:
+            print("::error::oyun modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not try_game_reel(now_tr, data, demo=True):
+            print("::warning::Deneme: oyun Reels'i üretilemedi.")
+        return
     if FORCE_MODE == "seri":  # yalnız deneme modu: günün seri bölümünü saatten bağımsız üretir
         if not DRY_RUN:
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
