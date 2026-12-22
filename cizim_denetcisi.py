@@ -182,8 +182,9 @@ def keep_related_photos(paths: list, article: dict, requests_mod=None) -> list:
         f"You are {AGENT['name']}, photo editor of a Turkish sports news page. {RELATED_RULES}\n"
         f"NEWS CATEGORY: {article.get('category', '')}\nNEWS TITLE: {article.get('title', '')}\n"
         f"NEWS SUMMARY: {str(article.get('summary', ''))[:500]}\n"
-        f"Judge photos {idx_map}. "
-        'Answer ONLY JSON: {"photos": [{"index": 1, "ok": true/false, "reason": "short Turkish reason"}]}'
+        f"Judge photos {idx_map}. Also set main_banner=true only if the publisher has burned a LARGE headline/caption "
+        "text banner into PHOTO 0 (jersey sponsors, scoreboards, stadium boards and small watermarks do not count). "
+        'Answer ONLY JSON: {"main_banner": true/false, "photos": [{"index": 1, "ok": true/false, "reason": "short Turkish reason"}]}'
     )
     js, why = _ask([{"text": prompt}] + parts, requests_mod=requests_mod, timeout=60)
     items = js.get("photos") if isinstance(js, dict) else (js if isinstance(js, list) else None)
@@ -202,6 +203,10 @@ def keep_related_photos(paths: list, article: dict, requests_mod=None) -> list:
         print(f"{AGENT['name']}: ek fotoğraf {i} {'ONAY' if ok else 'RED'}" + (f" ({reason})" if reason else ""))
         if ok:
             main.append(paths[i])
+    # Ana fotoğrafta yayıncının dev başlık bandı varsa ve kurguya yetecek başka onaylı fotoğraf kaldıysa çıkarılır
+    if isinstance(js, dict) and js.get("main_banner") is True and len(main) >= 3:
+        print(f"{AGENT['name']}: ana fotoğrafta yayıncının başlık bandı var, kurgudan çıkarıldı.")
+        main = main[1:]
     return main
 
 
