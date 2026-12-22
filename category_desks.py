@@ -159,8 +159,11 @@ def _is_turkey_related(text: str) -> bool:
     return any(re.search(r"\b" + re.escape(p), tl) for p in _TR_PLACES)
 
 
-def major_earthquake_reason(text: str) -> str:
-    """Büyük deprem ise kısa gerekçe, değilse boş string döner."""
+def major_earthquake_reason(text: str, title: str | None = None) -> str:
+    """Büyük deprem ise kısa gerekçe, değilse boş string döner. title verilirse depremin BAŞLIKTA geçmesi şarttır:
+    özete sızan başka haberin deprem cümlesi dava haberini "Afet Masası" son dakikası yapıyordu (21.12.2026)."""
+    if title is not None and not re.search(r"deprem|sarsıntı|sallan|sarsıl|\b[4-9][.,]\d\b", _tr_lower(title)):
+        return ""
     if not is_real_earthquake_event(text):
         return ""
     mag = earthquake_magnitude(text)
@@ -207,7 +210,7 @@ def desk_review(article: dict, allow_video_promise: bool = False) -> list[str]:
             notes.append("Görüntü Vaadi Masası: özetteki video vaadi cümlesi silindi")
 
     blob = f"{article.get('title', '')} {article.get('summary', '')}"
-    reason = major_earthquake_reason(blob)
+    reason = major_earthquake_reason(blob, title=article.get("title", ""))
     if reason:
         article["desk_major_event"] = reason
         notes.append(f"Afet Masası: {reason} → SON DAKİKA adayı")

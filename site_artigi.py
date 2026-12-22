@@ -20,6 +20,15 @@ _PREFIX_RE = re.compile(rf"^\s*(?:HABERLER\s+)?(?:Son Dakika Haberleri|(?:{_W}\s
 _TAIL_RE = re.compile(
     r"\s*(?:Haberlerimizi Google['’]?\s?da Takip Edin|(?:Haberin\s+)?Devamı için tıklayınız|"
     r"\|\s*(?:Anadolu Ajansı|NTV|TRT Haber|Hürriyet|Milliyet|Sabah|Sözcü)\s*$)[\s.!]*", re.I)
+# Anadolu Ajansı dil menüsü: "... EDITION Türkçe English ... Bahasa Indonesia Español Spor Futbol <başlık> <haber>"
+_EDITION_RE = re.compile(r"\bEDITION\s+Türkçe\s+English\b.{0,160}?\bEspañol\b\s*", re.S)
+# Fotoğraf künyesi: "Reuters Son olarak ..." ("Reuters Haber Ajansı", "Reuters'a konuşan" dokunulmaz)
+_CREDIT_RE = re.compile(r"^\s*(?:Reuters|AFP|Getty Images|Depo Photos|Shutterstock|IMAGO)\s+(?=[A-ZÇĞİÖŞÜ])")
+# Ajans cümlenin öznesiyse ("Reuters ABD'li yetkililere dayandırdığı haberinde") künye değildir
+_AGENCY_SUBJECT_RE = re.compile(r"haber|muhabir|ajans|aktar|dayandır|bildir|duyur|yazdı|göre|şirket|enstitü|institute|\binc\b", re.I)
+# AA muhabir/tarih satırı: "Fatih Erel 22 Aralık 2026 • Güncelleme: 22 Aralık 2026 İSTANBUL"
+_DAY = r"\d{1,2}\s+(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+20\d{2}"
+_BYLINE_RE = re.compile(rf"(?:(?<=[.!?…]\s)(?:{_W}[\s,]+){{1,6}})?{_DAY}\s*•\s*Güncelleme\s*:\s*{_DAY}\s*(?:[A-ZÇĞİÖŞÜ]{{3,}}(?:/[A-ZÇĞİÖŞÜ]+)?\s+)?")
 _HEAD_LIMIT = 900   # menü/başlık bloğu bundan uzun olmaz; haberin içindeki tarihler kesilmesin
 _MIN_REST = 45
 
@@ -31,10 +40,14 @@ def _low(s: str) -> str:
 def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
-    out = _TAIL_RE.sub(" ", text).strip()
-    if not _NAV_START_RE.match(out):
+    out = _BYLINE_RE.sub("", _TAIL_RE.sub(" ", text)).strip()
+    no_credit = _CREDIT_RE.sub("", out)
+    if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
+        out = no_credit
+    edition = _EDITION_RE.search(out[:_HEAD_LIMIT])
+    if not edition and not _NAV_START_RE.match(out):
         return out
-    cut = 0
+    cut = edition.end() if edition else 0
     for rx in (_EDITOR_RE, _STAMP_RE):
         for m in rx.finditer(out[:_HEAD_LIMIT]):
             cut = max(cut, m.end())

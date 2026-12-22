@@ -128,6 +128,8 @@ def attach_suffix(name: str, kind: str) -> str:
     last = _tr_lower(name)[-1:]
     v = _last_vowel(name)
     ends_vowel = last in _VOWELS
+    if re.search(r"(?:^|\s)[BCÇDFGĞHJKLMNPRSŞTVYZ]{2,3}$", name):   # "Çorum FK" harf harf okunur (fe-ke): FK'den, FK'ye
+        last, v, ends_vowel = "e", "e", True
     back = v in "aıou"
     rounded = v in "oöuü"
     if back:
@@ -163,6 +165,7 @@ _ROLE = (r"(?:futbolcu|oyuncu|isim|teknik\s+direktör|çalıştırıcı|kaleci|g
 CLOSED_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("team_goals", re.compile(r"(?i:(\d+\s+gol\s+yiyen\s+))(?i:(takım|ekip|ekib|kulüp))(\w*)" + _NOT_NAMED)),
     ("team", re.compile(r"(?i:\b(?:konuk|ev\s+sahibi|rakip)\s+)(?i:(takım|ekip|ekib))(\w*)" + _NOT_NAMED)),
+    ("anadolu", re.compile(r"\b(?i:Anadolu\s+)(?i:(kulüb|kulüp))(?!l[ae]r)(\w*)" + _NOT_NAMED)),
     ("person", re.compile(r"(?i:\b" + _ADJ + r"\s+)(?i:(" + _ROLE + r"))(\w*)" + _NOT_NAMED)),
     ("person", re.compile(r"(?i:\b(?:o|bu)\s+)(?i:(isim|futbolcu|oyuncu))(\w*)" + _NOT_NAMED)),
 ]
@@ -180,6 +183,8 @@ def find_closed(title: str) -> list[dict]:
                 prefix, suffix = m.group(1), m.group(3)
             elif kind == "team":
                 prefix, suffix = "", m.group(2)
+            elif kind == "anadolu":       # "kulübünden" -> "den": iyelik eki (ü/ün) isme taşınmaz
+                prefix, suffix = "", re.sub(r"^ün?(?=.)|^ü$", "", m.group(2))
             else:
                 prefix, suffix = "", m.group(2) if (m.lastindex or 0) >= 2 else m.group(m.lastindex)
             out.append({"kind": kind, "start": m.start(), "end": m.end(), "prefix": prefix,
@@ -244,6 +249,9 @@ def _rule_name(entry: dict, body: str, extra_clubs: list) -> str:
         if not sent_clubs and len(clubs) == 1:
             return clubs[0]
         return ""
+    if kind == "anadolu":
+        rest = [c for c in clubs if not re.search(r"galatasaray|fenerbahçe|beşiktaş|trabzonspor", _tr_lower(c))]
+        return rest[0] if len(rest) == 1 else ""
     if kind == "team":
         return ""      # iki takımdan hangisi olduğu gövdeden güvenle çıkmaz: Gemini ya da atla
     # person
