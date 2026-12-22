@@ -3782,12 +3782,7 @@ def fetch_article_image_with_backup(article: dict, out_img: Path, backup_article
         return True
     if not backup_articles:
         return _unsplash_fallback_image(article, out_img)
-    art_kw = article.get("kw") or extract_keywords(article.get("title", ""))
-    related = [
-        b for b in backup_articles
-        if b.get("link") != article.get("link") and len((b.get("kw") or set()) & art_kw) >= 2
-    ]
-    for b in related[:3]:
+    for b in foto_uygunluk.related_same_story(article, backup_articles):
         print(f"Yedek haber görseli deneniyor ({b.get('source', '')}): {b.get('title', '')[:60]}")
         if fetch_article_image(b, out_img):
             return True
@@ -5487,6 +5482,8 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
 # ==========================================================
 import video_reels
 import data_reels
+import foto_uygunluk
+import cizim_denetcisi
 
 SPORT_VIDEO_BRAND = {"label": "MANŞET ÖTESİ SPOR", "handle": "@mansetotesispor"}
 _SPORT_STOCK_SENSITIVE_RE = re.compile(r"\b(?:hayatını kaybetti|öldü|vefat|kalp krizi|yaralandı|kavga|saldırı|olaylı|şiddet|tutuklandı|gözaltı|bahis soruşturması)")
@@ -5593,6 +5590,8 @@ def _page_photo_urls(article: dict, limit: int = 8) -> list:
         body = am.group(0)
     for m in re.finditer(r"<img\b[^>]*>", body, flags=re.I | re.S):
         tag = m.group(0)
+        if foto_uygunluk.links_to_other_page(body, m.start(), link):
+            continue  # "ilgili haber" kutusundaki başka haberin fotoğrafı
         wm = re.search(r'\bwidth=["\']?(\d+)', tag, flags=re.I)
         hm = re.search(r'\bheight=["\']?(\d+)', tag, flags=re.I)
         if (wm and int(wm.group(1)) < 300) or (hm and int(hm.group(1)) < 170):
@@ -5652,10 +5651,7 @@ def collect_article_photos(article: dict, candidates: list, work_dir: Path, max_
         if len(got) >= max_photos:
             break
         _take({"title": article.get("title", ""), "source": article.get("source", ""), "link": "", "image_url": u})
-    art_kw = article.get("kw") or extract_keywords(article.get("title", ""))
-    related = [b for b in (candidates or [])
-               if b.get("link") != article.get("link") and len((b.get("kw") or set()) & art_kw) >= 2]
-    for b in related[:3]:
+    for b in foto_uygunluk.related_same_story(article, candidates):
         if len(got) >= max_photos:
             break
         print(f"Montaj: yedek haber fotoğrafı deneniyor ({b.get('source', '')}): {b.get('title', '')[:60]}")
@@ -5724,9 +5720,7 @@ def fetch_publisher_video(article: dict, out_mp4: Path) -> bool:
 def build_publisher_video_reel(article: dict, date_str: str, candidates: list, data: dict) -> bool:
     """Kişi/kulüp haberinde haberin (ya da aynı konudaki yedek haberin) yayıncı videosuyla Reels: video üstte,
     başlık katmanı sabit, kendi müziğimiz (orijinal ses atılır). Video yoksa/üretilemezse False."""
-    art_kw = article.get("kw") or extract_keywords(article.get("title", ""))
-    pool = [article] + [b for b in (candidates or [])
-                        if b.get("link") != article.get("link") and len((b.get("kw") or set()) & art_kw) >= 2][:2]
+    pool = [article] + foto_uygunluk.related_same_story(article, candidates, limit=2)
     found = any(fetch_publisher_video(a, ARTICLE_VIDEO_MP4) for a in pool)
     if not found:
         return False
@@ -5762,6 +5756,8 @@ def build_photo_montage_reel(article: dict, date_str: str, candidates: list, dat
     try:
         work = Path("montage_work")
         photos = collect_article_photos(article, candidates, work, max_photos=5)
+        if len(photos) >= 2:
+            photos = cizim_denetcisi.keep_related_photos(photos, article)
         if len(photos) < 2:
             print(f"Montaj için yeterli farklı fotoğraf yok ({len(photos)}); tek fotoğraflı Reels.")
             return False

@@ -153,6 +153,58 @@ def review_source_photos(paths: list, context: str = "", requests_mod=None) -> l
     return out
 
 
+RELATED_RULES = (
+    "PHOTO 0 is the main photo of the news and is already approved. For EACH other photo decide if a reader would "
+    "find it relevant to THIS news. Judge by the sport, the kit/shirt colours, club crests, readable text and the "
+    "setting; do not try to recognise people by their face. Mark ok=false if: it shows a different sport than the "
+    "news (e.g. football players in a basketball news), players in the kit of a club that the news is not about, "
+    "another event or topic, an advertisement, a logo/graphic/TV screenshot of another story, or if you are not sure."
+)
+
+
+def keep_related_photos(paths: list, article: dict, requests_mod=None) -> list:
+    """Reels kurgusundaki ek fotoğrafları haberle karşılaştırır (tek Gemini isteği). İlk (ana) fotoğraf hep kalır;
+    yalnız onaylanan ekler kullanılır. Denetim yapılamazsa ek fotoğraf kullanılmaz (tek fotoğraflı Reels)."""
+    main, extras = list(paths[:1]), list(paths[1:])
+    if not extras:
+        return main
+    parts, idx_map = [], []
+    for i, p in enumerate(paths):
+        part = _img_part(p)
+        if part is None:
+            if i == 0:
+                return main
+            continue
+        parts += [{"text": f"PHOTO {i}:"}, part]
+        if i:
+            idx_map.append(i)
+    prompt = (
+        f"You are {AGENT['name']}, photo editor of a Turkish sports news page. {RELATED_RULES}\n"
+        f"NEWS CATEGORY: {article.get('category', '')}\nNEWS TITLE: {article.get('title', '')}\n"
+        f"NEWS SUMMARY: {str(article.get('summary', ''))[:500]}\n"
+        f"Judge photos {idx_map}. "
+        'Answer ONLY JSON: {"photos": [{"index": 1, "ok": true/false, "reason": "short Turkish reason"}]}'
+    )
+    js, why = _ask([{"text": prompt}] + parts, requests_mod=requests_mod, timeout=60)
+    items = js.get("photos") if isinstance(js, dict) else (js if isinstance(js, list) else None)
+    if not isinstance(items, list):
+        print(f"{AGENT['name']}: ek fotoğraf denetimi yapılamadı ({why or 'yanıt yok'}); ek fotoğraf kullanılmıyor.")
+        return main
+    verdict = {}
+    for it in items:
+        if isinstance(it, dict):
+            try:
+                verdict[int(it.get("index"))] = (it.get("ok") is True, str(it.get("reason", ""))[:120])
+            except (TypeError, ValueError):
+                continue
+    for i in idx_map:
+        ok, reason = verdict.get(i, (False, "yanıtta yok"))
+        print(f"{AGENT['name']}: ek fotoğraf {i} {'ONAY' if ok else 'RED'}" + (f" ({reason})" if reason else ""))
+        if ok:
+            main.append(paths[i])
+    return main
+
+
 def note_stats(data: dict | None, approved: int, rejected: int) -> None:
     """posted.json > cizim_denetcisi[gün] = {onay, red} (7 gün)."""
     if data is None:
