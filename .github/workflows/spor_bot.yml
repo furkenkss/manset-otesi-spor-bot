@@ -1,5 +1,9 @@
 name: Manşet Ötesi Spor Bot
 
+# Elle ya da tarayıcıyla başlatılan canlı tur (slot boş) ACİL şerittedir: hemen başlar, normal turu beklemez (acil.py).
+# Ad "ACİL" ile başlamalı: normal tur acil turu çalıştırma listesinden bu adla tanır.
+run-name: "${{ github.event_name == 'workflow_dispatch' && inputs.slot == '' && !inputs.dry_run && format('ACİL • {0}', inputs.mode) || 'Manşet Ötesi Spor Bot' }}"
+
 on:
   schedule:
     # REELS (12/gün, GitHub yoğunluğuna takılmayan ara dakikalar!)
@@ -83,16 +87,19 @@ on:
 
 permissions:
   contents: write
+  actions: read  # normal tur, acil turun çalışıp çalışmadığına bakar (acil.py)
 
 concurrency:
   # Deneme çalıştırması (dry_run) gerçek bekleyen çalıştırmayı iptal etmesin diye ayrı grupta
-  group: ${{ inputs.dry_run && format('spor-dry-{0}', github.run_id) || 'manset-otesi-spor-bot' }}
+  group: ${{ inputs.dry_run && format('spor-dry-{0}', github.run_id) || (github.event_name == 'workflow_dispatch' && inputs.slot == '') && 'manset-otesi-spor-bot-acil' || 'manset-otesi-spor-bot' }}
+  # queue: max -> bekleyen tur iptal edilmez, sıraya girer (eskiden yalnız 1 bekleyen tutuluyor, fazlası iptal oluyordu)
+  queue: max
   cancel-in-progress: false
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20  # stok klip indirme + video kodlama + aynı turdaki iki yayın arası 75-150 sn bekleme payı
+    timeout-minutes: 40  # acil tura yol verme (en çok 17 dk) + stok klip indirme + video kodlama + aynı turdaki iki yayın arası 75-150 sn bekleme payı
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -194,6 +201,8 @@ jobs:
           SKIP_JITTER: ${{ steps.meta.outputs.skip_jitter }}
           RUN_SLOT: ${{ steps.meta.outputs.slot }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # acil.py: çalışan turlar ve güncel posted.json (yalnız okur)
+          ACIL: ${{ github.event_name == 'workflow_dispatch' && inputs.slot == '' && !inputs.dry_run && '1' || '0' }}
           # Opsiyonel repo degiskenleri (Settings > Variables > Actions); bos ise kod varsayilani kullanilir
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}

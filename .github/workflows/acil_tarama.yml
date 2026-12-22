@@ -1,0 +1,48 @@
+name: Acil Spor Taraması
+
+# Dört büyüklerin yeni biten maçını ve büyük spor haberini (istifa, KAP, imza) 5 dakikada bir arar (acil_tarama.py).
+# Bulursa ana botu (spor_bot.yml) mode=breaking ile ACİL şeritte hemen başlatır; paylaşımı, tekrar kilidini ve son
+# denetimi ana bot yapar. Tarama hafiftir (~20 sn), public repo olduğu için ücretsiz. Saatler: 07:04-01:59 TSİ.
+on:
+  schedule:
+    - cron: '4-59/5 4-22 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Deneme: bulduğunu yazar, ana botu BAŞLATMAZ'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  actions: write   # ana botu workflow_dispatch ile başlatmak için
+
+concurrency:
+  group: acil-spor-tarama
+  cancel-in-progress: true
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            acil_tarama.py
+            category_desks.py
+            bot.py
+            posted.json
+          sparse-checkout-cone-mode: false
+      - name: Paketler
+        run: timeout 120 pip install -q --timeout 15 feedparser requests
+      - name: Tara
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DISPATCH_REF: ${{ github.event.repository.default_branch }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || !inputs.dry_run) && '0' || '1' }}
+        run: python acil_tarama.py
