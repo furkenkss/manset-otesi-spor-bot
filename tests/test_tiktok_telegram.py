@@ -48,6 +48,13 @@ def main():
     # Üretim sahte: gönderim, kilit ve hata davranışı
     shorts_oyun.build = lambda item, out: Path(out).write_bytes(b"x") and str(out)
     tt.fit_for_tiktok = lambda src, dst: Path(dst).write_bytes(b"y") and str(dst)
+    audits, verdicts = [], []
+
+    def fake_audit(video, meta, item, history=()):
+        audits.append((meta, list(history)))
+        ok = verdicts.pop(0) if verdicts else True
+        return {"ok": ok, "issues": [] if ok else ["yazı kesik"], "vision": True, "sha": "x"}
+    tt.shorts_denetim.audit = fake_audit
     status["sendVideo"] = 500
     assert tt.main(["--slot", "1503"]) == 1 and not tt.HISTORY_PATH.exists()  # gitmeyen video kullanılmış sayılmaz
     status["sendVideo"] = 200
@@ -63,6 +70,22 @@ def main():
     assert tt.main([]) == 0 and len(shorts_content.load_history(tt.HISTORY_PATH)) == 4
     calls.clear()
     assert tt.main(["--dry-run", str(tmp / "d")]) == 0 and not calls and (tmp / "d" / "tiktok_aciklama.txt").exists()
+
+    # Denetim: reddedilen video gitmez, başka içerik denenir; üçü de geçmezse yalnız uyarı gider, kilit yazılmaz
+    status["sendMessage"] = 200
+    before = shorts_content.load_history(tt.HISTORY_PATH)
+    audits.clear()
+    verdicts[:] = [False, True]
+    assert tt.main([]) == 0 and len(audits) == 2 and audits[0][0]["key"] != audits[1][0]["key"]
+    after = shorts_content.load_history(tt.HISTORY_PATH)
+    assert audits[1][0]["key"] in after and audits[0][0]["key"] not in after and audits[1][1] == before
+    assert [c[0] for c in calls] == ["sendVideo", "sendMessage"]
+    calls.clear()
+    notes = []
+    tt.shorts_denetim.notify = notes.append
+    verdicts[:] = [False] * 3
+    assert tt.main(["--slot", "0001"]) == 1 and not calls and len(notes) == 1 and "yazı kesik" in notes[0]
+    assert shorts_content.load_history(tt.HISTORY_PATH) == after
 
     def boom(*a, **k):
         raise RuntimeError("Max retries for url: /botSECRET123/sendVideo")
