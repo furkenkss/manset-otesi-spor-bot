@@ -2887,53 +2887,12 @@ def fetch_mackolik_fixtures(date_iso: str, tries: int = 3) -> list | None:
                     "home_score": str((m.get("score") or {}).get("home", "") or ""),
                     "away_score": str((m.get("score") or {}).get("away", "") or ""),
                     "pen": (m.get("score") or {}).get("pen") or None,
-                    "url": f"https://www.mackolik.com/mac/{m.get('matchSlug')}/{m.get('id')}" if m.get("matchSlug") and m.get("id") else "",
                 })
             return [x for x in out if x["home"] and x["away"]]
         except Exception as exc:
             print(f"Maçkolik fikstür denemesi {attempt + 1}/{tries} başarısız: {exc}")
             time.sleep(2 + 3 * attempt)
     return None
-
-
-def fetch_mackolik_match(ev: dict) -> tuple[list, list]:
-    """Maçkolik maç sayfasından (goller, istatistikler): ESPN'de olmayan Türkiye Kupası ve 1. Lig için.
-    goller: [{minute, player, side, tag}] (side: golün yazıldığı takım; kendi kalesine golde de öyle).
-    Skorla tutmayan gol listesi boş döner; sayfa alınamazsa ([], [])."""
-    if not ev.get("url"):
-        return [], []
-    try:
-        r = requests.get(ev["url"], timeout=15, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
-        if r.status_code != 200 or "key-events" not in r.text:
-            print(f"Maçkolik maç sayfası kullanılamadı ({ev.get('home')} - {ev.get('away')}): HTTP {r.status_code}, {len(r.text)} karakter, {r.url}")
-            return [], []
-
-        def settings(module: str) -> dict:
-            m = re.search(rf'data-module="{module}"\s+data-settings="([^"]*)"', r.text)
-            return json.loads(html.unescape(m.group(1))) if m else {}
-
-        goals = []
-        for e in settings("key-events").get("keyEvents") or []:
-            if e.get("type") == "goal" and e.get("playerName") and e.get("position") in ("home", "away"):
-                minute = re.sub(r"\s+", "", str(e.get("timeMin") or ""))
-                goals.append({"minute": minute.replace("+", "'+") + "'" if minute else "",
-                              "player": str(e["playerName"]).strip(), "side": e["position"],
-                              "tag": {"own-goal": " (k.k.)", "penalty-goal": " (pen.)"}.get(e.get("subType"), "")})
-        goals = gecenin_sonuclari.full_goals(goals, ev["home_score"], ev["away_score"])
-        g = settings("game-stats")
-        h, a = g.get("home") or {}, g.get("away") or {}
-        stats = []
-        poss = h.get("possesionPercentage")
-        if isinstance(poss, (int, float)) and 0 < poss < 100:
-            stats.append(("Topla oynama", f"%{poss:g}", f"%{100 - poss:g}"))
-        for key, label in (("shotsOnTarget", "İsabetli şut"), ("shotsOffTarget", "İsabetsiz şut"), ("totalPasses", "Pas")):
-            if isinstance(h.get(key), int) and isinstance(a.get(key), int):
-                stats.append((label, str(h[key]), str(a[key])))
-        return goals, stats
-    except Exception as exc:
-        print(f"Maçkolik maç sayfası okunamadı ({ev.get('home')} - {ev.get('away')}): {exc}")
-        return [], []
 
 
 # Oynanmayacak maçlar (Maçkolik substate): fikstürde ve Maç Günü'nde gösterilmez
@@ -3416,7 +3375,7 @@ def _football_result_sections(day_key: str) -> tuple[list, int]:
 
 def _cup_score_events(now_tr: datetime) -> dict:
     """ESPN'de olmayan Türkiye Kupası / TFF Süper Kupa maçları (Maçkolik), ESPN maçı biçiminde: {etiket: [maç]}.
-    Goller ve istatistik fetch_mackolik_match ile paylaşım anında eklenir; penaltı sonucu 'note' alanında."""
+    Gol dakikası ve istatistik yok (maç sayfası GitHub sunucularına 403 veriyor); penaltı sonucu 'note' alanında."""
     out: dict = {}
     days = [now_tr] + ([now_tr - timedelta(days=1)] if now_tr.hour < 11 else [])
     for d in days:
@@ -3425,8 +3384,7 @@ def _cup_score_events(now_tr: datetime) -> dict:
             if m["label"] in MACKOLIK_ONLY_LABELS and mackolik_finished(m, key):
                 start = datetime.strptime(f"{key} {m['tr_time']}", "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
                 out.setdefault(m["label"], []).append(dict(m, start_ts=start.timestamp(), id="", home_id="", goals=[],
-                                                           note=mackolik_pen_note(m), source_note="Veri: Maçkolik",
-                                                           lg_title={"Türkiye Kupası": "Ziraat Türkiye Kupası"}.get(m["label"], m["label"])))
+                                                           note=mackolik_pen_note(m)))
     return out
 
 
@@ -3454,8 +3412,6 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
         print(f"Gecenin sonuçları: {pending} maç henüz bitmedi, sonraki tura bırakıldı.")
         return False
     label = gecenin_sonuclari.day_label(day_key)
-    if want_post:  # Story'de golcü yazmaz; maç sayfaları yalnız gönderi üretilirken okunur
-        gecenin_sonuclari.fill_goals(sections, lambda m: fetch_mackolik_match(m)[0])
     n_matches = sum(len(ms) for _t, ms in sections)
     post_ok = False
     if want_post:
@@ -3868,13 +3824,13 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
                 "match_end")
         return ok
     try:
-        lg_title = ev.get("lg_title") or next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
+        lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
         res = video_reels.render_data_reel(
             data_reels.render_match_flow_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
             duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
             competition=lg_title, goals=goals, brand=dict(SPORT_VIDEO_BRAND, accent=accent),
             home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
-            date_str=date_str[:10], source_note=ev.get("source_note") or "Veri: ESPN", stats=stats)
+            date_str=date_str[:10], source_note="Veri: ESPN", stats=stats)
     except Exception as exc:
         print(f"::warning::Maç sonu videosu üretilemedi, kart Post'una dönülüyor: {exc}")
         return None
@@ -3953,10 +3909,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                 goals.append({"minute": g.get("minute", ""), "player": g["player"],
                               "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
                               "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")})
-            if sport == "mackolik":
-                goals, stats = fetch_mackolik_match(ev)
-            else:
-                stats = fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", ""))
+            stats = fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", ""))
             import sports_cards
             sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
                                                  date_str, POST_IMAGE, goals=goals, stats=stats, accent=accent)
@@ -3971,9 +3924,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             # Maç sonu artık videolu Reels (Reels daha çok etkileşim alıyor): skor sayacı gol dakikalarında artar,
             # golcüler ve istatistikler ekranda kalır. Tek paylaşım: video üretilemezse eski kart Post'u yayınlanır.
             # Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez). Aynı maçın ayrı "maç akışı" videosu çıkmaz.
-            # Gol listesi alınamayan kupa maçında akış videosu yanlış skor gösterir: sonuç kartı çıkar
-            no_goal_data = sport == "mackolik" and not goals and (ev["home_score"], ev["away_score"]) != ("0", "0")
-            post_ok = None if no_goal_data else \
+            # Kupa maçında gol verisi yok: akış videosu anlamsız kalır, sonuç kartı çıkar
+            post_ok = None if sport == "mackolik" else \
                 _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data)
             if post_ok is None:
                 if _feed_paused():

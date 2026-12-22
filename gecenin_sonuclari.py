@@ -5,7 +5,8 @@ Meta soğuması, akış duraklatması, concurrency iptali) sonuçlar hiç çıkm
 Şimdi: bütün maçlar bitince gece, yetişmezse ertesi sabah (07:00-15:59 TSİ) çıkar.
 
 Bu modül veriyi birleştirir ve kartları çizer; yayın bot.try_football_results içindedir.
-Maç listesi Maçkolik (Türkçe adlar, Türkiye Kupası), gol dakikaları ve logolar ESPN; ESPN'de olmayan maçın golleri Maçkolik. Maçkolik yanıt vermezse yalnız ESPN.
+Maç listesi Maçkolik (Türkçe adlar, Türkiye Kupası), gol dakikaları ve logolar ESPN. ESPN'in vermediği golcüler
+(1. Lig, Türkiye Kupası) boş kalır: Maçkolik maç sayfası GitHub sunucularına 403 veriyor. Maçkolik yanıt vermezse yalnız ESPN.
 """
 from __future__ import annotations
 
@@ -111,7 +112,7 @@ def collect(day_key: str, fetch_mackolik, fetch_espn, goals_fn, competitions: li
                 "home": m["home"], "away": m["away"], "home_score": m["home_score"], "away_score": m["away_score"],
                 "goals": full_goals(goals_fn(ev), m["home_score"], m["away_score"]) if ev else [],
                 "note": pen_note(m), "home_logo": ev.get("home_logo", ""), "away_logo": ev.get("away_logo", ""),
-                "time": m["tr_time"], "url": m.get("url", "")})
+                "time": m["tr_time"]})
     else:
         for lbl, events in espn.items():
             for e in sorted(events, key=lambda x: x.get("tr_time", "")):
@@ -131,15 +132,6 @@ def collect(day_key: str, fetch_mackolik, fetch_espn, goals_fn, competitions: li
     for ms in groups.values():
         ms.sort(key=lambda x: (0 if is_big4(f"{x['home']} {x['away']}") else 1, x["time"]))
     return groups, pending
-
-
-def fill_goals(sections: list, goals_fn, limit: int = 24) -> None:
-    """ESPN'den golcüsü gelmeyen gollü maçları (1. Lig, Türkiye Kupası) Maçkolik maç sayfasından tamamlar."""
-    todo = [m for _t, ms in sections for m in ms
-            if not m["goals"] and m.get("url") and (m["home_score"], m["away_score"]) != ("0", "0")][:limit]
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        for m, goals in zip(todo, ex.map(goals_fn, todo)):
-            m["goals"] = goals
 
 
 def summary_line(sections: list) -> str:
@@ -407,7 +399,7 @@ def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_l
                 y += h
                 i += 1
     if post_live:
-        d.text((W // 2, footer_top - 30), "Gol atanlar profildeki son gönderide", font=sc._font(28), fill=sc.MUTED, anchor="mm")
+        d.text((W // 2, footer_top - 30), "Tamamı profildeki son gönderide", font=sc._font(28), fill=sc.MUTED, anchor="mm")
     d.line([(64, footer_top), (W - 64, footer_top)], fill=sc.LINE, width=2)
     d.rounded_rectangle([(64, footer_top + 24), (114, footer_top + 74)], radius=10, fill=ACCENT)
     d.text((89, footer_top + 49), "MÖ", font=sc._font(22, True), fill=text_on(ACCENT), anchor="mm")

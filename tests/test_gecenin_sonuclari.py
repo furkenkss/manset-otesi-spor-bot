@@ -70,23 +70,6 @@ check(sl[1]["goals"] == [], "skoru tutmayan gol listesi gösterilmiyor")
 cap = gs.caption_lines(sections)
 check("Konyaspor 1-1 Bodrum FK (pen. 4-3)" in cap and "Chelsea 0-2 Aston Villa" in cap, "açıklamada bütün skorlar")
 check("Diğer" in gs.caption_lines([("LİG", sl * 40)]), "sığmayan maç sayısı yazılıyor, satır kesilmiyor")
-
-# --- Maçkolik maç sayfası (21.12.2026 gerçek sayfa biçimi)
-import html as _h, json as _j  # noqa: E402,E401
-KE = {"keyEvents": [{"type": "goal", "subType": "goal", "position": "home", "timeMin": "6", "playerName": "C. Sylla"},
-                    {"type": "card", "subType": "yc", "position": "away", "timeMin": "9", "playerName": "X"},
-                    {"type": "goal", "subType": "own-goal", "position": "home", "timeMin": "90 +1", "playerName": "E. Valeri"},
-                    {"type": "goal", "subType": "penalty-goal", "position": "away", "timeMin": "70", "playerName": "J. Maja"}]}
-GS = {"home": {"possesionPercentage": 53, "shotsOnTarget": 6}, "away": {"shotsOnTarget": 3}}
-PAGE = "".join(f'<div class="w" data-module="{k}"\n  data-settings="{_h.escape(_j.dumps(v))}">' for k, v in (("key-events", KE), ("game-stats", GS)))
-_real_get = bot.requests.get
-bot.requests.get = lambda u, **k: type("R", (), {"status_code": 200, "text": PAGE, "url": "u"})()
-g, st = bot.fetch_mackolik_match({"url": "u", "home_score": "2", "away_score": "1"})
-check([(x["minute"], x["side"], x["tag"]) for x in g] == [("6'", "home", ""), ("90'+1'", "home", " (k.k.)"), ("70'", "away", " (pen.)")],
-      "maç sayfasından goller")
-check(st == [("Topla oynama", "%53", "%47"), ("İsabetli şut", "6", "3")], "maç sayfasından istatistik")
-check(bot.fetch_mackolik_match({"url": "u", "home_score": "4", "away_score": "1"})[0] == [], "skorla tutmayan goller atılıyor")
-bot.requests.get = _real_get
 state["mk"] = None
 check([t for t, _ in bot._football_result_sections(DAY)[0]] == ["SÜPER LİG", "PREMIER LİG"], "Maçkolik yoksa ESPN")
 state["mk"] = MK
