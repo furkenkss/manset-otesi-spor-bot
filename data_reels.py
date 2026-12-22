@@ -1949,7 +1949,8 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
                         highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "başakşehir"), crest_fn=None):
     """Günün fikstürü: maç satırları sırayla sağdan kayarak gelir, büyük takımlar parlar.
 
-    rows: en çok 8 sözlük {"time", "home", "away", "league", "tv"(ops.)}; saat sırasına göre.
+    rows: en çok 8 sözlük {"time", "home", "away", "league", "tv"(ops.), "group"(ops.)}; verilen sırayla.
+    "group" (ör. "TÜRKİYE") değişince satırın üstüne ülke başlığı çizilir.
     crest_fn(ev, deplasman, boy) -> iki hazır logo diski ya da None (takim_logo.match_crests).
     """
     brand = _check_brand(brand)
@@ -1962,8 +1963,9 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
             raise ValueError("Her satırda 'home' ve 'away' bulunmalı.")
         cl = lambda k: " ".join(str(r.get(k) or "").split())
         rs.append({"time": cl("time") or "--:--", "home": cl("home"), "away": cl("away"),
-                   "league": cl("league"), "tv": cl("tv")})
+                   "league": cl("league"), "tv": cl("tv"), "group": cl("group")})
     n = len(rs)
+    heads = [r["group"] if r["group"] and (i == 0 or r["group"] != rs[i - 1]["group"]) else "" for i, r in enumerate(rs)]
     accent = brand["accent"]
     hl = [_tr_lower(str(h)).strip() for h in (highlight or ()) if str(h).strip()]
 
@@ -1976,8 +1978,11 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
     close_h = 84
     close_y = CONTENT_BOTTOM - close_h
     rows_top = tend + 26
-    row_h = int(min(128, (close_y - 18 - rows_top) / n))
+    HEAD_H = 46
+    row_h = int(min(128, (close_y - 18 - rows_top - HEAD_H * sum(map(bool, heads))) / n))
     ch = row_h - 10
+    row_ys = [rows_top + i * row_h + HEAD_H * sum(map(bool, heads[:i + 1])) for i in range(n)]
+    head_f = _font(28, True)
 
     TIME_W = 164
     X_MID0 = SAFE_X + TIME_W + 24          # orta alanın sol kenarı
@@ -2025,7 +2030,9 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
                 continue
             e = _ease(_seg(t, st, 0.45))
             dx = (1 - e) * 260
-            y = rows_top + i * row_h
+            y = row_ys[i]
+            if heads[i]:
+                _text(d, (SAFE_X + 6 + dx, y - HEAD_H / 2 - 2), heads[i], head_f, readable_on_dark(accent), e, anchor="lm")
             f, ht, at, inf, itxt, is_hl = prep[i]
             bgc = CARD_ALT if i % 2 else CARD
             if is_hl:

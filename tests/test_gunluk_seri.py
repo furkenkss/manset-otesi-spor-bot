@@ -242,6 +242,49 @@ def test_upcoming_match_and_volleyball_label():
     assert gs.topic_of(t2["t"], "sport")[0] == "VOLEYBOL"
 
 
+def test_channel_from_text_and_strip():
+    assert gs.text_channel("Maç yarın oynanacak. Karşılaşma HT Spor'dan canlı yayınlanacak.") == "HT Spor"
+    assert gs.text_channel("Mücadele beIN Sports 2'de yayınlanacak.") == "beIN Sports 2"
+    assert gs.text_channel("TRT Spor'a konuşan başkan transferi anlattı.") == ""
+    now = at(22)
+    it = {"t": "Galatasaray yarın Muşspor'u konuk edecek", "s": "Karşılaşma saat 20.30'da başlayacak.", "c": "SPOR", "d": "2026-12-22"}
+    assert gs.score_item(dict(it), "sport", now) <= 0
+    it["kickoff"] = gs.kickoff_label(at(20, 23), "A Spor / ATV")
+    assert it["kickoff"] == "23 Aralık 20:30 • A Spor / ATV" and gs.score_item(it, "sport", now) > 0
+    out = dict({"c": "SPOR", "d": "2026-12-22"}, t="Fenerbahçe'de 8 yabancı futbolcu Erzincanspor maçında oynamayacak", s="")
+    assert gs.score_item(out, "sport", now) == 0  # maç başladıysa bayat haber
+    items = [dict(it, head="Galatasaray, Muşspor'u konuk edecek", detail="", big="", topic="FUTBOL")] * 3
+    assert "Maç: 23 Aralık 20:30 • A Spor / ATV." in gs.build_caption("sport", items, 1, now, "takip")
+
+
+def test_kickoff_lookup():
+    if KIND != "sport":
+        return
+    ev = {"label": "Türkiye Kupası", "home": "Galatasaray", "away": "Muşspor", "tr_time": "20:30", "tr_date": "2026-12-23",
+          "state": "pre", "substate": ""}
+    pl = dict(ev, label="PL", home="Man. City", away="Everton")
+    old = bot.fetch_mackolik_fixtures, bot.fetch_euroleague_games, bot.fetch_bein_guide
+    bot.fetch_mackolik_fixtures = lambda d, **k: [dict(ev), dict(pl)] if d == "2026-12-23" else []
+    bot.fetch_euroleague_games = lambda n: []
+    bot.fetch_bein_guide = lambda n: [("beIN Sports 3", "20:30", "Manchester City - Everton")] if n.day == 23 else []
+    try:
+        f = bot._series_kickoff(at(22))
+        assert f({"t": "Galatasaray kupada Muşspor'u ağırlıyor", "s": ""}) == "23 Aralık 20:30 • A Spor / ATV"
+        assert f({"t": "Galatasaray, Muşspor maçını TRT Spor'da canlı yayında oynayacak", "s": ""}).endswith("• TRT Spor")
+        assert f({"t": "Manchester City, Everton'ı konuk edecek", "s": ""}) == "23 Aralık 20:30 • beIN Sports 3"
+        assert f({"t": "Galatasaray yeni transferini açıkladı", "s": ""}) == ""
+        ev["away"] = "Muş Spor"
+        f2 = bot._series_kickoff(at(22))
+        assert f2({"t": "Galatasaray'da Mustafa sakatlandı", "s": ""}) == "" and f2({"t": "Galatasaray, Muşspor'u ağırlıyor", "s": ""})
+        assert f({"t": "Galatasaray Kadın Futbol Takımı Muşspor ile oynayacak", "s": ""}) == ""
+        t = {"t": "Beşiktaş GAIN yarın Bursaspor ile karşılaşacak", "s": "Maç saat 19.00'da S Sport ekranlarında yayınlanacak.", "d": "2026-12-22"}
+        assert f(t) == "23 Aralık 19:00 • S Sport"
+        assert f(dict(t, d="2026-12-20")) == ""
+        assert bot._series_kickoff(at(21, 23))({"t": "Galatasaray kupada Muşspor'u ağırlıyor", "s": ""}) == ""  # başladı
+    finally:
+        bot.fetch_mackolik_fixtures, bot.fetch_euroleague_games, bot.fetch_bein_guide = old
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_") and callable(f):
