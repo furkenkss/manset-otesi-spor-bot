@@ -6,7 +6,9 @@ Yalnız resmi hesapların videosu kabul edilir (CHANNELS, YouTube oEmbed ile do�
 """
 import json
 import re
+import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 import gol_maket_veri as veri
 
@@ -69,9 +71,10 @@ YANIT yalnız JSON: {{"gol_var": true, "adimlar": [{{"tip": "...", "oyuncu": "..
 
 
 def _look(url: str, prompt: str, generate, n: int) -> list | None:
+    t0 = time.monotonic()
     r, model = generate({"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": prompt}]}],
                          "generationConfig": {"temperature": 0.2 * n, "responseMimeType": "application/json"}},
-                        timeout=150, models=list(MODELS))
+                        timeout=100, models=list(MODELS))
     if not model or r is None:
         print(f"[MAKET] video izlenemedi: {str(getattr(r, 'text', ''))[:200]}")
         return None
@@ -79,7 +82,7 @@ def _look(url: str, prompt: str, generate, n: int) -> list | None:
         parts = r.json()["candidates"][0]["content"]["parts"]
         obj = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", "".join(p.get("text", "") for p in parts).strip()))
         obj = obj[0] if isinstance(obj, list) else obj
-        print(f"[MAKET] izleme {n + 1} ({model}): {json.dumps(obj, ensure_ascii=False)[:700]}")
+        print(f"[MAKET] izleme {n + 1} ({model}, {time.monotonic() - t0:.0f} sn): {json.dumps(obj, ensure_ascii=False)[:700]}")
         steps = obj.get("adimlar")
         ok = obj.get("gol_var") is True and isinstance(steps, list) and steps and all(
             isinstance(s, dict) and s.get("tip") in veri.TIPS for s in steps) and steps[-1]["tip"] in veri.FINISH_TIPS
@@ -137,7 +140,8 @@ def read_goal(video: dict, g: dict, home: str, away: str, generate=None) -> tupl
     if generate is None:
         from gemini_client import generate_content as generate
     prompt = _prompt(g, home, away)
-    looks = [_look(video["url"], prompt, generate, n) for n in range(LOOKS)]
+    with ThreadPoolExecutor(LOOKS) as pool:  # aynı anda: tur süresi 20 dk, çizime en az 8 dk kalmalı
+        looks = list(pool.map(lambda n: _look(video["url"], prompt, generate, n), range(LOOKS)))
     steps, why = agree(looks, g["player"], g.get("assist") or "")
     if not steps:
         return None, why
