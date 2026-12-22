@@ -74,10 +74,23 @@ def check_channel(youtube) -> str:
     if not want:
         return "YT_CHANNEL_HANDLE ayarlı değil, hangi kanala yükleneceği belli değil."
     items = (youtube.channels().list(part="snippet", mine=True).execute() or {}).get("items") or []
+    bad = f"YouTube izni beklenen kanala (@{want}) ait değil"
+    if not items:
+        return f"{bad}: izin verilen Google hesabında YouTube kanalı yok."
     got = [_handle((i.get("snippet") or {}).get("customUrl", "")) for i in items]
-    if len(got) != 1 or got[0] != want or want in BLOCKED_HANDLES:
-        return f"YouTube izni beklenen kanala (@{want}) ait değil."
-    return ""
+    if want in BLOCKED_HANDLES or BLOCKED_HANDLES & set(got):
+        return f"{bad}: kişisel kanal seçilmiş."
+    if len(got) != 1:
+        return f"{bad}: birden çok kanal döndü."
+    if got[0] == want:
+        return ""
+    # Yeni kanalda customUrl boş ya da eski olabilir: kullanıcı adının gerçek sahibini kanal kimliğiyle karşılaştır
+    owner = (youtube.channels().list(part="id", forHandle=want).execute() or {}).get("items") or []
+    if len(owner) == 1 and owner[0].get("id") and owner[0]["id"] == items[0].get("id"):
+        return ""
+    # Kanalın adı herkese açık loga yazılmaz, yalnız nedenin türü
+    why = "kanalın kullanıcı adı yok" if not got[0] else "başka bir kanal seçilmiş"
+    return f"{bad}: {why}" + ("." if owner else f"; @{want} adında bir kanal da bulunamadı.")
 
 
 def upload_short(

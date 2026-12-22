@@ -136,22 +136,29 @@ def test_uploader():
 def test_kanal_kilidi():
     """Kişisel ya da belirsiz kanala yükleme yapılmaz."""
     class YT:
-        def __init__(self, url):
-            self.url = url
+        def __init__(self, url, cid="UCx", owner="UCmanset"):
+            self.url, self.cid, self.owner, self.q = url, cid, owner, {}
 
         def channels(self):
             return self
 
         def list(self, **k):
+            self.q = k
             return self
 
         def execute(self):
-            return {"items": [{"snippet": {"customUrl": self.url}}]}
+            if "forHandle" in self.q:
+                return {"items": [{"id": self.owner}] if self.owner else []}
+            return {"items": [] if self.url is None else [{"id": self.cid, "snippet": {"customUrl": self.url}}]}
     os.environ.pop("YT_CHANNEL_HANDLE", None)
     assert yt.check_channel(YT("@mansetotesispor"))
     os.environ["YT_CHANNEL_HANDLE"] = "@MansetOtesiSpor"
     assert yt.check_channel(YT("@mansetotesispor")) == ""
     assert yt.check_channel(YT("@furkenkss")) and yt.check_channel(YT(""))
+    # customUrl boş ama kanal kimliği @kullanıcı adının sahibiyle aynıysa geçer; kişisel kanal hiç geçmez
+    assert yt.check_channel(YT("", cid="UCmanset")) == ""
+    assert "kişisel" in yt.check_channel(YT("@furkenkss", cid="UCmanset"))
+    assert "kanalı yok" in yt.check_channel(YT(None)) and "bulunamadı" in yt.check_channel(YT("@baska", owner=""))
     os.environ["YT_CHANNEL_HANDLE"] = "@furkenkss"
     assert yt.check_channel(YT("@furkenkss"))
     os.environ.pop("YT_CHANNEL_HANDLE")
