@@ -127,9 +127,11 @@ PAIRS = [  # yerli ve önemli yabancı derbiler dönüşümlü (furkan 22.12.202
 ]
 
 
-def pick_sim(history, now_tr: datetime) -> dict | None:
-    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)]
-    age, neg = max(ages)
+def pick_sim(history, now_tr: datetime, pairs=None) -> dict | None:
+    """pairs verilirse yalnız o eşleşmelerden seçer (Instagram: bu hafta oynanacak derbiler)."""
+    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)
+            if pairs is None or (a, b) in pairs]
+    age, neg = max(ages, default=(0, 0))
     if age < PAIR_DAYS:
         return None
     a, b = PAIRS[-neg]
@@ -263,6 +265,12 @@ ESPN_IDS = {  # yalnız ESPN takım listelerinden doğrulanan kimlikler
     "Başakşehir": 7914, "Samsunspor": 11429, "Göztepe": 789, "Konyaspor": 7648, "Kasımpaşa": 6870, "Kocaelispor": 995,
     "Çaykur Rizespor": 7656, "Gençlerbirliği": 996, "Alanyaspor": 9078, "Gaziantep FK": 20070, "Eyüpspor": 20729,
     "Amed SFK": 132335, "Çorum FK": 132334, "Erzurumspor": 19267, "Rizespor": 7656, "Gaziantep": 20070,
+    "Napoli": 114, "Parma": 115, "Atalanta": 105, "Como": 2572, "Torino": 239, "Pisa": 3956, "Venezia": 17530, "Valencia": 94,
+    "Málaga": 99, "Sporting Gijón": 3788, "Lille": 166, "Nice": 2502, "Metz": 177, "Brest": 6997, "Boulogne": 7869,
+    "Newcastle": 361, "West Ham": 371, "Stoke City": 336, "Preston": 394, "Leverkusen": 131, "Hamburg": 127,
+    "Werder Bremen": 137, "Kaiserslautern": 130, "Groningen": 145, "Heerenveen": 146, "Sparta Prag": 433, "São Paulo": 2026,
+    "Corinthians": 874, "Palmeiras": 2029, "Atlético Mineiro": 7632, "Newell's Old Boys": 14, "LA Galaxy": 187,
+    "Orlando City": 12011, "New York City FC": 17606,
     "New York Red Bulls": 190, "Shanghai Shenhua": 977, "Sydney FC": 5327, "Sagan Tosu": 6911,
 }
 _LOGOS: dict = {}

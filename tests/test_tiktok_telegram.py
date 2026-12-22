@@ -103,7 +103,7 @@ def main():
 
     # cron-job.org köprüsü slotu doğru okur
     slots = cronjob_sync.parse_workflow(ROOT / ".github/workflows/tiktok_telegram.yml")
-    assert [(s["slot"], s["mode"]) for s in slots] == [("1503", "tiktok"), ("1803", "tiktok")]
+    assert [(s["slot"], s["mode"]) for s in slots] == [("1003", "tiktok"), ("1503", "tiktok"), ("1803", "tiktok")]
     print("test_tiktok_telegram: tümü geçti")
 
 

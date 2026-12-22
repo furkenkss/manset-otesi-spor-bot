@@ -1,6 +1,6 @@
 name: TikTok Videosu (Telegram'a)
 
-# Her gün iki oyun videosunu ve açıklamasını Telegram'a yollar; TikTok'a yüklemeyi furkan elle yapar.
+# Her gün üç oyun videosunu ve açıklamasını Telegram'a yollar; TikTok'a yüklemeyi furkan elle yapar.
 # Hesap: @mansetotesispor (22.12.2026'da açıldı). Saat değişince cronjob_sync'i yeniden çalıştır.
 on:
   workflow_dispatch:
@@ -24,6 +24,7 @@ on:
         default: false
         type: boolean
   schedule:
+    - cron: '3 10 * * *'  # 13:03 TSİ
     - cron: '3 15 * * *'  # 18:03 TSİ
     - cron: '3 18 * * *'  # 21:03 TSİ
 
@@ -50,6 +51,9 @@ jobs:
         run: |
           SLOT="$IN_SLOT"
           case "$CRON" in
+            '3 10 * * *')
+              echo "mode=tiktok" >> "$GITHUB_OUTPUT"
+              SLOT=1003 ;;
             '3 15 * * *')
               echo "mode=tiktok" >> "$GITHUB_OUTPUT"
               SLOT=1503 ;;

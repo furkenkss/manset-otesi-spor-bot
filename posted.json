@@ -80,19 +80,10 @@
     "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220",
     "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619",
     "https://www.ntvspor.net/futbol/galeri-boylesi-gorulmedi-erling-haaland-icin-310-milyon-euro-gozden-cikarildi-435233",
-    "https://www.ntvspor.net/futbol/galeri-trabzonsporda-flas-richarlison-gelismesi-plan-ertelendi-435237"
+    "https://www.ntvspor.net/futbol/galeri-trabzonsporda-flas-richarlison-gelismesi-plan-ertelendi-435237",
+    "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "TFF'den olağanüstü toplantı kararı",
-      "title_orig": "TFF'den olağanüstü toplantı kararı!",
-      "sum": "Türkiye Futbol Federasyonu (TFF) Yönetim Kurulu, 22 Aralık Salı günü saat 11.00'de olağanüstü gündemle toplanacak. Toplantının ardından saat 15.00'te Riva Hasan Doğan Millî Takımlar Kamp ve Eğitim Merkezi'nde basın toplantısı düzenlenecek. ",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/21/tffden-olaganustu-toplanti-karari",
-      "img": "https://iaaspr.tmgrup.com.tr/8b220b/1200/1200/159/0/542/383?u=https://iaspr.tmgrup.com.tr/2026/12/21/tffden-olaganustu-toplanti-karari-1797872853958.jpeg",
-      "d": "2026-12-21"
-    },
     {
       "category": "AVRUPA",
       "source": "CNN Türk Spor",
@@ -268,6 +259,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-boylesi-gorulmedi-erling-haaland-icin-310-milyon-euro-gozden-cikarildi-435233",
       "img": "https://images.ntvspor.net/images/erling-haaland-235-221207.jpg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "A Spor",
+      "title": "Beşiktaş Fuzul-Fenerbahçe Tarfin",
+      "sum": "EuroLeague'de heyecan sürüyor. Dev turnuvada 19. hafta karşılaşmasında Beşiktaş Fuzul ile Fenerbahçe Tarfin karşı karşıya geliyor. EuroLeague'deki Türk derbisini haberimizden canlı olarak takip edebilirsiniz. Skoru güncellemek için tıklayın",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta",
+      "img": "https://iaaspr.tmgrup.com.tr/06c240/1200/1200/149/0/783/634?u=https://iaspr.tmgrup.com.tr/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta-1797950935811.jpeg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -299,15 +299,15 @@
     "2026-12-22": {
       "reels": 8,
       "posts": 2,
-      "stories": 10,
+      "stories": 11,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-22T19:44:35.509585+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -331,15 +331,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797873288.8342743,
-      "kw": [
-        "kararı",
-        "olağanüstü",
-        "toplantı"
-      ],
-      "title": "TFF'den olağanüstü toplantı kararı!"
-    },
     {
       "ts": 1797874973.923038,
       "kw": [
@@ -589,6 +580,16 @@
         "milyon"
       ],
       "title": "Haaland için 310 milyon Euro"
+    },
+    {
+      "ts": 1797960928.6153286,
+      "kw": [
+        "beşiktaş",
+        "fenerbahçe",
+        "fuzul",
+        "tarfin"
+      ],
+      "title": "Beşiktaş Fuzul-Fenerbahçe Tarfin"
     }
   ],
   "posted_scores": [
@@ -646,7 +647,8 @@
     "breaking-09": 1797932816.0500948,
     "breaking-10": 1797935050.8911884,
     "1139": 1797939590.6421008,
-    "breaking-12": 1797942244.6003814
+    "breaking-12": 1797942244.6003814,
+    "1732": 1797960810.764601
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -818,6 +820,10 @@
       [
         1797958097.3,
         "feed"
+      ],
+      [
+        1797960928.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -828,8 +834,8 @@
     "last_limit_hit": 1797942265.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797955799.0,
-      "usage": 29,
+      "ts": 1797960468.4,
+      "usage": 28,
       "total": 100
     },
     "last_tagset": "27a3a0e04b",
@@ -1251,6 +1257,12 @@
       "t": "Haaland için 310 milyon Euro",
       "s": "Reuters Mali usulsüzlük sebebiyle ağır cezalarla karşı karşıya kalması beklenen Manchester City'de Erling Haaland'ın geleceği şekillenmeye başladı. İspanyol basınından Sport'un haberine göre; Barcelona Teknik Direktörü Hansi Flick, imkan ol",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Beşiktaş Fuzul-Fenerbahçe Tarfin",
+      "s": "EuroLeague'de heyecan sürüyor. Dev turnuvada 19. hafta karşılaşmasında Beşiktaş Fuzul ile Fenerbahçe Tarfin karşı karşıya geliyor. EuroLeague'deki Türk derbisini haberimizden canlı olarak takip edebilirsiniz. Skoru güncellemek için tıklayın",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1265,8 +1277,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 88,
-      "other": 22,
+      "publish": 91,
+      "other": 23,
       "limit": 2
     }
   },
@@ -1645,7 +1657,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 6
+        "onay": 7
       }
     }
   },
