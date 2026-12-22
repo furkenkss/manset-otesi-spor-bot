@@ -1,0 +1,31 @@
+name: YouTube Video Kontrolü
+
+# Yalnızca elle çalışır ve yalnız okur: videolar YouTube'da gerçekten herkese açık mı?
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Video kimlikleri (virgülle)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests google-api-python-client google-auth-oauthlib
+      - name: Görünürlüğü oku
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IDS: ${{ inputs.ids }}
+        run: python3 yt_uploader.py --check="$IDS"
