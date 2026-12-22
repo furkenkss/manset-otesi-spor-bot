@@ -785,7 +785,9 @@ def _render_hook_slide(
     img = _make_background(theme_name)
     draw = ImageDraw.Draw(img)
 
-    y = _draw_badge(draw, badge, 150, theme)
+    # Az maddeli videoda içerik üste yığılmasın, dikeyde ortalansın
+    n_cards = len(all_bullets or visible_bullets) or 1
+    y = _draw_badge(draw, badge, 150 + max(0, 3 - n_cards) * 120, theme)
 
     # Real club logos (VS layout for derby, person + crest for record)
     if clubs:
@@ -1076,7 +1078,7 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         if kind == "news":
             posted, tried = _load_posted(), list(history)
             item = None
-            for _ in range(3):  # senaryosu doğrulamadan geçmeyen haberi atla, sıradakini dene
+            for _ in range(4):  # senaryosu doğrulamadan geçmeyen haberi atla, sıradakini dene
                 news = shorts_content.pick_news(posted, tried, now_tr)
                 if not news:
                     break

@@ -245,6 +245,25 @@ def _fix_case(text: str, source: str) -> str:
     return re.sub(r"(^|[.!?]\s+)([a-zçğıöşü])", lambda m: m.group(1) + _tr_cap(m.group(2)), text)
 
 
+def _missing_title_names(news: dict, text: str) -> list:
+    """Haber başlığındaki özel adlardan videoda hiç geçmeyenler. Başlık "Osimhen sözleri" deyip video sözlerden
+    söz etmiyorsa bu tık tuzağıdır (havuz özetleri kısa kesildiği için oluyor)."""
+    def caps(t):
+        return [_slug(re.split(r"['’]", w)[0]) for w in re.findall(r"[A-ZÇĞİÖŞÜ][\w]+(?:['’]\w+)?", t)]
+    title, summary = news.get("title", ""), news.get("summary", "")
+    first = _slug(re.split(r"['’\s]", title.strip())[0])
+    in_summary = set(caps(" ".join(x.split(" ", 1)[1] for x in _sentences(summary) if " " in x)))
+    names = {n for n in caps(title) if len(n) >= 3 and (n != first or n in in_summary)}
+    if not title or sum(w[0].isupper() for w in title.split()) > 0.7 * len(title.split()):
+        names &= in_summary  # Her Sözcüğü Büyük başlıkta yalnız özette de geçen adlar güvenilir
+    have = {_slug(re.split(r"['’]", w)[0]) for w in re.findall(r"\w+(?:['’]\w+)?", text)}
+    return sorted(n for n in names if not _name_in_source(n, have))
+
+
+def _reject(reason: str) -> None:
+    print(f"Shorts senaryosu reddedildi: {reason}")
+
+
 def _validate_script(data, news: dict) -> dict | None:
     if not isinstance(data, dict):
         return None
@@ -254,26 +273,31 @@ def _validate_script(data, news: dict) -> dict | None:
     out = {k: _clean_text(data.get(k)) for k in ("badge", "hook", "cta", "title", "description")}
     for k in ("hook", "cta", "title", "description"):
         out[k] = _fix_case(out[k], source) if out[k] else ""
+    out["hook"] = re.sub(r"(?<!\.)\.$", "", out["hook"])
     bullets = data.get("bullets")
     if not isinstance(bullets, list):
         return None
     out["bullets"] = [_fix_case(_clean_text(b), source) for b in bullets if _clean_text(b)]
     out["badge"] = out["badge"] if out["badge"] in _BADGES else "GÜNDEM"
     if not _script_ok(out):
-        return None
+        return _reject("uzunluk/karakter sınırı " + str({k: len(v) if isinstance(v, str) else [len(b) for b in v] for k, v in out.items()}))
 
     texts = [out["hook"], out["cta"], out["title"], out["description"], *out["bullets"]]
     joined = " ".join(texts)
     if not _numbers(joined) <= _numbers(source) or not _scores(joined) <= _scores(source):
-        return None
+        return _reject("kaynakta olmayan sayı/skor")
     source_clubs = set(_clubs_in(source))
     if not set(_clubs_in(joined)) <= source_clubs:
-        return None
+        return _reject("kaynakta olmayan kulüp")
     flat_out, flat_src = _fold(joined).replace("-", " "), _fold(source).replace("-", " ")
     if any(n in flat_out and n not in flat_src and c not in source_clubs for n, c in _NICKNAMES.items()):
-        return None
-    if any(_unknown_names(t, words) for t in texts):
-        return None
+        return _reject("kaynakta olmayan kulüp lakabı")
+    unknown = [n for t in texts for n in _unknown_names(t, words)]
+    if unknown:
+        return _reject(f"kaynakta olmayan ad: {unknown[:5]}")
+    missing = _missing_title_names(news, " ".join([out["hook"], *out["bullets"]]))
+    if missing:
+        return _reject(f"başlıktaki ad videoda geçmiyor: {missing}")
 
     basket = bool(re.search(r"basket|euroleague|pivot", _fold(f"{source} {news.get('category', '')}")))
     clubs = []
@@ -309,7 +333,7 @@ def build_news_script(news: dict) -> dict | None:
             "Kurallar: YALNIZ kaynaktaki bilgiyi kullan; ek isim, sayı, tarih, skor, yorum ya da tahmin ekleme. "
             "Tık tuzağı, emoji, tamamı büyük harfli yazı yok. Normal Türkçe yazım kuralı: cümle başı ve özel adlar büyük harf.\n"
             "Tek olay anlat: hook ve title baştaki ana olayı kimin ne yaptığını söyleyerek versin (özneli, yüklemli tam cümle), "
-            "maddeler aynı olayın ayrıntılarını sırayla versin, hook'u tekrarlamasın.\n"
+            "maddeler aynı olayın ayrıntılarını sırayla versin, hook'u tekrarlamasın. Kaynak başlığında adı geçen kişi ve kulüpler hook ya da maddelerde de geçsin.\n"
             f"Sınırlar: hook en fazla {MAX_HOOK}, 2-3 madde (her biri en fazla {MAX_BULLET}), haberin türüne uygun "
             f"kısa soru cta en fazla {MAX_CTA}, title en fazla {MAX_TITLE} karakter, description 1-2 cümle, "
             "3-5 hashtag. clubs yalnız kaynakta adı geçenler: fenerbahce, galatasaray, besiktas, trabzonspor, "
@@ -331,7 +355,6 @@ def build_news_script(news: dict) -> dict | None:
                 script = _validate_script(json.loads(text), news)
                 if script:
                     return script
-                print("Shorts senaryosu doğrulamadan geçmedi.")
             except Exception as exc:
                 print(f"Shorts senaryosu okunamadı: {str(exc)[:80]}")
     except Exception as exc:
@@ -528,6 +551,8 @@ def next_big_match(now_tr: datetime, history: set, get=requests.get) -> dict | N
             extra = _match_extra(ev, get)
             if extra:
                 bullets.append(extra)
+            elif channel:
+                bullets.append(f"Organizasyon: {league}")
             hook = f"{home} - {away}"
             title = f"{home} - {away} | {start:%d.%m} {clock} | {league}"
             if len(title) > MAX_TITLE:
