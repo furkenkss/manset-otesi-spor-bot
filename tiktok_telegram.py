@@ -39,6 +39,7 @@ MAX_TRIES = 3
 MAX_TAGS = 5  # TikTok gönderi başına en çok 5 etiket kabul ediyor
 # Logo bilmecesi başkasına ait armayı videonun konusu yapar; TikTok bunu özgün saymıyor (Bütünlük ve Özgünlük)
 KINDS = tuple(k for k in shorts_oyun.GAMES if k != "logoquiz")
+NO_VOICE_NOTE = "\nBu videoda yorum sesi yok: Gemini ses kotası dolmuştu."
 VIDEO_NOTE = ("🎵 Yeni TikTok videon hazır. Açıklaması bir sonraki mesajda.\n"
               "Yüklerken TikTok'un kendi seslerinden birini ekleyip sesini kısık tutarsan dağıtıma yardım eder.")
 
@@ -175,10 +176,13 @@ def main(argv=None) -> int:
             (out / "tiktok_denetim.json").write_text(json.dumps({**result, "reddedilen": rejected}, ensure_ascii=False, indent=1),
                                                      encoding="utf-8")
             print(caption)
-            if args.ornek and not send(video, caption, "🧪 Deneme örneği (TikTok'a yükleme). " + item["title"]):
+            voiced = tiktok_ozgun.AI_VOICE_NOTE in caption
+            note = "🧪 Deneme örneği (TikTok'a yükleme). " + item["title"] + ("" if voiced else NO_VOICE_NOTE)
+            if args.ornek and not send(video, caption, note):
                 return 1
             return 0
-        if not send(video, caption):
+        voiced = tiktok_ozgun.AI_VOICE_NOTE in caption
+        if not send(video, caption, VIDEO_NOTE + ("" if voiced else NO_VOICE_NOTE)):
             return 1
     shorts_content.mark_used(item["key"], key, path=HISTORY_PATH)
     return 0

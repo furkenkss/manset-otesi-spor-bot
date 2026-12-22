@@ -77,7 +77,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q pillow requests numpy edge-tts
+          pip install -q pillow requests numpy
 
       - name: Deneme
         if: inputs.dry_run

@@ -4,21 +4,33 @@ Neden: TikTok, yeni ve yaratıcı bir katkı içermeyen, başkasına ait logo/fi
 almıyor (Topluluk Kuralları > Bütünlük ve Özgünlük). 21.12.2026'daki TikTok videosu bir günde 0 izlenmede kaldı.
 TikTok videoları bu yüzden logosuz üretilir (`shorts_oyun.logos_off`) ve her videoya o videonun verisinden yazılmış
 yorum okunur. Metinler kodda kalıptır; yalnız item'daki veriyi (kulüp, futbolcu, skor, lider) kullanır, Gemini metin
-yazmaz, bu yüzden uydurma bilgi çıkmaz. Ses: shorts_generator'daki zincir (Gemini TTS, olmazsa edge-tts).
+yazmaz, bu yüzden uydurma bilgi çıkmaz. Ses yalnız Gemini TTS (shorts_generator'daki model, ses ve üslup); edge-tts
+kullanılmaz (furkan 22.12.2026: "tam yapay zekâ sesi"). Ücretsiz kotayı korumak için video başına tek istek atılır.
 Ses üretilemezse video seslendirmesiz kalır (gönderim düşmez), `add_voice` False döner.
 """
 from __future__ import annotations
 
+import base64
+import json
+import os
 import random
+import re
 import shutil
 import subprocess
 import tempfile
+import time
+import wave
 from pathlib import Path
+
+import requests
 
 import shorts_oyun as o
 
 BED_VOLUME = 0.35  # yorum varken oyunun sentez müziği/efektleri geride kalır
 AI_VOICE_NOTE = "(Seslendirme yapay zekâ ile üretilmiştir.)"
+PAUSE = "\n\n... "  # tek istekte cümle araları: okuyucu duraklar, sessizlikten bölünür
+SILENCE_DB, SILENCE_MIN = -38, .3
+MAX_WAIT = 65  # dakikalık kota dolduysa en çok bu kadar beklenir
 
 
 def _pick(rng: random.Random, options) -> str:
@@ -94,15 +106,127 @@ def _duration(path) -> float:
         return 0.0
 
 
-def _voices(texts: list, tmp: str) -> list | None:
-    """Cümlelerin ses dosyaları (hepsi tek sesle); üretilemezse None."""
+def _quota_note(body: str) -> tuple:
+    """429 yanıtından (kota adı ve değeri, önerilen bekleme sn). Kota dakikalık mı günlük mü loga yazılsın."""
     try:
-        import shorts_generator
-        paths = shorts_generator._voice_all(texts, tmp)
-    except Exception as exc:
-        print(f"TikTok seslendirmesi yapılamadı: {type(exc).__name__} {str(exc)[:120]}")
+        details = json.loads(body)["error"].get("details") or []
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return "", 0.0
+    names, wait = [], 0.0
+    for d in details:
+        for v in d.get("violations") or []:
+            names.append(f"{v.get('quotaId', '?')}={v.get('quotaValue', '?')}")
+        m = re.fullmatch(r"([\d.]+)s", str(d.get("retryDelay", "")))
+        if m:
+            wait = float(m.group(1))
+    return ", ".join(names), wait
+
+
+def _gemini_tts(text: str, out_wav, post=None, sleep=time.sleep) -> bool:
+    """Tek metni Gemini TTS ile okur. Dakikalık kota dolarsa önerilen süre kadar bekleyip bir kez daha dener;
+    günlük kota dolarsa sıradaki modele geçer. edge-tts'e düşmez (furkan 22.12.2026: o ses 'tam yapay zekâ sesi')."""
+    import shorts_generator as sg
+    post = post or requests.post
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return False
+    payload = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": sg.TTS_STYLE}}]}],
+               "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {
+                   "prebuiltVoiceConfig": {"voiceName": sg.GEMINI_TTS_VOICE}}}}}
+    for model in sg.GEMINI_TTS_MODELS:
+        for attempt in range(2):
+            try:
+                r = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                         json=payload, headers={"x-goog-api-key": key}, timeout=90)
+            except Exception as exc:
+                print(f"TikTok Gemini TTS [{model}] hata: {str(exc).replace(key, '***')[:100]}")
+                break
+            if r.status_code == 429:
+                quota, wait = _quota_note(r.text)
+                print(f"TikTok Gemini TTS [{model}] kota doldu ({quota or 'ayrıntı yok'}), önerilen bekleme {wait:.0f} sn")
+                if attempt == 0 and 0 < wait <= MAX_WAIT and "PerDay" not in quota:
+                    sleep(wait + 2)
+                    continue
+                break
+            if r.status_code != 200:
+                print(f"TikTok Gemini TTS [{model}] HTTP {r.status_code}")
+                break
+            try:
+                audio = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            except (ValueError, KeyError, IndexError, TypeError):
+                print(f"TikTok Gemini TTS [{model}] yanıtında ses yok")
+                break
+            if audio[:4] == b"RIFF":
+                Path(out_wav).write_bytes(audio)
+            else:  # başlıksız PCM
+                with wave.open(str(out_wav), "wb") as w:
+                    w.setnchannels(1)
+                    w.setsampwidth(2)
+                    w.setframerate(24000)
+                    w.writeframes(audio)
+            if _duration(out_wav) > .6:
+                print(f"TikTok seslendirmesi: Gemini TTS [{model}]")
+                return True
+            break
+    return False
+
+
+def _silences(wav) -> list:
+    """[(başlangıç, bitiş)] sessiz aralıklar."""
+    log = subprocess.run(["ffmpeg", "-v", "info", "-i", str(wav), "-af", f"silencedetect=noise={SILENCE_DB}dB:d={SILENCE_MIN}",
+                          "-f", "null", "-"], capture_output=True, text=True, timeout=60).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", log)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    return list(zip(starts, ends))
+
+
+def split_speech(wav, count: int, tmp) -> list | None:
+    """Tek istekte okunan anlatımı cümlelere böler: cümle aralarındaki en uzun `count-1` sessizlikten keser.
+    Uygun sessizlik yoksa ya da parça çok kısaysa None."""
+    if count == 1:
+        return [str(wav)]
+    total = _duration(wav)
+    gaps = [(a, b) for a, b in _silences(wav) if a > .3 and b < total - .1]
+    if len(gaps) < count - 1:
         return None
-    return paths if paths and all(paths) else None
+    chosen = sorted(sorted(gaps, key=lambda g: g[1] - g[0], reverse=True)[:count - 1])
+    # parça = bir önceki duraklamanın sonundan sonraki duraklamanın başına (sessizlik parçaya girmez)
+    bounds = [(0.0 if i == 0 else chosen[i - 1][1] - .05, total if i == count - 1 else chosen[i][0] + .05)
+              for i in range(count)]
+    if any(b - a < .5 for a, b in bounds):
+        return None
+    out = []
+    for i, (a, b) in enumerate(bounds):
+        path = Path(tmp) / f"parca_{i}.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", str(path)],
+                       check=True, timeout=60)
+        out.append(str(path))
+    return out
+
+
+def _voices(texts: list, tmp: str) -> list | None:
+    """Cümlelerin ses dosyaları, hepsi Gemini sesiyle; üretilemezse None (video yorumsuz gider).
+    Ücretsiz kotayı korumak için önce video başına TEK istek: cümleler aralarda duraklayarak okunur, sonra bölünür.
+    Bölünemezse cümle cümle okunur."""
+    import shorts_generator as sg
+    texts = [sg._phonetic_tr_sports(t) for t in texts]
+    whole = Path(tmp) / "tum.wav"
+    if _gemini_tts(PAUSE.join(texts), whole):
+        parts = split_speech(whole, len(texts), tmp)
+        if parts:
+            return parts
+        print("TikTok seslendirmesi: cümle araları bulunamadı, cümle cümle okunuyor")
+    else:  # kota ya da anahtar yok: cümle cümle denemek kotayı daha çok harcar
+        print("TikTok seslendirmesi yapılamadı: Gemini sesi yok, video yorumsuz gidecek")
+        return None
+    out = []
+    for i, t in enumerate(texts):
+        path = Path(tmp) / f"tek_{i}.wav"
+        if not _gemini_tts(t, path):
+            print("TikTok seslendirmesi yapılamadı: Gemini sesi yok, video yorumsuz gidecek")
+            return None
+        out.append(str(path))
+    return out
 
 
 def mix(video, lines: list, voices: list, out) -> str:
