@@ -7,16 +7,21 @@ Eskiden her görsel/Reels `main` dalına commit ediliyordu (günde onlarca ikili
 - Her yükleme benzersiz dosya adı alır (isim-<zaman>.uzantı) -> raw.githubusercontent önbelleği sorun olmaz.
 - Başka bir çalışma (ör. elle tetiklenen paralel tur) aynı anda yüklüyorsa onun dosyası da korunur:
   son `keep_seconds` içindeki dosyalar yeni ağaca taşınır, çakışmada --force-with-lease ile yeniden denenir.
+  Çakışma geçicidir (dalı o an başkası güncellemiştir): `conflict_attempts` kadar, rastgele beklemeyle denenir.
+  Diğer hatalarda (yetki, ağ) sınır `attempts`.
 - Eski dosyalar bir sonraki yüklemede dalın dışında kalır; dal tek commit olduğu için depo büyümez.
 Not: raw URL yalnızca PUBLIC repolarda çalışır.
 """
 import os
+import random
 import re
 import subprocess
 import time
 from pathlib import Path
 
 _TS_RE = re.compile(r"-(\d{10})\.[A-Za-z0-9]+$")
+# Başka bir çalışma dalı bizden önce güncellediğinde git'in verdiği yanıtlar
+_CONFLICT_MARKS = ("cannot lock ref", "stale info", "fetch first", "non-fast-forward")
 
 
 def _git(*args, input_text=None, env=None) -> str:
@@ -38,6 +43,7 @@ def publish_media(
     keep_seconds: int = 7200,
     remote: str = "origin",
     attempts: int = 4,
+    conflict_attempts: int = 15,
 ) -> str:
     """Dosyayı `branch` dalına yayınlar ve raw URL'sini döner."""
     path = Path(path)
@@ -57,7 +63,8 @@ def publish_media(
     )
     ref = f"refs/heads/{branch}"
     last_err = None
-    for attempt in range(1, attempts + 1):
+    other_errors = 0
+    for attempt in range(1, conflict_attempts + 1):
         try:
             tip = ""
             kept = []
@@ -87,7 +94,16 @@ def publish_media(
             )
             return f"https://raw.githubusercontent.com/{repo}/{branch}/{name}"
         except subprocess.CalledProcessError as exc:
-            last_err = (exc.stderr or exc.stdout or str(exc))[:300]
-            print(f"media dalina yukleme denemesi {attempt}/{attempts} basarisiz: {last_err}")
-            time.sleep(2 * attempt)
+            full_err = exc.stderr or exc.stdout or str(exc)
+            last_err = full_err[:300]
+            if any(mark in full_err for mark in _CONFLICT_MARKS):
+                print(f"media dalini ayni anda baska bir calisma guncelledi, yeniden deneniyor ({attempt}/{conflict_attempts})")
+            else:
+                other_errors += 1
+                print(f"media dalina yukleme denemesi {other_errors}/{attempts} basarisiz: {last_err}")
+                if other_errors >= attempts:
+                    break
+            if attempt < conflict_attempts:
+                # Rastgele pay: ayni anda baslayan calismalar ayni ritimde tekrar tekrar carpismasin
+                time.sleep(min(2 * attempt, 10) * random.uniform(0.4, 1.3))
     raise RuntimeError(f"media dalina yuklenemedi: {last_err}")
