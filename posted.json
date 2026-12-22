@@ -83,17 +83,10 @@
     "https://www.ntvspor.net/futbol/galeri-trabzonsporda-flas-richarlison-gelismesi-plan-ertelendi-435237",
     "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta",
     "https://www.ntvspor.net/futbol/galeri-nubelden-flas-super-lig-itirafi-baska-bir-seviyede-diyerek-3-isim-verdi-biri-ezeli-rakipten-435234",
-    "https://www.sozcu.com.tr/fenerbahce-de-korkutan-sakatlik-hastaneye-kaldirildi-p392807"
+    "https://www.sozcu.com.tr/fenerbahce-de-korkutan-sakatlik-hastaneye-kaldirildi-p392807",
+    "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti"
   ],
   "today_items": [
-    {
-      "category": "VOLEYBOL",
-      "source": "Anadolu Ajansı",
-      "title": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak",
-      "sum": "Brezilya'nın Sao Paulo kentinde düzenlenen FIVB Kadınlar Kulüpler Dünya Şampiyonası'nda sarı-siyahlı takımla şampiyonluk yaşayan Aylin, VakıfBank Spor Sarayı'nda AA muhabirinin sorularını yanıtladı. 2026 yılının kendisi için ayrı bir yere s",
-      "link": "https://www.aa.com.tr/tr/spor/vakifbankin-genc-pasor-caprazi-aylin-uysalcanin-hayali-genc-voleybolculara-ilham-olmak/4165654",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -270,6 +263,15 @@
       "link": "https://www.sozcu.com.tr/fenerbahce-de-korkutan-sakatlik-hastaneye-kaldirildi-p392807",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20261222-211934png-sFM8pfC4Yki5tLjqm6G64g.png",
       "d": "2026-12-22"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "A Spor",
+      "title": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
+      "sum": "Arjantin'de 2020 yılında hayatını kaybeden Diego Maradona'nın ölümüyle ilgili davada karar çıktı. Maradona'nın sağlık ekibinden altı kişinin, eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildiği belirtildi. Olası kastl",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti",
+      "img": "https://iaaspr.tmgrup.com.tr/e8e633/1200/1200/128/0/660/533?u=https://iaspr.tmgrup.com.tr/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti-1797968817388.jpeg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -300,16 +302,16 @@
     },
     "2026-12-22": {
       "reels": 11,
-      "posts": 4,
+      "posts": 5,
       "stories": 13,
       "breaking": 1,
       "originals": 2
     }
   },
-  "last_post_iso": "2026-12-22T23:00:18.236719+03:00",
+  "last_post_iso": "2026-12-22T23:23:07.453187+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -334,18 +336,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797884802.5431647,
-      "kw": [
-        "fazla",
-        "gibi",
-        "gözüküyor",
-        "puan",
-        "reis",
-        "thomas"
-      ],
-      "title": "Thomas Reis: 5 puan fazla gibi gözüküyor ama..."
-    },
     {
       "ts": 1797885988.8143237,
       "kw": [
@@ -552,6 +542,18 @@
         "sakatlık"
       ],
       "title": "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı"
+    },
+    {
+      "ts": 1797971218.222004,
+      "kw": [
+        "davada",
+        "diego",
+        "ilgili",
+        "maradona",
+        "çıktı",
+        "ölümüyle"
+      ],
+      "title": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı"
     }
   ],
   "posted_scores": [
@@ -613,7 +615,8 @@
     "breaking-12": 1797942244.6003814,
     "1732": 1797960810.764601,
     "breaking-18": 1797963828.9905953,
-    "1834": 1797964498.4311092
+    "1834": 1797964498.4311092,
+    "2022": 1797970987.4538724
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -813,6 +816,10 @@
       [
         1797970088.0,
         "feed"
+      ],
+      [
+        1797971218.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -827,7 +834,7 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "1686e60f31",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -837,10 +844,6 @@
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1797884802.5,
-        "5ee306b63d840dc9"
-      ],
       [
         1797885988.8,
         "721d10c3f3ef089d"
@@ -904,6 +907,10 @@
       [
         1797970088.0,
         "d7dc0e683f092aeb"
+      ],
+      [
+        1797971218.2,
+        "0b572ad3b7247be3"
       ]
     ],
     "cooldown_warmup": true,
@@ -938,12 +945,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası",
@@ -1262,6 +1263,12 @@
       "a": "Erzincanspor",
       "hs": 6,
       "as": 1
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
+      "s": "Arjantin'de 2020 yılında hayatını kaybeden Diego Maradona'nın ölümüyle ilgili davada karar çıktı. Maradona'nın sağlık ekibinden altı kişinin, eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildiği belirtildi. Olası kastl",
+      "c": "FUTBOL"
     }
   ],
   "meta_api_calls": {
@@ -1276,7 +1283,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 128,
+      "publish": 133,
       "other": 28,
       "limit": 3
     }
@@ -1658,7 +1665,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 14,
+        "onay": 15,
         "engel": 1
       }
     }
@@ -1691,6 +1698,10 @@
       [
         1797970123.7,
         "1448038780431892"
+      ],
+      [
+        1797971254.6,
+        "2643416162807840"
       ]
     ]
   },
