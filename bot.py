@@ -1,5 +1,6 @@
 import html
 import atexit
+import copy
 import json
 import math
 import os
@@ -70,6 +71,7 @@ from media_host import publish_media
 from category_desks import desk_review
 import spor_metin
 import account_guard
+import post_reels
 import caption_label
 import shorts_telegram
 import facebook_reels
@@ -3716,7 +3718,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
     # 0C. SABAH GÜNLÜK MAÇ FİKSTÜRÜ (9-13 TSİ — TÜM LİGLER + KUPALAR)
     # Kullanıcı isteği (21.12.2026): fikstür yalnız Süper Lig'le dolmasın; diğer ligler ve liglerin kupa maçları da
     # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her ülke için ayrı slayt (içinde saat sırası). Toplam ≤8 maç
-    # varsa (hepsi tek kartta) ya da akış duraklatıldıysa eski animasyonlu Reels (o da olmazsa kart Post'u).
+    # varsa (hepsi tek kartta) eski animasyonlu Reels (o da olmazsa kart Reels'i). Akış duraklatıldıysa slaytlar video olur.
     if mode == "post" and 9 <= h <= 13 and "daily_fixture_noon" not in done_specials:
         groups = collect_fixture_groups(day, now_tr)  # lig etiketi -> [(büyük_kulüp, saat, satır)]
         # Süper Lig kendi animasyonlu Reels'inde (try_superlig_fixture_reel); carousel diğer ligler ve kupalar
@@ -3733,11 +3735,11 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             rows = add_exact_channels([m[2] for m in selected_m], now_tr)
             league_pages = [(t, sub, add_exact_channels(r, now_tr)) for t, sub, r in league_pages]
             n_total = sum(len(v) for v in groups.values())
-            use_carousel = bool(league_pages) and not _feed_paused()
+            use_carousel = bool(league_pages)  # akış duraklatılmışsa slayt videosu olur
             caption_rows = country_caption(rows)
             if use_carousel:
                 per_country = {c: sum(len(v) for lbl, v in groups.items() if league_country(lbl) == c) for c in COUNTRY_ORDER}
-                caption_rows = "ÖNE ÇIKANLAR\n\n" + caption_rows + "\n\nKaydır, tüm maçlar slaytlarda: " + ", ".join(
+                caption_rows = "ÖNE ÇIKANLAR\n\n" + caption_rows + "\n\n" + post_reels.kaydir("Kaydır, tüm maçlar slaytlarda: ", "Tüm maçlar videoda: ") + ", ".join(
                     f"{c} ({n})" for c, n in per_country.items() if n)
             caption = (
                 f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
@@ -3757,7 +3759,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption = qa_data["caption"]
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?",
-                (f"Öne çıkanlar • {n_total} maç, kaydır" if use_carousel else "Tüm başlama saatleri TSİ"),
+                (f"Öne çıkanlar • {n_total} maç" + post_reels.kaydir(", kaydır", "") if use_carousel else "Tüm başlama saatleri TSİ"),
                 rows, "", date_str, POST_IMAGE, is_story=False, by_country=True
             )
             _p_ok = None
@@ -4057,7 +4059,7 @@ def _cup_score_events(now_tr: datetime) -> dict:
 
 def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
     """GECENİN SONUÇLARI: günün bütün liglerdeki maçları carousel (post/son dakika turu) + tek Story. Gece bütün maçlar
-    bitince, yetişmezse ertesi sabah. Akış duraklatılmışsa yalnız Story çıkar, carousel duraklama bitince denenir.
+    bitince, yetişmezse ertesi sabah. Akış duraklatılmışsa carousel slayt videosu (Reels) olarak çıkar.
     Kilitler maç gününün special_days kaydındadır: daily_scores (gönderi), daily_scores_story."""
     target = gecenin_sonuclari.target_day(now_tr)
     if not target:
@@ -4066,7 +4068,7 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
     done = data.setdefault("special_days", {}).setdefault(day_key, [])
     count_key = now_tr.strftime("%Y-%m-%d")
     counts = data.setdefault("daily_counts", {}).setdefault(count_key, {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
-    want_post = mode in ("post", "breaking") and "daily_scores" not in done and not _feed_paused()
+    want_post = mode in ("post", "breaking") and "daily_scores" not in done
     want_story = "daily_scores_story" not in done and counts.get("stories", 0) < MAX_DAILY_STORIES \
         and (mode in ("story", "breaking") or want_post)
     if not (want_post or want_story):
@@ -4626,11 +4628,11 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                 post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
                                                   caption, data)
             if post_ok is None:
-                if _feed_paused():
-                    # Akış duraklatması: kart Post'u çıkmaz; sonuç 'paylaşıldı' sayılmaz, duraklama sonrası penceresinde denenir
-                    print(f"Akış duraklatıldı: maç sonucu kartı bekletiliyor ({headline}).")
-                    continue
                 post_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+                if not post_ok and _feed_paused():
+                    # Akış duraklatılmış ve kart yayınlanamadı: 'paylaşıldı' sayılmaz, sonra yeniden denenir
+                    print(f"Akış duraklatıldı: maç sonucu bekletiliyor ({headline}).")
+                    continue
             if post_ok:
                 # Story adımı Instagram hatasıyla çıkış yapsa bile maç tekrar paylaşılmasın: hemen kaydet
                 data.setdefault("posted_scores", []).append(score_key)
@@ -6188,10 +6190,42 @@ def _final_gate(kind: str, caption: str = "", urls: list | None = None, default:
                             notify=send_ops_notification)
 
 
+def _kart_reels(kind: str, image_urls: list, caption: str, default: Path | None = None) -> bool | None:
+    """Tek görselli gönderiyi (akış duraklatılmışken carousel'ı da) Reels olarak yayınlar (post_reels.py).
+    None: video üretilemedi (çağıran eski yola döner ya da atlar); aksi halde yayın sonucu. Sayaçlar ve kilitler
+    çağıranda aynen işler (posts/originals artar, reels artmaz); hesap koruma bunu Reels yayını olarak görür."""
+    images = [_HOSTED_LOCAL_PATHS.get(u) or default for u in image_urls]
+    if not GITHUB_REPOSITORY or not images or not all(p and Path(p).exists() for p in images):
+        return None
+    data = account_guard._bound["data"]
+    data = {} if data is None else data
+    try:
+        music = post_reels.render(images, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav)
+        video_url = push_reel_to_github()
+        if not video_url:
+            raise RuntimeError("video barındırılamadı")
+    except Exception as exc:
+        print(f"::warning::Kart Reels'e çevrilemedi: {str(exc)[:200]}")
+        return None
+    if music:
+        caption = video_reels.append_credit(caption, video_reels.credit_line([music]))
+    global _reel_has_publisher_video
+    _reel_has_publisher_video = False
+    ok = publish_reel(video_url, caption, kart=(kind, image_urls, default))
+    if ok and music:
+        video_reels.record_licenses(data, [music], "kart Reels")
+    return bool(ok)
+
+
+def _skip_feed_turn() -> None:
+    """Akış duraklatılmış ve Reels de üretilemedi: bu tur atlanır. Başka yayın yapılmaz ve özel paylaşımın
+    'yapıldı' işaretleri geri alınır (son_denetim.run_special), duraklama sonrası yeniden denenir."""
+    global _PUBLISH_HALTED
+    _PUBLISH_HALTED = True
+    son_denetim.skip_turn()
+
+
 def publish_feed_post(image_url: str, caption: str):
-    if _feed_paused():
-        print("Akış gönderileri duraklatıldı (2207051 sonrası); Post başlatılmıyor.")
-        return False
     # --- 7 AJANLI YÖNETİM KURULU (YAYIN ÖNCESİ: DENİZ, KEREM, ECE, KAAN) ---
     try:
         _title_hint = (caption or "").splitlines()[0][:120]
@@ -6214,6 +6248,13 @@ def publish_feed_post(image_url: str, caption: str):
         print(f"Yönetim Kurulu (Post) yedek geçiş: {_be}")
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Post).")
+        return False
+    _reels = _kart_reels("post", [image_url], caption, POST_IMAGE)  # her tek Post Reels olarak çıkar
+    if _reels is not None:
+        return _reels
+    if _feed_paused():
+        print("Akış gönderileri duraklatıldı (2207051 sonrası) ve Reels üretilemedi; Post atlanıyor.")
+        _skip_feed_turn()
         return False
     caption = _guard_caption(caption, "Post")
     if caption is not None:
@@ -6260,9 +6301,6 @@ def publish_feed_post(image_url: str, caption: str):
 
 def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None):
     """Birden fazla görseli Instagram Carousel (çoklu fotoğraf) gönderisi olarak yayınlar."""
-    if _feed_paused():
-        print("Akış gönderileri duraklatıldı (2207051 sonrası); carousel başlatılmıyor.")
-        return ""
     # Yönetim Kurulu carousel'ı da denetler (ilk slayt + açıklama); reddederse yayın yapılmaz
     try:
         _cboard = run_management_board_review(
@@ -6285,6 +6323,13 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
         return ""
+    if _feed_paused():
+        # Akış duraklatılmış: carousel atlanmaz, slaytlar sırayla gösterilen Reels olarak çıkar
+        _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
+        if _reels is None:
+            print("Akış duraklatıldı ve slayt videosu üretilemedi; carousel atlanıyor.")
+            _skip_feed_turn()
+        return "reels" if _reels else ""
     caption = _guard_caption(sanitize_and_validate_caption(caption), "Carousel")
     if caption is not None:
         caption = _final_gate("carousel", caption, image_urls[:10], review_image)
@@ -6411,13 +6456,14 @@ _reel_has_publisher_video = False  # OUTPUT_REEL haber sitesinin videosundan mı
 _last_reel_caption = ""  # son yayınlanan Reels'in Instagram'a giden (denetimden geçmiş) açıklaması
 
 
-def publish_reel(video_url: str, caption: str):
+def publish_reel(video_url: str, caption: str, kart: tuple | None = None):
+    """kart=(tür, görsel adresleri, yedek dosya): video bir karttan üretildiyse son denetim kartın kendisini okur."""
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
         return False
     caption = _guard_caption(caption, "Reels")
     if caption is not None:
-        caption = _final_gate("reel", caption)
+        caption = _final_gate(kart[0], caption, kart[1], kart[2]) if kart else _final_gate("reel", caption)
     if caption is None or not _pre_publish_gate("Reels"):
         return False
     _note_publish_attempt(caption)
@@ -6549,8 +6595,6 @@ def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
         # Tempo ve gece kuralları elle çalıştırmaya uygulanmaz, ama Meta engeli sonrası soğuma uygulanır:
         # engel sürerken yapılan her yeni deneme engeli uzatıyor (20.12.2026'da 3 saatlik soğuma 12 saate çıktı).
         cool = "" if DRY_RUN else (account_guard.cooldown_message() or account_guard.warmup_gate_message())
-        if not cool and not DRY_RUN and mode in account_guard.FEED_PAUSE_MODES:
-            cool = account_guard.feed_pause_message()  # akış duraklatması: Story/Reels kipleri etkilenmez
         if cool:
             print(f"::warning::Hesap koruma (elle çalıştırma): tur atlanıyor. {cool}")
             write_step_summary("HESAP KORUMA - ATLANDI", cool)
@@ -6632,12 +6676,17 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
 
     son_denetim.begin()
     _day_marks = {k: list(v) for k, v in (data.get("special_days") or {}).items()}
+    _marks = copy.deepcopy({k: data[k] for k in ("special_days", "original_content", "weekly_quiz") if k in data})
     ok, msg = _run_original()
     if not ok and son_denetim.turn_lost():
         print("Son denetim özgün carousel'i engelledi; sıradaki kartla yeniden deneniyor.")
         data["special_days"] = _day_marks  # slot kilidi geri alınır, engellenen kart 'kullanıldı' kalır
         son_denetim.begin()
         ok, msg = _run_original()
+    if not ok and son_denetim.turn_skipped():
+        for k in ("special_days", "original_content", "weekly_quiz"):
+            data.pop(k, None)
+        data.update(_marks)
     print(("Özgün carousel yayınlandı: " if ok else "Özgün carousel yayınlanmadı: ") + msg)
     write_step_summary("CAROUSEL - ÖZGÜN BİLGİ" if ok else "ÖZGÜN İÇERİK ATLANDI", msg)
     if not ok and ("kurul" in msg or "çizilemedi" in msg or "yükleme" in msg):
@@ -7739,17 +7788,12 @@ def main():
     if mode in ("post", "story"):
         if son_denetim.run_special(try_special_post_or_story, mode, now_tr, data, date_str):
             return
-    _feed_skip = _feed_paused()
-    if _feed_skip and mode in ("breaking", "post", "story"):
-        # Akış duraklatması: maç günü Post kartı bu turda denenmez ('yapıldı' işaretlenmez, pencerede yeniden denenir);
-        # maç sonucu Reels'i sürer, Post'a düşecekse atlanır (try_instant_big_club_score_card). Story/Reels etkilenmez.
-        print(f"Akış duraklatıldı: {account_guard.feed_pause_message()}; maç günü Post kartı atlandı.")
     if mode in ("breaking", "post", "story"):
         if son_denetim.run_special(try_instant_big_club_score_card, now_tr, data, date_str):
             return
         if mode in ("post", "breaking") and son_denetim.run_special(try_football_results, mode, now_tr, data):
             return
-        if not _feed_skip and son_denetim.run_special(try_big_club_matchday_card, now_tr, data, date_str):
+        if son_denetim.run_special(try_big_club_matchday_card, now_tr, data, date_str):
             return
     elif mode == "reel":
         # Gecenin son Reels turunda seri önce gelir (biten maçın skoru zaten ilk maddesi); skor kartı sonraki turda çıkar
@@ -7936,6 +7980,8 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         print(f"Kontrol editörü onayı [POST]: {ed_reason}")
         son_denetim.current_article = article
         post_ok = publish_feed_post(img_url, caption)
+        if not post_ok and son_denetim.turn_skipped():
+            return  # akış duraklatılmış ve Reels üretilemedi: haber işaretlenmez, sonra denenir
         data["urls"].append(article["link"])
         if not post_ok:
             print("Post yayınlanamadı (kurul reddi); link işaretlendi, sayaç artırılmadı.")

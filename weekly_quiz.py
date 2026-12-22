@@ -25,6 +25,8 @@ from typing import Callable
 
 from PIL import Image, ImageDraw
 
+import post_reels
+
 from contrast import readable_on_dark, text_on
 
 import original_content as oc
@@ -487,7 +489,7 @@ def render_quiz_cover(page_kind: str, n: int, accent: tuple, out: Path, total: i
     _draw_lines(d, (MARGIN, y), l2, f2, lh2, MUTED)
     py = H - 250
     pf = _font(30, True)
-    label = "KAYDIR VE ÇÖZ  →"
+    label = post_reels.kaydir("KAYDIR VE ÇÖZ  →", "İZLE VE ÇÖZ")
     pw = _text_w(d, label, pf) + 64
     d.rounded_rectangle([(W - MARGIN - pw, py), (W - MARGIN, py + 70)], radius=35, outline=(*accent, 255), width=3)
     d.text((W - MARGIN - pw // 2, py + 35), label, font=pf, fill=WHITE, anchor="mm")
@@ -522,7 +524,7 @@ def render_question(q: dict, idx: int, n: int, page_kind: str, accent: tuple, ou
         ty = y + (box_h - len(lo) * lho) // 2
         _draw_lines(d, (MARGIN + 110, ty), lo, fo, lho, WHITE)
         y += box_h + gap
-    _footer(d, W, H, page, accent, f"{idx + 2}/{total}  •  KAYDIR →")
+    _footer(d, W, H, page, accent, f"{idx + 2}/{total}" + post_reels.kaydir("  •  KAYDIR →", ""))
     im.convert("RGB").save(out, "JPEG", quality=94)
     return out
 
@@ -558,7 +560,7 @@ def render_answers(questions: list[dict], page_kind: str, accent: tuple, out: Pa
         y += max(h, 124) + gap if i < len(rows) - 1 else h
         if i < len(rows) - 1:
             d.line([(MARGIN + 120, y - gap // 2), (W - MARGIN, y - gap // 2)], fill=(255, 255, 255, 30), width=1)
-    _footer(d, W, H, page, accent, f"{total - 1}/{total}  •  KAYDIR →")
+    _footer(d, W, H, page, accent, f"{total - 1}/{total}" + post_reels.kaydir("  •  KAYDIR →", ""))
     im.convert("RGB").save(out, "JPEG", quality=94)
     return out
 
