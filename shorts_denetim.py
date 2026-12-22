@@ -18,6 +18,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageChops, ImageStat
 
+import shorts_oyun
 from cizim_denetcisi import _ask, _img_part
 
 FRAMES = 6
@@ -69,11 +70,11 @@ def _probe(video) -> dict:
     return json.loads(r.stdout or "{}")
 
 
-def grab_frames(video, folder, duration: float) -> list:
-    """İlk ve son kare dahil eşit aralıklı kareler."""
+def grab_frames(video, folder, duration: float, times=None) -> list:
+    """İlk ve son kare dahil eşit aralıklı (ya da verilen anlardaki) kareler."""
     out = []
     for i in range(FRAMES):
-        t = min(duration - .15, max(0.0, duration * i / (FRAMES - 1)))
+        t = min(duration - .15, max(0.0, times[i] if times else duration * i / (FRAMES - 1)))
         path = Path(folder) / f"k{i}.jpg"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", "-vf", "scale=540:-2",
                         "-q:v", "3", str(path)], capture_output=True, timeout=60)
@@ -145,7 +146,8 @@ def audit(video, meta: dict, item: dict, history=(), requests_mod=None) -> dict:
     with tempfile.TemporaryDirectory(prefix="denetim_") as tmp:
         try:
             probe = _probe(video)
-            frames = grab_frames(video, tmp, float((probe.get("format") or {}).get("duration") or 0))
+            dur = float((probe.get("format") or {}).get("duration") or 0)
+            frames = grab_frames(video, tmp, dur, shorts_oyun.audit_times(item, FRAMES, dur))
             issues += check_video(video, frames, probe)
             if not issues:
                 seen, vision = check_visual(frames, meta, item, requests_mod)

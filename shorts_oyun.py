@@ -693,11 +693,25 @@ def race_ranks(teams: dict, rounds: int) -> list:
             for n in range(rounds + 1)]
 
 
+def race_clock(rounds: int) -> tuple:
+    """(açılış süresi, maç başına süre)"""
+    return 1.3, max(.5, min(1.05, 17 / rounds))
+
+
+def audit_times(item: dict, count: int, duration: float) -> list | None:
+    """Denetçinin bakacağı anlar: puan yarışında sollamanın ortası değil, sıralamanın durulduğu anlar (diğer türlerde None)."""
+    if item.get("type") != "race":
+        return None
+    rounds = item["rounds"]
+    hook, step = race_clock(rounds)
+    return [hook + (round(rounds * i / (count - 1)) - .15) * step for i in range(count - 1)] + [duration]
+
+
 def race_scene(item: dict) -> tuple:
     teams, rounds = item["teams"], item["rounds"]
     ranks = race_ranks(teams, rounds)
     leaders = [""] + [min(r, key=r.get) for r in ranks[1:]]
-    hook, step = 1.3, max(.5, min(1.05, 17 / rounds))
+    hook, step = race_clock(rounds)
     done = hook + rounds * step
     logos = {name: badge(name, 62, team_id=t.get("id")) for name, t in teams.items()}
     top_pts = max(t["rows"][rounds][0] for t in teams.values())
@@ -727,7 +741,7 @@ def race_scene(item: dict) -> tuple:
             if r > show - .5:
                 continue
             fade, y = min(1, (show - .5 - r) * 2), y0 + r * row_h
-            width = 350 + 470 * pts / max(1, top_pts)
+            width = 500 + 440 * pts / max(1, top_pts)
             if t < hook:
                 width *= _back((t + .3 - r * .03) / .6)
             width = max(width, 60)
@@ -739,11 +753,10 @@ def race_scene(item: dict) -> tuple:
                 img.paste(logo, (94, int(y) + 7), logo)
             left = 168 if logo else 104
             if width > 260:
-                light = .3 * a[0] + .59 * a[1] + .11 * a[2] > 150
-                _text(d, left, y + 38, name, 42, DARK if light else WHITE, "ExtraBold", maxw=min(width + 44 - left, 330), anchor="lm")
-            # Sollama anında öndeki puan arkadakini örter, rakamlar üst üste binmez
-            d.rounded_rectangle([64 + width, y, 78 + width + 34 * len(str(int(pts + .5))), y + 76], 14, fill=(13, 19, 46))
-            _text(d, 78 + width, y + 38, str(int(pts + .5)), 50, YELLOW if round(r) == 0 else WHITE, anchor="lm")
+                ink = DARK if .3 * a[0] + .59 * a[1] + .11 * a[2] > 150 else WHITE
+                _text(d, left, y + 38, name, 42, ink, "ExtraBold", maxw=min(width - 40 - left, 330), anchor="lm")
+            if width > 400:  # puan çubuğun içinde: sollamada öndeki arkadakini temiz örter
+                _text(d, 42 + width, y + 38, str(int(pts + .5)), 50, ink, anchor="rm")
         if t > done + .5 and item.get("comment_cta", True):
             z = _back((t - done - .5) / .4)
             h = max(1, int(74 * z))
