@@ -120,10 +120,9 @@ check(run("breaking", at(22, 8, 56), data) == (False, []) and run("story", at(22
 data = {}
 paused["v"] = True
 check(run("story", at(22, 8, 4), data) == (True, ["story"]), "akış duraklatılmışken sabah Story çıkar")
-check(run("breaking", at(22, 8, 56), data) == (False, []), "duraklatma sürerken gönderi yok")
+ok, p = run("breaking", at(22, 8, 56), data)
+check(ok and p in (["post"], ["carousel"]), "duraklatmada da gönderi denenir (Reels olarak çıkar), Story tekrarlanmaz")
 paused["v"] = False
-ok, p = run("breaking", at(22, 10, 56), data)
-check(ok and p in (["post"], ["carousel"]), "duraklatma bitince gönderi, Story tekrarlanmaz")
 
 data = {}
 bot.publish_feed_post = lambda u, c: False

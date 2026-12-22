@@ -57,12 +57,12 @@ APP_BLOCK_STEPS_H = (1, 3, 6)
 
 # Akış (Post/Carousel) yayın kısıtı duraklatması: code 4 + 2207051 yalnızca akış yayınında (post_publish/carousel_publish)
 # gelir, gönderi doğrulanınca yayında çıkmış oluyor; Story/Reels hiç takılmıyor. Böyle durumda hesabın tamamı
-# soğumaya alınmaz, yalnızca Post/Carousel/özgün carousel duraklatılır; Story ve Reels sürer.
+# soğumaya alınmaz, yalnızca akış gönderisi duraklatılır; turlar atlanmaz, Post/Carousel'lar bu sürede Reels
+# olarak çıkar (post_reels.py). Story ve Reels sürer.
 FEED_PAUSE_H = 3                 # akış gönderisi duraklatması (saat)
 FEED_PAUSE_REPEAT_H = 6          # 24 saat içinde ikinci akış kısıtında duraklatma (saat)
 FEED_PAUSE_REPEAT_WINDOW_H = 24
 FEED_PAUSE_KEEP_DAYS = 14        # posted.json > account_guard > feed_pauses kayıt süresi
-FEED_PAUSE_MODES = ("post", "original")   # akış gönderisi yapan tur kipleri (Reels ve Story duraklatılmaz)
 FEED_PAUSE_STEPS = ("post_publish", "carousel_publish")  # doğrulanmış yayında hesabı değil yalnız akışı duraklatan adımlar
 
 # Hesap düzeyinde engel/şüphe anlamına gelen Meta hata işaretleri
@@ -359,11 +359,11 @@ def feed_pause_message(now: float | None = None) -> str:
     until = feed_pause_until(now)
     if not until:
         return ""
-    return f"Akış gönderileri (Post/Carousel) duraklatıldı; {_fmt_tr(until)} TSİ'ye kadar. Story ve Reels devam ediyor"
+    return f"Akış gönderileri (Post/Carousel) duraklatıldı; {_fmt_tr(until)} TSİ'ye kadar Reels olarak çıkar, Story devam ediyor"
 
 
 def feed_pause_notice(hours: float) -> str:
-    return f"Akış gönderileri {hours:g} saat duraklatıldı; Story/Reels devam ediyor"
+    return f"Akış gönderileri {hours:g} saat duraklatıldı; Story/Reels devam ediyor (Post/Carousel Reels olarak çıkar)"
 
 
 API_BLOCKED_COOLDOWN_H = 24
@@ -555,10 +555,6 @@ def check_turn(mode: str, now_tr: datetime | None = None, meta_quota: tuple[int,
     until = float(st.get("cooldown_until", 0) or 0)
     if until > now:
         return False, 0, f"Hesap soğumada ({st.get('cooldown_reason', 'Meta engeli')}); {_fmt_tr(until)} TSİ'ye kadar paylaşım yok"
-
-    # Akış duraklatması: Post/Carousel turları atlanır (Story/Reels etkilenmez)
-    if mode in FEED_PAUSE_MODES and feed_paused(now):
-        return False, 0, feed_pause_message(now)
 
     # Soğuma yeni bittiyse (ısınma): bitiş dakikasında yayın yok, ilk yayın en az WARMUP_FIRST_DELAY_MIN dk sonra
     warm_until = warmup_until(now)

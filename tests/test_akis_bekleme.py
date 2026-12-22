@@ -81,14 +81,15 @@ def test_verified_feed_pause():
     assert ok, why
     ok, _w, why = account_guard.check_turn("reel", now_tr)
     assert ok, why
-    for m in ("post", "original"):
+    for m in ("post", "original"):  # turlar artık atlanmaz: Post/Carousel Reels olarak çıkar
         ok, _w, why = account_guard.check_turn(m, now_tr)
-        assert not ok and "duraklat" in why, (m, why)
-    # yayın fonksiyonları duraklatmada hiç istek atmaz
+        assert ok, (m, why)
+    # Reels üretilemiyorsa (burada barındırma yok) yayın fonksiyonları duraklatmada hiç istek atmaz
+    bot.GITHUB_REPOSITORY = ""
     bot._PUBLISH_HALTED = False
     assert bot.publish_feed_post("http://x/i.jpg", CAP) is False
     assert bot.publish_carousel_post(["http://x/1.jpg"], CAP) == ""
-    print("feed pause) OK: 3 saat, soğuma yok, story/reel serbest, post/original atlanır")
+    print("feed pause) OK: 3 saat, soğuma yok, turlar sürer, akış gönderisi atılmaz")
 
 
 def test_second_within_24h_is_6h():
@@ -142,7 +143,7 @@ def test_manual_gate_and_prune():
     account_guard.record_feed_pause("carousel_publish")
     bot.SKIP_JITTER = True
     ok, _ = bot.account_guard_gate("post", datetime.now())
-    assert ok is False
+    assert ok is True
     ok, _ = bot.account_guard_gate("story", datetime.now())
     assert ok is True
     bot.SKIP_JITTER = False

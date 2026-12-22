@@ -44,6 +44,7 @@ _save = None
 _passes = 0
 _published = 0
 _block: dict = {}
+_skipped = False  # yayın teknik nedenle atlandı (akış duraklatılmış, Reels üretilemedi)
 current_article: dict | None = None  # yayına giden haber (düzeltip yeniden denemek için)
 
 
@@ -56,7 +57,8 @@ def bind(data: dict, save_fn=None) -> None:
 
 def begin() -> None:
     """Bir yayın denemesi başlıyor: önceki engel/yayın bilgisini sıfırlar."""
-    global _published, _block, _passes, current_article
+    global _published, _block, _passes, current_article, _skipped
+    _skipped = False
     _published, _block, _passes, current_article = 0, {}, 0, None
 
 
@@ -67,6 +69,16 @@ def blocked() -> dict:
 def turn_lost() -> bool:
     """Bu denemede denetim bir şeyi engelledi ve hiçbir şey yayınlanmadı mı?"""
     return bool(_block) and not _published
+
+
+def skip_turn() -> None:
+    """Paylaşım teknik nedenle atlandı: hiçbir şey yayınlanmadıysa 'yapıldı' işaretleri geri alınmalı."""
+    global _skipped
+    _skipped = True
+
+
+def turn_skipped() -> bool:
+    return _skipped and not _published
 
 
 def consume_pass() -> bool:
@@ -113,6 +125,14 @@ def retry_later(key: str, times: int = 1) -> bool:
 _KEEP = {STATE_KEY, "account_guard", "meta_api_calls", "urls", "ai_illustrations", "cizim_denetcisi", "media_licenses", "video_clips_used"}
 
 
+def _restore(snap: dict) -> None:
+    for k in [k for k in _data if k not in _KEEP and k not in snap]:
+        _data.pop(k)
+    _data.update(snap)
+    if _save:
+        _save(_data)  # fonksiyonun diske yazdığı 'yapıldı' işareti de geri alınsın
+
+
 def run_special(fn, *args, **kwargs):
     """Özel paylaşımı (fikstür, skor, döviz, deprem ...) çalıştırır. Denetim engeller ve hiçbir şey yayınlanmazsa 'yapıldı'
     işaretleri geri alınır (kart sonraki turda taze veriyle yeniden üretilip denenir, günde en çok 1 kez) ve False döner:
@@ -120,14 +140,13 @@ def run_special(fn, *args, **kwargs):
     begin()
     snap = {k: copy.deepcopy(v) for k, v in _data.items() if k not in _KEEP}
     result = fn(*args, **kwargs)
+    if turn_skipped():
+        _restore(snap)
+        return result
     if not turn_lost():
         return result
     if retry_later(getattr(fn, "__name__", "ozel") + "|" + _block.get("baslik", "")):
-        for k in [k for k in _data if k not in _KEEP and k not in snap]:
-            _data.pop(k)
-        _data.update(snap)
-        if _save:
-            _save(_data)  # fonksiyonun diske yazdığı 'yapıldı' işareti de geri alınsın
+        _restore(snap)
         print("Son denetim: özel paylaşım engellendi; sonraki turda yeniden üretilip denenecek, bu tur haberle sürüyor.")
     else:
         print("Son denetim: özel paylaşım bugün ikinci kez engellendi, bırakıldı; bu tur haberle sürüyor.")
