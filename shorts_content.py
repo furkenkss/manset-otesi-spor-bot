@@ -184,6 +184,20 @@ def pick_news(posted: dict, history: set, now_tr: datetime) -> dict | None:
     return None
 
 
+# Shorts'ta düz haber az izleniyor (furkan 22.12.2026): haber videosu yalnız kesinleşmiş büyük olayda çıkar
+_BIG_EVENT_RE = re.compile(r"\b(resmen|kap'a bildir\w*|istifa etti|gorevden al\w*|gorevine son ver\w*|kadrosuna katti|"
+                           r"sozlesme(?:yi|si)? (?:imzala|feshe)\w*|yollar\w* ayir\w*|sampiyon oldu\w*|kupayi kazan\w*|finale (?:yuksel|cik)\w*)")
+_RUMOR_RE = re.compile(r"iddia|teklif|gundem\w*|ihtimal|bekleniyor|yakin|olabilir|surpriz|gorusme|\?")
+
+
+def is_big_news(news: dict) -> bool:
+    """Başlıkta büyük kulüp ya da milli takım + başlık/özette kesinleşmiş olay; söylenti sayılmaz."""
+    title = _fold(news.get("title", ""))
+    if not (any(c in title for c in BIG_FOUR) or "milli takim" in title) or _RUMOR_RE.search(title):
+        return False
+    return bool(_BIG_EVENT_RE.search(f"{title} {_fold(news.get('summary', ''))}"))
+
+
 # ---------------------------------------------------------------- 2) haber senaryosu
 _BADGES = ("GÜNDEM", "TRANSFER", "REKOR", "DERBİ", "MAÇ GÜNÜ", "MAÇ SONUCU", "AÇIKLAMA", "RESMİ", "SAKATLIK")
 # Cümle ortasında büyük harfle yazılsa da özel ad sayılmayan sözcükler

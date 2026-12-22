@@ -9,6 +9,7 @@ on:
         type: choice
         default: "quiz"
         options:
+          - game
           - news
           - comparison
           - quiz
