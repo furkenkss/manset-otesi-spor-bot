@@ -34,6 +34,7 @@ HOURS = range(9, 24)
 MAX_TRIES = 3                 # maç başına deneme (yazı geç yayımlanabiliyor)
 MAX_GOALS_ASKED = 3           # maç başına Gemini isteği
 RENDER_TIMEOUT = 480
+FIRST_FRAME_TIMEOUT = 75      # tarayıcı bu sürede tek kare veremiyorsa çizim çalışmıyordur
 OUTRO = "Haftanın golleri, maç sonuçları ve transferler burada"
 
 # ad anahtarı: (ana renk, ikinci renk, desen, şort, çorap, koyu arayüz rengi, açık arayüz rengi)
@@ -280,15 +281,21 @@ def render_frames(work: Path, frames: list | None = None, workers: int = 3, time
                  "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-first-run", "--disable-background-timer-throttling",
                  "--disable-renderer-backgrounding", "--no-proxy-server", f"--user-data-dir={work / f'profil{w}'}", "--window-size=400,700",
                  f"http://127.0.0.1:{srv.server_address[1]}/index.html?isci={w}&toplam={workers}{q}"],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
-        limit = time.monotonic() + timeout
+                stdout=subprocess.DEVNULL, stderr=(work / f"chrome{w}.log").open("wb")))
+        start = tick = time.monotonic()
         while len(done) < workers and not errors:
             wake.wait(2)
             wake.clear()
-            if time.monotonic() > limit:
-                raise RuntimeError(f"çizim {timeout} sn içinde bitmedi ({len(list(out.iterdir()))} kare)")
-            if any(p.poll() is not None for p in procs) and len(done) < workers:
-                raise RuntimeError("tarayıcı beklenmedik biçimde kapandı")
+            now = time.monotonic()
+            have = len(list(out.iterdir()))
+            if now - tick > 30:
+                tick = now
+                print(f"[MAKET] çizim sürüyor: {have} kare, {now - start:.0f} sn", flush=True)
+            closed = any(p.poll() is not None for p in procs) and len(done) < workers and not errors
+            if closed or now - start > timeout or (not have and now - start > FIRST_FRAME_TIMEOUT):
+                tail = (work / "chrome0.log").read_text("utf8", "replace")[-600:]
+                why = "tarayıcı kapandı" if closed else f"çizim yetişmedi ({have} kare, {now - start:.0f} sn)"
+                raise RuntimeError(f"{why}; Chrome: {tail}")
     finally:
         for p in procs:
             p.terminate()
@@ -319,6 +326,7 @@ def render(data: dict, out_mp4: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="golmaket_", ignore_cleanup_errors=True) as tmp:
         work = Path(tmp)
         prepare(data, work)
+        print(f"[MAKET] sahne hazır, çizim başlıyor ({data['golcu']}, {data['minute']}, {os.cpu_count()} çekirdek)", flush=True)
         t0 = time.monotonic()
         frames = render_frames(work, workers=max(1, min(3, (os.cpu_count() or 2) - 1)))
         vg, vr, ve, dur = data["v"]
@@ -326,7 +334,7 @@ def render(data: dict, out_mp4: Path) -> None:
         have = len(list(frames.glob("*.jpg")))
         if have != n:
             raise RuntimeError(f"eksik kare: {have}/{n}")
-        print(f"[MAKET] {n} kare {time.monotonic() - t0:.0f} sn'de çizildi.")
+        print(f"[MAKET] {n} kare {time.monotonic() - t0:.0f} sn'de çizildi.", flush=True)
         wav = work / "ses.wav"
         gol_maket_ses.write(wav, dur, vg, vr, ve, (data["K"], data["K2"]), data["kicks"])
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(frames / "%05d.jpg"), "-i", str(wav),

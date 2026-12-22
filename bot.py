@@ -6585,8 +6585,10 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
                         print(f"[MAKET] {res['title']} ({why})")
                         res = res if ok else None
                 except Exception as exc:
-                    print(f"::warning::[MAKET] Video üretilemedi, normal akış sürüyor: {str(exc)[:200]}")
-                    res = None
+                    print(f"::warning::[MAKET] Video üretilemedi, normal akış sürüyor: {str(exc)[:900]}", flush=True)
+                    gol_maket.note_try(data, ev)
+                    save_posted(data)
+                    return False  # çizim dakikalar sürer: aynı turda ikinci maç denenmez (tur süresi 20 dk)
                 gol_maket.note_try(data, ev)
                 if not res:
                     save_posted(data)
@@ -6600,7 +6602,7 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
                 save_posted(data)
                 write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], lg_title)
                 shown += 1
-                if not demo or shown >= 2:
+                if not demo or shown >= 1:
                     return True
     return shown > 0
 
@@ -6904,7 +6906,7 @@ def main():
         elif not try_game_reel(now_tr, data, demo=True):
             print("::warning::Deneme: oyun Reels'i üretilemedi.")
         return
-    if FORCE_MODE == "gol_maket":  # yalnız deneme modu: son 8 günün maçlarından en çok 2 gol videosu
+    if FORCE_MODE == "gol_maket":  # yalnız deneme modu: son 8 günün maçlarından bir gol videosu
         if not DRY_RUN:
             print("::error::gol_maket modu yalnız deneme modunda (dry_run) çalışır.")
         elif not try_goal_model_reel(now_tr, data, demo=True):
