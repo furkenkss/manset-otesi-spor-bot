@@ -52,7 +52,7 @@ def fake_fetch(sport, lg, d):
 data = {}
 ev = mp.find_upcoming(now, data, bot.TURKISH_BIG_CLUBS, fetch=fake_fetch)
 check(ev and ev["id"] == "10", "1-4 saat içindeki büyük maç seçildi")
-check(ev["home_form"] == "G G B M G" and ev["away_form"] == "M B G G M", "form G/B/M çevrildi")
+check(ev["home_form"] == "G M B G G" and ev["away_form"] == "M G G B M", "form G/B/M çevrildi (en yeni sonda)")
 # pencere dışı
 check(mp.find_upcoming(now + timedelta(hours=2, minutes=30), {}, bot.TURKISH_BIG_CLUBS, fetch=fake_fetch) is None,
       "30 dk kala (pencere dışı) seçilmez")

@@ -55,12 +55,12 @@ def _is_big(name: str, league_code: str, big_clubs: tuple) -> bool:
 
 
 def _form(comp: dict) -> str:
-    """ESPN 'form' alanı ('WWDLW', eskiden yeniye) -> 'G G B M G' (son 5). Yoksa boş."""
+    """ESPN 'form' alanı ('WWDLW', YENİDEN ESKİYE; 22.12.2026'da maç listesiyle doğrulandı) -> eskiden yeniye 'G M B G G'. Yoksa boş."""
     raw = re.sub(r"[^WDLwdl]", "", str(comp.get("form") or "")).upper()
     if not raw:
         return ""
     tr = {"W": "G", "D": "B", "L": "M"}
-    return " ".join(tr[c] for c in raw[-5:])
+    return " ".join(tr[c] for c in raw[:5][::-1])
 
 
 def parse_events(payload: dict, league_code: str, label: str) -> list:
