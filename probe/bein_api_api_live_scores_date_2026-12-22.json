@@ -1,0 +1,1 @@
+{"error_api":{"http_status_code":404,"http_body":"{\r\n  \"message\": \"No HTTP resource was found that matches the request URI 'https://sportbillyapi.digiturk.com.tr/api/live/v2/scores?date=2026-12-22'.\"\r\n}","http_body_encoding":"application/json; charset=utf-8"}}

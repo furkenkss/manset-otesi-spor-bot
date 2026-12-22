@@ -1,0 +1,17 @@
+/_next/static/792/_buildManifest.js
+/_next/static/792/_ssgManifest.js
+/_next/static/chunks/1558-1e7fd956cb2736ac.js
+/_next/static/chunks/5317-0e7fc12f2131bf8b.js
+/_next/static/chunks/5565-afa6c03b62950c1c.js
+/_next/static/chunks/5874-7209b91ea72856f0.js
+/_next/static/chunks/7010-5b0c9b61a3f08f96.js
+/_next/static/chunks/8230-20ea72cfeed9f541.js
+/_next/static/chunks/9658-36f83d7314cdeb52.js
+/_next/static/chunks/framework-e3f1b6d0c3b2260a.js
+/_next/static/chunks/main-7866fee1d2821911.js
+/_next/static/chunks/pages/_app-b843354c85e6b1fa.js
+/_next/static/chunks/pages/mac-merkezi/%5B...rewriteId%5D-b4e29747b40a9151.js
+/_next/static/chunks/polyfills-42372ed130431b0a.js
+/_next/static/chunks/webpack-d00cd61591e3d4be.js
+https://securepubads.g.doubleclick.net/tag/js/gpt.js
+https://www.googleoptimize.com/optimize.js?id=OPT-T7DQVCK

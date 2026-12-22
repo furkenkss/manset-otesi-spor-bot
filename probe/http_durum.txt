@@ -1,0 +1,9 @@
+mackolik 200
+tff_mac 200
+tff_fikstur 200
+bein_mac 200
+bein_fikstur 200
+bein api/match/1521537 200
+bein api/match/1521537/events 200
+bein api/live/scores?date=2026-12-22 200
+bein api/live/scores?date=22.12.2026 200
