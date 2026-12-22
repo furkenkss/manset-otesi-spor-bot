@@ -81,18 +81,10 @@
     "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619",
     "https://www.ntvspor.net/futbol/galeri-boylesi-gorulmedi-erling-haaland-icin-310-milyon-euro-gozden-cikarildi-435233",
     "https://www.ntvspor.net/futbol/galeri-trabzonsporda-flas-richarlison-gelismesi-plan-ertelendi-435237",
-    "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta"
+    "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta",
+    "https://www.ntvspor.net/futbol/galeri-nubelden-flas-super-lig-itirafi-baska-bir-seviyede-diyerek-3-isim-verdi-biri-ezeli-rakipten-435234"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "CNN Türk Spor",
-      "title": "Trabzonspor'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da",
-      "title_orig": "TRABZONSPOR'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da!",
-      "sum": "KONFERANS LİGİ'NDE Trabzonspor'UN MUHTEMEL RAKİPLERİ KİMLER? UEFA Konferans Ligi'nde lig aşamasını 7. sırada tamamlayarak ilk 8 takım arasına giren Trabzonspor, doğrudan son 16 turuna yükselme avantajını elde etti. Bordo-mavililer, şubat ay",
-      "link": "https://www.cnnturk.com/spor/futbol/trabzonsporun-muhtemel-rakipleri-uefa-konferans-liginde-trabzonsporun-muhtemel-rakipleri-kimler-temsilcimiz-son-16da-3508845",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -268,6 +260,16 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta",
       "img": "https://iaaspr.tmgrup.com.tr/06c240/1200/1200/149/0/783/634?u=https://iaspr.tmgrup.com.tr/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta-1797950935811.jpeg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "NTV Spor",
+      "title": "Nübel'den flaş Süper Lig itirafı \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
+      "title_orig": "Nübel'den flaş Süper Lig itirafı! \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
+      "sum": "Resmi Beşiktaş'ın sezon başında kadrosuna kattığı Alman kaleci Alexander Nübel, RTL Sport'a çok özel açıklamalarda bulundu. Soru: “Mario Basler Süper Lig için ‘emekli ligi’ diyor, Didi Hamann ise Leroy Sane'nin kariyerini bitirdiğini söylüy",
+      "link": "https://www.ntvspor.net/futbol/galeri-nubelden-flas-super-lig-itirafi-baska-bir-seviyede-diyerek-3-isim-verdi-biri-ezeli-rakipten-435234",
+      "img": "https://images.ntvspor.net/images/94356-144981.jpg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -297,17 +299,17 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 8,
+      "reels": 9,
       "posts": 2,
       "stories": 11,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-22T19:44:35.509585+03:00",
+  "last_post_iso": "2026-12-22T20:40:27.216037+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "A Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "NTV Spor",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -331,22 +333,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797874973.923038,
-      "kw": [
-        "kimler",
-        "konferans",
-        "ligi",
-        "muhtemel",
-        "pleri",
-        "raki",
-        "rakipleri",
-        "temsilcimiz",
-        "trabzonspor",
-        "uefa"
-      ],
-      "title": "TRABZONSPOR'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da!"
-    },
     {
       "ts": 1797877839.1480844,
       "kw": [
@@ -590,6 +576,24 @@
         "tarfin"
       ],
       "title": "Beşiktaş Fuzul-Fenerbahçe Tarfin"
+    },
+    {
+      "ts": 1797961620.9326885,
+      "kw": [
+        "başka",
+        "biri",
+        "diyerek",
+        "ezeli",
+        "flaş",
+        "isim",
+        "itirafı",
+        "nübel",
+        "rakipten",
+        "seviyede",
+        "süper",
+        "verdi"
+      ],
+      "title": "Nübel'den flaş Süper Lig itirafı! \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten"
     }
   ],
   "posted_scores": [
@@ -630,7 +634,7 @@
     "1642": 1797957875.5132294,
     "0742": 1797925367.4369686,
     "1727": 1797874070.0719557,
-    "1739": 1797874789.1826982,
+    "1739": 1797961227.2166715,
     "0842": 1797928975.326414,
     "1827": 1797877680.8013022,
     "0912": 1797930812.1291845,
@@ -824,6 +828,10 @@
       [
         1797960928.6,
         "story"
+      ],
+      [
+        1797961620.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -838,24 +846,16 @@
       "usage": 28,
       "total": 100
     },
-    "last_tagset": "27a3a0e04b",
+    "last_tagset": "35b4151826",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797874148.3,
-        "c42948125ec4fa1d"
-      ],
-      [
-        1797874973.9,
-        "71f309524b384469"
-      ],
       [
         1797877011.8,
         "a001dc4750eeff64"
@@ -915,6 +915,10 @@
       [
         1797958097.3,
         "c08a5b373371a778"
+      ],
+      [
+        1797961620.9,
+        "c57b24f33498af0e"
       ]
     ],
     "cooldown_warmup": true,
@@ -944,12 +948,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Alperen Şengün'den, Memphis Grizzlies potasına 25 sayı!",
-      "s": "",
-      "c": "MİLLİ TAKIM"
-    },
     {
       "d": "2026-12-20",
       "t": "Beşiktaş ve Galatasaray'dan stoper yarışı! Transferde yer yerinden oynayacak",
@@ -1263,6 +1261,12 @@
       "t": "Beşiktaş Fuzul-Fenerbahçe Tarfin",
       "s": "EuroLeague'de heyecan sürüyor. Dev turnuvada 19. hafta karşılaşmasında Beşiktaş Fuzul ile Fenerbahçe Tarfin karşı karşıya geliyor. EuroLeague'deki Türk derbisini haberimizden canlı olarak takip edebilirsiniz. Skoru güncellemek için tıklayın",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Nübel'den flaş Süper Lig itirafı \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
+      "s": "Resmi Beşiktaş'ın sezon başında kadrosuna kattığı Alman kaleci Alexander Nübel, RTL Sport'a çok özel açıklamalarda bulundu. Soru: “Mario Basler Süper Lig için ‘emekli ligi’ diyor, Didi Hamann ise Leroy Sane'nin kariyerini bitirdiğini söylüy",
+      "c": "RESMİ TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1277,7 +1281,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 91,
+      "publish": 95,
       "other": 23,
       "limit": 2
     }
@@ -1541,7 +1545,7 @@
   },
   "ai_illustrations": {
     "2026-12-21": 16,
-    "2026-12-22": 14
+    "2026-12-22": 18
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1549,8 +1553,8 @@
       "red": 11
     },
     "2026-12-22": {
-      "onay": 0,
-      "red": 3
+      "onay": 1,
+      "red": 6
     }
   },
   "video_matches_done": [
@@ -1657,7 +1661,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 7
+        "onay": 8
       }
     }
   },
@@ -1673,6 +1677,10 @@
       [
         1797958129.9,
         "1919886406123151"
+      ],
+      [
+        1797961654.9,
+        "1325758383064143"
       ]
     ]
   },
