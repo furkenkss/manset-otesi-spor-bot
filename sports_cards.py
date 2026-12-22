@@ -307,17 +307,18 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
     d.text((W // 2, hy + 116), league, font=_font(34 if story else 30, True), fill=readable_on_dark(accent), anchor="mm")
 
-    # Skor bloğu
-    top = hy + 160
-    blk = 420 if story else 300
+    # Skor bloğu (gol ve istatistik verisi olmayan gönderide blok büyür ve ortalanır, kartın altı boş kalmaz)
+    bare = not story and not any(g.get("player") for g in goals or []) and not stats
+    top = 380 if bare else hy + 160
+    blk = 420 if story else (560 if bare else 300)
     d.rounded_rectangle([(64, top), (W - 64, top + blk)], radius=28, fill=CARD)
     try:
         hs, as_ = int(home_score), int(away_score)
     except (TypeError, ValueError):
         hs, as_ = 0, 0
-    sz = 210 if story else 150
+    sz = 210 if story or bare else 150
     sf = _font(sz, True)
-    cy = top + (blk // 2 - 20 if story else 150)
+    cy = top + (blk // 2 - 20 if story or bare else 150)
     d.text((W // 2 - 50, cy), str(hs), font=sf, fill=WHITE if hs >= as_ else MUTED, anchor="rm")
     d.text((W // 2, cy - 5), "-", font=_font(sz - 40, True), fill=DIM, anchor="mm")
     d.text((W // 2 + 50, cy), str(as_), font=sf, fill=WHITE if as_ >= hs else MUTED, anchor="lm")
@@ -462,82 +463,6 @@ def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int
             last = last[:-1]
         lines[-1] = last.rstrip() + " …"
     return lines
-
-
-def build_league_results_cards(league: str, matches: list[dict], date_str: str, out_prefix: str,
-                               accent: tuple = SUPERLIG_RED, src_note: str = "") -> list[Path]:
-    """Bir ligin biten maçları: skor satırı + altında gol atanlar ve dakikalar. Gerekirse birden çok slayta bölünür.
-    matches: [{home, away, home_score, away_score, goals: [{minute, player, side, tag}], note?}]
-    note (isteğe bağlı): skorun altında küçük satır, ör. penaltı sonucu "Penaltılar: 4-3".
-    Tüm içerik 1080x1350 güvenli alanda (üst başlık ile alt imza arası) kalır. Dönen: üretilen dosya yolları."""
-    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    f_sc = _font(22)
-    col_w = 440
-    blocks = []
-    for m in matches:
-        hl = _wrap_px(probe, _merge_scorers(m.get("goals"), "home"), f_sc, col_w, 3)
-        al = _wrap_px(probe, _merge_scorers(m.get("goals"), "away"), f_sc, col_w, 3)
-        n = max(len(hl), len(al))
-        h = 84 + (n * 29 + 12 if n else 0) + 12 + (30 if m.get("note") else 0)
-        blocks.append((m, hl, al, h))
-    y_start, y_end = 286 + 12, H - 130
-    cap = y_end - y_start
-    n_pages = 1
-    total = sum(b[3] for b in blocks)
-    while True:
-        # Slayt sayısını sığana kadar artır; sonra blokları slaytlara dengeli dağıt (6 + 3 yerine 5 + 4 gibi)
-        pages = [[]]
-        used = 0
-        target = min(cap, total / n_pages + 40)
-        ok = True
-        for b in blocks:
-            if pages[-1] and used + b[3] > target:
-                pages.append([])
-                used = 0
-            pages[-1].append(b)
-            used += b[3]
-        if len(pages) <= n_pages and all(sum(x[3] for x in p) <= cap for p in pages):
-            break
-        n_pages += 1
-        if n_pages > len(blocks):
-            break
-    paths: list[Path] = []
-    for pi, page_blocks in enumerate(pages):
-        page = f"{pi + 1}/{len(pages)}" if len(pages) > 1 else ""
-        img, d, y = _base(accent, "MAÇ SONUÇLARI", date_str, league, "Günün Tamamlanan Karşılaşmaları" + (f"  •  {page}" if page else ""))
-        y += 12
-        used_h = sum(b[3] for b in page_blocks)
-        pad = max(0, min(110, (cap - used_h) // max(1, len(page_blocks))))  # az maçta satırlar nefes alsın
-        for i, (m, hl, al, h) in enumerate(page_blocks):
-            h += pad
-            d.rounded_rectangle([(64, y), (W - 64, y + h - 12)], radius=18, fill=CARD if i % 2 == 0 else CARD_ALT)
-            try:
-                hs, as_ = int(m.get("home_score") or 0), int(m.get("away_score") or 0)
-            except (TypeError, ValueError):
-                hs = as_ = 0
-            cy = y + 40 + pad // 2
-            hn, hf = _fit(d, str(m.get("home", "")), 30, 360)
-            an, af = _fit(d, str(m.get("away", "")), 30, 360)
-            d.text((90, cy), hn, font=hf, fill=WHITE if hs >= as_ else MUTED, anchor="lm")
-            d.text((W - 90, cy), an, font=af, fill=WHITE if as_ >= hs else MUTED, anchor="rm")
-            sf = _font(46, True)
-            d.text((W // 2 - 26, cy), str(hs), font=sf, fill=WHITE if hs >= as_ else MUTED, anchor="rm")
-            d.text((W // 2, cy - 2), "-", font=_font(38, True), fill=DIM, anchor="mm")
-            d.text((W // 2 + 26, cy), str(as_), font=sf, fill=WHITE if as_ >= hs else MUTED, anchor="lm")
-            note_h = 0
-            if m.get("note"):
-                d.text((W // 2, cy + 32), str(m["note"]), font=f_sc, fill=MUTED, anchor="mt")
-                note_h = 30
-            for j, line in enumerate(hl):
-                d.text((90, y + 84 + note_h + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="la")
-            for j, line in enumerate(al):
-                d.text((W - 90, y + 84 + note_h + pad // 2 + j * 29), line, font=f_sc, fill=MUTED, anchor="ra")
-            y += h
-        _footer(d, accent, src_note)
-        p = Path(f"{out_prefix}_{pi}.jpg")
-        img.save(p, format="JPEG", quality=93)
-        paths.append(p)
-    return paths
 
 
 def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, subtitle: str,

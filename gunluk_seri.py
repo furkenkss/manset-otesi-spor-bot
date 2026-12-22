@@ -408,7 +408,7 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     big = " ".join(str(obj.get("vurgu") or "").split())
     # Büyük rakam başlığın rakamı olmalı: yan bilgi büyüyünce kart yanlış okunuyor (22.12.2026: transfer haberinde "5 gol")
     is_clock = re.fullmatch(r"\d{1,2}[.:]\d{2}", big) and "saat" in _low(head)
-    if not re.search(r"\d", big) or is_clock or len(big) > 14 or not _numbers(big) <= _numbers(head):
+    if not re.search(r"\d", big) or is_clock or re.fullmatch(r"\d{1,3}", big) or len(big) > 14 or not _numbers(big) <= _numbers(head):
         big = big_figure(head, kind)
     return {"head": head, "detail": detail, "big": big, "etki": impact}
 

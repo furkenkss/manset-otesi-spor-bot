@@ -72,6 +72,7 @@ import shorts_telegram
 import facebook_reels
 import sports_history
 import match_day_card
+import gecenin_sonuclari
 import match_preview
 import ai_illustration
 
@@ -3351,144 +3352,132 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("STORY - NBA", "NBA'de Gecenin Skorları", f"{len(finished)} maç")
             return True
 
-    # 5. GÜN SONU ÇOKLU LİG MAÇ SONUÇLARI POST / CAROUSEL + STORY EŞLEŞTİRME (23 TSİ)
-    if mode == "post" and h in (22, 23, 0, 1, 2, 3) and "daily_scores" not in done_specials:
-        league_slides = []
-
-        # Futbol ligleri: Süper Lig, Premier Lig, La Liga, Şampiyonlar/Avrupa/Konferans Ligi
-        for lg_slug, lg_name in [
-            ("tur.1", "TÜRKİYE SÜPER LİG"),
-            ("eng.1", "PREMIER LEAGUE"),
-            ("esp.1", "LA LIGA"),
-            ("uefa.champions", "ŞAMPİYONLAR LİGİ"),
-            ("uefa.europa", "AVRUPA LİGİ"),
-            ("uefa.europa.conf", "KONFERANS LİGİ"),
-        ]:
-            lg_rows = []
-            for ev in fetch_espn_scoreboard("soccer", lg_slug, today_espn):
-                if ev["state"] == "post" and ev["tr_date"] == today_key:
-                    line = f"{ev['home']} {ev['home_score']} - {ev['away_score']} {ev['away']}"
-                    is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    lg_rows.append((0 if is_big else 1, line[:44], {
-                        "home": ev["home"], "away": ev["away"],
-                        "home_score": ev["home_score"], "away_score": ev["away_score"],
-                        "goals": _espn_goals_for_card(ev),
-                    }))
-            lg_rows.sort(key=lambda x: x[0])
-            if lg_rows:
-                # Maçlar kartta gol atanlarla birlikte gösterilir; çok maç varsa kart birden çok slayta bölünür
-                league_slides.append((lg_name, [r[1] for r in lg_rows[:12]], "", [r[2] for r in lg_rows[:12]]))
-            if lg_slug == "tur.1":
-                # ESPN'de olmayan Ziraat Türkiye Kupası / TFF Süper Kupa skorları Maçkolik'ten (gol dakikası yok)
-                _mk_day = fetch_mackolik_fixtures(today_key) or []
-                for mk_label, mk_title in (("Türkiye Kupası", "ZİRAAT TÜRKİYE KUPASI"), ("TFF Süper Kupa", "TFF SÜPER KUPA")):
-                    mk_rows = []
-                    for ev in [e for e in _mk_day if e["label"] == mk_label]:
-                        if not mackolik_finished(ev, today_key):
-                            continue
-                        line = mackolik_score_line(ev)
-                        is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                        mk_rows.append((0 if is_big else 1, line[:44], {
-                            "home": ev["home"], "away": ev["away"],
-                            "home_score": ev["home_score"], "away_score": ev["away_score"], "goals": [],
-                            "note": mackolik_pen_note(ev),
-                        }))
-                    mk_rows.sort(key=lambda x: x[0])
-                    if mk_rows:
-                        league_slides.append((mk_title, [r[1] for r in mk_rows[:12]], "", [r[2] for r in mk_rows[:12]]))
-
-        # EuroLeague (yalnızca bugün tamamlanan maçlar; Efes & Fenerbahçe aynı gün oynadıysa aynı slaytta)
-        el_games = fetch_euroleague_games(day)
-        el_today = [g for g in el_games if g["played"] and g["tr_date"] == today_key]
-        if el_today:
-            el_today.sort(key=lambda g: 0 if any(k in f"{g['home']} {g['away']}".lower() for k in ("efes", "fenerbah")) else 1)
-            el_rows = [f"{g['home']} {g['home_score']} - {g['away_score']} {g['away']}"[:44] for g in el_today[:7]]
-            league_slides.append(("EUROLEAGUE", el_rows, "Skorlar: EuroLeague", None))
-
-        standings_path = None
-        sl_today = [ev for ev in fetch_espn_scoreboard("soccer", "tur.1", today_espn) if ev["tr_date"] == today_key]
-        if sl_today and all(ev["state"] == "post" for ev in sl_today):
-            standings_path = Path("carousel_standings.jpg")
-            if not build_superlig_standings_slide(data, date_str, f"{len(sl_today)} maç sonrası güncel tablo", standings_path):
-                standings_path = None
-
-        if league_slides:
-            import sports_cards
-            # Önce tüm slaytları üret (Instagram carousel en fazla 10 görsel; puan durumu slaytına yer ayrılır)
-            slide_files = []  # (dosya, lig_başlığı)
-            for idx_s, (lg_title, rows, src_note, match_data) in enumerate(league_slides):
-                if match_data:
-                    paths = sports_cards.build_league_results_cards(
-                        lg_title, match_data, date_str, f"carousel_slide_{idx_s}",
-                        accent=LEAGUE_ACCENT_COLORS.get("SÜPER LİG", (225, 29, 72)), src_note=src_note)
-                else:
-                    slide_path = Path(f"carousel_slide_{idx_s}_0.jpg")
-                    build_table_card_image(
-                        "MAÇ SONUÇLARI", lg_title, "Günün Tamamlanan Karşılaşmaları",
-                        rows, src_note, date_str, slide_path, is_story=False
-                    )
-                    paths = [slide_path]
-                for p in paths:
-                    slide_files.append((p, lg_title))
-            max_slides = 10 - (1 if standings_path else 0)
-            if len(slide_files) > max_slides:
-                print(f"Maç sonuçları slaytı fazla ({len(slide_files)}), {max_slides}'e indirildi.")
-                slide_files = slide_files[:max_slides]
-            if slide_files:
-                # Story ve inceleme için ilk slayt her zaman carousel_slide_0.jpg
-                import shutil
-                shutil.copyfile(slide_files[0][0], "carousel_slide_0.jpg")
-            slide_urls = []
-            caption_sections = []
-            seen_titles = set()
-            for p, lg_title in slide_files:
-                slide_urls.append(upload_to_imgbb(p))
-                if lg_title not in seen_titles:
-                    seen_titles.add(lg_title)
-                    rows = next(x[1] for x in league_slides if x[0] == lg_title)
-                    caption_sections.append(f"{lg_title}:\n" + "\n".join(rows))
-                if standings_path and lg_title == "TÜRKİYE SÜPER LİG" and (p, lg_title) == [x for x in slide_files if x[1] == lg_title][-1]:
-                    slide_urls.append(upload_to_imgbb(standings_path))
-                    caption_sections.append("Güncel puan durumu Süper Lig slaytlarının ardından.")
-
-            caption = sanitize_and_validate_caption(
-                f"[MAÇ SONUÇLARI] {day.strftime('%d.%m.%Y')} Günün Skorları\n\n"
-                + "\n\n".join(caption_sections)
-                + "\n\nGünün en dikkat çeken sonucu hangisiydi? Yorumlarda paylaşın.\n"
-                + random.choice(SHARE_CTAS)
-                + "\n@mansetotesispor\n#maçsonuçları #süperlig #premierleague #laliga #euroleague #spor"
-            )
-
-            if len(slide_urls) >= 2:
-                _arm_special(data, done_specials, "daily_scores")
-                scores_ok = publish_carousel_post(slide_urls, caption, review_image=Path("carousel_slide_0.jpg"))
-                summary_label = f"CAROUSEL ({len(slide_urls)} Lig)"
-            else:
-                _arm_special(data, done_specials, "daily_scores")
-                scores_ok = publish_feed_post(slide_urls[0], caption)
-                summary_label = "POST - MAÇ SONUÇLARI"
-            if scores_ok:
-                # Post yayınlandığı an işaretle: ardındaki Story Meta hatasıyla çıksa bile skorlar tekrar paylaşılmaz
-                done_specials.append("daily_scores")
-                data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
-                if standings_path and any(ls[0] == "TÜRKİYE SÜPER LİG" for ls in league_slides):
-                    done_specials.append("standings_daily")
-                save_posted(data)
-
-            # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
-            if data["daily_counts"][count_key].get("stories", 0) < MAX_DAILY_STORIES:
-                story_from_post(Path("carousel_slide_0.jpg"), STORY_IMAGE, post_live=bool(scores_ok),
-                                note="GÜNÜN MAÇ SONUÇLARI • YENİ POST" if scores_ok else "GÜNÜN MAÇ SONUÇLARI")
-                if publish_story(upload_to_imgbb(STORY_IMAGE)):
-                    data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
-
-            if "daily_scores" not in done_specials:
-                done_specials.append("daily_scores")
-            save_posted(data)
-            write_step_summary(summary_label, "Günün Maç Sonuçları", f"{len(league_slides)} lig")
-            return True
-
     return False
+
+
+def football_results_due(data: dict, now_tr: datetime) -> bool:
+    """Şu an "Gecenin Sonuçları" saati mi ve o günün gönderisi hâlâ çıkmadı mı (ağ çağrısı yok)."""
+    target = gecenin_sonuclari.target_day(now_tr)
+    return bool(target) and "daily_scores" not in (data.get("special_days") or {}).get(target[0], [])
+
+
+def _football_result_sections(day_key: str) -> tuple[list, int]:
+    """([(lig başlığı, [maç])] öncelik sırasıyla, bitmemiş maç sayısı)."""
+    groups, pending = gecenin_sonuclari.collect(day_key, fetch_mackolik_fixtures, fetch_espn_scoreboard,
+                                                _espn_goals_for_card, FIXTURE_COMPETITIONS, mackolik_pen_note)
+    day = datetime.strptime(day_key, "%Y-%m-%d").replace(hour=12, tzinfo=TR_TZ)
+    for g in fetch_euroleague_games(day):  # basketbol, ama günün sonuçlarında öteden beri yer alıyor
+        if g["tr_date"] != day_key:
+            continue
+        if not (g["played"] and g["home_score"].isdigit() and g["away_score"].isdigit()):
+            pending += 1
+            continue
+        groups.setdefault("EuroLeague", []).append(dict(g, goals=[], note="", time=g["tr_time"]))
+    return [(FIXTURE_TITLES.get(lbl, lbl.upper()), groups[lbl]) for lbl in groups_in_order(groups)], pending
+
+
+def _cup_score_events(now_tr: datetime) -> dict:
+    """ESPN'de olmayan Türkiye Kupası / TFF Süper Kupa maçları (Maçkolik), ESPN maçı biçiminde: {etiket: [maç]}.
+    Gol dakikası ve istatistik yok (maç sayfası GitHub sunucularına 403 veriyor); penaltı sonucu 'note' alanında."""
+    out: dict = {}
+    days = [now_tr] + ([now_tr - timedelta(days=1)] if now_tr.hour < 11 else [])
+    for d in days:
+        key = d.strftime("%Y-%m-%d")
+        for m in fetch_mackolik_fixtures(key) or []:
+            if m["label"] in MACKOLIK_ONLY_LABELS and mackolik_finished(m, key):
+                start = datetime.strptime(f"{key} {m['tr_time']}", "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
+                out.setdefault(m["label"], []).append(dict(m, start_ts=start.timestamp(), id="", home_id="", goals=[],
+                                                           note=mackolik_pen_note(m)))
+    return out
+
+
+def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
+    """GECENİN SONUÇLARI: günün bütün liglerdeki maçları carousel (post/son dakika turu) + tek Story. Gece bütün maçlar
+    bitince, yetişmezse ertesi sabah. Akış duraklatılmışsa yalnız Story çıkar, carousel duraklama bitince denenir.
+    Kilitler maç gününün special_days kaydındadır: daily_scores (gönderi), daily_scores_story."""
+    target = gecenin_sonuclari.target_day(now_tr)
+    if not target:
+        return False
+    day_key, at_night = target
+    done = data.setdefault("special_days", {}).setdefault(day_key, [])
+    count_key = now_tr.strftime("%Y-%m-%d")
+    counts = data.setdefault("daily_counts", {}).setdefault(count_key, {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
+    want_post = mode in ("post", "breaking") and "daily_scores" not in done and not _feed_paused()
+    want_story = "daily_scores_story" not in done and counts.get("stories", 0) < MAX_DAILY_STORIES \
+        and (mode in ("story", "breaking") or want_post)
+    if not (want_post or want_story):
+        return False
+    sections, pending = _football_result_sections(day_key)
+    if not sections:
+        print(f"Gecenin sonuçları: {day_key} için biten maç yok.")
+        return False
+    if at_night and pending:
+        print(f"Gecenin sonuçları: {pending} maç henüz bitmedi, sonraki tura bırakıldı.")
+        return False
+    label = gecenin_sonuclari.day_label(day_key)
+    n_matches = sum(len(ms) for _t, ms in sections)
+    post_ok = False
+    if want_post:
+        standings_path = None
+        if at_night and any(t == "SÜPER LİG" for t, _ms in sections):
+            standings_path = Path("carousel_standings.jpg")
+            if not build_superlig_standings_slide(data, label, "Maçların ardından güncel tablo", standings_path):
+                standings_path = None
+        cards = gecenin_sonuclari.build_cards(sections, "gecenin_sonuclari", label, _cached_team_logo,
+                                              max_slides=10 - (1 if standings_path else 0))
+        caption = sanitize_and_validate_caption(
+            f"Gecenin sonuçları: {label}\n\n" + gecenin_sonuclari.caption_lines(sections)
+            + "\n\nGünün en dikkat çeken sonucu hangisiydi? Yorumlarda paylaşın.\n"
+            + random.choice(SHARE_CTAS)
+            + "\n@mansetotesispor\n#maçsonuçları #süperlig #futbol #premierleague #laliga")
+        urls = [upload_to_imgbb(p) for p in cards + ([standings_path] if standings_path else [])]
+        _arm_special(data, done, "daily_scores")
+        if len(urls) >= 2:
+            post_ok = bool(publish_carousel_post(urls, caption, review_image=cards[0]))
+        else:
+            import shutil
+            shutil.copyfile(cards[0], POST_IMAGE)  # kurul denetimi POST_IMAGE'ı okur
+            post_ok = bool(publish_feed_post(urls[0], caption))
+        _ARMED_SPECIAL.clear()
+        if post_ok:
+            _special_post_done(data, done, "daily_scores", count_key, True)
+            if standings_path:
+                done.append("standings_daily")
+            for title, ms in sections:
+                if title == "SÜPER LİG":  # dört büyüklerin maçı kendi paylaşımında haftalık test havuzuna eklenir
+                    for m in ms:
+                        if not gecenin_sonuclari.is_big4(f"{m['home']} {m['away']}"):
+                            _quiz_score(data, m["home"], m["away"], m, title)
+        elif not _feed_paused():
+            # Kurul reddi/yayın hatası: en çok 3 deneme (her turda aynı kartlar yeniden üretilmesin)
+            tries = data.setdefault("score_retries", {})
+            key = f"{day_key}|gecenin_sonuclari"
+            tries[key] = tries.get(key, 0) + 1
+            if tries[key] >= 3:
+                done.append("daily_scores")
+                print("::warning::Gecenin sonuçları gönderisi 3 denemede yayınlanamadı, bırakılıyor.")
+        save_posted(data)
+    story_ok = False
+    if want_story:
+        gecenin_sonuclari.build_story(sections, STORY_IMAGE, label, _cached_team_logo, post_live=post_ok)
+        story_ok = bool(publish_story(upload_to_imgbb(STORY_IMAGE)))
+        if story_ok:
+            done.append("daily_scores_story")
+            counts["stories"] = counts.get("stories", 0) + 1
+            save_posted(data)
+    if post_ok or story_ok:
+        write_step_summary("GECENİN SONUÇLARI", label, f"{n_matches} maç, {len(sections)} lig"
+                           + ("" if post_ok else " (yalnız Story)"))
+    return post_ok or story_ok
+
+
+def run_football_results_demo(now_tr: datetime, data: dict) -> None:
+    """Yalnız deneme modu (workflow: mode=gecenin_sonuclari + dry_run): dünün sonuçları, sabah turundaki gibi."""
+    if not DRY_RUN:
+        print("::error::gecenin_sonuclari modu yalnız deneme modunda (dry_run) çalışır.")
+        return
+    data["special_days"] = {}
+    try_football_results("breaking", now_tr.replace(hour=9), data)
 
 
 # ==========================================================
@@ -3869,8 +3858,9 @@ def _norm_key(key: str) -> str:
     return tr_names.norm_key(key)
 
 
-def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str, big_only: bool = False) -> bool:
-    """Türk büyük kulüplerinin yeni biten maçını Türkçe isimler + gerçek istatistiklerle yayınlar."""
+def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str) -> bool:
+    """Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor'un yeni biten maçını gerçek istatistiklerle yayınlar.
+    Diğer maçlar tek tek paylaşılmaz, "Gecenin Sonuçları"nda çıkar (kullanıcı isteği 22.12.2026)."""
     _ARMED_SPECIAL.clear()  # maç sonucu kartı rate-limitte "yapıldı" sayılmaz: soğuma sonrası yeniden denenir
     today_key = now_tr.strftime("%Y-%m-%d")
     today_espn = now_tr.strftime("%Y%m%d")
@@ -3882,51 +3872,37 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
         ("soccer", "uefa.champions", "ŞAMPİYONLAR LİGİ"),
         ("soccer", "uefa.europa", "AVRUPA LİGİ"),
         ("soccer", "uefa.europa.conf", "KONFERANS LİGİ"),
+        ("mackolik", "Türkiye Kupası", "ZİRAAT TÜRKİYE KUPASI"),
+        ("mackolik", "TFF Süper Kupa", "TFF SÜPER KUPA"),
     ]
-    for sport, lg, lg_label in target_leagues:
+    cup_events = _cup_score_events(now_tr)
+    for sport, lg, lg_base in target_leagues:
         # Bugün + dün: gece yarısını aşan ya da Meta soğuması/gece sessizliği yüzünden bekleyen sonuç kaybolmasın
-        _evs = fetch_espn_scoreboard(sport, lg, today_espn)
-        _seen_ids = {e.get("id") for e in _evs}
-        _evs += [e for e in fetch_espn_scoreboard(sport, lg, yest_espn) if e.get("id") not in _seen_ids]
+        if sport == "mackolik":
+            _evs = cup_events.get(lg, [])
+        else:
+            _evs = fetch_espn_scoreboard(sport, lg, today_espn)
+            _seen_ids = {e.get("id") for e in _evs}
+            _evs += [e for e in fetch_espn_scoreboard(sport, lg, yest_espn) if e.get("id") not in _seen_ids]
         for ev in _evs:
             if ev["state"] != "post" or not ev.get("tr_date"):
                 continue
             if not _result_window_ok(ev, now_tr):
                 continue
-            match_text = f"{ev['home']} {ev['away']}".lower()
-            is_big = any(b in match_text for b in ("galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "trabzonspor", "başakşehir", "basaksehir"))
-            if not is_big and (lg != "tur.1" or big_only):
+            if not gecenin_sonuclari.is_big4(f"{ev['home']} {ev['away']}"):
                 continue
             score_key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"  # maçın kendi günü: tek seferlik anahtar
             if _norm_key(score_key) in posted_scores:
                 continue
+            lg_label = lg_base + (f" • {ev['note']}" if ev.get("note") else "")
             date_str = _orig_date_str
             if ev["tr_date"] != today_key:  # ertesi sabah paylaşılan sonuç: kartta maçın tarihi yazar
                 _d = datetime.strptime(ev["tr_date"], "%Y-%m-%d")
                 date_str = f"{_d:%d.%m.%Y}" + date_str[10:]
-            if not is_big:
-                # Diğer Süper Lig maçları: maç sonunda yalnızca Story (Post akışını doldurmasın)
-                if data["daily_counts"][today_key].get("stories", 0) >= MAX_DAILY_STORIES:
-                    continue
-                home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
-                import sports_cards
-                sports_cards.build_match_result_card(
-                    home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label, date_str, STORY_IMAGE,
-                    goals=_espn_goals_for_card(ev),
-                    stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
-                    accent=get_dynamic_accent(lg_label, ""), story=True)
-                if publish_story(upload_to_imgbb(STORY_IMAGE)):
-                    data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
-                data.setdefault("posted_scores", []).append(score_key)
-                _quiz_score(data, home_tr, away_tr, ev, lg_label)
-                save_posted(data)
-                write_step_summary("STORY - MAÇ SONUCU", f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}", lg_label)
-                return True
-
             home_tr = normalize_tr_sports_name(ev["home"])
             away_tr = normalize_tr_sports_name(ev["away"])
             headline = f"{home_tr} {ev['home_score']} - {ev['away_score']} {away_tr}"
-            accent = get_dynamic_accent(lg_label, headline)
+            accent = get_dynamic_accent(lg_base, headline)
 
             # Gerçek veri: gol dakikaları (scoreboard) + maç istatistikleri (ESPN summary, ev sahibi önce)
             goals = []
@@ -3940,7 +3916,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
             import sports_cards
             sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
                                                  date_str, POST_IMAGE, goals=goals, stats=stats, accent=accent)
-            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_label.lower())
+            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_base.lower())
             goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
@@ -3951,7 +3927,9 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
             # Maç sonu artık videolu Reels (Reels daha çok etkileşim alıyor): skor sayacı gol dakikalarında artar,
             # golcüler ve istatistikler ekranda kalır. Tek paylaşım: video üretilemezse eski kart Post'u yayınlanır.
             # Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez). Aynı maçın ayrı "maç akışı" videosu çıkmaz.
-            post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data)
+            # Kupa maçında gol verisi yok: akış videosu anlamsız kalır, sonuç kartı çıkar
+            post_ok = None if sport == "mackolik" else \
+                _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data)
             if post_ok is None:
                 if _feed_paused():
                     # Akış duraklatması: kart Post'u çıkmaz; sonuç 'paylaşıldı' sayılmaz, duraklama sonrası penceresinde denenir
@@ -5678,7 +5656,7 @@ def push_reel_to_github() -> str:
 
 
 
-DAILY_EXPECTED_SPECIALS = ("nba_results_morning", "daily_fixture_noon", "daily_scores")
+DAILY_EXPECTED_SPECIALS = ("nba_results_morning", "daily_fixture_noon")
 
 
 def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
@@ -5700,6 +5678,8 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
         f"Reels: {counts.get('reels', 0)} • Post: {counts.get('posts', 0)} • Story: {counts.get('stories', 0)} • Son dakika: {counts.get('breaking', 0)}",
         "Özel paylaşımlar: " + (", ".join(done) if done else "yok"),
     ]
+    if "daily_scores" not in done:
+        lines.append("Gecenin sonuçları: gönderi gece çıkmadı, maç varsa bu sabah denenecek")
     if missed:
         lines.append("Kaçan özel paylaşımlar: " + ", ".join(missed))
     try:
@@ -5870,7 +5850,7 @@ VIDEO_MATCH_LEAGUES = (
     ("soccer", "uefa.europa", "AVRUPA LİGİ", "Avrupa Ligi"),
     ("soccer", "uefa.europa.conf", "KONFERANS LİGİ", "Konferans Ligi"),
 )
-_VIDEO_BIG_FOOTBALL = ("galatasaray", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "trabzonspor", "başakşehir", "basaksehir")
+_VIDEO_BIG_FOOTBALL = gecenin_sonuclari.BIG4  # tek maçlık sonuç/akış videosu yalnız dört büyüklere (kullanıcı isteği 22.12.2026)
 
 
 def _video_synth_wav(out_wav: Path, duration: float) -> None:
@@ -6611,6 +6591,9 @@ def main():
     if FORCE_MODE == "mac_gunu_karti":
         run_matchday_card_demo(now_tr)
         return
+    if FORCE_MODE == "gecenin_sonuclari":
+        run_football_results_demo(now_tr, data)
+        return
     if FORCE_MODE == "mac_sonu_cizim":
         run_match_drawing_demo(now_tr, date_str, data)
         return
@@ -6664,7 +6647,10 @@ def main():
         run_original_mode(data, now_tr, guard_wait)
         return
 
-    if not SKIP_JITTER and not check_safety_limits(data, mode, now_tr):
+    # Günlük gönderi sınırı dolsa da "Gecenin Sonuçları" çıkar (19.12.2026'da sınır yüzünden atlanmıştı); başka gönderi çıkmaz
+    limit_ok = SKIP_JITTER or check_safety_limits(data, mode, now_tr)
+    results_only = not limit_ok and mode == "post" and football_results_due(data, now_tr)
+    if not limit_ok and not results_only:
         write_step_summary("ATLANDI", f"{mode.upper()} günlük limiti doldu")
         return
 
@@ -6680,6 +6666,10 @@ def main():
     today_key = now_tr.strftime("%Y-%m-%d")
     data["daily_counts"].setdefault(today_key, {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
 
+    if results_only:
+        try_football_results(mode, now_tr, data)
+        return
+
     # Maç önü "Kim kazanır?" Story'si: normal Story'nin yerine geçer, sayı artmaz (match_preview.py)
     if mode == "story" and data["daily_counts"][today_key].get("stories", 0) < MAX_DAILY_STORIES:
         if match_preview.try_publish(now_tr, data, date_str, STORY_IMAGE, big_clubs=TURKISH_BIG_CLUBS,
@@ -6690,7 +6680,11 @@ def main():
             write_step_summary("MAÇ ÖNÜ STORY", "Kim kazanır?", "Maç önü Story yayınlandı")
             return
 
-    # Özel spor kartları (Tarihte Bugün, Hafta Sonu Rehberi, Maç Günü, Puan Durumu, Efsaneler, NBA, Gün Sonu Skorları)
+    # Kaçan ya da gece bitmeyen "Gecenin Sonuçları" Story turunda önce gelir (sonuç eskimeden çıksın)
+    if mode == "story" and try_football_results(mode, now_tr, data):
+        return
+
+    # Özel spor kartları (Tarihte Bugün, Hafta Sonu Rehberi, Maç Günü, Puan Durumu, Efsaneler, NBA)
     if mode in ("post", "story"):
         if try_special_post_or_story(mode, now_tr, data, date_str):
             return
@@ -6702,14 +6696,16 @@ def main():
     if mode in ("breaking", "post", "story"):
         if try_instant_big_club_score_card(now_tr, data, date_str):
             return
+        if mode in ("post", "breaking") and try_football_results(mode, now_tr, data):
+            return
         if not _feed_skip and try_big_club_matchday_card(now_tr, data, date_str):
             return
     elif mode == "reel":
-        # Akşam en sık Reels turları var: büyük kulüp maçı yeni bittiyse sonucu bekletme; diğer işler Reels'i bozmaz
         # Gecenin son Reels turunda seri önce gelir (biten maçın skoru zaten ilk maddesi); skor kartı sonraki turda çıkar
         if (now_tr.hour == 23 or now_tr.hour <= 2) and try_daily_series_reel(now_tr, data):
             return
-        if try_instant_big_club_score_card(now_tr, data, date_str, big_only=True):
+        # Akşam en sık Reels turları var: dört büyüklerden birinin maçı yeni bittiyse sonucu bekletme
+        if try_instant_big_club_score_card(now_tr, data, date_str):
             return
         # Telifsiz veri animasyonu / liste Reels'i (maç akışı, puan durumu, günün listesi)
         if try_video_special_reel(now_tr, data, date_str):
