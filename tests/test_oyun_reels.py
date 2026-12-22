@@ -73,6 +73,43 @@ def test_upcoming_derbies():
     assert oy.pick(d, START, [("Galatasaray", "Fenerbahçe")])["type"] == "career"
 
 
+class _R:
+    status_code = 200
+
+    def __init__(self, data):
+        self.data = data
+
+    def json(self):
+        return self.data
+
+
+def test_game_derbies_light_readers():
+    """TikTok/Shorts'un hafif okuyucuları: ESPN ve Maçkolik yanıtından derbi bulur, okunamazsa derbi yok."""
+    from datetime import timezone
+    ev = {"date": (START + timedelta(days=2)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+          "competitions": [{"status": {"type": {"state": "pre", "shortDetail": "12/24"}},
+                            "competitors": [{"homeAway": "home", "team": {"id": "436"}},
+                                            {"homeAway": "away", "team": {"id": "1895"}}]}]}
+    mk_day = (START + timedelta(days=4)).strftime("%Y-%m-%d")
+    mk_ts = int((START + timedelta(days=4)).timestamp() * 1000)
+
+    def get(url, params=None, **k):
+        if "espn" in url:
+            return _R({"events": [ev] if "/tur.1/" in url and params["dates"] == f"{START:%Y%m}" else []})
+        if params.get("matchDate") == mk_day:
+            return _R({"status": "success", "data": {"matches": {"1": {
+                "homeTeam": {"name": "Trabzonspor"}, "awayTeam": {"name": "Galatasaray"}, "state": "pre", "mstUtc": mk_ts}}}})
+        return _R({"status": "success", "data": {"matches": {}}})
+    oy._GAME_CACHE.clear()
+    assert oy.game_derbies(START, get) == [("Fenerbahçe", "Beşiktaş"), ("Trabzonspor", "Galatasaray")]
+    oy._GAME_CACHE.clear()
+
+    def boom(*a, **k):
+        raise OSError("ağ yok")
+    assert oy.game_derbies(START, boom) == []
+    oy._GAME_CACHE.clear()
+
+
 def test_failed_publish_not_marked_and_one_try_a_day():
     ok["v"] = False
     d = {}

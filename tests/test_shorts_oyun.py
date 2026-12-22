@@ -107,10 +107,31 @@ def test_sira():
     o.crest = lambda name, size, team_id=None: o.Image.new("RGBA", (size, size), (200, 30, 40, 255))
     hist, kinds = [], []
     for day in range(12):
-        item = o.pick_game(hist, NOW + timedelta(days=day), get=fake_get())
+        item = o.pick_game(hist, NOW + timedelta(days=day), get=fake_get(), derbies=list(o.PAIRS))
         hist.append(item["key"])
         kinds.append(item["type"])
     assert kinds[:4] == list(o.GAMES) and all(a != b for a, b in zip(kinds, kinds[1:]))
+
+
+def test_derbi_yalniz_derbi_haftasinda():
+    """TikTok/Shorts: yaklaşan derbi yoksa simülasyon çıkmaz, sıradaki türe geçilir (furkan 22.12.2026)."""
+    hist = [f"{k}:2026-12-20:x" for k in o.GAMES if k != "sim"]  # sıra simülasyonda
+    assert o.game_order(hist)[0] == "sim"
+    item = o.pick_game(hist, NOW, get=fake_get(), derbies=[])
+    assert item and item["type"] != "sim"
+    item = o.pick_game(hist, NOW, get=fake_get(), derbies=[("Fenerbahçe", "Beşiktaş")])
+    assert item["type"] == "sim" and (item["home"], item["away"]) == ("Fenerbahçe", "Beşiktaş")
+    assert item["description"].startswith("Fenerbahçe - Beşiktaş maçına az kaldı.")
+    # 40 gün içinde yapılmış derbi tekrar çıkmaz
+    assert o.pick_game(hist + [item["key"]], NOW, get=fake_get(), derbies=[("Fenerbahçe", "Beşiktaş")])["type"] != "sim"
+    # derbi listesi verilmezse oyun_reels.game_derbies sorulur; program okunamazsa derbi yok
+    import oyun_reels
+    oyun_reels._GAME_CACHE.clear()
+
+    def boom(*a, **k):
+        raise OSError("ağ yok")
+    item = o.pick_game(hist, NOW, get=boom)
+    assert item and item["type"] != "sim"
 
 
 def test_cizim():
