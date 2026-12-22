@@ -70,15 +70,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri",
     "https://ajansspor.com/haber/fifadan-kayserispora-agir-fatura-faiz-de-isleyecek-741548",
     "https://www.ntvspor.net/futbol/galeri-besiktastan-batumdaki-olaylar-ve-uefa-sorusturmasi-icin-resmi-aciklama-435197",
-    "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187"
+    "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187",
+    "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-yarin-bandirmaspora-konuk-olacak/4166729"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı",
-      "d": "2026-12-20"
-    },
     {
       "category": "TRANSFER",
       "source": "CNN Türk Spor",
@@ -239,6 +234,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187",
       "img": "https://images.ntvspor.net/images/91232154-519695.jpg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak",
+      "sum": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak Gençlerbirliği, Ziraat Türkiye Kupası 5",
+      "link": "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-yarin-bandirmaspora-konuk-olacak/4166729",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -268,17 +271,17 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 4,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-22T08:42:53.609682+03:00",
+  "last_post_iso": "2026-12-22T10:12:51.281124+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -475,6 +478,20 @@
         "önünü"
       ],
       "title": "Richarlison transferi Galatasaray'ın önünü açtı! Sane \"Tamam\" dediği an fitil ateşlenecek"
+    },
+    {
+      "ts": 1797924043.1543899,
+      "kw": [
+        "bandırmaspor",
+        "gençlerbirliği",
+        "konuk",
+        "kupası",
+        "olacak",
+        "türkiye",
+        "yarın",
+        "ziraat"
+      ],
+      "title": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak"
     }
   ],
   "posted_scores": [
@@ -528,7 +545,8 @@
     "2039": 1797885588.8587425,
     "2117": 1797887865.3593452,
     "1313": 1797889248.9572885,
-    "breaking-22": 1797891827.8991036
+    "breaking-22": 1797891827.8991036,
+    "0712": 1797923571.753854
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -652,6 +670,10 @@
       [
         1797920134.9,
         "feed"
+      ],
+      [
+        1797924043.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -662,24 +684,20 @@
     "last_limit_hit": 1797920134.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797918174.1,
+      "ts": 1797923571.8,
       "usage": 19,
       "total": 100
     },
-    "last_tagset": "b690f8b754",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797833805.1,
-        "b186e7b0f1e7a633"
-      ],
       [
         1797857552.7,
         "3aaa7b4fe2742c0e"
@@ -731,6 +749,10 @@
       [
         1797920135.3,
         "a5f84299194b69d4"
+      ],
+      [
+        1797924043.2,
+        "f2a8bef68fde9cfd"
       ]
     ],
     "cooldown_warmup": true,
@@ -753,7 +775,7 @@
     ],
     "feed_pause_until": 1797941734.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -1014,6 +1036,12 @@
       "t": "Richarlison transferi Galatasaray'ın önünü açtı. Sane \"Tamam\" dediği an fitil ateşlenecek",
       "s": "Trendyol Süper Lig'de devre arasına lider giren Galatasaray, kış transfer dönemi için çalışmalarına hız verdi. Victor Osimhen'in yokluğunda Deniz Gül'den istediği performansı alamayan sarı-kırmızılılar, golcü transferi yapmaya karar verdi.",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak",
+      "s": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak Gençlerbirliği, Ziraat Türkiye Kupası 5",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1028,8 +1056,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 31,
-      "other": 12,
+      "publish": 35,
+      "other": 13,
       "limit": 1
     }
   },
@@ -1277,7 +1305,7 @@
   },
   "ai_illustrations": {
     "2026-12-21": 16,
-    "2026-12-22": 4
+    "2026-12-22": 8
   },
   "cizim_denetcisi": {
     "2026-12-21": {
