@@ -31,6 +31,12 @@ def main():
     tt.requests.post = fake_post
     os.environ.update(TELEGRAM_BOT_TOKEN="SECRET123", TELEGRAM_CHAT_ID="42")
 
+    # Kaynaktaki içerik kutusu (x 60-1020, y 80-1560) TikTok'un açık bıraktığı alana sığar
+    k = tt.SCALE_W / tt.W
+    assert tt.SAFE["left"] <= tt.OFF_X + 60 * k and tt.OFF_X + 1020 * k <= tt.SAFE["right"]
+    assert tt.SAFE["top"] <= tt.OFF_Y + 80 * k and tt.OFF_Y + 1560 * k <= tt.SAFE["bottom"]
+    assert abs(tt.SCALE_H / tt.H - k) < .002
+
     # Açıklama: her türde en çok 5 etiket, tekrarsız; kariyer açıklaması cevabı vermez
     for item in (shorts_oyun.pick_career([]), shorts_oyun.pick_sim([], NOW)):
         cap = tt.build_caption(item)
@@ -47,7 +53,7 @@ def main():
 
     # Üretim sahte: gönderim, kilit ve hata davranışı
     shorts_oyun.build = lambda item, out: Path(out).write_bytes(b"x") and str(out)
-    tt.fit_for_tiktok = lambda src, dst: Path(dst).write_bytes(b"y") and str(dst)
+    tt.fit_for_tiktok = lambda src, dst, **kw: Path(dst).write_bytes(b"y") and str(dst)
     audits, verdicts = [], []
 
     def fake_audit(video, meta, item, history=()):
@@ -97,7 +103,7 @@ def main():
 
     # cron-job.org köprüsü slotu doğru okur
     slots = cronjob_sync.parse_workflow(ROOT / ".github/workflows/tiktok_telegram.yml")
-    assert [(s["slot"], s["mode"]) for s in slots] == [("1503", "tiktok")]
+    assert [(s["slot"], s["mode"]) for s in slots] == [("1503", "tiktok"), ("1803", "tiktok")]
     print("test_tiktok_telegram: tümü geçti")
 
 

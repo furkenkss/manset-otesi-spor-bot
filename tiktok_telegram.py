@@ -1,4 +1,4 @@
-"""TikTok için günlük video: haber dışı oyun videosunu üretir, TikTok ekranına sığdırır, Telegram'a yollar.
+"""TikTok için günde iki video: haber dışı oyun videosunu üretir, TikTok ekranına sığdırır, Telegram'a yollar.
 
 TikTok'a yüklemeyi furkan elle yapar (denetimsiz uygulamaların API yüklemesi herkese açık olmuyor); bu yüzden TikTok
 şifresi/anahtarı YOK. İki mesaj gider: video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
@@ -26,22 +26,29 @@ import shorts_oyun
 HISTORY_PATH = Path(__file__).with_name(".tiktok_history.json")
 TR = timezone(timedelta(hours=3))
 W, H = 1080, 1920
-# TikTok arayüzünün kapattığı kenarlar: üst 108, alt 320, sol 60, sağ 120 px. Kaynak videoda içerik x 60-1020,
-# y 80-1560 arasındadır; %93 küçültüp sola yaslayınca hepsi güvenli alana girer.
-SCALE_W, SCALE_H, OFF_X, OFF_Y = 1004, 1784, 6, 46
+# furkan'ın telefonundan ölçüldü (iPhone, 22.12.2026), video pikseliyle: uzun ekran iki yanı 54 px kırpar, arama çubuğu
+# y<225'i, profil/beğeni düğmeleri y>890'da x>905'i, hesap adı ve açıklama y>1605'i kapatır.
+SAFE = {"left": 60, "right": 905, "top": 225, "bottom": 1605}
+# Kaynakta içerik x 60-1020, y 80-1560 arasında; %86 küçültüp sol ortaya koyunca hepsi SAFE içine girer.
+SCALE_W, SCALE_H, OFF_X, OFF_Y = 928, 1650, 24, 200
 MAX_BYTES = 48 * 1024 * 1024  # Telegram Bot API sınırı 50 MB
 MAX_TRIES = 3
 MAX_TAGS = 5  # TikTok gönderi başına en çok 5 etiket kabul ediyor
 
 
-def fit_for_tiktok(src, dst) -> str:
-    """Videoyu küçültüp güvenli alana taşır; boşalan kenara en dıştaki piksel uzatılır, zemin geçişi kesintisiz görünür."""
+def fit_for_tiktok(src, dst, still_edge: bool = False) -> str:
+    """Videoyu küçültüp güvenli alana taşır; boşalan kenara en dıştaki piksel uzatılır, zemin geçişi kesintisiz görünür.
+    still_edge: kenar ilk kareden alınır (simülasyonda ekrandan çıkan top kenarda çizgi gibi uzamasın)."""
     right, bottom = W - SCALE_W - OFF_X, H - SCALE_H - OFF_Y
-    chain = (f"scale={SCALE_W}:{SCALE_H}:flags=lanczos,pad={W}:{H}:{OFF_X}:{OFF_Y},"
-             f"fillborders=left={OFF_X}:right={right}:top={OFF_Y}:bottom={bottom}:mode=smear")
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", chain, "-c:v", "libx264", "-preset", "veryfast",
-                        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(dst)],
-                       capture_output=True, text=True, timeout=600)
+    small = f"scale={SCALE_W}:{SCALE_H}:flags=lanczos"
+    border = f"pad={W}:{H}:{OFF_X}:{OFF_Y},fillborders=left={OFF_X}:right={right}:top={OFF_Y}:bottom={bottom}:mode=smear"
+    graph = f"[0:v]{small},{border}[v]"
+    if still_edge:
+        graph = (f"[0:v]{small},split[a][b];[a]trim=end_frame=1,{border}[edge];"
+                 f"[edge][b]overlay={OFF_X}:{OFF_Y}:eof_action=repeat[v]")
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", graph, "-map", "[v]", "-map", "0:a",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                        "-movflags", "+faststart", str(dst)], capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         raise RuntimeError(f"ffmpeg hatası: {r.stderr[-300:]}")
     return str(dst)
@@ -81,7 +88,7 @@ def send(video, caption: str) -> bool:
     with open(video, "rb") as fh:
         ok = _telegram("sendVideo", token, files={"video": ("tiktok.mp4", fh, "video/mp4")},
                        data={"chat_id": chat, "supports_streaming": "true", "width": W, "height": H,
-                             "caption": "🎵 Bugünün TikTok videosu hazır. Açıklaması bir sonraki mesajda."})
+                             "caption": "🎵 Yeni TikTok videon hazır. Açıklaması bir sonraki mesajda."})
     if ok and not (_telegram("sendMessage", token, data={"chat_id": chat, "text": caption})
                    or _telegram("sendMessage", token, data={"chat_id": chat, "text": caption})):
         print("::warning::TikTok açıklaması gönderilemedi, video gitti.")
@@ -107,7 +114,7 @@ def make_checked(history: list, now_tr: datetime, video) -> tuple:
         print(f"TikTok videosu: {item['key']}")
         try:
             with tempfile.TemporaryDirectory(prefix="tiktok_") as tmp:
-                fit_for_tiktok(shorts_oyun.build(item, Path(tmp) / "ham.mp4"), video)
+                fit_for_tiktok(shorts_oyun.build(item, Path(tmp) / "ham.mp4"), video, still_edge=item["type"] == "sim")
             meta = {"kind": "game", "title": item["title"], "description": caption, "key": item["key"]}
             result = shorts_denetim.audit(video, meta, item, history)
         except Exception as exc:  # üretilemeyen tür günü düşürmesin, sıradakine geçilir
@@ -146,7 +153,7 @@ def main(argv=None) -> int:
             print(f"::warning::TikTok videosu denetimden geçmedi: {line}")
         if not item:
             if rejected and not args.dry_run:
-                shorts_denetim.notify("⚠️ Bugün TikTok videosu gönderilmedi, denetimden geçen video çıkmadı:\n" + "\n".join(rejected))
+                shorts_denetim.notify("⚠️ Bu saatin TikTok videosu gönderilmedi, denetimden geçen video çıkmadı:\n" + "\n".join(rejected))
             print("::warning::TikTok için gönderilecek video yok.")
             return 1 if rejected else 0
         if args.dry_run:
