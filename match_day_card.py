@@ -92,6 +92,7 @@ def parse_schedule(payload: dict, team_id: str, before_ts: float) -> list:
             gf, ga = int(float(me["score"]["value"])), int(float(opp["score"]["value"]))
             out.append({"ts": ts, "home": home_side, "gf": gf, "ga": ga, "opp_id": str(opp["team"]["id"]),
                         "opp": team_name(opp["team"].get("displayName", "")),
+                        "opp_logo": ((opp["team"].get("logos") or [{}])[0] or {}).get("href", "") or opp["team"].get("logo", ""),
                         "res": "G" if gf > ga else ("M" if gf < ga else "B")})
         except (KeyError, IndexError, TypeError, ValueError):
             continue
@@ -171,13 +172,15 @@ def _avg(goals: int, played: int) -> str:
     return f"{goals / played:.1f}".replace(".", ",")
 
 
-def compare_rows(stats: dict) -> list:
-    """[(etiket, ev metni, dep metni, ev sayı, dep sayı, küçük olan mı iyi)]"""
+def compare_rows(stats: dict, with_points: bool = True) -> list:
+    """with_points=False: puan grafiği çizildiğinde PUAN satırı atlanır (grafiğin ucunda zaten yazıyor).
+    [(etiket, ev metni, dep metni, ev sayı, dep sayı, küçük olan mı iyi)]"""
     h, a, rows = stats["home"], stats["away"], []
     hr, ar = h["row"], a["row"]
     if hr and ar:
         rows.append(("SIRALAMA", f"{hr['pos']}.", f"{ar['pos']}.", hr["pos"], ar["pos"], True))
-        rows.append(("PUAN", str(hr["pts"]), str(ar["pts"]), hr["pts"], ar["pts"], False))
+        if with_points:
+            rows.append(("PUAN", str(hr["pts"]), str(ar["pts"]), hr["pts"], ar["pts"], False))
         rows.append(("MAÇ BAŞI GOL", _avg(hr["gf"], hr["played"]), _avg(ar["gf"], ar["played"]),
                      hr["gf"] / hr["played"], ar["gf"] / ar["played"], False))
         rows.append(("MAÇ BAŞI YENEN GOL", _avg(hr["ga"], hr["played"]), _avg(ar["ga"], ar["played"]),
@@ -219,6 +222,10 @@ def _scope(stats) -> str:
     return "LİGDE" if stats["domestic"] else "TURNUVADA"
 
 
+def _has_chart(stats) -> bool:
+    return len(stats["home"]["points"]) >= 3 and len(stats["away"]["points"]) >= 3
+
+
 def _far(c1, c2) -> bool:
     return sum((x - y) ** 2 for x, y in zip(c1, c2)) ** 0.5 >= 110
 
@@ -253,6 +260,25 @@ def _background(H: int, c1: tuple, c2: tuple) -> Image.Image:
     return ImageChops.add(img, q.filter(ImageFilter.GaussianBlur(20)).resize((W, H), Image.BICUBIC))
 
 
+def _crest(img, logo, cx: float, cy: float, size: float, fallback: str, font_size: int, color=None) -> None:
+    """Küçük kulüp logosu: açık renk daire üstünde (koyu logolar lacivert zeminde kaybolmasın). Logo yoksa kısaltma yazar."""
+    if logo is None:
+        ImageDraw.Draw(img).text((cx, cy), fallback, font=sc._font(font_size, True), fill=color or sc.MUTED, anchor="mm")
+        return
+    S, n = 4, int(size)
+    disc = Image.new("L", (n * S, n * S), 0)
+    ImageDraw.Draw(disc).ellipse([0, 0, n * S - 1, n * S - 1], fill=255)
+    x, y = int(cx - n / 2), int(cy - n / 2)
+    img.paste((241, 245, 249), (x, y), disc.resize((n, n), Image.LANCZOS))
+    lg = logo.convert("RGBA")
+    box = lg.getbbox()
+    lg = lg.crop(box) if box else lg
+    # Logonun köşegeni daireye sığsın (kare logoların köşesi taşmasın)
+    f = n * 0.94 / (lg.width ** 2 + lg.height ** 2) ** 0.5
+    lg = lg.resize((max(1, int(lg.width * f)), max(1, int(lg.height * f))), Image.LANCZOS)
+    img.paste(lg, (int(cx - lg.width / 2), int(cy - lg.height / 2)), lg)
+
+
 def _panel(img, y: float, h: float, title: str, k: float, right: str = "") -> ImageDraw.ImageDraw:
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([X0, y, X1, y + h], radius=22, fill=(17, 26, 46), outline=(38, 51, 78), width=2)
@@ -262,7 +288,7 @@ def _panel(img, y: float, h: float, title: str, k: float, right: str = "") -> Im
     return d
 
 
-def _draw_chart(img, y, h, k, stats, names, cols):
+def _draw_chart(img, y, h, k, stats, names, cols, crests):
     hp, ap = stats["home"]["points"], stats["away"]["points"]
     _panel(img, y, h, "SEZON PUAN GRAFİĞİ", k, "Maç maç toplanan puan")
     n = max(len(hp), len(ap))
@@ -315,7 +341,7 @@ def _draw_chart(img, y, h, k, stats, names, cols):
         d.text((px1 + 26, yy), str(v), font=sc._font(int(34 * k), True), fill=col, anchor="lm")
 
 
-def _draw_form(img, y, h, k, stats, names, cols):
+def _draw_form(img, y, h, k, stats, names, cols, crests):
     forms = (stats["home"]["form"], stats["away"]["form"])
     n = max(len(f) for f in forms)
     d = _panel(img, y, h, f"{_scope(stats)} SON {n} MAÇ" if n > 1 else f"{_scope(stats)} SON MAÇ", k, "En yeni maç sağda")
@@ -331,12 +357,12 @@ def _draw_form(img, y, h, k, stats, names, cols):
             d.rounded_rectangle([cx, by, cx + cell, by + bh], radius=12, fill=bg)
             d.text((cx + cell / 2, by + bh / 2), m["res"], font=sc._font(int(30 * k), True), fill=text_on(bg), anchor="mm")
             d.text((cx + cell / 2, by + bh + 22 * k), f"{m['gf']}-{m['ga']}", font=sc._font(int(26 * k), True), fill=sc.WHITE, anchor="mm")
-            d.text((cx + cell / 2, by + bh + 52 * k), team_code(m["opp"]), font=sc._font(int(21 * k)), fill=sc.MUTED, anchor="mm")
+            _crest(img, crests(m.get("opp_logo", "")), cx + cell / 2, by + bh + 66 * k, 52 * k, team_code(m["opp"]), int(21 * k))
         d.rounded_rectangle([x, y + h - 14 * k, x + colw, y + h - 14 * k + 5], radius=2, fill=cols[si])
 
 
-def _draw_compare(img, y, h, k, stats, names, cols):
-    rows = compare_rows(stats)
+def _draw_compare(img, y, h, k, stats, names, cols, crests):
+    rows = compare_rows(stats, not _has_chart(stats))
     d = _panel(img, y, h, "KARŞILAŞTIRMA", k)
     rh = (h - 54 * k - 10) / len(rows)
     for i, (label, ht, at, hv, av, low) in enumerate(rows):
@@ -363,17 +389,24 @@ def _h2h_shown(stats, story):
     return (stats.get("h2h") or [])[-(4 if story else 2):][::-1]
 
 
-def _draw_h2h(img, y, h, k, stats, names, cols, story=False):
+def _draw_h2h(img, y, h, k, stats, names, cols, crests, story=False):
     shown = _h2h_shown(stats, story)
     g, b, m = h2h_summary(stats)
     total = g + b + m
     d = _panel(img, y, h, f"{_scope(stats)} SON RANDEVU" if total == 1 else f"{_scope(stats)} SON {total} RANDEVU", k)
     if total > 1:
-        x = X1 - 26
-        for txt, col in ((f"{team_code(names[1])} {m}", cols[1]), (f"BERABERE {b}", sc.MUTED), (f"{team_code(names[0])} {g}", cols[0])):
-            f = sc._font(int(23 * k), True)
-            d.text((x, y + 30 * k), txt, font=f, fill=col, anchor="rm")
-            x -= d.textlength(txt, font=f) + 26
+        # [ev logosu] 2   BERABERE 1   [deplasman logosu] 1
+        x, f, cy = X1 - 26, sc._font(int(25 * k), True), y + 32 * k
+        for side, count in ((1, m), (None, b), (0, g)):
+            txt = str(count) if side is not None else f"BERABERE {count}"
+            d.text((x, cy), txt, font=f, fill=sc.MUTED if side is None else cols[side], anchor="rm")
+            x -= d.textlength(txt, font=f) + 10
+            if side is not None:
+                logo = crests(side)
+                w = 40 * k if logo is not None else d.textlength(team_code(names[side]), font=f)
+                _crest(img, logo, x - w / 2, cy, 40 * k, team_code(names[side]), int(25 * k), cols[side])
+                x -= w
+            x -= 18
     rh = (h - 54 * k - 10) / len(shown)
     for i, mt in enumerate(shown):
         cy = y + 54 * k + rh * (i + 0.5)
@@ -389,8 +422,9 @@ def _draw_h2h(img, y, h, k, stats, names, cols, story=False):
 
 
 def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, date_str: str, stats: dict, out_path: Path,
-               *, home_logo=None, away_logo=None, tv: str = "", is_story: bool = False) -> bool:
-    """Detaylı kartı çizer. stats yetersizse çizmeden False döner (çağıran eski sade kartı kullanır)."""
+               *, home_logo=None, away_logo=None, logo_fn=None, tv: str = "", is_story: bool = False) -> bool:
+    """Detaylı kartı çizer. stats yetersizse çizmeden False döner (çağıran eski sade kartı kullanır).
+    logo_fn(url) -> RGBA görsel | None: rakip logolarını indirir (bot.py önbellekli verir)."""
     if not stats:
         return False
     H = 1920 if is_story else 1350
@@ -398,6 +432,12 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
     home, away = team_name(home), team_name(away)
     venue = venue_name(venue)
     names, cols = (home, away), pick_colors(home, away, ev.get("home_color", ""), ev.get("away_color", ""))
+
+    def crests(ref):  # 0/1: maçın takımları, metin: rakibin logo adresi
+        if ref in (0, 1):
+            return (home_logo, away_logo)[ref]
+        return logo_fn(ref) if (logo_fn and ref) else None
+
     img = _background(H, *cols)
     d = ImageDraw.Draw(img)
 
@@ -437,11 +477,11 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
 
     # Bölümler: yalnız verisi olanlar; artan boşluk bölümlere paylaştırılır
     secs = []
-    if len(stats["home"]["points"]) >= 3 and len(stats["away"]["points"]) >= 3:
+    if _has_chart(stats):
         secs.append((_draw_chart, 262 * k, 3.0))
     if stats["home"]["form"] and stats["away"]["form"]:
-        secs.append((_draw_form, 196 * k, 0.0))
-    n_cmp = len(compare_rows(stats))
+        secs.append((_draw_form, 224 * k, 0.0))
+    n_cmp = len(compare_rows(stats, not _has_chart(stats)))
     if n_cmp:
         secs.append((_draw_compare, 64 * k + n_cmp * 40 * k, 1.5))
     shown = _h2h_shown(stats, is_story)
@@ -458,7 +498,7 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
     y += 8 + extra
     gap += extra
     for (fn, _b, _w), h in zip(secs, heights):
-        fn(img, y, h, k, stats, names, cols)
+        fn(img, y, h, k, stats, names, cols, crests)
         y += h + gap
 
     d = ImageDraw.Draw(img)

@@ -28,7 +28,7 @@ NAMES = {"1": "Goztepe", "2": "Besiktas", "3": "Caykur Rizespor", "4": "Kasimpas
 
 def game(days_ago, h, a, hs, as_, completed=True, base=KICK):
     def c(side, t, s):
-        return {"homeAway": side, "team": {"id": t, "displayName": NAMES[t]}, "score": {"value": float(s), "displayValue": str(s)}}
+        return {"homeAway": side, "team": {"id": t, "displayName": NAMES[t], "logos": [{"href": f"logo://{t}.png"}]}, "score": {"value": float(s), "displayValue": str(s)}}
     return {"date": (base - timedelta(days=days_ago)).strftime("%Y-%m-%dT%H:%MZ"),
             "competitions": [{"status": {"type": {"state": "post", "completed": completed}}, "competitors": [c("home", h, hs), c("away", a, as_)]}]}
 
@@ -90,9 +90,13 @@ for story, size in sizes.items():
         out = Path(f"k{int(story)}.jpg")
         ok = m.build_card(ev, "Göztepe", "Beşiktaş", "SÜPER LİG", ev["venue"], "17.01.2027", s, out, is_story=story)
         check(ok and Image.open(out).size == size, f"kart çizildi ({name}, {'story' if story else 'post'})")
+seen = []
 logo = Image.new("RGBA", (210, 160), (200, 0, 0, 255))
-m.build_card(ev, "Göztepe", "Beşiktaş", "SÜPER LİG", "", "17.01.2027", st, Path("logo.jpg"), home_logo=logo, away_logo=logo)
+m.build_card(ev, "Göztepe", "Beşiktaş", "SÜPER LİG", "", "17.01.2027", st, Path("logo.jpg"), home_logo=logo, away_logo=logo,
+             logo_fn=lambda u: seen.append(u) or logo)
 check(Image.open("logo.jpg").getpixel((214, 188))[0] > 180, "kulüp logosu daireye basıldı")
+check(len(seen) == 8 and set(seen) == {"logo://1.png", "logo://2.png", "logo://3.png", "logo://4.png"}, "son 5 maçta her rakip için logo istendi")
+check("PUAN" not in [r[0] for r in m.compare_rows(st, False)], "grafik varken PUAN satırı tekrarlanmaz")
 check(m.build_card(ev, "a", "b", "x", "", "", {}, Path("yok.jpg")) is False, "istatistiksiz detaylı kart çizilmez")
 
 # bot akışı: yayın sahte
