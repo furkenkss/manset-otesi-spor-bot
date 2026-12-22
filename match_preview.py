@@ -2,7 +2,7 @@
 
 Önümüzdeki 1-4 saat içinde başlayacak BÜYÜK kulüp maçını bulur, kulüp renkleriyle çizilmiş sade bir Story üretir.
 Instagram Graph API Story'lerde anket çıkartmasını desteklemez; bu yüzden tahmin DM'den istenir.
-Logo/fotoğraf kullanılmaz (telifsiz). Veri yoksa ilgili satır hiç basılmaz, uydurma yapılmaz.
+Fotoğraf kullanılmaz; kulüp logoları bot.py'den verilir (logo_fn, takim_logo.py). Veri yoksa ilgili satır hiç basılmaz, uydurma yapılmaz.
 Hata durumunda hiçbir şey fırlatmaz; bot normal Story akışına döner.
 """
 from __future__ import annotations
@@ -16,6 +16,7 @@ import requests
 from PIL import Image, ImageDraw
 
 import sports_cards as sc
+import takim_logo
 import tr_names
 
 TR_TZ = timezone(timedelta(hours=3))
@@ -163,7 +164,7 @@ def _grad_bg(c1: tuple, c2: tuple) -> Image.Image:
 
 
 def build_preview_story(ev: dict, out_path: Path, date_str: str, pos: dict | None = None,
-                        color_fn=None) -> Path:
+                        color_fn=None, logo_fn=None) -> Path:
     """pos: {'home': 'N. sıra' ya da None, 'away': ...}. Verisi olmayan satır çizilmez."""
     pos = pos or {}
     c1 = (color_fn(ev["home"]) if color_fn else None) or sc._hex_to_rgb(ev.get("home_color"), (30, 58, 138))
@@ -181,17 +182,23 @@ def build_preview_story(ev: dict, out_path: Path, date_str: str, pos: dict | Non
     d.text((W // 2, 289), badge, font=fb, fill=(20, 20, 20), anchor="mm")
     d.text((W // 2, 360), f"{ev['league']} • {date_str}", font=sc._font(30), fill=sc.MUTED, anchor="mm")
 
-    def team_block(y: int, name: str, form: str, rank: str, color: tuple):
+    logos = (logo_fn(ev["home"]), logo_fn(ev["away"])) if logo_fn else (None, None)
+    has_logo = all(lg is not None for lg in logos)
+    tx = W // 2 + (100 if has_logo else 10)   # logo solda, yazılar kalan alana ortalanır
+
+    def team_block(y: int, name: str, form: str, rank: str, color: tuple, logo=None):
         d.rounded_rectangle([(70, y), (W - 70, y + 250)], radius=30, fill=(14, 20, 36))
         d.rounded_rectangle([(70, y), (88, y + 250)], radius=9, fill=tuple(color))
-        txt, f = sc._fit(d, name.replace("i", "İ").replace("ı", "I").upper(), 78, W - 260)
+        txt, f = sc._fit(d, name.replace("i", "İ").replace("ı", "I").upper(), 78, W - (450 if has_logo else 260))
         has_extra = bool(form or rank)
-        d.text((W // 2 + 10, y + (92 if has_extra else 125)), txt, font=f, fill=sc.WHITE, anchor="mm")
+        if has_logo:
+            takim_logo.paste(img, logo, 210, y + 125, 180)
+        d.text((tx, y + (92 if has_extra else 125)), txt, font=f, fill=sc.WHITE, anchor="mm")
         if rank:
-            d.text((W // 2 + 10, y + 160), rank, font=sc._font(30, True), fill=sc.MUTED, anchor="mm")
+            d.text((tx, y + 160), rank, font=sc._font(30, True), fill=sc.MUTED, anchor="mm")
         if form:
             letters = form.split()
-            x0 = W // 2 + 10 - (len(letters) * 64) // 2 + 32
+            x0 = tx - (len(letters) * 64) // 2 + 32
             fy = y + (205 if rank else 175)
             for i, ch in enumerate(letters):
                 col = {"G": sc.GREEN, "B": sc.GOLD, "M": sc.RED}.get(ch, sc.DIM)
@@ -199,9 +206,9 @@ def build_preview_story(ev: dict, out_path: Path, date_str: str, pos: dict | Non
                 d.ellipse([(cx - 25, fy - 25), (cx + 25, fy + 25)], fill=col)
                 d.text((cx, fy), ch, font=sc._font(26, True), fill=(10, 10, 10), anchor="mm")
 
-    team_block(430, ev["home"], ev.get("home_form", ""), pos.get("home", ""), c1)
+    team_block(430, ev["home"], ev.get("home_form", ""), pos.get("home", ""), c1, logos[0])
     d.text((W // 2, 735), "VS", font=sc._font(56, True), fill=accent, anchor="mm")
-    team_block(800, ev["away"], ev.get("away_form", ""), pos.get("away", ""), c2)
+    team_block(800, ev["away"], ev.get("away_form", ""), pos.get("away", ""), c2, logos[1])
 
     # Maç bilgileri
     rows = [("BAŞLANGIÇ", f"{ev['start'].strftime('%H:%M')} TSİ")]
@@ -249,7 +256,7 @@ def rank_text(ev: dict, standings: list) -> dict:
 
 
 def try_publish(now_tr: datetime, data: dict, date_str: str, out_path: Path, *, big_clubs: tuple,
-                upload, publish, standings_fn=None, color_fn=None, fetch=_fetch) -> bool:
+                upload, publish, standings_fn=None, color_fn=None, fetch=_fetch, logo_fn=None) -> bool:
     """Uygun maç varsa maç önü Story'sini yayınlar; yayınlanırsa True. Her hata False (normal Story'ye dönülür)."""
     try:
         ev = find_upcoming(now_tr, data, big_clubs, fetch=fetch)
@@ -261,7 +268,7 @@ def try_publish(now_tr: datetime, data: dict, date_str: str, out_path: Path, *, 
                 pos = rank_text(ev, standings_fn(None))
             except Exception:
                 pos = {}
-        build_preview_story(ev, out_path, date_str, pos, color_fn)
+        build_preview_story(ev, out_path, date_str, pos, color_fn, logo_fn)
         url = upload(out_path)
         if not url or not publish(url):
             return False

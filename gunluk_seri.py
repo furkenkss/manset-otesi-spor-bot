@@ -4,7 +4,8 @@ Amaç: Reels'i yabancılar izliyor ama takip etmiyor; her gün aynı biçimde ge
 Mevcut bir Reels turunun YERİNE geçer: günlük Reels sayısı ve tempo değişmez.
 
 Instagram kurallarına karşı sınırlar (22.12.2026 kontrolü):
-- Yalnız kendi çizdiğimiz grafik: haber fotoğrafı, yayıncı görüntüsü, kulüp logosu yok (özgün içerik şartı).
+- Yalnız kendi çizdiğimiz grafik: haber fotoğrafı, yayıncı görüntüsü yok (özgün içerik şartı). Takımla ilgili maddede
+  ilgili kulübün logosu görünür (kullanıcı kuralı 22.12.2026; logoları bot.py `logos` ile verir).
 - Takip çağrısı koşulsuz; "yorum yaz / etiketle / beğen" ve karşılık vaadi yok (etkileşim yemi).
 - Açıklama her gün o günün haberlerinden oluşur, takip satırı döner. "Her akşam" denir, saat sözü verilmez
   (GitHub gecikebilir; tutulmayan söz vermeyelim).
@@ -587,8 +588,9 @@ def build_caption(kind: str, items: list, no: int, now_tr: datetime, follow_line
 
 
 # ---------------------------------------------------------------- çizim (1080x1920, data_reels stili)
-def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURATION, audio_path=None):
-    """Açılış (seri adı + 3 maddenin verisi) ve her madde için bir sahne. Metin sığmazsa ValueError: kesik kart yayınlanmaz."""
+def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURATION, audio_path=None, logos=None):
+    """logos: madde başına takım logoları ([[PIL, ...], ...]); yoksa logosuz çizilir.
+    Açılış (seri adı + 3 maddenin verisi) ve her madde için bir sahne. Metin sığmazsa ValueError: kesik kart yayınlanmaz."""
     cfg = SERIES[kind]
     brand = dr._check_brand(brand)
     accent = brand["accent"]
@@ -606,13 +608,34 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
 
     ep = f"BÖLÜM {no}  •  {date_str}"
     name_font = min((fit(ln, dr.CONTENT_W, 148, 70, True, 1)[0] for ln in cfg["name"]), key=lambda f: f.size)
+    logos = [list(x)[:2] for x in (logos or [])] + [[]] * ITEMS
+    if any(logos):
+        import takim_logo
+    tease_logos = [[takim_logo.ready(lg, 84) for lg in logos[i]] for i in range(ITEMS)]
     teasers = []
-    for it in items:
+    for i, it in enumerate(items):
         big = it.get("big") or ""
         label = it.get("topic") or it.get("c") or ""
         if it.get("teams") or not big:  # veri yoksa bilgi saklanmaz: başlığın kendisi yazılır
             label = it["head"]
-        teasers.append((fit(big, 330, 62, 30, True, 1) if big else None, fit(label, 500 if big else 850, 42, 24, True, 2)))
+        room = (500 if big else 850) - 94 * len(tease_logos[i])
+        try:
+            lab = fit(label, room, 42, 24, True, 2)
+        except ValueError:  # logoyla sığmıyorsa açılışta logosuz; maddenin kendi sahnesinde logo yine var
+            tease_logos[i] = []
+            lab = fit(label, 500 if big else 850, 42, 24, True, 2)
+        teasers.append((fit(big, 330, 62, 30, True, 1) if big else None, lab))
+
+    def place_logos(big, body_h, n):
+        """Sahnede logoların yeri: büyük verinin sağı > üstü > sığmazsa konu satırının sağ ucu. (yer, boy)"""
+        if not n:
+            return "", 0
+        for size in (190, 150):
+            if dr._tw(big[0], big[1][0]) + n * (size + 20) + 20 <= dr.CONTENT_W:
+                return "side", size
+        if 440 + 150 + 30 + body_h <= dr.CONTENT_BOTTOM:
+            return "top", 150
+        return "label", 84
 
     scenes = []
     for it in items:
@@ -621,6 +644,13 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
                        "head": fit(it["head"], dr.CONTENT_W, 74, 50, True, 4),
                        "detail": fit(it["detail"], dr.CONTENT_W - 88, 44, 34, False, 4) if it.get("detail") else None,
                        "topic": dr._tr_upper(it.get("topic") or it.get("c") or "")})
+        s = scenes[-1]
+        det = s["detail"]
+        body = s["big"][2] * 1.15 + 36 + len(s["head"][1]) * s["head"][2] * 1.2 \
+            + (54 + len(det[1]) * det[2] * 1.35 + 76 if det else 0)
+        lgs = logos[len(scenes) - 1]
+        s["logo_at"], size = place_logos(s["big"], body, len(lgs))
+        s["logo_size"], s["logos"] = size, [takim_logo.ready(lg, size) for lg in lgs]
 
     def progress(im, idx, frac):
         gap, y = 14, 322
@@ -649,6 +679,8 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             x0, y0 = dr.SAFE_X + (1 - a) * 80, y + i * 160
             dr._rr(im, x0, y0, x0 + dr.CONTENT_W, y0 + 140, 24, dr.CARD, a)
             dr._rr(im, x0, y0, x0 + 12, y0 + 140, 6, accent, a)
+            for j, lg in enumerate(reversed(tease_logos[i])):
+                takim_logo.paste(im, lg, x0 + dr.CONTENT_W - 24 - 42 - j * 94, y0 + 70, 84, a)
             tx = x0 + 46
             if bg:
                 d.text((tx, y0 + 70), bg[1][0], font=bg[0], fill=bright, anchor="lm")
@@ -672,9 +704,20 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         det = s["detail"]
         head_h = len(hl) * hs * 1.2
         det_h = (len(det[1]) * det[2] * 1.35 + 76) if det else 0
-        total = bs * 1.15 + 36 + head_h + (54 + det_h if det else 0)
+        at, size = s["logo_at"], s["logo_size"]
+        total = bs * 1.15 + 36 + head_h + (54 + det_h if det else 0) + (size + 30 if at == "top" else 0)
         y = 440 + max(0, (dr.CONTENT_BOTTOM - 440 - total) * 0.42)
         a = dr._ease(dr._seg(t, 0.0, 0.35))
+        n = len(s["logos"])
+        for j, lg in enumerate(s["logos"]):
+            if at == "top":
+                cx, cy = dr.SAFE_X + size / 2 + j * (size + 24), y + size / 2
+            else:
+                cx = dr.SAFE_X + dr.CONTENT_W - size / 2 - (n - 1 - j) * (size + 20)
+                cy = y + bs * 0.6 if at == "side" else 386
+            takim_logo.paste(im, lg, cx, cy + (1 - a) * 50, size, a)
+        if at == "top":
+            y += size + 30
         dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
         y += bs * 1.15 + 36
         a = dr._ease(dr._seg(t, 0.12, 0.35))
