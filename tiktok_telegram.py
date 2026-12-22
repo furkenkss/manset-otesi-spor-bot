@@ -1,4 +1,4 @@
-"""TikTok için günde iki video: haber dışı oyun videosunu üretir, TikTok ekranına sığdırır, Telegram'a yollar.
+"""TikTok için günde üç video: haber dışı oyun videosunu üretir, TikTok ekranına sığdırır, Telegram'a yollar.
 
 TikTok'a yüklemeyi furkan elle yapar (denetimsiz uygulamaların API yüklemesi herkese açık olmuyor); bu yüzden TikTok
 şifresi/anahtarı YOK. İki mesaj gider: video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
