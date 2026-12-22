@@ -309,8 +309,8 @@
     },
     "2026-12-23": {
       "reels": 1,
-      "posts": 0,
-      "stories": 1,
+      "posts": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -337,34 +337,13 @@
       "original_am",
       "matchday",
       "nba_results",
-      "original_pm"
+      "original_pm",
+      "daily_scores",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797889337.363036,
-      "kw": [
-        "efsanelerinden",
-        "manchester",
-        "osimhen",
-        "sözleri",
-        "united"
-      ],
-      "title": "Manchester United efsanelerinden Osimhen sözleri!"
-    },
-    {
-      "ts": 1797891224.5515401,
-      "kw": [
-        "ağır",
-        "faiz",
-        "fatura",
-        "fifa",
-        "işleyecek",
-        "kayserispor"
-      ],
-      "title": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek!"
-    },
     {
       "ts": 1797918444.9418786,
       "kw": [
@@ -592,7 +571,7 @@
     "breaking-16": 1797956627.9651039,
     "1642": 1797957875.5132294,
     "0742": 1797925367.4369686,
-    "1727": 1797874070.0719557,
+    "1727": 1797977608.0888186,
     "1739": 1797961227.2166715,
     "0842": 1797928975.326414,
     "1827": 1797964063.3510196,
@@ -827,6 +806,14 @@
       [
         1797975667.7,
         "feed"
+      ],
+      [
+        1797977808.9,
+        "feed"
+      ],
+      [
+        1797977959.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -841,14 +828,14 @@
       "usage": 27,
       "total": 100
     },
-    "last_tagset": "499c9e3abd",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -918,6 +905,10 @@
       [
         1797975667.7,
         "39b9fd2d5df12ac8"
+      ],
+      [
+        1797977808.9,
+        "9e89da28d2844cdd"
       ]
     ],
     "cooldown_warmup": true,
@@ -1295,7 +1286,7 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 7,
+      "publish": 13,
       "other": 1
     }
   },
@@ -1680,7 +1671,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 2,
+        "onay": 4,
         "duzeltme": 1
       }
     }
@@ -1721,6 +1712,10 @@
       [
         1797975702.5,
         "2386764868779099"
+      ],
+      [
+        1797977977.4,
+        "2372378333595096"
       ]
     ]
   },
