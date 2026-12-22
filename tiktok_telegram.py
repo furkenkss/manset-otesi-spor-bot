@@ -2,11 +2,13 @@
 
 TikTok'a yüklemeyi furkan elle yapar (denetimsiz uygulamaların API yüklemesi herkese açık olmuyor); bu yüzden TikTok
 şifresi/anahtarı YOK. İki mesaj gider: video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
-tekrar kilidi Shorts'tan ayrıdır (`.tiktok_history.json`). Kullanım: python3 tiktok_telegram.py [--slot HHMM] [--dry-run DİZİN]
+tekrar kilidi Shorts'tan ayrıdır (`.tiktok_history.json`). Göndermeden önce son mp4 ve açıklama Shorts Denetçisi'nden
+(`shorts_denetim.audit`) geçer; hatalı video gitmez, başka içerikle yenisi üretilir. Kullanım: python3 tiktok_telegram.py [--slot HHMM] [--dry-run DİZİN]
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -18,6 +20,7 @@ from pathlib import Path
 import requests
 
 import shorts_content
+import shorts_denetim
 import shorts_oyun
 
 HISTORY_PATH = Path(__file__).with_name(".tiktok_history.json")
@@ -27,6 +30,7 @@ W, H = 1080, 1920
 # y 80-1560 arasındadır; %93 küçültüp sola yaslayınca hepsi güvenli alana girer.
 SCALE_W, SCALE_H, OFF_X, OFF_Y = 1004, 1784, 6, 46
 MAX_BYTES = 48 * 1024 * 1024  # Telegram Bot API sınırı 50 MB
+MAX_TRIES = 3
 MAX_TAGS = 5  # TikTok gönderi başına en çok 5 etiket kabul ediyor
 
 
@@ -92,33 +96,63 @@ def slot_key(slot: str, now_utc: datetime) -> str:
     return f"slot:{day}:{slot}"
 
 
+def make_checked(history: list, now_tr: datetime, video) -> tuple:
+    """(içerik, açıklama, denetim, reddedilenler). İçerik kalmadıysa ya da hiçbiri geçmediyse içerik None döner."""
+    skip, reasons = [], []
+    for _ in range(MAX_TRIES):
+        item = shorts_oyun.pick_game(history + skip, now_tr)
+        if not item:
+            break
+        caption = build_caption(item)
+        print(f"TikTok videosu: {item['key']}")
+        try:
+            with tempfile.TemporaryDirectory(prefix="tiktok_") as tmp:
+                fit_for_tiktok(shorts_oyun.build(item, Path(tmp) / "ham.mp4"), video)
+            meta = {"kind": "game", "title": item["title"], "description": caption, "key": item["key"]}
+            result = shorts_denetim.audit(video, meta, item, history)
+        except Exception as exc:  # üretilemeyen tür günü düşürmesin, sıradakine geçilir
+            result = {"ok": False, "issues": [f"üretilemedi: {type(exc).__name__} {str(exc)[:120]}"]}
+        if result["ok"]:
+            return item, caption, result, reasons
+        reasons.append(f"{item['title']}: {'; '.join(result['issues'])}")
+        skip.append(item["key"])
+        Path(video).unlink(missing_ok=True)
+    return None, "", {}, reasons
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", default="")
     ap.add_argument("--dry-run", default="", help="Göndermez; video ve açıklamayı bu dizine yazar")
+    ap.add_argument("--only", default="", choices=["", *shorts_oyun.GAMES], help="Denemede bu türden başla")
     args = ap.parse_args(argv)
     if args.slot and not re.fullmatch(r"([01]\d|2[0-3])[0-5]\d", args.slot):
         print(f"::error::Geçersiz slot: {args.slot}")
         return 2
     now = datetime.now(timezone.utc)
     history = shorts_content.load_history(HISTORY_PATH)
+    if args.only and args.dry_run:  # öbür türler az önce yapılmış sayılır, istenen tür sıranın başına gelir
+        history += [f"{k}:deneme" for k in shorts_oyun.GAMES if k != args.only]
     key = slot_key(args.slot, now) if args.slot else ""
     if key and key in history and not args.dry_run:
         print(f"Bu slot zaten gönderildi ({key}), atlanıyor.")
         return 0
-    item = shorts_oyun.pick_game(history, now.astimezone(TR))
-    if not item:
-        print("::warning::TikTok için tekrar olmayan içerik kalmadı, bugün gönderilmedi.")
-        return 0
-    caption = build_caption(item)
-    print(f"TikTok videosu: {item['key']}")
     with tempfile.TemporaryDirectory(prefix="tiktok_") as tmp:
-        raw = shorts_oyun.build(item, Path(tmp) / "ham.mp4")
         out = Path(args.dry_run or tmp)
         out.mkdir(parents=True, exist_ok=True)
-        video = fit_for_tiktok(raw, out / "tiktok.mp4")
+        video = out / "tiktok.mp4"
+        item, caption, result, rejected = make_checked(history, now.astimezone(TR), video)
+        for line in rejected:
+            print(f"::warning::TikTok videosu denetimden geçmedi: {line}")
+        if not item:
+            if rejected and not args.dry_run:
+                shorts_denetim.notify("⚠️ Bugün TikTok videosu gönderilmedi, denetimden geçen video çıkmadı:\n" + "\n".join(rejected))
+            print("::warning::TikTok için gönderilecek video yok.")
+            return 1 if rejected else 0
         if args.dry_run:
             (out / "tiktok_aciklama.txt").write_text(caption + "\n", encoding="utf-8")
+            (out / "tiktok_denetim.json").write_text(json.dumps({**result, "reddedilen": rejected}, ensure_ascii=False, indent=1),
+                                                     encoding="utf-8")
             print(caption)
             return 0
         if not send(video, caption):
