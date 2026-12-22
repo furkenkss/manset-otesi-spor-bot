@@ -158,7 +158,7 @@ def _tr_lower(s: str) -> str:
 # "Son dakika... X", "Son dakika haberi: X", "SON DAKİKA I X" (I = dikey çizgi yerine yazılmış harf). Ek almış sözcük
 # ("Son dakikada gelen gol") etiket değildir, dokunulmaz.
 _SEO_PREFIX_RE = re.compile(
-    r"^(?:son dakika|flaş haber|flaş|sıcak gelişme)(?![a-zçğıöşü'’])(?:\s+haber(?:i|leri)?(?=\s*[:|.…\-–—!]))?"
+    r"^(?:son dakika|flaş haber|flaş|sıcak gelişme)(?![a-zçğıöşü'’])(?:\s+haber(?:i|leri)?(?=\s*[:|.…\-–—!]|\s+(?-i:[A-ZÇĞİÖŞÜ])))?"
     r"\s*(?:[:|\-–—!.…,•]+\s*|[Il]\s+)*", re.IGNORECASE)
 
 

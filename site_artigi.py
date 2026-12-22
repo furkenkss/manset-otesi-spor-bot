@@ -23,7 +23,9 @@ _TAIL_RE = re.compile(
 # Anadolu Ajansı dil menüsü: "... EDITION Türkçe English ... Bahasa Indonesia Español Spor Futbol <başlık> <haber>"
 _EDITION_RE = re.compile(r"\bEDITION\s+Türkçe\s+English\b.{0,160}?\bEspañol\b\s*", re.S)
 # Fotoğraf künyesi: "Reuters Son olarak ..." ("Reuters Haber Ajansı", "Reuters'a konuşan" dokunulmaz)
-_CREDIT_RE = re.compile(r"^\s*(?:Reuters|AFP|Getty Images|Depo Photos|Shutterstock|IMAGO)\s+(?=[A-ZÇĞİÖŞÜ])(?!Haber|Ajans|Muhabir|Enstitü|Institute)")
+_CREDIT_RE = re.compile(r"^\s*(?:Reuters|AFP|Getty Images|Depo Photos|Shutterstock|IMAGO)\s+(?=[A-ZÇĞİÖŞÜ])")
+# Ajans cümlenin öznesiyse ("Reuters ABD'li yetkililere dayandırdığı haberinde") künye değildir
+_AGENCY_SUBJECT_RE = re.compile(r"haber|muhabir|ajans|aktar|dayandır|bildir|duyur|yazdı|göre|şirket|enstitü|institute|\binc\b", re.I)
 _HEAD_LIMIT = 900   # menü/başlık bloğu bundan uzun olmaz; haberin içindeki tarihler kesilmesin
 _MIN_REST = 45
 
@@ -37,7 +39,7 @@ def strip_site_header(text: str, title: str = "") -> str:
         return text or ""
     out = _TAIL_RE.sub(" ", text).strip()
     no_credit = _CREDIT_RE.sub("", out)
-    if len(no_credit) >= _MIN_REST:
+    if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
         out = no_credit
     edition = _EDITION_RE.search(out[:_HEAD_LIMIT])
     if not edition and not _NAV_START_RE.match(out):

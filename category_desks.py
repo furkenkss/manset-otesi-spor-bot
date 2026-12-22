@@ -162,7 +162,7 @@ def _is_turkey_related(text: str) -> bool:
 def major_earthquake_reason(text: str, title: str | None = None) -> str:
     """Büyük deprem ise kısa gerekçe, değilse boş string döner. title verilirse depremin BAŞLIKTA geçmesi şarttır:
     özete sızan başka haberin deprem cümlesi dava haberini "Afet Masası" son dakikası yapıyordu (21.12.2026)."""
-    if title is not None and not re.search(r"deprem|sarsıntı|sallan|sarsıl", _tr_lower(title)):
+    if title is not None and not re.search(r"deprem|sarsıntı|sallan|sarsıl|\b[4-9][.,]\d\b", _tr_lower(title)):
         return ""
     if not is_real_earthquake_event(text):
         return ""

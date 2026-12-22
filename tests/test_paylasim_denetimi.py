@@ -28,6 +28,7 @@ for raw, exp in [
     ("SON DAKİKA I İBB Davası'nda gelişme: 134 ayrı eylem", "İBB Davası'nda gelişme: 134 ayrı eylem"),
     ("Son dakika: Iğdır'da deprem meydana geldi", "Iğdır'da deprem meydana geldi"),
     ("Son dakikada gelen gol Galatasaray'a yetti", "Son dakikada gelen gol Galatasaray'a yetti"),
+    ("Son dakika haberi İzmir'de deprem meydana geldi", "İzmir'de deprem meydana geldi"),
     ("-5 derece görüldü, yollar buz tuttu", "-5 derece görüldü, yollar buz tuttu"),
     ("15 yıllık sır perdesi... Yeni gelişme", "15 yıllık sır perdesi... Yeni gelişme"),
 ]:
@@ -37,6 +38,8 @@ for raw, exp in [
 check(quake("Van'da 5,4 büyüklüğünde deprem Muradiye", title="Van'da 5,4 büyüklüğünde deprem") != "", "gerçek deprem işaretlenir")
 check(quake("İmamoğlu davasında mütalaa. Van'da 5,4 büyüklüğünde deprem oldu", title="İmamoğlu davasında mütalaa") == "", "özete sızan deprem işaretlemez")
 
+check(quake("Malatya'da 5,6 büyüklüğünde deprem oldu, vatandaşlar sokağa döküldü", title="Malatya'da 5.6! Vatandaşlar sokakta") != "", "büyüklük yazan başlık işaretlenir")
+
 # --- AA dil menüsü ve fotoğraf künyesi açıklamaya girmez
 BODY = "Gençlerbirliği, Ziraat Türkiye Kupası 5. eleme turunda yarın deplasmanda Bandırmaspor'a konuk olacak."
 T = "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak"
@@ -44,7 +47,8 @@ LANG = "EDITION Türkçe English BHSC Pусский Français العربية Kur
 check(strip_site_header(LANG + "Spor Futbol " + T + " " + BODY, T) == BODY, "AA menüsü temizlenir")
 check(strip_site_header("GÜNDEM DÜNYA EKONOMİ SPOR ANALİZ Yemen'de savaş " + LANG + "Dünya " + T + " " + BODY, T) == BODY, "AA üst menü + dil menüsü temizlenir")
 check(strip_site_header("Reuters " + BODY, T) == BODY, "Reuters künyesi temizlenir")
-for keep in ("Reuters Haber Ajansı'nın aktardığına göre piyasalarda sert düşüş yaşandı ve endeks geriledi.",
+for keep in ("Reuters ABD'li yetkililere dayandırdığı haberinde görüşmelerin bu hafta başlayacağını yazdı.",
+             "Reuters Haber Ajansı'nın aktardığına göre piyasalarda sert düşüş yaşandı ve endeks geriledi.",
              "Reuters'a konuşan kaynaklar anlaşmanın bu hafta imzalanacağını söyledi, taraflar henüz açıklama yapmadı."):
     check(strip_site_header(keep, T) == keep, f"dokunulmaz: {keep[:30]}")
 
