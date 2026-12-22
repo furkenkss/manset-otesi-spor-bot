@@ -15,6 +15,8 @@ Secret'lar (yalnızca os.environ'dan okunur, hiçbir yere yazdırılmaz):
                       istek başlığında saklar; bu yüzden yalnızca iki bot reposuna ve yalnızca Actions iznine sahip
                       ayrı bir token kullan.
 
+Acil haber taraması (`acil_tarama.yml`): aynı senkron, cron aralığıyla tek bir "tarama" işi daha kurar (dry_run=false).
+
 Komutlar:
   python cronjob_sync.py plan     -> ağ çağrısı yapmadan oluşturulacak işleri listeler
   python cronjob_sync.py sync     -> eksik işleri oluşturur, fazlaları siler (mevcutlara dokunmaz)
@@ -106,6 +108,50 @@ def build_jobs(slots: list[dict], repo: str, workflow_file: str, gh_token: str, 
             },
         }
     return jobs
+
+
+SCAN_WORKFLOWS = ("econ_flash_scan.yml", "acil_tarama.yml")  # haber, spor
+
+
+def build_scan_job(repo: str, gh_token: str, wf_dir: Path = Path(".github/workflows"), branch: str = "main") -> dict[str, dict]:
+    """Acil haber taraması (haber: econ_flash_scan.yml, spor: acil_tarama.yml): workflow'daki tek cron satırının saat/dakika
+    aralığıyla (ör. '2-57/5 4-22 * * *') `workflow_dispatch` işi. dry_run=false gönderilir, yoksa tarama deneme modunda
+    kalır. GitHub'ın kendi cron'u yedektir; tarayıcı kısa sürede ikinci kez tetiklemez."""
+    path = next((wf_dir / w for w in SCAN_WORKFLOWS if (wf_dir / w).exists()), None)
+    if not path:
+        return {}
+    m = re.search(r"^\s*-\s*cron:\s*'([^']+)'", path.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return {}
+    minute_s, hour_s = m.group(1).split()[:2]
+
+    def expand(field: str) -> list[int]:
+        rng, _, step = field.partition("/")
+        a, _, b = rng.partition("-")
+        return list(range(int(a), int(b or a) + 1, int(step or 1)))
+
+    title = f"{TITLE_PREFIX} {repo.split('/')[-1]} tarama {minute_s}"  # dakika başlıkta: aralık değişince sync işi yeniler
+    return {title: {
+        "title": title,
+        "url": f"https://api.github.com/repos/{repo}/actions/workflows/{path.name}/dispatches",
+        "enabled": True,
+        "saveResponses": False,
+        "requestTimeout": 30,
+        "requestMethod": 1,  # POST
+        "schedule": {"timezone": "UTC", "expiresAt": 0, "hours": expand(hour_s), "minutes": expand(minute_s),
+                     "mdays": [-1], "months": [-1], "wdays": [-1]},
+        "notification": {"onFailure": True, "onSuccess": False, "onDisable": True},
+        "extendedData": {
+            "headers": {
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {gh_token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Content-Type": "application/json",
+                "User-Agent": "manset-otesi-scheduler",
+            },
+            "body": json.dumps({"ref": branch, "inputs": {"dry_run": "false"}}),
+        },
+    }}
 
 
 class CronJobClient:
@@ -208,6 +254,9 @@ def main(argv: list[str]) -> int:
     if action == "plan":
         for s in slots:
             print(f"  {s['slot']:>5}  {s['mode']:<9} UTC {','.join(map(str, s['hours']))}:{s['minute']:02d}")
+        for t, j in build_scan_job(repo, "x").items():
+            sc = j["schedule"]
+            print(f"  {t}: UTC saat {sc['hours'][0]}-{sc['hours'][-1]}, dakika {','.join(map(str, sc['minutes']))}")
         return 0
     api_key = os.environ.get("CRONJOB_API_KEY", "").strip()
     gh_token = os.environ.get("CRONJOB_GH_TOKEN", "").strip()
@@ -217,6 +266,7 @@ def main(argv: list[str]) -> int:
     desired = {}
     for name, lst in plans:
         desired.update(build_jobs(lst, repo, name, gh_token))
+    desired.update(build_scan_job(repo, gh_token))  # acil haber taraması
     client = CronJobClient(api_key)
     report = sync(client, desired, repo, action)
     for k in ("created", "updated", "deleted"):

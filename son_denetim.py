@@ -71,6 +71,12 @@ def turn_lost() -> bool:
     return bool(_block) and not _published
 
 
+def note_duplicate(kind: str, caption: str) -> None:
+    """Aynı içerik diğer şeritten (acil.py) az önce yayınlandı: paylaşım engellenmiş sayılır, tur sıradaki haberle sürer."""
+    global _block
+    _block = {"kind": kind, "baslik": (caption or "").split("\n")[0][:90], "hatalar": []}
+
+
 def skip_turn() -> None:
     """Paylaşım teknik nedenle atlandı: hiçbir şey yayınlanmadıysa 'yapıldı' işaretleri geri alınmalı."""
     global _skipped
