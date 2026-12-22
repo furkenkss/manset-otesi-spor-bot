@@ -3154,6 +3154,133 @@ def mackolik_drawing_caps(ev: dict, lg_base: str) -> list:
     return caps
 
 
+# beIN SPORTS (Kupa golcüleri ve ilk yarı yedeği; kullanıcı isteği 22.12.2026). Maçkolik maç sayfası GitHub'a 403
+# veriyor; beIN'in maç olayları API'si gol dakikası, atan oyuncu, kendi kalesine ve devreyi veriyor.
+BEIN_CUP_FIXTURE_URL = "https://beinsports.com.tr/lig/ziraat-turkiye-kupasi/fikstur"
+BEIN_MATCH_EVENTS_URL = "https://apigateway.beinsports.com.tr/api/match/{}/events"
+_BEIN_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                               "Chrome/124.0 Safari/537.36",
+                 "Accept": "application/json, text/html", "Origin": "https://beinsports.com.tr",
+                 "Referer": "https://beinsports.com.tr/"}
+_BEIN_PERIOD_BASE = {"FirstHalf": 45, "SecondHalf": 90, "ExtraFirstHalf": 105, "ExtraSecondHalf": 120}
+
+
+def bein_cup_fixtures(html: str) -> list:
+    """beIN Kupa fikstür sayfasının __NEXT_DATA__ içindeki maçlar (yapı değişse de bulunur: homeTeam/awayTeam/id/
+    matchDate taşıyan her sözlük)."""
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html or "", re.S)
+    if not m:
+        return []
+    out = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if {"homeTeam", "awayTeam", "id", "matchDate"} <= set(o):
+                out.append(o)
+                return
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    try:
+        walk(json.loads(m.group(1)))
+    except ValueError:
+        return []
+    return out
+
+
+def bein_find_match(fixtures: list, ev: dict) -> dict | None:
+    """Maçkolik maçının beIN karşılığı: başlama saati 20 dk içinde ve ev ya da deplasman adı aynı (dört büyükler
+    iki kaynakta da aynı yazılır; alt lig rakibinin adı farklı olabilir)."""
+    hk, ak = tr_names.norm_key(ev.get("home", "")), tr_names.norm_key(ev.get("away", ""))
+    for f in fixtures:
+        try:
+            ts = datetime.strptime(str(f.get("matchDate", ""))[:19], "%Y-%m-%dT%H:%M:%S").replace(
+                tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            continue
+        if abs(ts - float(ev.get("start_ts") or 0)) > 20 * 60:
+            continue
+        fh = tr_names.norm_key((f.get("homeTeam") or {}).get("name", ""))
+        fa = tr_names.norm_key((f.get("awayTeam") or {}).get("name", ""))
+        if (hk and fh == hk) or (ak and fa == ak):
+            return f
+    return None
+
+
+def _bein_minute(e: dict) -> str:
+    """Resmi dakika, uzatma dakikası '45+2'' biçiminde (beIN sayfasıyla aynı)."""
+    try:
+        t = int(e.get("officialTime") or e.get("minute") or 0)
+    except (TypeError, ValueError):
+        return ""
+    base = _BEIN_PERIOD_BASE.get(str(e.get("period", "")))
+    if base and t > base:
+        return f"{base}+{t - base}'"
+    return f"{t}'"
+
+
+def bein_goals(events: list, home_score, away_score) -> tuple[list, tuple | None]:
+    """beIN maç olaylarından goller (ESPN gol biçiminde, team_id 'home'/'away') ve ilk yarı skoru.
+    Penaltı atışları ve VAR'la iptal edilen goller sayılmaz. Gol sayısı maç skorunu tutmazsa ([], None): yanlış
+    golcü yazılmasın."""
+    goals, ht = [], [0, 0]
+    for e in events or []:
+        typ = str(e.get("type", ""))
+        if e.get("eventType") != 1 and typ not in ("Goal", "Own", "OwnGoal", "Penalty", "PenaltyGoal"):
+            continue
+        if e.get("cancelledByVAR") or str(e.get("period", "")) == "ShootOut":
+            continue
+        side = {"Home": "home", "Away": "away"}.get(str(e.get("eventTeamSide", "")))
+        player = ((e.get("goalPlayer") or e.get("player") or {}).get("name") or "").strip()
+        if not side:
+            return [], None
+        if str(e.get("period", "")) == "FirstHalf":
+            ht[0 if side == "home" else 1] += 1
+        goals.append({"minute": _bein_minute(e), "player": player, "team_id": side,
+                      "own_goal": typ.startswith("Own"), "penalty": "Penalty" in typ,
+                      "_sort": int(e.get("officialTime") or e.get("minute") or 0)})
+    try:
+        hs, as_ = int(home_score), int(away_score)
+    except (TypeError, ValueError):
+        return [], None
+    if sum(g["team_id"] == "home" for g in goals) != hs or sum(g["team_id"] == "away" for g in goals) != as_:
+        print(f"beIN golleri skoru tutmuyor ({len(goals)} gol, skor {hs}-{as_}); kullanılmadı.")
+        return [], None
+    goals.sort(key=lambda g: g.pop("_sort"))
+    return [g for g in goals if g["player"]], tuple(ht)
+
+
+def bein_enrich_cup_event(ev: dict) -> dict:
+    """Kupa maçına beIN'den golcüler ve (Maçkolik vermediyse) ilk yarı skoru ekler. Hata turu düşürmez; veri yoksa
+    maç olduğu gibi döner. Maçkolik'in ilk yarı skoru varsa ve beIN'inkiyle çelişirse golcüler kullanılmaz."""
+    try:
+        r = requests.get(BEIN_CUP_FIXTURE_URL, headers=_BEIN_HEADERS, timeout=15)
+        f = bein_find_match(bein_cup_fixtures(r.text if r.status_code == 200 else ""), ev)
+        if not f:
+            print(f"beIN: {ev.get('home')}-{ev.get('away')} fikstürde bulunamadı.")
+            return ev
+        r = requests.get(BEIN_MATCH_EVENTS_URL.format(int(f["id"])), headers=_BEIN_HEADERS, timeout=15)
+        events = (r.json() or {}).get("Data") if r.status_code == 200 else None
+        goals, ht = bein_goals(events or [], ev.get("home_score"), ev.get("away_score"))
+    except Exception as exc:
+        print(f"beIN verisi alınamadı ({ev.get('home')}-{ev.get('away')}): {exc}")
+        return ev
+    mk_ht = _mackolik_pair(ev.get("ht"))
+    if ht and mk_ht and tuple(mk_ht) != tuple(ht):
+        print(f"beIN ilk yarısı ({ht}) Maçkolik'le ({mk_ht}) çelişiyor; beIN golleri kullanılmadı.")
+        return ev
+    out = dict(ev)
+    if ht and not mk_ht:
+        out["ht"] = {"home": ht[0], "away": ht[1]}
+        print(f"İlk yarı skoru beIN'den: {ht[0]}-{ht[1]}")
+    if goals:
+        out.update(goals=goals, home_id="home")
+        print(f"beIN golcüleri: {', '.join(g['minute'] + ' ' + g['player'] for g in goals)}")
+    return out
+
+
 def mackolik_score_line(ev: dict) -> str:
     """'Ev 2 - 1 Dep' (penaltılarda '(P 4-3)' eki)."""
     line = f"{ev['home']} {ev['home_score']} - {ev['away_score']} {ev['away']}"
@@ -4264,6 +4391,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             score_key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"  # maçın kendi günü: tek seferlik anahtar
             if _norm_key(score_key) in posted_scores:
                 continue
+            if sport == "mackolik":
+                ev = bein_enrich_cup_event(ev)
             lg_label = lg_base + (f" • {ev['note']}" if ev.get("note") else "")
             date_str = _orig_date_str
             if ev["tr_date"] != today_key:  # ertesi sabah paylaşılan sonuç: kartta maçın tarihi yazar
@@ -4308,7 +4437,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             # (skor başlıklarıyla, Defne denetimli) denenir, olmazsa sonuç kartı Post'u çıkar
             if sport == "mackolik":
                 post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
-                                                  caption, data, caps_override=mackolik_drawing_caps(ev, lg_base),
+                                                  caption, data,
+                                                  caps_override=None if goals else mackolik_drawing_caps(ev, lg_base),
                                                   flow_fallback=False)
             else:
                 post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
