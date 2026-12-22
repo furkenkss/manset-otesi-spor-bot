@@ -55,6 +55,7 @@ from editorial_team import (
 import feedparser
 import requests
 from site_artigi import strip_site_header
+import aciklama_denetcisi
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
@@ -67,6 +68,7 @@ import spor_metin
 import account_guard
 import caption_label
 import shorts_telegram
+import facebook_reels
 import sports_history
 import match_day_card
 import match_preview
@@ -342,11 +344,11 @@ CATEGORY_HASHTAGS = {
     "TRANSFER": ["#transfer", "#futbol", "#süperlig", "#spor"],
     "AVRUPA": ["#avrupa", "#futbol", "#şampiyonlarligi", "#spor"],
     "MİLLİ TAKIM": ["#millitakım", "#bizimçocuklar", "#futbol", "#spor"],
-    "BASKETBOL": ["#basketbol", "#euroleague", "#nba", "#spor"],
+    "BASKETBOL": ["#basketbol", "#euroleague", "#nba", "#spor", "#basket"],
     "VOLEYBOL": ["#voleybol", "#fileninsultanları", "#spor", "#türkiye"],
     "FORMULA 1": ["#formula1", "#f1", "#motorspor", "#spor"],
     "FUTBOL": ["#futbol", "#spor", "#süperlig", "#haber"],
-    "NBA": ["#nba", "#basketbol", "#alperenşengün", "#spor"],
+    "NBA": ["#nba", "#basketbol", "#spor"],
     "KADIN FUTBOLU": ["#kadınfutbolu", "#kadınfutbolsüperligi", "#futbol", "#spor"],
     "KADIN BASKETBOLU": ["#kadınbasketbolu", "#kbsl", "#basketbol", "#spor"],
     "KADIN VOLEYBOLU": ["#voleybol", "#sultanlarligi", "#fileninsultanları", "#spor"],
@@ -614,15 +616,15 @@ def classify_sport_category(title: str, summary: str) -> str:
     return "FUTBOL"
 
 
-def build_dynamic_hashtags(category: str, title: str, is_breaking: bool = False) -> str:
-    lower_title = title.lower()
+def build_dynamic_hashtags(category: str, title: str, is_breaking: bool = False, summary: str = "") -> str:
+    text = f"{title} {summary}"
     tags = ["#sondakika"] if is_breaking else []
     for kw, tag in TOPIC_HASHTAGS.items():
-        if kw in lower_title and tag not in tags:
+        if aciklama_denetcisi.topic_in(kw, title) and tag not in tags:
             tags.append(tag)
         if len(tags) >= 3:
             break
-    for base_tag in CATEGORY_HASHTAGS.get(category, ["#spor", "#futbol"]):
+    for base_tag in aciklama_denetcisi.supported_tags(CATEGORY_HASHTAGS.get(category, ["#spor", "#futbol"]), text):
         if base_tag not in tags:
             tags.append(base_tag)
     return " ".join(tags[:5])
@@ -798,22 +800,36 @@ def detect_article_tone(article: dict) -> str:
         return "match_race"
     return "general"
 
+_CTA_RECORD_RE = re.compile(r"rekor|tarihe geç|tarih yaz|tarihi (?:gece|başarı|an\b)|barajını (?:aş|geç)|kariyer(?:inin|inde)|ödül|yılın (?:futbolcu|oyuncu|sporcu)")
+_CTA_TABLE_RE = re.compile(r"lider|zirve|şampiyonluk|puan (?:durumu|farkı|kayb|cetveli)|averaj")
+_CTA_RESULT_RE = re.compile(r"maç sonucu|yendi|mağlup|berabere|kazandı|galip|devirdi|galibiyet|yenilgi|\b\d{1,3}-\d{1,3}\b(?!\.|\s*hafta)")
+
+
 def build_contextual_cta(article: dict, tone: str) -> str:
-    if tone == "sensitive":
+    """Kapanış sorusu haberin KONUSUNA göre, yani başlığa bakarak seçilir. Özette "yenilgi" ya da "ceza sahası" geçmesi
+    soruyu belirlemez (kariyer rekoru haberine "zirve yarışını nasıl etkiler" sorulmuştu, 22.12.2026)."""
+    if tone == "sensitive" or (tone == "general" and not is_commentary_title_for_cta(article)):
         return ""
-    if tone == "injury_penalty":
-        return "Geçmiş olsun / gelişmeyi nasıl değerlendiriyorsunuz?" if any(k in f"{article.get('title','')} {article.get('summary','')}".lower() for k in ("sakat", "ameliyat")) else "Bu kararı nasıl değerlendiriyorsunuz?"
-    if tone == "transfer":
+    t = _tr_lower(article.get("title", ""))
+    if re.search(r"sakat|ameliyat|sezonu kapattı", t) and not re.search(r"sakat\w* yok|sakatlığı(?:nı)? atlat|iyileş", t):
+        return "Geçmiş olsun. Sizce takım bu eksikliği nasıl kapatır?"
+    if re.search(r"(?<!\w)ceza(?:sı\w*|ya|yı|lar\w*|landır\w*)?(?!\w)(?!\s*saha)|pfdk|men edildi|ihraç|kırmızı kart|doping", t):
+        return "Bu kararı nasıl değerlendiriyorsunuz?"
+    if re.search(r"transfer|teklif|imza|bonservis|kiralık|sözleşme|kadrosuna kat|kap bildirimi", t):
         return "Bu hamleyi nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
-    if any(k in article.get("title", "").lower() for k in ("eleştiri", "yorumcu", "eleştirdi", "tepki", "sert çıkış", "dedi", "açıkladı", "konuştu")):
+    if is_commentary_title_for_cta(article):
         return "Bu açıklamaya katılıyor musunuz?"
-    if tone == "match_race":
-        if any(k in article.get("title", "").lower() for k in ("maç sonucu", "yendi", "mağlup", "berabere", "kazandı")):
-            return "Sizce maçın öne çıkan ismi kimdi? Yorumlarda paylaşın."
+    if _CTA_RECORD_RE.search(t):
+        return "Bu başarıyı nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
+    if _CTA_TABLE_RE.search(t):
         return "Sizce bu sonuç zirve yarışını nasıl etkiler? Yorumlarda paylaşın."
-    if any(k in article.get("title", "").lower() for k in ("dedi", "açıkladı", "konuştu")):
-        return "Bu açıklamaya katılıyor musunuz?"
-    return ""
+    if _CTA_RESULT_RE.search(t):
+        return "Sizce maçın öne çıkan ismi kimdi? Yorumlarda paylaşın."
+    return "Bu gelişmeyi nasıl değerlendiriyorsunuz? Yorumlarda paylaşın."
+
+
+def is_commentary_title_for_cta(article: dict) -> bool:
+    return bool(re.search(r"eleştir|yorumcu|tepki|sert çıkış|(?<!\w)dedi|açıkladı|konuştu", _tr_lower(article.get("title", ""))))
 
 def build_reel_hook_text(article: dict, is_breaking: bool = False) -> str:
     tone = detect_article_tone(article)
@@ -903,7 +919,7 @@ def editor_assistant_fix_caption(article: dict, caption: str, is_breaking: bool 
     # 6. Eksik veya az hashtag kontrolü (otomatik 5-7 arası)
     existing_tags = re.findall(r"#[\wçğıöşüÇĞİÖŞÜ]+", cleaned)
     if len(existing_tags) < 3:
-        auto_tags = build_dynamic_hashtags(article.get("category", "FUTBOL"), article.get("title", ""), is_breaking=is_breaking)
+        auto_tags = build_dynamic_hashtags(article.get("category", "FUTBOL"), article.get("title", ""), is_breaking=is_breaking, summary=article.get("summary", ""))
         cleaned = cleaned.rstrip() + "\n" + auto_tags
         fixes.append("eksik hashtagler tamamlandı")
 
@@ -924,8 +940,10 @@ def editorial_review_before_publish(article: dict, caption: str, is_breaking: bo
     tone = detect_article_tone(article)
     title = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(article.get("title", "")))).strip()
     summary = strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(article.get("summary", "")))).strip()
+    summary = aciklama_denetcisi.clean_text(summary).strip()
     article["title"] = title
     article["summary"] = summary
+    caption = aciklama_denetcisi.clean_caption(caption)
     if len(title) < 20 or len(summary) < 25:
         return False, caption, "Başlık veya özet eksik"
     bad_art = next((a for a in FORBIDDEN_CARD_ARTIFACTS if a in f"{title} {summary} {caption}".lower()), None)
@@ -953,7 +971,13 @@ def editorial_review_before_publish(article: dict, caption: str, is_breaking: bo
     )
     if not pub_ok:
         return False, qa_data["caption"], pub_reason
-    return True, pub_data["caption"], f"OK (ton={tone}{fix_note}, {pub_reason})"
+    # Son okuma: Reels dahil her haber açıklamasını Gemini okur; yalnız silme yapabilir, okunamazsa yayın durmaz
+    final_cap, removed, notes = aciklama_denetcisi.gemini_audit(
+        title, pub_data["caption"], question=build_contextual_cta(article, tone), handle="@mansetotesispor")
+    for piece in removed:
+        article["summary"] = re.sub(r"\s{2,}", " ", article["summary"].replace(piece, " ")).strip()  # kartta da çıkmasın
+    print(f"Açıklama denetçisi: {', '.join(notes) or 'metin yok'}")
+    return True, final_cap, f"OK (ton={tone}{fix_note}, {pub_reason})"
 
 
 # ==========================================================
@@ -1071,7 +1095,7 @@ def build_caption(article: dict, is_breaking: bool = False, reel: bool = False) 
     prefix = "SON DAKİKA" if is_breaking else article["category"]
     tone = detect_article_tone(article)
     question = build_contextual_cta(article, tone)
-    hashtags = build_dynamic_hashtags(article["category"], article["title"], is_breaking=is_breaking)
+    hashtags = build_dynamic_hashtags(article["category"], article["title"], is_breaking=is_breaking, summary=article.get("summary", ""))
     # Hashtagleri en fazla 5 alakalı etiketle sınırla (account_guard.HASHTAG_MAX)
     tags_list = [t for t in hashtags.split() if t.startswith("#")][:5]
     hashtags_clean = " ".join(tags_list)
@@ -1291,7 +1315,7 @@ def _page_title(page: str) -> str:
 
 def enrich_summary_from_url(link: str, current_summary: str, min_target: int = 900, title: str = "") -> str:
     """Haber sayfasındaki tam metin; baştaki menü/başlık/editör satırı ve sondaki site artıkları temizlenmiş."""
-    return strip_site_header(_fetch_article_summary(link, current_summary, min_target), title)
+    return aciklama_denetcisi.clean_text(strip_site_header(_fetch_article_summary(link, current_summary, min_target), title))
 
 
 def _fetch_article_summary(link: str, current_summary: str, min_target: int = 900) -> str:
@@ -1309,8 +1333,9 @@ def _fetch_article_summary(link: str, current_summary: str, min_target: int = 90
         }
         r = requests.get(link, timeout=8, headers=headers)
         if r.status_code == 200:
-            art_match = re.search(r"<article[^>]*>(.*?)</article>", r.text, flags=re.IGNORECASE | re.DOTALL)
-            scan_html = art_match.group(1) if art_match else r.text
+            page_html = aciklama_denetcisi.strip_embeds(r.text)  # gömülü tweet haber paragrafı sanılmasın
+            art_match = re.search(r"<article[^>]*>(.*?)</article>", page_html, flags=re.IGNORECASE | re.DOTALL)
+            scan_html = art_match.group(1) if art_match else page_html
             # Sayfa içi JavaScript/CSS özet sanılmasın
             scan_html = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", scan_html, flags=re.IGNORECASE | re.DOTALL)
             paras = re.findall(r"<p[^>]*>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
@@ -2235,11 +2260,111 @@ LEAGUE_TV_CHANNELS_TR = {
 }
 
 
+def split_league_label(league_label: str) -> tuple[str, str]:
+    """'Süper Lig • beIN Sports 1' -> ('Süper Lig', 'beIN Sports 1'); kanal eki yoksa ('Süper Lig', '')."""
+    base, _sep, ch = (league_label or "").partition("•")
+    return base.strip(), ch.strip()
+
+
 def get_league_tv_channel(league_label: str) -> str:
-    return LEAGUE_TV_CHANNELS_TR.get((league_label or "").strip().lower(), "")
+    base, exact = split_league_label(league_label)
+    return exact or LEAGUE_TV_CHANNELS_TR.get(base.lower(), "")
+
+
+# beIN yayın akışı (kullanıcı isteği 22.12.2026): fikstürde "beIN Sports" yerine maçın tam kanalı (beIN Sports 1/2/3/4).
+# Kaynak: beinsports.com.tr/yayin-akisi/<kanal>/<gün> sayfasının __NEXT_DATA__ JSON'u. Akış tekrar yayınları da içerir;
+# yalnız iki takım da eşleşir VE yayın saati başlama saatine ±10 dk ise canlı yayın sayılır. Bulunamazsa numara
+# tahmin edilmez, genel "beIN Sports" kalır.
+BEIN_GUIDE_CHANNELS = (("beinsports", "beIN Sports 1"), ("beinsports-2", "beIN Sports 2"),
+                       ("beinsports-3", "beIN Sports 3"), ("beinsports-4", "beIN Sports 4"))
+_BEIN_DAY_TAGS = ("pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar")
+_BEIN_GUIDE_CACHE: dict = {}
+_TEAM_ALIASES = {"man utd": "manchester united", "man united": "manchester united", "man city": "manchester city",
+                 "nott'm forest": "nottingham forest", "c. palace": "crystal palace", "wolves": "wolverhampton"}
+
+
+def fetch_bein_guide(now_tr: datetime) -> list:
+    """Bugünün beIN 1-4 yayın akışı: [(kanal adı, 'HH:MM', 'Ev - Deplasman')]. Hata olursa eksik/boş liste."""
+    day_iso = now_tr.strftime("%Y-%m-%d")
+    if day_iso in _BEIN_GUIDE_CACHE:
+        return _BEIN_GUIDE_CACHE[day_iso]
+    out = []
+    tag = _BEIN_DAY_TAGS[now_tr.weekday()]
+    for slug, ch_name in BEIN_GUIDE_CHANNELS:
+      for attempt in range(3):  # site ara sıra boş sayfa döndürüyor: yeniden dene
+        try:
+            r = requests.get(f"https://www.beinsports.com.tr/yayin-akisi/{slug}/{tag}", timeout=15, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text if r.status_code == 200 else "", re.S)
+            if not m:
+                raise ValueError(f"HTTP {r.status_code}, veri yok")
+            pdata = (json.loads(m.group(1)).get("props", {}).get("pageProps", {}).get("data") or {})
+            if str(pdata.get("event_date", ""))[:10] != day_iso:
+                raise ValueError(f"akış tarihi {pdata.get('event_date')} != {day_iso}")
+            for g in pdata.get("listTvGuides") or []:
+                name = str(g.get("name", ""))
+                if " - " in name and g.get("event_time"):
+                    out.append((ch_name, str(g["event_time"])[:5], name))
+            break
+        except Exception as exc:
+            print(f"beIN yayın akışı alınamadı ({ch_name}, deneme {attempt + 1}/3): {exc}")
+            time.sleep(2 + 2 * attempt)
+    _BEIN_GUIDE_CACHE[day_iso] = out
+    return out
+
+
+def _team_tokens(name: str) -> set:
+    n = _tr_lower(name or "").replace("’", "'")
+    n = _TEAM_ALIASES.get(n.strip(), n)
+    n = n.translate(str.maketrans("çğıöşüâî", "cgiosuai"))
+    return {t for t in re.split(r"[^a-z0-9']+", n) if len(t) >= 3 and t not in ("spor", "fk", "sk", "fc", "kulubu", "as")}
+
+
+def _same_team(a: str, b: str) -> bool:
+    ta, tb = _team_tokens(a), _team_tokens(b)
+    return bool(ta & tb) or any(x.startswith(y) or y.startswith(x) for x in ta for y in tb if min(len(x), len(y)) >= 5)
+
+
+def find_bein_channel(home: str, away: str, kickoff: str, guide: list) -> str:
+    """Maçın canlı yayınlandığı beIN kanalı ('beIN Sports 2') ya da ''."""
+    try:
+        k_min = int(kickoff[:2]) * 60 + int(kickoff[3:5])
+    except Exception:
+        return ""
+    for ch_name, tm, name in guide:
+        g_home, _s, g_away = name.partition(" - ")
+        try:
+            diff = abs(int(tm[:2]) * 60 + int(tm[3:5]) - k_min)
+        except Exception:
+            continue
+        if diff <= 10 and _same_team(home, g_home) and _same_team(away, g_away):
+            return ch_name
+    return ""
+
+
+def add_exact_channels(rows: list, now_tr: datetime) -> list:
+    """'20:00 | A-B (Süper Lig)' satırlarında lig yayıncısı beIN ise tam kanalı ekler: '(Süper Lig • beIN Sports 1)'.
+    beIN akışı yalnız gerektiğinde çekilir; eşleşme yoksa satır olduğu gibi kalır."""
+    rx = re.compile(r"^(\d{1,2}:\d{2})\s*\|\s*(.+?)-(.+?)\s*\(([^()•]+)\)\s*$")
+    if not any((m := rx.match(str(r))) and get_league_tv_channel(m.group(4)) == "beIN Sports" for r in rows or []):
+        return rows
+    guide = fetch_bein_guide(now_tr)
+    out = []
+    for r in rows:
+        m = rx.match(str(r))
+        if m and guide and get_league_tv_channel(m.group(4)) == "beIN Sports":
+            ch = find_bein_channel(m.group(2), m.group(3), m.group(1), guide)
+            if ch:
+                r = f"{m.group(1)} | {m.group(2).strip()}-{m.group(3).strip()} ({m.group(4).strip()} • {ch})"
+        out.append(r)
+    return out
 
 def append_tv_channel_to_row(row: str) -> str:
     m = re.search(r"\(([^)]+)\)", row or "")
+    if m and "•" in m.group(1):
+        # Tam kanal eki: '(PL • beIN Sports 2)' -> '(PL) • beIN Sports 2' (açıklamada diğer satırlarla aynı biçim)
+        base, ch = split_league_label(m.group(1))
+        return f"{row[:m.start()]}({base}){row[m.end():]} • {ch}"
     if m:
         ch = get_league_tv_channel(m.group(1))
         if ch and ch.lower() not in row.lower():
@@ -2379,7 +2504,7 @@ def build_table_card_image(
             _, tm_str, match_str, lg_str = m_sched.groups()
             lg_str = (lg_str or "").strip()
             match_str = re.sub(r"\s*-\s*", "  –  ", match_str.strip())
-            lg_color = _LEAGUE_BADGE_COLORS.get(lg_str.lower(), accent)
+            lg_color = _LEAGUE_BADGE_COLORS.get(split_league_label(lg_str)[0].lower(), accent)
 
             # Sol renkli vurgu + saat kapsülü
             draw.rounded_rectangle([(76, y + 18), (85, y + card_h - 18)], radius=4, fill=(*lg_color, 255))
@@ -2391,7 +2516,7 @@ def build_table_card_image(
             right_limit = W - 98
             if lg_str:
                 tv_ch = get_league_tv_channel(lg_str)
-                pill_txt = f"{lg_str} • {tv_ch}" if tv_ch else lg_str
+                pill_txt = f"{lg_str} • {tv_ch}" if (tv_ch and tv_ch.lower() not in lg_str.lower()) else lg_str
                 p_font = load_font(19 if tv_ch else 21, bold=True)
                 lbb = draw.textbbox((0, 0), pill_txt, font=p_font)
                 lw = lbb[2] - lbb[0] + 26
@@ -2487,10 +2612,8 @@ def _nba_card_games(events: list) -> list:
     return out
 
 
-def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix: str = "nba_slide") -> tuple[list, list, dict | None]:
-    """NBA gece sonuçları: Türk oyuncu maçı başa, 6'şar maçlık slaytlar (vurgulu ilk slaytta 5).
-    Dönüş: (slayt yolları, açıklama satırları, türk oyuncu vurgusu)"""
-    import sports_cards
+def _nba_night_games(events: list) -> tuple[list, dict | None]:
+    """NBA gecesinin kart satırları (Türk oyuncunun maçı başta) ve Türk oyuncu vurgusu."""
     highlight = None
     def _has_tr(ev):
         txt = f"{ev.get('home_full', '')} {ev.get('away_full', '')} {ev.get('home', '')} {ev.get('away', '')}".lower()
@@ -2504,7 +2627,14 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
                     highlight = {"label": "TÜRK OYUNCU", "name": display, "team": f"{line['team']} • {line['min']} dk" if line.get("min") else line["team"],
                                  "line": f"{line['pts']} SAYI • {line['reb']} RİB • {line['ast']} AST", "color": line.get("color", "")}
                 break
-    games = _nba_card_games(events)
+    return _nba_card_games(events), highlight
+
+
+def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix: str = "nba_slide") -> tuple[list, list, dict | None]:
+    """NBA gece sonuçları: Türk oyuncu maçı başa, 6'şar maçlık slaytlar (vurgulu ilk slaytta 5).
+    Dönüş: (slayt yolları, açıklama satırları, türk oyuncu vurgusu)"""
+    import sports_cards
+    games, highlight = _nba_night_games(events)
     chunks, first = [], (5 if highlight else 6)
     chunks.append(games[:first])
     rest = games[first:]
@@ -2553,8 +2683,10 @@ def build_superlig_standings_slide(data: dict, date_str: str, subtitle: str, out
     return st
 
 
-def story_from_post(post_path: Path, story_path: Path, note: str = "YENİ POST YAYINDA") -> None:
-    """Post kartını 1080x1920 Story'ye yerleştirir (ayna Story)."""
+def story_from_post(post_path: Path, story_path: Path, note: str, *, post_live: bool) -> None:
+    """Post kartını 1080x1920 Story'ye yerleştirir (ayna Story).
+    post_live: gönderi bu turda gerçekten yayınlandı mı? Yalnız o zaman "profildeki son gönderi" yönlendirmesi yazılır
+    (22.12.2026: gönderisi olmayan NBA Story'si takipçiyi profilde bulunmayan gönderiye yolluyordu)."""
     W, H = 1080, 1920
     canvas = Image.new("RGB", (W, H), BG_DARK)
     with Image.open(post_path) as im:
@@ -2564,7 +2696,8 @@ def story_from_post(post_path: Path, story_path: Path, note: str = "YENİ POST Y
     f = load_font(40, bold=True)
     d.rounded_rectangle([(40, 150), (W - 40, 250)], radius=24, fill=CARD_DARK)
     d.text((W // 2, 200), note, font=f, fill=TEXT_WHITE, anchor="mm")
-    d.text((W // 2, 1640), "Tamamı profildeki son gönderide", font=load_font(32), fill=TEXT_MUTED, anchor="mm")
+    if post_live:
+        d.text((W // 2, 1640), "Tamamı profildeki son gönderide", font=load_font(32), fill=TEXT_MUTED, anchor="mm")
     canvas.save(story_path, format="JPEG", quality=92)
 
 
@@ -2604,7 +2737,7 @@ def _fixture_rows_to_dicts(rows: list) -> list:
             continue
         g = [x for x in m.groups() if x is not None]
         t, home, away, lg = (x.strip() for x in g[:4])
-        out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": lg,
+        out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": split_league_label(lg)[0],
                     "tv": get_league_tv_channel(lg) or ""})
     return out[:8]
 
@@ -2865,7 +2998,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             _arm_special(data, done_specials, "nba_fixture_night")
             _p_ok = publish_feed_post(p_url, sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "nba_fixture_night", count_key, _p_ok)
-            sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str, "Yeni post yayında", story=True)
+            sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str,
+                                                "Yeni post yayında" if _p_ok else "Tüm maç saatleri TSİ", story=True)
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if "nba_fixture_night" not in done_specials:
                 done_specials.append("nba_fixture_night")
@@ -2892,7 +3026,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
             if ok:
                 _special_post_done(data, done_specials, "nba_results_morning", count_key, ok)
-                story_from_post(slides[0], STORY_IMAGE)
+                story_from_post(slides[0], STORY_IMAGE, note="YENİ POST YAYINDA", post_live=True)
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             if "nba_results_morning" not in done_specials:
@@ -2943,7 +3077,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             pass
         selected_m, league_pages = plan_fixture_carousel(groups)
         if selected_m:
-            rows = [m[2][:52] for m in selected_m]
+            rows = add_exact_channels([m[2][:52] for m in selected_m], now_tr)
+            league_pages = [(t, sub, add_exact_channels(r, now_tr)) for t, sub, r in league_pages]
             n_total = sum(len(v) for v in groups.values())
             use_carousel = bool(league_pages) and not _feed_paused()
             caption_rows = "\n".join(append_tv_channel_to_row(r) for r in rows)
@@ -2991,7 +3126,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                     _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
-                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
+                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
@@ -3046,7 +3181,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         selected_md = matches[:8]
         selected_md.sort(key=lambda x: x[1])
         if selected_md:
-            rows = [m[2][:52] for m in selected_md]
+            rows = add_exact_channels([m[2][:52] for m in selected_md], now_tr)
             build_table_card_image(
                 "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
                 rows, "", date_str, STORY_IMAGE, is_story=True
@@ -3136,7 +3271,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "weekend_guide", count_key, _p_ok)
             build_table_card_image(
-                "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ",
+                "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248)
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
@@ -3201,11 +3336,14 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
     if mode == "story" and 13 <= h <= 19 and "nba_results_morning" not in done_specials and "nba_results" not in done_specials:
         finished = [g for g in fetch_espn_scoreboard("basketball", "nba", yest_espn) if g["state"] == "post"]
         if finished:
-            slides, _lines, _hl = build_nba_night_slides(finished, date_str, "Dün gece", prefix="nba_story")
-            story_from_post(slides[0], STORY_IMAGE, note="NBA • GECENİN SONUÇLARI")
-            publish_story(upload_to_imgbb(STORY_IMAGE))
+            # Bu Story yalnız sabah gönderisi çıkmadıysa çalışır: yönlendirecek gönderi yok, bütün maçlar Story'nin içinde
+            import sports_cards
+            games, hl = _nba_night_games(finished)
+            sports_cards.build_nba_results_story(games, STORY_IMAGE, date_str, f"Dün gece • {len(games)} maç", highlight=hl)
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("nba_results")
-            data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            if _s_ok:
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("STORY - NBA", "NBA'de Gecenin Skorları", f"{len(finished)} maç")
             return True
@@ -3336,7 +3474,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
 
             # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
             if data["daily_counts"][count_key].get("stories", 0) < MAX_DAILY_STORIES:
-                story_from_post(Path("carousel_slide_0.jpg"), STORY_IMAGE, note="GÜNÜN MAÇ SONUÇLARI • YENİ POST")
+                story_from_post(Path("carousel_slide_0.jpg"), STORY_IMAGE, post_live=bool(scores_ok),
+                                note="GÜNÜN MAÇ SONUÇLARI • YENİ POST" if scores_ok else "GÜNÜN MAÇ SONUÇLARI")
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
 
@@ -3823,7 +3962,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 _quiz_score(data, home_tr, away_tr, ev, lg_label)
                 data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
                 save_posted(data)
-            story_from_post(POST_IMAGE, STORY_IMAGE, note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
+            story_from_post(POST_IMAGE, STORY_IMAGE, post_live=bool(post_ok),
+                            note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
             story_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if story_ok:
                 data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
@@ -5489,6 +5629,9 @@ def publish_story(image_url: str):
 
 
 
+_reel_has_publisher_video = False  # OUTPUT_REEL haber sitesinin videosundan mı üretildi (Facebook'a yüklenmez)
+
+
 def publish_reel(video_url: str, caption: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
@@ -5515,6 +5658,8 @@ def publish_reel(video_url: str, caption: str):
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
     account_guard.note_caption(caption)
+    if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
+        facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
     editor_audit_published_post(pub_id, "REELS", caption)
     return True
 
@@ -5556,6 +5701,12 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
         lines.append("Kaçan özel paylaşımlar: " + ", ".join(missed))
     try:
         lines.append(account_guard.api_report_line(data, now_tr))
+    except Exception:
+        pass
+    try:
+        fb_line = facebook_reels.report_line(data, now_tr)
+        if fb_line:
+            lines.append(fb_line)
     except Exception:
         pass
     retries = {k: v for k, v in (data.get("score_retries") or {}).items() if k.startswith(y_key)}
@@ -5941,6 +6092,8 @@ def fetch_publisher_video(article: dict, out_mp4: Path) -> bool:
 def build_publisher_video_reel(article: dict, date_str: str, candidates: list, data: dict) -> bool:
     """Kişi/kulüp haberinde haberin (ya da aynı konudaki yedek haberin) yayıncı videosuyla Reels: video üstte,
     başlık katmanı sabit, kendi müziğimiz (orijinal ses atılır). Video yoksa/üretilemezse False."""
+    global _reel_has_publisher_video
+    _reel_has_publisher_video = False
     pool = [article] + foto_uygunluk.related_same_story(article, candidates, limit=2)
     found = any(fetch_publisher_video(a, ARTICLE_VIDEO_MP4) for a in pool)
     if not found:
@@ -5965,6 +6118,7 @@ def build_publisher_video_reel(article: dict, date_str: str, candidates: list, d
                                           MUSIC_M4A, REEL_DURATION_SEC, rgb_to_ffmpeg_hex(accent), global_png=OVERLAY_PNG)
         ok, why = video_reels.verify_reel(OUTPUT_REEL, REEL_DURATION_SEC)
         print(f"Yayıncı videolu Reels doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+        _reel_has_publisher_video = bool(ok)
         return ok
     except Exception as exc:
         print(f"Yayıncı videolu Reels üretilemedi, fotoğraflara dönülüyor: {exc}")
@@ -7015,4 +7169,8 @@ def publishing_specialist_gate(
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook hatası Instagram'ı etkileyemez
+        facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)

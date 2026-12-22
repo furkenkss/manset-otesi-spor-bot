@@ -28,6 +28,7 @@ def test_chain():
     sc.next_big_match = lambda *a, **k: None
     sc.history_story = lambda *a, **k: None
     sc.live_comparison = lambda *a, **k: None
+    real_game, g.shorts_oyun.pick_game = g.shorts_oyun.pick_game, lambda *a, **k: None
     # Doğrulamadan geçmeyen ilk haber atlanır, ikincisi kullanılır
     sc.pick_news = lambda p, h, n: next(({"key": k} for k in ("news:a", "news:b") if k not in h), None)
     sc.build_news_script = lambda n: SCRIPT if n["key"] == "news:b" else None
@@ -40,6 +41,18 @@ def test_chain():
     assert "\\n" not in meta["description"] and "\n" in meta["description"]
     for mode in g.CHAIN:
         assert g.pick_content(mode, [], NOW)[0] == "quiz"
+    # Dönüşüm: sıradan haber atlanır, kesinleşmiş büyük olay haber olur; yoksa oyun
+    g.shorts_oyun.pick_game = real_game
+    kind, item = g.pick_content("donusum", ["race:2026-12-21:tur.1:16", "sim:2026-12-21:x"], NOW)
+    meta = g.build_meta(kind, item)
+    assert (kind, item["type"]) == ("game", "career") and item["name"] not in meta["title"] + meta["description"]
+    assert g.AI_VOICE_NOTE not in meta["description"]
+    news = {"news:a": "Sıradan haber", "news:b": "Galatasaray, X'i resmen kadrosuna kattı"}
+    sc.pick_news = lambda p, h, n: next(({"key": k, "title": t} for k, t in news.items() if k not in h), None)
+    sc.build_news_script = lambda n: SCRIPT
+    assert g.pick_content("donusum", [], NOW) == ("news", SCRIPT)
+    assert not sc.is_big_news({"title": "Fenerbahçe'ye resmen teklif iddiası"})
+    assert not sc.is_big_news({"title": "Beşiktaş'tan maç açıklaması"})
 
 
 def test_quiz_rotation():
@@ -139,7 +152,7 @@ def test_kanal_kilidi():
 def test_cron():
     wf = ROOT / ".github/workflows/youtube_shorts_bot.yml"
     slots = cronjob_sync.parse_workflow(wf)
-    assert [(s["slot"], s["mode"]) for s in slots] == [("1007", "news"), ("1437", "gunun_ozel"), ("1807", "quiz")]
+    assert [(s["slot"], s["mode"]) for s in slots] == [("1007", "donusum"), ("1437", "gunun_ozel"), ("1807", "quiz")]
     opts = re.findall(r"^          - (\w+)", wf.read_text(encoding="utf-8"), re.M)
     assert all(s["mode"] in opts and s["mode"] in g.CHAIN for s in slots)
     spor = cronjob_sync.build_jobs(cronjob_sync.parse_workflow(ROOT / ".github/workflows/spor_bot.yml"), "o/r", "spor_bot.yml", "t")

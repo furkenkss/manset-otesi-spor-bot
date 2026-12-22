@@ -159,6 +159,82 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
     return out_path
 
 
+def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, subtitle: str,
+                            highlight: dict | None = None) -> Path:
+    """NBA gecesinin BÜTÜN maçları tek 1080x1920 Story'de (bir gecede en çok 15). Gönderiye yönlendirmez, kendi başına
+    yeter. Satır yüksekliği maç sayısına göre ayarlanır; games ve highlight biçimi build_nba_results_card ile aynı."""
+    Hh, accent = 1920, NBA_BLUE
+    img = Image.new("RGB", (W, Hh), BG_TOP)
+    d = ImageDraw.Draw(img)
+    for y in range(Hh):
+        t = y / Hh
+        d.line([(0, y), (W, y)], fill=tuple(int(BG_TOP[i] * (1 - t) + BG_BOTTOM[i] * t) for i in range(3)))
+    d.rectangle([(0, 0), (W, 10)], fill=accent)
+    hy = 200   # üstte Instagram'ın hesap satırı, altta (son 300 px) yanıt kutusu var
+    fb = _font(28, True)
+    bw = int(d.textlength("NBA", font=fb)) + 64
+    d.rounded_rectangle([(64, hy), (64 + bw, hy + 56)], radius=28, fill=accent)
+    d.text((64 + bw // 2, hy + 28), "NBA", font=fb, fill=text_on(accent), anchor="mm")
+    d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
+    d.text((64, hy + 84), "GECENİN SONUÇLARI", font=_font(56, True), fill=WHITE)
+    d.text((64, hy + 160), subtitle, font=_font(28, True), fill=readable_on_dark(accent))
+    d.line([(64, hy + 208), (W - 64, hy + 208)], fill=LINE, width=2)
+    d.line([(64, hy + 208), (200, hy + 208)], fill=accent, width=4)
+
+    footer_top = Hh - 300
+    hl_h = 150 if highlight else 0
+    area_top, area_bot = hy + 232, footer_top - 24 - (hl_h + 20 if highlight else 0)
+    n = max(1, len(games))
+    gap = 12 if n <= 10 else 8
+    row_h = int(min(150, (area_bot - area_top - 36 - gap * (n - 1)) / n))
+    y0 = area_top + max(0, (area_bot - area_top - 36 - n * row_h - gap * (n - 1)) // 2)
+    d.text((64, y0), "DEPLASMAN", font=_font(20, True), fill=DIM)
+    d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
+    y0 += 36
+    name_sz, score_sz = int(min(40, max(28, row_h * 0.36))), int(min(58, max(36, row_h * 0.52)))
+    sf_w, sf_l = _font(score_sz, True), _font(score_sz, False)
+    for i, g in enumerate(games):
+        top = y0 + i * (row_h + gap)
+        d.rounded_rectangle([(64, top), (W - 64, top + row_h)], radius=16, fill=CARD if i % 2 == 0 else CARD_ALT)
+        d.rounded_rectangle([(64, top), (76, top + row_h)], radius=6, fill=_hex_to_rgb(g.get("away_color", "")))
+        d.rounded_rectangle([(W - 76, top), (W - 64, top + row_h)], radius=6, fill=_hex_to_rgb(g.get("home_color", "")))
+        try:
+            a_s, h_s = int(g.get("away_score") or 0), int(g.get("home_score") or 0)
+        except ValueError:
+            a_s, h_s = 0, 0
+        away_win, home_win = a_s > h_s, h_s > a_s
+        cy = top + row_h // 2
+        an, af = _fit(d, g.get("away_name") or g.get("away_abbr", ""), name_sz, 270)
+        d.text((100, cy), an, font=af, fill=WHITE if away_win else MUTED, anchor="lm")
+        hn, hf = _fit(d, g.get("home_name") or g.get("home_abbr", ""), name_sz, 270)
+        d.text((W - 100, cy), hn, font=hf, fill=WHITE if home_win else MUTED, anchor="rm")
+        d.text((W // 2 - 26, cy), str(a_s), font=sf_w if away_win else sf_l, fill=WHITE if away_win else MUTED, anchor="rm")
+        slim_note = bool(g.get("note")) and row_h < 90   # dar satırda uzatma notu skorun altına sığmaz: çizginin yerine
+        d.text((W // 2, cy), "UZ" if slim_note else "–", font=_font(20 if slim_note else score_sz - 10, True),
+               fill=GOLD if slim_note else DIM, anchor="mm")
+        d.text((W // 2 + 26, cy), str(h_s), font=sf_w if home_win else sf_l, fill=WHITE if home_win else MUTED, anchor="lm")
+        if g.get("note") and not slim_note:
+            d.text((W // 2, top + row_h - 1), g["note"], font=_font(15, True), fill=GOLD, anchor="mb")
+
+    if highlight:
+        top = footer_top - 24 - hl_h
+        hc = _hex_to_rgb(highlight.get("color", ""), GOLD)
+        d.rounded_rectangle([(64, top), (W - 64, top + hl_h)], radius=20, fill=(30, 27, 20), outline=GOLD, width=3)
+        d.text((96, top + 24), "★ " + highlight.get("label", "TÜRK OYUNCU"), font=_font(22, True), fill=GOLD)
+        ln, lf = _fit(d, highlight.get("line", ""), 34, 470)
+        d.text((W - 96, top + 82), ln, font=lf, fill=readable_on_dark(hc), anchor="rm")
+        nm, nf = _fit(d, highlight.get("name", ""), 40, int(W - 192 - 24 - d.textlength(ln, font=lf)))
+        d.text((96, top + 58), nm, font=nf, fill=WHITE)
+        d.text((96, top + 110), highlight.get("team", ""), font=_font(22), fill=MUTED)
+
+    d.line([(64, footer_top), (W - 64, footer_top)], fill=LINE, width=2)
+    d.rounded_rectangle([(64, footer_top + 24), (114, footer_top + 74)], radius=10, fill=accent)
+    d.text((89, footer_top + 49), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
+    d.text((130, footer_top + 49), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
+    img.save(out_path, format="JPEG", quality=93)
+    return out_path
+
+
 def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtitle: str,
                          prev_positions: dict | None = None, highlight_teams: tuple = ()) -> Path:
     """rows: [{pos, team, p, w, d, l, gd, pts}] (tüm lig, 18-20 takım). Sıra değişimi ▲▼ prev_positions'tan."""

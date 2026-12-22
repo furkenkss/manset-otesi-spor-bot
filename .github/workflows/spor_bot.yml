@@ -164,6 +164,10 @@ jobs:
           # Opsiyonel: Cloudflare Workers AI (FLUX) çizim görselleri, ücretsiz katman
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          # Opsiyonel: Reels'i bağlı Facebook sayfasına da yükler (facebook_reels.py). Boşsa kapalı.
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FACEBOOK_REELS: ${{ vars.FACEBOOK_REELS }}
+          FACEBOOK_PUBLISHER_VIDEO: ${{ vars.FACEBOOK_PUBLISHER_VIDEO }}
           FORCE_MODE: ${{ steps.meta.outputs.mode }}
           SKIP_JITTER: ${{ steps.meta.outputs.skip_jitter }}
           RUN_SLOT: ${{ steps.meta.outputs.slot }}
