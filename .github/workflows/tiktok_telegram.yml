@@ -70,7 +70,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 araclar/oyun_ornek.py dryrun_out race
-          python3 -c "import shorts_denetim as d; [print('TEKRAR', d.audit('dryrun_out/race.mp4', {'kind':'game','title':'Süper Lig zirve yarışı','description':'x','key':'k'}, {'type':'race'})) for _ in range(3)]"
+          python3 -c "import shorts_denetim as d; [print('TEKRAR', d.audit('dryrun_out/race.mp4', {'kind':'game','title':'Süper Lig zirve yarışı','description':'x','key':'k'}, {'type':'race','rounds':16})) for _ in range(3)]"
           python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
 
       - name: Üret ve Telegram'a gönder
