@@ -1,0 +1,95 @@
+name: TikTok Videosu (Telegram'a)
+
+# Her gün bir oyun videosunu ve açıklamasını Telegram'a yollar; TikTok'a yüklemeyi furkan elle yapar.
+# KAPALI (22.12.2026): TikTok hesabı henüz yok. Açmak için aşağıdaki schedule bloğunun yorumunu kaldır,
+# cronjob_sync.yml > CRONJOB_WORKFLOW_FILE listesine tiktok_telegram.yml ekle ve senkronu çalıştır.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Değiştirme (cron-job.org köprüsü için)'
+        required: false
+        default: 'tiktok'
+        type: string
+      slot:
+        description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Deneme: Telegram''a gönderme, çıktıyı media dalına koy (2 saat kalır)'
+        required: false
+        default: false
+        type: boolean
+#  schedule:
+#    - cron: '3 15 * * *'  # 18:03 TSİ
+
+concurrency:
+  group: ${{ inputs.dry_run && format('tiktok-dry-{0}', github.run_id) || 'tiktok-telegram' }}
+  cancel-in-progress: false
+
+jobs:
+  send_video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.dry_run && github.ref_name || github.event.repository.default_branch }}
+
+      - name: Slot
+        id: meta
+        env:
+          IN_SLOT: ${{ inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          SLOT="$IN_SLOT"
+          case "$CRON" in
+            '3 15 * * *')
+              echo "mode=tiktok" >> "$GITHUB_OUTPUT"
+              SLOT=1503 ;;
+          esac
+          case "$SLOT" in ''|[0-9][0-9][0-9][0-9]) ;; *) echo "::error::Geçersiz slot"; exit 1 ;; esac
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Gerekli paketleri kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q pillow requests numpy
+
+      - name: Deneme
+        if: inputs.dry_run
+        run: |
+          python3 tiktok_telegram.py --dry-run dryrun_out
+          python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
+
+      - name: Üret ve Telegram'a gönder
+        if: ${{ !inputs.dry_run }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SLOT: ${{ steps.meta.outputs.slot }}
+        run: python3 tiktok_telegram.py --slot "$SLOT"
+
+      - name: Tekrar önleyici geçmişi kaydet
+        if: always() && !inputs.dry_run
+        run: |
+          [ -f .tiktok_history.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .tiktok_history.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore: update tiktok history"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::TikTok geçmişi kaydedilemedi, aynı video tekrar gelebilir."
+          exit 1
