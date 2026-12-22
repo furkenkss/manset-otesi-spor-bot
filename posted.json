@@ -288,7 +288,7 @@
     },
     "2026-12-22": {
       "reels": 5,
-      "posts": 1,
+      "posts": 2,
       "stories": 8,
       "breaking": 0,
       "originals": 1
@@ -310,7 +310,8 @@
     ],
     "2026-12-21": [
       "original_am",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "daily_scores"
     ],
     "2026-12-22": [
       "original_am",
@@ -594,7 +595,6 @@
     "breaking-04": 1797913430.0684943,
     "0504": 1797915912.6943085,
     "breaking-06": 1797920631.9334402,
-    "breaking-12": 1797769423.7830684,
     "1324": 1797859488.685909,
     "breaking-14": 1797863032.9723244,
     "1427": 1797891120.5509918,
@@ -626,7 +626,8 @@
     "0924": 1797931492.1772487,
     "breaking-09": 1797932816.0500948,
     "breaking-10": 1797935050.8911884,
-    "1139": 1797939590.6421008
+    "1139": 1797939590.6421008,
+    "breaking-12": 1797942244.6003814
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -782,6 +783,10 @@
       [
         1797939760.8,
         "story"
+      ],
+      [
+        1797942266.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -789,21 +794,21 @@
     "cooldown_reason": "carousel_publish (hesap yayın kısıtı)",
     "app_blocks": [],
     "policy_v2": true,
-    "last_limit_hit": 1797920134.7,
+    "last_limit_hit": 1797942265.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
       "ts": 1797939590.6,
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "fbb781a1ac",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -873,6 +878,10 @@
       [
         1797939160.5,
         "ed896102e93535cf"
+      ],
+      [
+        1797942266.4,
+        "479b200f19cbdc8b"
       ]
     ],
     "cooldown_warmup": true,
@@ -891,9 +900,14 @@
         "ts": 1797920134.9,
         "step": "carousel_publish",
         "hours": 6
+      },
+      {
+        "ts": 1797942266.0,
+        "step": "post_publish",
+        "hours": 6
       }
     ],
-    "feed_pause_until": 1797941734.9
+    "feed_pause_until": 1797963866.0
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
@@ -1200,9 +1214,9 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 61,
-      "other": 17,
-      "limit": 1
+      "publish": 64,
+      "other": 18,
+      "limit": 2
     }
   },
   "video_specials": {

@@ -74,7 +74,16 @@ def _wrap(draw, text: str, font, max_w: int) -> list[str]:
     return lines
 
 
-def render_outro_frame(profile: str = "sport", pulse: float = 1.0) -> Image.Image:
+_next_reason = ""
+
+
+def set_next_reason(text: str) -> None:
+    """Yalnız sıradaki Reels'in kapanışında gösterilecek takip nedeni (günlük seri: "Her akşam ...")."""
+    global _next_reason
+    _next_reason = str(text or "").strip()
+
+
+def render_outro_frame(profile: str = "sport", pulse: float = 1.0, reason: str = "") -> Image.Image:
     """1080x1920 kapanış karesi. pulse: buton ölçeği (1.0 normal, ~1.06 nabız)."""
     cfg = PROFILES.get(profile, PROFILES["sport"])
     accent = cfg["accent"]
@@ -107,7 +116,7 @@ def render_outro_frame(profile: str = "sport", pulse: float = 1.0) -> Image.Imag
     # Takip nedeni
     rf = _font(44, False)
     y = 960
-    for line in _wrap(d, cfg["reason"], rf, W - 200):
+    for line in _wrap(d, reason or cfg["reason"], rf, W - 200):
         d.text((cx, y), line, font=rf, fill=MUTED, anchor="mm")
         y += 62
 
@@ -141,6 +150,8 @@ def _probe(path: Path) -> dict:
 
 def append_follow_outro(mp4_path, profile: str = "sport") -> bool:
     """mp4'in sonuna takip kapanışı ekler (yerinde). Başarılıysa True; her hatada orijinal dokunulmadan kalır, False."""
+    reason = _next_reason
+    set_next_reason("")  # sonraki Reels'e taşmasın
     src = Path(mp4_path)
     try:
         if not src.exists() or src.stat().st_size < 1000:
@@ -157,7 +168,7 @@ def append_follow_outro(mp4_path, profile: str = "sport") -> bool:
             lines = []
             for i in range(6):
                 p = tmpd / f"f{i}.png"
-                render_outro_frame(profile, 1.06 if i % 2 else 1.0).save(p)
+                render_outro_frame(profile, 1.06 if i % 2 else 1.0, reason).save(p)
                 lines.append(f"file '{p}'\nduration {OUTRO_SEC / 6:.4f}")
             lines.append(f"file '{tmpd / 'f5.png'}'")
             lst = tmpd / "frames.txt"
