@@ -269,6 +269,7 @@ ESPN_IDS = {  # yalnız ESPN takım listelerinden doğrulanan kimlikler
     "Boca Juniors": 5, "River Plate": 16, "Botafogo": 6086, "Cruzeiro": 2022, "Dinamo Kiev": 440, "Malmö FF": 2720,
     "Başakşehir": 7914, "Samsunspor": 11429, "Göztepe": 789, "Konyaspor": 7648, "Kasımpaşa": 6870, "Kocaelispor": 995,
     "Çaykur Rizespor": 7656, "Gençlerbirliği": 996, "Alanyaspor": 9078, "Gaziantep FK": 20070, "Eyüpspor": 20729,
+    "Amed SFK": 132335, "Çorum FK": 132334, "Erzurumspor": 19267, "Rizespor": 7656, "Gaziantep": 20070,
     "New York Red Bulls": 190, "Shanghai Shenhua": 977, "Sydney FC": 5327, "Sagan Tosu": 6911,
 }
 _LOGOS: dict = {}
@@ -282,7 +283,7 @@ def crest(name: str, size: int, team_id=None) -> Image.Image | None:
     if tid not in _LOGOS:
         _LOGOS[tid] = None
         try:
-            r = requests.get(LOGO_URL.format(tid), timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+            r = requests.get(LOGO_URL.format(tid), timeout=5, headers={"User-Agent": "Mozilla/5.0"})
             if r.status_code == 200:
                 img = Image.open(io.BytesIO(r.content)).convert("RGBA")
                 _LOGOS[tid] = img.crop(img.getchannel("A").getbbox())
@@ -712,7 +713,7 @@ def race_scene(item: dict) -> tuple:
         d = ImageDraw.Draw(img)
         q = max(0.0, min(rounds, (t - hook) / step))
         n = int(q)
-        n2, e = min(n + 1, rounds), _ease((q - n) / .75)
+        n2, e = min(n + 1, rounds), _ease((q - n) / .5)
         shown = min(rounds, n + (q - n > .3))
         _text(d, 60, 392, f"{shown}. MAÇ" if shown else "BAŞLIYOR", 92, anchor="lm", maxw=560)
         _text(d, 1020, 412, leaders[shown] or "?", 48, YELLOW, maxw=430, anchor="rm")
@@ -740,6 +741,8 @@ def race_scene(item: dict) -> tuple:
             if width > 260:
                 light = .3 * a[0] + .59 * a[1] + .11 * a[2] > 150
                 _text(d, left, y + 38, name, 42, DARK if light else WHITE, "ExtraBold", maxw=min(width + 44 - left, 330), anchor="lm")
+            # Sollama anında öndeki puan arkadakini örter, rakamlar üst üste binmez
+            d.rounded_rectangle([64 + width, y, 78 + width + 34 * len(str(int(pts + .5))), y + 76], 14, fill=(13, 19, 46))
             _text(d, 78 + width, y + 38, str(int(pts + .5)), 50, YELLOW if round(r) == 0 else WHITE, anchor="lm")
         if t > done + .5 and item.get("comment_cta", True):
             z = _back((t - done - .5) / .4)

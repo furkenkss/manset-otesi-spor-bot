@@ -182,6 +182,14 @@ def _make_monogram_badge(club_key: str, size: int) -> Image.Image:
     return im
 
 
+def _square(im: Image.Image, size: int) -> Image.Image:
+    """Oranı bozmadan saydam kareye yerleştirir."""
+    side = max(im.size)
+    box = Image.new("RGBA", (side, side))
+    box.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    return box.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
     key = _norm_key(club_name)
     if key in _LOGO_CACHE and _LOGO_CACHE[key] is not None:
@@ -207,6 +215,13 @@ def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
                 return im.resize((size, size), Image.Resampling.LANCZOS)
         except Exception as exc:
             print(f"Logo indirilemedi ({club_name}): {str(exc)[:80]}")
+
+    # Listede olmayan ya da inmeyen logo: ESPN (ilgili takımın logosu hep görünsün, kullanıcı isteği 22.12.2026)
+    name = next((n for n in shorts_oyun.ESPN_IDS if shorts_oyun._slug(n) == shorts_oyun._slug(club_name)), "")
+    im = shorts_oyun.crest(name, 500) if name else None
+    if im is not None:
+        _LOGO_CACHE[key] = _square(im, 500)
+        return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
 
     _LOGO_CACHE[key] = _make_monogram_badge(key, 500)  # aynı karede tekrar tekrar indirmeyi deneme
     return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
