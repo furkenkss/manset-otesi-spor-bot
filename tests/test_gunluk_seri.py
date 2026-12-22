@@ -232,6 +232,16 @@ def test_outro_reason_single_use():
     assert follow_outro._next_reason == ""
 
 
+def test_upcoming_match_and_volleyball_label():
+    now = datetime(2026, 12, 22, 22, 15)
+    base = {"c": "SPOR", "d": "2026-12-22 12:00"}
+    t1 = dict(base, t="Galatasaray MCT Technic, Cibona Zagreb'i konuk edecek", s="Karşılaşma saat 20.00'de başlayacak.")
+    assert gs.score_item(t1, "sport", now) <= 0
+    t2 = dict(base, t="Fenerbahçe Medicana, Aras Kargo'yu 3-0 yendi", s="Sultanlar Ligi'nde sarı lacivertliler kazandı.")
+    assert gs.score_item(t2, "sport", now) > 0
+    assert gs.topic_of(t2["t"], "sport")[0] == "VOLEYBOL"
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_") and callable(f):

@@ -83,7 +83,7 @@ _NEWS_EXCLUDE = (r"öldü|ölü\b|hayatını|yaralı|cinayet|saldırı|terör|ş
 _SPORT_TOPICS = (
     ("NBA", r"nba\b|lakers|alperen|cedi osman", 28),
     ("BASKETBOL", r"basketbol|euroleague|potada|mct technic|anadolu efes|fenerbahçe beko|beşiktaş gain", 26),
-    ("VOLEYBOL", r"voleybol|filenin", 26),
+    ("VOLEYBOL", r"voleybol|filenin|sultanlar ligi|efeler ligi|medicana|vakıfbank|eczacıbaşı", 26),
     ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme|temasl?ara başla|görüşme", 38),
     ("SAKATLIK", r"sakat|ameliyat|sahalardan uzak", 34),
     ("CEZA", r"ceza(?!yir)|pfdk|tahkim|kırmızı kart|fifa'dan", 34),
@@ -94,6 +94,9 @@ _SPORT_TOPICS = (
 )
 _SPORT_EXCLUDE = (r"öldü|hayatını kaybet|vefat|cenaze|kalp krizi|kavga|saldırı|şiddet|tutuk|gözaltı|bahis|iddaa|şike|filistin|israil|"
                   r"iddia|canlı yayın|hangi kanalda|saat kaçta|muhtemel")
+# "Gecenin olayı" olmuş bitmiş olaydır: o gün oynanacak maçın duyurusu gece yayınlanınca bayat kalır
+_UPCOMING_RE = re.compile(r"konuk edecek|konuk olacak|karşılaşacak|karşı karşıya gel(?:ecek|iyor)|sahaya çıkacak|"
+                          r"\d{2}[.:]\d{2}['’]?\w*\s+(?:\w+\s+){0,2}(?:başlayacak|oynanacak)|maçın(?:ın)? konuğu")
 _BIG_CLUBS = ("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor")
 _TEASE_RE = re.compile(r"\?|\.\.\.|…|işte |belli oldu$|flaş|bomba|şok|fitil|ne zaman|ne kadar|sorgulama|ekranı|cepte|dikkat|tablosu|sıcak|istedi$|itiraf|dikkat çeken|gündem oldu|olay (?:söz|açıklama)", re.I)
 _DIRTY_RE = re.compile(
@@ -231,6 +234,8 @@ def score_item(it: dict, kind: str, now_tr: datetime) -> int:
     title, summ = it.get("t", ""), it.get("s", "")
     low = _low(f"{it.get('t_orig') or ''} {title} {summ}")
     if re.search(_B + "(?:" + (_NEWS_EXCLUDE if kind == "news" else _SPORT_EXCLUDE) + ")", low):
+        return 0
+    if kind == "sport" and _UPCOMING_RE.search(low):
         return 0
     if len(title) < 20 or _DIRTY_RE.search(title):
         return 0

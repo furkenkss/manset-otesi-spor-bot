@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import sports_cards as sc
+import takim_logo
 from contrast import readable_on_dark, text_on
 
 TR_MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
@@ -188,7 +189,9 @@ def _row(img, d, m: dict, x0: int, x1: int, top: int, h: int, name_sz: int, scor
     al = logo_fn(m.get("away_logo")) if logo_fn and m.get("away_logo") else None
     pad = 16
     hx, ax = x0 + pad, x1 - pad
-    if hl is not None and al is not None:  # logo ya iki takımda da var ya hiç: satır dengesi bozulmasın
+    if (hl is None) != (al is None):  # yalnız birinin logosu varsa diğerine baş harfli disk: satır dengesi bozulmasın
+        hl, al = (lg if lg is not None else takim_logo.initials_logo(m[k]) for lg, k in ((hl, "home"), (al, "away")))
+    if hl is not None and al is not None:
         _paste_logo(img, hl, hx + ls // 2, cy, ls)
         _paste_logo(img, al, ax - ls // 2, cy, ls)
         hx, ax = hx + ls + 12, ax - ls - 12

@@ -262,6 +262,14 @@ def _plate_initials(name: str, size: int) -> Image.Image:
     return m.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def initials_logo(name: str, size: int = 200) -> Image.Image:
+    """Kendi diskini çizen kartlar için: yalnız harfler (saydam zemin)."""
+    from sports_cards import _font
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((size // 2, size // 2), initials(name), font=_font(int(size * 0.42), True), fill=(30, 41, 59, 255), anchor="mm")
+    return im
+
+
 def match_crests(home: str, away: str, size: int, sport: str = "futbol") -> tuple | None:
     """Maç satırı için iki hazır disk. İkisinin de logosu yoksa None; yalnız biri yoksa ona baş harfli disk."""
     logos = [get(home, sport), get(away, sport)]
