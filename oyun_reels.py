@@ -4,11 +4,15 @@
 Mevcut bir akşam Reels turunun yerine geçer, günlük sayı artmaz. Sürekli tekrar olmasın (kullanıcı isteği 22.12.2026):
 en az GAP_DAYS günde bir video; aynı futbolcu bir kez, aynı derbi 40 günde bir (shorts_oyun kilidi).
 Derbi simülasyonu yalnız o derbi DERBY_DAYS gün içinde oynanacaksa çıkar, diğer akşamlar kariyerden tahmin (kullanıcı
-onayı 22.12.2026: derbi yokken çıkan video "bugün derbi mi var" dedirtti). Kural yalnız Instagram içindir.
+onayı 22.12.2026: derbi yokken çıkan video "bugün derbi mi var" dedirtti). Aynı kural TikTok ve YouTube Shorts'ta da
+geçerli (furkan 22.12.2026: TikTok'a derbi yokken derbi videosu geldi): `shorts_oyun.pick_game` derbiyi
+`game_derbies` ile buradan sorar. O iş akışlarında bot.py yüklü değil, bu yüzden hafif ESPN/Maçkolik okuyucuları burada.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+import requests
 
 import shorts_oyun
 
@@ -60,6 +64,80 @@ def upcoming_derbies(now_tr: datetime, fetch_espn, fetch_mackolik=None) -> list:
                     found[pair] = min(ts, found.get(pair, ts))
     # Aynı hafta birden çok derbi varsa yerli derbi sıranın sonuna kalıp kaçmasın
     return sorted(found, key=lambda p: (p[0] not in TR_CLUBS, found[p]))
+
+
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/{}/{}/scoreboard"
+MACKOLIK_URL = "https://www.mackolik.com/perform/p0/ajax/components/competition/livescores/json"
+_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+_GAME_CACHE: dict = {}
+
+
+def espn_reader(get=requests.get):
+    """bot.fetch_espn_scoreboard'un upcoming_derbies'e yeten hafif hâli (yalnız requests). Hata: boş liste."""
+    def fetch(sport, league, month):
+        try:
+            r = get(ESPN_SCOREBOARD.format(sport, league), params={"dates": month}, timeout=8)
+            events = r.json().get("events", []) if r.status_code == 200 else []
+        except Exception as exc:
+            print(f"Derbi programı (ESPN {league}) okunamadı: {str(exc)[:80]}")
+            return []
+        out = []
+        for ev in events:
+            comp = (ev.get("competitions") or [{}])[0]
+            cs = comp.get("competitors") or []
+            if len(cs) < 2:
+                continue
+            home = next((c for c in cs if c.get("homeAway") == "home"), cs[0])
+            away = next((c for c in cs if c.get("homeAway") == "away"), cs[1])
+            st = (comp.get("status") or {}).get("type") or {}
+            try:
+                ts = datetime.fromisoformat(str(ev.get("date", "")).replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                ts = 0.0
+            out.append({"home_id": str((home.get("team") or {}).get("id", "")),
+                        "away_id": str((away.get("team") or {}).get("id", "")),
+                        "state": st.get("state", "pre"), "status_detail": st.get("shortDetail") or st.get("detail", ""),
+                        "start_ts": ts})
+        return out
+    return fetch
+
+
+def mackolik_reader(tz, get=requests.get):
+    """bot.fetch_mackolik_fixtures'ın hafif hâli: yalnız takım adları, durum ve TSİ tarih/saat. Hata: None."""
+    def fetch(day):
+        try:
+            r = get(MACKOLIK_URL, params={"sports[]": "Soccer", "matchDate": day}, timeout=10,
+                    headers={"User-Agent": _UA, "Accept": "application/json", "X-Requested-With": "XMLHttpRequest"})
+            payload = r.json() if r.status_code == 200 else None
+            if not payload or payload.get("status") != "success":
+                return None
+            out = []
+            for m in ((payload.get("data") or {}).get("matches") or {}).values():
+                if not m.get("mstUtc"):
+                    continue
+                dt = datetime.fromtimestamp(int(m["mstUtc"]) / 1000, tz=timezone.utc).astimezone(tz)
+                out.append({"home": str((m.get("homeTeam") or {}).get("name", "")).strip(),
+                            "away": str((m.get("awayTeam") or {}).get("name", "")).strip(),
+                            "state": str(m.get("state", "")), "substate": str(m.get("substate") or ""),
+                            "tr_date": dt.strftime("%Y-%m-%d"), "tr_time": dt.strftime("%H:%M")})
+            return out
+        except Exception as exc:
+            print(f"Derbi programı (Maçkolik {day}) okunamadı: {str(exc)[:80]}")
+            return None
+    return fetch
+
+
+def game_derbies(now_tr: datetime, get=requests.get) -> list:
+    """TikTok/Shorts oyun videoları için upcoming_derbies (saat başına bir kez okunur). Okunamazsa boş: derbi videosu yok."""
+    key = now_tr.strftime("%Y-%m-%d %H")
+    if key not in _GAME_CACHE:
+        try:
+            _GAME_CACHE[key] = upcoming_derbies(now_tr, espn_reader(get), mackolik_reader(now_tr.tzinfo, get))
+        except Exception as exc:
+            print(f"Derbi programı okunamadı, derbi simülasyonu yok: {str(exc)[:80]}")
+            _GAME_CACHE[key] = []
+        print(f"Bu hafta oynanacak derbiler: {_GAME_CACHE[key] or 'yok'}")
+    return _GAME_CACHE[key]
 
 
 def pick(data: dict, now_tr: datetime, derbies=()) -> dict | None:
