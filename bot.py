@@ -4885,6 +4885,16 @@ def get_club_poster_color(team_name: str, fallback: tuple = (30, 58, 138)) -> tu
     return fallback
 
 
+_LOGO_CACHE: dict = {}
+
+
+def _cached_team_logo(url: str):
+    """Aynı turda (Post + Story, tekrar eden rakipler) her logo bir kez indirilir."""
+    if url not in _LOGO_CACHE:
+        _LOGO_CACHE[url] = _download_team_logo(url)
+    return _LOGO_CACHE[url]
+
+
 def _download_team_logo(url: str, size: int = 230) -> Image.Image | None:
     if not url or not url.startswith("http"):
         return None
@@ -5014,7 +5024,8 @@ def build_matchday_image(ev: dict, home_tr: str, away_tr: str, lg_label: str, da
     try:
         if match_day_card.build_card(
             ev, home_tr, away_tr, lg_label, ev.get("venue", ""), date_str, stats, out_path,
-            home_logo=_download_team_logo(ev.get("home_logo", "")), away_logo=_download_team_logo(ev.get("away_logo", "")),
+            home_logo=_cached_team_logo(ev.get("home_logo", "")), away_logo=_cached_team_logo(ev.get("away_logo", "")),
+            logo_fn=_cached_team_logo,
             tv=match_preview.tv_channel(lg_label), is_story=is_story,
         ):
             return
@@ -5024,6 +5035,31 @@ def build_matchday_image(ev: dict, home_tr: str, away_tr: str, lg_label: str, da
         home_tr, away_tr, lg_label, ev["tr_time"], ev.get("venue", ""), date_str, out_path,
         ev.get("home_logo", ""), ev.get("away_logo", ""), is_story=is_story,
     )
+
+
+def run_matchday_card_demo(now_tr: datetime) -> bool:
+    """Yalnız deneme modu (workflow: mode=mac_gunu_karti + dry_run): önümüzdeki 35 günün ilk 4 büyük kulüp Süper Lig
+    maçı için Maç Günü kartını (Post + Story) dryrun_out/ klasörüne çizer. Yayın ve posted.json yok."""
+    if not DRY_RUN:
+        print("::error::mac_gunu_karti modu yalnız deneme modunda (dry_run) çalışır.")
+        return False
+    out_dir = Path("dryrun_out")
+    out_dir.mkdir(exist_ok=True)
+    n = 0
+    for ahead in range(0, 36):
+        for ev in fetch_espn_scoreboard("soccer", "tur.1", (now_tr + timedelta(days=ahead)).strftime("%Y%m%d")):
+            if ev["state"] != "pre" or not match_preview._is_big(f"{ev['home']} {ev['away']}", "tur.1", ()):
+                continue
+            home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
+            stats = match_day_card.fetch_stats(ev, "tur.1")
+            n += 1
+            for story in (False, True):
+                build_matchday_image(ev, home_tr, away_tr, "SÜPER LİG", datetime.strptime(ev["tr_date"], "%Y-%m-%d").strftime("%d.%m.%Y"),
+                                     out_dir / f"mac_gunu_{n}_{'story' if story else 'post'}.jpg", stats, is_story=story)
+            print(f"Maç günü kartı denemesi {n}: {home_tr} - {away_tr}")
+            if n >= 4:
+                return True
+    return n > 0
 
 
 def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> bool:
@@ -6164,6 +6200,9 @@ def main():
 
     data = load_posted()
     account_guard.bind(data, POSTED_FILE)
+    if FORCE_MODE == "mac_gunu_karti":
+        run_matchday_card_demo(now_tr)
+        return
     if FORCE_MODE == "mac_sonu_cizim":
         run_match_drawing_demo(now_tr, date_str, data)
         return
