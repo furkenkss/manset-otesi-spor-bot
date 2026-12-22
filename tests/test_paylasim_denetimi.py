@@ -52,6 +52,10 @@ for keep in ("Reuters ABD'li yetkililere dayandırdığı haberinde görüşmele
              "Reuters'a konuşan kaynaklar anlaşmanın bu hafta imzalanacağını söyledi, taraflar henüz açıklama yapmadı."):
     check(strip_site_header(keep, T) == keep, f"dokunulmaz: {keep[:30]}")
 
+check(strip_site_header("Karar ocak ayında açıklanacak. Fatih Erel 22 Aralık 2026 • Güncelleme: 22 Aralık 2026 İSTANBUL Premier Lig "
+                        "kurallarına göre komisyonun 30 günü bulunuyor.", T)
+      == "Karar ocak ayında açıklanacak. Premier Lig kurallarına göre komisyonun 30 günü bulunuyor.", "AA muhabir/tarih satırı temizlenir")
+
 # --- Hareketli Reels: sağlam video sahte BOZUK sayılmaz, bozuk kare yakalanır
 os.chdir(tempfile.mkdtemp())
 im = Image.new("RGB", (1080, 1920), (10, 14, 25))

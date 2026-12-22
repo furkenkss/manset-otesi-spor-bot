@@ -26,6 +26,9 @@ _EDITION_RE = re.compile(r"\bEDITION\s+Türkçe\s+English\b.{0,160}?\bEspañol\b
 _CREDIT_RE = re.compile(r"^\s*(?:Reuters|AFP|Getty Images|Depo Photos|Shutterstock|IMAGO)\s+(?=[A-ZÇĞİÖŞÜ])")
 # Ajans cümlenin öznesiyse ("Reuters ABD'li yetkililere dayandırdığı haberinde") künye değildir
 _AGENCY_SUBJECT_RE = re.compile(r"haber|muhabir|ajans|aktar|dayandır|bildir|duyur|yazdı|göre|şirket|enstitü|institute|\binc\b", re.I)
+# AA muhabir/tarih satırı: "Fatih Erel 22 Aralık 2026 • Güncelleme: 22 Aralık 2026 İSTANBUL"
+_DAY = r"\d{1,2}\s+(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+20\d{2}"
+_BYLINE_RE = re.compile(rf"(?:(?<=[.!?…]\s)(?:{_W}[\s,]+){{1,6}})?{_DAY}\s*•\s*Güncelleme\s*:\s*{_DAY}\s*(?:[A-ZÇĞİÖŞÜ]{{3,}}(?:/[A-ZÇĞİÖŞÜ]+)?\s+)?")
 _HEAD_LIMIT = 900   # menü/başlık bloğu bundan uzun olmaz; haberin içindeki tarihler kesilmesin
 _MIN_REST = 45
 
@@ -37,7 +40,7 @@ def _low(s: str) -> str:
 def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
-    out = _TAIL_RE.sub(" ", text).strip()
+    out = _BYLINE_RE.sub("", _TAIL_RE.sub(" ", text)).strip()
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
         out = no_credit
