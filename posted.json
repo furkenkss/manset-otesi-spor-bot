@@ -836,14 +836,14 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "56d07ee019",
+    "last_tagset": "9ff484109b",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Bu haberi görmesi gereken arkadaşına gönder."
     ],
     "recent_captions": [
       [
@@ -1663,7 +1663,8 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 13
+        "onay": 13,
+        "engel": 1
       }
     }
   },
@@ -1703,7 +1704,8 @@
   },
   "gol_maket": {
     "tries": {
-      "2026-12-21|Trabzonspor|Kocaelispor": 1
+      "2026-12-21|Trabzonspor|Kocaelispor": 1,
+      "2026-12-22|Fenerbahçe|Erzincanspor": 1
     },
     "last": "2026-12-22",
     "done": [
