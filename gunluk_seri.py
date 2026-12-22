@@ -233,6 +233,8 @@ def score_item(it: dict, kind: str, now_tr: datetime) -> int:
         return 0
     if len(title) < 20 or _DIRTY_RE.search(title):
         return 0
+    if kind == "news" and it.get("c") in ("TEKNOLOJİ", "DÜNYA", "İLGİNÇ"):
+        return 0  # çoğu yabancı kuruluş haberi (22.12.2026 denemesi: yabancı vakfın dolar hibesi)
     label, pts = topic_of(title, kind)
     if not label:
         label, pts = topic_of(summ, kind)
