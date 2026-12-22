@@ -9,8 +9,10 @@ on:
         type: choice
         default: 'news'
         options:
+          - donusum  # büyük olay varsa haber, yoksa sıradaki oyun
+          - game  # kariyerden tahmin / top simülasyonu / zirve yarışı
           - news
-          - gunun_ozel  # günün büyük maçı > tarihte bugün > puan karşılaştırması
+          - gunun_ozel  # günün büyük maçı > tarihte bugün > sıradaki oyun
           - comparison
           - quiz
           - derby
@@ -37,8 +39,8 @@ on:
   schedule:
     # Günde 3 video. cron-job.org aynı slotu tam zamanında tetikler; GitHub'ın saatlerce geciken kopyası slot
     # kilidiyle atlanır. Biçim (tek tırnak, case bloğu) cronjob_sync.py tarafından okunur; saat değişince senkronla.
-    - cron: '7 10 * * *'   # 13:07 TSİ Haber
-    - cron: '37 14 * * *'  # 17:37 TSİ Günün özeli (maç / tarihte bugün / karşılaştırma)
+    - cron: '7 10 * * *'   # 13:07 TSİ Dönüşüm (büyük haber ya da oyun)
+    - cron: '37 14 * * *'  # 17:37 TSİ Günün özeli (maç / tarihte bugün / oyun)
     - cron: '7 18 * * *'   # 21:07 TSİ Quiz
 
 concurrency:
@@ -73,7 +75,7 @@ jobs:
             # Tür çalışma saatinden değil cron'dan gelir: GitHub turu saatlerce geciktirebiliyor
             case "$CRON" in
               '7 10 * * *')
-                echo "mode=news" >> "$GITHUB_OUTPUT" ;;
+                echo "mode=donusum" >> "$GITHUB_OUTPUT" ;;
               '37 14 * * *')
                 echo "mode=gunun_ozel" >> "$GITHUB_OUTPUT" ;;
               '7 18 * * *')

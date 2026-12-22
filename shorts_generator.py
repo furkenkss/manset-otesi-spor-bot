@@ -36,6 +36,7 @@ except ImportError:
     requests = None  # type: ignore
 
 import shorts_content
+import shorts_oyun
 
 try:
     from shorts_telegram import send_reel_for_shorts
@@ -1052,15 +1053,19 @@ def build_comparison_short(
 # Her türün yedek sırası: içerik yoksa bir sonrakine düşer. match = sıradaki büyük maç (derbi dahil).
 CHAIN = {
     "news": ("news", "match", "comparison", "quiz"),
+    # 13:07 turu: büyük olay varsa haber, yoksa sıradaki oyun (kariyerden tahmin / top simülasyonu / zirve yarışı)
+    "donusum": ("big_news", "game", "comparison", "quiz"),
+    "game": ("game", "quiz"),
     "comparison": ("comparison", "quiz"),
     "derby": ("match", "comparison", "quiz"),
     "record": ("history", "comparison", "quiz"),
     "quiz": ("quiz", "comparison"),
-    # 17:37 turu: günün maçı > tarihte bugün > puan karşılaştırması
-    "gunun_ozel": ("match", "history", "comparison", "quiz"),
+    # 17:37 turu: günün maçı > tarihte bugün > sıradaki oyun
+    "gunun_ozel": ("match", "history", "game", "comparison", "quiz"),
 }
 # shorts_telegram.py'nin tanıdığı tür adları
-_TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz"}
+_TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz",
+                  "game": "quiz"}
 
 
 def _load_posted() -> dict:
@@ -1075,17 +1080,24 @@ def _load_posted() -> dict:
 def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[str, dict]:
     """(tür, içerik) döner. Hiçbir kaynak içerik vermezse RuntimeError."""
     for kind in CHAIN[mode]:
-        if kind == "news":
+        if kind in ("news", "big_news"):
             posted, tried = _load_posted(), list(history)
             item = None
-            for _ in range(4):  # senaryosu doğrulamadan geçmeyen haberi atla, sıradakini dene
+            attempts = 0
+            while attempts < 4:  # senaryosu doğrulamadan geçmeyen haberi atla, sıradakini dene
                 news = shorts_content.pick_news(posted, tried, now_tr)
                 if not news:
                     break
+                if kind == "big_news" and not shorts_content.is_big_news(news):
+                    tried.append(news["key"])
+                    continue
+                attempts += 1
                 item = shorts_content.build_news_script(news)
                 if item:
                     break
                 tried.append(news["key"])
+        elif kind == "game":
+            item = shorts_oyun.pick_game(history, now_tr)
         elif kind == "match":
             item = shorts_content.next_big_match(now_tr, history)
         elif kind == "history":
@@ -1095,12 +1107,14 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         else:
             item = shorts_content.pick_quiz(history)
         if item:
-            return kind, item
+            return "news" if kind == "big_news" else kind, item
         print(f"Shorts: '{kind}' için uygun içerik yok, sıradaki türe geçiliyor.")
     raise RuntimeError("Hiçbir türde içerik bulunamadı.")
 
 
 def render(kind: str, item: dict, out_path: str) -> str:
+    if kind == "game":
+        return shorts_oyun.build(item, out_path)
     if kind == "quiz":
         return build_quiz_short(item["question"], item["options"], item["correct_index"], item["fact"],
                                 clubs=item.get("clubs", ()), out_path=out_path)
@@ -1121,9 +1135,10 @@ def build_meta(kind: str, item: dict) -> dict:
         tags = ["#SporQuiz", "#Spor"]
     else:
         title, desc, tags = item["title"], f"{item['description']}\n{item['cta']}", list(item["hashtags"])
+    note = "" if kind == "game" else f"\n{AI_VOICE_NOTE}"  # oyunlarda seslendirme yok
     if "#Shorts" not in tags:
         tags.append("#Shorts")
-    desc = f"{desc}\n\nInstagram: @mansetotesispor\n{AI_VOICE_NOTE}\n\n{' '.join(tags)}"
+    desc = f"{desc}\n\nInstagram: @mansetotesispor{note}\n\n{' '.join(tags)}"
     return {"kind": kind, "title": title, "description": desc, "tags": [t.lstrip("#") for t in tags], "key": item["key"]}
 
 
@@ -1145,7 +1160,7 @@ def main() -> None:
     meta = build_meta(kind, item)
     print(f"Shorts üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB, {_probe_duration(out):.1f} sn)")
     print(f"Tür: {kind} • Başlık: {meta['title']}")
-    print(f"İçerik: {json.dumps(item, ensure_ascii=False)}")
+    print(f"İçerik: {json.dumps({k: v for k, v in item.items() if k != 'teams'}, ensure_ascii=False)}")
     if args.meta_out:
         with open(args.meta_out, "w", encoding="utf-8") as fh:
             json.dump(meta, fh, ensure_ascii=False, indent=2)
