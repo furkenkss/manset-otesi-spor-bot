@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageStat
 
+import takim_logo
 from contrast import text_on
 
 CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
@@ -624,7 +625,7 @@ def _brand_band(W: int, H: int, text: str) -> Image.Image:
 
 def build_grid_reel(images: list, captions: list, out_mp4, duration: float = 10.0, music_m4a=None,
                     brand_text: str = "@mansetotesispor", accent=GOLD, work_dir=None, final_image=None,
-                    min_images: int = 3) -> Path:
+                    min_images: int = 3, logos=()) -> Path:
     """Dikey 1080x1920 Reels: her panel (Ken Burns, alt kısımda caption) sırayla, en sonda 2x2 ızgara.
     Segmentler eşit uzunlukta (n panel + 1 ızgara); 4 panelde ızgara ≈ son 2 sn. Doğrulama başarısızsa RuntimeError."""
     import video_reels as vr
@@ -661,6 +662,8 @@ def build_grid_reel(images: list, captions: list, out_mp4, duration: float = 10.
         t = _fit_text_layer(cap, W - 90, 300, max_size=230)
         ov.alpha_composite(t, ((W - t.width) // 2, y0 + S - t.height - 60))
         draw_badge(ov, accent, margin=40)
+        for j, lg in enumerate(logos):
+            takim_logo.paste(ov, lg, 100 + j * 134, y0 + 80, 120)
         ov.alpha_composite(band)
         _add(frame, ov, i, motions[i % len(motions)])
 
@@ -672,6 +675,9 @@ def build_grid_reel(images: list, captions: list, out_mp4, duration: float = 10.
     with Image.open(gpath) as g:
         gh = int(W * g.height / g.width)
         gov.alpha_composite(g.convert("RGBA").resize((W, gh), Image.LANCZOS), (0, (H - gh) // 2 - 60))
+    if not final_image:  # hazır maç sonu kartının logoları zaten üstünde
+        for j, lg in enumerate(logos):
+            takim_logo.paste(gov, lg, 90 + j * 114, 160, 100)
     gov.alpha_composite(band)
     _add(gframe, gov, n, "zoom_in")
 

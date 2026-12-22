@@ -25,6 +25,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
+import takim_logo
 from contrast import readable_on_dark
 
 # ----------------------------------------------------------------------------
@@ -1403,10 +1404,11 @@ def _draw_pitch(im, alpha=0.06):
 
 def render_match_flow_reel(out_path, home, away, home_score, away_score, competition, goals, brand,
                            home_color=None, away_color=None, date_str="", source_note="Veri: ESPN",
-                           duration=14.0, audio_path=None, stats=None):
+                           duration=14.0, audio_path=None, stats=None, logos=None):
     """Maç akışı: skor 0-0'dan başlar, zaman çizelgesi imleci gole ulaştıkça artar.
 
     stats: [(etiket, ev_değer, deplasman_değer), ...] (en çok 5 satır, okunamayan satır atlanır);
+    logos: (ev, deplasman) kulüp logoları (PIL); ikisi de varsa baş harfli rozetin yerine geçer.
     verilirse çizelge imleci 90'a varınca "MAÇ İSTATİSTİKLERİ" çubukları açılır, verilmezse
     aynı alanda gol listesi gösterilir.
     """
@@ -1463,6 +1465,9 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
     h_bf = _fit_text(h_ini, 2 * BR - 22, 34, 18, True, 1)[0]
     a_bf = _fit_text(a_ini, 2 * BR - 22, 34, 18, True, 1)[0]
     h_bt, a_bt = _text_on(hc), _text_on(ac)
+    crests = {}
+    if logos and logos[0] is not None and logos[1] is not None:
+        crests = {"home": takim_logo.ready(logos[0], 2 * BR + 8), "away": takim_logo.ready(logos[1], 2 * BR + 8)}
 
     # Zaman çizelgesi geometrisi
     LX0, LX1 = 100, 980
@@ -1594,7 +1599,11 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
             lab = f"{mm_}'" + ("  İY" if mm_ == 45 else "")
             bd.text((x, LY + 34), lab, font=tickf, fill=GREY, anchor="ma")
 
-    def badge(im, d, cx, cy, col, ini, bf, tcol, a):
+    def badge(im, d, cx, cy, col, ini, bf, tcol, a, side):
+        if crests:
+            _disc(im, cx, cy, BR + 9, col, a)   # takım renginde halka
+            takim_logo.paste(im, crests[side], cx, cy, 2 * BR + 8, a)
+            return
         _disc(im, cx, cy, BR + 4, WHITE, 0.9 * a)
         _disc(im, cx, cy, BR, col, a)
         _text(d, (cx, cy + 1), ini, bf, tcol, a, anchor="mm")
@@ -1617,7 +1626,7 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
         _text(d, (W - SAFE_X, 414), "DEPLASMAN", _font(20, True), DIM, a2, anchor="ra")
         # sol takım
         bcx = SAFE_X + BR
-        badge(im, d, bcx, NY + 8, hc, h_ini, h_bf, h_bt, a2)
+        badge(im, d, bcx, NY + 8, hc, h_ini, h_bf, h_bt, a2, "home")
         lh = int(hsz * 1.2)
         yy = NY + 8 - lh * len(hl) / 2 + lh / 2
         for ln in hl:
@@ -1625,7 +1634,7 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
             yy += lh
         # sağ takım
         bcx = W - SAFE_X - BR
-        badge(im, d, bcx, NY + 8, ac, a_ini, a_bf, a_bt, a2)
+        badge(im, d, bcx, NY + 8, ac, a_ini, a_bf, a_bt, a2, "away")
         lh = int(asz * 1.2)
         yy = NY + 8 - lh * len(al_) / 2 + lh / 2
         for ln in al_:
@@ -1818,8 +1827,8 @@ def render_match_flow_reel(out_path, home, away, home_score, away_score, competi
 
 
 def render_standings_reel(out_path, rows, title, subtitle, source_note, brand, highlight=(),
-                          duration=14.0, audio_path=None):
-    """Puan durumu: satırlar yukarıdan aşağı kayarak gelir, puanlar sayaçla artar."""
+                          duration=14.0, audio_path=None, logo_fn=None):
+    """Puan durumu: satırlar yukarıdan aşağı kayarak gelir, puanlar sayaçla artar. logo_fn(takım adı) -> logo ya da None."""
     brand = _check_brand(brand)
     duration = _check_duration(duration, 6.0)
     if not isinstance(rows, (list, tuple)) or len(rows) == 0:
@@ -1856,6 +1865,11 @@ def render_standings_reel(out_path, rows, title, subtitle, source_note, brand, h
     # Sütunlar (merkez x)
     C_POS = SAFE_X + 38
     X_TEAM = SAFE_X + 82
+    LS = max(20, ch - 8)
+    crests = [takim_logo.ready(logo_fn(r["team"]), LS) if logo_fn else None for r in rs]
+    X_LOGO = X_TEAM + LS / 2 - 8
+    if any(c is not None for c in crests):
+        X_TEAM += LS + 6
     C = {"p": 600, "w": 664, "d": 728, "l": 792, "gd": 878, "pts": 962}
     team_w = (C["p"] - 34) - X_TEAM
 
@@ -1910,6 +1924,7 @@ def render_standings_reel(out_path, rows, title, subtitle, source_note, brand, h
             cy = y + ch / 2 + 1
             _text(d, (C_POS + dx, cy), r["pos"], num_b, WHITE if i < 4 else GREY, e, anchor="mm")
             tfnt, tname = team_fonts[i]
+            takim_logo.paste(im, crests[i], X_LOGO + dx, y + ch / 2, LS, e)
             _text(d, (X_TEAM + dx, cy), tname, tfnt, WHITE, e, anchor="lm")
             for key in ("p", "w", "d", "l"):
                 _text(d, (C[key] + dx, cy), r[key], num_f, (203, 213, 225), e, anchor="mm")
@@ -1931,10 +1946,11 @@ def render_standings_reel(out_path, rows, title, subtitle, source_note, brand, h
 
 def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, brand,
                         duration=14.0, audio_path=None,
-                        highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "başakşehir")):
+                        highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "başakşehir"), crest_fn=None):
     """Günün fikstürü: maç satırları sırayla sağdan kayarak gelir, büyük takımlar parlar.
 
     rows: en çok 8 sözlük {"time", "home", "away", "league", "tv"(ops.)}; saat sırasına göre.
+    crest_fn(ev, deplasman, boy) -> iki hazır logo diski ya da None (takim_logo.match_crests).
     """
     brand = _check_brand(brand)
     duration = _check_duration(duration, 8.0)
@@ -1973,6 +1989,12 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
     big = int(min(40, max(24, ch * 0.36)))
     small = int(min(26, max(17, ch * 0.22)))
     prep = []
+    LS = int(min(72, ch * 0.62))
+    crests = [crest_fn(r["home"], r["away"], LS) if crest_fn else None for r in rs]
+    info_w = X_MID1 - X_MID0
+    if any(crests):
+        side_w -= LS + 4
+        info_w -= 2 * (LS + 12)
     for r in rs:
         fh, lh_, sh = _fit_text(r["home"], side_w, big, 18, True, 1)
         fa, la_, sa = _fit_text(r["away"], side_w, big, 18, True, 1)
@@ -1980,7 +2002,7 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
         f = _font(s_, True)
         home_t, away_t = _ellipsize(r["home"], f, side_w), _ellipsize(r["away"], f, side_w)
         info = " • ".join(x for x in (r["league"], r["tv"]) if x)
-        inf, il, _ = _fit_text(info, X_MID1 - X_MID0, small, 14, False, 1) if info else (_font(small, False), [""], small)
+        inf, il, _ = _fit_text(info, info_w, small, 14, False, 1) if info else (_font(small, False), [""], small)
         name_l = _tr_lower(r["home"] + " " + r["away"])
         prep.append((f, home_t, away_t, inf, il[0], any(h in name_l for h in hl)))
 
@@ -2019,6 +2041,9 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
             _text(d, ((bx0 + bx1) / 2, y + ch / 2 + 1), r["time"], tmf, tc, e, anchor="mm")
             # Takımlar
             top = y + (ch * 0.38 if itxt else ch * 0.5)
+            if crests[i]:
+                takim_logo.paste(im, crests[i][0], X_MID0 + LS / 2 - 4 + dx, y + ch / 2, LS, e)
+                takim_logo.paste(im, crests[i][1], X_MID1 - LS / 2 + 8 + dx, y + ch / 2, LS, e)
             _text(d, (CX - 24 + dx, top), ht, f, WHITE, e, anchor="rm")
             _text(d, (CX + dx, top), "-", dash_f, GREY, e, anchor="mm")
             _text(d, (CX + 24 + dx, top), at, f, WHITE, e, anchor="lm")

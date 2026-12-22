@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import takim_logo
 import tr_names
 from contrast import readable_on_dark, text_on
 
@@ -107,8 +108,16 @@ def _footer(d: ImageDraw.ImageDraw, accent: tuple, source: str) -> None:
     d.text((W - 64, H - 61), source, font=_font(24), fill=MUTED, anchor="rm")
 
 
+def _logo_pair(logo_fn, g: dict) -> tuple | None:
+    """NBA satırının (deplasman, ev sahibi) logoları; biri bile yoksa None (kısaltmalı eski görünüm)."""
+    if not logo_fn:
+        return None
+    a, h = (logo_fn(g.get(f"{s}_full") or g.get(f"{s}_name") or g.get(s, "")) for s in ("away", "home"))
+    return (a, h) if a is not None and h is not None else None
+
+
 def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, subtitle: str,
-                           highlight: dict | None = None, page: str = "") -> Path:
+                           highlight: dict | None = None, page: str = "", logo_fn=None) -> Path:
     """games: [{away_abbr, away_name, away_score, away_color, home_abbr, home_name, home_score, home_color}]
     En fazla 6 maç sığar (vurgu kutusu varsa 5). Kazanan skor beyaz-kalın, kaybeden soluk."""
     img, d, y = _base(NBA_BLUE, "NBA", date_str, "GECENİN SONUÇLARI", subtitle + (f"  •  {page}" if page else ""))
@@ -129,14 +138,23 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
         d.rounded_rectangle([(64, top), (76, top + row_h)], radius=6, fill=ac)
         d.rounded_rectangle([(W - 76, top), (W - 64, top + row_h)], radius=6, fill=hc)
         cy = top + row_h // 2
-        # Deplasman (sol)
-        d.text((100, cy - 18), g.get("away_abbr", "")[:4], font=_font(38, True), fill=WHITE if away_win else MUTED, anchor="lm")
-        an, af = _fit(d, g.get("away_name", ""), 22, 250, bold=False)
-        d.text((100, cy + 24), an, font=af, fill=MUTED, anchor="lm")
-        # Ev sahibi (sağ)
-        d.text((W - 100, cy - 18), g.get("home_abbr", "")[:4], font=_font(38, True), fill=WHITE if home_win else MUTED, anchor="rm")
-        hn, hf = _fit(d, g.get("home_name", ""), 22, 250, bold=False)
-        d.text((W - 100, cy + 24), hn, font=hf, fill=MUTED, anchor="rm")
+        logos = _logo_pair(logo_fn, g)
+        if logos:  # kısaltma yerine takım logosu (kullanıcı kuralı 22.12.2026)
+            takim_logo.paste(img, logos[0], 146, cy, 88)
+            takim_logo.paste(img, logos[1], W - 146, cy, 88)
+            an, af = _fit(d, g.get("away_name", ""), 32, 186)
+            d.text((206, cy), an, font=af, fill=WHITE if away_win else MUTED, anchor="lm")
+            hn, hf = _fit(d, g.get("home_name", ""), 32, 186)
+            d.text((W - 206, cy), hn, font=hf, fill=WHITE if home_win else MUTED, anchor="rm")
+        else:
+            # Deplasman (sol)
+            d.text((100, cy - 18), g.get("away_abbr", "")[:4], font=_font(38, True), fill=WHITE if away_win else MUTED, anchor="lm")
+            an, af = _fit(d, g.get("away_name", ""), 22, 250, bold=False)
+            d.text((100, cy + 24), an, font=af, fill=MUTED, anchor="lm")
+            # Ev sahibi (sağ)
+            d.text((W - 100, cy - 18), g.get("home_abbr", "")[:4], font=_font(38, True), fill=WHITE if home_win else MUTED, anchor="rm")
+            hn, hf = _fit(d, g.get("home_name", ""), 22, 250, bold=False)
+            d.text((W - 100, cy + 24), hn, font=hf, fill=MUTED, anchor="rm")
         # Skor (orta)
         sf_w, sf_l = _font(54, True), _font(54, False)
         d.text((W // 2 - 34, cy), str(a_s), font=sf_w if away_win else sf_l, fill=WHITE if away_win else DIM, anchor="rm")
@@ -160,7 +178,7 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
 
 
 def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, subtitle: str,
-                            highlight: dict | None = None) -> Path:
+                            highlight: dict | None = None, logo_fn=None) -> Path:
     """NBA gecesinin BÜTÜN maçları tek 1080x1920 Story'de (bir gecede en çok 15). Gönderiye yönlendirmez, kendi başına
     yeter. Satır yüksekliği maç sayısına göre ayarlanır; games ve highlight biçimi build_nba_results_card ile aynı."""
     Hh, accent = 1920, NBA_BLUE
@@ -204,10 +222,16 @@ def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, su
             a_s, h_s = 0, 0
         away_win, home_win = a_s > h_s, h_s > a_s
         cy = top + row_h // 2
-        an, af = _fit(d, g.get("away_name") or g.get("away_abbr", ""), name_sz, 270)
-        d.text((100, cy), an, font=af, fill=WHITE if away_win else MUTED, anchor="lm")
-        hn, hf = _fit(d, g.get("home_name") or g.get("home_abbr", ""), name_sz, 270)
-        d.text((W - 100, cy), hn, font=hf, fill=WHITE if home_win else MUTED, anchor="rm")
+        logos, ls = _logo_pair(logo_fn, g), int(min(92, row_h * 0.8))
+        shift = ls + 4 if logos else 0
+        if logos:
+            takim_logo.paste(img, logos[0], 90 + ls / 2, cy, ls)
+            takim_logo.paste(img, logos[1], W - 90 - ls / 2, cy, ls)
+        name_w = 270 - max(0, shift - 3)
+        an, af = _fit(d, g.get("away_name") or g.get("away_abbr", ""), name_sz, name_w)
+        d.text((100 + shift, cy), an, font=af, fill=WHITE if away_win else MUTED, anchor="lm")
+        hn, hf = _fit(d, g.get("home_name") or g.get("home_abbr", ""), name_sz, name_w)
+        d.text((W - 100 - shift, cy), hn, font=hf, fill=WHITE if home_win else MUTED, anchor="rm")
         d.text((W // 2 - 26, cy), str(a_s), font=sf_w if away_win else sf_l, fill=WHITE if away_win else MUTED, anchor="rm")
         slim_note = bool(g.get("note")) and row_h < 90   # dar satırda uzatma notu skorun altına sığmaz: çizginin yerine
         d.text((W // 2, cy), "UZ" if slim_note else "–", font=_font(20 if slim_note else score_sz - 10, True),
@@ -236,7 +260,7 @@ def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, su
 
 
 def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtitle: str,
-                         prev_positions: dict | None = None, highlight_teams: tuple = ()) -> Path:
+                         prev_positions: dict | None = None, highlight_teams: tuple = (), logo_fn=None) -> Path:
     """rows: [{pos, team, p, w, d, l, gd, pts}] (tüm lig, 18-20 takım). Sıra değişimi ▲▼ prev_positions'tan."""
     prev_positions = prev_positions or {}
     img, d, y = _base(SUPERLIG_RED, "SÜPER LİG", date_str, "PUAN DURUMU", subtitle)
@@ -252,6 +276,9 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
         d.text((x, y + 10), k, font=hf, fill=DIM, anchor="ra")
     y += 44
     hl = tuple(h.lower() for h in highlight_teams)
+    logos = [logo_fn(str(r.get("team", ""))) if logo_fn else None for r in rows]
+    ls = row_h - 10 if any(lg is not None for lg in logos) else 0
+    tx = 176 + (ls + 12 if ls else 0)
     for i, r in enumerate(rows):
         top = y + i * row_h
         team = str(r.get("team", ""))
@@ -272,8 +299,9 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
         f_reg, f_b = _font(fs), _font(fs, True)
         d.text((100, cy), str(pos), font=f_b, fill=WHITE, anchor="mm")
         d.text((142, cy), arrow, font=_font(fs - 6, True), fill=ac, anchor="mm")
-        tn, tf = _fit(d, team, fs, 380)
-        d.text((176, cy), tn, font=tf, fill=GOLD if is_hl else WHITE, anchor="lm")
+        takim_logo.paste(img, logos[i], 176 + ls / 2, cy, ls)
+        tn, tf = _fit(d, team, fs, 556 - tx)
+        d.text((tx, cy), tn, font=tf, fill=GOLD if is_hl else WHITE, anchor="lm")
         vals = {"O": r.get("p"), "G": r.get("w"), "B": r.get("d"), "M": r.get("l"), "AV": r.get("gd"), "P": r.get("pts")}
         for k, x in cols.items():
             d.text((x, cy), str(vals[k] if vals[k] is not None else ""), font=f_b if k == "P" else f_reg,
@@ -285,7 +313,7 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
 
 def build_match_result_card(home: str, away: str, home_score, away_score, league: str, date_str: str,
                             out_path: Path, goals: list[dict] | None = None, stats: list[tuple] | None = None,
-                            accent: tuple = SUPERLIG_RED, story: bool = False) -> Path:
+                            accent: tuple = SUPERLIG_RED, story: bool = False, logos: tuple | None = None) -> Path:
     """Maç sonu kartı: büyük skor, iki tarafa ayrılmış gol dakikaları, istatistik çubukları.
     goals: [{minute, player, side: 'home'|'away', tag}]  stats: [(etiket, ev_değer, dep_değer)]
     story=True: 1080x1920 Story. İçerik (goller + istatistik) boş alanı dolduracak şekilde büyütülür ve dikey ortalanır;
@@ -330,6 +358,11 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     d.text((90, ny + 42), "EV SAHİBİ", font=_font(18, True), fill=DIM, anchor="lm")
     d.text((W - 90, ny), an, font=af, fill=WHITE, anchor="rm")
     d.text((W - 90, ny + 42), "DEPLASMAN", font=_font(18, True), fill=DIM, anchor="rm")
+    if logos and logos[0] is not None and logos[1] is not None:
+        ls = 170 if story or bare else 112
+        ly = ny + 42 + (18 if story or bare else 12) + ls // 2
+        takim_logo.paste(img, logos[0], 90 + ls / 2, ly, ls)
+        takim_logo.paste(img, logos[1], W - 90 - ls / 2, ly, ls)
     result = "BERABERE" if hs == as_ else (f"{tr_names.tr_upper(home)} KAZANDI" if hs > as_ else f"{tr_names.tr_upper(away)} KAZANDI")
     rt, rf = _fit(d, result, 28 if story else 24, W - 260)
     d.text((W // 2, top + blk - (40 if story else 38)), rt, font=rf, fill=GOLD, anchor="mm")
@@ -467,7 +500,7 @@ def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int
 
 def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, subtitle: str,
                            story: bool = False, max_games: int = 8,
-                           highlight_terms: tuple = ("houston", "rockets")) -> Path:
+                           highlight_terms: tuple = ("houston", "rockets"), logo_fn=None) -> Path:
     """Gece NBA fikstürü: deplasman @ ev sahibi, TSİ saat, yayıncı şeridi.
     games: [{tr_time, away, away_abbr, away_full, away_color, home, home_abbr, home_full, home_color}]
     Satır yüksekliği maç sayısına göre büyür; az maçta kart boş kalmaz, blok dikeyde ortalanır.
@@ -529,7 +562,15 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
         lab_f = _font(min(24, max(16, nm_sz - 6)), True)
         lab = "★ ALPEREN ŞENGÜN"
         name_w = 300 if not hl else int(W // 2 - 100 - d.textlength(lab, font=lab_f) / 2 - 18)
-        if two_line:
+        logos = _logo_pair(logo_fn, g)
+        if two_line and logos:  # kısaltma yerine takım logosu
+            ls = int(row_h * 0.58)
+            for lg, cx, name, x, anc in ((logos[0], 100 + ls / 2, g.get("away_full") or g.get("away", ""), 100, "lm"),
+                                         (logos[1], W - 100 - ls / 2, g.get("home_full") or g.get("home", ""), W - 100, "rm")):
+                takim_logo.paste(img, lg, cx, cy - int(row_h * 0.13), ls)
+                nm, nf = _fit(d, name, nm_sz, name_w, bold=True)
+                d.text((x, cy + int(row_h * 0.33)), nm, font=nf, fill=WHITE, anchor=anc)
+        elif two_line:
             d.text((100, cy - int(row_h * 0.14)), a_abbr, font=_font(ab_sz, True), fill=WHITE, anchor="lm")
             an, af = _fit(d, g.get("away_full") or g.get("away", ""), nm_sz, name_w, bold=False)
             d.text((100, cy + int(row_h * 0.22)), an, font=af, fill=MUTED, anchor="lm")
@@ -537,10 +578,14 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
             hn, hf = _fit(d, g.get("home_full") or g.get("home", ""), nm_sz, name_w, bold=False)
             d.text((W - 100, cy + int(row_h * 0.22)), hn, font=hf, fill=MUTED, anchor="rm")
         else:
-            an, af = _fit(d, g.get("away") or a_abbr, 32, 300)
-            d.text((100, cy), an, font=af, fill=WHITE, anchor="lm")
-            hn, hf = _fit(d, g.get("home") or h_abbr, 32, 300)
-            d.text((W - 100, cy), hn, font=hf, fill=WHITE, anchor="rm")
+            ls = int(row_h * 0.78) if logos else 0
+            if logos:
+                takim_logo.paste(img, logos[0], 92 + ls / 2, cy, ls)
+                takim_logo.paste(img, logos[1], W - 92 - ls / 2, cy, ls)
+            an, af = _fit(d, g.get("away") or a_abbr, 32, 300 - ls)
+            d.text((100 + ls + (4 if ls else 0), cy), an, font=af, fill=WHITE, anchor="lm")
+            hn, hf = _fit(d, g.get("home") or h_abbr, 32, 300 - ls)
+            d.text((W - 100 - ls - (4 if ls else 0), cy), hn, font=hf, fill=WHITE, anchor="rm")
         # Orta: TSİ saat hapı ve @
         tf = _font(int(min(60, max(26, 30 * k))), True)
         tt = str(g.get("tr_time", "")) or "--:--"

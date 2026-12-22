@@ -32,6 +32,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
+import takim_logo
 from contrast import readable_on_dark, text_on
 
 W, H = 1080, 1920
@@ -919,7 +920,7 @@ def _wrap_px(text: str, font, max_w: int, max_lines: int) -> list[str] | None:
 
 
 def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, category: str, header: str,
-                       brand: dict, accent: tuple) -> Path | None:
+                       brand: dict, accent: tuple, logos=()) -> Path | None:
     """Geri sayım listesinin bir maddesi: büyük sıra numarası + başlık. Sığmayan başlıkta None (madde atlanır)."""
     img = _shade_layer()
     d = ImageDraw.Draw(img)
@@ -943,6 +944,7 @@ def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, categor
         d.text((70, y), ln, font=_font(size), fill=(255, 255, 255, 255))
         y += int(size * 1.22)
     d.text((70, 1585), brand["handle"], font=_font(30), fill=(255, 255, 255, 240), anchor="lm")
+    takim_logo.paste_row(img, list(logos), W - 70, 1070, 110)
     img.save(out_png)
     return out_png
 
@@ -1067,7 +1069,7 @@ def video_to_framed_clip(src: Path, out_mp4: Path, duration: float, top: int = 3
 def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dict, accent: tuple, accent_hex: str,
                     queries_for, data: dict, profile: str, synth_wav_fn=None, per_item: float = 2.8,
                     forbidden_tags: tuple = DEFAULT_FORBIDDEN, pixabay_category: str = "",
-                    photo_for=None) -> dict | None:
+                    photo_for=None, logos_for=None) -> dict | None:
     """Hızlı geçişli geri sayım listesi (5..1). `items`: [{"title", "category"}] (1. madde en önemli).
     Her madde kendi telifsiz klibi üstünde; klip bulunamayan maddede koyu zemin. Başarılıysa {"credit", "records"}.
     `photo_for(item, out_img)`: True → maddede haberin kendi fotoğrafı (hareketli) kullanılır; False → madde belirli
@@ -1081,7 +1083,8 @@ def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dic
     used = set(data.get("video_clips_used", []))
     segs, records = [], []
     for rank, it in order:
-        ov = _list_item_overlay(work / f"item_{rank}.png", rank, total, it["title"], it.get("category", ""), header, brand, accent)
+        ov = _list_item_overlay(work / f"item_{rank}.png", rank, total, it["title"], it.get("category", ""), header, brand, accent,
+                                logos=logos_for(it) if logos_for else ())
         if ov is None:
             print(f"Liste videosu: başlık sığmadı, madde atlandı: {it['title'][:50]}")
             continue

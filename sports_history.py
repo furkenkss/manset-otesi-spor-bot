@@ -23,6 +23,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+import takim_logo
 from contrast import readable_on_dark, text_on
 
 BANK_PATH = Path(__file__).with_name("assets") / "spor_tarihte_bugun.json"
@@ -469,6 +470,11 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     tag = tr_upper(event["tag"])
     tw = int(d.textlength(tag, font=tf2)) + 40
     tw = min(tw, max_w)
+    in_title, in_score = takim_logo.teams_in(event["title"]), takim_logo.teams_in(event.get("score") or "")
+    logos = [lg for lg in (takim_logo.get(n, sp) for n, sp in (in_score if len(in_score) > len(in_title) else in_title)) if lg is not None]
+    if logos and tw + len(logos) * 100 < max_w:
+        takim_logo.paste_row(canvas, logos, W - margin, y + tag_h // 2 - 6, 88)
+        d = ImageDraw.Draw(canvas, "RGBA")
     d.rounded_rectangle([(margin, y), (margin + tw, y + tag_h)], radius=12, fill=(*accent, 40), outline=(*accent, 200), width=2)
     d.text((margin + 20, y + tag_h // 2), tag, font=tf2, fill=(*readable_on_dark(accent), 255), anchor="lm")
     y += tag_h + 30

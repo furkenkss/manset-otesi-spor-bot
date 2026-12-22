@@ -62,6 +62,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
 import insights_weekly
+import takim_logo
 import tr_names
 from gemini_client import generate_content
 from media_host import publish_media
@@ -2098,6 +2099,11 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
                     "own_goal": bool(d.get("ownGoal")),
                     "penalty": bool(d.get("penaltyKick")),
                 })
+            for _c in (home, away):
+                _t = _c.get("team", {})
+                for _n in {_t.get("displayName", ""), _t.get("shortDisplayName", ""),
+                           tr_names.pick_team_name(_t) if sport == "soccer" else _t.get("name", "")}:
+                    takim_logo.register(_n, _t.get("logo", ""), "futbol" if sport == "soccer" else "nba")
             parsed.append({
                 "id": str(ev.get("id", "")),
                 "home_id": str(home.get("team", {}).get("id", "")),
@@ -2161,6 +2167,8 @@ def fetch_euroleague_games(now_tr: datetime) -> list:
             h_score = home_obj.get("score") if isinstance(home_obj, dict) else None
             a_score = away_obj.get("score") if isinstance(away_obj, dict) else None
             played = bool(g.get("played")) or (h_score is not None and a_score is not None and (int(h_score) > 0 or int(a_score) > 0))
+            for _nm, _club in ((home_name, home_club), (away_name, away_club)):
+                takim_logo.register(_nm, (_club.get("images") or {}).get("crest", ""))
             if home_name and away_name:
                 results.append({
                     "home": home_name,
@@ -2200,6 +2208,9 @@ def fetch_superlig_standings(limit: int | None = 6) -> list:
         rows = []
         for idx, ent in enumerate(entries if limit is None else entries[:limit], start=1):
             team_name = tr_names.pick_team_name(ent.get("team", {}))
+            _lg = (ent.get("team", {}).get("logos") or [{}])[0].get("href", "")
+            for _n in (team_name[:18], normalize_tr_sports_name(team_name[:18])):
+                takim_logo.register(_n, _lg)
             stats = {s.get("name"): s.get("displayValue", "0") for s in ent.get("stats", [])}
             rows.append({
                 "pos": str(idx),
@@ -2508,7 +2519,8 @@ def build_table_card_image(
         if m_sched:
             _, tm_str, match_str, lg_str = m_sched.groups()
             lg_str = (lg_str or "").strip()
-            match_str = re.sub(r"\s*-\s*", "  –  ", match_str.strip())
+            home_n, away_n = takim_logo.split_match(match_str)
+            match_str = f"{home_n}  –  {away_n}" if home_n and away_n else match_str.strip()
             lg_color = _LEAGUE_BADGE_COLORS.get(split_league_label(lg_str)[0].lower(), accent)
 
             # Sol renkli vurgu + saat kapsülü
@@ -2531,16 +2543,25 @@ def build_table_card_image(
                 right_limit = lx1 - 18
 
             # Orta takım adı (otomatik sığdırma)
-            max_mw = right_limit - (tx2 + 22)
+            ls = min(58, card_h - 20)
+            crests = takim_logo.match_crests(home_n, away_n, ls) if home_n and away_n else None
+            max_mw = right_limit - (tx2 + 22) - (2 * (ls + 10) if crests else 0)
             row_f = font_row
-            for sz in (32, 30, 28, 26, 24, 22):
+            for sz in (32, 30, 28, 26, 24, 22, 20, 18):
                 cand_f = load_font(sz, bold=True)
                 bb = draw.textbbox((0, 0), match_str, font=cand_f)
                 if (bb[2] - bb[0]) <= max_mw:
                     row_f = cand_f
                     break
                 row_f = cand_f
-            draw.text((tx2 + 22, y + card_h // 2), match_str, font=row_f, fill=TEXT_WHITE, anchor="lm")
+            if crests and draw.textlength(match_str, font=row_f) > max_mw:
+                crests = None  # iki uzun ad + uzun lig etiketi: yazı etikete binmesin
+            text_x = tx2 + 22 + (ls + 10 if crests else 0)
+            if crests:
+                takim_logo.paste(canvas, crests[0], tx2 + 18 + ls / 2, y + card_h // 2, ls)
+                takim_logo.paste(canvas, crests[1], text_x + draw.textlength(match_str, font=row_f) + 10 + ls / 2, y + card_h // 2, ls)
+                draw = ImageDraw.Draw(canvas)
+            draw.text((text_x, y + card_h // 2), match_str, font=row_f, fill=TEXT_WHITE, anchor="lm")
         else:
             # Genel satır (Puan durumu, Tarihte bugün, Skor vb.)
             draw.rounded_rectangle([(76, y + 18), (85, y + card_h - 18)], radius=4, fill=(*accent, 255))
@@ -2652,7 +2673,8 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
         p = Path(f"{prefix}_{i}.jpg")
         page = f"{i + 1}/{len(chunks)}" if len(chunks) > 1 else ""
         sports_cards.build_nba_results_card(ch, p, date_str, f"{night_label} • {len(games)} maç",
-                                            highlight=highlight if i == 0 else None, page=page)
+                                            highlight=highlight if i == 0 else None, page=page,
+                                            logo_fn=takim_logo.get_nba)
         paths.append(p)
     lines = [f"{g['away_name']} {g['away_score']}-{g['home_score']} {g['home_name']}" for g in games]
     if highlight:
@@ -2682,7 +2704,8 @@ def build_superlig_standings_slide(data: dict, date_str: str, subtitle: str, out
         r["team"] = normalize_tr_sports_name(r["team"]) if "normalize_tr_sports_name" in globals() else r["team"]
     prev = data.get("prev_standings", {}) or {}
     sports_cards.build_standings_card(st, out_path, date_str, subtitle, prev_positions=prev,
-                                      highlight_teams=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"))
+                                      highlight_teams=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"),
+                                      logo_fn=takim_logo.get)
     spor_metin.record_standings(data, st)   # "puan durumuna etkisi" satırı için maç öncesi kıyas görüntüsü
     data["prev_standings"] = {r["team"]: int(r["pos"]) for r in st}
     return st
@@ -2758,7 +2781,7 @@ def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict
             data_reels.render_fixture_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
             duration=12.0, rows=items, title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?",
             date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
-            brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)))
+            brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)), crest_fn=takim_logo.match_crests)
     except Exception as exc:
         print(f"::warning::Fikstür Reels üretilemedi, kart Post'una dönülüyor: {exc}")
         return None
@@ -2822,6 +2845,7 @@ def groups_in_order(groups: dict) -> list:
 
 # Maçkolik canlı sonuç JSON'u (kullanıcı önerisi 21.12.2026): Türkçe takım adları ve ESPN'de olmayan Ziraat Türkiye
 # Kupası burada var. Fikstürün ana kaynağı; yanıt vermezse (ara sıra boş/HTML dönüyor) ESPN'e düşülür.
+MACKOLIK_LOGO_URL = "https://file.mackolikfeeds.com/teams/{}"
 MACKOLIK_LIVESCORES_URL = "https://www.mackolik.com/perform/p0/ajax/components/competition/livescores/json"
 # (ülke, Maçkolik yarışma adı) -> fikstür etiketi. Lig adları sponsorla değişebildiği için "Trendyol " öneki atılarak bakılır.
 MACKOLIK_COMPETITIONS = {
@@ -2876,6 +2900,9 @@ def fetch_mackolik_fixtures(date_iso: str, tries: int = 3) -> list | None:
                     comps[c.get("id")] = label
             out = []
             for m in (data.get("matches") or {}).values():
+                for _t in (m.get("homeTeam") or {}, m.get("awayTeam") or {}):  # ESPN'de olmayan alt lig kulüpleri
+                    if m.get("competitionId") in comps and _t.get("id"):
+                        takim_logo.register(_t.get("name", ""), MACKOLIK_LOGO_URL.format(_t["id"]))
                 label = comps.get(m.get("competitionId"))
                 if not label or not m.get("mstUtc"):
                     continue
@@ -2992,7 +3019,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             import sports_cards
             # NBA geleneği: deplasman @ ev sahibi
             rows = [f"{ev['tr_time']} | {ev['away']} @ {ev['home']}" for ev in upcoming[:8]]
-            sports_cards.build_nba_fixture_card(upcoming, POST_IMAGE, date_str, "Tüm maç saatleri TSİ", story=False)
+            sports_cards.build_nba_fixture_card(upcoming, POST_IMAGE, date_str, "Tüm maç saatleri TSİ", story=False,
+                                                logo_fn=takim_logo.get_nba)
             caption = (
                 f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
                 + "\n".join(rows)
@@ -3004,7 +3032,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             _p_ok = publish_feed_post(p_url, sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "nba_fixture_night", count_key, _p_ok)
             sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str,
-                                                "Yeni post yayında" if _p_ok else "Tüm maç saatleri TSİ", story=True)
+                                                "Yeni post yayında" if _p_ok else "Tüm maç saatleri TSİ", story=True,
+                                                logo_fn=takim_logo.get_nba)
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if "nba_fixture_night" not in done_specials:
                 done_specials.append("nba_fixture_night")
@@ -3048,8 +3077,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         groups = {}  # lig etiketi -> [(büyük_kulüp, saat, satır)]
 
         def _add_fixture(label, home, away, tm):
-            h_tr = _short_team(normalize_tr_sports_name(home))
-            a_tr = _short_team(normalize_tr_sports_name(away))
+            h_tr, a_tr = _card_team(home), _card_team(away)
             line = f"{tm} | {h_tr}-{a_tr} ({label})"
             is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
             groups.setdefault(label, []).append((0 if is_big else 1, tm, line))
@@ -3065,16 +3093,16 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 continue
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
-                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                    h_tr = _card_team(ev["home"])
+                    a_tr = _card_team(ev["away"])
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     groups.setdefault(label, []).append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
-                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
-                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                    h_tr = _card_team(ev["home"])
+                    a_tr = _card_team(ev["away"])
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     groups.setdefault("EuroLeague", []).append((0 if is_big else 1, ev["tr_time"], line))
@@ -3159,24 +3187,24 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         ]:
             for ev in fetch_espn_scoreboard(sport, lg, today_espn):
                 if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
-                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                    h_tr = _card_team(ev["home"])
+                    a_tr = _card_team(ev["away"])
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
         # ESPN'de olmayan Türkiye Kupası / TFF Süper Kupa maçları Maçkolik'ten
         for ev in fetch_mackolik_fixtures(today_key) or []:
             if ev["label"] in MACKOLIK_ONLY_LABELS and mackolik_upcoming(ev, today_key):
-                h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
-                a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                h_tr = _card_team(ev["home"])
+                a_tr = _card_team(ev["away"])
                 line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({ev['label']})"
                 is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                 matches.append((0 if is_big else 1, ev["tr_time"], line))
         try:
             for ev in fetch_euroleague_games(now_tr):
                 if ev.get("tr_date") == today_key and not ev.get("played"):
-                    h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
-                    a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                    h_tr = _card_team(ev["home"])
+                    a_tr = _card_team(ev["away"])
                     line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
                     is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                     matches.append((0 if is_big else 1, ev["tr_time"], line))
@@ -3242,8 +3270,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             ]:
                 for ev in fetch_espn_scoreboard(sport, lg, d_espn):
                     if ev["tr_date"] == d_key or ev["state"] == "pre":
-                        h_tr = _short_team(normalize_tr_sports_name(ev["home"]))
-                        a_tr = _short_team(normalize_tr_sports_name(ev["away"]))
+                        h_tr = _card_team(ev["home"])
+                        a_tr = _card_team(ev["away"])
                         line = f"{d_lbl} {ev['tr_time']} | {h_tr}-{a_tr} ({l_lbl})"
                         is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                         wk_matches.append((0 if is_big else 1, d_key, ev["tr_time"], line))
@@ -3344,7 +3372,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             # Bu Story yalnız sabah gönderisi çıkmadıysa çalışır: yönlendirecek gönderi yok, bütün maçlar Story'nin içinde
             import sports_cards
             games, hl = _nba_night_games(finished)
-            sports_cards.build_nba_results_story(games, STORY_IMAGE, date_str, f"Dün gece • {len(games)} maç", highlight=hl)
+            sports_cards.build_nba_results_story(games, STORY_IMAGE, date_str, f"Dün gece • {len(games)} maç", highlight=hl,
+                                                logo_fn=takim_logo.get_nba)
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("nba_results")
             if _s_ok:
@@ -3374,6 +3403,10 @@ def _football_result_sections(day_key: str) -> tuple[list, int]:
             pending += 1
             continue
         groups.setdefault("EuroLeague", []).append(dict(g, goals=[], note="", time=g["tr_time"]))
+    for ms in groups.values():  # ESPN'de eşi bulunmayan maçın logosu takım adından
+        for m in ms:
+            for side in ("home", "away"):
+                m[f"{side}_logo"] = m.get(f"{side}_logo") or takim_logo.url(m[side])
     return [(FIXTURE_TITLES.get(lbl, lbl.upper()), groups[lbl]) for lbl in groups_in_order(groups)], pending
 
 
@@ -3804,7 +3837,7 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
         ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, 14.0, MUSIC_M4A,
                                         brand_text="@mansetotesispor • MAÇ SONU", accent=accent, work_dir=work,
                                         final_image=final_card if final_card and Path(final_card).exists() else None,
-                                        min_images=2)
+                                        min_images=2, logos=takim_logo.pair(ev["home"], ev["away"]) or ())
         print(f"Maç sonu çizim Reels'i hazır: {len(imgs)} onaylı çizim + maç sonu kartı ({', '.join(caps)}).")
         return True
     except Exception as exc:
@@ -3834,7 +3867,7 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
             duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
             competition=lg_title, goals=goals, brand=dict(SPORT_VIDEO_BRAND, accent=accent),
             home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
-            date_str=date_str[:10], source_note="Veri: ESPN", stats=stats)
+            date_str=date_str[:10], source_note="Veri: ESPN", stats=stats, logos=takim_logo.pair(ev["home"], ev["away"]))
     except Exception as exc:
         print(f"::warning::Maç sonu videosu üretilemedi, kart Post'una dönülüyor: {exc}")
         return None
@@ -3916,7 +3949,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             stats = fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", ""))
             import sports_cards
             sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
-                                                 date_str, POST_IMAGE, goals=goals, stats=stats, accent=accent)
+                                                 date_str, POST_IMAGE, goals=goals, stats=stats, accent=accent,
+                                                 logos=takim_logo.pair(ev["home"], ev["away"]))
             hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_base.lower())
             goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
             caption = sanitize_and_validate_caption(
@@ -4310,6 +4344,8 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     cat_r = draw.textbbox((100, y_cursor + 4), category, font=font_cat)[2]
     draw.rounded_rectangle([(70, y_cursor - 6), (cat_r + 18, y_cursor + 52)], radius=10, fill=(7, 11, 20, 215))
     draw.rectangle([(70, y_cursor), (82, y_cursor + 46)], fill=(*accent, 255))
+    if takim_logo.paste_row(img, takim_logo.news_logos(title, summary), W - 70, y_cursor + 14, 96) != W - 70:
+        draw = ImageDraw.Draw(img)
     draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*readable_on_dark(accent), 255))
     y_cursor += 68
 
@@ -4525,6 +4561,7 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
 
     y = 415 if (bg_image and bg_image.exists()) else 240
     draw.rectangle([(80, y), (92, y + 42)], fill=accent)
+    takim_logo.paste_row(img, takim_logo.news_logos(title, summary), W - 80, y + 12, 96)
     draw.text((110, y + 4), category, font=font_cat, fill=readable_on_dark(accent))
     y += 68
 
@@ -4586,6 +4623,7 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
 
     y = 740 if (bg_image and bg_image.exists()) else 480
     draw.rectangle([(80, y), (94, y + 48)], fill=accent)
+    takim_logo.paste_row(img, takim_logo.news_logos(article["title"], article["summary"]), W - 80, y + 14, 112)
     draw.text((116, y + 4), article["category"], font=font_cat, fill=readable_on_dark(accent))
     y += 80
 
@@ -4632,7 +4670,8 @@ def build_story_image(today_items: list, fallback_article: dict, date_str: str):
     for idx, item in enumerate(items, start=1):
         draw.rounded_rectangle([(80, y), (1000, y + 260)], radius=18, fill=CARD_DARK)
         draw.text((115, y + 28), f"{idx}. {item['category']}", font=font_src, fill=ACCENT_EMERALD)
-        line_y = y + 76
+        takim_logo.paste_row(img, takim_logo.news_logos(item["title"], item.get("sum", "")), 975, y + 42, 64)
+        line_y = y + 82
         for line in textwrap.wrap(item["title"], width=34)[:3]:
             draw.text((115, line_y), line, font=font_item, fill=TEXT_WHITE)
             line_y += 50
@@ -5112,6 +5151,15 @@ def _short_team(name: str, n: int = 16) -> str:
     return cut if " " in name[:n] else name
 
 
+def _card_team(name: str) -> str:
+    """Kart satırındaki kısa takım adı; kısaltılmış ad da aynı logoyu bulur (takim_logo)."""
+    full = normalize_tr_sports_name(name)
+    short = _short_team(full)
+    for n in (full, short):
+        takim_logo.alias(n, name)
+    return short
+
+
 def normalize_tr_sports_name(name: str) -> str:
     out = tr_names.fix_team_name((name or "").strip())
     for src, dst in TURKISH_NAME_MAP:
@@ -5130,14 +5178,9 @@ def get_club_poster_color(team_name: str, fallback: tuple = (30, 58, 138)) -> tu
     return fallback
 
 
-_LOGO_CACHE: dict = {}
-
-
 def _cached_team_logo(url: str):
     """Aynı turda (Post + Story, tekrar eden rakipler) her logo bir kez indirilir."""
-    if url not in _LOGO_CACHE:
-        _LOGO_CACHE[url] = _download_team_logo(url)
-    return _LOGO_CACHE[url]
+    return takim_logo.fetch(url)
 
 
 def _download_team_logo(url: str, size: int = 230) -> Image.Image | None:
@@ -6231,7 +6274,8 @@ def build_illustration_reel(article: dict, date_str: str, data: dict) -> bool:
         accent = get_dynamic_accent(article["category"], article["title"])
         brand = f"@mansetotesispor • {article.get('category', '')}".strip(" •")
         ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, REEL_DURATION_SEC, MUSIC_M4A,
-                                        brand_text=brand, accent=accent, work_dir=work)
+                                        brand_text=brand, accent=accent, work_dir=work,
+                                        logos=takim_logo.news_logos(article.get("title", ""), article.get("summary", "")))
         print(f"Yapay zekâ çizimi (FLUX, Cloudflare): {len(imgs)} panel + ızgara Reels hazır.")
         return True
     except Exception as exc:
@@ -6288,6 +6332,13 @@ def _publish_video_special(data: dict, now_tr: datetime, caption: str, res: dict
     return bool(ok)
 
 
+def _series_logos(it: dict) -> list:
+    """Serinin maddesindeki takımların logoları: maçta iki takım, haberde başlıkta geçen kulüpler."""
+    if it.get("teams"):
+        return list(takim_logo.pair(*it["teams"]) or ())
+    return takim_logo.news_logos(it.get("head") or it.get("t", ""), f"{it.get('t', '')} {it.get('detail', '')}", limit=2)
+
+
 def _publish_daily_series(kind: str, items: list, now_tr: datetime, data: dict, brand: dict) -> bool:
     """Bölümü çizer ve yayınlar; bölüm numarası ve kilit yalnız yayın başarılıysa ilerler."""
     if not items:
@@ -6297,7 +6348,8 @@ def _publish_daily_series(kind: str, items: list, now_tr: datetime, data: dict, 
     no = gunluk_seri.next_no(data)
     res = video_reels.render_data_reel(
         gunluk_seri.render_series_reel, OUTPUT_REEL, data=data, profile=kind, synth_wav_fn=_video_synth_wav,
-        duration=gunluk_seri.DURATION, kind=kind, items=items, no=no, date_str=gunluk_seri.date_tr(now_tr), brand=brand)
+        duration=gunluk_seri.DURATION, kind=kind, items=items, no=no, date_str=gunluk_seri.date_tr(now_tr), brand=brand,
+        logos=[_series_logos(it) for it in items])
     if not res:
         save_posted(data)
         return False
@@ -6422,7 +6474,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 competition=lg_title, goals=goals, brand=dict(brand, accent=get_dynamic_accent(lg_label, "")),
                 home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
                 date_str=now_tr.strftime("%d.%m.%Y"), source_note="Veri: ESPN",
-                stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")))
+                stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
+                logos=takim_logo.pair(ev["home"], ev["away"]))
             done.append("match_flow")
             if res:
                 headline = f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}"
@@ -6451,7 +6504,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
             res = video_reels.render_data_reel(
                 data_reels.render_standings_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
                 duration=14.0, rows=rows, title="Süper Lig puan durumu", subtitle=f"{rows[0].get('p', '')}. hafta sonrası",
-                source_note="Veri: ESPN", brand=brand, highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"))
+                source_note="Veri: ESPN", brand=brand, highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"),
+                logo_fn=takim_logo.get)
             done.append("standings")
             if res:
                 top = "\n".join(f"{r['pos']}. {r['team']} {r['pts']} puan" for r in rows[:5])
@@ -6487,7 +6541,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 queries_for=lambda it: pick_pixabay_queries({"title": it.get("title", ""), "summary": it.get("sum", ""),
                                                              "category": it.get("category", "")}),
                 forbidden_tags=tuple(PIXABAY_FORBIDDEN_TAGS) + video_reels.DEFAULT_FORBIDDEN, pixabay_category="sports",
-                photo_for=_list_item_photo)
+                photo_for=_list_item_photo,
+                logos_for=lambda it: takim_logo.news_logos(it.get("title", ""), it.get("sum", "")))
             if res:
                 cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
                        + "\n\nBugünün en büyük spor haberi hangisiydi? Numarasını yaz.\n\n"
@@ -6579,7 +6634,7 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
         _d = datetime.strptime(ev["tr_date"], "%Y-%m-%d")
         sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
                                              f"{_d:%d.%m.%Y}" + date_str[10:], POST_IMAGE, goals=goals, stats=stats,
-                                             accent=accent)
+                                             accent=accent, logos=takim_logo.pair(ev["home"], ev["away"]))
         if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
             goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
             caption = sanitize_and_validate_caption(
@@ -6593,6 +6648,44 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
     print("Deneme: hiçbir maç için onaylı çizim Reels'i üretilemedi (ayrıntı yukarıda).")
     write_step_summary("DENEME - MAÇ SONU ÇİZİM REELS", "Üretilemedi", "Ayrıntı logda")
     return False
+
+
+def run_logo_demo(now_tr: datetime, date_str: str) -> None:
+    """Yalnız deneme modu (mode=logolar): takım logolu kartları gerçek veriyle dryrun_out/ klasörüne çizer, logosu
+    bulunamayan takımları loga yazar. Yayın ve posted.json yok."""
+    if not DRY_RUN:
+        print("::error::logolar modu yalnız deneme modunda (dry_run) çalışır.")
+        return
+    import sports_cards
+    out = Path("dryrun_out")
+    out.mkdir(exist_ok=True)
+    rows, missing = [], set()
+    for ahead in range(0, 3):
+        for ev in fetch_mackolik_fixtures((now_tr + timedelta(days=ahead)).strftime("%Y-%m-%d")) or []:
+            for n in (ev["home"], ev["away"]):
+                if takim_logo.get(n) is None:
+                    missing.add(n)
+            rows.append(f"{ev['tr_time']} | {_card_team(ev['home'])}-{_card_team(ev['away'])} ({ev['label']})")
+    print(f"Logo denemesi: {len(rows)} maç, logosu bulunamayan takımlar: {', '.join(sorted(missing)) or 'yok'}")
+    for i in range(0, min(len(rows), 24), 8):
+        build_table_card_image("GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Deneme", rows[i:i + 8], "", date_str,
+                               out / f"logo_fikstur_{i // 8}.jpg")
+    st = fetch_superlig_standings(limit=None)
+    for r in st:
+        r["team"] = normalize_tr_sports_name(r["team"])
+    if st:
+        sports_cards.build_standings_card(st, out / "logo_puan.jpg", date_str, "Deneme", logo_fn=takim_logo.get)
+    nba = [e for d in (0, 1) for e in fetch_espn_scoreboard("basketball", "nba", (now_tr - timedelta(days=d)).strftime("%Y%m%d"))]
+    pre, post = [e for e in nba if e["state"] == "pre"], [e for e in nba if e["state"] == "post"]
+    if pre:
+        sports_cards.build_nba_fixture_card(pre, out / "logo_nba_fikstur.jpg", date_str, "Deneme", logo_fn=takim_logo.get_nba)
+    if post:
+        sports_cards.build_nba_results_story(_nba_card_games(post), out / "logo_nba_sonuc.jpg", date_str, "Deneme",
+                                             logo_fn=takim_logo.get_nba)
+    for i, (h_, a_) in enumerate((("Galatasaray", "Fenerbahçe"), ("Beşiktaş", "Trabzonspor"))):
+        sports_cards.build_match_result_card(h_, a_, 0, 0, "DENEME KARTI", date_str, out / f"logo_mac_{i}.jpg",
+                                             logos=takim_logo.pair(h_, a_))
+    print("Logo denemesi bitti.")
 
 
 def main():
@@ -6625,6 +6718,9 @@ def main():
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
         elif not try_daily_series_reel(now_tr, data, demo=True):
             print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
+    if FORCE_MODE == "logolar":
+        run_logo_demo(now_tr, date_str)
         return
     if FORCE_MODE == "mac_gunu_karti":
         run_matchday_card_demo(now_tr)
@@ -6712,7 +6808,8 @@ def main():
     if mode == "story" and data["daily_counts"][today_key].get("stories", 0) < MAX_DAILY_STORIES:
         if son_denetim.run_special(match_preview.try_publish, now_tr, data, date_str, STORY_IMAGE, big_clubs=TURKISH_BIG_CLUBS,
                                      upload=upload_to_imgbb, publish=publish_story,
-                                     standings_fn=fetch_superlig_standings, color_fn=get_club_poster_color):
+                                     standings_fn=fetch_superlig_standings, color_fn=get_club_poster_color,
+                                     logo_fn=takim_logo.get):
             data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("MAÇ ÖNÜ STORY", "Kim kazanır?", "Maç önü Story yayınlandı")
