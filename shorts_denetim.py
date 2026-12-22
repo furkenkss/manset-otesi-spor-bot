@@ -26,7 +26,7 @@ MIN_SEC, MAX_SEC = 8, 60  # 1 dakikayı aşan Short'ta tek telif talebi videoyu 
 _BROKEN_RE = re.compile("Ã|Ä|Å|â€|\ufffd|\\b(?:None|nan|undefined)\\b|\\{\\w*\\}")
 _BET_RE = re.compile(r"\b(?:bahis\w*|iddaa\w*|kupon\w*|banko|casino|garanti kazan\w*|kesin kazan\w*|oranlar[ıi]?)\b", re.I)
 _BAIT_RE = re.compile(r"şok(?:e| eden)|inanamayacak|bomba gibi|görmeden geçme|son dakika bomba", re.I)
-_NEEDS_NOTICE = {"sim", "marble", "penalty"}
+_NEEDS_NOTICE = {"sim"}
 
 
 def fingerprint(video) -> str:

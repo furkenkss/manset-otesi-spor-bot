@@ -33,7 +33,7 @@ def test_metin():
                          ({"title": "Şoke eden kariyer yolu"}, "tuzağı"), ({"key": ""}, "anahtarı")):
         assert any(word in x for x in d.check_text({**META, **change}, ITEM)), change
     assert any("daha önce" in x for x in d.check_text(META, ITEM, ["career:drogba"]))
-    assert any("simülasyon" in x for x in d.check_text(META, {"type": "penalty"}))
+    assert any("simülasyon" in x for x in d.check_text(META, {"type": "sim"}))
     quiz = {"question": "Hangisi ofsayttır?", "options": ["Gol", "Kornerden gol", "Taç", "Aut"], "correct_index": 1}
     assert d.check_text({**META, "kind": "quiz", "description": "Hangisi ofsayttır?"}, quiz) == []
 
