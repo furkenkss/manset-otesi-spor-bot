@@ -80,12 +80,12 @@ _NEWS_EXCLUDE = (r"öldü|ölü\b|hayatını|yaralı|cinayet|saldırı|terör|ş
                  r"cumhurbaşkanlığı seçim|erken seçim|chp|ak parti|dem parti|mhp|imamoğlu|savaş|füze|deprem|kripto|bitcoin|coin|"
                  r"avrupa merkez bankası|amb'|\bamb\b|fed\b|ecb\b|sendikasyon|tahvil|bono\b|halka arz|bilanço|net kâr|güne (?:yükseliş|düşüş|artı|eksi)|güne .{0,30}başladı|hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
 _SPORT_TOPICS = (
-    ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme", 38),
+    ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme|temasl?ara başla|görüşme", 38),
     ("SAKATLIK", r"sakat|ameliyat|sahalardan uzak", 34),
     ("CEZA", r"ceza(?!yir)|pfdk|tahkim|kırmızı kart|fifa'dan", 34),
     ("MİLLİ TAKIM", r"milli takım|a milli|montella|milliler", 36),
-    ("REKOR", r"rekor|tarihi|ilk kez|barajını", 36),
     ("NBA", r"nba\b|lakers|alperen|cedi osman", 28),
+    ("REKOR", r"rekor|tarihi|ilk kez|barajını", 36),
     ("BASKETBOL", r"basketbol|euroleague|potada", 26),
     ("VOLEYBOL", r"voleybol|filenin", 26),
     ("AVRUPA", r"uefa|şampiyonlar ligi|avrupa ligi|konferans ligi|real madrid|premier lig|la liga", 30),
@@ -245,6 +245,8 @@ def score_item(it: dict, kind: str, now_tr: datetime) -> int:
         pts -= 18  # bilgi saklayan başlık
     if kind == "sport":
         pts += 18 if any(c in low for c in _BIG_CLUBS) else 0
+        if re.search(r"konuk (?:edecek|olacak|ediyor|oluyor)|karşılaşacak|karşı karşıya|yarın", _low(title)):
+            pts -= 25  # henüz oynanmamış maç "gecenin olayı" değil
     elif it.get("world"):
         return 0  # yabancı ülke ekonomisi okurun cebine dokunmuyor
     if it.get("d") and it["d"] < now_tr.strftime("%Y-%m-%d") and now_tr.hour >= 4:
@@ -325,10 +327,11 @@ def fx_item(usd: list, eur: list) -> dict | None:
 # ---------------------------------------------------------------- metin yazımı (Gemini + kural)
 def _prompt(items: list, kind: str) -> str:
     rows = "\n".join(f"[{i}] BAŞLIK: {it['t']} | METİN: {it.get('s') or '-'}" for i, it in enumerate(items))
-    ask = ("Bu serinin adı 'Cebine dokunan 3 gelişme'. YALNIZ sıradan bir vatandaşın gelirini, giderini, borcunu ya da iş "
-           "imkânını doğrudan etkileyen haberleri al; şirket/banka/borsa/kurum haberini atla." if kind == "news" else "Okuyan, ne olduğunu ve kime olduğunu anlasın.")
+    ask = ("etki: haberin sıradan bir vatandaşın gelirine, giderine, borcuna ya da iş imkânına etkisi "
+           "(3 doğrudan, 2 belirgin, 1 dolaylı, 0 yok; şirket, banka, borsa ve kurum içi haber 0)." if kind == "news"
+           else "etki: haberin spor izleyicisi için önemi (3 çok önemli: sonuç, imza, sakatlık, ceza; 1 sıradan; 0 haber değeri yok).")
     return (
-        "Türkçe haber editörüsün. Aşağıdaki her haber için bir video kartı metni yaz. " + ask + "\n"
+        "Türkçe haber editörüsün. Aşağıdaki her haber için bir video kartı metni yaz.\n"
         "KURALLAR:\n"
         "- YALNIZCA verilen başlık ve metindeki bilgiyi kullan. Tahmin, yorum, dış bilgi, tavsiye YOK.\n"
         f"- baslik: en çok {MAX_HEAD - 20} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
@@ -338,8 +341,9 @@ def _prompt(items: list, kind: str) -> str:
         "Başlıkta ya da metinde oran, tutar veya skor varsa mutlaka yaz; rakam yoksa boş bırak.\n"
         f"- detay: başlıkta OLMAYAN ek bilgiyi veren tek tam cümle, en çok {MAX_DETAIL - 15} karakter. Ek bilgi yoksa boş bırak.\n"
         "- Haber bir teklif, beklenti ya da görüşmeyse bunu açıkça belirt; kesinleşmiş gibi yazma.\n"
-        "- Metin yetersiz ya da belirsizse o haberi atla. En çok 5 haber yaz.\n"
-        'ÇIKTI: yalnızca JSON dizisi: [{"id":0,"baslik":"...","vurgu":"...","detay":"..."}]\n\nHABERLER:\n' + rows)
+        f"- {ask}\n"
+        "- Listedeki HER haber için bir kayıt yaz; yalnız metni anlaşılmayan haberi atla.\n"
+        'ÇIKTI: yalnızca JSON dizisi: [{"id":0,"etki":2,"baslik":"...","vurgu":"...","detay":"..."}]\n\nHABERLER:\n' + rows)
 
 
 def _names_ok(text: str, source: str) -> bool:
@@ -382,6 +386,13 @@ def _text_ok(text: str, source: str, limit: int) -> bool:
 
 def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     source = f"{it['t']} {it.get('s', '')}"
+    try:
+        impact = int(obj.get("etki", 2))
+    except (TypeError, ValueError):
+        impact = 2
+    if impact <= 0:
+        it["skip"] = True  # seriye uygun değil: ikinci denemede sorulmaz
+        return None
     head = " ".join(str(obj.get("baslik") or "").split()).rstrip(".!")
     vague = bool(_VAGUE_RE.search(head)) and not re.search(r"\d", head)
     if len(head) < 15 or "?" in head or vague or not _text_ok(head, source, MAX_HEAD):
@@ -393,11 +404,10 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     if detail and (not _text_ok(detail, source, MAX_DETAIL) or not re.search(r"[.!][\"”']?$", detail)):
         detail = ""
     big = " ".join(str(obj.get("vurgu") or "").split())
-    # Büyük rakam kartta mutlaka açıklanmalı: başlıkta ya da detayda geçmiyorsa kullanılmaz
-    shown = _numbers(f"{head} {detail}")
-    if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= shown:
-        big = big_figure(head, kind) or big_figure(detail, kind)
-    return {"head": head, "detail": detail, "big": big}
+    # Büyük rakam başlığın rakamı olmalı: yan bilgi büyüyünce kart yanlış okunuyor (22.12.2026: transfer haberinde "5 gol")
+    if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= _numbers(head):
+        big = big_figure(head, kind)
+    return {"head": head, "detail": detail, "big": big, "etki": impact}
 
 
 def _match_id(obj: dict, todo: list, used) -> int:
@@ -449,7 +459,7 @@ def write_texts(items: list, kind: str, generate=None) -> list:
     Eksik bölüm uygunsuz haberle tamamlanmaz: kalanlar bir kez daha sorulur, yine eksikse sonraki turda denenir."""
     answered = False
     for _attempt in range(2 if generate else 0):
-        todo = [it for it in items if not it.get("head")]
+        todo = [it for it in items if not it.get("head") and not it.get("skip")]
         if not todo or len(items) - len(todo) >= ITEMS:
             break
         ai = _ask(todo, kind, generate)
@@ -465,7 +475,14 @@ def write_texts(items: list, kind: str, generate=None) -> list:
         for it in items:
             if not it.get("head"):
                 it.update(_rule_text(it, kind) or {})
-    return [it for it in items if it.get("head")][:ITEMS]
+    # Hazır maç maddesi önce, sonra etkisi yüksek olan; eşitlikte puan sırası
+    done = sorted((it for it in items if it.get("head")), key=lambda it: -9 if it.get("ready") else -it.get("etki", 2))
+    out = []
+    for it in done:
+        # Ayrı haberler aynı olaya ait olabilir (başlıklar yeniden yazılınca belli olur)
+        if not any(_same_event(it["head"], o["head"]) for o in out):
+            out.append(it)
+    return out[:ITEMS]
 
 
 def published_items(data: dict, now_tr: datetime) -> list:

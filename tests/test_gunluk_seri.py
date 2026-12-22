@@ -156,6 +156,13 @@ def test_big_figure_explained_on_card():
     assert v["big"] == "3 trilyon TL" or v["big"] == "3 trilyon", v
 
 
+def test_impact_zero_dropped_and_side_figure_not_big():
+    it = {"t": "Trabzonspor, Aksel Baran Potur için temaslara başladı", "s": "Futbolcu bu sezon 5 gol attı."}
+    v = gs.validate_ai({"etki": 2, "baslik": it["t"], "vurgu": "5 gol", "detay": "Futbolcu bu sezon 5 gol attı."}, it, "sport")
+    assert v["big"] == "" and gs.topic_of(v["head"], "sport")[0] == "TRANSFER", v
+    assert gs.validate_ai({"etki": 0, "baslik": it["t"]}, it, "sport") is None and it["skip"]
+
+
 def test_vague_head_rejected():
     it = {"t": "Emekli zammında ilk oran yüzde 9,49", "s": "Oranlar belli oldu."}
     assert gs.validate_ai({"baslik": "Emekli zammında oranlar belli oldu"}, it) is None
