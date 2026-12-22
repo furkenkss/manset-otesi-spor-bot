@@ -2235,11 +2235,111 @@ LEAGUE_TV_CHANNELS_TR = {
 }
 
 
+def split_league_label(league_label: str) -> tuple[str, str]:
+    """'Süper Lig • beIN Sports 1' -> ('Süper Lig', 'beIN Sports 1'); kanal eki yoksa ('Süper Lig', '')."""
+    base, _sep, ch = (league_label or "").partition("•")
+    return base.strip(), ch.strip()
+
+
 def get_league_tv_channel(league_label: str) -> str:
-    return LEAGUE_TV_CHANNELS_TR.get((league_label or "").strip().lower(), "")
+    base, exact = split_league_label(league_label)
+    return exact or LEAGUE_TV_CHANNELS_TR.get(base.lower(), "")
+
+
+# beIN yayın akışı (kullanıcı isteği 22.12.2026): fikstürde "beIN Sports" yerine maçın tam kanalı (beIN Sports 1/2/3/4).
+# Kaynak: beinsports.com.tr/yayin-akisi/<kanal>/<gün> sayfasının __NEXT_DATA__ JSON'u. Akış tekrar yayınları da içerir;
+# yalnız iki takım da eşleşir VE yayın saati başlama saatine ±10 dk ise canlı yayın sayılır. Bulunamazsa numara
+# tahmin edilmez, genel "beIN Sports" kalır.
+BEIN_GUIDE_CHANNELS = (("beinsports", "beIN Sports 1"), ("beinsports-2", "beIN Sports 2"),
+                       ("beinsports-3", "beIN Sports 3"), ("beinsports-4", "beIN Sports 4"))
+_BEIN_DAY_TAGS = ("pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar")
+_BEIN_GUIDE_CACHE: dict = {}
+_TEAM_ALIASES = {"man utd": "manchester united", "man united": "manchester united", "man city": "manchester city",
+                 "nott'm forest": "nottingham forest", "c. palace": "crystal palace", "wolves": "wolverhampton"}
+
+
+def fetch_bein_guide(now_tr: datetime) -> list:
+    """Bugünün beIN 1-4 yayın akışı: [(kanal adı, 'HH:MM', 'Ev - Deplasman')]. Hata olursa eksik/boş liste."""
+    day_iso = now_tr.strftime("%Y-%m-%d")
+    if day_iso in _BEIN_GUIDE_CACHE:
+        return _BEIN_GUIDE_CACHE[day_iso]
+    out = []
+    tag = _BEIN_DAY_TAGS[now_tr.weekday()]
+    for slug, ch_name in BEIN_GUIDE_CHANNELS:
+      for attempt in range(3):  # site ara sıra boş sayfa döndürüyor: yeniden dene
+        try:
+            r = requests.get(f"https://www.beinsports.com.tr/yayin-akisi/{slug}/{tag}", timeout=15, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text if r.status_code == 200 else "", re.S)
+            if not m:
+                raise ValueError(f"HTTP {r.status_code}, veri yok")
+            pdata = (json.loads(m.group(1)).get("props", {}).get("pageProps", {}).get("data") or {})
+            if str(pdata.get("event_date", ""))[:10] != day_iso:
+                raise ValueError(f"akış tarihi {pdata.get('event_date')} != {day_iso}")
+            for g in pdata.get("listTvGuides") or []:
+                name = str(g.get("name", ""))
+                if " - " in name and g.get("event_time"):
+                    out.append((ch_name, str(g["event_time"])[:5], name))
+            break
+        except Exception as exc:
+            print(f"beIN yayın akışı alınamadı ({ch_name}, deneme {attempt + 1}/3): {exc}")
+            time.sleep(2 + 2 * attempt)
+    _BEIN_GUIDE_CACHE[day_iso] = out
+    return out
+
+
+def _team_tokens(name: str) -> set:
+    n = _tr_lower(name or "").replace("’", "'")
+    n = _TEAM_ALIASES.get(n.strip(), n)
+    n = n.translate(str.maketrans("çğıöşüâî", "cgiosuai"))
+    return {t for t in re.split(r"[^a-z0-9']+", n) if len(t) >= 3 and t not in ("spor", "fk", "sk", "fc", "kulubu", "as")}
+
+
+def _same_team(a: str, b: str) -> bool:
+    ta, tb = _team_tokens(a), _team_tokens(b)
+    return bool(ta & tb) or any(x.startswith(y) or y.startswith(x) for x in ta for y in tb if min(len(x), len(y)) >= 5)
+
+
+def find_bein_channel(home: str, away: str, kickoff: str, guide: list) -> str:
+    """Maçın canlı yayınlandığı beIN kanalı ('beIN Sports 2') ya da ''."""
+    try:
+        k_min = int(kickoff[:2]) * 60 + int(kickoff[3:5])
+    except Exception:
+        return ""
+    for ch_name, tm, name in guide:
+        g_home, _s, g_away = name.partition(" - ")
+        try:
+            diff = abs(int(tm[:2]) * 60 + int(tm[3:5]) - k_min)
+        except Exception:
+            continue
+        if diff <= 10 and _same_team(home, g_home) and _same_team(away, g_away):
+            return ch_name
+    return ""
+
+
+def add_exact_channels(rows: list, now_tr: datetime) -> list:
+    """'20:00 | A-B (Süper Lig)' satırlarında lig yayıncısı beIN ise tam kanalı ekler: '(Süper Lig • beIN Sports 1)'.
+    beIN akışı yalnız gerektiğinde çekilir; eşleşme yoksa satır olduğu gibi kalır."""
+    rx = re.compile(r"^(\d{1,2}:\d{2})\s*\|\s*(.+?)-(.+?)\s*\(([^()•]+)\)\s*$")
+    if not any((m := rx.match(str(r))) and get_league_tv_channel(m.group(4)) == "beIN Sports" for r in rows or []):
+        return rows
+    guide = fetch_bein_guide(now_tr)
+    out = []
+    for r in rows:
+        m = rx.match(str(r))
+        if m and guide and get_league_tv_channel(m.group(4)) == "beIN Sports":
+            ch = find_bein_channel(m.group(2), m.group(3), m.group(1), guide)
+            if ch:
+                r = f"{m.group(1)} | {m.group(2).strip()}-{m.group(3).strip()} ({m.group(4).strip()} • {ch})"
+        out.append(r)
+    return out
 
 def append_tv_channel_to_row(row: str) -> str:
     m = re.search(r"\(([^)]+)\)", row or "")
+    if m and "•" in m.group(1):
+        # Tam kanal eki: '(PL • beIN Sports 2)' -> '(PL) • beIN Sports 2' (açıklamada diğer satırlarla aynı biçim)
+        base, ch = split_league_label(m.group(1))
+        return f"{row[:m.start()]}({base}){row[m.end():]} • {ch}"
     if m:
         ch = get_league_tv_channel(m.group(1))
         if ch and ch.lower() not in row.lower():
@@ -2379,7 +2479,7 @@ def build_table_card_image(
             _, tm_str, match_str, lg_str = m_sched.groups()
             lg_str = (lg_str or "").strip()
             match_str = re.sub(r"\s*-\s*", "  –  ", match_str.strip())
-            lg_color = _LEAGUE_BADGE_COLORS.get(lg_str.lower(), accent)
+            lg_color = _LEAGUE_BADGE_COLORS.get(split_league_label(lg_str)[0].lower(), accent)
 
             # Sol renkli vurgu + saat kapsülü
             draw.rounded_rectangle([(76, y + 18), (85, y + card_h - 18)], radius=4, fill=(*lg_color, 255))
@@ -2391,7 +2491,7 @@ def build_table_card_image(
             right_limit = W - 98
             if lg_str:
                 tv_ch = get_league_tv_channel(lg_str)
-                pill_txt = f"{lg_str} • {tv_ch}" if tv_ch else lg_str
+                pill_txt = f"{lg_str} • {tv_ch}" if (tv_ch and tv_ch.lower() not in lg_str.lower()) else lg_str
                 p_font = load_font(19 if tv_ch else 21, bold=True)
                 lbb = draw.textbbox((0, 0), pill_txt, font=p_font)
                 lw = lbb[2] - lbb[0] + 26
@@ -2612,7 +2712,7 @@ def _fixture_rows_to_dicts(rows: list) -> list:
             continue
         g = [x for x in m.groups() if x is not None]
         t, home, away, lg = (x.strip() for x in g[:4])
-        out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": lg,
+        out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": split_league_label(lg)[0],
                     "tv": get_league_tv_channel(lg) or ""})
     return out[:8]
 
@@ -2952,7 +3052,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             pass
         selected_m, league_pages = plan_fixture_carousel(groups)
         if selected_m:
-            rows = [m[2][:52] for m in selected_m]
+            rows = add_exact_channels([m[2][:52] for m in selected_m], now_tr)
+            league_pages = [(t, sub, add_exact_channels(r, now_tr)) for t, sub, r in league_pages]
             n_total = sum(len(v) for v in groups.values())
             use_carousel = bool(league_pages) and not _feed_paused()
             caption_rows = "\n".join(append_tv_channel_to_row(r) for r in rows)
@@ -3055,7 +3156,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         selected_md = matches[:8]
         selected_md.sort(key=lambda x: x[1])
         if selected_md:
-            rows = [m[2][:52] for m in selected_md]
+            rows = add_exact_channels([m[2][:52] for m in selected_md], now_tr)
             build_table_card_image(
                 "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
                 rows, "", date_str, STORY_IMAGE, is_story=True
