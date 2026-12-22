@@ -80,7 +80,7 @@ KE = {"keyEvents": [{"type": "goal", "subType": "goal", "position": "home", "tim
 GS = {"home": {"possesionPercentage": 53, "shotsOnTarget": 6}, "away": {"shotsOnTarget": 3}}
 PAGE = "".join(f'<div class="w" data-module="{k}"\n  data-settings="{_h.escape(_j.dumps(v))}">' for k, v in (("key-events", KE), ("game-stats", GS)))
 _real_get = bot.requests.get
-bot.requests.get = lambda u, **k: type("R", (), {"status_code": 200, "text": PAGE})()
+bot.requests.get = lambda u, **k: type("R", (), {"status_code": 200, "text": PAGE, "url": "u"})()
 g, st = bot.fetch_mackolik_match({"url": "u", "home_score": "2", "away_score": "1"})
 check([(x["minute"], x["side"], x["tag"]) for x in g] == [("6'", "home", ""), ("90'+1'", "home", " (k.k.)"), ("70'", "away", " (pen.)")],
       "maç sayfasından goller")

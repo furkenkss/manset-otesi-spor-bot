@@ -2905,7 +2905,8 @@ def fetch_mackolik_match(ev: dict) -> tuple[list, list]:
     try:
         r = requests.get(ev["url"], timeout=15, headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
-        if r.status_code != 200:
+        if r.status_code != 200 or "key-events" not in r.text:
+            print(f"Maçkolik maç sayfası kullanılamadı ({ev.get('home')} - {ev.get('away')}): HTTP {r.status_code}, {len(r.text)} karakter, {r.url}")
             return [], []
 
         def settings(module: str) -> dict:
