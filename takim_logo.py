@@ -60,6 +60,12 @@ def register(name: str, url: str, sport: str = "futbol") -> None:
         _extra[sport].setdefault(k, url)
 
 
+def register_backup(name: str, url: str, sport: str = "futbol") -> None:
+    """Kayıtlı adres inmiyorsa (Maçkolik GitHub'a 403) yerine geçecek logo adresi."""
+    if str(url or "").startswith("http") and get(name, sport) is None:
+        _extra[sport][key(name)] = url
+
+
 def alias(short: str, full: str, sport: str = "futbol") -> None:
     """Kartta kısaltılmış yazılan ad da aynı logoyu bulsun."""
     if key(short) != key(full) and not url(short, sport):
