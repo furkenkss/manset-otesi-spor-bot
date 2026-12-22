@@ -128,7 +128,7 @@ def _fix_midbang(t: str) -> str:
     """Ünlemler: sondakiler silinir; ortadakiler (ardından büyük harf gelirse) noktaya, aksi halde silinir."""
     t = re.sub(r"!+\s*$", "", t)
     t = re.sub(r"^((?:\S+\s+){0,2}\S+)!+\s+(?=[" + _UP + r"])", r"\1: ", t)   # kısa çığlık -> iki nokta
-    t = re.sub(r"!+\s+(?=[" + _UP + r"])", ". ", t)
+    t = re.sub(r"!+\s+(?=[\"“]?[" + _UP + r"])", ". ", t)
     t = re.sub(r"!+", "", t)
     return t
 
@@ -154,6 +154,100 @@ def rule_neutralize(title: str) -> str:
         if _grammar_ok(new):
             cur = new
     return cur
+
+
+# ----------------------------------------------------------------------------
+# Tık tuzağı katmanı (ikinci kat): Gemini önerisi reddedilse de ya da hiç çağrılmasa da uygulanır
+# ----------------------------------------------------------------------------
+# Yalnız tepki/merak uyandıran cümle: başlıkta bilgi taşıyan başka bir cümle varsa bütünüyle atılır
+_TEASER_RE = re.compile(
+    r"\bmest\s+ol(?:du|acak)|fitili?\s+ateşlen|ortalık\s+(?:fena\s+)?karış|\byok\s+artık\b|bakın\s+ne\s+(?:dedi|yaptı)|"
+    r"herkes(?:i)?\s+şaşır(?:t)?t?[ıi]\b|herkes\s+şaşırdı",
+    re.IGNORECASE,
+)
+# Cümle içindeki kalıplar: anlamı koruyan sade karşılıklar
+_CLICKBAIT_SUBS: list[tuple[re.Pattern, str]] = [(re.compile(p, re.IGNORECASE), r) for p, r in (
+    (r"\bbir\s+anda\s+ortaya\s+çıkıp\s+", ""),
+    (r"\bfitil\s+ateşlenecek\b", "süreç başlayacak"),
+    (r"\bfitil\s+ateşlendi\b", "süreç başladı"),
+    (r"\bmest\s+oldu\b", "memnun oldu"),
+    (r"\bmest\s+etti\b", "memnun etti"),
+    (r"\bneye\s+uğradığını\s+şaşırdı\b", "şaşırdı"),
+    (r"\b(?:ağzı\s+açık\s+kaldı|şoke\s+oldu)\b", "şaşırdı"),
+    (r"\bherkes(?:i)?\s+şaşırtan\s+", ""),
+    (r"\bherkesi\s+şaşırttı\b", "dikkat çekti"),
+    (r"\bolay\s+(?:yaratan|yaratacak)\s+", ""),
+    (r"\bolay\s+yarattı\b", "tartışma yarattı"),
+    (r"\bortalığı\s+karıştıran\s+", ""),
+    (r"\bortalık\s+(?:fena\s+)?karıştı\b(?!\s+dedirt)", "tartışma çıktı"),
+    (r"\byok\s+artık\s*[!:,.…]+\s*", ""),
+    (r"\bflaş\s+(?!(?:tv|bellek|disk|haber\s+ajansı)\b)(?=(?:süper\s+lig|transfer|itiraf|teklif|sözler|hamle|ayrılık|"
+     r"gelişme|karar|açıklama|iddia|haber|imza|sakatlık|isim|yanıt|çağrı|paylaşım)\b)", ""),
+    (r"\bşok\s+(?=(?:transfer|ayrılık|sakatlık|mağlubiyet|veda|hamle|teklif|itiraf|karar)\b)", ""),
+)]
+# Ayrı cümle atılırsa kalan kısım bunlardan birini içeriyorsa bilgi saklıyor demektir: atılmaz
+_HIDING_RE = re.compile(r"\b(?:işte|o\s+isim|bu\s+isim|o\s+karar|bu\s+karar|o\s+sözler|şu\s+sözler)\b", re.IGNORECASE)
+# Cümle sınırı ("3. Lig" gibi sıra sayıları bölünmez)
+_SENT_SPLIT_RE = re.compile(r"(?<![0-9]\.)(?<=[.!?…])\s+(?=[" + _UP + r"\"“])")
+
+
+def _drop_teasers(t: str) -> str:
+    parts = _SENT_SPLIT_RE.split(t)
+    if len(parts) < 2:
+        return t
+    keep = [p for p in parts if not (_TEASER_RE.search(p) and not _NUM_RE.search(p))]
+    if not keep or len(keep) == len(parts):
+        return t
+    rest = " ".join(keep).strip()
+    # Tırnak bütünlüğü bozulursa, kalan kısa/kapalı kalırsa cümle atılmaz (aşağıdaki sade karşılıklar uygulanır)
+    if rest.count('"') % 2 or rest.count("“") != rest.count("”") or len(rest) < 20 or len(rest.split()) < 3 \
+            or _HIDING_RE.search(rest):
+        return t
+    return re.sub(r"(?<![0-9])[.!…]+$", "", rest)
+
+
+def clean_clickbait(title: str) -> str:
+    """Tık tuzağı kalıplarını anlamı bozmadan temizler. Sonuç bozuk ya da çok kısa kalırsa orijinal döner."""
+    orig = re.sub(r"\s+", " ", title or "").strip()
+    cur = _drop_teasers(orig)
+    for pat, repl in _CLICKBAIT_SUBS:
+        cur = pat.sub(repl, cur)
+    if cur == orig:
+        return orig
+    cur = _tidy(cur)
+    if not _grammar_ok(cur) or len(cur.split()) < 3:
+        return orig
+    return cur
+
+
+# Öznesi/eylemi belli olmayan kısa başlık: "Haaland için 310 milyon Euro"
+_VAGUE_MONEY_RE = re.compile(
+    r"^(?P<name>[" + _UP + r"][\wçğıöşü'’-]+)(?:\s+\S+){0,2}?\s+için\s+.*\d.*\b(?:euro|dolar|sterlin|tl)(?:['’]\w+)?"
+    r"(?:\s+iddiası)?[.!]?$", re.IGNORECASE)
+_VERB_END_RE = re.compile(r"(?:d[ıiuü]|t[ıiuü]|yor|[ae]c[ae]k|m[ıiuü]ş|m[ae]kt[ae])(?:l[ae]r)?$")
+_PRONOUN_START_RE = re.compile(r"^(?:bu|şu|o|söz konusu|öte yandan|ayrıca|ancak|ise|buna|bunun)\b")
+
+
+def complete_from_summary(title: str, summary: str, max_len: int = 110) -> str:
+    """Belirsiz kısa başlığa özetten kim/ne bilgisi ekler: özette aynı adı ve aynı sayıları içeren, fiille biten
+    kısa bir cümle varsa başlık o cümle olur (yeni bilgi uydurulmaz). Yoksa başlık olduğu gibi kalır."""
+    t = (title or "").strip()
+    m = _VAGUE_MONEY_RE.match(t)
+    if not m or len(t.split()) > 8 or _VERB_END_RE.search(_tr_lower(t).rstrip(".!")):
+        return title
+    name = _tr_lower(re.split(r"['’]", m.group("name"))[0])
+    for sent in _SENT_SPLIT_RE.split(re.sub(r"\s+", " ", summary or "").strip()):
+        sent = sent.strip().rstrip(".")
+        low = _tr_lower(sent)
+        if not (len(t) + 8 <= len(sent) <= max_len) or name not in low:
+            continue
+        if not _numbers(t) <= _numbers(sent) or not _VERB_END_RE.search(low):
+            continue
+        if _PRONOUN_START_RE.match(low) or _TEASER_RE.search(sent) or _HIDING_RE.search(sent) \
+                or has_loaded_phrase(sent) or "?" in sent or sent.count('"') % 2 or _MOJIBAKE_RE.search(sent):
+            continue
+        return sent
+    return title
 
 
 # ----------------------------------------------------------------------------
@@ -273,7 +367,8 @@ def neutralize_title(title: str, use_ai: bool = True, requests_mod=None) -> tupl
     if not orig:
         return title or "", "temiz"
     try:
-        ruled = rule_neutralize(orig)
+        base = clean_clickbait(orig)      # tık tuzağı katmanı: Gemini sonucu reddedilse de temiz kalır
+        ruled = rule_neutralize(base)
         method = "kural" if ruled != orig else "temiz"
         if has_loaded_phrase(ruled) and use_ai:
             key = ruled
@@ -283,9 +378,9 @@ def neutralize_title(title: str, use_ai: bool = True, requests_mod=None) -> tupl
                 cand = _ai_rewrite(ruled, max_len=max(len(ruled), 60), requests_mod=requests_mod)
                 _AI_CACHE[key] = cand
             if cand:
-                ok, why = validate_rewrite(orig, cand, max_len=max(len(orig), 60))
+                ok, why = validate_rewrite(base, cand, max_len=max(len(base), 60))
                 if ok:
-                    return cand, "gemini"
+                    return clean_clickbait(cand), "gemini"
                 print(f"[TARAFSIZ-BASLIK] Gemini çıktısı reddedildi ({why}): {cand[:80]}")
             return ruled, ("kural+orijinal" if method == "temiz" else "kural")
         return ruled, method
@@ -300,6 +395,9 @@ def apply_neutral_title(article: dict, use_ai: bool = True, requests_mod=None) -
         return ""
     orig = article.get("title", "") or ""
     new, method = neutralize_title(orig, use_ai=use_ai, requests_mod=requests_mod)
+    full = complete_from_summary(new, article.get("summary", ""))
+    if full != new:
+        new, method = full, "özetten"
     if new and new != orig and len(new) >= 20:
         article.setdefault("title_orig", orig)
         article["title"] = new
