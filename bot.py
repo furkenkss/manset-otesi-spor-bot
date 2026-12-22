@@ -67,6 +67,7 @@ import spor_metin
 import account_guard
 import caption_label
 import shorts_telegram
+import facebook_reels
 import sports_history
 import match_day_card
 import match_preview
@@ -5503,6 +5504,9 @@ def publish_story(image_url: str):
 
 
 
+_reel_has_publisher_video = False  # OUTPUT_REEL haber sitesinin videosundan mı üretildi (Facebook'a yüklenmez)
+
+
 def publish_reel(video_url: str, caption: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
@@ -5529,6 +5533,8 @@ def publish_reel(video_url: str, caption: str):
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
     account_guard.note_caption(caption)
+    if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
+        facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
     editor_audit_published_post(pub_id, "REELS", caption)
     return True
 
@@ -5570,6 +5576,12 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
         lines.append("Kaçan özel paylaşımlar: " + ", ".join(missed))
     try:
         lines.append(account_guard.api_report_line(data, now_tr))
+    except Exception:
+        pass
+    try:
+        fb_line = facebook_reels.report_line(data, now_tr)
+        if fb_line:
+            lines.append(fb_line)
     except Exception:
         pass
     retries = {k: v for k, v in (data.get("score_retries") or {}).items() if k.startswith(y_key)}
@@ -5953,6 +5965,8 @@ def fetch_publisher_video(article: dict, out_mp4: Path) -> bool:
 def build_publisher_video_reel(article: dict, date_str: str, candidates: list, data: dict) -> bool:
     """Kişi/kulüp haberinde haberin (ya da aynı konudaki yedek haberin) yayıncı videosuyla Reels: video üstte,
     başlık katmanı sabit, kendi müziğimiz (orijinal ses atılır). Video yoksa/üretilemezse False."""
+    global _reel_has_publisher_video
+    _reel_has_publisher_video = False
     pool = [article] + foto_uygunluk.related_same_story(article, candidates, limit=2)
     found = any(fetch_publisher_video(a, ARTICLE_VIDEO_MP4) for a in pool)
     if not found:
@@ -5977,6 +5991,7 @@ def build_publisher_video_reel(article: dict, date_str: str, candidates: list, d
                                           MUSIC_M4A, REEL_DURATION_SEC, rgb_to_ffmpeg_hex(accent), global_png=OVERLAY_PNG)
         ok, why = video_reels.verify_reel(OUTPUT_REEL, REEL_DURATION_SEC)
         print(f"Yayıncı videolu Reels doğrulaması: {'OK' if ok else 'BOZUK'} ({why})")
+        _reel_has_publisher_video = bool(ok)
         return ok
     except Exception as exc:
         print(f"Yayıncı videolu Reels üretilemedi, fotoğraflara dönülüyor: {exc}")
@@ -6946,4 +6961,8 @@ def publishing_specialist_gate(
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook hatası Instagram'ı etkileyemez
+        facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
