@@ -251,6 +251,8 @@ def test_channel_from_text_and_strip():
     assert gs.score_item(dict(it), "sport", now) <= 0
     it["kickoff"] = gs.kickoff_label(at(20, 23), "A Spor / ATV")
     assert it["kickoff"] == "23 Aralık 20:30 • A Spor / ATV" and gs.score_item(it, "sport", now) > 0
+    out = dict({"c": "SPOR", "d": "2026-12-22"}, t="Fenerbahçe'de 8 yabancı futbolcu Erzincanspor maçında oynamayacak", s="")
+    assert gs.score_item(out, "sport", now) == 0  # maç başladıysa bayat haber
     items = [dict(it, head="Galatasaray, Muşspor'u konuk edecek", detail="", big="", topic="FUTBOL")] * 3
     assert "Maç: 23 Aralık 20:30 • A Spor / ATV." in gs.build_caption("sport", items, 1, now, "takip")
 
@@ -271,6 +273,9 @@ def test_kickoff_lookup():
         assert f({"t": "Galatasaray, Muşspor maçını TRT Spor'da canlı yayında oynayacak", "s": ""}).endswith("• TRT Spor")
         assert f({"t": "Manchester City, Everton'ı konuk edecek", "s": ""}) == "23 Aralık 20:30 • beIN Sports 3"
         assert f({"t": "Galatasaray yeni transferini açıkladı", "s": ""}) == ""
+        ev["away"] = "Muş Spor"
+        f2 = bot._series_kickoff(at(22))
+        assert f2({"t": "Galatasaray'da Mustafa sakatlandı", "s": ""}) == "" and f2({"t": "Galatasaray, Muşspor'u ağırlıyor", "s": ""})
         assert f({"t": "Galatasaray Kadın Futbol Takımı Muşspor ile oynayacak", "s": ""}) == ""
         t = {"t": "Beşiktaş GAIN yarın Bursaspor ile karşılaşacak", "s": "Maç saat 19.00'da S Sport ekranlarında yayınlanacak.", "d": "2026-12-22"}
         assert f(t) == "23 Aralık 19:00 • S Sport"

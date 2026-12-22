@@ -99,7 +99,8 @@ _SPORT_EXCLUDE = (r"öldü|hayatını kaybet|vefat|cenaze|kalp krizi|kavga|sald�
 _SPORT_TITLE_EXCLUDE = r"canlı yayın|hangi kanalda|saat kaçta"  # metinde kanal bilgisi olabilir, başlıkta rehber haberidir
 # "Gecenin olayı" olmuş bitmiş olaydır: maç duyurusu yalnız maç henüz başlamadıysa ve saati biliniyorsa ("kickoff") girer
 _UPCOMING_RE = re.compile(r"konuk edecek|konuk olacak|karşılaşacak|karşı karşıya gel(?:ecek|iyor)|sahaya çıkacak|"
-                          r"\d{2}[.:]\d{2}['’]?\w*\s+(?:\w+\s+){0,2}(?:başlayacak|oynanacak)|maçın(?:ın)? konuğu")
+                          r"\d{2}[.:]\d{2}['’]?\w*\s+(?:\w+\s+){0,2}(?:başlayacak|oynanacak)|maçın(?:ın)? konuğu|"
+                          r"maç(?:ında|ta) (?:\w+ ){0,2}(?:oynamayacak|olmayacak|forma giymeyecek|görev alamayacak)")
 _BIG_CLUBS = ("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor")
 _TEASE_RE = re.compile(r"\?|\.\.\.|…|işte |belli oldu$|flaş|bomba|şok|fitil|ne zaman|ne kadar|sorgulama|ekranı|cepte|dikkat|tablosu|sıcak|istedi$|itiraf|dikkat çeken|gündem oldu|olay (?:söz|açıklama)", re.I)
 _DIRTY_RE = re.compile(

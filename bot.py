@@ -6475,7 +6475,9 @@ def _series_kickoff(now_tr: datetime):
 
     def _in_text(name: str, words: set) -> bool:
         toks = _team_tokens(name)
-        return bool(toks) and all(any(w.startswith(t) for w in words) for t in toks)
+        # Kısa ad ("Muş Spor") başka sözcüğün başı olabilir ("Mustafa"): tam ya da "Muşspor" biçiminde geçmeli
+        short = {t for t in toks if re.search(rf"\b{t}\.", _tr_lower(name))}  # "Man. City", "Atl. Madrid"
+        return bool(toks) and all(any(w == t or w.startswith(t if len(t) >= 5 or t in short else t + "spor") for w in words) for t in toks)
 
     def find(it: dict) -> str:
         text = f"{it.get('t', '')}. {it.get('s', '')}"
