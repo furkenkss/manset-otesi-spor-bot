@@ -59,6 +59,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - Futbol fikstürü/skor kaynağı: günün fikstürü ana kaynak Maçkolik (`fetch_mackolik_fixtures`, Türkçe adlar, ESPN'de olmayan Ziraat Türkiye Kupası ve TFF Süper Kupa), ESPN yedek. Maç Günü Story'si ve dört büyüklerin maç sonucu ESPN liglerine ek olarak Kupa maçlarını Maçkolik'ten alır (gol dakikası yok). Maçkolik ertelenen maçı `state=pre`, `substate=postponed` verir; ara sıra boş yanıt döner (3 deneme, sonra None).
 - `posted.json` commit adımı `if: always()` ve çakışmada uzak sürümle birleştirip yeniden dener. Bu, yayın sonrası hata olsa bile tekrar paylaşımı önler; bozma.
 - Telegram köprüsü ve `GH_SYNC_PAT` haber reposundadır; o köprü bu repoyu da günceller.
+- `facebook_kontrol.yml`: yalnız elle. `araclar/facebook_kontrol.py` `FB_PAGE_TOKEN` ve `IG_ACCESS_TOKEN` için sayfa bağı, izin ve bitiş tarihini kontrol eder; yalnız okur, token yazdırmaz.
 - `bot_durum.yml`: yalnız elle (workflow_dispatch). `araclar/bot_durum.py --actions --telegram` iki botun durumunu (kısıt/ısınma/gece/API engeli, son ve sıradaki paylaşım, son 24 saatin hatalı turları: canlı mı deneme mi) Telegram'a yollar. Yalnız okur; kurallar `account_guard.py`'den okunur, orada sabit adı değişirse rapor bilinen değere düşer.
 
 ## Deneme modu (DRY_RUN) ve zamanlama
