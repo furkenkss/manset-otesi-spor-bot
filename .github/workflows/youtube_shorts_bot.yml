@@ -49,6 +49,8 @@ concurrency:
 
 jobs:
   publish_short:
+    # Zamanlı paylaşım kullanıcı deneme videosunu onaylayana kadar KAPALI; onaydan sonra bu satırı sil
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
