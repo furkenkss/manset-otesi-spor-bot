@@ -311,11 +311,24 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
     return out_path
 
 
+def result_verdict(home: str, away: str, hs: int, as_: int, pen: dict | None = None) -> str:
+    """Kart altındaki sonuç satırı. Normal sürede berabere biten Kupa maçında penaltıyı kazanan yazılır
+    ('BERABERE' yanlış olur: tur atlayan belli)."""
+    if hs != as_:
+        return f"{tr_names.tr_upper(home if hs > as_ else away)} KAZANDI"
+    ph, pa = str((pen or {}).get("home", "")), str((pen or {}).get("away", ""))
+    if ph.isdigit() and pa.isdigit() and int(ph) != int(pa):
+        return f"{tr_names.tr_upper(home if int(ph) > int(pa) else away)} PENALTILARLA KAZANDI"
+    return "BERABERE"
+
+
 def build_match_result_card(home: str, away: str, home_score, away_score, league: str, date_str: str,
                             out_path: Path, goals: list[dict] | None = None, stats: list[tuple] | None = None,
-                            accent: tuple = SUPERLIG_RED, story: bool = False, logos: tuple | None = None) -> Path:
+                            accent: tuple = SUPERLIG_RED, story: bool = False, logos: tuple | None = None,
+                            pen: dict | None = None) -> Path:
     """Maç sonu kartı: büyük skor, iki tarafa ayrılmış gol dakikaları, istatistik çubukları.
     goals: [{minute, player, side: 'home'|'away', tag}]  stats: [(etiket, ev_değer, dep_değer)]
+    pen: {'home': 4, 'away': 3} penaltı atışları (Kupa); beraberlikte kazananı yazar.
     story=True: 1080x1920 Story. İçerik (goller + istatistik) boş alanı dolduracak şekilde büyütülür ve dikey ortalanır;
     Instagram arayüzü için üst/alt ~190 px güvenli bırakılır."""
     home, away = tr_names.fix_team_name(home), tr_names.fix_team_name(away)  # son savunma: kesik/ASCII ad kalmasın
@@ -363,7 +376,7 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
         ly = ny + 42 + (18 if story or bare else 12) + ls // 2
         takim_logo.paste(img, logos[0], 90 + ls / 2, ly, ls)
         takim_logo.paste(img, logos[1], W - 90 - ls / 2, ly, ls)
-    result = "BERABERE" if hs == as_ else (f"{tr_names.tr_upper(home)} KAZANDI" if hs > as_ else f"{tr_names.tr_upper(away)} KAZANDI")
+    result = result_verdict(home, away, hs, as_, pen)
     rt, rf = _fit(d, result, 28 if story else 24, W - 260)
     d.text((W // 2, top + blk - (40 if story else 38)), rt, font=rf, fill=GOLD, anchor="mm")
 

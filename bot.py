@@ -4021,8 +4021,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             import sports_cards
             sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
                                                  date_str, POST_IMAGE, goals=goals, stats=stats, accent=accent,
-                                                 logos=takim_logo.pair(ev["home"], ev["away"]))
-            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_base.lower())
+                                                 logos=takim_logo.pair(ev["home"], ev["away"]), pen=ev.get("pen"))
+            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", tr_names.tr_lower(lg_base))
             goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
