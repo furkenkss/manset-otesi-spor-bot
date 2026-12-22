@@ -5683,6 +5683,25 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
     out_dir = Path("dryrun_out")
     out_dir.mkdir(exist_ok=True)
     base = now_tr - timedelta(hours=4)
+    # Yayın kanalı kaynak teşhisi (geçici): sayfalar GitHub sunucusundan açılıyor mu, biçim ne?
+    d1, d2 = base.strftime("%d-%m-%Y"), base.strftime("%Y/%m/%d")
+    for nm, url in (("aspor", f"https://www.aspor.com.tr/yayin-akisi/{d2}"),
+                    ("trtspor", f"https://www.trthaber.com/yayin-akisi/trt-spor/{d1}"),
+                    ("trtspor2", f"https://www.trthaber.com/yayin-akisi/trt-spor-2/{d1}"),
+                    ("hurriyet_atv", "https://www.hurriyet.com.tr/tv-rehberi/yayin-akisi/83/4/atv/"),
+                    ("hurriyet_aspor", "https://www.hurriyet.com.tr/tv-rehberi/yayin-akisi/52/27/a-spor/"),
+                    ("lstv_ssport", "https://www.livesoccertv.com/channels/s-sport-turkey/"),
+                    ("lstv_ssport2", "https://www.livesoccertv.com/channels/s-sport-2-turkey/"),
+                    ("lstv_ssportplus", "https://www.livesoccertv.com/channels/s-sport-plus/"),
+                    ("justwatch_basket", "https://sports.justwatch.com/tr/basketbol"),
+                    ("justwatch_futbol", "https://sports.justwatch.com/tr/futbol")):
+        try:
+            r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                                                       "Accept-Language": "tr-TR,tr;q=0.9"})
+            (out_dir / f"kanal_{nm}.html").write_text(r.text, encoding="utf-8")
+            print(f"[KANAL] {nm}: HTTP {r.status_code}, {len(r.text)} karakter")
+        except Exception as exc:
+            print(f"[KANAL] {nm}: hata {str(exc)[:120]}")
     # Ham Maçkolik maç kaydı (yayın kanalı alanı var mı?): ilk 2 futbol, 1 basketbol maçı
     for sport, n in (("Soccer", 2), ("Basketball", 1)):
         try:
