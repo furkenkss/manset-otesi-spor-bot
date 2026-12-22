@@ -300,8 +300,8 @@
     },
     "2026-12-22": {
       "reels": 10,
-      "posts": 3,
-      "stories": 12,
+      "posts": 4,
+      "stories": 13,
       "breaking": 1,
       "originals": 2
     }
@@ -334,18 +334,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797882252.5368764,
-      "kw": [
-        "açıklama",
-        "beer",
-        "beşiktaş",
-        "hapoel",
-        "maçı",
-        "sheva"
-      ],
-      "title": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama!"
-    },
     {
       "ts": 1797883118.7845373,
       "kw": [
@@ -585,7 +573,8 @@
     "2026-12-20|tur.1|Genclerbirli|Çorum FK",
     "2026-12-20|tur.1|Beşiktaş|Çaykur Rizespor",
     "2026-12-20|tur.1|Samsunspor|Gaziantep FK",
-    "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
+    "2026-12-21|tur.1|Trabzonspor|Kocaelispor",
+    "2026-12-22|Türkiye Kupası|Fenerbahçe|Erzincanspor"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -621,7 +610,7 @@
     "0842": 1797928975.326414,
     "1827": 1797964063.3510196,
     "0912": 1797930812.1291845,
-    "1942": 1797882183.9903686,
+    "1942": 1797968573.5396295,
     "1039": 1797935986.422094,
     "1127": 1797938864.1095285,
     "2039": 1797885588.8587425,
@@ -825,6 +814,14 @@
       [
         1797967240.0,
         "feed"
+      ],
+      [
+        1797968893.9,
+        "feed"
+      ],
+      [
+        1797968993.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -839,7 +836,7 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "3a7140aae3",
+    "last_tagset": "56d07ee019",
     "recent_ctas": [
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
@@ -908,6 +905,10 @@
       [
         1797967240.0,
         "74c8c5e35df2b291"
+      ],
+      [
+        1797968893.9,
+        "d848496cdc0ad48d"
       ]
     ],
     "cooldown_warmup": true,
@@ -942,12 +943,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Beşiktaş Kulübü divan kurulu toplantısı başladı",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "Trabzonspor, Kocaelispor maçının hazırlıklarına başladı",
@@ -1261,6 +1256,17 @@
       "t": "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
       "s": "Fenerbahçe, Erzincanspor maçında sakatlanan Oppong ile ilgili açıklama yaptı. Fenerbahçe'nin açıklaması şu şekilde: \"Futbolcumuz Kojo Peprah Oppong, karşılaşma sırasında boyun bölgesine aldığı darbe nedeniyle kontrol amaçlı hastaneye götürü",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Fenerbahçe 6-1 Erzincanspor",
+      "s": "",
+      "c": "ZİRAAT TÜRKİYE KUPASI",
+      "k": "score",
+      "h": "Fenerbahçe",
+      "a": "Erzincanspor",
+      "hs": 6,
+      "as": 1
     }
   ],
   "meta_api_calls": {
@@ -1275,7 +1281,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 117,
+      "publish": 124,
       "other": 28,
       "limit": 3
     }
@@ -1540,7 +1546,7 @@
   },
   "ai_illustrations": {
     "2026-12-21": 16,
-    "2026-12-22": 18
+    "2026-12-22": 29
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1548,12 +1554,13 @@
       "red": 11
     },
     "2026-12-22": {
-      "onay": 1,
-      "red": 6
+      "onay": 3,
+      "red": 15
     }
   },
   "video_matches_done": [
-    "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
+    "2026-12-21|tur.1|Trabzonspor|Kocaelispor",
+    "2026-12-22|Türkiye Kupası|Fenerbahçe|Erzincanspor"
   ],
   "standings_snap": [
     {
@@ -1656,7 +1663,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 11
+        "onay": 13
       }
     }
   },
@@ -1680,6 +1687,10 @@
       [
         1797967275.3,
         "2090879121629867"
+      ],
+      [
+        1797969026.6,
+        "1714555943548258"
       ]
     ]
   },
@@ -1698,5 +1709,9 @@
     "done": [
       "2026-12-21|Trabzonspor|Kocaelispor"
     ]
+  },
+  "youtube_mac_sonu": {
+    "uploaded": {},
+    "log": []
   }
 }
