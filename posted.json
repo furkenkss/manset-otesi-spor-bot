@@ -77,18 +77,10 @@
     "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-erzincanspor-macina-saatler-kala-8-futbolcu-icin-flas-karar-hicbiri-oynayamayacak-435225",
     "https://www.aspor.com.tr/voleybol/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti",
-    "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220"
+    "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220",
+    "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor",
-      "sum": "Trendyol Süper Lig'in 16. haftasında Galatasaray, sahasında karşılaştığı Corendon Alanyaspor ile 1-1 berabere kaldı. Mücadelenin hemen ardından RAMS Park'ta zemin yenileme çalışmaları için harekete geçildi. Mücadelenin bitiş düdüğüyle birli",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor",
-      "img": "https://iaaspr.tmgrup.com.tr/aa12e5/1200/1200/33/0/564/531?u=https://iaspr.tmgrup.com.tr/2026/12/21/rams-parktaki-zemin-yenileme-calismalari-devam-ediyor-1797860632157.jpeg",
-      "d": "2026-12-21"
-    },
     {
       "category": "BASKETBOL",
       "source": "AjansSpor",
@@ -265,6 +257,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220",
       "img": "https://images.ntvspor.net/images/m23n523n523n52-704991.jpg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "AjansSpor",
+      "title": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı",
+      "sum": "TFF Başkanı İbrahim Hacıosmanoğlu, görevini hemen bırakması için gereken şartı açıkladı. Google'da tercih edilen kaynak olarak ekleyin Türkiye Futbol Federasyonu ( TFF) Başkanı İbrahim Hacıosmanoğlu, olağanüstü yönetim kurulu toplantısının ",
+      "link": "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/bb4282ac-cdc7-4100-a825-ea0700c8c9c7.png",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -297,13 +298,13 @@
       "reels": 6,
       "posts": 2,
       "stories": 9,
-      "breaking": 0,
+      "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-22T15:42:48.193783+03:00",
-  "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "NTV Spor",
+  "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
+  "last_source": "AjansSpor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -592,6 +593,17 @@
         "şaşırdı"
       ],
       "title": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri neye uğradığını şaşırdı! Beşiktaşlılar mest oldu"
+    },
+    {
+      "ts": 1797949487.9517426,
+      "kw": [
+        "brahim",
+        "etmek",
+        "hacıosmanoğlu",
+        "istifa",
+        "şartını"
+      ],
+      "title": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı"
     }
   ],
   "posted_scores": [
@@ -620,7 +632,7 @@
     "0504": 1797915912.6943085,
     "breaking-06": 1797920631.9334402,
     "1324": 1797946845.6029034,
-    "breaking-14": 1797863032.9723244,
+    "breaking-14": 1797949427.3682015,
     "1427": 1797891120.5509918,
     "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
@@ -656,10 +668,6 @@
   "daily_report_sent": "2026-12-21",
   "account_guard": {
     "log": [
-      [
-        1797776655.0,
-        "story"
-      ],
       [
         1797776991.5,
         "story"
@@ -814,6 +822,10 @@
       ],
       [
         1797945378.7,
+        "story"
+      ],
+      [
+        1797949486.8,
         "story"
       ]
     ],
@@ -1244,6 +1256,12 @@
       "t": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri Beşiktaşlılar mest oldu",
       "s": "Beşiktaş'ın yıldız golcüsü Dusan Vlahovic, performansıyla Avrupa'da da gözleri üzerine çevirdi. Son olarak İtalyan basını, Sırp futbolcu için 2 Premier Lig takımının teklif yapmaya hazır olduğunu belirtti. Nicolo Schira'nın haberine göre, D",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı",
+      "s": "TFF Başkanı İbrahim Hacıosmanoğlu, görevini hemen bırakması için gereken şartı açıkladı. Google'da tercih edilen kaynak olarak ekleyin Türkiye Futbol Federasyonu ( TFF) Başkanı İbrahim Hacıosmanoğlu, olağanüstü yönetim kurulu toplantısının",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1258,7 +1276,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 73,
+      "publish": 76,
       "other": 20,
       "limit": 2
     }
@@ -1636,7 +1654,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 2
+        "onay": 3
       }
     }
   }
