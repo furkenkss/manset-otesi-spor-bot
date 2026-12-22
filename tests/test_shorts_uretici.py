@@ -112,6 +112,30 @@ def test_uploader():
     assert '"slot:2026-12-22:1007"' in sc.HISTORY_PATH.read_text()  # iş akışı grep ile arıyor
 
 
+def test_kanal_kilidi():
+    """Kişisel ya da belirsiz kanala yükleme yapılmaz."""
+    class YT:
+        def __init__(self, url):
+            self.url = url
+
+        def channels(self):
+            return self
+
+        def list(self, **k):
+            return self
+
+        def execute(self):
+            return {"items": [{"snippet": {"customUrl": self.url}}]}
+    os.environ.pop("YT_CHANNEL_HANDLE", None)
+    assert yt.check_channel(YT("@mansetotesispor"))
+    os.environ["YT_CHANNEL_HANDLE"] = "@MansetOtesiSpor"
+    assert yt.check_channel(YT("@mansetotesispor")) == ""
+    assert yt.check_channel(YT("@furkenkss")) and yt.check_channel(YT(""))
+    os.environ["YT_CHANNEL_HANDLE"] = "@furkenkss"
+    assert yt.check_channel(YT("@furkenkss"))
+    os.environ.pop("YT_CHANNEL_HANDLE")
+
+
 def test_cron():
     wf = ROOT / ".github/workflows/youtube_shorts_bot.yml"
     slots = cronjob_sync.parse_workflow(wf)
@@ -124,6 +148,6 @@ def test_cron():
 
 
 if __name__ == "__main__":
-    for fn in (test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
+    for fn in (test_kanal_kilidi, test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
         fn()
         print("✓", fn.__name__)
