@@ -4,6 +4,7 @@ import json
 import math
 import os
 import random
+import shutil
 import re
 import struct
 import subprocess
@@ -2134,6 +2135,27 @@ def fetch_espn_scoreboard(sport: str, league: str, dates: str | None = None) -> 
         return []
 
 
+# Fikstür teşhisi (deneme modu ve Actions logu): kaynak başına ne geldiği. Her turda yeniden dolar.
+FIXTURE_DIAG: list = []
+
+
+def _euroleague_dt(g: dict):
+    """EuroLeague maçının başlama anı (TSİ) ya da None. 'utcDate' önce: 'date' saat dilimsiz gelirse (salon yerel
+    saati) Actions sunucusunda UTC sanılıp saat ve gün kayıyordu. Dilimsiz yerel saat Orta Avrupa saati (TSİ-2) sayılır."""
+    for key, naive_tz in (("utcDate", timezone.utc), ("date", timezone(timedelta(hours=1)))):
+        raw = str(g.get(key) or "").strip()
+        if not raw:
+            continue
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=naive_tz)
+        return dt.astimezone(TR_TZ)
+    return None
+
+
 def fetch_euroleague_games(now_tr: datetime) -> list:
     """EuroLeague v2 API üzerinden son maçları ve bugünkü programı çeker."""
     season_year = now_tr.year if now_tr.month >= 9 else now_tr.year - 1
@@ -2142,22 +2164,22 @@ def fetch_euroleague_games(now_tr: datetime) -> list:
     try:
         r = requests.get(url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
         if r.status_code != 200:
+            FIXTURE_DIAG.append(f"EuroLeague API: HTTP {r.status_code} ({url})")
+            print(f"EuroLeague API: HTTP {r.status_code}")
             return []
         payload = r.json()
         games = payload.get("data", payload) if isinstance(payload, dict) else payload
         if not isinstance(games, list):
+            FIXTURE_DIAG.append(f"EuroLeague API: beklenmeyen yanıt ({type(payload).__name__}: {str(payload)[:160]})")
             return []
+        if games:
+            g0 = games[0] if isinstance(games[0], dict) else {}
+            FIXTURE_DIAG.append(f"EuroLeague API: {len(games)} maç; örnek alanlar date={g0.get('date')!r} "
+                                f"utcDate={g0.get('utcDate')!r} played={g0.get('played')!r}")
         for g in games:
-            raw_date = g.get("date") or g.get("utcDate") or ""
-            tr_date = ""
-            tr_time = ""
-            if raw_date:
-                try:
-                    dt = datetime.fromisoformat(raw_date.replace("Z", "+00:00")).astimezone(TR_TZ)
-                    tr_date = dt.strftime("%Y-%m-%d")
-                    tr_time = dt.strftime("%H:%M")
-                except Exception:
-                    pass
+            dt = _euroleague_dt(g)
+            tr_date = dt.strftime("%Y-%m-%d") if dt else ""
+            tr_time = dt.strftime("%H:%M") if dt else ""
             home_obj = g.get("local") or g.get("home") or {}
             away_obj = g.get("road") or g.get("away") or {}
             home_club = home_obj.get("club", {}) if isinstance(home_obj, dict) else {}
@@ -2180,6 +2202,7 @@ def fetch_euroleague_games(now_tr: datetime) -> list:
                     "tr_time": tr_time,
                 })
     except Exception as exc:
+        FIXTURE_DIAG.append(f"EuroLeague API hatası: {str(exc)[:160]}")
         print(f"EuroLeague API uyarısı: {exc}")
     return results
 
@@ -2947,6 +2970,69 @@ MACKOLIK_COMPETITIONS = {
 }
 
 
+def _mackolik_request(date_iso: str, sport: str = "Soccer"):
+    return requests.get(
+                MACKOLIK_LIVESCORES_URL, params={"sports[]": sport, "matchDate": date_iso},
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                         "Accept": "application/json", "X-Requested-With": "XMLHttpRequest"},
+                timeout=15,
+            )
+
+
+def _fold_tr(text: str) -> str:
+    """Karşılaştırma için küçük harf, Türkçe harfler sadeleşmiş: 'THY EuroLeague' -> 'thy euroleague'."""
+    t = str(text or "").replace("İ", "i").replace("I", "ı").lower()
+    return t.translate(str.maketrans("çğıöşüâî", "cgiosuai"))
+
+
+def _is_euroleague_name(name: str) -> bool:
+    """Maçkolik basketbol yarışma adı erkekler EuroLeague'i mi ('Turkish Airlines EuroLeague', 'Euroleague')?
+    EuroCup ve kadınlar ligi değil."""
+    f = re.sub(r"[^a-z0-9]", "", _fold_tr(name))
+    return ("euroleague" in f or "avrupaligi" in f) and not any(x in f for x in ("women", "kadin", "eurocup", "u18", "nextgen"))
+
+
+def fetch_mackolik_euroleague(date_iso: str, tries: int = 2) -> list | None:
+    """Maçkolik basketbol verisinden o günün EuroLeague maçları (Türkçe takım adları, TSİ saat).
+    Dönen: [{label='EuroLeague', home, away, tr_time, tr_date, state, substate}] ya da veri alınamazsa None."""
+    for attempt in range(tries):
+        try:
+            r = _mackolik_request(date_iso, "Basketball")
+            payload = r.json() if r.status_code == 200 else None
+            if not payload or payload.get("status") != "success":
+                raise ValueError(f"HTTP {r.status_code}")
+            data = payload.get("data") or {}
+            comps, names = set(), []
+            for c in (data.get("competitions") or {}).values():
+                nm = f"{(c.get('country') or {}).get('name', '')} / {c.get('name', '')}"
+                names.append(nm)
+                if _is_euroleague_name(c.get("name", "")):
+                    comps.add(c.get("id"))
+            FIXTURE_DIAG.append(f"Maçkolik basketbol {date_iso}: {len(names)} yarışma, EuroLeague eşleşen {len(comps)} "
+                                f"({'; '.join(names[:25])})")
+            out = []
+            for m in (data.get("matches") or {}).values():
+                if m.get("competitionId") not in comps or not m.get("mstUtc"):
+                    continue
+                for _t in (m.get("homeTeam") or {}, m.get("awayTeam") or {}):
+                    if _t.get("id"):
+                        takim_logo.register(_t.get("name", ""), MACKOLIK_LOGO_URL.format(_t["id"]))
+                dt_tr = datetime.fromtimestamp(int(m["mstUtc"]) / 1000, tz=timezone.utc).astimezone(TR_TZ)
+                out.append({
+                    "label": "EuroLeague",
+                    "home": str((m.get("homeTeam") or {}).get("name", "")).strip(),
+                    "away": str((m.get("awayTeam") or {}).get("name", "")).strip(),
+                    "tr_time": dt_tr.strftime("%H:%M"), "tr_date": dt_tr.strftime("%Y-%m-%d"),
+                    "state": str(m.get("state", "")), "substate": str(m.get("substate") or ""),
+                })
+            return [x for x in out if x["home"] and x["away"]]
+        except Exception as exc:
+            print(f"Maçkolik EuroLeague denemesi {attempt + 1}/{tries} başarısız: {exc}")
+            FIXTURE_DIAG.append(f"Maçkolik basketbol {date_iso}: deneme {attempt + 1} başarısız ({str(exc)[:120]})")
+            time.sleep(2 + 3 * attempt)
+    return None
+
+
 def fetch_mackolik_fixtures(date_iso: str, tries: int = 3) -> list | None:
     """Maçkolik'ten o günün futbol maçları (yalnız MACKOLIK_COMPETITIONS'takiler).
     Dönen: [{label, home, away, tr_time, tr_date, state}] ya da veri alınamazsa None (çağıran ESPN'e düşer)."""
@@ -3032,6 +3118,136 @@ def mackolik_score_line(ev: dict) -> str:
     return line
 
 
+# Fikstürde EuroLeague (kullanıcı isteği 21.12.2026: "fikstürlerde neden euroleague yok"). Türk takımlarının maçı önce.
+EUROLEAGUE_TR_TEAMS = ("anadolu efes", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "galatasaray", "türk telekom")
+
+
+def euroleague_day_games(day_key: str, now_tr: datetime) -> list:
+    """O günün oynanacak EuroLeague maçları [{home, away, tr_time}], saat sırasıyla. Ana kaynak Maçkolik basketbol
+    (Türkçe adlar); Maçkolik yanıt vermez ya da o gün EuroLeague bulamazsa EuroLeague'in kendi API'si."""
+    out, src = [], ""
+    mk = fetch_mackolik_euroleague(day_key)
+    if mk:
+        out = [ev for ev in mk if mackolik_upcoming(ev, day_key)]
+        src = "Maçkolik"
+    if not out:
+        try:
+            api = fetch_euroleague_games(now_tr)
+        except Exception as exc:
+            api = []
+            FIXTURE_DIAG.append(f"EuroLeague API hatası: {str(exc)[:120]}")
+        out = [ev for ev in api if ev.get("tr_date") == day_key and not ev.get("played") and ev.get("tr_time")]
+        src = "EuroLeague API"
+    msg = f"EuroLeague {day_key}: {len(out)} maç ({src}{', Maçkolik yanıt vermedi' if mk is None else ''})"
+    print(msg)
+    FIXTURE_DIAG.append(msg)
+    return sorted(out, key=lambda e: e["tr_time"])
+
+
+def collect_fixture_groups(day: datetime, now_tr: datetime, labels: tuple | None = None) -> dict:
+    """Günün fikstürü: lig etiketi -> [(büyük_kulüp 0/1, 'HH:MM', 'HH:MM | Ev-Dep (Lig)')].
+    Ana kaynak Maçkolik (Türkiye Kupası dahil); bir yarışma orada yoksa ESPN; EuroLeague ayrı (euroleague_day_games).
+    labels verilirse yalnız o etiketler toplanır (ör. Süper Lig Reels'i için ('Süper Lig',))."""
+    day_key, day_espn = day.strftime("%Y-%m-%d"), day.strftime("%Y%m%d")
+    groups = {}
+
+    def _want(label):
+        return labels is None or label in labels
+
+    def _add(label, home, away, tm):
+        h_tr, a_tr = _card_team(home), _card_team(away)
+        line = f"{tm} | {h_tr}-{a_tr} ({label})"
+        low = line.lower()
+        is_big = any(b in low for b in TURKISH_BIG_CLUBS) or (label == "EuroLeague" and any(b in low for b in EUROLEAGUE_TR_TEAMS))
+        groups.setdefault(label, []).append((0 if is_big else 1, tm, line))
+
+    mk = fetch_mackolik_fixtures(day_key)
+    for ev in mk or []:
+        if _want(ev["label"]) and mackolik_upcoming(ev, day_key):
+            _add(ev["label"], ev["home"], ev["away"], ev["tr_time"])
+    msg = f"Fikstür {day_key}: Maçkolik {'yanıt vermedi' if mk is None else f'{sum(len(v) for v in groups.values())} maç'}"
+    print(msg)
+    FIXTURE_DIAG.append(msg)
+    for slug, label, _t in FIXTURE_COMPETITIONS:
+        if label in groups or not _want(label):
+            continue
+        for ev in fetch_espn_scoreboard("soccer", slug, day_espn):
+            if ev["tr_date"] == day_key or ev["state"] == "pre":
+                _add(label, ev["home"], ev["away"], ev["tr_time"])
+    if _want("EuroLeague"):
+        for ev in euroleague_day_games(day_key, now_tr):
+            _add("EuroLeague", ev["home"], ev["away"], ev["tr_time"])
+    return groups
+
+
+# Süper Lig fikstürü kendi animasyonlu Reels'inde (kullanıcı isteği 21.12.2026: "fikstürleri carousel olarak paylaşacak
+# ama sen oradan süperliği ayır ve animasyonlu şekilde reels da paylaşırsın"). Reels turunda 09-14 TSİ, günde bir.
+SUPERLIG_FIXTURE_REEL_KEY = "superlig_fixture_reel"
+SUPERLIG_FIXTURE_REEL_FAIL = "superlig_fixture_reel_failed"
+
+
+def superlig_reel_takes_fixture(done_specials: list, now_tr: datetime) -> bool:
+    """Günün fikstür carousel'i Süper Lig'i dışarıda bıraksın mı: Reels yayınlandıysa ya da hâlâ yayınlanabilecekse evet.
+    Reels üretilemediyse ya da pencere kapandıysa Süper Lig carousel'de kalır (fikstürden düşmesin)."""
+    if SUPERLIG_FIXTURE_REEL_KEY in done_specials:
+        return True
+    return SUPERLIG_FIXTURE_REEL_FAIL not in done_specials and now_tr.hour <= 14
+
+
+def build_superlig_fixture_reel(rows: list, now_tr: datetime, data: dict, out_path=None):
+    """Süper Lig satırlarından animasyonlu fikstür Reels'i üretir (yayınlamaz). Dönen: render sonucu ya da None."""
+    items = [dict(it, group="") for it in _fixture_rows_to_dicts(sorted(rows, key=lambda r: r.split("|")[0].strip()))]
+    if not items:
+        return None  # tek lig: "TÜRKİYE" başlığı gereksiz
+    n = len(items)
+    return video_reels.render_data_reel(
+        data_reels.render_fixture_reel, out_path or OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+        duration=10.0 if n <= 3 else 12.0, rows=items, title="SÜPER LİG FİKSTÜRÜ",
+        subtitle=f"Bugün {n} maç", date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
+        brand=dict(SPORT_VIDEO_BRAND, accent=get_dynamic_accent("Süper Lig", "")), crest_fn=takim_logo.match_crests)
+
+
+def superlig_fixture_caption(rows: list, now_tr: datetime) -> str:
+    lines = "\n".join(append_tv_channel_to_row(r).replace(" (Süper Lig)", "")
+                      for r in sorted(rows, key=lambda r: r.split("|")[0].strip()))
+    return (f"[SÜPER LİG] Bugünün maç programı ({now_tr.strftime('%d.%m.%Y')})\n\n" + lines
+            + "\n\nBugün hangi maçın sonucunu merak ediyorsun? Skor tahminini yorumlara yaz.\n\n"
+            "@mansetotesispor\n#süperlig #fikstür #futbol #maçgünü #ManşetÖtesiSpor")
+
+
+def try_superlig_fixture_reel(now_tr: datetime, data: dict) -> bool:
+    """Reels turunda (09-14 TSİ) bugünün Süper Lig maçlarını animasyonlu Reels olarak bir kez yayınlar.
+    Maç yoksa ya da video üretilemezse False: tur normal akışla sürer (üretilemezse Süper Lig carousel'de kalır)."""
+    if not (9 <= now_tr.hour <= 14):
+        return False
+    day = now_tr - timedelta(hours=4)
+    today_key = day.strftime("%Y-%m-%d")
+    done_specials = data.setdefault("special_days", {}).setdefault(today_key, [])
+    if SUPERLIG_FIXTURE_REEL_KEY in done_specials or SUPERLIG_FIXTURE_REEL_FAIL in done_specials:
+        return False
+    groups = collect_fixture_groups(day, now_tr, labels=("Süper Lig",))
+    rows = add_exact_channels([m[2] for m in groups.get("Süper Lig", [])], now_tr)
+    if not rows:
+        return False
+    try:
+        res = build_superlig_fixture_reel(rows, now_tr, data)
+    except Exception as exc:
+        print(f"::warning::Süper Lig fikstür Reels'i üretilemedi: {str(exc)[:160]}")
+        res = None
+    if not res:
+        done_specials.append(SUPERLIG_FIXTURE_REEL_FAIL)  # Süper Lig carousel'e geri döner
+        save_posted(data)
+        return False
+    if not _publish_video_special(data, now_tr, superlig_fixture_caption(rows, now_tr), res, "superlig_fixture"):
+        return False  # kurul reddi ya da Meta hatası: sonraki Reels turu (pencere içindeyse) yeniden dener
+    done_specials.append(SUPERLIG_FIXTURE_REEL_KEY)
+    save_posted(data)
+    shorts_telegram.send_reel_for_shorts(
+        OUTPUT_REEL, f"Süper Lig Fikstürü {now_tr.strftime('%d.%m.%Y')} | Bugün hangi maçlar var?", "fixture")
+    write_step_summary("REEL - SÜPER LİG FİKSTÜRÜ", "Bugünün Süper Lig maçları", f"{len(rows)} maç")
+    return True
+
+
 def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8, max_slides: int = 10):
     """groups: etiket -> [(büyük_kulüp 0/1, 'HH:MM', satır)].
     Dönen: (öne çıkanlar [(…)] ülke ve saat sıralı, ülke sayfaları [(başlık, alt başlık, satırlar)]).
@@ -3059,7 +3275,19 @@ def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8
                 if n_chunks > 1:
                     sub = f"{i // size + 1}/{n_chunks} • " + sub
                 pages.append((country_title(country), sub, rows[i:i + size]))
-        pages = pages[:max_slides - 1]
+        # Carousel 10 görseli aşmaz. Eskiden sondaki sayfalar kesiliyordu; EuroLeague (sırada en sonda) kalabalık
+        # futbol günlerinde hiç görünmüyordu. Fazlalık, futbolun en çok sayfalı ülkesinin son sayfalarından düşülür.
+        eu_title = country_title("Basketbol EuroLeague")
+        while len(pages) > max_slides - 1:
+            counts = {}
+            for t, _sub, _r in pages:
+                if t != eu_title:
+                    counts[t] = counts.get(t, 0) + 1
+            if not counts:
+                break
+            drop = max(counts, key=lambda t: (counts[t], [p[0] for p in pages].index(t)))
+            last = max(i for i, p in enumerate(pages) if p[0] == drop)
+            pages.pop(last)
     return highlight, pages
 
 
@@ -3144,41 +3372,17 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
     # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her ülke için ayrı slayt (içinde saat sırası). Toplam ≤8 maç
     # varsa (hepsi tek kartta) ya da akış duraklatıldıysa eski animasyonlu Reels (o da olmazsa kart Post'u).
     if mode == "post" and 9 <= h <= 13 and "daily_fixture_noon" not in done_specials:
-        groups = {}  # lig etiketi -> [(büyük_kulüp, saat, satır)]
-
-        def _add_fixture(label, home, away, tm):
-            h_tr, a_tr = _card_team(home), _card_team(away)
-            line = f"{tm} | {h_tr}-{a_tr} ({label})"
-            is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-            groups.setdefault(label, []).append((0 if is_big else 1, tm, line))
-
-        # Ana kaynak Maçkolik (Türkiye Kupası dahil); bir yarışma orada yoksa ESPN'den tamamlanır
-        mk = fetch_mackolik_fixtures(today_key)
-        for ev in mk or []:
-            if mackolik_upcoming(ev, today_key):
-                _add_fixture(ev["label"], ev["home"], ev["away"], ev["tr_time"])
-        print(f"Günün fikstürü: Maçkolik {'yanıt vermedi' if mk is None else f'{sum(len(v) for v in groups.values())} maç'}")
-        for sport, lg, label in [("soccer", slug, lbl) for slug, lbl, _t in FIXTURE_COMPETITIONS]:
-            if label in groups:
-                continue
-            for ev in fetch_espn_scoreboard(sport, lg, today_espn):
-                if ev["tr_date"] == today_key or ev["state"] == "pre":
-                    h_tr = _card_team(ev["home"])
-                    a_tr = _card_team(ev["away"])
-                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({label})"
-                    is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    groups.setdefault(label, []).append((0 if is_big else 1, ev["tr_time"], line))
-        try:
-            for ev in fetch_euroleague_games(now_tr):
-                if ev.get("tr_date") == today_key and not ev.get("played"):
-                    h_tr = _card_team(ev["home"])
-                    a_tr = _card_team(ev["away"])
-                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
-                    is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    groups.setdefault("EuroLeague", []).append((0 if is_big else 1, ev["tr_time"], line))
-        except Exception:
-            pass
+        groups = collect_fixture_groups(day, now_tr)  # lig etiketi -> [(büyük_kulüp, saat, satır)]
+        # Süper Lig kendi animasyonlu Reels'inde (try_superlig_fixture_reel); carousel diğer ligler ve kupalar
+        superlig_apart = bool(groups.get("Süper Lig")) and superlig_reel_takes_fixture(done_specials, now_tr)
+        if superlig_apart:
+            groups.pop("Süper Lig")
         selected_m, league_pages = plan_fixture_carousel(groups)
+        if superlig_apart and not selected_m:
+            # Bugün yalnız Süper Lig var: fikstürün tamamı Süper Lig Reels'inde, carousel/Story gereksiz
+            done_specials.append("daily_fixture_noon")
+            save_posted(data)
+            print("Günün fikstürü: bugün yalnız Süper Lig maçı var, ayrı Reels'te paylaşılıyor.")
         if selected_m:
             rows = add_exact_channels([m[2] for m in selected_m], now_tr)
             league_pages = [(t, sub, add_exact_channels(r, now_tr)) for t, sub, r in league_pages]
@@ -3192,6 +3396,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption = (
                 f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
                 + caption_rows
+                + ("\n\nSüper Lig maçları ayrı Reels'te." if superlig_apart else "")
                 + "\n\nBugün en çok hangi maçı takip edeceksiniz?\n\n"
                 "@mansetotesispor\n#GününFikstürü #MaçProgramı #SüperLig #Futbol #ManşetÖtesiSpor"
             )
@@ -3225,7 +3430,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 _arm_special(data, done_specials, "daily_fixture_noon")
                 # Kullanıcı isteği: fikstür animasyonlu Reels olarak (Reels daha çok etkileşim alıyor). Tek paylaşım:
                 # video üretilemezse eski kart Post'u. Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez).
-                _p_ok = _publish_fixture_reel(rows, now_tr, sanitize_and_validate_caption(caption), data)
+                # Süper Lig ayrı Reels'teyse aynı gün ikinci fikstür Reels'i yok: diğer ligler kart Post'u.
+                _p_ok = None if superlig_apart else _publish_fixture_reel(rows, now_tr, sanitize_and_validate_caption(caption), data)
                 if _p_ok is None:
                     _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
@@ -3271,18 +3477,23 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 line = f"{ev['tr_time']} | {h_tr}-{a_tr} ({ev['label']})"
                 is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
                 matches.append((0 if is_big else 1, ev["tr_time"], line))
+        el_matches = []
         try:
-            for ev in fetch_euroleague_games(now_tr):
-                if ev.get("tr_date") == today_key and not ev.get("played"):
-                    h_tr = _card_team(ev["home"])
-                    a_tr = _card_team(ev["away"])
-                    line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
-                    is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                    matches.append((0 if is_big else 1, ev["tr_time"], line))
-        except Exception:
-            pass
+            for ev in euroleague_day_games(today_key, now_tr):
+                h_tr = _card_team(ev["home"])
+                a_tr = _card_team(ev["away"])
+                line = f"{ev['tr_time']} | {h_tr}-{a_tr} (EuroLeague)"
+                is_big = any(b in line.lower() for b in EUROLEAGUE_TR_TEAMS)
+                el_matches.append((0 if is_big else 1, ev["tr_time"], line))
+        except Exception as exc:
+            print(f"Maç Günü: EuroLeague alınamadı ({str(exc)[:120]})")
         matches.sort(key=lambda x: (x[0], x[1]))
-        selected_md = matches[:8]
+        el_matches.sort(key=lambda x: (x[0], x[1]))
+        # EuroLeague futbolun arkasında kalıp listeden düşmesin: varsa en az bir (Türk takımı önce), en çok iki maç
+        el_keep = el_matches[:2] if el_matches and el_matches[0][0] == 0 else el_matches[:1]
+        selected_md = matches[:8 - len(el_keep)] + el_keep
+        if len(selected_md) < 8:
+            selected_md += [m for m in el_matches if m not in el_keep][:8 - len(selected_md)]
         selected_md.sort(key=lambda x: x[1])
         if selected_md:
             rows = add_exact_channels([m[2] for m in selected_md], now_tr)
@@ -5396,6 +5607,63 @@ def build_matchday_image(ev: dict, home_tr: str, away_tr: str, lg_label: str, da
     )
 
 
+def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
+    """Yalnız deneme modu (workflow: mode=fikstur + dry_run): önümüzdeki 7 günün fikstür kaynaklarını (Maçkolik futbol
+    ve basketbol, ESPN, EuroLeague API) loga yazar; EuroLeague'li ilk gün için carousel'i (Süper Lig ayrı) ve Süper Lig'li
+    ilk gün için Süper Lig fikstür Reels'ini dryrun_out/ klasörüne üretir. Yayın ve posted.json yok."""
+    if not DRY_RUN:
+        print("::error::fikstur modu yalnız deneme modunda (dry_run) çalışır.")
+        return False
+    out_dir = Path("dryrun_out")
+    out_dir.mkdir(exist_ok=True)
+    base = now_tr - timedelta(hours=4)
+    el_day = sl_day = None
+    for ahead in range(0, 7):
+        day = base + timedelta(days=ahead)
+        groups = collect_fixture_groups(day, now_tr)
+        print(f"[FİKSTÜR] {day:%Y-%m-%d}: " + ", ".join(f"{k} {len(v)}" for k, v in groups.items()))
+        if groups.get("EuroLeague") and el_day is None:
+            el_day = (day, groups)
+        if groups.get("Süper Lig") and sl_day is None:
+            sl_day = (day, groups)
+        if el_day and sl_day:
+            break
+    ok = False
+    day, groups = el_day or (base, collect_fixture_groups(base, now_tr))
+    groups = dict(groups)
+    sl_rows = groups.pop("Süper Lig", [])
+    selected_m, pages = plan_fixture_carousel(groups)
+    if selected_m:
+        rows = add_exact_channels([m[2] for m in selected_m], now_tr)
+        pages = [(t, sub, add_exact_channels(r, now_tr)) for t, sub, r in pages]
+        dstr = day.strftime("%d.%m.%Y")
+        n_total = sum(len(v) for v in groups.values())
+        build_table_card_image("GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?",
+                               f"Öne çıkanlar • {n_total} maç, kaydır" if pages else "Tüm başlama saatleri TSİ",
+                               rows, "", dstr, out_dir / "fikstur_1_one_cikanlar.jpg", is_story=False, by_country=True)
+        for i, (t, sub, r) in enumerate(pages, start=2):
+            build_table_card_image("GÜNÜN FİKSTÜRÜ", t, sub, r, "", dstr, out_dir / f"fikstur_{i}_{t[:12]}.jpg", is_story=False)
+        cap = (f"[GÜNÜN FİKSTÜRÜ] {dstr} Maç Programı\n\n" + country_caption(rows)
+               + ("\n\nSüper Lig maçları ayrı Reels'te." if sl_rows else ""))
+        (out_dir / "fikstur_aciklama.txt").write_text(cap, encoding="utf-8")
+        print(f"[FİKSTÜR] Carousel {dstr}: {1 + len(pages)} slayt, {n_total} maç (Süper Lig ayrı: {len(sl_rows)} maç)")
+        ok = True
+    if sl_day:
+        day, g = sl_day
+        rows = add_exact_channels([m[2] for m in g["Süper Lig"]], now_tr)
+        res = build_superlig_fixture_reel(rows, day, data)
+        if res and OUTPUT_REEL.exists():
+            shutil.copyfile(OUTPUT_REEL, out_dir / "superlig_fikstur_reels.mp4")
+            (out_dir / "superlig_fikstur_aciklama.txt").write_text(superlig_fixture_caption(rows, day), encoding="utf-8")
+            print(f"[FİKSTÜR] Süper Lig Reels {day:%d.%m.%Y}: {len(rows)} maç")
+            ok = True
+    else:
+        print("[FİKSTÜR] Önümüzdeki 7 günde Süper Lig maçı bulunamadı.")
+    (out_dir / "fikstur_teshis.txt").write_text("\n".join(FIXTURE_DIAG), encoding="utf-8")
+    print("\n".join(f"[TEŞHİS] {x}" for x in FIXTURE_DIAG))
+    return ok
+
+
 def run_matchday_card_demo(now_tr: datetime) -> bool:
     """Yalnız deneme modu (workflow: mode=mac_gunu_karti + dry_run): önümüzdeki 35 günün ilk 4 büyük kulüp Süper Lig
     maçı için Maç Günü kartını (Post + Story) dryrun_out/ klasörüne çizer. Yayın ve posted.json yok."""
@@ -6869,6 +7137,9 @@ def main():
     if FORCE_MODE == "mac_gunu_karti":
         run_matchday_card_demo(now_tr)
         return
+    if FORCE_MODE == "fikstur":
+        run_fixture_demo(now_tr, data)
+        return
     if FORCE_MODE == "gecenin_sonuclari":
         run_football_results_demo(now_tr, data)
         return
@@ -6985,6 +7256,9 @@ def main():
             return
         # Akşam en sık Reels turları var: dört büyüklerden birinin maçı yeni bittiyse sonucu bekletme
         if son_denetim.run_special(try_instant_big_club_score_card, now_tr, data, date_str):
+            return
+        # Günün Süper Lig fikstürü, kendi animasyonlu Reels'i (09-14 TSİ, günde bir; diğer ligler carousel'de)
+        if son_denetim.run_special(try_superlig_fixture_reel, now_tr, data):
             return
         # Telifsiz veri animasyonu / liste Reels'i (maç akışı, puan durumu, günün listesi)
         if son_denetim.run_special(try_video_special_reel, now_tr, data, date_str):

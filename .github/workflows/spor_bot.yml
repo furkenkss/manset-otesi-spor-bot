@@ -63,6 +63,7 @@ on:
           - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
           - gecenin_sonuclari  # yalnız dry_run ile: dünün Gecenin Sonuçları carousel + Story denemesi
           - mac_gunu_karti  # yalnız dry_run ile: sıradaki büyük kulüp maçlarının Maç Günü kartı denemesi
+          - fikstur  # yalnız dry_run ile: 7 günlük fikstür kaynak teşhisi, EuroLeague'li carousel ve Süper Lig fikstür Reels'i
       slot:
         description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
         required: false
