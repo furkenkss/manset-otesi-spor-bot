@@ -72,15 +72,10 @@
     "https://www.ntvspor.net/futbol/galeri-besiktastan-batumdaki-olaylar-ve-uefa-sorusturmasi-icin-resmi-aciklama-435197",
     "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187",
     "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-yarin-bandirmaspora-konuk-olacak/4166729",
-    "https://www.ntvspor.net/futbol/galeri-anadolu-kulubunden-montellaya-tarihi-teklif-italyanlar-bir-anda-ortaya-cikip-bize-gelsin-dedi-435210"
+    "https://www.ntvspor.net/futbol/galeri-anadolu-kulubunden-montellaya-tarihi-teklif-italyanlar-bir-anda-ortaya-cikip-bize-gelsin-dedi-435210",
+    "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!",
-      "d": "2026-12-20"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -247,6 +242,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-anadolu-kulubunden-montellaya-tarihi-teklif-italyanlar-bir-anda-ortaya-cikip-bize-gelsin-dedi-435210",
       "img": "https://images.ntvspor.net/images/m23n51n5-516514.jpg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
+      "sum": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti Trendyol Süper Lig'in 16. haftasında Kocaelispor'a 1-0 m",
+      "link": "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -276,17 +279,17 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 3,
+      "reels": 4,
       "posts": 1,
       "stories": 6,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-22T11:42:55.325974+03:00",
+  "last_post_iso": "2026-12-22T12:24:51.604988+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "MİLLİ TAKIM",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -515,6 +518,16 @@
         "çıkıp"
       ],
       "title": "Anadolu kulübünden Montella'ya tarihi teklif! İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi"
+    },
+    {
+      "ts": 1797932150.2071135,
+      "kw": [
+        "kaybetti",
+        "sahasında",
+        "süper",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti"
     }
   ],
   "posted_scores": [
@@ -570,7 +583,8 @@
     "1313": 1797889248.9572885,
     "breaking-22": 1797891827.8991036,
     "0712": 1797923571.753854,
-    "breaking-08": 1797927829.9995909
+    "breaking-08": 1797927829.9995909,
+    "0924": 1797931492.1772487
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -710,6 +724,10 @@
       [
         1797930961.8,
         "story"
+      ],
+      [
+        1797932150.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -720,18 +738,18 @@
     "last_limit_hit": 1797920134.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797927830.0,
-      "usage": 21,
+      "ts": 1797931492.2,
+      "usage": 23,
       "total": 100
     },
-    "last_tagset": "66355242df",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -793,6 +811,10 @@
       [
         1797929144.4,
         "9a8fdd5297a89e52"
+      ],
+      [
+        1797932150.2,
+        "057c87435a52fcbf"
       ]
     ],
     "cooldown_warmup": true,
@@ -815,7 +837,7 @@
     ],
     "feed_pause_until": 1797941734.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -1088,6 +1110,12 @@
       "t": "Anadolu kulübünden Montella'ya tarihi teklif. İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi",
       "s": "Reuters Son olarak A Milli Takım'ı çalıştıran Vincenzo Montella, an itibarıyla boşta. Dönem dönem birçok takımla adı anılan İtalyan çalıştırıcı için son olarak Çorum FK iddiaları gündeme gelmiş, Anadolu kulübünün Montella'ya 5 milyon eurola",
       "c": "MİLLİ TAKIM"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
+      "s": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti Trendyol Süper Lig'in 16. haftasında Kocaelispor'a 1-0 m",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1102,8 +1130,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 45,
-      "other": 14,
+      "publish": 50,
+      "other": 15,
       "limit": 1
     }
   },
@@ -1364,7 +1392,7 @@
   },
   "ai_illustrations": {
     "2026-12-21": 16,
-    "2026-12-22": 8
+    "2026-12-22": 11
   },
   "cizim_denetcisi": {
     "2026-12-21": {
