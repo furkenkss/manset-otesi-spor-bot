@@ -150,6 +150,12 @@ def test_ai_cannot_add_claims():
     assert gs.validate_ai({"baslik": "Klay Thompson 3 bin barajını aştı"}, it)
 
 
+def test_vague_head_rejected():
+    it = {"t": "Emekli zammında ilk oran yüzde 9,49", "s": "Oranlar belli oldu."}
+    assert gs.validate_ai({"baslik": "Emekli zammında oranlar belli oldu"}, it) is None
+    assert gs.validate_ai({"baslik": "Emekli zammında ilk oran yüzde 9,49"}, it)["big"] == "%9,49"
+
+
 def test_fx_filler():
     fx = gs.fx_item([("d", 42.0)] * 5 + [("d", 42.21)], [("d", 50.0)] * 6)
     fx2 = gs.fx_item([("d", 42.0)] * 5 + [("d", 42.21)], [("d", 50.0)] * 5)

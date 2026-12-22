@@ -330,6 +330,7 @@ def _prompt(items: list, kind: str) -> str:
         "KURALLAR:\n"
         "- YALNIZCA verilen başlık ve metindeki bilgiyi kullan. Tahmin, yorum, dış bilgi, tavsiye YOK.\n"
         f"- baslik: en çok {MAX_HEAD - 20} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
+        "Oran, tutar, kadro sayısı varsa başlıkta da yaz ('oranlar belli oldu' DEĞİL, 'ilk oran yüzde 9,49 oldu'). "
         "Soru, ünlem, merak uyandırıp bilgi saklama yok.\n"
         "- vurgu: haberdeki en önemli veri, en çok 12 karakter, metindeki rakamla birebir (örnek: %9,49 ya da 8.939 ya da 2-1). "
         "Başlıkta ya da metinde oran, tutar veya skor varsa mutlaka yaz; rakam yoksa boş bırak.\n"
@@ -367,6 +368,10 @@ def _claims_ok(text: str, source: str) -> bool:
     return all(re.search(p, src) for p in _CLAIMS if re.search(p, t))
 
 
+# Rakamı saklayan başlık: "oranlar belli oldu" gibi
+_VAGUE_RE = re.compile(r"belli oldu|netleş|açıklandı$|duyuruldu$|dikkat çek", re.I)
+
+
 def _text_ok(text: str, source: str, limit: int) -> bool:
     return bool(text) and len(text) <= limit and not _DIRTY_RE.search(text) and not BAIT_RE.search(text) \
         and _numbers(text) <= _numbers(source) and _names_ok(text, source) \
@@ -376,8 +381,9 @@ def _text_ok(text: str, source: str, limit: int) -> bool:
 def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     source = f"{it['t']} {it.get('s', '')}"
     head = " ".join(str(obj.get("baslik") or "").split()).rstrip(".!")
-    if len(head) < 15 or "?" in head or not _text_ok(head, source, MAX_HEAD):
-        print(f"[SERİ] Gemini başlığı reddedildi ({len(head)} krk, sayı farkı {sorted(_numbers(head) - _numbers(source))}, "
+    vague = bool(_VAGUE_RE.search(head)) and not re.search(r"\d", head)
+    if len(head) < 15 or "?" in head or vague or not _text_ok(head, source, MAX_HEAD):
+        print(f"[SERİ] Gemini başlığı reddedildi ({len(head)} krk{', bilgi saklıyor' if vague else ''}, sayı farkı {sorted(_numbers(head) - _numbers(source))}, "
               f"iddia {'uygun' if _claims_ok(head, source) else 'kaynakta yok'}, "
               f"ad {'uygun' if _names_ok(head, source) else 'kaynakta yok'}): {head[:90]}")
         return None
