@@ -1,0 +1,55 @@
+"""Açıklamaya site menüsü/editör satırı girmesin (ağ yok). Çalıştır: python3 tests/test_site_artigi.py"""
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault("IG_USER_ID", "123")
+os.environ.setdefault("IG_ACCESS_TOKEN", "tok")
+import bot  # noqa: E402
+from site_artigi import strip_site_header as s  # noqa: E402
+
+BODY = "Trendyol Süper Lig'in 16. haftası bugün oynanan tek maçla tamamlandı. Trabzonspor, Kocaelispor'a 1-0 mağlup oldu."
+NTV = ("Trend: # Transfer # Süper Lig # Futbol Galatasaray | Fenerbahçe | Beşiktaş Spor Haberleri Foto Galeri Trendyol Süper "
+       "Lig'de 2026 Yılını Galatasaray Zirvede Bitirdi: Puan Durumu Ve Ara Dönüşü Fikstür 21.12.2026 22:30 Süper Lig'de 16. "
+       "hafta maçları tamamlandı. 21.12.2026 22:30 Anadolu Ajansı " + BODY)
+# 21-22.12.2026'da görülen gerçek metinler: (metin, başlık, beklenen)
+CASES = [
+    (NTV, "2026 yılını Galatasaray zirvede bitirdi", BODY),
+    ("Futbol Haberleri Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Trabzonspor Kocaelispor Süper Lig Berkan Kutlu'dan "
+     "Trabzonspor maçı sonrası transfer itirafı Editör: Orhan Gülek Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardından konuştu.",
+     "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı", "Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardından konuştu."),
+    ("Dış Haber Haberleri FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Kayserispor TFF 1. Lig FIFA FIFA'dan Kayserispor'a "
+     "ağır fatura: Faiz de işleyecek! Editör: Orhan Gülek FIFA, Kayserispor'un eski futbolcuları için karar verdi.",
+     "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek", "FIFA, Kayserispor'un eski futbolcuları için karar verdi."),
+    ("HABERLER Gündem Haberleri Eski AYM Başkanı Özkaya'dan Cumhurbaşkanı Erdoğan'a veda ziyareti Eski Anayasa Mahkemesi (AYM) Başkanı "
+     "Kadir Özkaya, veda ziyaretinde bulundu. Haberlerimizi Google’da Takip Edin",
+     "Eski AYM Başkanı Özkaya'dan Cumhurbaşkanı Erdoğan'a veda ziyareti",
+     "Eski Anayasa Mahkemesi (AYM) Başkanı Kadir Özkaya, veda ziyaretinde bulundu."),
+    ("Son Dakika Haberleri... İBB Davası kapsamında Ekrem İmamoğlu hakkında hapis cezası istendi. Devamı için tıklayınız",
+     "İBB Davası'nda gelişme", "İBB Davası kapsamında Ekrem İmamoğlu hakkında hapis cezası istendi."),
+    ("TBF Başkanı Hidayet Türkoğlu, Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı", "TBF Başkanı",
+     "TBF Başkanı Hidayet Türkoğlu, Dünya Basketbol Günü için kutlama mesajı yayımladı."),
+    # Normal metin değişmez (içinde tarih/başlık geçse de)
+    (BODY, "Trabzonspor yenildi", BODY),
+    ("Maç 21.12.2026 22:30 itibarıyla başladı ve ev sahibi takım sahadan galip ayrıldı.", "Maç başladı",
+     "Maç 21.12.2026 22:30 itibarıyla başladı ve ev sahibi takım sahadan galip ayrıldı."),
+    ("Deprem haberleri sonrası vatandaşlar parklarda sabahladı, ekipler çalışmalarını sürdürüyor.", "Deprem",
+     "Deprem haberleri sonrası vatandaşlar parklarda sabahladı, ekipler çalışmalarını sürdürüyor."),
+]
+for text, title, want in CASES:
+    got = s(text, title)
+    assert got == want, f"\n  got : {got}\n  want: {want}"
+assert s("", "x") == "" and s(None, "x") == ""
+
+
+class R:
+    status_code = 200
+    text = f"<title>2026 yılını Galatasaray zirvede bitirdi | Süper Lig</title><p>{NTV}</p>"
+
+
+bot.requests.get = lambda *a, **k: R()
+got = bot.enrich_summary_from_url("https://x/1", "", title="2026 yılını Galatasaray zirvede bitirdi")
+assert got == BODY, got
+print("TÜM TESTLER GEÇTİ")

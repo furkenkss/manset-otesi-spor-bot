@@ -1,0 +1,49 @@
+# -*- coding: utf-8 -*-
+"""Haber metninin başındaki/sonundaki site artıklarını temizler (kural tabanlı, ağ yok; iki repoda aynı dosya).
+
+Bazı siteler menü, etiket, başlık ve editör satırını haber metniyle aynı blokta veriyor:
+"Trend: # Transfer ... Foto Galeri <başlık> 21.12.2026 22:30 Anadolu Ajansı <haber>" (NTV),
+"Futbol Haberleri <başlık> <etiketler> <başlık> Editör: Ad Soyad <haber>" (Ajansspor). Haber cümlesine kadarı atılır.
+Metin böyle bir kalıpla BAŞLAMIYORSA baş kısmına dokunulmaz.
+"""
+from __future__ import annotations
+
+import re
+
+_W = r"[A-ZÇĞİÖŞÜ][\wçğıöşüâîû.\-]*"
+_NAV_START_RE = re.compile(rf"^\s*(?:Trend\s*:|HABERLER\b|Son Dakika Haberleri\b|(?:{_W}\s+){{1,3}}Haberleri\b)")
+# Kesim noktaları: editör satırı, yayın saati (varsa ardından ajans adı)
+_EDITOR_RE = re.compile(rf"Editör\s*:\s*{_W}\s+{_W}\s*")
+_STAMP_RE = re.compile(r"\d{1,2}\.\d{1,2}\.\d{4}\s*[-–]?\s*\d{1,2}:\d{2}\s*"
+                       r"(?:(?:Anadolu Ajansı|AA|DHA|İHA|NTV|Demirören Haber Ajansı|İhlas Haber Ajansı)\b\s*)?")
+_PREFIX_RE = re.compile(rf"^\s*(?:HABERLER\s+)?(?:Son Dakika Haberleri|(?:{_W}\s+){{1,3}}Haberleri)\b[\s.…:|]*")
+_TAIL_RE = re.compile(
+    r"\s*(?:Haberlerimizi Google['’]?\s?da Takip Edin|(?:Haberin\s+)?Devamı için tıklayınız|"
+    r"\|\s*(?:Anadolu Ajansı|NTV|TRT Haber|Hürriyet|Milliyet|Sabah|Sözcü)\s*$)[\s.!]*", re.I)
+_HEAD_LIMIT = 900   # menü/başlık bloğu bundan uzun olmaz; haberin içindeki tarihler kesilmesin
+_MIN_REST = 45
+
+
+def _low(s: str) -> str:
+    return (s or "").replace("İ", "i").replace("I", "ı").replace("’", "'").lower()
+
+
+def strip_site_header(text: str, title: str = "") -> str:
+    if not text:
+        return text or ""
+    out = _TAIL_RE.sub(" ", text).strip()
+    if not _NAV_START_RE.match(out):
+        return out
+    cut = 0
+    for rx in (_EDITOR_RE, _STAMP_RE):
+        for m in rx.finditer(out[:_HEAD_LIMIT]):
+            cut = max(cut, m.end())
+    t = _low(title).strip(" .!?…")
+    if len(t) >= 15:
+        low = _low(out)
+        if len(low) == len(out):  # konumlar birebir aynı olmalı
+            i = low[:_HEAD_LIMIT].rfind(t)
+            if i >= 0:
+                cut = max(cut, i + len(t))
+    rest = out[cut:].lstrip(" .!?…|:-–—") if cut else _PREFIX_RE.sub("", out)
+    return rest if len(rest) >= _MIN_REST else out
