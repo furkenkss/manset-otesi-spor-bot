@@ -130,7 +130,7 @@ def test_ai_text_grounding():
     assert v and v["big"] == "8.939" and v["detail"], v
     assert gs.validate_ai(dict(ok, baslik="Sağlık Bakanlığı 9.500 işçi alacak"), it) is None
     assert gs.validate_ai(dict(ok, baslik="Kararı duyuran Mehmet Şimşek 8.939 işçi dedi"), it) is None
-    assert gs.validate_ai(dict(ok, vurgu="%50"), it)["big"] == ""
+    assert gs.validate_ai(dict(ok, vurgu="%50"), it)["big"] == "8 bin 939"
     assert gs.validate_ai(dict(ok, detay="Başvuru için yorumlara yazın."), it)["detail"] == ""
 
 

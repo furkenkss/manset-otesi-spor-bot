@@ -25,7 +25,7 @@ INTRO_SEC = 2.6
 ITEM_SEC = 5.0
 DURATION = INTRO_SEC + ITEMS * ITEM_SEC
 MAX_TRIES = 2          # aynı gün en çok bu kadar tur denenir; sonra tur normal haber Reels'ine kalır
-MAX_HEAD = 80
+MAX_HEAD = 90
 MAX_DETAIL = 130
 STATE_KEY = "gunluk_seri"
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
@@ -329,10 +329,10 @@ def _prompt(items: list, kind: str) -> str:
         "Türkçe haber editörüsün. Aşağıdaki her haber için bir video kartı metni yaz. " + ask + "\n"
         "KURALLAR:\n"
         "- YALNIZCA verilen başlık ve metindeki bilgiyi kullan. Tahmin, yorum, dış bilgi, tavsiye YOK.\n"
-        f"- baslik: en çok {MAX_HEAD - 10} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
+        f"- baslik: en çok {MAX_HEAD - 20} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
         "Soru, ünlem, merak uyandırıp bilgi saklama yok.\n"
         "- vurgu: haberdeki en önemli veri, en çok 12 karakter, metindeki rakamla birebir (örnek: %9,49 ya da 8.939 ya da 2-1). "
-        "Rakam yoksa boş bırak.\n"
+        "Başlıkta ya da metinde oran, tutar veya skor varsa mutlaka yaz; rakam yoksa boş bırak.\n"
         f"- detay: başlıkta OLMAYAN ek bilgiyi veren tek tam cümle, en çok {MAX_DETAIL - 15} karakter. Ek bilgi yoksa boş bırak.\n"
         "- Haber bir teklif, beklenti ya da görüşmeyse bunu açıkça belirt; kesinleşmiş gibi yazma.\n"
         "- Metin yetersiz ya da belirsizse o haberi atla. En çok 5 haber yaz.\n"
@@ -373,7 +373,7 @@ def _text_ok(text: str, source: str, limit: int) -> bool:
         and _claims_ok(text, source)
 
 
-def validate_ai(obj: dict, it: dict) -> dict | None:
+def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     source = f"{it['t']} {it.get('s', '')}"
     head = " ".join(str(obj.get("baslik") or "").split()).rstrip(".!")
     if len(head) < 15 or "?" in head or not _text_ok(head, source, MAX_HEAD):
@@ -386,7 +386,7 @@ def validate_ai(obj: dict, it: dict) -> dict | None:
         detail = ""
     big = " ".join(str(obj.get("vurgu") or "").split())
     if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= _numbers(source):
-        big = ""
+        big = big_figure(it["t"], kind)
     return {"head": head, "detail": detail, "big": big}
 
 
@@ -414,29 +414,45 @@ def _rule_text(it: dict, kind: str) -> dict | None:
     return {"head": head, "detail": detail, "big": big_figure(head, kind)}
 
 
+def _ask(todo: list, kind: str, generate) -> dict | None:
+    """{sıra: doğrulanmış metin}. Gemini yanıt vermediyse ya da yanıt bozuksa None."""
+    try:
+        r, model = generate({"contents": [{"parts": [{"text": _prompt(todo, kind)}]}],
+                             "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}, timeout=40)
+        if not model or r is None:
+            return None
+        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        out = {}
+        for obj in json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)):
+            i = _match_id(obj, todo, out)
+            if i >= 0:
+                out[i] = validate_ai(obj, todo[i], kind)
+        return out
+    except Exception as exc:
+        print(f"[SERİ] Gemini hatası: {str(exc)[:100]}")
+        return None
+
+
 def write_texts(items: list, kind: str, generate=None) -> list:
-    """Maddelere head/detail/big ekler; yazılamayan ya da doğrulanamayan maddeyi atar. İlk ITEMS madde döner."""
-    todo = [it for it in items if not it.get("ready")]
-    ai, answered = {}, False
-    if todo and generate:
-        try:
-            r, model = generate({"contents": [{"parts": [{"text": _prompt(todo, kind)}]}],
-                                 "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}, timeout=40)
-            if model and r is not None:
-                raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                for obj in json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)):
-                    i = _match_id(obj, todo, ai)
-                    if i >= 0:
-                        ai[i] = validate_ai(obj, todo[i])
-                answered = True
-        except Exception as exc:
-            print(f"[SERİ] Gemini hatası, kural tabanlı metin kullanılacak: {str(exc)[:100]}")
-    for i, it in enumerate(todo):
-        # Gemini yanıt verdiyse atladığı/yanlış yazdığı habere güvenilmez; kural tabanlı metin yalnız Gemini hiç yoksa.
-        # Eksik bölüm uygunsuz haberle tamamlanmaz, sonraki turda yeniden denenir
-        txt = ai.get(i) if answered else _rule_text(it, kind)
-        if txt:
-            it.update(txt)
+    """Maddelere head/detail/big ekler; yazılamayan ya da doğrulanamayan maddeyi atar. İlk ITEMS madde döner.
+    Gemini yanıt verdiyse atladığı/yanlış yazdığı habere güvenilmez; kural tabanlı metin yalnız Gemini hiç yoksa.
+    Eksik bölüm uygunsuz haberle tamamlanmaz: kalanlar bir kez daha sorulur, yine eksikse sonraki turda denenir."""
+    answered = False
+    for _attempt in range(2 if generate else 0):
+        todo = [it for it in items if not it.get("head")]
+        if not todo or len(items) - len(todo) >= ITEMS:
+            break
+        ai = _ask(todo, kind, generate)
+        if ai is None:
+            break
+        answered = True
+        for i, txt in ai.items():
+            if txt:
+                todo[i].update(txt)
+    if not answered:
+        for it in items:
+            if not it.get("head"):
+                it.update(_rule_text(it, kind) or {})
     return [it for it in items if it.get("head")][:ITEMS]
 
 
