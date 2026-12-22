@@ -5990,21 +5990,6 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
               "Live Soccer TV": fetch_lstv_guide(now_tr)}
     for src, g in guides.items():
         print(f"[KANAL] {src}: {len(g)} kayıt; " + "; ".join(f"{e[0]} {e[1] or e[3]} {e[2][:50]}" for e in g[:6]))
-    # Geçici teşhis: Sofascore Türkiye kanal bilgisi GitHub sunucusundan alınabiliyor mu (EuroLeague S Sport numarası)
-    try:
-        r = requests.get(f"https://www.sofascore.com/api/v1/sport/basketball/scheduled-events/{base:%Y-%m-%d}", timeout=15, headers=_GUIDE_UA)
-        print(f"[SOFA] etkinlikler HTTP {r.status_code}")
-        evs = [e for e in (r.json().get("events") or []) if "euroleague" in _fold_tr((e.get("tournament") or {}).get("name", ""))] if r.status_code == 200 else []
-        for e in evs[:3]:
-            rr = requests.get(f"https://www.sofascore.com/api/v1/tv/event/{e['id']}/country-channels", timeout=15, headers=_GUIDE_UA)
-            ids = (rr.json().get("countryChannels") or {}).get("TR") if rr.status_code == 200 else None
-            names = []
-            for cid in ids or []:
-                rc = requests.get(f"https://www.sofascore.com/api/v1/tv/channel/{cid}", timeout=15, headers=_GUIDE_UA)
-                names.append(rc.json() if rc.status_code == 200 else rc.status_code)
-            print(f"[SOFA] {e['homeTeam']['name']} - {e['awayTeam']['name']}: kanal HTTP {rr.status_code} TR={ids} {str(names)[:300]}")
-    except Exception as exc:
-        print(f"[SOFA] hata {str(exc)[:200]}")
     el_day = sl_day = None
     for ahead in range(0, 7):
         day = base + timedelta(days=ahead)
