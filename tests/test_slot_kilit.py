@@ -50,6 +50,8 @@ def fresh(verify_ok=False):
     bot._ARMED_SPECIAL.clear()
     bot.send_ops_notification = lambda *a, **k: None
     bot.run_management_board_review = lambda **k: {"approved": True, "log": []}
+    bot._final_gate = lambda kind, caption="", *a: caption  # son denetim ayrı test edilir (test_son_denetim.py)
+    bot.son_denetim.consume_pass = lambda: True
     bot.run_post_publish_team = lambda **k: {"mert": {}, "critical_issues": []}
     bot.editor_audit_published_post = lambda *a, **k: None
     bot._ensure_public_image_ok = lambda *a, **k: True
