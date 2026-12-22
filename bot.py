@@ -5990,6 +5990,20 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
               "Live Soccer TV": fetch_lstv_guide(now_tr)}
     for src, g in guides.items():
         print(f"[KANAL] {src}: {len(g)} kayıt; " + "; ".join(f"{e[0]} {e[1] or e[3]} {e[2][:50]}" for e in g[:6]))
+    # Geçici teşhis (Furkan onayı 22.12.2026): EuroLeague'in S Sport numarası için yayın akışı kaynakları
+    for u in ("https://www.ssport.tv/yayin-akisi", "https://www.ssport.tv/", "https://www.tvyayinakisi.com/s-sport",
+              "https://www.tvyayinakisi.com/s-sport-2", "https://www.hurriyet.com.tr/tv-rehberi/"):
+        try:
+            r = requests.get(u, timeout=15, headers=_GUIDE_UA)
+            t = r.text or ""
+            low = _fold_tr(t)
+            hits = [m.start() for m in re.finditer("euroleague|fuzul|hapoel|partizan|asvel|virtus|s-sport|s sport", low)][:4]
+            links = sorted(set(re.findall(r'(?:href|src)="([^"]*(?:akis|epg|schedule|program|api)[^"]*)"', t, re.I)))[:10]
+            print(f"[SSPORT] {u} HTTP {r.status_code} {len(t)} bayt; eşleşme {len(hits)}; bağlantı {links}")
+            for h in hits[:3]:
+                print("[SSPORT]   ..." + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t[max(0, h - 250):h + 250]))[:400])
+        except Exception as exc:
+            print(f"[SSPORT] {u} hata {str(exc)[:150]}")
     el_day = sl_day = None
     for ahead in range(0, 7):
         day = base + timedelta(days=ahead)
