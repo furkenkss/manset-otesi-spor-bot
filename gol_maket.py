@@ -25,6 +25,7 @@ import numpy as np
 import gol_maket_sahne as sahne
 import gol_maket_ses
 import gol_maket_veri as veri
+import gol_maket_video
 import takim_logo
 
 STATE_KEY = "gol_maket"
@@ -220,6 +221,7 @@ def compose(match: dict, goal: dict, pick: dict, seed: int = 0) -> dict:
         ball=r(sc["ball"]), K=r(K), K2=r(K2), v=r([vg, vr, ve, ve + 4.0]), caps=caps, labels=labels, keeper=keeper, scorer=scorer,
         score=[f"{before[0]}-{before[1]}", f"{score[0]}-{score[1]}"], final=f"{match['home_score']}-{match['away_score']}",
         minute=_minute(pick["minute"]), home=match["home"], away=match["away"], goals=rows[-7:], golcu=actor,
+        note="Gol görüntülerine göre maket canlandırma" if goal.get("kaynak") == "video" else "Maç anlatımına göre maket canlandırma",
         kit=dict(A=_wear(att), B=_wear(dfn)), ui=[att[5], att[6]], crowd=[h[0], h[1]],
         kicks=[[r(t), p] for t, p in sc["kicks"]],
         players=[dict(name=p["name"], label=p["name"], team=p["team"], pos=r(p["pos"]), sp=r(p["sp"], 2), phase=r(p["phase"], 2),
@@ -324,9 +326,11 @@ def render_frames(work: Path, frames: list | None = None, workers: int = 3, time
 def prepare(data: dict, work: Path) -> None:
     """sahne.json ve iki kulübün logosu. Logo yoksa video yapılmaz (kullanıcı kuralı: takım içeriğinde logo)."""
     work.mkdir(parents=True, exist_ok=True)
-    crests = takim_logo.pair(data["home"], data["away"])
-    if not crests:
+    crests = [takim_logo.get(data[s]) for s in ("home", "away")]
+    if all(c is None for c in crests):
         raise RuntimeError("kulüp logosu alınamadı")
+    # Yalnız alt lig rakibinin logosu yoksa diğer kartlardaki gibi baş harfli disk
+    crests = [c if c is not None else takim_logo.initials_logo(data[s], 360) for c, s in zip(crests, ("home", "away"))]
     for side, logo in zip(("home", "away"), crests):
         takim_logo.crest(logo, 360).save(work / f"logo_{side}.png")
     (work / "sahne.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
@@ -389,7 +393,7 @@ def _rank(g: dict, big_side: set, total: int) -> tuple:
     return (g["side"] in big_side, min(len(g["text"]), 420) + late)
 
 
-def find_goal(ev: dict, home: str, away: str, is_big, report: str | None = None, generate=None) -> tuple | None:
+def find_goal(ev: dict, home: str, away: str, is_big, report: str | None = None, generate=None, videos=()) -> tuple | None:
     """Biten maçtan (ESPN kaydı) canlandırılacak gol: (maç, seçilen gol, adımlar) ya da None."""
     try:
         hs, aw = int(ev["home_score"]), int(ev["away_score"])
@@ -399,9 +403,15 @@ def find_goal(ev: dict, home: str, away: str, is_big, report: str | None = None,
         return None
     goals = [dict(minute=g.get("minute", ""), minute_text=str(g.get("minute", "")).replace("'", ""), player=g.get("player", ""),
                   side="home" if g.get("team_id") == ev.get("home_id") else "away", own_goal=bool(g.get("own_goal")),
-                  penalty=bool(g.get("penalty"))) for g in ev.get("goals") or []]
+                  penalty=bool(g.get("penalty")), assist=g.get("assist") or "") for g in ev.get("goals") or []]
     match = dict(home=home, away=away, home_score=hs, away_score=aw, goals=goals, home_color=ev.get("home_color", ""),
                  away_color=ev.get("away_color", ""))
+    for v in videos:  # resmi gol videosu verildiyse gelişim oradan okunur
+        found = _goal_from_video(v, match, generate)
+        if found:
+            return found
+    if videos and not report:
+        return None
     report = report or veri.find_report(home, away)
     if not report:
         print(f"[MAKET] {home}-{away}: maç yazısı bulunamadı.")
@@ -427,6 +437,32 @@ def find_goal(ev: dict, home: str, away: str, is_big, report: str | None = None,
     return None
 
 
+def _goal_from_video(url: str, match: dict, generate=None) -> tuple | None:
+    video = gol_maket_video.info(url)
+    if not video:
+        return None
+    score, rows = [0, 0], []
+    for g in match["goals"]:
+        score[0 if g["side"] == "home" else 1] += 1
+        rows.append(dict(g, minute=g["minute_text"], espn_minute=g["minute_text"], score=tuple(score)))
+    if tuple(score) != (match["home_score"], match["away_score"]):
+        print("[MAKET] gol listesi skoru tutmuyor, video kullanılmadı.")
+        return None
+    g = gol_maket_video.goal_of_title(video["title"], rows)
+    if not g or g["own_goal"] or g["penalty"]:
+        print(f"[MAKET] videodaki gol maç verisinde bulunamadı: {video['title'][:90]}")
+        return None
+    goal, why = gol_maket_video.read_goal(video, g, match["home"], match["away"], generate)
+    if goal and len(goal["adimlar"]) < 2 and goal["adimlar"][0]["tip"] != "serbest_vurus":
+        goal, why = None, "tek adımlı gelişim"
+    if not goal:
+        print(f"[MAKET] {g['minute']}' {g['player']} (video): {why}")
+        return None
+    print(f"[MAKET] {g['minute']}' {g['player']}: gelişim {video['channel']} videosundan: "
+          + " > ".join(f"{s['oyuncu']} {s['tip']} {s['bolge']}" for s in goal["adimlar"]))
+    return match, g, goal
+
+
 def _tag(s: str) -> str:
     return "#" + "".join(c for c in s if c.isalnum())
 
@@ -442,13 +478,14 @@ def caption(match: dict, pick: dict, goal: dict, league: str) -> str:
     h, a = pick["score"]
     return (f"OYUNCAK SAHADA GOL | {goal['golcu']}, {pick['minute']}. dakika\n\n{match['home']} {h}-{a} {match['away']}\n\n" + "\n".join(lines)
             + f"\n\nMaç sonucu: {match['home']} {match['home_score']}-{match['away_score']} {match['away']} ({league})\n"
-              "Canlandırma maç anlatımına göre hazırlandı; anlatımda geçmeyen oyuncuların yeri temsilidir.\n\n"
+              + ("Canlandırma golün görüntüleri izlenerek hazırlandı; diğer oyuncuların yeri temsilidir.\n\n" if goal.get("kaynak") == "video"
+                 else "Canlandırma maç anlatımına göre hazırlandı; anlatımda geçmeyen oyuncuların yeri temsilidir.\n\n") +
               f"@mansetotesispor\n{_tag(match['home'])} {_tag(match['away'])} #futbol #gol #ManşetÖtesiSpor")
 
 
-def build(ev: dict, home: str, away: str, is_big, out_mp4: Path, league: str, report: str | None = None, generate=None) -> dict | None:
+def build(ev: dict, home: str, away: str, is_big, out_mp4: Path, league: str, report: str | None = None, generate=None, videos=()) -> dict | None:
     """Golü bulur ve videoyu yazar: {"title","caption","match","pick","goal"} ya da None. Çizim hatası RuntimeError/ValueError."""
-    found = find_goal(ev, home, away, is_big, report, generate)
+    found = find_goal(ev, home, away, is_big, report, generate, videos)
     if not found:
         return None
     match, pick, goal = found
