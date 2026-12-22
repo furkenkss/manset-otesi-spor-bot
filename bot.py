@@ -5642,12 +5642,23 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
                                f"Öne çıkanlar • {n_total} maç, kaydır" if pages else "Tüm başlama saatleri TSİ",
                                rows, "", dstr, out_dir / "fikstur_1_one_cikanlar.jpg", is_story=False, by_country=True)
         for i, (t, sub, r) in enumerate(pages, start=2):
-            build_table_card_image("GÜNÜN FİKSTÜRÜ", t, sub, r, "", dstr, out_dir / f"fikstur_{i}_{t[:12]}.jpg", is_story=False)
+            slug = re.sub(r"[^a-z0-9]+", "_", _fold_tr(t)).strip("_")[:20]
+            build_table_card_image("GÜNÜN FİKSTÜRÜ", t, sub, r, "", dstr, out_dir / f"fikstur_{i}_{slug}.jpg", is_story=False)
         cap = (f"[GÜNÜN FİKSTÜRÜ] {dstr} Maç Programı\n\n" + country_caption(rows)
                + ("\n\nSüper Lig maçları ayrı Reels'te." if sl_rows else ""))
         (out_dir / "fikstur_aciklama.txt").write_text(cap, encoding="utf-8")
         print(f"[FİKSTÜR] Carousel {dstr}: {1 + len(pages)} slayt, {n_total} maç (Süper Lig ayrı: {len(sl_rows)} maç)")
         ok = True
+    if not sl_day:  # Süper Lig arası: ilk Süper Lig gününü ESPN'den bul (Maçkolik'i art arda yormadan)
+        for ahead in range(7, 46):
+            day = base + timedelta(days=ahead)
+            evs = [ev for ev in fetch_espn_scoreboard("soccer", "tur.1", day.strftime("%Y%m%d"))
+                   if ev["tr_date"] == day.strftime("%Y-%m-%d") and ev["state"] == "pre"]
+            if evs:
+                sl_day = (day, {"Süper Lig": [(1, ev["tr_time"], f"{ev['tr_time']} | {_card_team(ev['home'])}-"
+                                               f"{_card_team(ev['away'])} (Süper Lig)") for ev in evs]})
+                print(f"[FİKSTÜR] İlk Süper Lig günü (ESPN): {day:%Y-%m-%d}, {len(evs)} maç")
+                break
     if sl_day:
         day, g = sl_day
         rows = add_exact_channels([m[2] for m in g["Süper Lig"]], now_tr)
