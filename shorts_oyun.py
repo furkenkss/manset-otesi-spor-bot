@@ -4,7 +4,7 @@ Dördüncü tür (logodan takımı bil) shorts_oyun_ek.py'dedir; pick_game/build
 YouTube Shorts ve Instagram Reels aynı kodu kullanır. pick_* içerik sözlüğü (ya da None), build(item, yol) sesli mp4 üretir.
 Tekrar kilidi `history` listesiyledir (sıralı anahtarlar; Shorts'ta .shorts_history.json): futbolcu bir kez, eşleşme
 PAIR_DAYS, aynı ligin yarışı RACE_DAYS günden önce tekrar çıkmaz; hepsi yeniyse None döner, eski video yeniden yapılmaz.
-Kulüpler orijinal logosuyla gösterilir (furkan 22.12.2026), logo inmezse renkleriyle. Maç görüntüsü, fotoğraf ve hazır
+Kulüpler orijinal logosuyla gösterilir (furkan 22.12.2026), logo inmezse ya da logos_off() içindeyse (TikTok) renkleriyle. Maç görüntüsü, fotoğraf ve hazır
 müzik yoktur; sesleri kod üretir. Seslendirme olmadığından TTS gerekmez.
 """
 from __future__ import annotations
@@ -17,6 +17,7 @@ import re
 import subprocess
 import tempfile
 import wave
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -245,9 +246,10 @@ def pick_derby_sim(history, now_tr: datetime, derbies) -> dict | None:
     return None
 
 
-def pick_game(history, now_tr: datetime, get=requests.get, derbies=None) -> dict | None:
+def pick_game(history, now_tr: datetime, get=requests.get, derbies=None, kinds=None) -> dict | None:
     """Sıradaki oyun; içeriği kalmayan tür atlanır, hiçbiri yoksa None.
-    derbies: önümüzdeki günlerin derbileri; verilmezse sıra simülasyona gelince oyun_reels.game_derbies okur."""
+    derbies: önümüzdeki günlerin derbileri; verilmezse sıra simülasyona gelince oyun_reels.game_derbies okur.
+    kinds: yalnız bu türler (TikTok logo bilmecesini kullanmaz); verilmezse hepsi."""
     import shorts_oyun_ek  # o modül bunu içe aktarıyor
 
     def sim():
@@ -258,6 +260,8 @@ def pick_game(history, now_tr: datetime, get=requests.get, derbies=None) -> dict
     pickers = {k: (lambda f=f: f(history, now_tr)) for k, f in shorts_oyun_ek.PICKERS.items()}
     pickers |= {"career": lambda: pick_career(history), "sim": sim, "race": lambda: pick_race(history, now_tr, get)}
     for kind in game_order(history):
+        if kinds is not None and kind not in kinds:
+            continue
         try:
             item = pickers[kind]()
         except Exception as exc:
@@ -291,12 +295,28 @@ ESPN_IDS = {  # yalnız ESPN takım listelerinden doğrulanan kimlikler
     "New York Red Bulls": 190, "Shanghai Shenhua": 977, "Sydney FC": 5327, "Sagan Tosu": 6911,
 }
 _LOGOS: dict = {}
+_NO_LOGOS = False
+
+
+@contextmanager
+def logos_off():
+    """Bu blokta kulüp logosu kullanılmaz; kulüpler renkleri ve baş harfleriyle çizilir. TikTok başkasına ait logo ya da
+    filigran taşıyan videoyu Sana Özel akışına almıyor (Topluluk Kuralları, Bütünlük ve Özgünlük, 22.12.2026)."""
+    global _NO_LOGOS
+    import shorts_oyun_ek
+    old, _NO_LOGOS = _NO_LOGOS, True
+    shorts_oyun_ek.badge.cache_clear()
+    try:
+        yield
+    finally:
+        _NO_LOGOS = old
+        shorts_oyun_ek.badge.cache_clear()
 
 
 def crest(name: str, size: int, team_id=None) -> Image.Image | None:
-    """Kulüp logosu (saydam, size kutusuna sığar). Kimlik yoksa ya da inmezse None; her logo bir kez indirilir."""
+    """Kulüp logosu (saydam, size kutusuna sığar). Kimlik yoksa, logo kapalıysa ya da inmezse None; her logo bir kez indirilir."""
     tid = team_id or ESPN_IDS.get(name)
-    if not tid:
+    if not tid or _NO_LOGOS:
         return None
     if tid not in _LOGOS:
         _LOGOS[tid] = None
@@ -462,6 +482,9 @@ def career_scene(item: dict) -> tuple:
     base = _background((30, 12, 60), (8, 16, 44), [(540, 300, 420, (120, 50, 190)), (900, 1500, 400, (20, 90, 160))])
     y0 = 560 + (6 - len(stops)) * 40
     logos = [badge(club, 98) for _, club, _ in stops]
+    if _NO_LOGOS:  # logo yerine kulüp renginde baş harfli rozet: satır düzeni bozulmaz
+        import shorts_oyun_ek
+        logos = [shorts_oyun_ek.badge(club, 98) for _, club, _ in stops]
 
     def frame(t):
         img = base.copy()

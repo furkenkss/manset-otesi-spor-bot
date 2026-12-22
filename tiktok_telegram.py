@@ -3,7 +3,9 @@
 TikTok'a yüklemeyi furkan elle yapar (denetimsiz uygulamaların API yüklemesi herkese açık olmuyor); bu yüzden TikTok
 şifresi/anahtarı YOK. İki mesaj gider: video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
 tekrar kilidi Shorts'tan ayrıdır (`.tiktok_history.json`). Göndermeden önce son mp4 ve açıklama Shorts Denetçisi'nden
-(`shorts_denetim.audit`) geçer; hatalı video gitmez, başka içerikle yenisi üretilir. Kullanım: python3 tiktok_telegram.py [--slot HHMM] [--dry-run DİZİN]
+(`shorts_denetim.audit`) geçer; hatalı video gitmez, başka içerikle yenisi üretilir.
+Özgünlük (furkan 22.12.2026, 0 izlenme sonrası): TikTok videosunda kulüp logosu yok (`shorts_oyun.logos_off`), logo
+bilmecesi TikTok'a gelmez, her videoya Türkçe spiker yorumu eklenir (`tiktok_ozgun`). Kullanım: python3 tiktok_telegram.py [--slot HHMM] [--dry-run DİZİN]
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ import requests
 import shorts_content
 import shorts_denetim
 import shorts_oyun
+import tiktok_ozgun
 
 HISTORY_PATH = Path(__file__).with_name(".tiktok_history.json")
 TR = timezone(timedelta(hours=3))
@@ -34,6 +37,10 @@ SCALE_W, SCALE_H, OFF_X, OFF_Y = 928, 1650, 24, 200
 MAX_BYTES = 48 * 1024 * 1024  # Telegram Bot API sınırı 50 MB
 MAX_TRIES = 3
 MAX_TAGS = 5  # TikTok gönderi başına en çok 5 etiket kabul ediyor
+# Logo bilmecesi başkasına ait armayı videonun konusu yapar; TikTok bunu özgün saymıyor (Bütünlük ve Özgünlük)
+KINDS = tuple(k for k in shorts_oyun.GAMES if k != "logoquiz")
+VIDEO_NOTE = ("🎵 Yeni TikTok videon hazır. Açıklaması bir sonraki mesajda.\n"
+              "Yüklerken TikTok'un kendi seslerinden birini ekleyip sesini kısık tutarsan dağıtıma yardım eder.")
 
 
 def fit_for_tiktok(src, dst, still_edge: bool = False) -> str:
@@ -54,14 +61,15 @@ def fit_for_tiktok(src, dst, still_edge: bool = False) -> str:
     return str(dst)
 
 
-def build_caption(item: dict) -> str:
-    """TikTok'a olduğu gibi yapıştırılacak açıklama."""
+def build_caption(item: dict, voiced: bool = False) -> str:
+    """TikTok'a olduğu gibi yapıştırılacak açıklama. voiced: yapay zekâ seslendirmesi notu eklenir."""
     tags = []
     for tag in list(item.get("hashtags") or []) + ["#mansetotesispor"]:
         tag = "#" + re.sub(r"\W", "", tag)
         if len(tag) > 1 and tag.lower() not in [t.lower() for t in tags]:
             tags.append(tag)
-    return f"{item['title']}\n\n{item['description']}\n{item['cta']} Yoruma yaz 👇\n\n{' '.join(tags[:MAX_TAGS])}"
+    note = f"\n{tiktok_ozgun.AI_VOICE_NOTE}" if voiced else ""
+    return f"{item['title']}\n\n{item['description']}\n{item['cta']} Yoruma yaz 👇{note}\n\n{' '.join(tags[:MAX_TAGS])}"
 
 
 def _telegram(method: str, token: str, **kw) -> bool:
@@ -75,7 +83,7 @@ def _telegram(method: str, token: str, **kw) -> bool:
     return False
 
 
-def send(video, caption: str) -> bool:
+def send(video, caption: str, note: str = VIDEO_NOTE) -> bool:
     """Video gittiyse True. Açıklama ayrı mesajdır: telefonda basılı tutup kopyalamak yeter."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -88,7 +96,7 @@ def send(video, caption: str) -> bool:
     with open(video, "rb") as fh:
         ok = _telegram("sendVideo", token, files={"video": ("tiktok.mp4", fh, "video/mp4")},
                        data={"chat_id": chat, "supports_streaming": "true", "width": W, "height": H,
-                             "caption": "🎵 Yeni TikTok videon hazır. Açıklaması bir sonraki mesajda."})
+                             "caption": note})
     if ok and not (_telegram("sendMessage", token, data={"chat_id": chat, "text": caption})
                    or _telegram("sendMessage", token, data={"chat_id": chat, "text": caption})):
         print("::warning::TikTok açıklaması gönderilemedi, video gitti.")
@@ -107,14 +115,18 @@ def make_checked(history: list, now_tr: datetime, video) -> tuple:
     """(içerik, açıklama, denetim, reddedilenler). İçerik kalmadıysa ya da hiçbiri geçmediyse içerik None döner."""
     skip, reasons = [], []
     for _ in range(MAX_TRIES):
-        item = shorts_oyun.pick_game(history + skip, now_tr)
+        item = shorts_oyun.pick_game(history + skip, now_tr, kinds=KINDS)
         if not item:
             break
         caption = build_caption(item)
         print(f"TikTok videosu: {item['key']}")
         try:
             with tempfile.TemporaryDirectory(prefix="tiktok_") as tmp:
-                fit_for_tiktok(shorts_oyun.build(item, Path(tmp) / "ham.mp4"), video, still_edge=item["type"] == "sim")
+                with shorts_oyun.logos_off():
+                    raw = shorts_oyun.build(item, Path(tmp) / "ham.mp4")
+                voiced = tiktok_ozgun.add_voice(raw, item, Path(tmp) / "sesli.mp4")
+                caption = build_caption(item, voiced)
+                fit_for_tiktok(Path(tmp) / "sesli.mp4", video, still_edge=item["type"] == "sim")
             meta = {"kind": "game", "title": item["title"], "description": caption, "key": item["key"]}
             result = shorts_denetim.audit(video, meta, item, history)
         except Exception as exc:  # üretilemeyen tür günü düşürmesin, sıradakine geçilir
@@ -131,7 +143,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", default="")
     ap.add_argument("--dry-run", default="", help="Göndermez; video ve açıklamayı bu dizine yazar")
-    ap.add_argument("--only", default="", choices=["", *shorts_oyun.GAMES], help="Denemede bu türden başla")
+    ap.add_argument("--ornek", action="store_true",
+                    help="Denemeyle birlikte: videoyu 'deneme örneği' notuyla Telegram'a da yollar, geçmişe yazmaz")
+    ap.add_argument("--only", default="", choices=["", *KINDS], help="Denemede bu türden başla")
     args = ap.parse_args(argv)
     if args.slot and not re.fullmatch(r"([01]\d|2[0-3])[0-5]\d", args.slot):
         print(f"::error::Geçersiz slot: {args.slot}")
@@ -139,7 +153,7 @@ def main(argv=None) -> int:
     now = datetime.now(timezone.utc)
     history = shorts_content.load_history(HISTORY_PATH)
     if args.only and args.dry_run:  # öbür türler az önce yapılmış sayılır, istenen tür sıranın başına gelir
-        history += [f"{k}:deneme" for k in shorts_oyun.GAMES if k != args.only]
+        history += [f"{k}:deneme" for k in KINDS if k != args.only]
     key = slot_key(args.slot, now) if args.slot else ""
     if key and key in history and not args.dry_run:
         print(f"Bu slot zaten gönderildi ({key}), atlanıyor.")
@@ -161,6 +175,8 @@ def main(argv=None) -> int:
             (out / "tiktok_denetim.json").write_text(json.dumps({**result, "reddedilen": rejected}, ensure_ascii=False, indent=1),
                                                      encoding="utf-8")
             print(caption)
+            if args.ornek and not send(video, caption, "🧪 Deneme örneği (TikTok'a yükleme). " + item["title"]):
+                return 1
             return 0
         if not send(video, caption):
             return 1

@@ -54,6 +54,13 @@ def main():
     # Üretim sahte: gönderim, kilit ve hata davranışı
     shorts_oyun.build = lambda item, out: Path(out).write_bytes(b"x") and str(out)
     tt.fit_for_tiktok = lambda src, dst, **kw: Path(dst).write_bytes(b"y") and str(dst)
+    voiced_items = []
+
+    def fake_voice(src, item, dst):
+        voiced_items.append(item["type"])
+        Path(dst).write_bytes(b"v")
+        return True
+    tt.tiktok_ozgun.add_voice = fake_voice
     audits, verdicts = [], []
 
     def fake_audit(video, meta, item, history=()):
@@ -76,6 +83,17 @@ def main():
     assert tt.main([]) == 0 and len(shorts_content.load_history(tt.HISTORY_PATH)) == 4
     calls.clear()
     assert tt.main(["--dry-run", str(tmp / "d")]) == 0 and not calls and (tmp / "d" / "tiktok_aciklama.txt").exists()
+    # Özgünlük: logo bilmecesi TikTok'a gelmez, her videoya yorum eklenir, açıklamada yapay zekâ ses notu olur
+    assert "logoquiz" not in tt.KINDS and voiced_items and "logoquiz" not in voiced_items
+    assert tt.tiktok_ozgun.AI_VOICE_NOTE in (tmp / "d" / "tiktok_aciklama.txt").read_text(encoding="utf-8")
+    assert tt.tiktok_ozgun.AI_VOICE_NOTE not in tt.build_caption(shorts_oyun.pick_career([]))
+    # Örnek gönderimi: deneme notuyla Telegram'a gider, geçmişe yazılmaz
+    status["sendMessage"] = 200
+    before = shorts_content.load_history(tt.HISTORY_PATH)
+    assert tt.main(["--dry-run", str(tmp / "o"), "--ornek"]) == 0
+    assert [c[0] for c in calls] == ["sendVideo", "sendMessage"] and "Deneme örneği" in calls[0][1]["caption"], calls
+    assert shorts_content.load_history(tt.HISTORY_PATH) == before
+    calls.clear()
 
     # Denetim: reddedilen video gitmez, başka içerik denenir; üçü de geçmezse yalnız uyarı gider, kilit yazılmaz
     status["sendMessage"] = 200

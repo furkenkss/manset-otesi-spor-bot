@@ -23,6 +23,11 @@ on:
         required: false
         default: false
         type: boolean
+      ornek_gonder:
+        description: 'Denemeyle birlikte: videoyu "deneme örneği" notuyla Telegram''a da yolla (geçmişe yazılmaz)'
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: '3 10 * * *'  # 13:03 TSİ
     - cron: '3 15 * * *'  # 18:03 TSİ
@@ -72,20 +77,23 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q pillow requests numpy
+          pip install -q pillow requests numpy edge-tts
 
       - name: Deneme
         if: inputs.dry_run
         env:
           MODE: ${{ inputs.mode }}
+          ORNEK: ${{ inputs.ornek_gonder && '--ornek' || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ inputs.ornek_gonder && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ inputs.ornek_gonder && secrets.TELEGRAM_CHAT_ID || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           mkdir -p dryrun_out
-          if [ "$MODE" = "hepsi" ]; then TYPES=$(python3 -c "import shorts_oyun; print(*shorts_oyun.GAMES)"); else TYPES=""; fi
+          if [ "$MODE" = "hepsi" ]; then TYPES=$(python3 -c "import tiktok_telegram; print(*tiktok_telegram.KINDS)"); else TYPES=""; fi
           for t in ${TYPES:-siradaki}; do
             if [ "$t" = siradaki ]; then ONLY=""; else ONLY="$t"; fi
-            python3 tiktok_telegram.py --only "$ONLY" --dry-run "dryrun_work/$t" || echo "::warning::$t çıkmadı"
+            python3 tiktok_telegram.py --only "$ONLY" $ORNEK --dry-run "dryrun_work/$t" || echo "::warning::$t çıkmadı"
             for f in "dryrun_work/$t"/*; do [ -f "$f" ] && mv "$f" "dryrun_out/$t-$(basename "$f")"; done
           done
           python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
