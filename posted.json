@@ -84,19 +84,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta",
     "https://www.ntvspor.net/futbol/galeri-nubelden-flas-super-lig-itirafi-baska-bir-seviyede-diyerek-3-isim-verdi-biri-ezeli-rakipten-435234",
     "https://www.sozcu.com.tr/fenerbahce-de-korkutan-sakatlik-hastaneye-kaldirildi-p392807",
-    "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti"
+    "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti",
+    "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama",
-      "title_orig": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama!",
-      "sum": "Beşiktaş Kulübü, Hapoel Beer-Sheva maçı ile ilgili UEFA nezdinde yürütülen soruşturmayla ilgili açıklama yayınladı. Yapılan açıklamada, \"26 Kasım 2026 tarihinde Batum'da oynanan Beşiktaş –Hapoel Beer-Sheva karşılaşması sırasında tribünlerde",
-      "link": "https://www.aspor.com.tr/besiktas/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama",
-      "img": "https://iaaspr.tmgrup.com.tr/44845a/0/0/0/0/1500/1028?u=https://iaspr.tmgrup.com.tr/2026/12/21/besiktastan-hapoel-beer-sheva-maci-icin-aciklama-1797878083171.jpeg",
-      "d": "2026-12-21"
-    },
     {
       "category": "TRANSFER",
       "source": "AjansSpor",
@@ -272,6 +263,15 @@
       "link": "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti",
       "img": "https://iaaspr.tmgrup.com.tr/e8e633/1200/1200/128/0/660/533?u=https://iaspr.tmgrup.com.tr/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti-1797968817388.jpeg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı",
+      "sum": "Türkiye Futbol Federasyonu (TFF) Tahkim Kurulu, bahis eylemi sebebiyle PFDK'ye sevk edilen 448 kişiden 447'sini cezalandırdı. TFF'nin sitesinde yer alan açıklamaya göre, TFF Hukuk Müşavirliği'nin yaptığı itiraz üzerine toplanan kurul, daha ",
+      "link": "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255",
+      "img": "https://images.ntvspor.net/images/ertugruldogan-486939.jpg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -308,16 +308,16 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-23T00:38:05.433976+03:00",
+  "last_post_iso": "2026-12-23T01:24:59.604509+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "A Spor",
-  "last_category": "FUTBOL",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -530,6 +530,20 @@
         "ölümüyle"
       ],
       "title": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı"
+    },
+    {
+      "ts": 1797978612.6450126,
+      "kw": [
+        "birine",
+        "ceza",
+        "detayı",
+        "doğan",
+        "ertuğrul",
+        "kişiden",
+        "sadece",
+        "vermedi"
+      ],
+      "title": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı"
     }
   ],
   "posted_scores": [
@@ -594,7 +608,8 @@
     "breaking-18": 1797963828.9905953,
     "1834": 1797964498.4311092,
     "2022": 1797970987.4538724,
-    "2137": 1797975485.4350712
+    "2137": 1797975485.4350712,
+    "2223": 1797978299.605936
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -814,6 +829,10 @@
       [
         1797977959.1,
         "story"
+      ],
+      [
+        1797978612.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -828,14 +847,14 @@
       "usage": 27,
       "total": 100
     },
-    "last_tagset": "facfe71f0c",
+    "last_tagset": "584b76dc36",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -909,6 +928,10 @@
       [
         1797977808.9,
         "9e89da28d2844cdd"
+      ],
+      [
+        1797978612.6,
+        "e39a85a9008043fe"
       ]
     ],
     "cooldown_warmup": true,
@@ -941,14 +964,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "UEFA'dan Olimpik Marsilya'ya \"bir turnuvadan men\" cezası",
-      "s": "",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-20",
       "t": "Galatasaray Madeş Mobilya set vermedi",
@@ -1267,6 +1284,12 @@
       "t": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
       "s": "Arjantin'de 2020 yılında hayatını kaybeden Diego Maradona'nın ölümüyle ilgili davada karar çıktı. Maradona'nın sağlık ekibinden altı kişinin, eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildiği belirtildi. Olası kastl",
       "c": "FUTBOL"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı",
+      "s": "Türkiye Futbol Federasyonu (TFF) Tahkim Kurulu, bahis eylemi sebebiyle PFDK'ye sevk edilen 448 kişiden 447'sini cezalandırdı. TFF'nin sitesinde yer alan açıklamaya göre, TFF Hukuk Müşavirliği'nin yaptığı itiraz üzerine toplanan kurul, daha",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1286,7 +1309,7 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 13,
+      "publish": 17,
       "other": 1
     }
   },
@@ -1297,7 +1320,8 @@
     ],
     "2026-12-22": [
       "standings"
-    ]
+    ],
+    "2026-12-23": []
   },
   "media_licenses": [
     {
@@ -1671,7 +1695,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 4,
+        "onay": 5,
         "duzeltme": 1
       }
     }
@@ -1716,6 +1740,10 @@
       [
         1797977977.4,
         "2372378333595096"
+      ],
+      [
+        1797978630.3,
+        "2301197170452627"
       ]
     ]
   },
