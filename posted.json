@@ -299,14 +299,14 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 9,
+      "reels": 10,
       "posts": 3,
       "stories": 12,
       "breaking": 1,
       "originals": 2
     }
   },
-  "last_post_iso": "2026-12-22T20:40:27.216037+03:00",
+  "last_post_iso": "2026-12-22T22:13:16.439046+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
   "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
@@ -334,22 +334,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797880746.8927846,
-      "kw": [
-        "aylin",
-        "genç",
-        "hayali",
-        "ilham",
-        "olmak",
-        "pasör",
-        "uysalcan",
-        "vakıfbank",
-        "voleybolculara",
-        "çaprazı"
-      ],
-      "title": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak"
-    },
     {
       "ts": 1797882252.5368764,
       "kw": [
@@ -623,7 +607,7 @@
     "1324": 1797946845.6029034,
     "breaking-14": 1797949427.3682015,
     "1427": 1797891120.5509918,
-    "1912": 1797880375.213046,
+    "1912": 1797966796.4396012,
     "0542": 1797918174.052622,
     "0612": 1797919974.3095837,
     "1242": 1797943368.5792162,
@@ -658,10 +642,6 @@
   "daily_report_sent": "2026-12-21",
   "account_guard": {
     "log": [
-      [
-        1797794079.0,
-        "feed"
-      ],
       [
         1797827057.1,
         "story"
@@ -841,6 +821,10 @@
       [
         1797964772.9,
         "feed"
+      ],
+      [
+        1797967240.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -855,24 +839,16 @@
       "usage": 28,
       "total": 100
     },
-    "last_tagset": "e57cb11425",
+    "last_tagset": "3a7140aae3",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797879400.3,
-        "c500624b6181a27f"
-      ],
-      [
-        1797880746.9,
-        "1c53c9785726a1b7"
-      ],
       [
         1797884802.5,
         "5ee306b63d840dc9"
@@ -928,6 +904,10 @@
       [
         1797964773.4,
         "b84dbe73cfa00841"
+      ],
+      [
+        1797967240.0,
+        "74c8c5e35df2b291"
       ]
     ],
     "cooldown_warmup": true,
@@ -1295,7 +1275,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 113,
+      "publish": 117,
       "other": 27,
       "limit": 3
     }
@@ -1676,7 +1656,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 10
+        "onay": 11
       }
     }
   },
@@ -1696,6 +1676,10 @@
       [
         1797961654.9,
         "1325758383064143"
+      ],
+      [
+        1797967275.3,
+        "2090879121629867"
       ]
     ]
   },
@@ -1704,6 +1688,15 @@
     "last": "2026-12-22",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce"
+    ]
+  },
+  "gol_maket": {
+    "tries": {
+      "2026-12-21|Trabzonspor|Kocaelispor": 1
+    },
+    "last": "2026-12-22",
+    "done": [
+      "2026-12-21|Trabzonspor|Kocaelispor"
     ]
   }
 }
