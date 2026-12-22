@@ -244,7 +244,7 @@ def _fix_case(text: str, source: str) -> str:
         stem = _slug(re.split(r"['’]", w)[0])
         return _tr_cap(w) if w[0].islower() and stem in names else w
     text = re.sub(r"\w+(?:['’]\w+)?", one, text)
-    return re.sub(r"(^|[.!?]\s+)([a-zçğıöşü])", lambda m: m.group(1) + _tr_cap(m.group(2)), text)
+    return re.sub(r"(^|(?<!\d)[.!?]\s+)([a-zçğıöşü])", lambda m: m.group(1) + _tr_cap(m.group(2)), text)
 
 
 def _missing_title_names(news: dict, text: str) -> list:
@@ -255,7 +255,8 @@ def _missing_title_names(news: dict, text: str) -> list:
     title, summary = news.get("title", ""), news.get("summary", "")
     first = _slug(re.split(r"['’\s]", title.strip())[0])
     in_summary = set(caps(" ".join(x.split(" ", 1)[1] for x in _sentences(summary) if " " in x)))
-    names = {n for n in caps(title) if len(n) >= 3 and (n != first or n in in_summary)}
+    unquoted = re.sub(r"[\"“][^\"”]*[\"”]", " ", title)  # alıntıdaki "Tamam" özel ad değildir
+    names = {n for n in caps(unquoted) if len(n) >= 3 and (n != first or n in in_summary)}
     if not title or sum(w[0].isupper() for w in title.split()) > 0.7 * len(title.split()):
         names &= in_summary  # Her Sözcüğü Büyük başlıkta yalnız özette de geçen adlar güvenilir
     have = {_slug(re.split(r"['’]", w)[0]) for w in re.findall(r"\w+(?:['’]\w+)?", text)}
