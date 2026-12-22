@@ -54,6 +54,7 @@ from editorial_team import (
 
 import feedparser
 import requests
+from site_artigi import strip_site_header
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
@@ -1276,7 +1277,12 @@ def _page_title(page: str) -> str:
     return clean_html(m.group(1)) if m else ""
 
 
-def enrich_summary_from_url(link: str, current_summary: str, min_target: int = 900) -> str:
+def enrich_summary_from_url(link: str, current_summary: str, min_target: int = 900, title: str = "") -> str:
+    """Haber sayfasındaki tam metin; baştaki menü/başlık/editör satırı ve sondaki site artıkları temizlenmiş."""
+    return strip_site_header(_fetch_article_summary(link, current_summary, min_target), title)
+
+
+def _fetch_article_summary(link: str, current_summary: str, min_target: int = 900) -> str:
     """Caption için detaylı metin ve görsel için temiz cümleler sağlamak üzere haber sayfasından tam paragrafları çeker."""
     clean = (current_summary or "").strip()
     has_complete = bool(re.search(r"[^.][.!?](\s|$)", clean)) and not clean.endswith(("...", "…"))
@@ -1888,7 +1894,7 @@ def pick_verified_article(candidates: list, last_source: str, last_category: str
     while remaining:
         chosen = pick_next_article(_spor_secim_onerilen(remaining, today_items) or remaining, last_source, last_category)
         remaining.remove(chosen)
-        chosen["summary"] = enrich_summary_from_url(chosen["link"], chosen["summary"])
+        chosen["summary"] = enrich_summary_from_url(chosen["link"], chosen["summary"], title=chosen.get("title", ""))
         if _is_duplicate_event_24h(chosen.get("title", ""), chosen.get("summary", ""), today_items):
             print(f"[DEDUPE-24H] Aynı olay/skor atlandı: {chosen.get('title','')[:70]}")
             continue
@@ -1969,12 +1975,12 @@ def pick_breaking_article(candidates: list, max_age_minutes: int | None = None, 
 
         if has_major_kw:
             print(f"DOĞRULANMIŞ BÜYÜK SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
-            c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
+            c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""), title=c.get("title", ""))
             return c, True
 
         if not major_only and has_break_kw:
             print(f"DOĞRULANMIŞ SON DAKİKA ({corr} kaynak, {trusted} üst kademe): {title}")
-            c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""))
+            c["summary"] = enrich_summary_from_url(c.get("link", ""), c.get("summary", ""), title=c.get("title", ""))
             return c, False
 
     return None, False
@@ -6275,7 +6281,7 @@ def main():
         if b_article:
             for _n in desk_review(b_article):
                 print(f"[KATEGORİ MASASI] {_n}")
-            b_article["summary"] = enrich_summary_from_url(b_article["link"], b_article["summary"])
+            b_article["summary"] = enrich_summary_from_url(b_article["link"], b_article["summary"], title=b_article.get("title", ""))
             if not _spor_metin_hazirla(b_article, data, now_tr):
                 b_article = None
         if b_article:
