@@ -1,15 +1,11 @@
 """
-Zero-cost YouTube Shorts & Instagram Reels vertical video generator (1080x1920).
-v2 Upgrades:
-  - Real club logos (Google Sports CDN + local assets/logos/ + monogram fallback)
-    and automatic @mansetotesispor brand logo from assets/
-  - Natural Turkish voiceover: Gemini 2.5 Flash TTS primary (when GEMINI_API_KEY
-    is set) with natural-paced edge-tts fallback (rate=+0%, no robotic speed-up)
-  - Optional soft background music mix from repo's music/ folder
-  - Quiz timing fix: reads question+options FIRST, then gives a full 8-second
-    countdown (with subtle tick SFX), THEN reveals answer + fact
-  - Quiz accuracy fix: 2-pass Gemini verification + verified 2026 fallback bank
-    (replaced outdated EuroLeague title count after Fenerbahçe's 2025 championship)
+YouTube Shorts dikey video üreticisi (1080x1920, sıfır maliyet).
+
+İçerik shorts_content.py'den gelir (gerçek haber havuzu, canlı ESPN puan durumu/fikstür, tarih arşivi, soru bankası);
+burada yalnız çizim, seslendirme ve kurgu var. İçerik bulunamazsa sıradaki türe düşülür (CHAIN), en sonda quiz var.
+Seslendirme: Gemini TTS, olmazsa videonun TAMAMI edge-tts (tek videoda iki farklı ses karışmaz).
+--meta-out ile başlık/açıklama/etiket/içerik anahtarı JSON olarak yazılır; yt_uploader.py bunu okur ve anahtarı
+yalnız yükleme başarılıysa .shorts_history.json'a ekler.
 """
 
 from __future__ import annotations
@@ -29,6 +25,7 @@ import subprocess
 import tempfile
 import textwrap
 import wave
+from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
@@ -37,6 +34,8 @@ try:
     import requests
 except ImportError:
     requests = None  # type: ignore
+
+import shorts_content
 
 try:
     from shorts_telegram import send_reel_for_shorts
@@ -47,9 +46,15 @@ except ImportError:
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 24
+SAFE_BOTTOM = 1560  # altı YouTube Shorts arayüzü (başlık, kanal adı) kapatır
 COUNTDOWN_SECONDS = max(4, int(os.environ.get("SHORTS_QUIZ_SECONDS", "6")))
 EDGE_VOICE = os.environ.get("SHORTS_TTS_VOICE", "tr-TR-AhmetNeural")
 GEMINI_TTS_VOICE = os.environ.get("SHORTS_GEMINI_TTS_VOICE", "Orus")
+# gemini-2.5-flash-preview-tts 17.11.2026'da kapandı
+GEMINI_TTS_MODELS = [m.strip() for m in os.environ.get(
+    "SHORTS_GEMINI_TTS_MODEL", "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts").split(",") if m.strip()]
+TTS_STYLE = "enerjik, doğal ve akıcı bir Türk spor spikeri"
+AI_VOICE_NOTE = "(Seslendirme yapay zekâ ile üretilmiştir.)"
 
 THEMES = {
     "quiz": {
@@ -108,38 +113,6 @@ CLUB_MONGRAMS = {
     "galatasaray": ("GS", (253, 185, 18), (169, 4, 50)),
     "trabzonspor": ("TS", (62, 165, 224), (128, 0, 32)),
 }
-
-# Verified 2026 fallback quiz bank (single indisputable answers only)
-FALLBACK_QUIZZES = [
-    {
-        "question": "Süper Lig tarihinde bir sezonda en fazla gol atan futbolcu kimdir?",
-        "options": ["Hakan Şükür", "Tanju Çolak", "Metin Oktay", "Mbaye Diagne"],
-        "correct_index": 1,
-        "fact": "Tanju Çolak, 1987-88 sezonunda 39 gol atarak kırılması zor bir rekora imza attı.",
-        "clubs": ["galatasaray"],
-    },
-    {
-        "question": "Süper Lig tarihinde bir sezonda en fazla gol atan yabancı futbolcu kimdir?",
-        "options": ["Alex de Souza", "Mbaye Diagne", "Bafétimbi Gomis", "Mauro Icardi"],
-        "correct_index": 1,
-        "fact": "Mbaye Diagne, 2018-19 sezonunda 30 gol atarak yabancı oyuncu rekorunu kırdı.",
-        "clubs": ["galatasaray", "kasimpasa"],
-    },
-    {
-        "question": "2024-25 sezonunda EuroLeague, BSL ve Türkiye Kupası'nı birlikte kazanarak Triple Crown yapan ilk Türk takımı hangisidir?",
-        "options": ["Anadolu Efes", "Fenerbahçe", "Beşiktaş", "Galatasaray"],
-        "correct_index": 1,
-        "fact": "Fenerbahçe, 2024-25 sezonunda üç kupayı birden kazanarak bu başarıya ulaşan ilk Türk takımı oldu.",
-        "clubs": ["fenerbahce basket"],
-    },
-    {
-        "question": "Türk Milli Takımı'nın 2002 Dünya Kupası bronz madalya maçında 3-2 yendiği ülke hangisidir?",
-        "options": ["Almanya", "İspanya", "Güney Kore", "Brezilya"],
-        "correct_index": 2,
-        "fact": "Türkiye, ev sahibi Güney Kore'yi 3-2 mağlup ederek Dünya Kupası üçüncüsü oldu.",
-        "clubs": [],
-    },
-]
 
 _LOGO_CACHE: dict[str, Optional[Image.Image]] = {}
 
@@ -233,8 +206,8 @@ def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
         except Exception as exc:
             print(f"Logo indirilemedi ({club_name}): {str(exc)[:80]}")
 
-    badge = _make_monogram_badge(key, size)
-    return badge
+    _LOGO_CACHE[key] = _make_monogram_badge(key, 500)  # aynı karede tekrar tekrar indirmeyi deneme
+    return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
 
 
 def _paste_logo_circle(canvas: Image.Image, logo: Image.Image, center_x: int, center_y: int, diameter: int) -> None:
@@ -251,7 +224,17 @@ def _paste_logo_circle(canvas: Image.Image, logo: Image.Image, center_x: int, ce
     canvas.paste(l_resized, (px, py), l_resized if l_resized.mode == "RGBA" else None)
 
 
-def _find_bg_music() -> Optional[str]:
+def _find_bg_music(work_dir: str = "", duration: float = 0.0) -> Optional[str]:
+    """Repo müziği > Freesound CC0. Lisansı belli parça yoksa müziksiz (uğultu/sentez eklenmez)."""
+    if work_dir and os.environ.get("FREESOUND_API_KEY", "").strip():
+        try:
+            import video_reels
+            picked = video_reels._music_from_freesound(Path(work_dir), "sport", set())
+            if picked:
+                print(f"Müzik: Freesound CC0 • {picked[1].get('title', '')}")
+                return str(picked[0])
+        except Exception as exc:
+            print(f"Freesound müziği atlandı: {str(exc)[:80]}")
     for ext in ("*.mp3", "*.m4a", "*.wav"):
         files = sorted(glob.glob(os.path.join("music", ext)))
         if files:
@@ -261,16 +244,7 @@ def _find_bg_music() -> Optional[str]:
 
 _BG_PHOTO_CACHE: dict[str, Optional[Image.Image]] = {}
 
-_THEME_BG_QUERIES = {
-    "quiz": "empty soccer stadium night lights wide",
-    "derby": "empty basketball arena court lights",
-    "record": "empty football stadium pitch night",
-}
-
-
 _CUSTOM_BG_URL: str = ""
-_CUSTOM_BG_QUERY: str = ""
-_CUSTOM_BG_REQUIRED: Tuple[str, ...] = ()
 
 
 def _download_hd_image(url: str, min_width: int = 800) -> Optional[Image.Image]:
@@ -288,58 +262,9 @@ def _download_hd_image(url: str, min_width: int = 800) -> Optional[Image.Image]:
         return None
 
 
-def _fetch_match_og_image(query: str, required_terms: Sequence[str]) -> Optional[Image.Image]:
-    """Finds a real HD match photo (og:image) strictly matching the required team/topic terms."""
-    if not query or requests is None:
-        return None
-    try:
-        import urllib.parse
-        import xml.etree.ElementTree as ET
-
-        rss_url = (
-            "https://news.google.com/rss/search?q="
-            + urllib.parse.quote(query)
-            + "&hl=tr&gl=TR&ceid=TR:tr"
-        )
-        r = requests.get(rss_url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
-        if r.status_code != 200:
-            return None
-        root = ET.fromstring(r.content)
-        req_norm = [_norm_key(t) for t in required_terms if t.strip()]
-        for item in root.findall(".//item")[:10]:
-            title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "").strip()
-            t_norm = _norm_key(title)
-            if req_norm and not all(term in t_norm for term in req_norm):
-                continue
-            if not link:
-                continue
-            try:
-                page = requests.get(link, timeout=8, headers={"User-Agent": "Mozilla/5.0"}, allow_redirects=True)
-                if page.status_code != 200:
-                    continue
-                m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', page.text, re.I)
-                if not m:
-                    m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', page.text, re.I)
-                if not m:
-                    continue
-                img_url = m.group(1).strip()
-                if any(bad in img_url.lower() for bad in ("logo", "googleusercontent", "gstatic", "avatar")):
-                    continue
-                im = _download_hd_image(img_url, min_width=900)
-                if im is not None:
-                    print(f"İlgili maç görseli bulundu ({im.width}x{im.height}): {title[:60]}")
-                    return im
-            except Exception:
-                continue
-    except Exception as exc:
-        print(f"Maç görseli araması atlandı: {str(exc)[:80]}")
-    return None
-
-
 def _fetch_stock_bg_photo(theme_name: str) -> Optional[Image.Image]:
-    """Priority: 1) --bg-url  2) assets/bg_<theme>.*  3) matching HD news og:image  4) studio graphic."""
-    cache_key = f"{theme_name}|{_CUSTOM_BG_URL}|{_CUSTOM_BG_QUERY}"
+    """Priority: 1) --bg-url  2) assets/bg_<theme>.*  3) stüdyo grafiği. Haber sitesi fotoğrafı kullanılmaz (YouTube telif)."""
+    cache_key = f"{theme_name}|{_CUSTOM_BG_URL}"
     if cache_key in _BG_PHOTO_CACHE:
         return _BG_PHOTO_CACHE[cache_key]
 
@@ -359,14 +284,6 @@ def _fetch_stock_bg_photo(theme_name: str) -> Optional[Image.Image]:
             except Exception:
                 pass
 
-    if _CUSTOM_BG_QUERY:
-        im = _fetch_match_og_image(_CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED)
-        if im is None and len(_CUSTOM_BG_REQUIRED) > 2:
-            im = _fetch_match_og_image(_CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED[:2])
-        if im is not None:
-            _BG_PHOTO_CACHE[cache_key] = im
-            return im
-
     _BG_PHOTO_CACHE[cache_key] = None
     return None
 
@@ -381,56 +298,6 @@ def _cover_resize(im: Image.Image, tw: int, th: int) -> Image.Image:
     return resized.crop((left, top, left + tw, top + th))
 
 
-
-def _fetch_person_photo(person_name: str) -> Optional[Image.Image]:
-    """Fetches a real current photo of an athlete from local assets/ or Wikimedia Commons."""
-    if not person_name:
-        return None
-    key = f"person::{_norm_key(person_name)}"
-    if key in _LOGO_CACHE:
-        return _LOGO_CACHE[key]
-
-    slug = _norm_key(person_name).replace(" ", "_")
-    for ext in ("jpg", "jpeg", "png", "webp"):
-        local = os.path.join("assets", f"{slug}.{ext}")
-        if os.path.isfile(local):
-            try:
-                im = Image.open(local).convert("RGBA")
-                _LOGO_CACHE[key] = im
-                return im
-            except Exception:
-                pass
-
-    if requests is not None:
-        try:
-            r = requests.get(
-                "https://en.wikipedia.org/api/rest_v1/page/summary/" + person_name.replace(" ", "_"),
-                timeout=8,
-                headers={"User-Agent": "MansetOtesiSporBot/1.0"},
-            )
-            if r.status_code == 200:
-                img_url = (r.json().get("thumbnail") or {}).get("source")
-                if img_url:
-                    ir = requests.get(img_url, timeout=10, headers={"User-Agent": "MansetOtesiSporBot/1.0"})
-                    if ir.status_code == 200 and ir.content:
-                        im = Image.open(io.BytesIO(ir.content)).convert("RGBA")
-                        _LOGO_CACHE[key] = im
-                        return im
-        except Exception as exc:
-            print(f"Kişi görseli alınamadı ({person_name}): {str(exc)[:80]}")
-
-    _LOGO_CACHE[key] = None
-    return None
-
-
-def _paste_person_circle(canvas: Image.Image, photo: Image.Image, cx: int, cy: int, diameter: int) -> None:
-    d = ImageDraw.Draw(canvas)
-    r = diameter // 2
-    d.ellipse([cx - r - 6, cy - r - 6, cx + r + 6, cy + r + 6], outline=(0, 230, 150), width=5)
-    cropped = _cover_resize(photo.convert("RGB"), diameter, diameter)
-    mask = Image.new("L", (diameter, diameter), 0)
-    ImageDraw.Draw(mask).ellipse([0, 0, diameter, diameter], fill=255)
-    canvas.paste(cropped, (cx - r, cy - r), mask)
 
 def _make_background(theme_name: str) -> Image.Image:
     t = THEMES.get(theme_name, THEMES["record"])
@@ -505,70 +372,76 @@ def _draw_centered_wrapped(
     return y
 
 
-def _render_brand_footer(img: Image.Image, draw: ImageDraw.ImageDraw, theme: dict) -> None:
-    brand = _find_brand_logo()
+def _render_brand(img: Image.Image, draw: ImageDraw.ImageDraw, theme: dict) -> None:
+    """Hesap adı en üstte: Shorts arayüzü alttaki yaklaşık 350 pikseli kendi başlığıyla kapatıyor."""
+    font = _load_font(36, bold=True)
     label = "@mansetotesispor"
-    font = _load_font(34, bold=True)
-    bbox = draw.textbbox((0, 0), label, font=font)
-    tw = bbox[2] - bbox[0]
-    if brand is not None:
-        logo_sz = 64
-        b_copy = brand.copy()
-        b_copy.thumbnail((logo_sz, logo_sz), Image.Resampling.LANCZOS)
-        total_w = b_copy.width + 18 + tw
-        sx = (WIDTH - total_w) // 2
-        sy = HEIGHT - 164
-        img.paste(b_copy, (sx, sy), b_copy if b_copy.mode == "RGBA" else None)
-        draw.text((sx + b_copy.width + 18, sy + 12), label, font=font, fill=(210, 222, 240))
-    else:
-        draw.text(((WIDTH - tw) // 2, HEIGHT - 150), label, font=font, fill=(195, 210, 232))
-    draw.rectangle([WIDTH // 2 - 90, HEIGHT - 190, WIDTH // 2 + 90, HEIGHT - 184], fill=theme["accent"])
+    draw.text(((WIDTH - draw.textlength(label, font=font)) // 2, 66), label, font=font, fill=(210, 222, 240))
+
+
+def _wrap_px(text: str, font, max_w: int) -> List[str]:
+    """Metni karakter sayısına göre değil gerçek piksel genişliğine göre böler."""
+    lines: List[str] = []
+    for word in text.split():
+        if lines and font.getlength(f"{lines[-1]} {word}") <= max_w:
+            lines[-1] += f" {word}"
+        else:
+            lines.append(word)
+    return lines or [""]
+
+
+def _draw_cta(img: Image.Image, text: str, y: int, theme: dict, alpha_f: float = 1.0) -> Image.Image:
+    """Yoruma çağrı kutusu; yükseklik metnin satır sayısına göre."""
+    font = _load_font(44, bold=True)
+    lines = _wrap_px(text, font, WIDTH - 230)
+    line_h = 60
+    h = len(lines) * line_h + 48
+    y = min(y, SAFE_BOTTOM - h)
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    a = theme["accent"]
+    od.rounded_rectangle([80, y, WIDTH - 80, y + h], radius=26, fill=(16, 24, 50, int(235 * alpha_f)),
+                         outline=(*a, int(255 * alpha_f)), width=3)
+    for i, line in enumerate(lines):
+        od.text((WIDTH // 2, y + 24 + i * line_h + line_h // 2), line, font=font, fill=(*a, int(255 * alpha_f)), anchor="mm")
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
 
 def _synthesize_gemini_tts(text: str, out_wav: str) -> bool:
-    """Natural Turkish speech via Gemini 2.5 Flash TTS (PCM 24kHz -> WAV)."""
+    """Gemini 3.8 TTS. Metin harfi harfine okunur; ton speech_metadata.style ile verilir, yanıt WAV'dır."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or requests is None:
         return False
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
     payload = {
-        "contents": [
-            {
-                "parts": [
-                    {
-                        "text": (
-                            "Aşağıdaki spor metnini doğal, enerjik ve akıcı bir Türk spor spikeri tonuyla seslendir. "
-                            "Kelimeleri yutmadan, doğal duraklamalarla oku:\n" + text
-                        )
-                    }
-                ]
-            }
-        ],
+        "contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": TTS_STYLE}}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {
-                "voiceConfig": {
-                    "prebuiltVoiceConfig": {"voiceName": GEMINI_TTS_VOICE}
-                }
-            },
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_TTS_VOICE}}},
         },
     }
-    try:
-        resp = requests.post(url, json=payload, timeout=35)
-        if resp.status_code != 200:
-            return False
-        data = resp.json()
-        b64 = data["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
-        pcm = base64.b64decode(b64)
-        with wave.open(out_wav, "wb") as wf:
-            wf.setnchannels(1)
-            wf.setsampwidth(2)
-            wf.setframerate(24000)
-            wf.writeframes(pcm)
-        return os.path.exists(out_wav) and os.path.getsize(out_wav) > 1000
-    except Exception as exc:
-        print(f"Gemini TTS atlandı (edge-tts'e geçiliyor): {str(exc)[:100]}")
-        return False
+    for model in list(GEMINI_TTS_MODELS):
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                json=payload, headers={"x-goog-api-key": api_key}, timeout=60)
+            if resp.status_code != 200:
+                print(f"Gemini TTS [{model}] HTTP {resp.status_code}: {resp.text[:160]!r}")
+                continue
+            audio = base64.b64decode(resp.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            if audio[:4] == b"RIFF":
+                with open(out_wav, "wb") as fh:
+                    fh.write(audio)
+            else:  # başlıksız PCM dönerse
+                with wave.open(out_wav, "wb") as wf:
+                    wf.setnchannels(1)
+                    wf.setsampwidth(2)
+                    wf.setframerate(24000)
+                    wf.writeframes(audio)
+            if _probe_duration(out_wav) > 0.6:
+                return True
+        except Exception as exc:
+            print(f"Gemini TTS [{model}] atlandı: {str(exc).replace(api_key, '***')[:100]}")
+    return False
 
 
 async def _edge_tts_async(text: str, out_mp3: str, voice: str) -> bool:
@@ -590,19 +463,32 @@ def _phonetic_tr_sports(text: str) -> str:
     return text
 
 
-def _synthesize_tts(text: str, out_base_no_ext: str) -> Optional[str]:
-    """Tries natural Gemini TTS first, falls back to natural-paced edge-tts."""
-    text = _phonetic_tr_sports(text)
-    wav_path = out_base_no_ext + ".wav"
-    if _synthesize_gemini_tts(text, wav_path):
-        return wav_path
-    mp3_path = out_base_no_ext + ".mp3"
+def _voice_all(texts: Sequence[str], tmp_dir: str) -> List[Optional[str]]:
+    """Videonun bütün cümlelerini TEK sesle okur: Gemini biri için bile olmazsa hepsi edge-tts ile."""
+    texts = [_phonetic_tr_sports(t) for t in texts]
+    out: List[Optional[str]] = []
+    for i, t in enumerate(texts):
+        path = os.path.join(tmp_dir, f"g_{i}.wav")
+        if not _synthesize_gemini_tts(t, path):
+            break
+        out.append(path)
+    if len(out) == len(texts):
+        print("Seslendirme: Gemini TTS")
+        return out
+    out = []
     try:
-        if asyncio.run(_edge_tts_async(text, mp3_path, EDGE_VOICE)):
-            return mp3_path
+        for i, t in enumerate(texts):
+            path = os.path.join(tmp_dir, f"e_{i}.mp3")
+            if not asyncio.run(_edge_tts_async(t, path, EDGE_VOICE)):
+                raise RuntimeError("boş ses")
+            out.append(path)
+        print("Seslendirme: edge-tts")
+        return out
     except Exception as exc:
-        print(f"edge-tts atlandı: {str(exc)[:100]}")
-    return None
+        if os.environ.get("SHORTS_ALLOW_SILENT", "") != "1":
+            raise RuntimeError(f"Seslendirme üretilemedi, sessiz video yayınlanmaz: {str(exc)[:120]}")
+        print("Seslendirme yok (SHORTS_ALLOW_SILENT=1), sessiz devam.")
+        return [None] * len(texts)
 
 
 def _probe_duration(media_path: str) -> float:
@@ -657,6 +543,15 @@ def _make_silence_wav(out_wav: str, seconds: float) -> str:
     return out_wav
 
 
+def _fit_audio(voice: Optional[str], seconds: float, out_wav: str) -> str:
+    """Sesi slayt süresine sessizlikle tamamlar; yoksa slaytlar ilerledikçe ses görüntünün önüne geçer."""
+    if not voice:
+        return _make_silence_wav(out_wav, seconds)
+    subprocess.run(["ffmpeg", "-y", "-i", voice, "-af", "apad", "-t", f"{seconds:.3f}", "-ar", "24000", "-ac", "1", out_wav],
+                   capture_output=True, timeout=30)
+    return out_wav
+
+
 def _concat_audio(parts: Sequence[str], out_wav: str) -> str:
     tmp_list = out_wav + ".list.txt"
     norm_parts = []
@@ -702,7 +597,7 @@ def _encode_slides_to_mp4(
                 total_dur += dur
             fh.write(f"file '{slides[-1][0]}'\n")
 
-        bg_music = _find_bg_music()
+        bg_music = _find_bg_music(tmp_dir, total_dur)
         if audio_path and os.path.exists(audio_path):
             audio_dur = _probe_duration(audio_path)
             target_dur = max(total_dur, audio_dur + 0.35)
@@ -768,34 +663,34 @@ def _render_quiz_frame(
     img = _make_background("quiz")
     draw = ImageDraw.Draw(img)
 
-    y = _draw_badge(draw, "HIZLI SPOR QUİZ", 145, theme)
+    y = _draw_badge(draw, "HIZLI SPOR QUİZ", 150, theme)
 
     # Optional club logos above the question
     if clubs:
-        logo_y = y + 75
+        logo_y = y + 95
         shown = list(clubs[:2])
         if len(shown) == 1:
             _paste_logo_circle(img, _fetch_club_logo(shown[0], 130), WIDTH // 2, logo_y, 128)
         else:
             _paste_logo_circle(img, _fetch_club_logo(shown[0], 120), WIDTH // 2 - 115, logo_y, 118)
             _paste_logo_circle(img, _fetch_club_logo(shown[1], 120), WIDTH // 2 + 115, logo_y, 118)
-        y = logo_y + 85
+        y = logo_y + 75
     else:
         y += 30
 
     q_font = _load_font(52, bold=True)
     y = _draw_centered_wrapped(draw, question, y + 20, q_font, (255, 255, 255), max_chars=25, line_gap=16)
 
-    opt_y = max(y + 55, 760)
+    opt_y = max(y + 36, 620)
     opt_font = _load_font(42, bold=True)
     letters = ["A", "B", "C", "D"]
     for idx, opt in enumerate(options[:4]):
         is_correct = reveal and idx == correct_index
         bg = (0, 185, 110) if is_correct else (28, 40, 78)
         border = (0, 255, 155) if is_correct else (70, 92, 145)
-        draw.rounded_rectangle([90, opt_y, WIDTH - 90, opt_y + 122], radius=26, fill=bg, outline=border, width=4)
-        draw.text((135, opt_y + 36), f"{letters[idx]})  {opt}", font=opt_font, fill=(255, 255, 255))
-        opt_y += 148
+        draw.rounded_rectangle([90, opt_y, WIDTH - 90, opt_y + 112], radius=26, fill=bg, outline=border, width=4)
+        draw.text((135, opt_y + 30), f"{letters[idx]})  {opt}", font=opt_font, fill=(255, 255, 255))
+        opt_y += 130
 
     if reading_phase:
         h_font = _load_font(42, bold=True)
@@ -813,18 +708,11 @@ def _render_quiz_frame(
         draw.text(((WIDTH - (bbox[2] - bbox[0])) // 2, bar_y + 56), c_text, font=c_font, fill=bar_col)
     elif reveal:
         f_font = _load_font(37, bold=False)
-        next_y = _draw_centered_wrapped(draw, fact, opt_y + 26, f_font, (220, 235, 255), max_chars=34, line_gap=14)
-        cta_font = _load_font(40, bold=True)
-        _draw_centered_wrapped(
-            draw,
-            "Kaç saniyede bildin? Yorumlara yaz!",
-            next_y + 36,
-            cta_font,
-            theme["accent"],
-            max_chars=28,
-        )
+        next_y = _draw_centered_wrapped(draw, fact, opt_y + 16, f_font, (220, 235, 255), max_chars=42, line_gap=14)
+        img = _draw_cta(img, "Kaç saniyede bildin?", next_y + 24, theme)
+        draw = ImageDraw.Draw(img)
 
-    _render_brand_footer(img, draw, theme)
+    _render_brand(img, draw, theme)
     return img
 
 
@@ -841,11 +729,10 @@ def build_quiz_short(
     try:
         letters = ["A", "B", "C", "D"]
         opt_speech = ", ".join(f"{letters[i]} {o}" for i, o in enumerate(options[:4]))
-        q_audio = _synthesize_tts(f"{question} Şıklar: {opt_speech}.", os.path.join(tmp_dir, "q_voice"))
-        a_audio = _synthesize_tts(
+        q_audio, a_audio = _voice_all([
+            f"{question} Şıklar: {opt_speech}.",
             f"Doğru cevap: {letters[correct_index]} şıkkı, {options[correct_index]}. {fact} Kaç saniyede bildin, yorumlara yaz!",
-            os.path.join(tmp_dir, "a_voice"),
-        )
+        ], tmp_dir)
 
         q_dur = _probe_duration(q_audio) if q_audio else 3.5
         a_dur = max(4.2, (_probe_duration(a_audio) + 0.5) if a_audio else 4.5)
@@ -868,7 +755,7 @@ def build_quiz_short(
         slides.append((p_rev, a_dur))
 
         audio_parts: List[str] = []
-        audio_parts.append(q_audio if q_audio else _make_silence_wav(os.path.join(tmp_dir, "sil_q.wav"), q_dur))
+        audio_parts.append(_fit_audio(q_audio, q_dur, os.path.join(tmp_dir, "fit_q.wav")))
         tick_wav = _make_tick_wav(os.path.join(tmp_dir, "ticks.wav"), COUNTDOWN_SECONDS)
         audio_parts.append(tick_wav if tick_wav else _make_silence_wav(os.path.join(tmp_dir, "sil_c.wav"), float(COUNTDOWN_SECONDS)))
         audio_parts.append(a_audio if a_audio else _make_silence_wav(os.path.join(tmp_dir, "sil_a.wav"), a_dur))
@@ -886,9 +773,9 @@ def _render_hook_slide(
     footer_hint: str = "",
     theme_name: str = "record",
     clubs: Sequence[str] = (),
-    person_name: str = "",
     highlight: bool = False,
     visible_bullets: Sequence[str] = (),
+    all_bullets: Sequence[str] = (),
     anim_progress: float = 1.0,
 ) -> Image.Image:
     """Renders cumulative stacked info cards (previous bullets stay visible, newest animates in below)."""
@@ -909,18 +796,13 @@ def _render_hook_slide(
             draw.text(((WIDTH - (vs_bbox[2] - vs_bbox[0])) // 2, logo_cy - 30), "VS", font=vs_font, fill=theme["accent"])
             _paste_logo_circle(img, _fetch_club_logo(shown[1], 185), WIDTH // 2 + 205, logo_cy, 176)
         else:
-            person_im = _fetch_person_photo(person_name) if person_name else None
-            if person_im is not None:
-                _paste_person_circle(img, person_im, WIDTH // 2 - 115, logo_cy, 180)
-                _paste_logo_circle(img, _fetch_club_logo(shown[0], 155), WIDTH // 2 + 125, logo_cy, 150)
-            else:
-                _paste_logo_circle(img, _fetch_club_logo(shown[0], 185), WIDTH // 2, logo_cy, 176)
+            _paste_logo_circle(img, _fetch_club_logo(shown[0], 185), WIDTH // 2, logo_cy, 176)
         y = logo_cy + 115
     else:
         y += 50
 
     # Hook title always stays pinned at top so viewer never loses context
-    t_font = _load_font(56 if highlight else 48, bold=True)
+    t_font = _load_font(60, bold=True)  # boy sabit: slayt değişince başlık zıplamasın
     y = _draw_centered_wrapped(
         draw, title, y + 26, t_font, theme["accent"], max_chars=24, line_gap=14
     )
@@ -931,16 +813,22 @@ def _render_hook_slide(
         cards = [body]
 
     # Cumulative stacked rounded cards (previous cards stay locked, newest slides up & fades in)
+    # Yazı boyu, 3 madde + çağrı kutusu güvenli alana sığana kadar küçülür. Bütün maddelere göre
+    # hesaplanır (all_bullets) ki slaytlar arasında boy değişmesin.
     card_y = y + 40
-    card_font = _load_font(38, bold=False)
+    room = SAFE_BOTTOM - 190 - card_y
+    for size in (46, 42, 38, 34, 30):
+        card_font = _load_font(size, bold=False)
+        line_h = int(size * 1.32)
+        heights = [max(104, len(_wrap_px(c, card_font, 840)) * line_h + 40) + 24 for c in (all_bullets or cards)[:3]]
+        if sum(heights) <= room:
+            break
     for idx, line in enumerate(cards[:3]):
-        is_newest = (idx == len(cards[:3]) - 1)
+        is_newest = (idx == len(cards[:3]) - 1) and not footer_hint
         alpha_f = anim_progress if is_newest else 1.0
         y_off = int((1.0 - alpha_f) * 52) if is_newest else 0
-
-        wrapped = textwrap.wrap(line.strip(), width=34) or [line]
-        line_h = 50
-        card_h = max(112, len(wrapped) * line_h + 44)
+        wrapped = _wrap_px(line, card_font, 840)
+        card_h = max(104, len(wrapped) * line_h + 40)
 
         overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
         od = ImageDraw.Draw(overlay)
@@ -970,26 +858,13 @@ def _render_hook_slide(
 
         img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
         draw = ImageDraw.Draw(img)
-        card_y += card_h + 26
+        card_y += card_h + 24
 
     if footer_hint:
-        h_font = _load_font(40, bold=True)
-        cta_y = max(card_y + 34, 1460)
-        cta_alpha = int(255 * anim_progress)
-        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-        od = ImageDraw.Draw(overlay)
-        od.rounded_rectangle(
-            [90, cta_y - 18, WIDTH - 90, cta_y + 84],
-            radius=24,
-            fill=(theme["accent"][0], theme["accent"][1], theme["accent"][2], int(42 * anim_progress)),
-            outline=(theme["accent"][0], theme["accent"][1], theme["accent"][2], cta_alpha),
-            width=3,
-        )
-        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+        img = _draw_cta(img, footer_hint, card_y + 24, theme, anim_progress)
         draw = ImageDraw.Draw(img)
-        _draw_centered_wrapped(draw, footer_hint, cta_y + 8, h_font, theme["accent"], max_chars=28)
 
-    _render_brand_footer(img, draw, theme)
+    _render_brand(img, draw, theme)
     return img
 
 
@@ -999,7 +874,6 @@ def build_hook_short(
     bullets: Sequence[str],
     cta: str = "Sence kim kazanır? Yorumlara yaz!",
     clubs: Sequence[str] = (),
-    person_name: str = "",
     out_path: str = "shorts_hook.mp4",
     kind: str = "record",
 ) -> str:
@@ -1018,8 +892,9 @@ def build_hook_short(
         anim_steps = 6
         anim_step_dur = 0.06  # 0.36s crisp slide-up + fade-in transition
 
-        for idx, (vis_bullets, s_cta, is_hl, speech_txt) in enumerate(stages):
-            seg_audio = _synthesize_tts(speech_txt, os.path.join(tmp_dir, f"a_{idx}"))
+        voices = _voice_all([st[3] for st in stages], tmp_dir)
+        for idx, (vis_bullets, s_cta, is_hl, _speech) in enumerate(stages):
+            seg_audio = voices[idx]
             full_dur = max(2.2, (_probe_duration(seg_audio) + 0.25) if seg_audio else 3.0)
 
             if idx > 0:
@@ -1028,8 +903,8 @@ def build_hook_short(
                     pa = os.path.join(tmp_dir, f"s_{idx}_a{step}.png")
                     _render_hook_slide(
                         badge, hook, "", s_cta, theme_name,
-                        clubs=clubs, person_name=person_name,
-                        highlight=is_hl, visible_bullets=vis_bullets, anim_progress=prog,
+                        clubs=clubs,
+                        highlight=is_hl, visible_bullets=vis_bullets, all_bullets=shown_bullets, anim_progress=prog,
                     ).save(pa)
                     slides.append((pa, anim_step_dur))
                 hold_dur = max(0.8, full_dur - (anim_steps - 1) * anim_step_dur)
@@ -1039,159 +914,16 @@ def build_hook_short(
             pf = os.path.join(tmp_dir, f"s_{idx}_full.png")
             _render_hook_slide(
                 badge, hook, "", s_cta, theme_name,
-                clubs=clubs, person_name=person_name,
-                highlight=is_hl, visible_bullets=vis_bullets, anim_progress=1.0,
+                clubs=clubs,
+                highlight=is_hl, visible_bullets=vis_bullets, all_bullets=shown_bullets, anim_progress=1.0,
             ).save(pf)
             slides.append((pf, hold_dur))
-            audio_parts.append(seg_audio if seg_audio else _make_silence_wav(os.path.join(tmp_dir, f"sil_{idx}.wav"), full_dur))
+            audio_parts.append(_fit_audio(seg_audio, full_dur, os.path.join(tmp_dir, f"fit_{idx}.wav")))
 
         full_audio = _concat_audio(audio_parts, os.path.join(tmp_dir, "full_voice.wav"))
         return _encode_slides_to_mp4(slides, out_path, audio_path=full_audio)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
-
-
-def _generate_verified_quiz_with_gemini() -> Optional[dict]:
-    """2-pass generation + independent accuracy verification (rejects ambiguous/wrong items)."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or requests is None:
-        return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    gen_prompt = (
-        "Türk spor severler için 2026 yılı itibarıyla KESİN, TEK DOĞRU CEVAPLI, eşitlik veya tartışma içermeyen "
-        "1 adet ilginç spor bilgi sorusu üret. "
-        "Sadece JSON döndür: "
-        '{"question":"...","options":["...","...","...","..."],"answer":"options içindeki birebir doğru metin",'
-        '"fact":"kısa doğrulanmış açıklama","clubs":["varsa fenerbahce/besiktas/galatasaray/trabzonspor"]}'
-    )
-    try:
-        resp = requests.post(url, json={"contents": [{"parts": [{"text": gen_prompt}]}]}, timeout=18)
-        if resp.status_code != 200:
-            return None
-        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-        data = json.loads(raw)
-        opts = [str(o).strip() for o in data.get("options", [])]
-        ans = str(data.get("answer", "")).strip()
-        if len(opts) != 4 or ans not in opts:
-            return None
-        idx = opts.index(ans)
-
-        # Pass 2: Independent fact-check gate
-        verify_prompt = (
-            f"Aşağıdaki spor sorusunu 2026 yılına kadar olan bilgilerle sıkı kontrol et.\n"
-            f"Soru: {data['question']}\nŞıklar: {opts}\nÖnerilen doğru cevap: {ans}\nAçıklama: {data.get('fact','')}\n"
-            "Eğer önerilen cevap %100 kesin ve TEK doğru cevap ise sadece 'OK' yaz. "
-            "Şüphe, güncelliğini yitirme, eşitlik veya yanlışlık varsa sadece 'REJECT' yaz."
-        )
-        v_resp = requests.post(url, json={"contents": [{"parts": [{"text": verify_prompt}]}]}, timeout=15)
-        if v_resp.status_code != 200:
-            return None
-        verdict = v_resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip().upper()
-        if "OK" not in verdict or "REJECT" in verdict:
-            print("Gemini quiz doğrulamadan geçemedi, güvenli yedek soruya dönülüyor.")
-            return None
-
-        return {
-            "question": str(data["question"]).strip(),
-            "options": opts,
-            "correct_index": idx,
-            "fact": str(data.get("fact", "")).strip(),
-            "clubs": [str(c).strip() for c in data.get("clubs", []) if str(c).strip()],
-        }
-    except Exception:
-        return None
-
-
-
-
-HISTORY_FILE = os.environ.get("SHORTS_HISTORY_FILE", ".shorts_history.json")
-
-
-def _load_history() -> List[str]:
-    try:
-        if os.path.exists(HISTORY_FILE):
-            with open(HISTORY_FILE, "r", encoding="utf-8") as fh:
-                data = json.load(fh)
-                if isinstance(data, list):
-                    return [str(x) for x in data[-80:]]
-    except Exception:
-        pass
-    return []
-
-
-def _save_history(key: str) -> None:
-    if not key:
-        return
-    items = _load_history()
-    if key not in items:
-        items.append(key)
-        try:
-            with open(HISTORY_FILE, "w", encoding="utf-8") as fh:
-                json.dump(items[-80:], fh, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
-
-
-def _fetch_fresh_sports_headline(query: str = "Fenerbahçe OR Galatasaray OR Beşiktaş OR Trabzonspor OR Arda Güler OR EuroLeague") -> Optional[dict]:
-    """Pulls the freshest unseen Turkish sports headline from Google News RSS + article og:image."""
-    if requests is None:
-        return None
-    try:
-        import urllib.parse
-        import xml.etree.ElementTree as ET
-
-        rss_url = (
-            "https://news.google.com/rss/search?q="
-            + urllib.parse.quote(query)
-            + "&hl=tr&gl=TR&ceid=TR:tr"
-        )
-        r = requests.get(rss_url, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
-        if r.status_code != 200:
-            return None
-        root = ET.fromstring(r.content)
-        seen = set(_load_history())
-        for item in root.findall(".//item")[:20]:
-            title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "").strip()
-            desc = re.sub(r"<[^>]+>", " ", (item.findtext("description") or "")).strip()
-            norm = _norm_key(title)[:80]
-            if not title or norm in seen:
-                continue
-            return {"title": title, "link": link, "summary": desc[:500], "norm": norm}
-    except Exception as exc:
-        print(f"Güncel spor haberi alınamadı: {str(exc)[:80]}")
-    return None
-
-
-def _build_dynamic_script_with_gemini(headline: str, summary: str, mode: str) -> Optional[dict]:
-    """Turns a fresh headline into a punchy Shorts hook + 3 bullets + CTA + clubs + person + hashtags."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or requests is None:
-        return None
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    prompt = (
-        f"Türk spor severler için YouTube Shorts ({mode}) metni yaz.\n"
-        f"Başlık: {headline}\nÖzet: {summary}\n"
-        "Kurallar: Tık tuzağı yok, emoji yok, en net gerçek isim/skor/rakam yaz, her madde en fazla 11 kelime.\n"
-        "Sadece JSON döndür:\n"
-        '{"badge":"GÜNDEM veya REKOR veya DERBİ","hook":"kısa güçlü başlık","bullets":["madde 1","madde 2","madde 3"],'
-        '"cta":"yoruma çağıran kısa soru","clubs":["fenerbahce/besiktas/galatasaray/trabzonspor içinden varsa"],'
-        '"person_name":"ana sporcu varsa tam adı","title":"YouTube Shorts başlığı (max 85 karakter)",'
-        '"description":"2 cümlelik açıklama","hashtags":"#Etiket1 #Etiket2 #Shorts"}'
-    )
-    try:
-        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=20)
-        if resp.status_code != 200:
-            return None
-        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-        raw = raw.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-        data = json.loads(raw)
-        if data.get("hook") and isinstance(data.get("bullets"), list) and len(data["bullets"]) >= 2:
-            return data
-    except Exception:
-        return None
-    return None
 
 
 def _render_comparison_frame(
@@ -1203,6 +935,7 @@ def _render_comparison_frame(
     cta: str = "",
     clubs: Sequence[str] = (),
     progress: float = 1.0,
+    visible: int = 4,
 ) -> Image.Image:
     """Animated side-by-side stat race ('Kim Daha İyi?') frame (1080x1920)."""
     theme = THEMES["derby"]
@@ -1235,10 +968,13 @@ def _render_comparison_frame(
     label_font = _load_font(34, bold=True)
     val_font = _load_font(34, bold=True)
     bar_w = WIDTH - 180
-    for stat_label, lv, rv in stats[:4]:
+    for idx, (stat_label, lv, rv) in enumerate(stats[:4]):
+        if idx >= visible:
+            break
+        p = progress if idx == visible - 1 else 1.0  # yalnız en yeni satır dolarak gelir
         total = max(0.01, float(lv) + float(rv))
-        l_ratio = (float(lv) / total) * progress
-        r_ratio = (float(rv) / total) * progress
+        l_ratio = (float(lv) / total) * p
+        r_ratio = (float(rv) / total) * p
 
         # Card backdrop
         draw.rounded_rectangle([72, y, WIDTH - 72, y + 132], radius=22, fill=(14, 22, 46))
@@ -1260,12 +996,10 @@ def _render_comparison_frame(
         y += 158
 
     if cta:
-        cta_y = max(y + 30, 1480)
-        cta_font = _load_font(40, bold=True)
-        draw.rounded_rectangle([90, cta_y - 16, WIDTH - 90, cta_y + 84], radius=24, fill=(35, 45, 78), outline=theme["accent"], width=3)
-        _draw_centered_wrapped(draw, cta, cta_y + 10, cta_font, theme["accent"], max_chars=28)
+        img = _draw_cta(img, cta, y + 24, theme)
+        draw = ImageDraw.Draw(img)
 
-    _render_brand_footer(img, draw, theme)
+    _render_brand(img, draw, theme)
     return img
 
 
@@ -1274,170 +1008,144 @@ def build_comparison_short(
     left_name: str,
     right_name: str,
     stats: Sequence[Tuple[str, float, float]],
-    cta: str = "Sence hangisi daha iyi? Yorumlara yaz!",
+    cta: str = "Sence hangisi daha iyi?",
     clubs: Sequence[str] = (),
     out_path: str = "shorts_comparison.mp4",
 ) -> str:
-    """Animated bar-race comparison Short (1080x1920)."""
+    """Satır satır açılan istatistik karşılaştırması; her satır okunurken ekrana gelir."""
     tmp_dir = tempfile.mkdtemp(prefix="shorts_cmp_")
     try:
-        speech = f"{heading}. {left_name} ile {right_name} karşılaştırması. {cta}"
-        seg_audio = _synthesize_tts(speech, os.path.join(tmp_dir, "voice"))
-        total_dur = max(8.5, (_probe_duration(seg_audio) + 0.8) if seg_audio else 9.0)
+        stats = list(stats[:4])
+        texts = [f"{lbl}: {left_name} {lv:g}, {right_name} {rv:g}." for lbl, lv, rv in stats]
+        texts[0] = f"{left_name} mi, {right_name} mi? " + texts[0]
+        texts.append(f"{cta} Yorumlara yaz!")
+        voices = _voice_all(texts, tmp_dir)
 
         slides: List[Tuple[str, float]] = []
-        steps = 8
-        for s in range(1, steps + 1):
-            p = os.path.join(tmp_dir, f"c_{s}.png")
-            _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, "", clubs=clubs, progress=s / float(steps)).save(p)
-            slides.append((p, 0.14))
-        p_hold = os.path.join(tmp_dir, "c_hold.png")
-        _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, cta, clubs=clubs, progress=1.0).save(p_hold)
-        slides.append((p_hold, max(3.5, total_dur - steps * 0.14)))
-        return _encode_slides_to_mp4(slides, out_path, audio_path=seg_audio)
+        audio_parts: List[str] = []
+        steps, step_dur = 8, 0.06
+        for idx, voice in enumerate(voices):
+            last = idx == len(stats)
+            visible = min(idx + 1, len(stats))
+            dur = max(2.0, (_probe_duration(voice) + 0.25) if voice else 2.6)
+            if not last:
+                for st in range(1, steps):
+                    p = os.path.join(tmp_dir, f"c_{idx}_{st}.png")
+                    _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, "",
+                                             clubs=clubs, progress=st / steps, visible=visible).save(p)
+                    slides.append((p, step_dur))
+            p = os.path.join(tmp_dir, f"c_{idx}_full.png")
+            _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, cta if last else "",
+                                     clubs=clubs, visible=visible).save(p)
+            slides.append((p, dur if last else dur - (steps - 1) * step_dur))
+            audio_parts.append(_fit_audio(voice, dur, os.path.join(tmp_dir, f"fit_{idx}.wav")))
+        full_audio = _concat_audio(audio_parts, os.path.join(tmp_dir, "full_voice.wav"))
+        return _encode_slides_to_mp4(slides, out_path, audio_path=full_audio)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
+# Her türün yedek sırası: içerik yoksa bir sonrakine düşer. match = sıradaki büyük maç (derbi dahil).
+CHAIN = {
+    "news": ("news", "match", "comparison", "quiz"),
+    "comparison": ("comparison", "quiz"),
+    "derby": ("match", "comparison", "quiz"),
+    "record": ("history", "comparison", "quiz"),
+    "quiz": ("quiz", "comparison"),
+    # 17:37 turu: günün maçı > tarihte bugün > puan karşılaştırması
+    "gunun_ozel": ("match", "history", "comparison", "quiz"),
+}
+# shorts_telegram.py'nin tanıdığı tür adları
+_TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz"}
+
+
+def _load_posted() -> dict:
+    try:
+        with open("posted.json", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception as exc:
+        print(f"posted.json okunamadı: {str(exc)[:80]}")
+        return {}
+
+
+def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[str, dict]:
+    """(tür, içerik) döner. Hiçbir kaynak içerik vermezse RuntimeError."""
+    for kind in CHAIN[mode]:
+        if kind == "news":
+            posted, tried = _load_posted(), list(history)
+            item = None
+            for _ in range(3):  # senaryosu doğrulamadan geçmeyen haberi atla, sıradakini dene
+                news = shorts_content.pick_news(posted, tried, now_tr)
+                if not news:
+                    break
+                item = shorts_content.build_news_script(news)
+                if item:
+                    break
+                tried.append(news["key"])
+        elif kind == "match":
+            item = shorts_content.next_big_match(now_tr, history)
+        elif kind == "history":
+            item = shorts_content.history_story(now_tr, history)
+        elif kind == "comparison":
+            item = shorts_content.live_comparison(history, now_tr)
+        else:
+            item = shorts_content.pick_quiz(history)
+        if item:
+            return kind, item
+        print(f"Shorts: '{kind}' için uygun içerik yok, sıradaki türe geçiliyor.")
+    raise RuntimeError("Hiçbir türde içerik bulunamadı.")
+
+
+def render(kind: str, item: dict, out_path: str) -> str:
+    if kind == "quiz":
+        return build_quiz_short(item["question"], item["options"], item["correct_index"], item["fact"],
+                                clubs=item.get("clubs", ()), out_path=out_path)
+    if kind == "comparison":
+        # Logosu olmayan takım adının baş harfleriyle gösterilir
+        keys = [k if k in item["clubs"] else _norm_key(n) for k, n in
+                ((_norm_key(item["left"]), item["left"]), (_norm_key(item["right"]), item["right"]))]
+        return build_comparison_short(item["heading"], item["left"], item["right"], item["stats"],
+                                      cta=item["cta"], clubs=keys, out_path=out_path)
+    return build_hook_short(item["badge"], item["hook"], item["bullets"], cta=item["cta"], clubs=item.get("clubs", ()),
+                            out_path=out_path, kind="derby" if kind == "match" else "record")
+
+
+def build_meta(kind: str, item: dict) -> dict:
+    """YouTube başlığı/açıklaması: her video kendi içeriğini anlatır."""
+    if kind == "quiz":
+        title, desc = item["question"], f"{item['question']}\nCevabı kaç saniyede bildin? Yorumlara yaz!"
+        tags = ["#SporQuiz", "#Spor"]
+    else:
+        title, desc, tags = item["title"], f"{item['description']}\n{item['cta']}", list(item["hashtags"])
+    if "#Shorts" not in tags:
+        tags.append("#Shorts")
+    desc = f"{desc}\n\nInstagram: @mansetotesispor\n{AI_VOICE_NOTE}\n\n{' '.join(tags)}"
+    return {"kind": kind, "title": title, "description": desc, "tags": [t.lstrip("#") for t in tags], "key": item["key"]}
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="YouTube Shorts / Reels vertical video generator v5")
-    parser.add_argument("--mode", choices=["quiz", "news", "comparison", "derby", "record"], default="news")
-    parser.add_argument("--send", action="store_true", help="Üretilen videoyu shorts_telegram ile Telegram'a gönder")
+    parser = argparse.ArgumentParser(description="YouTube Shorts dikey video üreticisi")
+    parser.add_argument("--mode", choices=sorted(CHAIN), default="news")
+    parser.add_argument("--send", action="store_true", help="Üretilen videoyu Telegram'a gönder")
     parser.add_argument("--out", default="shorts_out.mp4")
-    parser.add_argument("--bg-url", default="", help="Özel Full HD arka plan görsel URL'si")
+    parser.add_argument("--meta-out", default="", help="Başlık/açıklama/anahtar JSON dosyası")
+    parser.add_argument("--bg-url", default="", help="Kendi arka plan görselinin adresi")
     args = parser.parse_args()
 
-    global _CUSTOM_BG_URL, _CUSTOM_BG_QUERY, _CUSTOM_BG_REQUIRED
+    global _CUSTOM_BG_URL
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
-    _CUSTOM_BG_QUERY = ""
-    _CUSTOM_BG_REQUIRED = ()
 
-    desc = ""
-    title = ""
-    kind = args.mode
-
-    if args.mode == "quiz":
-        q = _generate_verified_quiz_with_gemini() or random.choice(FALLBACK_QUIZZES)
-        out = build_quiz_short(
-            q["question"], q["options"], q["correct_index"], q["fact"],
-            clubs=q.get("clubs", ()), out_path=args.out,
-        )
-        title = f"Spor Quiz: {q['question']}"
-        desc = (
-            f"{q['question']}\n\nDoğru cevabı kaç saniyede bildin? Yorumlara yaz!\n"
-            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#SporQuiz #Futbol #Basketbol #Shorts"
-        )
-    elif args.mode == "comparison":
-        presets = [
-            (
-                "Süper Lig Zirve Karşılaştırması!",
-                "Galatasaray", "Fenerbahçe",
-                [("Şampiyonluk", 24, 19), ("Lig Gol Kralı", 18, 16), ("Türkiye Kupası", 19, 7)],
-                ["galatasaray", "fenerbahce"],
-            ),
-            (
-                "Türk Basketbolunda Dev Rekabet!",
-                "Anadolu Efes", "Fenerbahçe",
-                [("EuroLeague", 2, 2), ("Lig Şampiyonluğu", 16, 13), ("Türkiye Kupası", 12, 10)],
-                ["", "fenerbahce basket"],
-            ),
-        ]
-        pick = random.choice(presets)
-        clubs = [c for c in pick[4] if c]
-        out = build_comparison_short(
-            pick[0], pick[1], pick[2], pick[3],
-            cta="Sence hangisi daha büyük? Yorumlara yaz!",
-            clubs=clubs if len(clubs) == 2 else (),
-            out_path=args.out,
-        )
-        title = f"{pick[1]} vs {pick[2]} | {pick[0]}"
-        desc = (
-            f"{pick[1]} ve {pick[2]} karşılaştırması. Sence hangisi önde? Yorumlara yaz!\n"
-            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Futbol #Karşılaştırma #SüperLig #Shorts"
-        )
-    elif args.mode == "news":
-        news = _fetch_fresh_sports_headline()
-        script = _build_dynamic_script_with_gemini(news["title"], news["summary"], "news") if news else None
-        if news and script:
-            _CUSTOM_BG_QUERY = news["title"][:60]
-            _CUSTOM_BG_REQUIRED = tuple(c for c in script.get("clubs", [])[:2] if c)
-            out = build_hook_short(
-                badge=str(script.get("badge") or "GÜNDEM").upper()[:12],
-                hook=str(script["hook"]),
-                bullets=[str(b) for b in script["bullets"][:3]],
-                cta=str(script.get("cta") or "Sence ne olur? Yorumlara yaz!"),
-                clubs=[str(c) for c in script.get("clubs", [])[:2]],
-                person_name=str(script.get("person_name") or ""),
-                out_path=args.out,
-                kind="record",
-            )
-            _save_history(news["norm"])
-            title = str(script.get("title") or script["hook"])
-            desc = (
-                f"{script.get('description', news['title'])}\n"
-                "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n"
-                f"{script.get('hashtags', '#Spor #Haber #Shorts')}"
-            )
-            kind = "record"
-        else:
-            q = _generate_verified_quiz_with_gemini() or random.choice(FALLBACK_QUIZZES)
-            out = build_quiz_short(q["question"], q["options"], q["correct_index"], q["fact"], clubs=q.get("clubs", ()), out_path=args.out)
-            title = f"Spor Quiz: {q['question']}"
-            desc = f"{q['question']}\n(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#SporQuiz #Shorts"
-            kind = "quiz"
-    elif args.mode == "derby":
-        _CUSTOM_BG_QUERY = "Beşiktaş Fenerbahçe basketbol EuroLeague maç"
-        _CUSTOM_BG_REQUIRED = ("fenerbahce", "besiktas", "basket")
-        today = datetime.date.today().strftime("%d.%m.%Y")
-        out = build_hook_short(
-            badge="DERBİ",
-            hook="13 Sezon Sonra EuroLeague'de Derbi!",
-            bullets=[
-                "Beşiktaş Fuzul ve Fenerbahçe Tarfin karşı karşıya.",
-                "22 Aralık Salı 20:00 — Turkcell Basketbol Gelişim Merkezi.",
-                "Canlı yayın: S Sport ve S Sport Plus.",
-            ],
-            cta="Sence derbiyi kim kazanır? Yorumlara yaz!",
-            clubs=["besiktas basket", "fenerbahce basket"],
-            out_path=args.out,
-            kind="derby",
-        )
-        title = f"13 Sezon Sonra EuroLeague'de Derbi! | Beşiktaş - Fenerbahçe ({today})"
-        desc = (
-            "Beşiktaş Fuzul ile Fenerbahçe Tarfin, 13 sezon sonra EuroLeague'de karşı karşıya! "
-            "22 Aralık Salı 20:00 — Turkcell Basketbol Gelişim Merkezi, S Sport / S Sport Plus.\n"
-            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Fenerbahçe #Beşiktaş #EuroLeague #Derbi #Shorts"
-        )
-    else:
-        _CUSTOM_BG_QUERY = "Beşiktaş Vlahovic gol"
-        _CUSTOM_BG_REQUIRED = ("besiktas",)
-        out = build_hook_short(
-            badge="REKOR",
-            hook="Vlahović'ten 38 Yıl Sonra Tarihi Seri!",
-            bullets=[
-                "Dušan Vlahović, Beşiktaş formasıyla 7 maç üst üste gol attı.",
-                "1987-88 sezonundaki Ali Gültiken rekorunun ardından ikinci isim.",
-                "Bu seri Beşiktaş'a sezon sonunda ne kazandırır?",
-            ],
-            cta="Tahminini yorumlara bırak!",
-            clubs=["besiktas"],
-            person_name="Dušan Vlahović",
-            out_path=args.out,
-            kind="record",
-        )
-        title = "Dušan Vlahović'ten 38 Yıl Sonra Tarihi Seri! | Beşiktaş"
-        desc = (
-            "Dušan Vlahović, Beşiktaş formasıyla 7 maç üst üste gol atarak 1987-88 sezonundaki "
-            "Ali Gültiken rekorunun ardından bunu başaran ikinci isim oldu!\n"
-            "(Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Beşiktaş #Vlahovic #SüperLig #Rekor #Shorts"
-        )
-
-    print(f"Shorts v5 üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB)")
+    now_tr = datetime.datetime.now(shorts_content.TR_TZ)
+    kind, item = pick_content(args.mode, shorts_content.load_history(), now_tr)
+    out = render(kind, item, args.out)
+    meta = build_meta(kind, item)
+    print(f"Shorts üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB, {_probe_duration(out):.1f} sn)")
+    print(f"Tür: {kind} • Başlık: {meta['title']}")
+    if args.meta_out:
+        with open(args.meta_out, "w", encoding="utf-8") as fh:
+            json.dump(meta, fh, ensure_ascii=False, indent=2)
     if args.send and send_reel_for_shorts is not None:
-        try:
-            send_reel_for_shorts(out, title, kind, description=desc)
-        except TypeError:
-            send_reel_for_shorts(out, title, kind)
+        send_reel_for_shorts(out, meta["title"], _TELEGRAM_KIND[kind], description=meta["description"])
 
 
 if __name__ == "__main__":

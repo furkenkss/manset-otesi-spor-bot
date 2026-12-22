@@ -198,8 +198,13 @@ def main(argv: list[str]) -> int:
     if not repo or not wf:
         print("GITHUB_REPOSITORY ve CRONJOB_WORKFLOW_FILE gerekli.")
         return 2
-    slots = parse_workflow(Path(".github/workflows") / wf)
-    print(f"{len(slots)} zamanlı slot bulundu ({wf}).")
+    # Virgüllü birden çok workflow olabilir (spor: spor_bot.yml + youtube_shorts_bot.yml). Hepsi TEK senkronda
+    # verilmeli: ayrı senkron, diğer workflow'un işlerini fazlalık sanıp siler.
+    plans = []
+    for name in [w.strip() for w in wf.split(",") if w.strip()]:
+        plans.append((name, parse_workflow(Path(".github/workflows") / name)))
+        print(f"{len(plans[-1][1])} zamanlı slot bulundu ({name}).")
+    slots = [s for _, lst in plans for s in lst]
     if action == "plan":
         for s in slots:
             print(f"  {s['slot']:>5}  {s['mode']:<9} UTC {','.join(map(str, s['hours']))}:{s['minute']:02d}")
@@ -209,7 +214,9 @@ def main(argv: list[str]) -> int:
     if not api_key or (action != "remove" and not gh_token):
         print("::error::CRONJOB_API_KEY ve CRONJOB_GH_TOKEN secret'ları tanımlı değil.")
         return 1
-    desired = build_jobs(slots, repo, wf, gh_token)
+    desired = {}
+    for name, lst in plans:
+        desired.update(build_jobs(lst, repo, name, gh_token))
     client = CronJobClient(api_key)
     report = sync(client, desired, repo, action)
     for k in ("created", "updated", "deleted"):

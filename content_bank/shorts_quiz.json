@@ -1,0 +1,636 @@
+[
+ {
+  "id": "gs-2000-uefa-rakip",
+  "question": "Galatasaray 2000 UEFA Kupası finalinde hangi takımı yendi?",
+  "options": [
+   "Leeds United",
+   "Arsenal",
+   "Valencia",
+   "Inter"
+  ],
+  "correct_index": 1,
+  "fact": "Galatasaray, Kopenhag'daki finalde Arsenal'i penaltılarla 4-1 yenerek kupayı kazandı.",
+  "clubs": [
+   "galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2000_UEFA_Cup_final"
+ },
+ {
+  "id": "gs-2000-popescu",
+  "question": "2000 UEFA Kupası finalinde Galatasaray'ın kupayı getiren penaltısını kim attı?",
+  "options": [
+   "Hagi",
+   "Hakan Şükür",
+   "Popescu",
+   "Ümit Davala"
+  ],
+  "correct_index": 2,
+  "fact": "Gheorghe Popescu son penaltıyı gole çevirdi ve Galatasaray kupayı kazandı.",
+  "clubs": [
+   "galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2000_UEFA_Cup_final"
+ },
+ {
+  "id": "gs-2000-super-kupa",
+  "question": "2000 UEFA Süper Kupa'da Galatasaray'ın iki golünü de kim attı?",
+  "options": [
+   "Jardel",
+   "Hakan Şükür",
+   "Hagi",
+   "Arif Erdem"
+  ],
+  "correct_index": 0,
+  "fact": "Mario Jardel'in altın golüyle Galatasaray, Real Madrid'i 2-1 yendi.",
+  "clubs": [
+   "galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2000_UEFA_Super_Cup"
+ },
+ {
+  "id": "gs-1989-yari-final",
+  "question": "Galatasaray 1988-89 Şampiyon Kulüpler Kupası yarı finalinde kime elendi?",
+  "options": [
+   "Real Madrid",
+   "Porto",
+   "Milan",
+   "Steaua Bükreş"
+  ],
+  "correct_index": 3,
+  "fact": "Galatasaray yarı finalde Steaua Bükreş'e toplamda 5-1 elendi.",
+  "clubs": [
+   "galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Galatasaray_S.K._in_international_football"
+ },
+ {
+  "id": "wc2002-ucunculuk-rakip",
+  "question": "2002 Dünya Kupası üçüncülük maçında Türkiye hangi ülkeyi yendi?",
+  "options": [
+   "Japonya",
+   "Güney Kore",
+   "İspanya",
+   "Senegal"
+  ],
+  "correct_index": 1,
+  "fact": "Türkiye, Güney Kore'yi 3-2 yenerek dünya üçüncüsü oldu.",
+  "clubs": [],
+  "source": "https://www.olympics.com/ioc/news/fastest-goal-in-fifa-world-cup-football-player-time"
+ },
+ {
+  "id": "hakan-sukur-hizli-gol",
+  "question": "Hakan Şükür'ün 2002 Dünya Kupası'ndaki tarihi golü kaçıncı saniyede geldi?",
+  "options": [
+   "11. saniye",
+   "19. saniye",
+   "8. saniye",
+   "27. saniye"
+  ],
+  "correct_index": 0,
+  "fact": "Hakan Şükür, Güney Kore maçında başlama vuruşundan 11 saniye sonra gol attı.",
+  "clubs": [],
+  "source": "https://www.olympics.com/ioc/news/fastest-goal-in-fifa-world-cup-football-player-time"
+ },
+ {
+  "id": "wc2002-senegal-altin-gol",
+  "question": "2002 Dünya Kupası çeyrek finalinde Senegal'e altın golü kim attı?",
+  "options": [
+   "Hakan Şükür",
+   "Ümit Davala",
+   "İlhan Mansız",
+   "Hasan Şaş"
+  ],
+  "correct_index": 2,
+  "fact": "İlhan Mansız'ın uzatmada attığı altın gol Türkiye'yi yarı finale taşıdı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup"
+ },
+ {
+  "id": "wc2002-yari-final",
+  "question": "2002 Dünya Kupası yarı finalinde Türkiye hangi ülkeye 1-0 yenildi?",
+  "options": [
+   "Almanya",
+   "Güney Kore",
+   "Brezilya",
+   "İtalya"
+  ],
+  "correct_index": 2,
+  "fact": "Türkiye, Saitama'daki yarı finalde Brezilya'ya 1-0 yenildi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup"
+ },
+ {
+  "id": "turkiye-ilk-dunya-kupasi",
+  "question": "A Milli Futbol Takımı ilk kez hangi yıl Dünya Kupası'nda oynadı?",
+  "options": [
+   "1954",
+   "1950",
+   "2002",
+   "1962"
+  ],
+  "correct_index": 0,
+  "fact": "Türkiye ilk Dünya Kupası maçlarını 1954'te İsviçre'de oynadı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup"
+ },
+ {
+  "id": "euro2008-hirvatistan",
+  "question": "EURO 2008'de Hırvatistan'a uzatmanın sonunda beraberlik golünü kim attı?",
+  "options": [
+   "Nihat Kahveci",
+   "Semih Şentürk",
+   "Arda Turan",
+   "Tuncay Şanlı"
+  ],
+  "correct_index": 1,
+  "fact": "Semih Şentürk son anda eşitliği sağladı, Türkiye penaltılarda turu geçti.",
+  "clubs": [],
+  "source": "https://www.uefa.com/uefaeuro/match/301700--croatia-vs-turkey/postmatch/report/"
+ },
+ {
+  "id": "euro2008-cekya",
+  "question": "EURO 2008'de Çekya'yı 3-2 yendiğimiz maçta iki gol atan futbolcu kimdi?",
+  "options": [
+   "Hamit Altıntop",
+   "Nihat Kahveci",
+   "Semih Şentürk",
+   "Arda Turan"
+  ],
+  "correct_index": 1,
+  "fact": "Nihat Kahveci son dakikalarda iki gol atarak 2-0'dan gelen galibiyeti tamamladı.",
+  "clubs": [],
+  "source": "https://www.uefa.com/uefaeuro/history/news/025b-0f0b1823034c-c2412c4fb4a6-1000--turkey-3-2-czech-rep-the-full-story"
+ },
+ {
+  "id": "euro2008-yari-final",
+  "question": "EURO 2008 yarı finalinde Türkiye hangi takıma 3-2 yenildi?",
+  "options": [
+   "Almanya",
+   "Portekiz",
+   "İspanya",
+   "Rusya"
+  ],
+  "correct_index": 0,
+  "fact": "Basel'deki yarı finalde Almanya, Türkiye'yi 3-2 yendi.",
+  "clubs": [],
+  "source": "https://www.uefa.com/uefaeuro/history/news/025d-0f57a6530896-885d2eb146c5-1000--euro-classics-germany-3-2-turkey"
+ },
+ {
+  "id": "konfederasyon-2003",
+  "question": "Türkiye 2003 FIFA Konfederasyonlar Kupası'nı kaçıncı sırada bitirdi?",
+  "options": [
+   "İkinci",
+   "Şampiyon",
+   "Üçüncü",
+   "Dördüncü"
+  ],
+  "correct_index": 2,
+  "fact": "Fransa'daki turnuvada Türkiye üçüncü, Kolombiya dördüncü oldu.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2003_FIFA_Confederations_Cup"
+ },
+ {
+  "id": "ilk-milli-lig-sampiyonu",
+  "question": "1959'da düzenlenen ilk Milli Lig'in şampiyonu hangi takımdı?",
+  "options": [
+   "Ankaragücü",
+   "Galatasaray",
+   "Beşiktaş",
+   "Fenerbahçe"
+  ],
+  "correct_index": 3,
+  "fact": "1959 Milli Lig'in ilk şampiyonu Fenerbahçe oldu.",
+  "clubs": [],
+  "source": "https://www.rsssf.org/tablest/turkchamp.html"
+ },
+ {
+  "id": "trabzonspor-ilk-sampiyonluk",
+  "question": "Trabzonspor ilk lig şampiyonluğunu hangi sezonda kazandı?",
+  "options": [
+   "1983-84",
+   "1978-79",
+   "1970-71",
+   "1975-76"
+  ],
+  "correct_index": 3,
+  "fact": "Trabzonspor tarihindeki ilk lig şampiyonluğunu 1975-76 sezonunda yaşadı.",
+  "clubs": [
+   "trabzonspor"
+  ],
+  "source": "https://www.rsssf.org/tablest/turkchamp.html"
+ },
+ {
+  "id": "besiktas-namaglup",
+  "question": "1991-92 sezonunda ligi hiç yenilmeden şampiyon bitiren takım hangisiydi?",
+  "options": [
+   "Fenerbahçe",
+   "Beşiktaş",
+   "Trabzonspor",
+   "Galatasaray"
+  ],
+  "correct_index": 1,
+  "fact": "Beşiktaş 30 maçta 23 galibiyet ve 7 beraberlikle namağlup şampiyon oldu.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/1991%E2%80%9392_1.Lig"
+ },
+ {
+  "id": "bursaspor-sampiyon",
+  "question": "2009-10 sezonunda Süper Lig'de tarihinin ilk şampiyonluğunu kim yaşadı?",
+  "options": [
+   "Bursaspor",
+   "Sivasspor",
+   "Eskişehirspor",
+   "Kayserispor"
+  ],
+  "correct_index": 0,
+  "fact": "Bursaspor 2009-10 sezonunda ilk Süper Lig şampiyonluğunu kazandı.",
+  "clubs": [],
+  "source": "https://www.rsssf.org/tablest/turkchamp.html"
+ },
+ {
+  "id": "basaksehir-sampiyon",
+  "question": "2019-20 sezonunda ilk kez Süper Lig şampiyonu olan takım hangisiydi?",
+  "options": [
+   "Trabzonspor",
+   "Başakşehir",
+   "Sivasspor",
+   "Alanyaspor"
+  ],
+  "correct_index": 1,
+  "fact": "Başakşehir 2019-20 sezonunda tarihinin ilk lig şampiyonluğuna ulaştı.",
+  "clubs": [],
+  "source": "https://www.rsssf.org/tablest/turkchamp.html"
+ },
+ {
+  "id": "goztepe-yari-final",
+  "question": "Avrupa kupasında yarı finale çıkan ilk Türk takımı hangisidir?",
+  "options": [
+   "Altay",
+   "Fenerbahçe",
+   "Galatasaray",
+   "Göztepe"
+  ],
+  "correct_index": 3,
+  "fact": "Göztepe, 1968-69 Fuar Şehirleri Kupası'nda yarı finale yükseldi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/G%C3%B6ztepe_S.K."
+ },
+ {
+  "id": "fb-2013-benfica",
+  "question": "2012-13 UEFA Avrupa Ligi yarı finalinde Fenerbahçe'yi hangi takım eledi?",
+  "options": [
+   "Chelsea",
+   "Basel",
+   "Lazio",
+   "Benfica"
+  ],
+  "correct_index": 3,
+  "fact": "Benfica rövanşı 3-1 kazandı ve Fenerbahçe'yi eleyerek finale çıktı.",
+  "clubs": [
+   "fenerbahce"
+  ],
+  "source": "https://www.skysports.com/football/news/11959/8686195/europa-league-benfica-overcome-fenerbahce-to-book-final-date-with-chelsea"
+ },
+ {
+  "id": "fb-2008-chelsea",
+  "question": "Fenerbahçe 2008 Şampiyonlar Ligi çeyrek final ilk maçında kimi 2-1 yendi?",
+  "options": [
+   "Chelsea",
+   "Barcelona",
+   "Liverpool",
+   "Arsenal"
+  ],
+  "correct_index": 0,
+  "fact": "Fenerbahçe, İstanbul'daki ilk çeyrek final maçında Chelsea'yi 2-1 yendi.",
+  "clubs": [
+   "fenerbahce"
+  ],
+  "source": "https://japantimes.co.jp/sports/2008/04/04/soccer/fenerbahce-surprises-chelsea"
+ },
+ {
+  "id": "istanbul-2005",
+  "question": "2005'te İstanbul'daki Şampiyonlar Ligi finalini hangi takım kazandı?",
+  "options": [
+   "Liverpool",
+   "Milan",
+   "Juventus",
+   "Barcelona"
+  ],
+  "correct_index": 0,
+  "fact": "Liverpool 3-0 geriden gelip 3-3 yaptı ve Milan'ı penaltılarla yendi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2005_UEFA_Champions_League_final"
+ },
+ {
+  "id": "euro2004",
+  "question": "EURO 2004'te sürpriz şekilde şampiyon olan ülke hangisiydi?",
+  "options": [
+   "Portekiz",
+   "Çekya",
+   "Yunanistan",
+   "Danimarka"
+  ],
+  "correct_index": 2,
+  "fact": "Yunanistan finalde ev sahibi Portekiz'i Charisteas'ın golüyle 1-0 yendi.",
+  "clubs": [],
+  "source": "https://www.uefa.com/uefaeuro/history/news/0254-0d7b673abd33-d04e3bb2cd62-1000--greece-are-crowned-kings-of-europe-after-euro-2004-final-win/"
+ },
+ {
+  "id": "dunya-kupasi-1930",
+  "question": "1930'da düzenlenen ilk FIFA Dünya Kupası'nı hangi ülke kazandı?",
+  "options": [
+   "Brezilya",
+   "İtalya",
+   "Uruguay",
+   "Arjantin"
+  ],
+  "correct_index": 2,
+  "fact": "Ev sahibi Uruguay, finalde Arjantin'i 4-2 yendi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+ },
+ {
+  "id": "maracana-1950",
+  "question": "1950 Dünya Kupası'nda Maracana'da Brezilya'yı yıkan ülke hangisiydi?",
+  "options": [
+   "İtalya",
+   "Uruguay",
+   "İsveç",
+   "Arjantin"
+  ],
+  "correct_index": 1,
+  "fact": "Uruguay, şampiyonluğu belirleyen maçta Brezilya'yı 2-1 yendi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Maracanazo"
+ },
+ {
+  "id": "hurst-1966",
+  "question": "1966 Dünya Kupası finalinde üç gol atan İngiliz futbolcu kimdir?",
+  "options": [
+   "Martin Peters",
+   "Roger Hunt",
+   "Geoff Hurst",
+   "Bobby Charlton"
+  ],
+  "correct_index": 2,
+  "fact": "Geoff Hurst'ün üç golüyle İngiltere, Batı Almanya'yı uzatmada 4-2 yendi.",
+  "clubs": [],
+  "source": "https://www.thefa.com/news/2014/Jul/29/england-west-germany-world-cup-final-1966-4-2"
+ },
+ {
+  "id": "gotze-2014",
+  "question": "2014 Dünya Kupası finalinde Almanya'ya kupayı getiren golü kim attı?",
+  "options": [
+   "Miroslav Klose",
+   "Toni Kroos",
+   "Mario Götze",
+   "Thomas Müller"
+  ],
+  "correct_index": 2,
+  "fact": "Götze 113. dakikada attığı golle Almanya'yı Arjantin karşısında 1-0 öne geçirdi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final"
+ },
+ {
+  "id": "penalti-noktasi",
+  "question": "Futbolda penaltı noktası kale çizgisine kaç metre uzaklıktadır?",
+  "options": [
+   "10 metre",
+   "11 metre",
+   "9,15 metre",
+   "12 metre"
+  ],
+  "correct_index": 1,
+  "fact": "Oyun kurallarına göre penaltı noktası kale direklerinin ortasından 11 metre uzaktadır.",
+  "clubs": [],
+  "source": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-1---the-field-of-play"
+ },
+ {
+  "id": "en-az-oyuncu",
+  "question": "Bir futbol maçının başlaması için takımda en az kaç oyuncu olmalıdır?",
+  "options": [
+   "7",
+   "9",
+   "8",
+   "6"
+  ],
+  "correct_index": 0,
+  "fact": "Takımlardan birinde yediden az oyuncu varsa maç başlayamaz ve devam edemez.",
+  "clubs": [],
+  "source": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-3---the-players"
+ },
+ {
+  "id": "tac-ofsayt",
+  "question": "Hangi durumda topu doğrudan alan futbolcu için ofsayt ihlali olmaz?",
+  "options": [
+   "Ara pası",
+   "Taç atışı",
+   "Serbest vuruş",
+   "Kanat ortası"
+  ],
+  "correct_index": 1,
+  "fact": "Taç atışı, kale vuruşu ve köşe vuruşundan doğrudan alınan topta ofsayt olmaz.",
+  "clubs": [],
+  "source": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-11---offside"
+ },
+ {
+  "id": "fb-2017-rakip",
+  "question": "Fenerbahçe 2017 EuroLeague finalinde hangi takımı yendi?",
+  "options": [
+   "Real Madrid",
+   "Barcelona",
+   "CSKA Moskova",
+   "Olympiacos"
+  ],
+  "correct_index": 3,
+  "fact": "Fenerbahçe, İstanbul'daki finalde Olympiacos'u 80-64 yenip şampiyon oldu.",
+  "clubs": [
+   "fenerbahce basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2017_EuroLeague_Final_Four"
+ },
+ {
+  "id": "fb-2017-mvp",
+  "question": "2017 EuroLeague Final Four'unun MVP'si seçilen Fenerbahçeli kimdi?",
+  "options": [
+   "Nikola Kalinic",
+   "Jan Vesely",
+   "Ekpe Udoh",
+   "Bogdanovic"
+  ],
+  "correct_index": 2,
+  "fact": "Fenerbahçe'nin şampiyon olduğu Final Four'da MVP ödülünü Ekpe Udoh aldı.",
+  "clubs": [
+   "fenerbahce basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2017_EuroLeague_Final_Four"
+ },
+ {
+  "id": "efes-2021-final",
+  "question": "Anadolu Efes ilk EuroLeague şampiyonluğunda finalde kimi yendi?",
+  "options": [
+   "CSKA Moskova",
+   "Milano",
+   "Barcelona",
+   "Real Madrid"
+  ],
+  "correct_index": 2,
+  "fact": "Anadolu Efes, 2021'de Köln'deki finalde Barcelona'yı 86-81 yendi.",
+  "clubs": [],
+  "source": "https://www.fcbarcelona.com/en/news/2163118/barca-81-86-anadolu-efes-a-brave-effort"
+ },
+ {
+  "id": "efes-2022-final",
+  "question": "2022 EuroLeague finalinde Anadolu Efes hangi takımı 58-57 yendi?",
+  "options": [
+   "Barcelona",
+   "Olympiacos",
+   "Monaco",
+   "Real Madrid"
+  ],
+  "correct_index": 3,
+  "fact": "Efes, Belgrad'daki finalde Real Madrid'i yenerek üst üste ikinci kez şampiyon oldu.",
+  "clubs": [],
+  "source": "https://www.euroleaguebasketball.net/euroleague/news/micic-repeats-as-final-four-mvp"
+ },
+ {
+  "id": "efes-korac-1996",
+  "question": "Anadolu Efes 1996'da hangi Avrupa kupasını kazandı?",
+  "options": [
+   "EuroLeague",
+   "EuroCup",
+   "Saporta Kupası",
+   "Koraç Kupası"
+  ],
+  "correct_index": 3,
+  "fact": "Koraç Kupası, Türk basketbolunda kulüpler düzeyindeki ilk Avrupa kupasıdır.",
+  "clubs": [],
+  "source": "https://www.trthaber.com/haber/spor/anadolu-efesten-24-yil-once-tarihi-zafer-466899.html"
+ },
+ {
+  "id": "dunya-sampiyonasi-2010",
+  "question": "2010 Dünya Basketbol Şampiyonası finalinde Türkiye kime yenildi?",
+  "options": [
+   "ABD",
+   "Sırbistan",
+   "İspanya",
+   "Litvanya"
+  ],
+  "correct_index": 0,
+  "fact": "12 Dev Adam, İstanbul'daki finalde ABD'ye yenilip dünya ikincisi oldu.",
+  "clubs": [],
+  "source": "https://www.fiba.basketball/en/news/tur-usa-usa-cruise-past-turkey-to-end-16-year-wait-for-world-championship-crown"
+ },
+ {
+  "id": "eurobasket-2001",
+  "question": "EuroBasket 2001 finalinde Türkiye hangi ülkeye yenildi?",
+  "options": [
+   "İspanya",
+   "Yugoslavya",
+   "Fransa",
+   "Almanya"
+  ],
+  "correct_index": 1,
+  "fact": "İstanbul'daki finali Yugoslavya 78-69 kazandı, Türkiye gümüş madalya aldı.",
+  "clubs": [],
+  "source": "https://www.fiba.basketball/en/history/208-fiba-eurobasket/1835/games/3841-TUR-YUG"
+ },
+ {
+  "id": "okur-nba",
+  "question": "NBA şampiyonluğu yaşayan ilk Türk basketbolcu kimdir?",
+  "options": [
+   "Mehmet Okur",
+   "Enes Kanter",
+   "Hidayet Türkoğlu",
+   "Ersan İlyasova"
+  ],
+  "correct_index": 0,
+  "fact": "Mehmet Okur, 2004'te Detroit Pistons ile NBA şampiyonu oldu.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Mehmet_Okur"
+ },
+ {
+  "id": "pota-yuksekligi",
+  "question": "Basketbolda çemberin yerden yüksekliği kaç metredir?",
+  "options": [
+   "2,90 metre",
+   "3,15 metre",
+   "3,00 metre",
+   "3,05 metre"
+  ],
+  "correct_index": 3,
+  "fact": "FIBA kurallarına göre çemberin üst kenarı yerden 3,05 metre yüksektedir.",
+  "clubs": [],
+  "source": "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-equipment-v1-0.pdf"
+ },
+ {
+  "id": "wilt-100",
+  "question": "1962'de bir NBA maçında tek başına 100 sayı atan oyuncu kimdir?",
+  "options": [
+   "Michael Jordan",
+   "Kobe Bryant",
+   "Bill Russell",
+   "Wilt Chamberlain"
+  ],
+  "correct_index": 3,
+  "fact": "Wilt Chamberlain, 2 Mart 1962'de New York Knicks'e karşı 100 sayı attı.",
+  "clubs": [],
+  "source": "https://www.nba.com/history/top-moments/1962-wilt-chamberlain-100-points"
+ },
+ {
+  "id": "vnl-2023",
+  "question": "2023 Milletler Ligi finalinde Filenin Sultanları hangi ülkeyi yendi?",
+  "options": [
+   "Polonya",
+   "İtalya",
+   "Çin",
+   "ABD"
+  ],
+  "correct_index": 2,
+  "fact": "A Milli Kadın Voleybol Takımı finalde Çin'i 3-1 yenip ilk VNL altınını aldı.",
+  "clubs": [],
+  "source": "https://www.fivb.com/turkiye-shine-the-brightest-and-secure-their-first-ever-vnl-gold/"
+ },
+ {
+  "id": "avrupa-2023-voleybol",
+  "question": "2023 Avrupa Voleybol Şampiyonası finalinde Filenin Sultanları kimi yendi?",
+  "options": [
+   "Sırbistan",
+   "Hollanda",
+   "İtalya",
+   "Polonya"
+  ],
+  "correct_index": 0,
+  "fact": "Filenin Sultanları finalde Sırbistan'ı 3-2 yenerek Avrupa şampiyonu oldu.",
+  "clubs": [],
+  "source": "https://medyascope.tv/2023/09/04/2023-cev-kadinlar-avrupa-voleybol-sampiyonasinda-sampiyon-turkiye-filenin-sultanlari-sirbistani-3-2-yendi/"
+ },
+ {
+  "id": "voleybol-besinci-set",
+  "question": "Voleybolda beşinci (karar) set kaç sayı üzerinden oynanır?",
+  "options": [
+   "11",
+   "25",
+   "21",
+   "15"
+  ],
+  "correct_index": 3,
+  "fact": "İlk dört set 25, karar seti ise 15 sayıya oynanır ve iki sayı fark gerekir.",
+  "clubs": [],
+  "source": "https://www.fivb.com/volleyball/the-game/basic-rules/"
+ },
+ {
+  "id": "mete-gazoz",
+  "question": "Mete Gazoz Tokyo 2020'de hangi branşta olimpiyat şampiyonu oldu?",
+  "options": [
+   "Güreş",
+   "Okçuluk",
+   "Atıcılık",
+   "Halter"
+  ],
+  "correct_index": 1,
+  "fact": "Mete Gazoz, Türkiye'ye okçulukta ilk olimpiyat madalyasını altınla getirdi.",
+  "clubs": [],
+  "source": "https://www.turkiyegazetesi.com.tr/spor/altin-madalya-mete-gazozun-798257"
+ }
+]

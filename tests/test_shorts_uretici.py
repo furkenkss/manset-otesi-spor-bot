@@ -1,0 +1,127 @@
+"""Shorts üretici, yükleyici ve zamanlama testleri (ağ yok). Çalıştır: python3 tests/test_shorts_uretici.py"""
+import json, os, re, sys, tempfile, types
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+# Google kütüphaneleri yerelde kurulu olmayabilir
+for name, attrs in {"google": [], "google.oauth2": [], "google.oauth2.credentials": ["Credentials"], "googleapiclient": [],
+                    "googleapiclient.discovery": ["build"], "googleapiclient.errors": ["HttpError"],
+                    "googleapiclient.http": ["MediaFileUpload"]}.items():
+    mod = types.ModuleType(name)
+    for a in attrs:
+        setattr(mod, a, type(a, (Exception,), {}))
+    sys.modules[name] = mod
+import cronjob_sync  # noqa: E402
+import shorts_content as sc  # noqa: E402
+import shorts_generator as g  # noqa: E402
+import yt_uploader as yt  # noqa: E402
+
+NOW = datetime(2026, 12, 22, 13, 7, tzinfo=sc.TR_TZ)
+SCRIPT = {"badge": "GÜNDEM", "hook": "Kısa başlık", "bullets": ["Bir.", "İki."], "cta": "Ne dersin?", "clubs": [],
+          "title": "Haber başlığı", "description": "Açıklama.", "hashtags": ["#Spor"], "key": "news:b"}
+
+
+def test_chain():
+    sc.next_big_match = lambda *a, **k: None
+    sc.history_story = lambda *a, **k: None
+    sc.live_comparison = lambda *a, **k: None
+    # Doğrulamadan geçmeyen ilk haber atlanır, ikincisi kullanılır
+    sc.pick_news = lambda p, h, n: next(({"key": k} for k in ("news:a", "news:b") if k not in h), None)
+    sc.build_news_script = lambda n: SCRIPT if n["key"] == "news:b" else None
+    assert g.pick_content("news", [], NOW) == ("news", SCRIPT)
+    # Haber yoksa başlık da içerik de quiz olur ("Güncel Spor Gündemi" başlığıyla quiz çıkmıyor)
+    sc.build_news_script = lambda n: None
+    kind, item = g.pick_content("news", [], NOW)
+    meta = g.build_meta(kind, item)
+    assert kind == "quiz" and meta["title"] == item["question"] and meta["key"].startswith("quiz:")
+    assert "\\n" not in meta["description"] and "\n" in meta["description"]
+    for mode in g.CHAIN:
+        assert g.pick_content(mode, [], NOW)[0] == "quiz"
+
+
+def test_quiz_rotation():
+    hist, n = [], len(sc.load_quiz_bank())
+    for _ in range(n):
+        hist.append(sc.pick_quiz(hist)["key"])
+    assert n >= 40 and len(set(hist)) == n
+    assert sc.pick_quiz(hist)["key"] == hist[0]
+
+
+def test_layout():
+    """En uzun metinlerde bile yazılar güvenli alanda ve çağrı kutusuna binmiyor."""
+    seen = []
+    orig = g._draw_cta
+
+    def spy(img, text, y, theme, alpha_f=1.0):
+        font = g._load_font(44)
+        seen.append(y + len(g._wrap_px(text, font, g.WIDTH - 230)) * 60 + 48)
+        return orig(img, text, y, theme, alpha_f)
+    g._draw_cta = spy
+    g._fetch_club_logo = lambda name, size=180: g._make_monogram_badge("x", size)
+    long_b = ["Sarı-kırmızılılar lige lider girdi ve kış transferi için çalışmalarını hızlandırdı."[:80]] * 3
+    g._render_hook_slide("TRANSFER", "Galatasaray devre arasında golcü transferine hazırlanıyor bu", clubs=["galatasaray"],
+                         visible_bullets=long_b, all_bullets=long_b, footer_hint="Sence Galatasaray kimi transfer etmeli acaba?")
+    for q in sc.load_quiz_bank():
+        g._render_quiz_frame(q["question"], q["options"], q["correct_index"], None, True, q["fact"], clubs=q["clubs"])
+    assert len(seen) > 40 and max(seen) <= g.SAFE_BOTTOM, max(seen)
+    g._draw_cta = orig
+
+
+def test_tts_tek_ses():
+    calls = []
+    g._synthesize_gemini_tts = lambda t, p: (calls.append(t) or len(calls) < 2)
+
+    async def edge(t, p, v):
+        return True
+    g._edge_tts_async = edge
+    out = g._voice_all(["a", "b", "c"], "/tmp")
+    assert all(p.endswith(".mp3") for p in out)  # ikinci cümlede Gemini düştü: hepsi edge
+
+    async def yok(t, p, v):
+        raise RuntimeError("ağ yok")
+    g._edge_tts_async = yok
+    calls.clear()
+    os.environ.pop("SHORTS_ALLOW_SILENT", None)
+    try:
+        g._voice_all(["a", "b"], "/tmp")
+        raise AssertionError("sessiz video engellenmedi")
+    except RuntimeError:
+        pass
+
+
+def test_uploader():
+    tmp = Path(tempfile.mkdtemp())
+    sc.HISTORY_PATH = tmp / "h.json"
+    (tmp / "m.json").write_text(json.dumps({"title": "T", "description": "D", "tags": ["x"], "key": "quiz:1"}))
+    got = {}
+
+    def fake(video, title, desc, tags=None, privacy=None):
+        got.update(title=title, desc=desc, tags=tags)
+        return got.get("url")
+    yt.upload_short = fake
+    sys.argv = ["yt", "--video", "v.mp4", "--meta", str(tmp / "m.json"), "--slot-key", "slot:2026-12-22:1007"]
+    assert yt.main() == 1 and not sc.HISTORY_PATH.exists()  # yükleme başarısız: kullanıldı sayılmaz
+    got["url"] = "https://youtube.com/shorts/x"
+    assert yt.main() == 0 and got["title"] == "T" and got["tags"] == ["x"]
+    assert sc.load_history() == ["quiz:1", "slot:2026-12-22:1007"]
+    assert '"slot:2026-12-22:1007"' in sc.HISTORY_PATH.read_text()  # iş akışı grep ile arıyor
+
+
+def test_cron():
+    wf = ROOT / ".github/workflows/youtube_shorts_bot.yml"
+    slots = cronjob_sync.parse_workflow(wf)
+    assert [(s["slot"], s["mode"]) for s in slots] == [("1007", "news"), ("1437", "gunun_ozel"), ("1807", "quiz")]
+    opts = re.findall(r"^          - (\w+)", wf.read_text(encoding="utf-8"), re.M)
+    assert all(s["mode"] in opts and s["mode"] in g.CHAIN for s in slots)
+    spor = cronjob_sync.build_jobs(cronjob_sync.parse_workflow(ROOT / ".github/workflows/spor_bot.yml"), "o/r", "spor_bot.yml", "t")
+    yts = cronjob_sync.build_jobs(slots, "o/r", "youtube_shorts_bot.yml", "t")
+    assert not set(spor) & set(yts)
+
+
+if __name__ == "__main__":
+    for fn in (test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
+        fn()
+        print("✓", fn.__name__)

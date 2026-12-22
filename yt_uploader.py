@@ -14,6 +14,7 @@ Optional env vars:
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -91,7 +92,7 @@ def upload_short(
         raw_desc = (raw_desc + "\n\n#Shorts #Spor").strip()
     final_desc = raw_desc[:DESC_MAX]
 
-    final_tags = list(dict.fromkeys((tags or []) + ["Shorts", "Spor", "Futbol", "Basketbol", "Süper Lig"]))[:15]
+    final_tags = list(dict.fromkeys((tags or []) + ["Shorts", "Spor"]))[:15]
 
     creds = Credentials(
         token=None,
@@ -152,15 +153,35 @@ def upload_short(
         return None
 
 
-if __name__ == "__main__":
+def main() -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(description="Upload an MP4 file to YouTube Shorts")
+    parser = argparse.ArgumentParser(description="MP4 dosyasını YouTube Shorts'a yükler")
     parser.add_argument("--video", required=True)
-    parser.add_argument("--title", required=True)
+    parser.add_argument("--meta", default="", help="shorts_generator.py --meta-out dosyası (başlık, açıklama, anahtar)")
+    parser.add_argument("--title", default="")
     parser.add_argument("--description", default="")
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default=None)
+    parser.add_argument("--slot-key", default="", help="Zamanlı turun kilit anahtarı; yükleme başarılıysa kaydedilir")
     args = parser.parse_args()
 
-    res = upload_short(args.video, args.title, args.description, privacy=args.privacy)
-    sys.exit(0 if res else 1)
+    meta = {}
+    if args.meta:
+        with open(args.meta, encoding="utf-8") as fh:
+            meta = json.load(fh)
+    title = args.title or meta.get("title", "")
+    if not title:
+        print("HATA: başlık yok (--title ya da --meta gerekli).")
+        return 1
+    url = upload_short(args.video, title, args.description or meta.get("description", ""), tags=meta.get("tags"),
+                       privacy=args.privacy)
+    if not url:
+        return 1
+    # İçerik yalnız gerçekten yayınlandıysa 'kullanıldı' sayılır
+    import shorts_content
+    shorts_content.mark_used(meta.get("key", ""), args.slot_key)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

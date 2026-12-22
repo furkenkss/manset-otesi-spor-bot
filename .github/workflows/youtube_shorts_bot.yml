@@ -4,85 +4,153 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Video türü"
+        description: 'Video türü (içerik yoksa sıradaki türe düşer)'
         required: true
         type: choice
-        default: "news"
+        default: 'news'
         options:
           - news
+          - gunun_ozel  # günün büyük maçı > tarihte bugün > puan karşılaştırması
           - comparison
           - quiz
           - derby
           - record
+      slot:
+        description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
+        required: false
+        default: ''
+        type: string
       privacy:
-        description: "Görünürlük"
+        description: 'Görünürlük'
         required: false
         type: choice
-        default: "public"
+        default: 'public'
         options:
           - public
           - unlisted
           - private
+      dry_run:
+        description: 'Deneme: videoyu üret, YouTube''a YÜKLEME (çalıştırma sayfasındaki Artifacts bölümüne konur)'
+        required: false
+        default: false
+        type: boolean
   schedule:
-    # Günde 3 kez (TSİ: 13:00 news, 17:30 comparison, 21:00 quiz)
-    - cron: "0 10 * * *"
-    - cron: "30 14 * * *"
-    - cron: "0 18 * * *"
+    # Günde 3 video. cron-job.org aynı slotu tam zamanında tetikler; GitHub'ın saatlerce geciken kopyası slot
+    # kilidiyle atlanır. Biçim (tek tırnak, case bloğu) cronjob_sync.py tarafından okunur; saat değişince senkronla.
+    - cron: '7 10 * * *'   # 13:07 TSİ Haber
+    - cron: '37 14 * * *'  # 17:37 TSİ Günün özeli (maç / tarihte bugün / karşılaştırma)
+    - cron: '7 18 * * *'   # 21:07 TSİ Quiz
+
+concurrency:
+  group: ${{ inputs.dry_run && format('shorts-dry-{0}', github.run_id) || 'youtube-shorts' }}
+  cancel-in-progress: false
 
 jobs:
   publish_short:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Bekleyen tur, öncekinin commit ettiği geçmişi (slot kilidi) görsün diye dalın güncel ucu
+          ref: ${{ inputs.dry_run && github.ref_name || github.event.repository.default_branch }}
+
+      - name: Tür ve slot
+        id: meta
+        env:
+          IN_MODE: ${{ inputs.mode }}
+          IN_SLOT: ${{ inputs.slot }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          case "$IN_SLOT" in ''|[0-9][0-9][0-9][0-9]) ;; *) echo "::error::Geçersiz slot: $IN_SLOT"; exit 1 ;; esac
+          SLOT="$IN_SLOT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=$IN_MODE" >> "$GITHUB_OUTPUT"
+          else
+            # Tür çalışma saatinden değil cron'dan gelir: GitHub turu saatlerce geciktirebiliyor
+            case "$CRON" in
+              '7 10 * * *')
+                echo "mode=news" >> "$GITHUB_OUTPUT" ;;
+              '37 14 * * *')
+                echo "mode=gunun_ozel" >> "$GITHUB_OUTPUT" ;;
+              '7 18 * * *')
+                echo "mode=quiz" >> "$GITHUB_OUTPUT" ;;
+              *) echo "::error::Bilinmeyen cron: $CRON"; exit 1 ;;
+            esac
+            SLOT=$(echo "$CRON" | awk '{printf "%02d%02d", $2, $1}')
+          fi
+          SKIP=0
+          if [ -n "$SLOT" ]; then
+            # Slotun kendi gününü bul (gece yarısını aşan gecikme dünkü slottur), daha önce yayınlandıysa atla
+            NOW=$(date -u +%H%M); DAY=$(date -u +%F)
+            if [ "$((10#$NOW))" -lt "$((10#$SLOT))" ]; then DAY=$(date -u -d yesterday +%F); fi
+            KEY="slot:$DAY:$SLOT"
+            echo "slot_key=$KEY" >> "$GITHUB_OUTPUT"
+            if grep -qF "\"$KEY\"" .shorts_history.json 2>/dev/null; then
+              echo "Bu slot zaten yayınlandı ($KEY), tur atlanıyor."; SKIP=1
+            fi
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
+        if: steps.meta.outputs.skip == '0'
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Gerekli paketleri kur
+        if: steps.meta.outputs.skip == '0'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q pillow requests edge-tts google-api-python-client google-auth-oauthlib
+          pip install -q pillow requests numpy edge-tts google-api-python-client google-auth-oauthlib
 
-      - name: Videoyu üret ve YouTube Shorts'a yükle
+      - name: Videoyu üret
+        if: steps.meta.outputs.skip == '0'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          MODE: ${{ steps.meta.outputs.mode }}
+        run: python3 shorts_generator.py --mode "$MODE" --out shorts.mp4 --meta-out shorts_meta.json
+
+      - name: Deneme çıktısını sakla
+        if: steps.meta.outputs.skip == '0' && inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-deneme
+          path: |
+            shorts.mp4
+            shorts_meta.json
+          retention-days: 3
+
+      - name: YouTube'a yükle
+        if: steps.meta.outputs.skip == '0' && !inputs.dry_run
+        env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ inputs.privacy || 'public' }}
-          SHORTS_TELEGRAM: "0"
-        run: |
-          MODE="${{ inputs.mode }}"
-          if [ -z "$MODE" ]; then
-            HOUR=$(date -u +%H)
-            if [ "$HOUR" -lt 12 ]; then MODE="news"
-            elif [ "$HOUR" -lt 16 ]; then MODE="comparison"
-            else MODE="quiz"
-            fi
-          fi
-
-          OUT="shorts_${MODE}.mp4"
-          python3 shorts_generator.py --mode "$MODE" --out "$OUT"
-
-          if [ -f "$OUT" ]; then
-            TITLE=$(python3 -c "import os,datetime; m='$MODE'; print({'news':'Güncel Spor Gündemi','comparison':'Dev Spor Karşılaştırması','quiz':'Hızlı Spor Quiz','derby':'Derbi Özel','record':'Tarihi Spor Rekoru'}.get(m,'Spor Shorts') + ' | ' + datetime.date.today().strftime('%d.%m.%Y') + ' #Shorts')")
-            DESC="Günlük spor Shorts videosu. (Not: Seslendirme yapay zekâ ile üretilmiştir.)\n\n#Spor #Futbol #Basketbol #Shorts"
-            python3 yt_uploader.py --video "$OUT" --title "$TITLE" --description "$DESC" --privacy "$YT_PRIVACY"
-          fi
+          SLOT_KEY: ${{ steps.meta.outputs.slot_key }}
+        run: python3 yt_uploader.py --video shorts.mp4 --meta shorts_meta.json --privacy "$YT_PRIVACY" --slot-key "$SLOT_KEY"
 
       - name: Tekrar önleyici geçmişi kaydet
+        if: always() && steps.meta.outputs.skip == '0' && !inputs.dry_run
         run: |
-          if [ -f .shorts_history.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add .shorts_history.json
-            git diff --cached --quiet || git commit -m "chore: update shorts history"
-            git push || true
-          fi
+          [ -f .shorts_history.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .shorts_history.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore: update shorts history"
+          # main'e aynı anda spor botu da yazar; bu dosyaya yalnız bu iş akışı dokunduğu için rebase çakışmaz
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Shorts geçmişi kaydedilemedi, aynı içerik tekrar yayınlanabilir."
+          exit 1
