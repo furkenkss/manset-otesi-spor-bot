@@ -38,6 +38,8 @@ BLOCKED_HANDLES = {"furkenkss"}
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 TITLE_MAX = 100
 DESC_MAX = 5000
+# Son başarısız yüklemenin nedeni (anahtarlar silinmiş): youtube_mac_sonu kota/izin hatasında duraklamak için okur
+last_error = ""
 
 
 def _ensure_shorts_tag(text: str, max_len: int) -> str:
@@ -120,12 +122,15 @@ def upload_short(
     privacy: Optional[str] = None,
 ) -> Optional[str]:
     """Uploads an MP4 to YouTube Shorts and returns the Shorts URL on success."""
+    global last_error
+    last_error = ""
     client_id = os.environ.get("YT_CLIENT_ID", "").strip()
     client_secret = os.environ.get("YT_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("YT_REFRESH_TOKEN", "").strip()
 
     if not (client_id and client_secret and refresh_token):
-        print("HATA: YT_CLIENT_ID, YT_CLIENT_SECRET veya YT_REFRESH_TOKEN secret'ı eksik.")
+        last_error = "YT_CLIENT_ID, YT_CLIENT_SECRET veya YT_REFRESH_TOKEN secret'ı eksik."
+        print(f"HATA: {last_error}")
         return None
 
     if not video_path or not os.path.exists(video_path) or os.path.getsize(video_path) == 0:
@@ -159,6 +164,7 @@ def upload_short(
         youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
         problem = check_channel(youtube)
         if problem:
+            last_error = problem
             print(f"HATA: {problem} Yükleme yapılmadı.")
             _notify_telegram(f"⚠️ YouTube Shorts yüklenmedi: {problem}")
             return None
@@ -198,6 +204,7 @@ def upload_short(
         for s in (client_id, client_secret, refresh_token):
             if s:
                 msg = msg.replace(s, "***")
+        last_error = msg[:500]
         print(f"YouTube API hatası: {msg[:240]}")
         _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
         return None
@@ -206,6 +213,7 @@ def upload_short(
         for s in (client_id, client_secret, refresh_token):
             if s:
                 msg = msg.replace(s, "***")
+        last_error = msg[:500]
         print(f"YouTube yükleme hatası: {msg[:240]}")
         if "invalid_client" in msg or "unauthorized_client" in msg or "invalid_grant" in msg:
             print(f"Anahtar biçimi: {key_format_report(client_id, client_secret, refresh_token)}")
