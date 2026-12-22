@@ -5683,6 +5683,14 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
     out_dir = Path("dryrun_out")
     out_dir.mkdir(exist_ok=True)
     base = now_tr - timedelta(hours=4)
+    # Ham Maçkolik maç kaydı (yayın kanalı alanı var mı?): ilk 2 futbol, 1 basketbol maçı
+    for sport, n in (("Soccer", 2), ("Basketball", 1)):
+        try:
+            pl = _mackolik_request(base.strftime("%Y-%m-%d"), sport).json()
+            for m in list(((pl.get("data") or {}).get("matches") or {}).values())[:n]:
+                print(f"[HAM {sport}] " + json.dumps(m, ensure_ascii=False)[:1500])
+        except Exception as exc:
+            print(f"[HAM {sport}] alınamadı: {exc}")
     el_day = sl_day = None
     for ahead in range(0, 7):
         day = base + timedelta(days=ahead)
