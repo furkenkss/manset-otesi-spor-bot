@@ -583,6 +583,7 @@ def run_management_board_review(
     recent_titles: Optional[list[str]] = None,
     page_handle: str = "@manset.otesi",
     requests_mod=None,
+    use_ai: bool = True,
 ) -> dict:
     """
     Sıralı 4 Ajanlı Yönetim Kurulu:
@@ -627,7 +628,7 @@ def run_management_board_review(
     log.append("Ece (Dil & Açıklama): OK")
 
     # 4. Kaan — Gemini Vision AI son incelemesi (varsa GEMINI_API_KEY ile)
-    ai_res = gemini_vision_review(
+    ai_res = {"approve": True, "fallback": True} if not use_ai else gemini_vision_review(
         image_path=image_path,
         title=fixed_title,
         caption=fixed_caption,

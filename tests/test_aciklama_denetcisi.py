@@ -63,7 +63,7 @@ check(not ad.topic_in("dolar", "7 milyar dolarlık satış") and ad.topic_in("do
 check(ad.topic_in("iphone", "IPHONE 18 tanıtıldı"), "büyük harfli marka bulunur")
 
 # --- Gemini okuması
-CAP = "NBA'de tarihi gece\n\nTakip satırı @mansetotesispor\n\n" + HEAD + " Haberler Spor Galeri Menü. " + TAIL + "\n\nSoru mu?\n\n@mansetotesispor\n#nba #basketbol #ardagüler #spor"
+CAP = "NBA'de tarihi gece\n\nTakip satırı @mansetotesispor\n\n" + HEAD + " Haberler Spor Galeri Menü " + TAIL + "\n\nSoru mu?\n\n@mansetotesispor\n#nba #basketbol #ardagüler #spor"
 
 
 class G:
@@ -82,8 +82,9 @@ def run(res, cap=CAP, code=200):
     return ad.gemini_audit("NBA'de tarihi gece", cap, question="Soru mu?", requests_mod=G(res if isinstance(res, str) else json.dumps(res), code))
 
 
-cap, removed, _ = run({"sil": ["Haberler Spor Galeri Menü."], "alakasiz_etiketler": ["#ardagüler", "#nba"], "soru_uygun": False})
-check(removed == ["Haberler Spor Galeri Menü."] and "Galeri" not in cap and HEAD in cap and TAIL in cap, "bildirilen artık silinir, haber kalır")
+cap, removed, _ = run({"sil": ["Haberler Spor Galeri Menü"], "alakasiz_etiketler": ["#ardagüler", "#nba"], "soru_uygun": False})
+check(removed == ["Haberler Spor Galeri Menü"] and "Galeri" not in cap and HEAD in cap and TAIL in cap, "bildirilen artık silinir, haber kalır")
+check(not ad.removable("Karşılaşma salı akşamı oynanacak.", HEAD), "noktayla biten Türkçe cümle ilgisiz sayılsa da silinmez")
 check(cap.endswith("@mansetotesispor\n#nba #basketbol #spor"), "ilgisiz etiket düşer, kategori etiketi kalır")
 check("Soru mu?" not in cap, "uymayan soru çıkar")
 check(run({"sil": ["metinde olmayan uydurma cümle"], "alakasiz_etiketler": [], "soru_uygun": True})[0] == CAP, "metinde olmayan parça yok sayılır")
@@ -97,14 +98,14 @@ check(run("{}", code=429)[0] == CAP, "kota dolunca yayın sürer")
 
 # --- editör kapısı: Post/Reels açıklaması Gemini'ye bir kez gider, silinen parça kart özetinden de düşer
 import requests as _rq  # noqa: E402
-g = G(json.dumps({"sil": ["Haberler Spor Galeri Menü."], "alakasiz_etiketler": [], "soru_uygun": True}))
+g = G(json.dumps({"sil": ["Haberler Spor Galeri Menü"], "alakasiz_etiketler": [], "soru_uygun": True}))
 ad.generate_content.__globals__["_requests"] = g
 if SPOR:
     art = {"title": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı", "category": "NBA",
-           "summary": f"{HEAD} {TWEET} Haberler Spor Galeri Menü. {TAIL}", "source": "CNN Türk Spor", "tier": 1, "corroborations": 2}
+           "summary": f"{HEAD} {TWEET} Haberler Spor Galeri Menü {TAIL}", "source": "CNN Türk Spor", "tier": 1, "corroborations": 2}
 else:
     art = {"title": "Bakanlık yeni okul takvimini açıkladı: Dersler eylülde başlıyor", "category": "GÜNDEM",
-           "summary": f"Millî Eğitim Bakanlığı yeni takvimi duyurdu. {TWEET} Haberler Spor Galeri Menü. Okullar eylül ayının ikinci haftasında açılacak, "
+           "summary": f"Millî Eğitim Bakanlığı yeni takvimi duyurdu. {TWEET} Haberler Spor Galeri Menü Okullar eylül ayının ikinci haftasında açılacak, "
                       "yarıyıl tatili ocak ayının sonunda başlayacak.", "source": "TRT Haber", "tier": 1, "corroborations": 2}
     bot.news_why_line = lambda a: ""
 g.calls = 0
