@@ -221,17 +221,40 @@ def upload_short(
         return None
 
 
+def check_videos(ids: list[str]) -> int:
+    """Videoların YouTube'daki gerçek görünürlüğünü yazar (yalnız okur). Hepsi herkese açıksa 0 döner."""
+    creds = Credentials(token=None, refresh_token=os.environ.get("YT_REFRESH_TOKEN", "").strip(), token_uri=TOKEN_URI,
+                        client_id=os.environ.get("YT_CLIENT_ID", "").strip(),
+                        client_secret=os.environ.get("YT_CLIENT_SECRET", "").strip(), scopes=SCOPES)
+    youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    items = (youtube.videos().list(part="status", id=",".join(ids)).execute() or {}).get("items") or []
+    found = {i.get("id"): i.get("status") or {} for i in items}
+    for vid in ids:
+        st = found.get(vid)
+        extra = " ".join(str(st[k]) for k in ("failureReason", "rejectionReason") if st.get(k)) if st else ""
+        print(f"{vid}: " + (f"{st.get('privacyStatus')} / {st.get('uploadStatus')} {extra}".strip() if st else "bulunamadı"))
+    return 0 if all((found.get(v) or {}).get("privacyStatus") == "public" for v in ids) else 1
+
+
 def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description="MP4 dosyasını YouTube Shorts'a yükler")
-    parser.add_argument("--video", required=True)
+    parser.add_argument("--check", default="", help="Yükleme yapma; virgüllü video kimliklerinin görünürlüğünü yaz")
+    parser.add_argument("--video", default="")
     parser.add_argument("--meta", default="", help="shorts_generator.py --meta-out dosyası (başlık, açıklama, anahtar)")
     parser.add_argument("--title", default="")
     parser.add_argument("--description", default="")
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default=None)
     parser.add_argument("--slot-key", default="", help="Zamanlı turun kilit anahtarı; yükleme başarılıysa kaydedilir")
     args = parser.parse_args()
+    if args.check:
+        ids = [v.strip() for v in args.check.split(",") if v.strip()]
+        try:
+            return check_videos(ids)
+        except Exception as exc:
+            print(f"HATA: görünürlük okunamadı ({type(exc).__name__}).")
+            return 1
 
     meta = {}
     if args.meta:

@@ -62,6 +62,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - Kurulum `.github/scripts/kurulum.sh` (iki repoda aynı): paket indirme 90 sn'de bitmezse kesilir, ana Ubuntu sunucusuyla 2 kez daha denenir. Bottan önce çalışır, paylaşımı tekrarlatmaz. Yeni paket oraya eklenir.
 - `posted.json` commit adımı `if: always()` ve çakışmada uzak sürümle birleştirip yeniden dener. Bu, yayın sonrası hata olsa bile tekrar paylaşımı önler; bozma.
 - Telegram köprüsü ve `GH_SYNC_PAT` haber reposundadır; o köprü bu repoyu da günceller.
+- `youtube_kontrol.yml`: yalnız elle, yalnız okur. Verilen video kimliklerinin YouTube'daki gerçek görünürlüğünü yazar (`yt_uploader.py --check`).
 - `facebook_kontrol.yml`: yalnız elle. `araclar/facebook_kontrol.py` `FB_PAGE_TOKEN` ve `IG_ACCESS_TOKEN` için sayfa bağı, izin ve bitiş tarihini kontrol eder; yalnız okur, token yazdırmaz.
 - `bot_durum.yml`: yalnız elle (workflow_dispatch). `araclar/bot_durum.py --actions --telegram` iki botun durumunu (kısıt/ısınma/gece/API engeli, son ve sıradaki paylaşım, son 24 saatin hatalı turları: canlı mı deneme mi) Telegram'a yollar. Yalnız okur; kurallar `account_guard.py`'den okunur, orada sabit adı değişirse rapor bilinen değere düşer.
 
