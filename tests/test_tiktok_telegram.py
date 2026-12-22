@@ -95,11 +95,8 @@ def main():
         assert not tt.send(tmp / "d" / "tiktok.mp4", "x")
     assert "SECRET123" not in buf.getvalue()
 
-    # Zamanlama kapalı; blok açılınca cron-job.org köprüsü slotu doğru okur
-    wf = (ROOT / ".github/workflows/tiktok_telegram.yml").read_text(encoding="utf-8")
-    opened = tmp / "w.yml"
-    opened.write_text(re.sub(r"(?m)^#(  schedule:|    - cron:)", r"\1", wf), encoding="utf-8")
-    slots = cronjob_sync.parse_workflow(opened)
+    # cron-job.org köprüsü slotu doğru okur
+    slots = cronjob_sync.parse_workflow(ROOT / ".github/workflows/tiktok_telegram.yml")
     assert [(s["slot"], s["mode"]) for s in slots] == [("1503", "tiktok")]
     print("test_tiktok_telegram: tümü geçti")
 
