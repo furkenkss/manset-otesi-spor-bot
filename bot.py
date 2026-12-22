@@ -73,6 +73,7 @@ import account_guard
 import caption_label
 import shorts_telegram
 import facebook_reels
+import youtube_mac_sonu
 import sports_history
 import match_day_card
 import gecenin_sonuclari
@@ -4478,6 +4479,14 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
         return False
 
 
+def _match_reel_to_shorts(title: str, kind: str, key: str, home_tr: str = "", away_tr: str = "") -> None:
+    """Instagram'da yayınlanan maç sonu Reels'ini YouTube Shorts'a sıraya koyar (yükleme tur sonunda,
+    youtube_mac_sonu.flush). YouTube kapalıysa ya da anahtar yoksa eski elle deneme: video Telegram'a gider."""
+    if youtube_mac_sonu.queue(OUTPUT_REEL, title, _last_reel_caption, key, kind, tags=[home_tr, away_tr]):
+        return
+    shorts_telegram.send_reel_for_shorts(OUTPUT_REEL, title, kind)
+
+
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
                             accent, date_str: str, caption: str, data: dict, caps_override: list | None = None,
                             flow_fallback: bool = True):
@@ -4491,9 +4500,9 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
             data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
         ok = publish_reel(push_reel_to_github(), caption)
         if ok:
-            shorts_telegram.send_reel_for_shorts(
-                OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
-                "match_end")
+            _match_reel_to_shorts(
+                f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
+                "match_end", key, home_tr, away_tr)
         return ok
     if not flow_fallback:  # Kupa: gol verisi yok, maç akışı animasyonu boş kalır; çağıran kart Post'una döner
         return None
@@ -4518,9 +4527,9 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
     ok = publish_reel(push_reel_to_github(), video_reels.append_credit(caption, res.get("credit", "")))
     if ok:
         video_reels.record_licenses(data, res.get("records", []), f"maç sonu {home_tr}-{away_tr}")
-        shorts_telegram.send_reel_for_shorts(
-            OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_title})",
-            "match_end")
+        _match_reel_to_shorts(
+            f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_title})",
+            "match_end", key, home_tr, away_tr)
     return ok
 
 
@@ -6400,6 +6409,7 @@ def publish_story(image_url: str):
 
 
 _reel_has_publisher_video = False  # OUTPUT_REEL haber sitesinin videosundan mı üretildi (Facebook'a yüklenmez)
+_last_reel_caption = ""  # son yayınlanan Reels'in Instagram'a giden (denetimden geçmiş) açıklaması
 
 
 def publish_reel(video_url: str, caption: str):
@@ -6429,6 +6439,8 @@ def publish_reel(video_url: str, caption: str):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
+    global _last_reel_caption
+    _last_reel_caption = caption
     account_guard.note_caption(caption)
     if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
         facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
@@ -6481,6 +6493,12 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
         fb_line = facebook_reels.report_line(data, now_tr)
         if fb_line:
             lines.append(fb_line)
+    except Exception:
+        pass
+    try:
+        yt_line = youtube_mac_sonu.report_line(data, now_tr)
+        if yt_line:
+            lines.append(yt_line)
     except Exception:
         pass
     denetim = son_denetim.report_line(data, now_tr)
@@ -7365,8 +7383,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                        f"@mansetotesispor\n#maçsonucu #{tag_lg} #futbol #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, f"match_flow {headline}"):
                     write_step_summary("REEL - MAÇ AKIŞI", headline, lg_label)
-                    shorts_telegram.send_reel_for_shorts(
-                        OUTPUT_REEL, f"{headline} | Maçın Akışı ({lg_title})", "match_flow")
+                    _match_reel_to_shorts(f"{headline} | Maçın Akışı ({lg_title})", "match_flow", key, home_tr, away_tr)
                 return True
             save_posted(data)
 
@@ -8288,5 +8305,8 @@ if __name__ == "__main__":
     try:
         main()
     finally:
-        # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook hatası Instagram'ı etkileyemez
-        facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
+        # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook/YouTube hatası Instagram'ı etkileyemez
+        try:
+            facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
+        finally:
+            youtube_mac_sonu.flush(POSTED_FILE, shorts_telegram.send_reel_for_shorts)

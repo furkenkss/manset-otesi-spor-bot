@@ -234,12 +234,29 @@ def pick_race(history, now_tr: datetime, get=requests.get) -> dict | None:
     return None
 
 
-def pick_game(history, now_tr: datetime, get=requests.get) -> dict | None:
-    """Sıradaki oyun; içeriği kalmayan tür atlanır, hiçbiri yoksa None."""
+def pick_derby_sim(history, now_tr: datetime, derbies) -> dict | None:
+    """Yalnız önümüzdeki günlerde gerçekten oynanacak derbinin simülasyonu (furkan 22.12.2026: derbi yokken
+    derbi videosu gelmesin). Derbi yoksa ya da program okunamadıysa None, sıradaki oyun türüne geçilir."""
+    for pair in derbies or ():
+        item = pick_sim(history, now_tr, pairs=[tuple(pair)])
+        if item:
+            item["description"] = f"{pair[0]} - {pair[1]} maçına az kaldı.\n" + item["description"]
+            return item
+    return None
+
+
+def pick_game(history, now_tr: datetime, get=requests.get, derbies=None) -> dict | None:
+    """Sıradaki oyun; içeriği kalmayan tür atlanır, hiçbiri yoksa None.
+    derbies: önümüzdeki günlerin derbileri; verilmezse sıra simülasyona gelince oyun_reels.game_derbies okur."""
     import shorts_oyun_ek  # o modül bunu içe aktarıyor
+
+    def sim():
+        if derbies is None:
+            import oyun_reels  # oyun_reels bu modülü içe aktarıyor
+            return pick_derby_sim(history, now_tr, oyun_reels.game_derbies(now_tr, get))
+        return pick_derby_sim(history, now_tr, derbies)
     pickers = {k: (lambda f=f: f(history, now_tr)) for k, f in shorts_oyun_ek.PICKERS.items()}
-    pickers |= {"career": lambda: pick_career(history), "sim": lambda: pick_sim(history, now_tr),
-               "race": lambda: pick_race(history, now_tr, get)}
+    pickers |= {"career": lambda: pick_career(history), "sim": sim, "race": lambda: pick_race(history, now_tr, get)}
     for kind in game_order(history):
         try:
             item = pickers[kind]()

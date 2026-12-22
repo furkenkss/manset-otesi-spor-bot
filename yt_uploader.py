@@ -38,6 +38,8 @@ BLOCKED_HANDLES = {"furkenkss"}
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 TITLE_MAX = 100
 DESC_MAX = 5000
+# Son başarısız yüklemenin nedeni (anahtarlar silinmiş): youtube_mac_sonu kota/izin hatasında duraklamak için okur
+last_error = ""
 
 
 def _ensure_shorts_tag(text: str, max_len: int) -> str:
@@ -120,12 +122,15 @@ def upload_short(
     privacy: Optional[str] = None,
 ) -> Optional[str]:
     """Uploads an MP4 to YouTube Shorts and returns the Shorts URL on success."""
+    global last_error
+    last_error = ""
     client_id = os.environ.get("YT_CLIENT_ID", "").strip()
     client_secret = os.environ.get("YT_CLIENT_SECRET", "").strip()
     refresh_token = os.environ.get("YT_REFRESH_TOKEN", "").strip()
 
     if not (client_id and client_secret and refresh_token):
-        print("HATA: YT_CLIENT_ID, YT_CLIENT_SECRET veya YT_REFRESH_TOKEN secret'ı eksik.")
+        last_error = "YT_CLIENT_ID, YT_CLIENT_SECRET veya YT_REFRESH_TOKEN secret'ı eksik."
+        print(f"HATA: {last_error}")
         return None
 
     if not video_path or not os.path.exists(video_path) or os.path.getsize(video_path) == 0:
@@ -159,6 +164,7 @@ def upload_short(
         youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
         problem = check_channel(youtube)
         if problem:
+            last_error = problem
             print(f"HATA: {problem} Yükleme yapılmadı.")
             _notify_telegram(f"⚠️ YouTube Shorts yüklenmedi: {problem}")
             return None
@@ -198,6 +204,7 @@ def upload_short(
         for s in (client_id, client_secret, refresh_token):
             if s:
                 msg = msg.replace(s, "***")
+        last_error = msg[:500]
         print(f"YouTube API hatası: {msg[:240]}")
         _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
         return None
@@ -206,6 +213,7 @@ def upload_short(
         for s in (client_id, client_secret, refresh_token):
             if s:
                 msg = msg.replace(s, "***")
+        last_error = msg[:500]
         print(f"YouTube yükleme hatası: {msg[:240]}")
         if "invalid_client" in msg or "unauthorized_client" in msg or "invalid_grant" in msg:
             print(f"Anahtar biçimi: {key_format_report(client_id, client_secret, refresh_token)}")
@@ -213,17 +221,40 @@ def upload_short(
         return None
 
 
+def check_videos(ids: list[str]) -> int:
+    """Videoların YouTube'daki gerçek görünürlüğünü yazar (yalnız okur). Hepsi herkese açıksa 0 döner."""
+    creds = Credentials(token=None, refresh_token=os.environ.get("YT_REFRESH_TOKEN", "").strip(), token_uri=TOKEN_URI,
+                        client_id=os.environ.get("YT_CLIENT_ID", "").strip(),
+                        client_secret=os.environ.get("YT_CLIENT_SECRET", "").strip(), scopes=SCOPES)
+    youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    items = (youtube.videos().list(part="status", id=",".join(ids)).execute() or {}).get("items") or []
+    found = {i.get("id"): i.get("status") or {} for i in items}
+    for vid in ids:
+        st = found.get(vid)
+        extra = " ".join(str(st[k]) for k in ("failureReason", "rejectionReason") if st.get(k)) if st else ""
+        print(f"{vid}: " + (f"{st.get('privacyStatus')} / {st.get('uploadStatus')} {extra}".strip() if st else "bulunamadı"))
+    return 0 if all((found.get(v) or {}).get("privacyStatus") == "public" for v in ids) else 1
+
+
 def main() -> int:
     import argparse
 
     parser = argparse.ArgumentParser(description="MP4 dosyasını YouTube Shorts'a yükler")
-    parser.add_argument("--video", required=True)
+    parser.add_argument("--check", default="", help="Yükleme yapma; virgüllü video kimliklerinin görünürlüğünü yaz")
+    parser.add_argument("--video", default="")
     parser.add_argument("--meta", default="", help="shorts_generator.py --meta-out dosyası (başlık, açıklama, anahtar)")
     parser.add_argument("--title", default="")
     parser.add_argument("--description", default="")
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default=None)
     parser.add_argument("--slot-key", default="", help="Zamanlı turun kilit anahtarı; yükleme başarılıysa kaydedilir")
     args = parser.parse_args()
+    if args.check:
+        ids = [v.strip() for v in args.check.split(",") if v.strip()]
+        try:
+            return check_videos(ids)
+        except Exception as exc:
+            print(f"HATA: görünürlük okunamadı ({type(exc).__name__}).")
+            return 1
 
     meta = {}
     if args.meta:
