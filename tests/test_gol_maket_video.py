@@ -42,6 +42,60 @@ def test_official_channel_and_goal_match():
     assert v.goal_of_title("Nene'den harika gol!", rows) is None                 # hangi golü olduğu belli değil
 
 
+def test_busy_model_retried_and_double_corner_merged():
+    ans = {"gol_var": True, "adimlar": [S("korner", "sag_korner", oyuncu="H"), S("orta", "sag_cizgi", oyuncu="H"), S("kafa", "altipas", oyuncu="C")]}
+    seq = [503, 200]
+
+    def generate(payload, timeout=0, models=None):
+        used.append(tuple(models))
+        code = seq.pop(0)
+        if code != 200:
+            return NS(status_code=code, text="yoğun"), ""
+        return NS(json=lambda: {"candidates": [{"content": {"parts": [{"text": json.dumps(ans)}]}}]}), models[0]
+    used, wait, v.BUSY_WAIT = [], v.BUSY_WAIT, 0
+    try:
+        steps = v._look("u", "p", generate, 0)
+        seq[:] = [400]
+        assert v._look("u", "p", generate, 0) is None and not seq                # kalıcı hata yinelenmez
+    finally:
+        v.BUSY_WAIT = wait
+    assert [s["tip"] for s in steps] == ["korner", "kafa"] and len(used) == 3
+    assert all("lite" not in m for ms in used for m in ms)
+
+
+def test_stored_reading_of_nene_goal():
+    looks = v._stored("https://www.youtube.com/watch?v=0IQ6K1LN__s")
+    g = dict(player="Dorgeles Nene", minute="38", side="home", assist="Levent Mercan")
+    goal, why = v.read_goal({"url": "https://www.youtube.com/watch?v=0IQ6K1LN__s"}, g, "Fenerbahçe", "Erzincanspor", generate=None)
+    assert len(looks) == 3 and not why
+    assert [(s["tip"], s["oyuncu"]) for s in goal["adimlar"]] == [("serbest_vurus", "Levent Mercan"), ("calim", "Dorgeles Nene"), ("sut", "Dorgeles Nene")]
+    for seed in range(8):
+        gm.sahne.build(goal, seed)
+
+
+def test_lower_league_logo_fallbacks():
+    import tempfile
+    from PIL import Image
+    tl, d = gm.takim_logo, dict(home="Fenerbahçe", away="Erzincanspor")
+    old, got = tl.fetch, []
+    try:
+        tl.register("Erzincanspor", "https://mackolik/x")
+        tl.fetch = lambda u: got.append(u) or (None if "mackolik" in u else Image.new("RGBA", (50, 50), "red"))
+        with tempfile.TemporaryDirectory() as t:
+            gm.prepare(d, Path(t))                                               # logo yok: baş harfli disk
+            assert (Path(t) / "logo_away.png").exists()
+        tl.register_backup("Erzincanspor", "https://bein/erz.png")
+        assert tl.get("Erzincanspor") is not None and got[-1] == "https://bein/erz.png"
+        tl.fetch = lambda u: None
+        try:
+            gm.prepare(d, Path("/tmp/yok_logo"))
+            assert False
+        except RuntimeError:
+            pass
+    finally:
+        tl.fetch = old
+
+
 def test_find_goal_from_video_end_to_end():
     ans = {"gol_var": True, "adimlar": [S("orta", "sag_kanat"), S("kafa", "altipas")]}
     calls = []

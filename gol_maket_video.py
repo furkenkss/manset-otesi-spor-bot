@@ -9,6 +9,7 @@ import re
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import gol_maket_veri as veri
 
@@ -18,7 +19,9 @@ CHANNELS = {"a spor", "atv", "ziraat turkiye kupasi", "bein sports turkiye", "tr
 MODELS = ("gemini-3.8-flash",)
 TOTAL_SEC = 270          # izlemelerin toplam süresi; tur 20 dk, çizim ve yayına en az 10 dk kalmalı
 LOOKS = 3
-BUSY_WAIT = 15
+BUSY_WAIT = 30
+# Önceden okunmuş videolar {video kimliği: [izleme adımları]}: deneme ve canlı tur aynı veriyi kullansın, kota harcanmasın
+READ_FILE = Path(__file__).resolve().parent / "assets" / "gol_maket" / "videodan.json"
 _PASS = ("orta", "pas", "ara_pas", "indirme")
 
 
@@ -108,6 +111,13 @@ def _look(url: str, prompt: str, generate, n: int) -> list | None:
         return None
 
 
+def _stored(url: str) -> list:
+    try:
+        return json.loads(READ_FILE.read_text(encoding="utf-8")).get(url[-11:]) or []
+    except (OSError, ValueError):
+        return []
+
+
 def _kind(tip: str) -> str:
     return "pas" if tip in _PASS else tip
 
@@ -137,7 +147,9 @@ def agree(looks: list, scorer: str, assist: str = "") -> tuple:
         col, last = [l[i] for l in group], i == len(group[0]) - 1
         kind = _kind(col[0]["tip"])
         zone = _vote([s.get("bolge") if s.get("bolge") in veri.ZONE_PATTERNS else "" for s in col], "bilinmiyor")
-        step = {"tip": _vote([s["tip"] for s in col], kind), "oyuncu": "bilinmiyor", "bolge": zone, "alinti": "video"}
+        # Golcünün kendi top sürüşü: en az iki izlemede onun adı yazıyorsa
+        own = sum(veri._words(scorer)[-1:] == veri._words(str(s.get("oyuncu") or ""))[-1:] for s in col) >= 2
+        step = {"tip": _vote([s["tip"] for s in col], kind), "oyuncu": scorer if own else "bilinmiyor", "bolge": zone, "alinti": "video"}
         if last:
             step.update(oyuncu=scorer, ayak=_vote([s.get("ayak") if s.get("ayak") in veri.AYAKLAR else "" for s in col], ""),
                         kose=_vote([s.get("kose") if s.get("kose") in veri.KOSELER else "" for s in col], ""))
@@ -156,8 +168,10 @@ def read_goal(video: dict, g: dict, home: str, away: str, generate=None) -> tupl
     if generate is None:
         from gemini_client import generate_content as generate
     prompt = _prompt(g, home, away)
-    with ThreadPoolExecutor(LOOKS) as pool:  # aynı anda: tur süresi 20 dk, çizime en az 8 dk kalmalı
-        looks = list(pool.map(lambda n: _look(video["url"], prompt, generate, n), range(LOOKS)))
+    looks = _stored(video["url"])
+    if not looks:
+        with ThreadPoolExecutor(LOOKS) as pool:  # aynı anda: tur süresi 20 dk, çizime en az 8 dk kalmalı
+            looks = list(pool.map(lambda n: _look(video["url"], prompt, generate, n), range(LOOKS)))
     steps, why = agree(looks, g["player"], g.get("assist") or "")
     if not steps:
         return None, why

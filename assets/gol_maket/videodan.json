@@ -1,0 +1,12 @@
+{
+ "0IQ6K1LN__s": [
+  [{"tip": "serbest_vurus", "oyuncu": "Levent", "bolge": "sol_kanat", "ayak": "", "kose": ""}, {"tip": "calim", "oyuncu": "Nene", "bolge": "sol_capraz", "ayak": "", "kose": ""}, {"tip": "sut", "oyuncu": "Nene", "bolge": "sol_capraz", "ayak": "sag", "kose": "kaleci_sol"}],
+  [{"tip": "serbest_vurus", "oyuncu": "Levent", "bolge": "sol_kanat", "ayak": "", "kose": ""}, {"tip": "calim", "oyuncu": "Nene", "bolge": "sol_capraz", "ayak": "", "kose": ""}, {"tip": "sut", "oyuncu": "Nene", "bolge": "sol_capraz", "ayak": "sag", "kose": "kaleci_sol"}],
+  [{"tip": "serbest_vurus", "oyuncu": "Mercan", "bolge": "sol_capraz_disi", "ayak": "", "kose": ""}, {"tip": "calim", "oyuncu": "Nene", "bolge": "sol_capraz", "ayak": "", "kose": ""}, {"tip": "sut", "oyuncu": "Nene", "bolge": "sol_capraz", "ayak": "sag", "kose": "kaleci_sol"}]
+ ],
+ "pGGXk5yOjAY": [
+  [{"tip": "pas", "oyuncu": "Elmaz", "bolge": "orta_alan", "ayak": "", "kose": ""}, {"tip": "pas", "oyuncu": "Mercan", "bolge": "sol_kanat", "ayak": "", "kose": ""}, {"tip": "ara_pas", "oyuncu": "bilinmiyor", "bolge": "sol_capraz_disi", "ayak": "", "kose": ""}, {"tip": "sut", "oyuncu": "Aktürkoğlu", "bolge": "sol_capraz", "ayak": "sol", "kose": "kaleci_sol"}],
+  [{"tip": "pas", "oyuncu": "Mercan", "bolge": "sol_kanat", "ayak": "", "kose": ""}, {"tip": "ara_pas", "oyuncu": "bilinmiyor", "bolge": "sol_capraz_disi", "ayak": "", "kose": ""}, {"tip": "pas", "oyuncu": "bilinmiyor", "bolge": "sol_capraz", "ayak": "", "kose": ""}, {"tip": "sut", "oyuncu": "Aktürkoğlu", "bolge": "altipas", "ayak": "sag", "kose": "kaleci_sol"}],
+  [{"tip": "pas", "oyuncu": "Bartu", "bolge": "orta_alan", "ayak": "", "kose": ""}, {"tip": "pas", "oyuncu": "Mercan", "bolge": "sol_kanat", "ayak": "", "kose": ""}, {"tip": "pas", "oyuncu": "bilinmiyor", "bolge": "sol_capraz", "ayak": "", "kose": ""}, {"tip": "sut", "oyuncu": "Aktürkoğlu", "bolge": "altipas", "ayak": "sag", "kose": "kaleci_sol"}]
+ ]
+}

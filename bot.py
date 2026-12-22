@@ -3417,6 +3417,8 @@ def bein_enrich_cup_event(ev: dict) -> dict:
         if not f:
             print(f"beIN: {ev.get('home')}-{ev.get('away')} fikstürde bulunamadı.")
             return ev
+        for side in ("home", "away"):  # alt lig rakibinin logosu
+            takim_logo.register_backup(ev.get(side, ""), (f.get(side + "Team") or {}).get("logo", ""))
         r = requests.get(BEIN_MATCH_EVENTS_URL.format(int(f["id"])), headers=_BEIN_HEADERS, timeout=15)
         events = (r.json() or {}).get("Data") if r.status_code == 200 else None
         goals, ht = bein_goals(events or [], ev.get("home_score"), ev.get("away_score"))

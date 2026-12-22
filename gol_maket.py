@@ -326,9 +326,11 @@ def render_frames(work: Path, frames: list | None = None, workers: int = 3, time
 def prepare(data: dict, work: Path) -> None:
     """sahne.json ve iki kulübün logosu. Logo yoksa video yapılmaz (kullanıcı kuralı: takım içeriğinde logo)."""
     work.mkdir(parents=True, exist_ok=True)
-    crests = takim_logo.pair(data["home"], data["away"])
-    if not crests:
+    crests = [takim_logo.get(data[s]) for s in ("home", "away")]
+    if all(c is None for c in crests):
         raise RuntimeError("kulüp logosu alınamadı")
+    # Yalnız alt lig rakibinin logosu yoksa diğer kartlardaki gibi baş harfli disk
+    crests = [c if c is not None else takim_logo.initials_logo(data[s], 360) for c, s in zip(crests, ("home", "away"))]
     for side, logo in zip(("home", "away"), crests):
         takim_logo.crest(logo, 360).save(work / f"logo_{side}.png")
     (work / "sahne.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf8")
