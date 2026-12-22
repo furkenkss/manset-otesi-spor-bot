@@ -134,6 +134,16 @@ def test_ai_text_grounding():
     assert gs.validate_ai(dict(ok, detay="Başvuru için yorumlara yazın."), it)["detail"] == ""
 
 
+def test_shifted_ids_matched_to_right_news():
+    items = [{"t": t, "s": s} for t, s in NEWS]
+    raw = json.dumps([{"id": i + 1, "baslik": t} for i, (t, _s) in enumerate(NEWS)])
+
+    class R:
+        def json(self): return {"candidates": [{"content": {"parts": [{"text": raw}]}}]}
+    out = gs.write_texts(items, "news", lambda *a, **k: (R(), "m"))
+    assert len(out) == 3 and all(o["head"] == o["t"] for o in out), out
+
+
 def test_ai_cannot_add_claims():
     it = {"t": "Klay Thompson 3 bin barajını aştı", "s": "Miami maçında 18 sayı attı."}
     assert gs.validate_ai({"baslik": "Klay Thompson 3 bin üçlükle NBA'de bir ilki başardı"}, dict(it, s=it["s"] + " NBA")) is None

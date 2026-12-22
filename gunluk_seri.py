@@ -390,6 +390,17 @@ def validate_ai(obj: dict, it: dict) -> dict | None:
     return {"head": head, "detail": detail, "big": big}
 
 
+def _match_id(obj: dict, todo: list, used) -> int:
+    """Metnin hangi habere ait olduğu: model id'yi kaydırabiliyor (yedek modelde görüldü), en çok ortak sözcüğe bakılır."""
+    st = _stems(str(obj.get("baslik") or ""))
+    best, best_n = -1, 1
+    for i, it in enumerate(todo):
+        n = len(st & _stems(f"{it['t']} {it.get('s', '')}")) + (0.5 if str(obj.get("id")) == str(i) else 0)
+        if i not in used and n > best_n:
+            best, best_n = i, n
+    return best
+
+
 def _rule_text(it: dict, kind: str) -> dict | None:
     """Gemini yoksa: başlık olduğu gibi + özetin ilk temiz cümlesi. Bilgi saklayan ya da uzun başlık elenir."""
     head = " ".join(it["t"].split()).rstrip(".!")
@@ -414,8 +425,8 @@ def write_texts(items: list, kind: str, generate=None) -> list:
             if model and r is not None:
                 raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
                 for obj in json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)):
-                    i = int(obj.get("id", -1))
-                    if 0 <= i < len(todo):
+                    i = _match_id(obj, todo, ai)
+                    if i >= 0:
                         ai[i] = validate_ai(obj, todo[i])
                 answered = True
         except Exception as exc:
