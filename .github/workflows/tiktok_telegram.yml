@@ -66,8 +66,12 @@ jobs:
 
       - name: Deneme
         if: inputs.dry_run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python3 tiktok_telegram.py --dry-run dryrun_out
+          python3 araclar/oyun_ornek.py dryrun_out
+          ffmpeg -v error -y -i dryrun_out/career.mp4 -vf "crop=760:1920:250:0,scale=1080:1920,setsar=1" -c:a copy bozuk.mp4
+          python3 -c "import shorts_denetim as d; print('BOZUK DENEME', d.audit('bozuk.mp4', {'kind':'game','title':'Bu futbolcu kim acaba?','description':'x','key':'k'}, {'type':'career','name':'zzz'}))"
           python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
 
       - name: Üret ve Telegram'a gönder
