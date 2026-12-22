@@ -31,6 +31,8 @@ EUROLEAGUE_GAMES = "https://api-live.euroleague.net/v2/competitions/E/seasons/E{
 # Metin sınırları (karta sığsın diye)
 MAX_BADGE, MAX_HOOK, MAX_BULLET, MAX_CTA, MAX_TITLE, MAX_DESC = 16, 60, 80, 45, 85, 300
 MAX_QUESTION, MAX_OPTION, MAX_FACT = 140, 40, 180
+# Modele yukarıdaki sınırlar söylenir ama harf sayamıyor; kart yazıyı küçülterek bu payı kaldırıyor (test_layout)
+NEWS_HOOK, NEWS_BULLET, NEWS_CTA = 90, 110, 60
 MIN_SUMMARY = 60
 MIN_PLAYED = 5
 MATCH_HOURS = 30
@@ -114,10 +116,10 @@ def _get_json(get, url: str, params: dict | None = None) -> dict:
         return {}
 
 
-def _script_ok(s: dict) -> bool:
-    return (_fits(s.get("badge"), MAX_BADGE) and _fits(s.get("hook"), MAX_HOOK) and _fits(s.get("cta"), MAX_CTA)
+def _script_ok(s: dict, hook=MAX_HOOK, bullet=MAX_BULLET, cta=MAX_CTA) -> bool:
+    return (_fits(s.get("badge"), MAX_BADGE) and _fits(s.get("hook"), hook) and _fits(s.get("cta"), cta)
             and _fits(s.get("title"), MAX_TITLE) and _fits(s.get("description"), MAX_DESC)
-            and 2 <= len(s.get("bullets") or []) <= 3 and all(_fits(b, MAX_BULLET) for b in s["bullets"]))
+            and 2 <= len(s.get("bullets") or []) <= 3 and all(_fits(b, bullet) for b in s["bullets"]))
 
 
 # ---------------------------------------------------------------- kullanım geçmişi (sıralı liste: içerik + slot anahtarları)
@@ -279,7 +281,7 @@ def _validate_script(data, news: dict) -> dict | None:
         return None
     out["bullets"] = [_fix_case(_clean_text(b), source) for b in bullets if _clean_text(b)]
     out["badge"] = out["badge"] if out["badge"] in _BADGES else "GÜNDEM"
-    if not _script_ok(out):
+    if not _script_ok(out, NEWS_HOOK, NEWS_BULLET, NEWS_CTA):
         return _reject("uzunluk/karakter sınırı " + str({k: len(v) if isinstance(v, str) else [len(b) for b in v] for k, v in out.items()}))
 
     texts = [out["hook"], out["cta"], out["title"], out["description"], *out["bullets"]]
@@ -334,7 +336,7 @@ def build_news_script(news: dict) -> dict | None:
             "Tık tuzağı, emoji, tamamı büyük harfli yazı yok. Normal Türkçe yazım kuralı: cümle başı ve özel adlar büyük harf.\n"
             "Tek olay anlat: hook ve title baştaki ana olayı kimin ne yaptığını söyleyerek versin (özneli, yüklemli tam cümle), "
             "maddeler aynı olayın ayrıntılarını sırayla versin, hook'u tekrarlamasın. Kaynak başlığında adı geçen kişi ve kulüpler hook ya da maddelerde de geçsin.\n"
-            f"Sınırlar: hook en fazla {MAX_HOOK}, 2-3 madde (her biri en fazla {MAX_BULLET}), haberin türüne uygun "
+            f"Sınırlar: hook en fazla 8 sözcük ({MAX_HOOK} karakter), en az 2, en çok 3 AYRI madde (her biri tek kısa cümle, en fazla {MAX_BULLET}), haberin türüne uygun "
             f"kısa soru cta en fazla {MAX_CTA}, title en fazla {MAX_TITLE} karakter, description 1-2 cümle, "
             "3-5 hashtag. clubs yalnız kaynakta adı geçenler: fenerbahce, galatasaray, besiktas, trabzonspor, "
             "basaksehir, samsunspor, goztepe, 'fenerbahce basket', 'besiktas basket'.\n"

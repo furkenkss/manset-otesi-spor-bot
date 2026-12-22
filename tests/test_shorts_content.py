@@ -111,7 +111,7 @@ def test_news():
         ({**ok, "hook": "Galatasaray'a karşı yeni silah"}, "kaynakta olmayan kulüp"),
         ({**ok, "hook": "BeÅŸiktaÅŸ transferi"}, "bozuk Türkçe"),
         ({**ok, "cta": "Sence nasıl? \U0001F525"}, "emoji"),
-        ({**ok, "hook": "x" * 61}, "uzun hook"),
+        ({**ok, "hook": "x" * (sc.NEWS_HOOK + 1)}, "uzun hook"),
         ({**ok, "bullets": ["Tek madde."]}, "tek madde"),
     ):
         s, calls = run_gemini(n, bad, bad)

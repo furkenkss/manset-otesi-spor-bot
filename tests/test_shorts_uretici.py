@@ -61,9 +61,11 @@ def test_layout():
         return orig(img, text, y, theme, alpha_f)
     g._draw_cta = spy
     g._fetch_club_logo = lambda name, size=180: g._make_monogram_badge("x", size)
-    long_b = ["Sarı-kırmızılılar lige lider girdi ve kış transferi için çalışmalarını hızlandırdı."[:80]] * 3
-    g._render_hook_slide("TRANSFER", "Galatasaray devre arasında golcü transferine hazırlanıyor bu", clubs=["galatasaray"],
-                         visible_bullets=long_b, all_bullets=long_b, footer_hint="Sence Galatasaray kimi transfer etmeli acaba?")
+    text = "Sarı-kırmızılılar lige lider girdi ve kış transferi için çalışmalarını hızlandırarak görüşmelere başladı bile bugün"
+    long_b = [text[:sc.NEWS_BULLET]] * 3
+    img = g._render_hook_slide("TRANSFER", text[:sc.NEWS_HOOK], clubs=["galatasaray"], visible_bullets=long_b,
+                               all_bullets=long_b, footer_hint=text[:sc.NEWS_CTA])
+    img.save(Path(tempfile.gettempdir()) / "shorts_layout.jpg")
     for q in sc.load_quiz_bank():
         g._render_quiz_frame(q["question"], q["options"], q["correct_index"], None, True, q["fact"], clubs=q["clubs"])
     assert len(seen) > 40 and max(seen) <= g.SAFE_BOTTOM, max(seen)
