@@ -1,0 +1,50 @@
+# GEÇİCİ: Kupa ilk yarı / gol verisi kaynak testi (Furkan onayı 22.12.2026). Yalnız okur, paylaşım yok.
+# Dal ana dala birleşmez; iş bitince dal silinir.
+name: Kupa veri testi
+on:
+  push:
+    branches: [claude/kupa-veri-testi]
+    paths: [".github/workflows/kupa_veri_testi.yml", "araclar/kupa_veri_testi.py"]
+permissions:
+  contents: write
+concurrency:
+  group: kupa-veri-testi
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/kupa-veri-testi
+      - name: Kaynakları indir
+        run: |
+          mkdir -p probe
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          {
+          curl -sS -m 30 -A "$UA" -H "Accept: application/json" -H "X-Requested-With: XMLHttpRequest" \
+            "https://www.mackolik.com/perform/p0/ajax/components/competition/livescores/json?sports%5B%5D=Soccer&matchDate=2026-12-22" -o probe/mackolik.json -w "mackolik %{http_code}\n" || true
+          curl -sSL -m 30 -A "$UA" "https://www.tff.org/Default.aspx?pageID=528&macId=375040" -o probe/tff_mac.html -w "tff_mac %{http_code}\n" || true
+          curl -sSL -m 30 -A "$UA" "https://www.tff.org/default.aspx?6438pg=22&pageId=458" -o probe/tff_fikstur.html -w "tff_fikstur %{http_code}\n" || true
+          curl -sSL -m 30 -A "$UA" "https://beinsports.com.tr/mac-merkezi/kasimpasa-malatya-yesilyurt/1521537" -o probe/bein_mac.html -w "bein_mac %{http_code}\n" || true
+          curl -sSL -m 30 -A "$UA" "https://beinsports.com.tr/lig/ziraat-turkiye-kupasi/fikstur" -o probe/bein_fikstur.html -w "bein_fikstur %{http_code}\n" || true
+          } > probe/http_durum.txt 2>&1
+          grep -oE '(src|href)="[^"]+\.js[^"]*"' probe/bein_mac.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u > probe/bein_js.txt || true
+          i=0
+          while read -r u; do
+            case "$u" in http*) url="$u";; //*) url="https:$u";; /*) url="https://beinsports.com.tr$u";; *) continue;; esac
+            i=$((i+1)); curl -sSL -m 20 -A "$UA" "$url" -o "probe/js_$i.js" || true
+          done < probe/bein_js.txt
+          grep -ohE '"https?://[^"]*(api|Api|API|match|Match|opta|feed|data)[^"]*"|"/api/[^"]*"' probe/js_*.js 2>/dev/null | sort -u > probe/bein_endpoints.txt || true
+          grep -ohE '.{0,100}(halfTime|HalfTime|htScore|firstHalf|matchcenter|MatchCenter|getMatch|matchDetail|MatchDetail|mac-merkezi).{0,160}' probe/js_*.js 2>/dev/null | head -80 > probe/bein_keywords.txt || true
+          rm -f probe/js_*.js
+          python3 araclar/kupa_veri_testi.py probe/mackolik.json probe/mackolik_kupa.json
+          rm -f probe/mackolik.json
+          ls -la probe
+      - name: Sonuçları dala yaz
+        run: |
+          git config user.name "kupa-veri-testi"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe
+          git commit -m "probe sonuçları [skip ci]"
+          git push
