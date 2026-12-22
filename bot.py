@@ -2385,20 +2385,173 @@ def find_bein_channel(home: str, away: str, kickoff: str, guide: list) -> str:
     return ""
 
 
-def add_exact_channels(rows: list, now_tr: datetime) -> list:
-    """'20:00 | A-B (Süper Lig)' satırlarında lig yayıncısı beIN ise tam kanalı ekler: '(Süper Lig • beIN Sports 1)'.
-    beIN akışı yalnız gerektiğinde çekilir; eşleşme yoksa satır olduğu gibi kalır."""
-    rx = re.compile(r"^(\d{1,2}:\d{2})\s*\|\s*(.+?)-(.+?)\s*\(([^()•]+)\)\s*$")
-    if not any((m := rx.match(str(r))) and get_league_tv_channel(m.group(4)) == "beIN Sports" for r in rows or []):
-        return rows
-    guide = fetch_bein_guide(now_tr)
+_GUIDE_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+             "Accept-Language": "tr-TR,tr;q=0.9"}
+_GUIDE_CACHE: dict = {}
+_TR_MONTHS_SHORT = ("oca", "şub", "mar", "nis", "may", "haz", "tem", "ağu", "eyl", "eki", "kas", "ara")
+_TR_MONTHS_LONG = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık")
+
+
+def _guide_page(url: str) -> str:
+    """Yayın akışı sayfası (bir kez yeniden dener); alınamazsa boş metin."""
+    for attempt in range(2):
+        try:
+            r = requests.get(url, timeout=15, headers=_GUIDE_UA)
+            if r.status_code == 200 and len(r.text) > 2000:
+                return r.text
+            raise ValueError(f"HTTP {r.status_code}")
+        except Exception as exc:
+            print(f"Yayın akışı alınamadı ({url.split('/')[2]}, deneme {attempt + 1}/2): {str(exc)[:100]}")
+            time.sleep(2)
+    return ""
+
+
+def _page_text(page: str) -> str:
+    """HTML -> '|' ile ayrılmış düz metin."""
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", page, flags=re.S)
+    t = html.unescape(re.sub(r"<[^>]+>", "|", t))
+    return re.sub(r"\s*\|[\s|]*", "|", t)
+
+
+def fetch_trt_guide(now_tr: datetime) -> list:
+    """TRT Spor ve TRT Spor Yıldız'ın bugünkü CANLI yayınları (trthaber.com yayın akışı):
+    [(kanal, 'HH:MM', başlık, None)]. Başlıkta lig ve takımlar büyük harfle: '... INTER - LAZIO (Canlı)'."""
+    key = ("trt", now_tr.strftime("%Y-%m-%d"))
+    if key in _GUIDE_CACHE:
+        return _GUIDE_CACHE[key]
     out = []
-    for r in rows:
-        m = rx.match(str(r))
-        if m and guide and get_league_tv_channel(m.group(4)) == "beIN Sports":
-            ch = find_bein_channel(m.group(2), m.group(3), m.group(1), guide)
-            if ch:
-                r = f"{m.group(1)} | {m.group(2).strip()}-{m.group(3).strip()} ({m.group(4).strip()} • {ch})"
+    want_date = f"{now_tr.day} {_TR_MONTHS_LONG[now_tr.month - 1]} {now_tr.year}"
+    for slug, ch in (("trt-spor", "TRT Spor"), ("trt-spor-2", "TRT Spor Yıldız")):
+        txt = _page_text(_guide_page(f"https://www.trthaber.com/yayin-akisi/{slug}/{now_tr.strftime('%d-%m-%Y')}"))
+        if want_date not in _tr_lower(txt):  # yanlış günün akışını kullanma
+            continue
+        for m in re.finditer(r"\|(\d{2}:\d{2})\|([^|]+?\(Canlı\))", txt):
+            out.append((ch, m.group(1), m.group(2).strip(), None))
+    _GUIDE_CACHE[key] = out
+    return out
+
+
+# Hürriyet TV rehberi: ATV. Ziraat Türkiye Kupası ve TFF Süper Kupa A Spor ile ATV'ye bölünüyor; A Spor'un kendi akışı
+# GitHub sunucularına 403 veriyor, Hürriyet'te de A Spor yok. ATV akışı alındıysa ve maç orada yoksa maç A Spor'dadır.
+HURRIYET_GUIDES = (("83/4/atv", "ATV"),)
+
+
+def fetch_hurriyet_guide(now_tr: datetime) -> list:
+    """ATV'nin bugünkü yayınları (hurriyet.com.tr TV rehberi): [(kanal, 'HH:MM', başlık, None)]."""
+    day_iso = now_tr.strftime("%Y-%m-%d")
+    key = ("hurriyet", day_iso)
+    if key in _GUIDE_CACHE:
+        return _GUIDE_CACHE[key]
+    out = []
+    for path, ch in HURRIYET_GUIDES:
+        page = _guide_page(f"https://www.hurriyet.com.tr/tv-rehberi/yayin-akisi/{path}/")
+        for item in page.split("<li ")[1:]:
+            d = re.search(r'data-filter-date="(\d{4}-\d{2}-\d{2})"', item)
+            tm = re.search(r'flow-card_time">\s*(\d{1,2}:\d{2})', item)
+            ti = re.search(r'flow-card_title">(.*?)</h3>', item, re.S)
+            if d and tm and ti and d.group(1) == day_iso:
+                out.append((ch, tm.group(1).zfill(5), html.unescape(re.sub(r"<[^>]+>", "", ti.group(1))).strip(), None))
+    _GUIDE_CACHE[key] = out
+    return out
+
+
+# Live Soccer TV kanal sayfaları: S Sport ve S Sport 2'nin maç listesi (yalnız futbol). Saatler ziyaretçinin saat
+# dilimine göre yazıldığı için kullanılmaz; eşleşme takım adı ve tarihle (±1 gün).
+LSTV_GUIDES = (("s-sport-turkey", "S Sport"), ("s-sport-2-turkey", "S Sport 2"))
+
+
+def fetch_lstv_guide(now_tr: datetime) -> list:
+    """S Sport / S Sport 2'de yayınlanan maçlar: [(kanal, None, 'Ev ... Dep', 'YYYY-MM-DD')]."""
+    key = ("lstv", now_tr.strftime("%Y-%m-%d"))
+    if key in _GUIDE_CACHE:
+        return _GUIDE_CACHE[key]
+    out = []
+    mon_rx = "|".join(m.capitalize() for m in _TR_MONTHS_SHORT)
+    for slug, ch in LSTV_GUIDES:
+        txt = _page_text(_guide_page(f"https://www.livesoccertv.com/channels/{slug}/"))
+        a, b = txt.find("TV Listesi|"), txt.find("*Live Soccer TV")
+        seg = txt[a:b] if a >= 0 and b > a else ""
+        for m in re.finditer(rf"\|({mon_rx})\s+(\d{{1,2}})\|-->\|(.*?)(?=\|(?:{mon_rx})\s+\d{{1,2}}\|-->|$)", seg):
+            mon = [x.capitalize() for x in _TR_MONTHS_SHORT].index(m.group(1)) + 1
+            year = now_tr.year + (1 if mon < now_tr.month - 6 else -1 if mon > now_tr.month + 6 else 0)
+            try:
+                d = datetime(year, mon, int(m.group(2))).strftime("%Y-%m-%d")
+            except ValueError:
+                continue
+            out.append((ch, None, m.group(3), d))
+    _GUIDE_CACHE[key] = out
+    return out
+
+
+def _title_has_team(title_tokens: set, team: str) -> bool:
+    tt = _team_tokens(team)
+    return bool(tt & title_tokens) or any(x.startswith(y) or y.startswith(x)
+                                         for x in tt for y in title_tokens if min(len(x), len(y)) >= 5)
+
+
+def find_guide_channel(home: str, away: str, kickoff: str, day_iso: str, guide: list, channels=None) -> str:
+    """Yayın akışında maçı bulur: saat 10 dk içinde (ya da saatsiz kayıtta tarih ±1 gün) ve iki takım da başlıkta.
+    channels verilirse yalnız adı onlardan biriyle başlayan kanallar. Dönen: kanal adı ya da ''."""
+    try:
+        k_min = int(kickoff[:2]) * 60 + int(kickoff[3:5])
+        day = datetime.strptime(day_iso, "%Y-%m-%d")
+    except Exception:
+        return ""
+    for ch, tm, title, date in guide:
+        if channels and not ch.startswith(tuple(channels)):
+            continue
+        if tm:
+            try:
+                if abs(int(tm[:2]) * 60 + int(tm[3:5]) - k_min) > 10:
+                    continue
+            except Exception:
+                continue
+        elif not date or abs((datetime.strptime(date, "%Y-%m-%d") - day).days) > 1:
+            continue
+        toks = _team_tokens(title)
+        if _title_has_team(toks, home) and _title_has_team(toks, away):
+            return ch
+    return ""
+
+
+# Lig yayıncısı -> tam kanalı arayacağımız kanal aileleri (kullanıcı isteği 22.12.2026: kanal tam adıyla yazılsın)
+_GUIDE_FAMILIES = {"beIN Sports": ("beIN",), "TRT / tabii": ("TRT",), "A Spor / ATV": ("A Spor", "ATV"), "S Sport": ("S Sport",),
+                   "": ("beIN", "TRT", "A Spor", "ATV")}
+
+
+def add_exact_channels(rows: list, now_tr: datetime) -> list:
+    """'20:00 | A-B (Süper Lig)' satırlarına maçın tam yayın kanalını ekler: '(Süper Lig • beIN Sports 1)'.
+    Kaynaklar: beIN 1-4 kendi akışı, TRT Spor/Yıldız (trthaber), A Spor/ATV (Hürriyet TV rehberi), S Sport/S Sport 2
+    (Live Soccer TV, yalnız futbol). Akışlar yalnız gerektiğinde çekilir; eşleşme yoksa satır olduğu gibi kalır."""
+    rx = re.compile(r"^(\d{1,2}:\d{2})\s*\|\s*(.+?)-(.+?)\s*\(([^()•]+)\)\s*$")
+    parsed = [(r, rx.match(str(r))) for r in rows or []]
+    needs = {get_league_tv_channel(m.group(4)) for _r, m in parsed if m and m.group(4).strip() not in ("EuroLeague", "NBA")}
+    needs &= set(_GUIDE_FAMILIES)
+    if not needs:
+        return rows
+    fams = {f for n in needs for f in _GUIDE_FAMILIES[n]}
+    guide = []
+    if "beIN" in fams:
+        guide += [(c, t, n, None) for c, t, n in fetch_bein_guide(now_tr)]
+    if "TRT" in fams:
+        guide += fetch_trt_guide(now_tr)
+    if fams & {"A Spor", "ATV"}:
+        guide += fetch_hurriyet_guide(now_tr)
+    if "S Sport" in fams:
+        guide += fetch_lstv_guide(now_tr)
+    if not guide:
+        return rows
+    day_iso = now_tr.strftime("%Y-%m-%d")
+    out = []
+    for r, m in parsed:
+        if m:
+            fam = _GUIDE_FAMILIES.get(get_league_tv_channel(m.group(4)))
+            if fam and m.group(4).strip() not in ("EuroLeague", "NBA"):
+                ch = find_guide_channel(m.group(2), m.group(3), m.group(1), day_iso, guide, fam)
+                if not ch and fam == ("A Spor", "ATV") and any(g[0] == "ATV" for g in guide):
+                    ch = "A Spor"  # ATV'nin bugünkü akışında yok: Kupa maçının diğer yayıncısı
+                if ch:
+                    r = f"{m.group(1)} | {m.group(2).strip()}-{m.group(3).strip()} ({m.group(4).strip()} • {ch})"
         out.append(r)
     return out
 
@@ -5683,33 +5836,10 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
     out_dir = Path("dryrun_out")
     out_dir.mkdir(exist_ok=True)
     base = now_tr - timedelta(hours=4)
-    # Yayın kanalı kaynak teşhisi (geçici): sayfalar GitHub sunucusundan açılıyor mu, biçim ne?
-    d1, d2 = base.strftime("%d-%m-%Y"), base.strftime("%Y/%m/%d")
-    for nm, url in (("aspor", f"https://www.aspor.com.tr/yayin-akisi/{d2}"),
-                    ("trtspor", f"https://www.trthaber.com/yayin-akisi/trt-spor/{d1}"),
-                    ("trtspor2", f"https://www.trthaber.com/yayin-akisi/trt-spor-2/{d1}"),
-                    ("hurriyet_atv", "https://www.hurriyet.com.tr/tv-rehberi/yayin-akisi/83/4/atv/"),
-                    ("hurriyet_aspor", "https://www.hurriyet.com.tr/tv-rehberi/yayin-akisi/52/27/a-spor/"),
-                    ("lstv_ssport", "https://www.livesoccertv.com/channels/s-sport-turkey/"),
-                    ("lstv_ssport2", "https://www.livesoccertv.com/channels/s-sport-2-turkey/"),
-                    ("lstv_ssportplus", "https://www.livesoccertv.com/channels/s-sport-plus/"),
-                    ("justwatch_basket", "https://sports.justwatch.com/tr/basketbol"),
-                    ("justwatch_futbol", "https://sports.justwatch.com/tr/futbol")):
-        try:
-            r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-                                                       "Accept-Language": "tr-TR,tr;q=0.9"})
-            (out_dir / f"kanal_{nm}.html").write_text(r.text, encoding="utf-8")
-            print(f"[KANAL] {nm}: HTTP {r.status_code}, {len(r.text)} karakter")
-        except Exception as exc:
-            print(f"[KANAL] {nm}: hata {str(exc)[:120]}")
-    # Ham Maçkolik maç kaydı (yayın kanalı alanı var mı?): ilk 2 futbol, 1 basketbol maçı
-    for sport, n in (("Soccer", 2), ("Basketball", 1)):
-        try:
-            pl = _mackolik_request(base.strftime("%Y-%m-%d"), sport).json()
-            for m in list(((pl.get("data") or {}).get("matches") or {}).values())[:n]:
-                print(f"[HAM {sport}] " + json.dumps(m, ensure_ascii=False)[:1500])
-        except Exception as exc:
-            print(f"[HAM {sport}] alınamadı: {exc}")
+    guides = {"beIN": fetch_bein_guide(now_tr), "TRT": fetch_trt_guide(now_tr), "Hürriyet": fetch_hurriyet_guide(now_tr),
+              "Live Soccer TV": fetch_lstv_guide(now_tr)}
+    for src, g in guides.items():
+        print(f"[KANAL] {src}: {len(g)} kayıt; " + "; ".join(f"{e[0]} {e[1] or e[3]} {e[2][:50]}" for e in g[:6]))
     el_day = sl_day = None
     for ahead in range(0, 7):
         day = base + timedelta(days=ahead)
