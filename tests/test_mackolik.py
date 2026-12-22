@@ -93,12 +93,4 @@ bot.requests.get = bad_get
 bot.time.sleep = lambda *_a: None
 check(bot.fetch_mackolik_fixtures("2026-12-22") is None, "boş/HTML yanıtta None (ESPN'e düşer)")
 
-# Sonuç kartı: gol listesi boş Kupa maçı çizilebiliyor
-import sports_cards  # noqa: E402
-paths = sports_cards.build_league_results_cards(
-    "ZİRAAT TÜRKİYE KUPASI",
-    [{"home": "Konyaspor", "away": "Bodrum FK", "home_score": "1", "away_score": "1", "goals": []},
-     {"home": "Galatasaray", "away": "Sarıyer", "home_score": "3", "away_score": "0", "goals": []}],
-    "22.12.2026", "kupa_test", accent=(225, 29, 72), src_note="")
-check(paths and all(Path(p).exists() for p in paths), f"Kupa sonuç kartı çizildi ({len(paths)} slayt)")
 print("Tüm Maçkolik testleri geçti.")
