@@ -7615,6 +7615,8 @@ def main():
         if not DRY_RUN:  # canlıda yalnız kullanıcının istediği kupa maçı elle paylaşılabilir
             if not try_goal_model_cup(now_tr, data):
                 print("::warning::Maket gol: istenen kupa maçından video çıkmadı.")
+        elif os.getenv("GOAL_VIDEO_URL", "").startswith("oku:"):  # yalnız videodan okuma denemesi (çizim yok)
+            gol_maket.gol_maket_video.read_only(os.environ["GOAL_VIDEO_URL"])
         elif not try_goal_model_reel(now_tr, data, demo=True):
             print("::warning::Deneme: maket gol Reels'i üretilemedi.")
         return

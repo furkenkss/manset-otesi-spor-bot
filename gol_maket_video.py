@@ -14,9 +14,11 @@ import gol_maket_veri as veri
 
 CHANNELS = {"a spor", "atv", "ziraat turkiye kupasi", "bein sports turkiye", "trt spor", "fenerbahce sk", "galatasaray",
             "besiktas jk", "trabzonspor"}
-# Video için en güçlü model önce; diğerleri yedek
-MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")
+# Yalnız güçlü model: flash-lite modelleri bilinen iki golü yanlış okudu (22.12.2026 denemesi). Yoğunsa yeniden denenir.
+MODELS = ("gemini-3.8-flash",)
+TOTAL_SEC = 270          # izlemelerin toplam süresi; tur 20 dk, çizim ve yayına en az 10 dk kalmalı
 LOOKS = 3
+BUSY_WAIT = 15
 _PASS = ("orta", "pas", "ara_pas", "indirme")
 
 
@@ -72,9 +74,18 @@ YANIT yalnız JSON: {{"gol_var": true, "adimlar": [{{"tip": "...", "oyuncu": "..
 
 def _look(url: str, prompt: str, generate, n: int) -> list | None:
     t0 = time.monotonic()
-    r, model = generate({"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": prompt}]}],
-                         "generationConfig": {"temperature": 0.2 * n, "responseMimeType": "application/json"}},
-                        timeout=100, models=list(MODELS))
+    payload = {"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": prompt}]}],
+                         "generationConfig": {"temperature": 0.2 * n, "responseMimeType": "application/json"}}
+    r, model = None, ""
+    while not model:
+        left = TOTAL_SEC - (time.monotonic() - t0)
+        if left < 30:
+            break
+        r, model = generate(payload, timeout=min(180, int(left)), models=list(MODELS))
+        if not model and getattr(r, "status_code", 503) not in (429, 500, 502, 503, 504):
+            break
+        if not model:
+            time.sleep(BUSY_WAIT)
     if not model or r is None:
         print(f"[MAKET] video izlenemedi: {str(getattr(r, 'text', ''))[:200]}")
         return None
@@ -86,7 +97,12 @@ def _look(url: str, prompt: str, generate, n: int) -> list | None:
         steps = obj.get("adimlar")
         ok = obj.get("gol_var") is True and isinstance(steps, list) and steps and all(
             isinstance(s, dict) and s.get("tip") in veri.TIPS for s in steps) and steps[-1]["tip"] in veri.FINISH_TIPS
-        return steps[-4:] if ok else None
+        if not ok:
+            return None
+        # Korneri kullanan aynı zamanda 'orta' diye ikinci kez yazılabiliyor: tek vuruştur
+        steps = [s for i, s in enumerate(steps) if not (i and steps[i - 1]["tip"] in ("korner", "serbest_vurus", "tac") and _kind(s["tip"]) == "pas"
+                                                        and i < len(steps) - 1 and s.get("oyuncu") == steps[i - 1].get("oyuncu"))]
+        return steps[-4:]
     except Exception as exc:
         print(f"[MAKET] video yanıtı okunamadı: {str(exc)[:80]}")
         return None
@@ -146,3 +162,13 @@ def read_goal(video: dict, g: dict, home: str, away: str, generate=None) -> tupl
     if not steps:
         return None, why
     return {"golcu": g["player"], "takim": "ev" if g["side"] == "home" else "dep", "kaleci": "", "adimlar": steps, "kaynak": "video"}, ""
+
+
+def read_only(spec: str) -> None:
+    """Deneme: 'oku:URL|golcü|dakika|ev|deplasman|home/away|asist;...' Çizim yapmadan okunan gelişimi loga yazar."""
+    for one in spec.removeprefix("oku:").split(";"):
+        url, player, minute, home, away, side, assist = (one.split("|") + [""] * 7)[:7]
+        video = info(url)
+        if video:
+            goal, why = read_goal(video, dict(player=player, minute=minute, side=side or "home", assist=assist), home, away)
+            print(f"[MAKET] OKUMA {player} {minute}': " + (json.dumps(goal["adimlar"], ensure_ascii=False) if goal else why), flush=True)
