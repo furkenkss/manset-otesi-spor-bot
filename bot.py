@@ -2273,6 +2273,10 @@ LEAGUE_TV_CHANNELS_TR = {
     "konf. ligi": "TRT / tabii",
     "euroleague": "S Sport",
     "nba": "S Sport",
+    # 2026-27 yayıncıları (22.12.2026'da kontrol edildi: CNBC-e ve Ensonhaber yayın rehberleri, A Spor duyurusu)
+    "türkiye kupası": "A Spor / ATV",
+    "tff süper kupa": "A Spor / ATV",
+    "fa cup": "TRT / tabii",
 }
 
 
@@ -2414,6 +2418,65 @@ _LEAGUE_BADGE_COLORS = {
 }
 
 
+# Maç listelerinde ülke başlıkları (kullanıcı isteği 22.12.2026: Türkiye ayrı, İtalya ayrı). Sıra ekrandaki sıradır.
+COUNTRY_LEAGUES = [
+    ("Türkiye", ("Süper Lig", "Türkiye Kupası", "TFF Süper Kupa", "1. Lig")),
+    ("Avrupa Kupaları", ("Şamp. Ligi", "Avrupa Ligi", "Konf. Ligi")),
+    ("İngiltere", ("PL", "FA Cup", "EFL Kupası")),
+    ("İspanya", ("La Liga", "Kral Kupası", "İspanya Süper Kupası")),
+    ("İtalya", ("Serie A", "İtalya Kupası", "İtalya Süper Kupası")),
+    ("Almanya", ("Bundesliga", "Almanya Kupası")),
+    ("Fransa", ("Ligue 1", "Fransa Kupası")),
+    ("Basketbol EuroLeague", ("EuroLeague",)),
+]
+OTHER_COUNTRY = "Diğer Maçlar"
+COUNTRY_ORDER = [name for name, _lbls in COUNTRY_LEAGUES] + [OTHER_COUNTRY]
+_COUNTRY_OF_LEAGUE = {lbl: name for name, lbls in COUNTRY_LEAGUES for lbl in lbls}
+_DAY_FULL_NAMES = {"cmt": "CUMARTESİ", "paz": "PAZAR", "pzt": "PAZARTESİ", "sal": "SALI", "çar": "ÇARŞAMBA",
+                   "per": "PERŞEMBE", "cum": "CUMA"}
+
+
+_WEEK_ORDER = ("PAZARTESİ", "SALI", "ÇARŞAMBA", "PERŞEMBE", "CUMA", "CUMARTESİ", "PAZAR")
+
+
+def league_country(label: str) -> str:
+    """Lig/kupa etiketinin ülkesi ('PL • beIN Sports 1' -> 'İngiltere')."""
+    return _COUNTRY_OF_LEAGUE.get(split_league_label(label)[0], OTHER_COUNTRY)
+
+
+def country_title(name: str) -> str:
+    """Başlık yazımı: 'İngiltere' -> 'İNGİLTERE'."""
+    return name.replace("i", "İ").replace("ı", "I").upper()
+
+
+def _row_day_name(row: str) -> str:
+    m = re.match(r"^(Cmt|Paz|Pzt|Sal|Çar|Per|Cum)\s+", row or "", re.IGNORECASE)
+    return _DAY_FULL_NAMES.get(m.group(1).lower(), "") if m else ""
+
+
+def group_rows_by_country(rows: list) -> list:
+    """'[Gün] HH:MM | Ev-Dep (Lig)' satırlarını [(başlık, satırlar)] yapar: gün, ülke (COUNTRY_ORDER), sonra saat sırası."""
+    days = sorted({_row_day_name(r) for r in rows}, key=["", *_WEEK_ORDER].index)
+    groups = {}
+    for r in rows:
+        lg = re.search(r"\(([^()]+)\)[^()]*$", r)
+        tm = re.search(r"(\d{1,2}):(\d{2})", r)
+        key = (days.index(_row_day_name(r)), COUNTRY_ORDER.index(league_country(lg.group(1) if lg else "")))
+        groups.setdefault(key, []).append(((int(tm.group(1)), int(tm.group(2))) if tm else (99, 0), r))
+    out = []
+    for (d, c) in sorted(groups):
+        title = country_title(COUNTRY_ORDER[c])
+        out.append((f"{days[d]} • {title}" if days[d] else title,
+                    [r for _t, r in sorted(groups[(d, c)], key=lambda x: x[0])]))
+    return out
+
+
+def country_caption(rows: list) -> str:
+    """Açıklama metni: ülke başlığı ve altında o ülkenin maçları."""
+    return "\n\n".join(hdr + "\n" + "\n".join(append_tv_channel_to_row(r) for r in grp)
+                       for hdr, grp in group_rows_by_country(rows))
+
+
 def build_table_card_image(
     badge: str,
     title: str,
@@ -2424,7 +2487,9 @@ def build_table_card_image(
     out_path: Path,
     is_story: bool = False,
     accent=ACCENT_EMERALD,
+    by_country: bool = False,
 ):
+    """by_country: maç satırları ülke başlıkları altında, başlık içinde saate göre dizilir (kullanıcı isteği 22.12.2026)."""
     W, H = (1080, 1920) if is_story else (1080, 1350)
     canvas = _render_editorial_backdrop(W, H, accent)
     draw = ImageDraw.Draw(canvas)
@@ -2474,37 +2539,38 @@ def build_table_card_image(
         print(f"QA Asistanı ({badge}): {', '.join(_qa_row_fixes)}")
 
     display_rows = rows[:8]
-    # Gün ayrımı (Cmt / Paz) kontrolü
-    day_prefixes = []
-    for rt in display_rows:
-        m = re.match(r"^(Cmt|Paz|Pzt|Sal|Çar|Per|Cum)\s+", rt, re.IGNORECASE)
-        day_prefixes.append(m.group(1).upper() if m else "")
-    has_day_groups = len({d for d in day_prefixes if d}) >= 2
-
-    day_full_map = {
-        "CMT": "CUMARTESİ", "PAZ": "PAZAR", "PZT": "PAZARTESİ",
-        "SAL": "SALI", "ÇAR": "ÇARŞAMBA", "PER": "PERŞEMBE", "CUM": "CUMA",
-    }
+    # Satırların üstündeki başlıklar: ülke (by_country) ya da gün (Cmt / Paz); boşsa başlık çizilmez
+    if by_country:
+        sections = group_rows_by_country(display_rows)
+        display_rows = [r for _hdr, grp in sections for r in grp]
+        row_headers = [hdr for hdr, grp in sections for _r in grp]
+    else:
+        row_headers = [_row_day_name(r) for r in display_rows]
+        if len({x for x in row_headers if x}) < 2:
+            row_headers = [""] * len(display_rows)
 
     avail_h = (1650 if is_story else 1170) - y
-    day_hdr_count = len({d for d in day_prefixes if d}) if has_day_groups else 0
-    day_hdr_h = 44 if is_story else 36
+    hdr_count = len({x for x in row_headers if x})
+    hdr_h = 44 if is_story else 36
+    hdr_pad = 10
     gap = 16 if is_story else 12
-    total_overhead = day_hdr_count * day_hdr_h + max(len(display_rows) - 1, 0) * gap
-    card_h = max(72, min(114 if is_story else 88, (avail_h - total_overhead) // max(len(display_rows), 1)))
+    if hdr_count > 4 and not is_story:
+        hdr_h, hdr_pad, gap = 32, 5, 8
+    total_overhead = hdr_count * hdr_h + max(hdr_count - 1, 0) * hdr_pad + max(len(display_rows) - 1, 0) * gap
+    card_h = max(54 if by_country else 72,
+                 min(114 if is_story else 88, (avail_h - total_overhead) // max(len(display_rows), 1)))
 
-    last_day = None
+    last_hdr = ""
     for idx, row_text in enumerate(display_rows):
-        d_code = day_prefixes[idx]
-        if has_day_groups and d_code and d_code != last_day:
-            if last_day is not None:
-                y += 10
-            lbl = day_full_map.get(d_code, d_code)
-            draw.text((84, y + day_hdr_h // 2 - 2), lbl, font=font_day, fill=(*readable_on_dark(accent), 235), anchor="lm")
+        lbl = row_headers[idx]
+        if lbl and lbl != last_hdr:
+            if last_hdr:
+                y += hdr_pad
+            draw.text((84, y + hdr_h // 2 - 2), lbl, font=font_day, fill=(*readable_on_dark(accent), 235), anchor="lm")
             lbl_w = draw.textbbox((0, 0), lbl, font=font_day)[2]
-            draw.line([(98 + lbl_w, y + day_hdr_h // 2 - 2), (W - 76, y + day_hdr_h // 2 - 2)], fill=(255, 255, 255, 26), width=1)
-            y += day_hdr_h
-            last_day = d_code
+            draw.line([(98 + lbl_w, y + hdr_h // 2 - 2), (W - 76, y + hdr_h // 2 - 2)], fill=(255, 255, 255, 26), width=1)
+            y += hdr_h
+            last_hdr = lbl
 
         # Glassmorphic koyu satır kartı + ince kenarlık
         fill_col = (18, 28, 48, 215) if idx % 2 == 0 else (14, 22, 39, 200)
@@ -2533,13 +2599,17 @@ def build_table_card_image(
             right_limit = W - 98
             if lg_str:
                 tv_ch = get_league_tv_channel(lg_str)
-                pill_txt = f"{lg_str} • {tv_ch}" if (tv_ch and tv_ch.lower() not in lg_str.lower()) else lg_str
-                p_font = load_font(19 if tv_ch else 21, bold=True)
-                lbb = draw.textbbox((0, 0), pill_txt, font=p_font)
-                lw = lbb[2] - lbb[0] + 26
+                # Lig üstte, kanal altta: tek satırlık uzun etiket takım adına ve logoya yer bırakmıyordu
+                lg_only = split_league_label(lg_str)[0]
+                pill_lines = [lg_only, tv_ch] if (tv_ch and tv_ch.lower() not in lg_only.lower()) else [lg_only]
+                p_font = load_font(18 if len(pill_lines) == 2 else 21, bold=True)
+                lw = int(max(draw.textlength(ln, font=p_font) for ln in pill_lines)) + 26
+                ph = 24 if len(pill_lines) == 2 else 19
                 lx1, lx2 = right_limit - lw, right_limit
-                draw.rounded_rectangle([(lx1, y + card_h // 2 - 19), (lx2, y + card_h // 2 + 19)], radius=10, fill=(*lg_color, 44), outline=(*lg_color, 165), width=1)
-                draw.text(((lx1 + lx2) // 2, y + card_h // 2), pill_txt, font=p_font, fill=(248, 250, 252), anchor="mm")
+                draw.rounded_rectangle([(lx1, y + card_h // 2 - ph), (lx2, y + card_h // 2 + ph)], radius=10, fill=(*lg_color, 44), outline=(*lg_color, 165), width=1)
+                for li, ln in enumerate(pill_lines):
+                    ly = y + card_h // 2 + (li * 22 - 11 if len(pill_lines) == 2 else 0)
+                    draw.text(((lx1 + lx2) // 2, ly), ln, font=p_font, fill=(248, 250, 252), anchor="mm")
                 right_limit = lx1 - 18
 
             # Orta takım adı (otomatik sığdırma)
@@ -2766,13 +2836,13 @@ def _fixture_rows_to_dicts(rows: list) -> list:
         g = [x for x in m.groups() if x is not None]
         t, home, away, lg = (x.strip() for x in g[:4])
         out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": split_league_label(lg)[0],
-                    "tv": get_league_tv_channel(lg) or ""})
+                    "tv": get_league_tv_channel(lg) or "", "group": country_title(league_country(lg))})
     return out[:8]
 
 
 def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict):
     """Günün fikstürünü animasyonlu Reels olarak yayınlar. Dönen: yayın sonucu ya da video üretilemezse None."""
-    items = _fixture_rows_to_dicts(rows)
+    items = _fixture_rows_to_dicts([r for _hdr, grp in group_rows_by_country(rows) for r in grp])
     if not items or len(items) < len(rows) // 2:
         print("Fikstür Reels: satırlar okunamadı, kart Post'una dönülüyor.")
         return None
@@ -2964,31 +3034,31 @@ def mackolik_score_line(ev: dict) -> str:
 
 def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8, max_slides: int = 10):
     """groups: etiket -> [(büyük_kulüp 0/1, 'HH:MM', satır)].
-    Dönen: (öne çıkanlar [(…)] saat sıralı, lig sayfaları [(başlık, alt başlık, satırlar)]).
+    Dönen: (öne çıkanlar [(…)] ülke ve saat sıralı, ülke sayfaları [(başlık, alt başlık, satırlar)]).
     Öne çıkanlar: önce Türk büyük kulüpleri, sonra her ligin en erken maçı sırayla (tek lig slaytı doldurmasın).
-    Lig sayfaları yalnız maç sayısı öne çıkanlara sığmıyorsa (tek kart zaten tüm ligleri gösterir); carousel 10 görseli aşmaz."""
-    order = groups_in_order(groups)
+    Ülke sayfaları (Türkiye ayrı, İtalya ayrı; içinde saat sırası) yalnız maç sayısı öne çıkanlara sığmıyorsa çıkar;
+    carousel 10 görseli aşmaz."""
     ranked = []
-    for lbl in order:
+    for lbl in groups_in_order(groups):
         for rank, m in enumerate(sorted(groups[lbl], key=lambda x: (x[0], x[1]))):
-            ranked.append(((m[0], rank, m[1]), m))
+            ranked.append(((m[0], rank, m[1]), COUNTRY_ORDER.index(league_country(lbl)), m))
     ranked.sort(key=lambda x: x[0])
-    highlight = sorted([m for _k, m in ranked[:highlight_n]], key=lambda x: x[1])
-    total = sum(len(groups[lbl]) for lbl in order)
+    highlight = [m for _k, _c, m in sorted(ranked[:highlight_n], key=lambda x: (x[1], x[2][1]))]
     pages = []
-    # Tüm maçlar tek karta sığıyorsa (≤8) lig slaytları 1-2 maçlık boş sayfalar olur: carousel yok, tek kart/Reels
-    if total > highlight_n:
-        for lbl in order:
-            lg_rows = [m[2][:52] for m in sorted(groups[lbl], key=lambda x: x[1])]
+    # Tüm maçlar tek karta sığıyorsa (≤8) ülke slaytları 1-2 maçlık boş sayfalar olur: carousel yok, tek kart/Reels
+    if len(ranked) > highlight_n:
+        for ci_, country in enumerate(COUNTRY_ORDER):
+            rows = [m[2] for _k, c, m in sorted(ranked, key=lambda x: x[2][1]) if c == ci_]
+            if not rows:
+                continue
             # Dengeli bölme (9 maç -> 5+4; 8+1 gibi yarım slayt olmasın)
-            n_chunks = -(-len(lg_rows) // per_slide)
-            size = -(-len(lg_rows) // n_chunks)
-            chunks = [lg_rows[i:i + size] for i in range(0, len(lg_rows), size)]
-            for ci, chunk in enumerate(chunks):
-                sub = f"{len(lg_rows)} maç • Saatler TSİ"
-                if len(chunks) > 1:
-                    sub = f"{ci + 1}/{len(chunks)} • " + sub
-                pages.append((FIXTURE_TITLES.get(lbl, lbl.upper()), sub, chunk))
+            n_chunks = -(-len(rows) // per_slide)
+            size = -(-len(rows) // n_chunks)
+            for i in range(0, len(rows), size):
+                sub = f"{len(rows)} maç • Saatler TSİ"
+                if n_chunks > 1:
+                    sub = f"{i // size + 1}/{n_chunks} • " + sub
+                pages.append((country_title(country), sub, rows[i:i + size]))
         pages = pages[:max_slides - 1]
     return highlight, pages
 
@@ -3071,7 +3141,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
 
     # 0C. SABAH GÜNLÜK MAÇ FİKSTÜRÜ (9-13 TSİ — TÜM LİGLER + KUPALAR)
     # Kullanıcı isteği (21.12.2026): fikstür yalnız Süper Lig'le dolmasın; diğer ligler ve liglerin kupa maçları da
-    # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her lig/kupa için ayrı slayt. Toplam ≤8 maç
+    # carousel'de. 1. slayt öne çıkanlar (her ligden), ardından her ülke için ayrı slayt (içinde saat sırası). Toplam ≤8 maç
     # varsa (hepsi tek kartta) ya da akış duraklatıldıysa eski animasyonlu Reels (o da olmazsa kart Post'u).
     if mode == "post" and 9 <= h <= 13 and "daily_fixture_noon" not in done_specials:
         groups = {}  # lig etiketi -> [(büyük_kulüp, saat, satır)]
@@ -3110,14 +3180,15 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             pass
         selected_m, league_pages = plan_fixture_carousel(groups)
         if selected_m:
-            rows = add_exact_channels([m[2][:52] for m in selected_m], now_tr)
+            rows = add_exact_channels([m[2] for m in selected_m], now_tr)
             league_pages = [(t, sub, add_exact_channels(r, now_tr)) for t, sub, r in league_pages]
             n_total = sum(len(v) for v in groups.values())
             use_carousel = bool(league_pages) and not _feed_paused()
-            caption_rows = "\n".join(append_tv_channel_to_row(r) for r in rows)
+            caption_rows = country_caption(rows)
             if use_carousel:
-                caption_rows = "ÖNE ÇIKANLAR:\n" + caption_rows + "\n\nKaydır, tüm maçlar slaytlarda: " + ", ".join(
-                    f"{lbl} ({len(groups[lbl])})" for lbl in groups_in_order(groups))
+                per_country = {c: sum(len(v) for lbl, v in groups.items() if league_country(lbl) == c) for c in COUNTRY_ORDER}
+                caption_rows = "ÖNE ÇIKANLAR\n\n" + caption_rows + "\n\nKaydır, tüm maçlar slaytlarda: " + ", ".join(
+                    f"{c} ({n})" for c, n in per_country.items() if n)
             caption = (
                 f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
                 + caption_rows
@@ -3136,7 +3207,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?",
                 (f"Öne çıkanlar • {n_total} maç, kaydır" if use_carousel else "Tüm başlama saatleri TSİ"),
-                rows, "", date_str, POST_IMAGE, is_story=False
+                rows, "", date_str, POST_IMAGE, is_story=False, by_country=True
             )
             _p_ok = None
             if use_carousel:
@@ -3148,7 +3219,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 urls = [upload_to_imgbb(p) for p in slide_paths]
                 _arm_special(data, done_specials, "daily_fixture_noon")
                 _p_ok = publish_carousel_post(urls, sanitize_and_validate_caption(caption), review_image=POST_IMAGE)
-                write_step_summary("CAROUSEL - GÜNÜN FİKSTÜRÜ", "Lig lig maç programı",
+                write_step_summary("CAROUSEL - GÜNÜN FİKSTÜRÜ", "Ülke ülke maç programı",
                                    f"{n_total} maç, {len(slide_paths)} slayt")
             else:
                 _arm_special(data, done_specials, "daily_fixture_noon")
@@ -3160,7 +3231,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
-                rows, "", date_str, STORY_IMAGE, is_story=True
+                rows, "", date_str, STORY_IMAGE, is_story=True, by_country=True
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if "daily_fixture_noon" not in done_specials:
@@ -3214,10 +3285,10 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         selected_md = matches[:8]
         selected_md.sort(key=lambda x: x[1])
         if selected_md:
-            rows = add_exact_channels([m[2][:52] for m in selected_md], now_tr)
+            rows = add_exact_channels([m[2] for m in selected_md], now_tr)
             build_table_card_image(
                 "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
-                rows, "", date_str, STORY_IMAGE, is_story=True
+                rows, "", date_str, STORY_IMAGE, is_story=True, by_country=True
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("matchday")
@@ -3280,10 +3351,10 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         selected_wk = wk_matches[:8]
         selected_wk.sort(key=lambda x: (x[1], x[2]))
         if selected_wk:
-            rows = [m[3][:50] for m in selected_wk]
+            rows = [m[3] for m in selected_wk]
             caption = (
                 f"[HAFTA SONU REHBERİ] {sat_dt.strftime('%d.%m')} - {sun_dt.strftime('%d.%m')} Maç Programı\n\n"
-                + "\n".join(append_tv_channel_to_row(r) for r in rows)
+                + country_caption(rows)
                 + "\n\nHafta sonunun en çok beklediğiniz maçı hangisi?\n\n"
                 "@mansetotesispor\n#HaftaSonuRehberi #SüperLig #MaçProgramı #Futbol #ManşetÖtesiSpor"
             )
@@ -3298,14 +3369,14 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption = qa_data["caption"]
             build_table_card_image(
                 "HAFTA SONU REHBERİ", "HAFTA SONU HANGİ MAÇLAR VAR?", "Cumartesi & Pazar • Saatler TSİ",
-                rows, "", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248)
+                rows, "", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248), by_country=True
             )
             _arm_special(data, done_specials, "weekend_guide")
             _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "weekend_guide", count_key, _p_ok)
             build_table_card_image(
                 "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
-                rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248)
+                rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248), by_country=True
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if "weekend_guide" not in done_specials:
@@ -6382,6 +6453,61 @@ def _series_matches(now_tr: datetime) -> list:
     return list(uniq.values())[:2]
 
 
+def _series_kickoff(now_tr: datetime):
+    """Serideki haber henüz oynanmamış bir maçı anlatıyorsa 'gün saat • kanal' bulan işlev (kullanıcı isteği 22.12.2026).
+    Önce maç programı (futbol: Maçkolik, basketbol: EuroLeague); programda yoksa yalnız metin 'yarın ... saat 20.00' diyorsa.
+    Kanal: haberin yazdığı kanal > beIN akışındaki tam kanal > ligin yayıncısı; bilinmiyorsa yalnız saat."""
+    games = {}
+
+    def _load():
+        ft, bb = [], []
+        for ahead in range(3):
+            for ev in fetch_mackolik_fixtures((now_tr + timedelta(days=ahead)).strftime("%Y-%m-%d")) or []:
+                if ev["state"] == "pre" and ev["substate"] not in MACKOLIK_SKIP_SUBSTATES:
+                    ft.append(ev)
+        for ev in fetch_euroleague_games(now_tr):
+            if ev["tr_date"] and not ev["played"]:
+                bb.append(dict(ev, label="EuroLeague"))
+        for lst in (ft, bb):
+            for ev in lst:
+                ev["when"] = datetime.strptime(f"{ev['tr_date']} {ev['tr_time']}", "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
+        games.update(football=ft, basketball=bb)
+
+    def _in_text(name: str, words: set) -> bool:
+        toks = _team_tokens(name)
+        return bool(toks) and all(any(w.startswith(t) for w in words) for t in toks)
+
+    def find(it: dict) -> str:
+        text = f"{it.get('t', '')}. {it.get('s', '')}"
+        low = _tr_lower(text)
+        words = set(re.findall(r"[a-z0-9]+", low.translate(str.maketrans("çğıöşüâî", "cgiosuai"))))
+        said = gunluk_seri.text_channel(text)
+        branch = gunluk_seri.topic_of(text, "sport")[0]
+        if not re.search(r"kadın|u\d\d|gençler ligi|akademi", low) and branch not in ("VOLEYBOL", "NBA"):
+            if not games:
+                _load()
+            for ev in games["basketball" if branch == "BASKETBOL" else "football"]:
+                if now_tr < ev["when"] < now_tr + timedelta(days=3) and _in_text(ev["home"], words) and _in_text(ev["away"], words):
+                    ch = said
+                    if not ch and get_league_tv_channel(ev["label"]) == "beIN Sports":
+                        ch = find_bein_channel(ev["home"], ev["away"], ev["tr_time"], fetch_bein_guide(ev["when"]))
+                    return gunluk_seri.kickoff_label(ev["when"], ch or get_league_tv_channel(ev["label"]))
+        tm = re.search(r"saat (\d{1,2})[.:](\d{2})", low)
+        if tm and re.search(r"\byarın\b", low) and int(tm.group(1)) < 24 and int(tm.group(2)) < 60:
+            if it.get("fresh"):
+                written = now_tr - timedelta(minutes=float((it.get("_art") or {}).get("age_minutes") or 0))
+            elif it.get("d"):
+                written = datetime.strptime(str(it["d"])[:10], "%Y-%m-%d").replace(tzinfo=TR_TZ)
+            else:
+                return ""
+            when = (written + timedelta(days=1)).replace(hour=int(tm.group(1)), minute=int(tm.group(2)), second=0, microsecond=0)
+            if when > now_tr:
+                return gunluk_seri.kickoff_label(when, said)
+        return ""
+
+    return find
+
+
 def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     """Günlük seri "GECENİN 3 OLAYI" (gunluk_seri.py): gece bir Reels turunun yerine geçer (eski "günün spor gündemi" listesi).
     3 sağlam madde yoksa ya da üretim/kurul başarısızsa False: tur normal akışla sürer."""
@@ -6401,7 +6527,8 @@ def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
     items = gunluk_seri.pick_episode(
         "sport", data, now_tr, matches=_series_matches(now_tr),
         fetch_fresh=lambda: fetch_candidate_news(set()), prepare=_prepare,
-        enrich=lambda link, summ, title: enrich_summary_from_url(link, summ, title=title), generate=generate_content)
+        enrich=lambda link, summ, title: enrich_summary_from_url(link, summ, title=title), generate=generate_content,
+        kickoff=_series_kickoff(now_tr))
     return _publish_daily_series("sport", items, now_tr, data, dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
 
 
@@ -6659,17 +6786,32 @@ def run_logo_demo(now_tr: datetime, date_str: str) -> None:
     import sports_cards
     out = Path("dryrun_out")
     out.mkdir(exist_ok=True)
-    rows, missing = [], set()
+    n_rows, missing, best = 0, set(), []
     for ahead in range(0, 3):
+        groups = {}
         for ev in fetch_mackolik_fixtures((now_tr + timedelta(days=ahead)).strftime("%Y-%m-%d")) or []:
             for n in (ev["home"], ev["away"]):
                 if takim_logo.get(n) is None:
                     missing.add(n)
-            rows.append(f"{ev['tr_time']} | {_card_team(ev['home'])}-{_card_team(ev['away'])} ({ev['label']})")
-    print(f"Logo denemesi: {len(rows)} maç, logosu bulunamayan takımlar: {', '.join(sorted(missing)) or 'yok'}")
-    for i in range(0, min(len(rows), 24), 8):
-        build_table_card_image("GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Deneme", rows[i:i + 8], "", date_str,
-                               out / f"logo_fikstur_{i // 8}.jpg")
+            line = f"{ev['tr_time']} | {_card_team(ev['home'])}-{_card_team(ev['away'])} ({ev['label']})"
+            groups.setdefault(ev["label"], []).append((0 if any(b in line.lower() for b in TURKISH_BIG_CLUBS) else 1, ev["tr_time"], line))
+            n_rows += 1
+        picked, pages = plan_fixture_carousel(groups)
+        rows = [m[2] for m in picked]
+        if len(group_rows_by_country(rows)) > len(group_rows_by_country(best)):
+            best = rows
+        for i, (title, sub, pg) in enumerate([("BUGÜN HANGİ MAÇLAR VAR?", "Deneme", rows)] * bool(rows) + pages):
+            build_table_card_image("GÜNÜN FİKSTÜRÜ", title, sub, pg, "", date_str, out / f"logo_fikstur_{ahead}_{i}.jpg", by_country=i == 0)
+        if rows:
+            print(f"--- {ahead} gün sonrası açıklaması ---\n{country_caption(rows)}")
+    if best:
+        build_table_card_image("MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Deneme", best, "", date_str, out / "logo_fikstur_story.jpg",
+                               is_story=True, by_country=True)
+        data_reels.render_fixture_reel(
+            out / "logo_fikstur_reels.mp4", _fixture_rows_to_dicts([r for _h, g in group_rows_by_country(best) for r in g]),
+            title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?", date_str=now_tr.strftime("%d.%m.%Y"),
+            source_note="Saatler TSİ", brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)), crest_fn=takim_logo.match_crests)
+    print(f"Logo denemesi: {n_rows} maç, logosu bulunamayan takımlar: {', '.join(sorted(missing)) or 'yok'}")
     st = fetch_superlig_standings(limit=None)
     for r in st:
         r["team"] = normalize_tr_sports_name(r["team"])

@@ -28,6 +28,7 @@ DURATION = INTRO_SEC + ITEMS * ITEM_SEC
 MAX_TRIES = 2          # aynı gün en çok bu kadar tur denenir; sonra tur normal haber Reels'ine kalır
 MAX_HEAD = 90
 MAX_DETAIL = 130
+KICK_H = 100            # maç saati + kanal şeridinin boyu
 STATE_KEY = "gunluk_seri"
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 
@@ -94,8 +95,9 @@ _SPORT_TOPICS = (
     ("FUTBOL", r"galatasaray|fenerbahçe|beşiktaş|trabzonspor", 30),
 )
 _SPORT_EXCLUDE = (r"öldü|hayatını kaybet|vefat|cenaze|kalp krizi|kavga|saldırı|şiddet|tutuk|gözaltı|bahis|iddaa|şike|filistin|israil|"
-                  r"iddia|canlı yayın|hangi kanalda|saat kaçta|muhtemel")
-# "Gecenin olayı" olmuş bitmiş olaydır: o gün oynanacak maçın duyurusu gece yayınlanınca bayat kalır
+                  r"iddia|muhtemel")
+_SPORT_TITLE_EXCLUDE = r"canlı yayın|hangi kanalda|saat kaçta"  # metinde kanal bilgisi olabilir, başlıkta rehber haberidir
+# "Gecenin olayı" olmuş bitmiş olaydır: maç duyurusu yalnız maç henüz başlamadıysa ve saati biliniyorsa ("kickoff") girer
 _UPCOMING_RE = re.compile(r"konuk edecek|konuk olacak|karşılaşacak|karşı karşıya gel(?:ecek|iyor)|sahaya çıkacak|"
                           r"\d{2}[.:]\d{2}['’]?\w*\s+(?:\w+\s+){0,2}(?:başlayacak|oynanacak)|maçın(?:ın)? konuğu")
 _BIG_CLUBS = ("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor")
@@ -229,6 +231,31 @@ def big_figure(title: str, kind: str) -> str:
     return ""
 
 
+# Haber metninde açıkça yazan yayıncı (uzun ad önce: "beIN Sports 1", "S Sport 2")
+_CHANNEL_RE = re.compile(_B + r"(beın sports (?:haber|max ?\d|\d)|bein sports (?:haber|max ?\d|\d)|s sport plus|s sport 2|s sport|trt spor yıldız|trt spor|trt 1|"
+                         r"a spor|a2|atv|ht spor|tivibu spor ?\d?|tabii|tv8,5|tv8|dmax|exxen|ekol sports)(?![\wçğıöşü])")
+_CHANNEL_NAMES = {"trt spor": "TRT Spor", "trt spor yıldız": "TRT Spor Yıldız", "trt 1": "TRT 1", "a spor": "A Spor", "a2": "A2", "atv": "ATV",
+                  "ht spor": "HT Spor", "s sport": "S Sport", "s sport 2": "S Sport 2", "s sport plus": "S Sport Plus", "tabii": "tabii",
+                  "tv8": "TV8", "tv8,5": "TV8,5", "dmax": "DMAX", "exxen": "Exxen", "ekol sports": "Ekol Sports"}
+
+
+def text_channel(text: str) -> str:
+    """Haberin kendi yazdığı yayın kanalı ('canlı yayınlanacak' cümlesinden); yoksa boş."""
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])", str(text or "")):
+        low = _low(sent)
+        m = _CHANNEL_RE.search(low) if re.search(r"yayın|ekran", low) else None
+        if m:
+            name = m.group(1).replace("beın", "bein")
+            return _CHANNEL_NAMES.get(name) or (name.replace("bein sports", "beIN Sports").replace("haber", "Haber").replace("max", "MAX")
+                                                .replace("tivibu spor", "Tivibu Spor"))
+    return ""
+
+
+def kickoff_label(when: datetime, channel: str = "") -> str:
+    """'23 Aralık 20:30 • A Spor'. Gün tarihle yazılır: video ertesi gün de izleniyor, 'yarın' yanlış anlaşılır."""
+    return f"{when.day} {MONTHS[when.month - 1]} {when:%H:%M}" + (f" • {channel}" if channel else "")
+
+
 # ---------------------------------------------------------------- seçim
 def score_item(it: dict, kind: str, now_tr: datetime) -> int:
     """0 ya da altı: seriye girmez."""
@@ -236,7 +263,7 @@ def score_item(it: dict, kind: str, now_tr: datetime) -> int:
     low = _low(f"{it.get('t_orig') or ''} {title} {summ}")
     if re.search(_B + "(?:" + (_NEWS_EXCLUDE if kind == "news" else _SPORT_EXCLUDE) + ")", low):
         return 0
-    if kind == "sport" and _UPCOMING_RE.search(low):
+    if kind == "sport" and (re.search(_SPORT_TITLE_EXCLUDE, _low(title)) or (_UPCOMING_RE.search(low) and not it.get("kickoff"))):
         return 0
     if len(title) < 20 or _DIRTY_RE.search(title):
         return 0
@@ -511,9 +538,16 @@ def published_items(data: dict, now_tr: datetime) -> list:
 
 
 def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, enrich=None, is_world=None,
-                 generate=None, filler=None) -> list:
+                 generate=None, filler=None, kickoff=None) -> list:
     """Bölümün 3 maddesi ya da boş liste. Önce yeni RSS adayları ve paylaştıklarımız birlikte puanlanır;
-    yalnız seçilen yeni adaylar `prepare` (sayfa metni + doğrulama) adımına gider."""
+    yalnız seçilen yeni adaylar `prepare` (sayfa metni + doğrulama) adımına gider.
+    kickoff(madde) -> henüz oynanmamış maçın 'gün saat • kanal' yazısı ya da '' (sporda bot.py verir)."""
+    def add_kickoff(it):
+        if kickoff and not it.get("ready"):
+            try:
+                it["kickoff"] = kickoff(it)
+            except Exception as exc:
+                print(f"[SERİ] Maç saati bulunamadı: {str(exc)[:80]}")
     pool = list(matches) + published_items(data, now_tr)
     if fetch_fresh:
         try:
@@ -534,6 +568,8 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
     if kind == "news" and is_world:
         for it in pool:
             it["world"] = bool(is_world({"title": it["t"], "summary": it.get("s", ""), "category": it.get("c", "")}))
+    for it in pool:
+        add_kickoff(it)
     ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=18)
     ready = []
     for it in ranked:
@@ -548,6 +584,7 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
                 print(f"[SERİ] Haber hazırlanamadı: {str(exc)[:80]}")
                 continue
             it["t"], it["s"] = art["title"], clean_text(art.get("summary", ""), art["title"])[:700]
+            add_kickoff(it)
             if score_item(it, kind, now_tr) <= 0:
                 continue  # tam metin gelince seri dışı kaldı (dava, siyaset, yatırım...)
         elif it.get("link") and enrich and not it.get("ready"):
@@ -557,6 +594,7 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
                     it["s"] = full
             except Exception as exc:
                 print(f"[SERİ] Tam metin alınamadı: {str(exc)[:80]}")
+            add_kickoff(it)
             if score_item(it, kind, now_tr) <= 0:
                 continue
         ready.append(it)
@@ -584,7 +622,8 @@ def build_caption(kind: str, items: list, no: int, now_tr: datetime, follow_line
     rows = []
     for n, it in enumerate(items, 1):
         head = it["t"] if it.get("teams") else it["head"]
-        rows.append(f"{n}. {head}." + (f" {it['detail']}" if it.get("detail") else ""))
+        rows.append(f"{n}. {head}." + (f" {it['detail']}" if it.get("detail") else "")
+                    + (f" Maç: {it['kickoff']}." if it.get("kickoff") else ""))
     # Hashtag o günün konularından (içerikle ilgisiz etiket yok), toplam en çok 5
     topics = [re.sub(r"[^a-zçğıöşü0-9]", "", dr._tr_lower(it.get("topic") or "")) for it in items]
     tags = list(cfg["tags"]) + [f"#{t}" for t in topics if t]
@@ -649,11 +688,12 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         scenes.append({"big": fit(big, dr.CONTENT_W, 230 if it.get("big") else 150, 70, True, 1),
                        "head": fit(it["head"], dr.CONTENT_W, 74, 50, True, 4),
                        "detail": fit(it["detail"], dr.CONTENT_W - 88, 44, 34, False, 4) if it.get("detail") else None,
+                       "kick": fit("Maç: " + it["kickoff"], dr.CONTENT_W - 88, 46, 30, True, 1) if it.get("kickoff") else None,
                        "topic": dr._tr_upper(it.get("topic") or it.get("c") or "")})
         s = scenes[-1]
         det = s["detail"]
         body = s["big"][2] * 1.15 + 36 + len(s["head"][1]) * s["head"][2] * 1.2 \
-            + (54 + len(det[1]) * det[2] * 1.35 + 76 if det else 0)
+            + (54 + len(det[1]) * det[2] * 1.35 + 76 if det else 0) + (KICK_H + 28 if s["kick"] else 0)
         lgs = logos[len(scenes) - 1]
         s["logo_at"], size = place_logos(s["big"], body, len(lgs))
         s["logo_size"], s["logos"] = size, [takim_logo.ready(lg, size) for lg in lgs]
@@ -711,7 +751,8 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         head_h = len(hl) * hs * 1.2
         det_h = (len(det[1]) * det[2] * 1.35 + 76) if det else 0
         at, size = s["logo_at"], s["logo_size"]
-        total = bs * 1.15 + 36 + head_h + (54 + det_h if det else 0) + (size + 30 if at == "top" else 0)
+        total = bs * 1.15 + 36 + head_h + (54 + det_h if det else 0) + (size + 30 if at == "top" else 0) \
+            + (KICK_H + 28 if s["kick"] else 0)
         y = 440 + max(0, (dr.CONTENT_BOTTOM - 440 - total) * 0.42)
         a = dr._ease(dr._seg(t, 0.0, 0.35))
         n = len(s["logos"])
@@ -741,6 +782,13 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
                 for ln in det[1]:
                     d.text((dr.SAFE_X + 48, yy), ln, font=det[0], fill=dr._mix(dr.CARD, (226, 232, 240), a))
                     yy += det[2] * 1.35
+            y += det_h
+        if s["kick"]:  # henüz oynanmamış maç: gün, saat ve ardından kanal
+            y += 28 if det else 54
+            a = dr._ease(dr._seg(t, 0.6, 0.35))
+            kf, kl, _ks = s["kick"]
+            dr._rr(im, dr.SAFE_X, y, dr.SAFE_X + dr.CONTENT_W, y + KICK_H, 26, accent, a)
+            dr._text(d, (dr.SAFE_X + 48, y + KICK_H / 2 + 1), kl[0], kf, dr._on_color(accent), a, anchor="lm")
 
     n = int(round(duration * dr.FPS))
     settled = {}
