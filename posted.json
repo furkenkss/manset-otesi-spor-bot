@@ -299,14 +299,14 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 10,
+      "reels": 11,
       "posts": 4,
       "stories": 13,
       "breaking": 1,
       "originals": 2
     }
   },
-  "last_post_iso": "2026-12-22T22:13:16.439046+03:00",
+  "last_post_iso": "2026-12-22T23:00:18.236719+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
   "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
@@ -334,19 +334,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797883118.7845373,
-      "kw": [
-        "berkan",
-        "itirafı",
-        "kutlu",
-        "maçı",
-        "sonrası",
-        "trabzonspor",
-        "transfer"
-      ],
-      "title": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı"
-    },
     {
       "ts": 1797884802.5431647,
       "kw": [
@@ -822,6 +809,10 @@
       [
         1797968993.2,
         "story"
+      ],
+      [
+        1797970088.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -836,14 +827,14 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "9ff484109b",
+    "last_tagset": "1686e60f31",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Bu haberi görmesi gereken arkadaşına gönder."
+      "Bu haberi görmesi gereken arkadaşına gönder.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -909,6 +900,10 @@
       [
         1797968893.9,
         "d848496cdc0ad48d"
+      ],
+      [
+        1797970088.0,
+        "d7dc0e683f092aeb"
       ]
     ],
     "cooldown_warmup": true,
@@ -1281,7 +1276,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 124,
+      "publish": 128,
       "other": 28,
       "limit": 3
     }
@@ -1663,7 +1658,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 13,
+        "onay": 14,
         "engel": 1
       }
     }
@@ -1692,6 +1687,10 @@
       [
         1797969026.6,
         "1714555943548258"
+      ],
+      [
+        1797970123.7,
+        "1448038780431892"
       ]
     ]
   },
@@ -1705,11 +1704,12 @@
   "gol_maket": {
     "tries": {
       "2026-12-21|Trabzonspor|Kocaelispor": 1,
-      "2026-12-22|Fenerbahçe|Erzincanspor": 1
+      "2026-12-22|Fenerbahçe|Erzincanspor": 2
     },
     "last": "2026-12-22",
     "done": [
-      "2026-12-21|Trabzonspor|Kocaelispor"
+      "2026-12-21|Trabzonspor|Kocaelispor",
+      "2026-12-22|Fenerbahçe|Erzincanspor"
     ]
   },
   "youtube_mac_sonu": {
