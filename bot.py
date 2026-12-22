@@ -6703,13 +6703,14 @@ def main():
         if not son_denetim.turn_lost() or time.time() - started > NEWS_RETRY_MAX_SEC:
             return
         _art = son_denetim.current_article
-        forced = _art if _attempt == 1 and son_denetim.repair_article(_art) else None
+        forced = _art if _attempt == 1 and son_denetim.repair_article(_art, "FUTBOL" if _art and _art.get("category") in _FOOTBALL_CATEGORIES else "") else None
         candidates = [c for c in candidates if c.get("link") not in set(data["urls"])]
         if not forced and not candidates:
             return
-        print("Son denetim sonrası yeniden deneme: " + ("aynı haber, hatalı cümle çıkarıldı" if forced else "sıradaki haber"))
+        print("Son denetim sonrası yeniden deneme: " + ("aynı haber, hatası düzeltildi" if forced else "sıradaki haber"))
 
 
+_FOOTBALL_CATEGORIES = ("SÜPER LİG", "1. LİG", "AVRUPA", "MİLLİ TAKIM", "TRANSFER", "RESMİ TRANSFER")
 NEWS_RETRY_MAX_SEC = 5 * 60  # yeniden deneme bu süreden sonra başlamaz (workflow zaman sınırı)
 
 

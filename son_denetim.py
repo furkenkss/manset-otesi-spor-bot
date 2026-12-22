@@ -134,13 +134,22 @@ def run_special(fn, *args, **kwargs):
     return False
 
 
-def repair_article(article: dict | None) -> bool:
-    """Engelleyen hatanın alıntılandığı cümleleri haber özetinden çıkarır. True = özet değişti, kart yeniden üretilebilir."""
+def repair_article(article: dict | None, general_category: str = "") -> bool:
+    """Engelleyen hatayı haberde düzeltir: yanlış kategori etiketini genel kategoriye çevirir, alıntılanan cümleleri özetten
+    çıkarır. True = haber değişti, kart yeniden üretilebilir."""
     if not article or not _block:
         return False
+    cat = aciklama_denetcisi._low(str(article.get("category", "")))
+    wrong_cat = [h for h in _block.get("hatalar", []) if cat.strip() and aciklama_denetcisi._low(h.get("alinti", "")).split("\n")[0].strip(" #") == cat.split("\n")[0]]
+    fixed_cat = bool(wrong_cat and general_category and article["category"] != general_category)
+    if fixed_cat:
+        article["category"] = general_category
+    rest = [h for h in _block.get("hatalar", []) if h not in wrong_cat]
+    if not rest:
+        return fixed_cat
     summary = str(article.get("summary", ""))
     norm = lambda s: re.sub(r"\W+", " ", aciklama_denetcisi._low(s).split("\n")[0]).strip()  # noqa: E731
-    quotes = [norm(h.get("alinti", "")) for h in _block.get("hatalar", [])]
+    quotes = [norm(h.get("alinti", "")) for h in rest]
     quotes = [q for q in quotes if len(q) >= 6 and q not in norm(article.get("title", ""))]
     if not quotes:
         return False
@@ -227,7 +236,7 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
 - alakasiz_gorsel: fotoğraf açıkça başka bir konuya ait (futbol haberinde basketbol maçı gibi)
 
 HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MANŞET ÖTESİ", "MANŞET ÖTESİ SPOR" doğru yazımdır), hesap adı, "TAKİP ET" düğmesi, tarih/saat damgası, kategori etiketi, tasarım zevki, boş alan;
-özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı; genel (temsili) stok ya da arşiv görüntüsü,
+özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı ve takım kısaltmaları (SA, NY, GS gibi); genel (temsili) stok ya da arşiv görüntüsü,
 fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması. {frames}
 Haberler bugüne aittir ve eğitim verinden yenidir: transfer, görev, skor gibi bilgileri kendi bilginle SINAMA.

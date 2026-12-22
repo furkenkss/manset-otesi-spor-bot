@@ -108,6 +108,9 @@ g = G({**OK_, "hatalar": [{**ERR, "tur": "artik", "yer": "aciklama", "alinti": "
 check(gate(caption=CAP.replace("yükseldi.", "yükseldi. Spor Futbol Galeri Haberler"), gem=g) is None and g.calls == 1,
       "açıklamada birebir duran artık ikinci okumayı beklemeden engeller")
 
+MENU = "Ana Sayfa Galeri Video Yazarlar Canlı Borsa Giriş Yap"
+check(gate(caption=CAP.replace("sahasında", MENU + " sahasında"), gem=G({**OK_, "sil": [MENU]})) == CAP, "site menüsü silinip yayınlanır")
+
 # bütün slaytlar ve video kareleri okunur
 g = G(OK_)
 check(gate("carousel", [card(f"s{i}.jpg") for i in range(6)], gem=g) and g.images == [6], "carousel'in bütün sayfaları okunur")
@@ -148,6 +151,11 @@ sd._block = {"hatalar": [{"alinti": "Yarım kalan cüm"}]}
 art = {"title": "Başlık", "summary": "Trabzonspor maçı kazandı ve üç puanı hanesine yazdırdı. Yarım kalan cüm hatalı. Takım gelecek hafta deplasmana gidecek."}
 check(sd.repair_article(art) and "Yarım" not in art["summary"], "hatalı cümle özetten çıkar")
 check(not sd.repair_article(art), "düzeltecek şey yoksa sıradaki habere geçilir")
+
+sd._block = {"hatalar": [{"tur": "celiski", "alinti": "SÜPER LİG"}]}
+art = {"title": "Ziraat Türkiye Kupası'nda günün maçları", "category": "SÜPER LİG", "summary": "x"}
+check(sd.repair_article(art, "FUTBOL") and art["category"] == "FUTBOL", "yanlış kategori genel kategoriye çevrilip yeniden denenir")
+check(not sd.repair_article(art, "FUTBOL"), "ikinci kez aynı düzeltme yapılmaz")
 
 # bot bağlantısı: her yayın fonksiyonu kapıdan geçer, kilit denetimsiz yayını durdurur
 for fn, kind in ((bot.publish_feed_post, "post"), (bot.publish_carousel_post, "carousel"), (bot.publish_story, "story"), (bot.publish_reel, "reel")):

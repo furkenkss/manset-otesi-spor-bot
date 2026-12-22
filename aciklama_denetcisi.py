@@ -153,9 +153,14 @@ def _stems(text: str) -> set:
 
 
 def removable(piece: str, rest: str, strict: bool = False) -> bool:
-    """Gemini haberin arka plan cümlesini de "ilgisiz" sayabiliyor (deneme, 22.12.2026). Haberin kalanıyla en az 2 ortak
-    sözcüğü olan Türkçe cümle, açık bir artık izi taşımıyorsa silinmez."""
-    return is_english(piece) or bool(_JUNK_RE.search(piece)) or (not strict and len(_stems(piece) & _stems(rest)) < 2)
+    """Gemini haberin kendi cümlesini de "ilgisiz" sayabiliyor (deneme, 22.12.2026). Yabancı dil ve açık artık izi silinir;
+    noktayla biten Türkçe cümle asla silinmez. Kalan (menü gibi) parça haberle ortak sözcük taşımıyorsa silinir.
+    strict (veri kartları): bu son grupta ayrıca rakam olmamalı ve en az 6 sözcük olmalı (fikstür/skor satırı silinmesin)."""
+    if is_english(piece) or _JUNK_RE.search(piece):
+        return True
+    if re.search(r"[.!?…][\"”’')]*$", piece.strip()) or len(_stems(piece) & _stems(rest)) >= 2:
+        return False
+    return not strict or (not re.search(r"\d", piece) and len(piece.split()) >= 6)
 
 
 def _parts(lines: list, question: str) -> tuple[list, list]:
@@ -176,7 +181,7 @@ def apply_findings(title: str, caption: str, res: dict, question: str = "", stri
     tags = [t for i in tag_idx for t in lines[i].split()]
     notes: list = []
     removed = [s.strip() for s in (res.get("sil") or []) if isinstance(s, str) and len(s.strip()) >= 8 and s.strip() in body]
-    removed = [s for s in removed if removable(s, "" if strict else title + " " + body.replace(s, " ").replace("\n", " "), strict)]
+    removed = [s for s in removed if removable(s, title + " " + body.replace(s, " ").replace("\n", " "), strict)]
     new = {i: lines[i] for i in body_idx}
     for s in removed:
         for i in new:
