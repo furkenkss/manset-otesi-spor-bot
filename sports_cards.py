@@ -311,11 +311,26 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
     return out_path
 
 
+def result_verdict(home: str, away: str, hs: int, as_: int, pen: dict | None = None) -> str:
+    """Kart altındaki sonuç satırı. Normal sürede berabere biten Kupa maçında penaltıyı kazanan yazılır
+    ('BERABERE' yanlış olur: tur atlayan belli)."""
+    if hs != as_:
+        return f"{tr_names.tr_upper(home if hs > as_ else away)} KAZANDI"
+    ph, pa = str((pen or {}).get("home", "")), str((pen or {}).get("away", ""))
+    if ph.isdigit() and pa.isdigit() and int(ph) != int(pa):
+        return f"{tr_names.tr_upper(home if int(ph) > int(pa) else away)} PENALTILARLA KAZANDI"
+    return "BERABERE"
+
+
 def build_match_result_card(home: str, away: str, home_score, away_score, league: str, date_str: str,
                             out_path: Path, goals: list[dict] | None = None, stats: list[tuple] | None = None,
-                            accent: tuple = SUPERLIG_RED, story: bool = False, logos: tuple | None = None) -> Path:
+                            accent: tuple = SUPERLIG_RED, story: bool = False, logos: tuple | None = None,
+                            pen: dict | None = None, details: list[tuple] | None = None) -> Path:
     """Maç sonu kartı: büyük skor, iki tarafa ayrılmış gol dakikaları, istatistik çubukları.
     goals: [{minute, player, side: 'home'|'away', tag}]  stats: [(etiket, ev_değer, dep_değer)]
+    pen: {'home': 4, 'away': 3} penaltı atışları (Kupa); beraberlikte kazananı yazar.
+    details: [(etiket, değer)] gol/istatistik verisi olmayan maçta (Kupa, Maçkolik) skorun altında "MAÇ AYRINTILARI"
+    paneli: ilk yarı, maç sonu, penaltılar. Yalnız gönderi kartında (story=False) çizilir.
     story=True: 1080x1920 Story. İçerik (goller + istatistik) boş alanı dolduracak şekilde büyütülür ve dikey ortalanır;
     Instagram arayüzü için üst/alt ~190 px güvenli bırakılır."""
     home, away = tr_names.fix_team_name(home), tr_names.fix_team_name(away)  # son savunma: kesik/ASCII ad kalmasın
@@ -337,8 +352,9 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
 
     # Skor bloğu (gol ve istatistik verisi olmayan gönderide blok büyür ve ortalanır, kartın altı boş kalmaz)
     bare = not story and not any(g.get("player") for g in goals or []) and not stats
-    top = 380 if bare else hy + 160
-    blk = 420 if story else (560 if bare else 300)
+    details = [(str(k), str(v)) for k, v in (details or []) if str(k).strip() and str(v).strip()][:4] if bare else []
+    top = (hy + 170 if details else 380) if bare else hy + 160
+    blk = 420 if story else ((470 if details else 560) if bare else 300)
     d.rounded_rectangle([(64, top), (W - 64, top + blk)], radius=28, fill=CARD)
     try:
         hs, as_ = int(home_score), int(away_score)
@@ -363,7 +379,7 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
         ly = ny + 42 + (18 if story or bare else 12) + ls // 2
         takim_logo.paste(img, logos[0], 90 + ls / 2, ly, ls)
         takim_logo.paste(img, logos[1], W - 90 - ls / 2, ly, ls)
-    result = "BERABERE" if hs == as_ else (f"{tr_names.tr_upper(home)} KAZANDI" if hs > as_ else f"{tr_names.tr_upper(away)} KAZANDI")
+    result = result_verdict(home, away, hs, as_, pen)
     rt, rf = _fit(d, result, 28 if story else 24, W - 260)
     d.text((W // 2, top + blk - (40 if story else 38)), rt, font=rf, fill=GOLD, anchor="mm")
 
@@ -429,6 +445,22 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
             split = 64 + int((W - 128) * hnum / tot)
             d.rounded_rectangle([(64, bar_y), (max(70, split), bar_y + 12)], radius=6, fill=accent)
             y += st_row_h
+    if details:
+        # Kupa: golcü/istatistik yok, skorun altında maçın gerçek skor ayrıntıları (ilk yarı, penaltılar)
+        row_h, head_h = 84, 74
+        panel_h = head_h + len(details) * row_h + 16
+        lo, hi = top + blk + 36, H - 112 - 36
+        py = lo + max(0, (hi - lo - panel_h) // 2)
+        d.rounded_rectangle([(64, py), (W - 64, py + panel_h)], radius=28, fill=CARD)
+        d.text((W // 2, py + 40), "MAÇ AYRINTILARI", font=_font(24, True), fill=DIM, anchor="mm")
+        for i, (label, val) in enumerate(details):
+            ry = py + head_h + i * row_h + row_h // 2
+            if i:
+                d.line([(100, ry - row_h // 2), (W - 100, ry - row_h // 2)], fill=LINE, width=2)
+            d.text((100, ry), tr_names.tr_upper(label), font=_font(28, True),
+                   fill=MUTED, anchor="lm")
+            d.text((W - 100, ry), val, font=_font(42, True), fill=GOLD if label.startswith("Penaltı") else WHITE,
+                   anchor="rm")
     if story and not goals and not stats:
         # Veri yoksa boşluk kalmasın: alanın ortasında tek, sakin bir kapanış bloğu
         cy2 = (area_top + area_bot) // 2

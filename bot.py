@@ -3074,6 +3074,8 @@ def fetch_mackolik_fixtures(date_iso: str, tries: int = 3) -> list | None:
                     "home_score": str((m.get("score") or {}).get("home", "") or ""),
                     "away_score": str((m.get("score") or {}).get("away", "") or ""),
                     "pen": (m.get("score") or {}).get("pen") or None,
+                    "ht": (m.get("score") or {}).get("ht") or None,
+                    "agg": (m.get("score") or {}).get("agg") or None,
                 })
             return [x for x in out if x["home"] and x["away"]]
         except Exception as exc:
@@ -3107,6 +3109,48 @@ def mackolik_pen_note(ev: dict) -> str:
     if isinstance(pen, dict) and str(pen.get("home", "")).isdigit() and str(pen.get("away", "")).isdigit():
         return f"Penaltılar: {pen['home']}-{pen['away']}"
     return ""
+
+
+def _mackolik_pair(v) -> tuple | None:
+    """Maçkolik skor alanı ({'home': 1, 'away': 0} ya da '1-0') -> (1, 0); okunamazsa None."""
+    if isinstance(v, dict):
+        h, a = str(v.get("home", "")), str(v.get("away", ""))
+    else:
+        mm = re.fullmatch(r"\s*(\d{1,2})\s*[-:]\s*(\d{1,2})\s*", str(v or ""))
+        h, a = (mm.group(1), mm.group(2)) if mm else ("", "")
+    return (int(h), int(a)) if h.isdigit() and a.isdigit() else None
+
+
+def mackolik_details(ev: dict) -> list:
+    """Kupa maç sonu kartının ayrıntı satırları, yalnız Maçkolik'in verdiği skorlardan: [(etiket, değer)].
+    İlk yarı, (iki maçlı turda) toplam skor, penaltılar. Gol dakikası/golcü yok (maç sayfası GitHub'a kapalı).
+    Maç sonundan başka satır yoksa boş liste (kart eski sade düzende kalır)."""
+    rows = []
+    ht = _mackolik_pair(ev.get("ht"))
+    if ht:
+        rows.append(("İlk yarı", f"{ht[0]}-{ht[1]}"))
+    rows.append(("Maç sonu", f"{ev.get('home_score')}-{ev.get('away_score')}"))
+    agg = _mackolik_pair(ev.get("agg"))
+    if agg:
+        rows.append(("Toplam skor", f"{agg[0]}-{agg[1]}"))
+    pen = _mackolik_pair(ev.get("pen"))
+    if pen:
+        rows.append(("Penaltılar", f"{pen[0]}-{pen[1]}"))
+    return rows if len(rows) > 1 else []
+
+
+def mackolik_drawing_caps(ev: dict, lg_base: str) -> list:
+    """Kupa maç sonu çizim Reels'inin panel başlıkları (gol verisi yok; yalnız gerçek skorlar).
+    Sıra: yarışma, ilk yarı, maç sonu, varsa penaltılar. Panel azsa baştakiler düşer."""
+    caps = [lg_base.replace("ZİRAAT ", "")]
+    ht = _mackolik_pair(ev.get("ht"))
+    if ht:
+        caps.append(f"İLK YARI {ht[0]}-{ht[1]}")
+    caps.append(f"MAÇ SONU {ev.get('home_score')}-{ev.get('away_score')}")
+    pen = _mackolik_pair(ev.get("pen"))
+    if pen:
+        caps.append(f"PENALTILAR {pen[0]}-{pen[1]}")
+    return caps
 
 
 def mackolik_score_line(ev: dict) -> str:
@@ -3701,6 +3745,8 @@ def _cup_score_events(now_tr: datetime) -> dict:
         key = d.strftime("%Y-%m-%d")
         for m in fetch_mackolik_fixtures(key) or []:
             if m["label"] in MACKOLIK_ONLY_LABELS and mackolik_finished(m, key):
+                # Maçkolik ilk yarı/toplam skor alanının biçimi loga yazılır (kart paneli bu alanlardan çizilir)
+                print(f"Kupa skor alanları: {m['home']}-{m['away']} ht={m.get('ht')!r} agg={m.get('agg')!r} pen={m.get('pen')!r}")
                 start = datetime.strptime(f"{key} {m['tr_time']}", "%Y-%m-%d %H:%M").replace(tzinfo=TR_TZ)
                 out.setdefault(m["label"], []).append(dict(m, start_ts=start.timestamp(), id="", home_id="", goals=[],
                                                            note=mackolik_pen_note(m)))
@@ -4072,7 +4118,7 @@ def _dryrun_drawing_debug(pairs: list, audit_log: list, src_verdicts: list) -> N
 
 
 def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, accent, data: dict,
-                             final_card: Path | None = None) -> bool:
+                             final_card: Path | None = None, caps_override: list | None = None) -> bool:
     """Maç sonu Reels'i: maçın gerçek fotoğraflarındaki pozisyonlar çizime çevrilir (FLUX.2, yüzsüz figürler),
     her kare Çizim Denetçisi'nden (Gemini Vision) geçer, başlıklar maç verisinden (gol dakikası, atan oyuncu, skor).
     Son kare maç sonu kartıdır. Kaynak foto Defne'den geçmezse, onaylı çizim 2'den azsa ya da CF/Gemini anahtarı
@@ -4096,7 +4142,9 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
             _dryrun_drawing_debug([], [], src_log)
             print("Maç sonu çizimi: gerçek maç fotoğrafı 2'den az, maç akışı videosuna dönülüyor.")
             return False
-        n_goal_caps = len(ai_illustration.match_captions(goals, ev.get("home_score"), ev.get("away_score"), 4))
+        # caps_override: gol verisi olmayan Kupa maçında skor başlıkları (son başlıklar korunur)
+        n_goal_caps = len(caps_override) if caps_override else \
+            len(ai_illustration.match_captions(goals, ev.get("home_score"), ev.get("away_score"), 4))
         want = max(2, min(4, n_goal_caps))
         if ai_illustration.quota_remaining(data) < want:
             print("Yapay zekâ çizim günlük kotası yetersiz.")
@@ -4105,7 +4153,8 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
         pairs = ai_illustration.generate_photo_drawings(good, f"{home_tr} {away_tr}", work, data,
                                                         audit_log=audit_log, max_out=want)
         _dryrun_drawing_debug(pairs, audit_log, src_log)
-        caps = ai_illustration.match_captions(goals, ev.get("home_score"), ev.get("away_score"), len(pairs))
+        caps = (caps_override[-len(pairs):] if pairs else []) if caps_override else \
+            ai_illustration.match_captions(goals, ev.get("home_score"), ev.get("away_score"), len(pairs))
         if len(pairs) < 2 or len(caps) < 2:
             print(f"Maç sonu çizimi: denetçinin onayladığı çizim yetersiz ({len(pairs)}).")
             return False
@@ -4128,12 +4177,14 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
 
 
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
-                            accent, date_str: str, caption: str, data: dict):
+                            accent, date_str: str, caption: str, data: dict, caps_override: list | None = None,
+                            flow_fallback: bool = True):
     """Büyük kulüp maç sonucunu maç akışı videosu (Reels) olarak yayınlar. Dönen: yayın sonucu (truthy/False) ya da
     video üretilemediyse None (çağıran kart Post'una döner).
     Önce gerçek pozisyon çizimli Reels denenir (Çizim Denetçisi onaylı); olmazsa maç akışı animasyonu."""
     key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
-    if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
+    if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE,
+                                caps_override=caps_override):
         if key not in data.get("video_matches_done", []):
             data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
         ok = publish_reel(push_reel_to_github(), caption)
@@ -4142,6 +4193,8 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
                 OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
                 "match_end")
         return ok
+    if not flow_fallback:  # Kupa: gol verisi yok, maç akışı animasyonu boş kalır; çağıran kart Post'una döner
+        return None
     try:
         lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
         res = video_reels.render_data_reel(
@@ -4229,24 +4282,36 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                               "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
                               "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")})
             stats = fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", ""))
+            details = mackolik_details(ev) if sport == "mackolik" else []
             import sports_cards
-            sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
+            # Ayrıntı satırları penaltıyı da yazar: kart başlığında tekrar etmesin
+            sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"],
+                                                 lg_base if details else lg_label,
                                                  date_str, POST_IMAGE, goals=goals, stats=stats, accent=accent,
-                                                 logos=takim_logo.pair(ev["home"], ev["away"]))
-            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_base.lower())
+                                                 logos=takim_logo.pair(ev["home"], ev["away"]), pen=ev.get("pen"),
+                                                 details=details)
+            hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", tr_names.tr_lower(lg_base))
             goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
+            detail_txt = "".join(f"{k}: {v}\n" for k, v in details if k not in ("Maç sonu", "Penaltılar"))  # penaltı başlıkta
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
                 + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+                + (detail_txt + "\n" if detail_txt else "")
                 + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
                 f"@mansetotesispor\n#maçsonucu #{hashtag_lg} #futbol #ManşetÖtesiSpor"
             )
             # Maç sonu artık videolu Reels (Reels daha çok etkileşim alıyor): skor sayacı gol dakikalarında artar,
             # golcüler ve istatistikler ekranda kalır. Tek paylaşım: video üretilemezse eski kart Post'u yayınlanır.
             # Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez). Aynı maçın ayrı "maç akışı" videosu çıkmaz.
-            # Kupa maçında gol verisi yok: akış videosu anlamsız kalır, sonuç kartı çıkar
-            post_ok = None if sport == "mackolik" else \
-                _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data)
+            # Kupa maçında gol verisi yok: akış videosu anlamsız kalır. Maç haberlerinin fotoğraflarından çizim Reels'i
+            # (skor başlıklarıyla, Defne denetimli) denenir, olmazsa sonuç kartı Post'u çıkar
+            if sport == "mackolik":
+                post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
+                                                  caption, data, caps_override=mackolik_drawing_caps(ev, lg_base),
+                                                  flow_fallback=False)
+            else:
+                post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
+                                                  caption, data)
             if post_ok is None:
                 if _feed_paused():
                     # Akış duraklatması: kart Post'u çıkmaz; sonuç 'paylaşıldı' sayılmaz, duraklama sonrası penceresinde denenir

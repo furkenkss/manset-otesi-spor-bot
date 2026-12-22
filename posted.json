@@ -78,18 +78,10 @@
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-erzincanspor-macina-saatler-kala-8-futbolcu-icin-flas-karar-hicbiri-oynayamayacak-435225",
     "https://www.aspor.com.tr/voleybol/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti",
     "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220",
-    "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619"
+    "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619",
+    "https://www.ntvspor.net/futbol/galeri-boylesi-gorulmedi-erling-haaland-icin-310-milyon-euro-gozden-cikarildi-435233"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "AjansSpor",
-      "title": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu",
-      "sum": "Basketbol Haberleri Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Fenerbahçe Erkek Basketbol Takımı Beşiktaş Erkek Basketbol Takımı EuroLeague Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Editör: Orhan Gülek Fener",
-      "link": "https://ajansspor.com/haber/besiktas-derbisi-oncesi-fenerbahcede-iki-eksik-belli-oldu-741503",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/04b02e8b-df9f-469e-a68e-9251610faaf1.png",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -266,6 +258,15 @@
       "link": "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/bb4282ac-cdc7-4100-a825-ea0700c8c9c7.png",
       "d": "2026-12-22"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Haaland için 310 milyon Euro",
+      "sum": "Reuters Mali usulsüzlük sebebiyle ağır cezalarla karşı karşıya kalması beklenen Manchester City'de Erling Haaland'ın geleceği şekillenmeye başladı. İspanyol basınından Sport'un haberine göre; Barcelona Teknik Direktörü Hansi Flick, imkan ol",
+      "link": "https://www.ntvspor.net/futbol/galeri-boylesi-gorulmedi-erling-haaland-icin-310-milyon-euro-gozden-cikarildi-435233",
+      "img": "https://images.ntvspor.net/images/erling-haaland-235-221207.jpg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -297,15 +298,15 @@
     "2026-12-22": {
       "reels": 7,
       "posts": 2,
-      "stories": 9,
+      "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-22T18:12:58.154494+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -329,20 +330,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797866361.44384,
-      "kw": [
-        "devam",
-        "ediyor",
-        "park",
-        "rams",
-        "taki",
-        "yenileme",
-        "zemin",
-        "çalışmaları"
-      ],
-      "title": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor"
-    },
     {
       "ts": 1797871606.6052177,
       "kw": [
@@ -604,6 +591,15 @@
         "şartını"
       ],
       "title": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı"
+    },
+    {
+      "ts": 1797953225.640514,
+      "kw": [
+        "euro",
+        "haaland",
+        "milyon"
+      ],
+      "title": "Haaland için 310 milyon Euro"
     }
   ],
   "posted_scores": [
@@ -640,7 +636,7 @@
     "0612": 1797919974.3095837,
     "1242": 1797943368.5792162,
     "1512": 1797952378.1553588,
-    "1524": 1797866694.1455448,
+    "1524": 1797953092.3424869,
     "breaking-16": 1797870227.6996922,
     "1642": 1797871372.5579062,
     "0742": 1797925367.4369686,
@@ -826,6 +822,10 @@
       [
         1797952517.8,
         "feed"
+      ],
+      [
+        1797953225.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -836,7 +836,7 @@
     "last_limit_hit": 1797942265.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797952040.3,
+      "ts": 1797955799.0,
       "usage": 29,
       "total": 100
     },
@@ -1257,6 +1257,12 @@
       "t": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı",
       "s": "TFF Başkanı İbrahim Hacıosmanoğlu, görevini hemen bırakması için gereken şartı açıkladı. Google'da tercih edilen kaynak olarak ekleyin Türkiye Futbol Federasyonu ( TFF) Başkanı İbrahim Hacıosmanoğlu, olağanüstü yönetim kurulu toplantısının",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Haaland için 310 milyon Euro",
+      "s": "Reuters Mali usulsüzlük sebebiyle ağır cezalarla karşı karşıya kalması beklenen Manchester City'de Erling Haaland'ın geleceği şekillenmeye başladı. İspanyol basınından Sport'un haberine göre; Barcelona Teknik Direktörü Hansi Flick, imkan ol",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1271,8 +1277,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 80,
-      "other": 21,
+      "publish": 83,
+      "other": 22,
       "limit": 2
     }
   },
@@ -1651,7 +1657,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 4
+        "onay": 5
       }
     }
   },

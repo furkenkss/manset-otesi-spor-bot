@@ -48,6 +48,11 @@ def tr_upper(s: str) -> str:
     return (s or "").replace("i", "İ").replace("ı", "I").upper()
 
 
+def tr_lower(s: str) -> str:
+    """Türkçe küçük harf: I -> ı, İ -> i (str.lower() 'KUPASI' -> 'kupasi', 'İ' -> 'i̇' yapar)."""
+    return (s or "").replace("I", "ı").replace("İ", "i").lower()
+
+
 def pick_team_name(team: dict) -> str:
     """ESPN takım nesnesinden ad: tam displayName tercih edilir (shortDisplayName 'Genclerbirli' gibi
     kesik gelebiliyor); çok uzunsa kısa ad. Her durumda Türkçe karakterler düzeltilir."""
