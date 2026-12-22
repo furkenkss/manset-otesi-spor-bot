@@ -174,6 +174,55 @@ def test_bot_failures_fall_through():
     assert bot.try_goal_model_reel(NOW, d) is False and not d["gol_maket"].get("done")
 
 
+CUP_TEXT = """Fenerbahçe kupada turladı
+22 Aralık 2026 Sal 22:31
+Fenerbahçe, Ziraat Türkiye Kupası 5. eleme turunda Erzincan Futbol Yatırımları'nı 1-0 yendi.
+36. dakikada Fenerbahçe öne geçti. Bilal Budak'ın ara pasında topla buluşan Kerem Aktürkoğlu, ceza sahası içinde yaptığı düzgün vuruşla meşin yuvarlağı filelere gönderdi: 1-0."""
+
+
+def test_cup_report_found_by_content_only():
+    pages = {"/lig/ziraat-turkiye-kupasi": 'x "/haber/fenerbahce-erzincanspor" "/haber/fenerbahce-kupada-turladi" "/haber/goztepe-kupada"',
+             "/haber/fenerbahce-erzincanspor": "<p>Karşılaşma saat 20.30'da başlayacak.</p>",
+             "/haber/fenerbahce-kupada-turladi": "".join(f"<p>{l}</p>" for l in CUP_TEXT.split("\n"))}
+    find = lambda day, links=(), url=None: gm.veri.find_cup_report("Fenerbahçe", "Erzincanspor", day, links, pages.get, url)
+    assert "36. dakikada" in find("22 Aralık 2026")
+    assert find("23 Aralık 2026") is None                                        # başka günün yazısı
+    pages.pop("/haber/fenerbahce-kupada-turladi")
+    assert find("22 Aralık 2026") is None                                        # anlatım yok: uydurma yok
+    assert "36. dakikada" in find("22 Aralık 2026", ["https://x/1"], lambda u: "".join(f"<p>{l}</p>" for l in CUP_TEXT.split("\n")))
+
+
+def test_requested_cup_match_only():
+    ev = dict(label="Türkiye Kupası", home="Fenerbahçe", away="Erzincanspor", tr_date="2026-12-22", home_score="1", away_score="0",
+              state="post", start_ts=1.0, id="", home_id="", goals=[], pen=None, ht=None)
+    other = dict(ev, home="Beşiktaş", away="Rizespor")
+    now = datetime(2026, 12, 22, 23, 40, tzinfo=bot.TR_TZ)
+    names = ("_cup_score_events", "bein_enrich_cup_event", "find_match_articles", "_publish_video_special", "save_posted", "write_step_summary")
+    old, old_v, old_b, old_r = {n: getattr(bot, n) for n in names}, bot.video_reels.verify_reel, gm.build, gm.veri.find_cup_report
+    old_p = bot.video_reels.probe_media
+    built, pub = [], []
+    try:
+        bot._cup_score_events = lambda n: {"Türkiye Kupası": [other, ev]}
+        bot.bein_enrich_cup_event = lambda e: dict(e, home_id="home", goals=[dict(minute="36'", player="Kerem Aktürkoğlu", team_id="home")])
+        bot.find_match_articles = lambda *a, **k: []
+        bot._publish_video_special = lambda d, n, cap, *a: pub.append(cap) or True
+        bot.save_posted = bot.write_step_summary = lambda *a, **k: None
+        bot.video_reels.verify_reel, bot.video_reels.probe_media = lambda *a: (True, "ok"), lambda *a: {"duration": 18}
+        gm.build = lambda e, *a, **k: built.append((e["home"], k["report"])) or {"title": "t", "caption": "c"}
+        gm.veri.find_cup_report = lambda *a, **k: None
+        d = {}
+        assert bot.try_goal_model_cup(now, d) is False and not built and not d   # yazı yok: deneme hakkı harcanmaz
+        gm.veri.find_cup_report = lambda *a, **k: CUP_TEXT
+        assert bot.try_goal_model_cup(now, d) is True
+        assert [b[0] for b in built] == ["Fenerbahçe"] and len(pub) == 1
+        assert bot.try_goal_model_cup(now, d) is False                           # aynı maç ikinci kez çıkmaz
+        assert bot.try_goal_model_cup(now + timedelta(days=3), {}) is False
+    finally:
+        for n, f in old.items():
+            setattr(bot, n, f)
+        bot.video_reels.verify_reel, bot.video_reels.probe_media, gm.build, gm.veri.find_cup_report = old_v, old_p, old_b, old_r
+
+
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

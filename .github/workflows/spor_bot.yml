@@ -59,7 +59,7 @@ on:
           - original
           - seri  # yalnız dry_run ile: günlük seri Reels bölümü denemesi
           - oyun  # yalnız dry_run ile: derbi simülasyonu / kariyerden tahmin Reels denemesi
-          - gol_maket  # yalnız dry_run ile: son maçlardan oyuncak maket gol Reels denemesi
+          - gol_maket  # dry_run ile deneme; canlıda yalnız gol_maket.CUP_MATCHES içindeki kupa maçını paylaşır
           - logolar  # yalnız dry_run ile: takım logolu kartların gerçek veriyle denemesi
           - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
           - gecenin_sonuclari  # yalnız dry_run ile: dünün Gecenin Sonuçları carousel + Story denemesi
@@ -106,6 +106,13 @@ jobs:
 
       - name: Install dependencies
         run: bash .github/scripts/kurulum.sh  # takılan indirmeyi kesip yeniden dener
+
+      - name: YouTube kütüphanesi (maç sonu Shorts, opsiyonel)
+        # Kurulamazsa tur sürer: maç sonu videosu YouTube yerine Telegram'a gider (youtube_mac_sonu.py)
+        if: vars.YT_MATCH_END != '0'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: pip install -q --timeout 15 google-api-python-client google-auth
 
       - name: Determine mode
         id: meta
@@ -170,6 +177,14 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FACEBOOK_REELS: ${{ vars.FACEBOOK_REELS }}
           FACEBOOK_PUBLISHER_VIDEO: ${{ vars.FACEBOOK_PUBLISHER_VIDEO }}
+          # Maç sonu Reels'ini YouTube Shorts'a da yükler (youtube_mac_sonu.py); anahtarlar Shorts botuyla aynı. Boşsa kapalı.
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_HANDLE: ${{ vars.YT_CHANNEL_HANDLE || 'mansetotesispor' }}
+          YT_MATCH_END: ${{ vars.YT_MATCH_END }}
+          YT_MATCH_END_DAILY_MAX: ${{ vars.YT_MATCH_END_DAILY_MAX }}
+          YT_MATCH_END_PRIVACY: ${{ vars.YT_MATCH_END_PRIVACY }}
           FORCE_MODE: ${{ steps.meta.outputs.mode }}
           SKIP_JITTER: ${{ steps.meta.outputs.skip_jitter }}
           RUN_SLOT: ${{ steps.meta.outputs.slot }}

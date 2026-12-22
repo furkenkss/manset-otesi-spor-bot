@@ -73,6 +73,7 @@ import account_guard
 import caption_label
 import shorts_telegram
 import facebook_reels
+import youtube_mac_sonu
 import sports_history
 import match_day_card
 import gecenin_sonuclari
@@ -2193,6 +2194,8 @@ def fetch_euroleague_games(now_tr: datetime) -> list:
                 takim_logo.register(_nm, (_club.get("images") or {}).get("crest", ""))
             if home_name and away_name:
                 results.append({
+                    "home_crest": (home_club.get("images") or {}).get("crest", ""),
+                    "away_crest": (away_club.get("images") or {}).get("crest", ""),
                     "home": home_name,
                     "away": away_name,
                     "home_score": str(h_score) if h_score is not None else "",
@@ -3168,9 +3171,8 @@ def fetch_mackolik_euroleague(date_iso: str, tries: int = 2) -> list | None:
             for m in (data.get("matches") or {}).values():
                 if m.get("competitionId") not in comps or not m.get("mstUtc"):
                     continue
-                for _t in (m.get("homeTeam") or {}, m.get("awayTeam") or {}):
-                    if _t.get("id"):
-                        takim_logo.register(_t.get("name", ""), MACKOLIK_LOGO_URL.format(_t["id"]))
+                # Logo burada kaydedilmez: Maçkolik logo adresi GitHub sunucularına 403 veriyor (22.12.2026), ilk kayıt
+                # kalıcı olduğu için EuroLeague'in kendi arması (euroleague_day_games) yerine geçemiyordu
                 dt_tr = datetime.fromtimestamp(int(m["mstUtc"]) / 1000, tz=timezone.utc).astimezone(TR_TZ)
                 out.append({
                     "label": "EuroLeague",
@@ -3447,21 +3449,40 @@ def mackolik_score_line(ev: dict) -> str:
 EUROLEAGUE_TR_TEAMS = ("anadolu efes", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "galatasaray", "türk telekom")
 
 
+def _hhmm_min(t: str) -> int:
+    try:
+        return int(t[:2]) * 60 + int(t[3:5])
+    except Exception:
+        return -999
+
+
 def euroleague_day_games(day_key: str, now_tr: datetime) -> list:
     """O günün oynanacak EuroLeague maçları [{home, away, tr_time}], saat sırasıyla. Ana kaynak Maçkolik basketbol
     (Türkçe adlar); Maçkolik yanıt vermez ya da o gün EuroLeague bulamazsa EuroLeague'in kendi API'si."""
     out, src = [], ""
     mk = fetch_mackolik_euroleague(day_key)
+    try:
+        api = fetch_euroleague_games(now_tr)  # arma (logo) ve yedek program
+    except Exception as exc:
+        api = []
+        FIXTURE_DIAG.append(f"EuroLeague API hatası: {str(exc)[:120]}")
+    api_day = [ev for ev in api if ev.get("tr_date") == day_key and ev.get("tr_time")]
     if mk:
         out = [ev for ev in mk if mackolik_upcoming(ev, day_key)]
         src = "Maçkolik"
+        n_logo = 0
+        for ev in out:  # Maçkolik'in Türkçe adlarına EuroLeague'in kendi armasını bağla (kartta logo eksik kalmasın)
+            for g in api_day:
+                if abs(_hhmm_min(g["tr_time"]) - _hhmm_min(ev["tr_time"])) <= 20 and (
+                        _same_team(ev["home"], g["home"]) or _same_team(ev["away"], g["away"])):
+                    for side in ("home", "away"):
+                        if g.get(f"{side}_crest"):
+                            takim_logo.register(ev[side], g[f"{side}_crest"])
+                            n_logo += 1
+                    break
+        FIXTURE_DIAG.append(f"EuroLeague {day_key}: {n_logo} arma Maçkolik adlarına bağlandı")
     if not out:
-        try:
-            api = fetch_euroleague_games(now_tr)
-        except Exception as exc:
-            api = []
-            FIXTURE_DIAG.append(f"EuroLeague API hatası: {str(exc)[:120]}")
-        out = [ev for ev in api if ev.get("tr_date") == day_key and not ev.get("played") and ev.get("tr_time")]
+        out = [ev for ev in api_day if not ev.get("played")]
         src = "EuroLeague API"
     msg = f"EuroLeague {day_key}: {len(out)} maç ({src}{', Maçkolik yanıt vermedi' if mk is None else ''})"
     print(msg)
@@ -4457,6 +4478,14 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
         return False
 
 
+def _match_reel_to_shorts(title: str, kind: str, key: str, home_tr: str = "", away_tr: str = "") -> None:
+    """Instagram'da yayınlanan maç sonu Reels'ini YouTube Shorts'a sıraya koyar (yükleme tur sonunda,
+    youtube_mac_sonu.flush). YouTube kapalıysa ya da anahtar yoksa eski elle deneme: video Telegram'a gider."""
+    if youtube_mac_sonu.queue(OUTPUT_REEL, title, _last_reel_caption, key, kind, tags=[home_tr, away_tr]):
+        return
+    shorts_telegram.send_reel_for_shorts(OUTPUT_REEL, title, kind)
+
+
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
                             accent, date_str: str, caption: str, data: dict, caps_override: list | None = None,
                             flow_fallback: bool = True):
@@ -4470,9 +4499,9 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
             data["video_matches_done"] = (data.get("video_matches_done", []) + [key])[-60:]
         ok = publish_reel(push_reel_to_github(), caption)
         if ok:
-            shorts_telegram.send_reel_for_shorts(
-                OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
-                "match_end")
+            _match_reel_to_shorts(
+                f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
+                "match_end", key, home_tr, away_tr)
         return ok
     if not flow_fallback:  # Kupa: gol verisi yok, maç akışı animasyonu boş kalır; çağıran kart Post'una döner
         return None
@@ -4497,9 +4526,9 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
     ok = publish_reel(push_reel_to_github(), video_reels.append_credit(caption, res.get("credit", "")))
     if ok:
         video_reels.record_licenses(data, res.get("records", []), f"maç sonu {home_tr}-{away_tr}")
-        shorts_telegram.send_reel_for_shorts(
-            OUTPUT_REEL, f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_title})",
-            "match_end")
+        _match_reel_to_shorts(
+            f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_title})",
+            "match_end", key, home_tr, away_tr)
     return ok
 
 
@@ -6379,6 +6408,7 @@ def publish_story(image_url: str):
 
 
 _reel_has_publisher_video = False  # OUTPUT_REEL haber sitesinin videosundan mı üretildi (Facebook'a yüklenmez)
+_last_reel_caption = ""  # son yayınlanan Reels'in Instagram'a giden (denetimden geçmiş) açıklaması
 
 
 def publish_reel(video_url: str, caption: str):
@@ -6408,6 +6438,8 @@ def publish_reel(video_url: str, caption: str):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
+    global _last_reel_caption
+    _last_reel_caption = caption
     account_guard.note_caption(caption)
     if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
         facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
@@ -6460,6 +6492,12 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
         fb_line = facebook_reels.report_line(data, now_tr)
         if fb_line:
             lines.append(fb_line)
+    except Exception:
+        pass
+    try:
+        yt_line = youtube_mac_sonu.report_line(data, now_tr)
+        if yt_line:
+            lines.append(yt_line)
     except Exception:
         pass
     denetim = son_denetim.report_line(data, now_tr)
@@ -7195,11 +7233,55 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
+    """Kullanıcının istediği Türkiye Kupası maçından maket gol (gol_maket.CUP_MATCHES). ESPN'de kupa yok: skor Maçkolik,
+    golcüler beIN, golün gelişimi maç yazısından. Yazıda gol anlatımı yoksa hiçbir şey uydurulmaz, video çıkmaz."""
+    recent = {(now_tr - timedelta(days=b)).strftime("%Y-%m-%d") for b in (0, 1)}
+    if not any(d in recent for d, _h, _a in gol_maket.CUP_MATCHES):
+        return False
+    for label, events in _cup_score_events(now_tr).items():
+        for ev in events:
+            if not gol_maket.cup_wanted(ev) or not gol_maket.open_match(data, ev):
+                continue
+            ev = bein_enrich_cup_event(ev)
+            if not ev.get("goals") or ev.get("pen"):
+                print(f"[MAKET] {ev['home']}-{ev['away']}: golcü verisi yok ya da penaltılarla bitti, video yapılmadı.")
+                continue
+            home, away = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
+            day_text = f"{int(ev['tr_date'][8:])} {TR_MONTHS[int(ev['tr_date'][5:7]) - 1]} {ev['tr_date'][:4]}"
+            links = [a["link"] for a in find_match_articles(ev, home, away, limit=5)]
+            report = gol_maket.veri.find_cup_report(home, away, day_text, links)
+            if not report:
+                print(f"[MAKET] {home}-{away}: gol anlatımı olan maç yazısı henüz yok.")
+                continue
+            try:
+                res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, label, report=report)
+                if res:
+                    ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
+                    print(f"[MAKET] {res['title']} ({why})")
+                    res = res if ok else None
+            except Exception as exc:
+                print(f"::warning::[MAKET] Video üretilemedi, normal akış sürüyor: {str(exc)[:900]}", flush=True)
+                res = None
+            gol_maket.note_try(data, ev)
+            save_posted(data)
+            if not res:
+                continue
+            follow_outro.set_next_reason(gol_maket.OUTRO)
+            if _publish_video_special(data, now_tr, res["caption"], {"credit": "", "records": []}, f"gol_maket {res['title']}"):
+                gol_maket.mark_done(data, now_tr, ev)
+                save_posted(data)
+                write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], label)
+                return True
+    return False
+
+
 def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     """Oyuncak maket golü (gol_maket.py): dört büyüklerin son maçından bir gol, bir Reels turunun yerine; günde en çok 1.
     Maç yazısı henüz yoksa ya da üretim/yayın başarısızsa False: tur normal akışla sürer, sonraki turda yeniden denenir."""
-    if not demo and not gol_maket.due(data, now_tr):
-        return False
+    cup = try_goal_model_cup(now_tr, data)
+    if cup or (not demo and not gol_maket.due(data, now_tr)):
+        return bool(cup)
     shown = 0
     for back in range(8 if demo else 2):
         day = now_tr - timedelta(days=back)
@@ -7292,8 +7374,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                        f"@mansetotesispor\n#maçsonucu #{tag_lg} #futbol #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, f"match_flow {headline}"):
                     write_step_summary("REEL - MAÇ AKIŞI", headline, lg_label)
-                    shorts_telegram.send_reel_for_shorts(
-                        OUTPUT_REEL, f"{headline} | Maçın Akışı ({lg_title})", "match_flow")
+                    _match_reel_to_shorts(f"{headline} | Maçın Akışı ({lg_title})", "match_flow", key, home_tr, away_tr)
                 return True
             save_posted(data)
 
@@ -7539,8 +7620,9 @@ def main():
             print("::warning::Deneme: oyun Reels'i üretilemedi.")
         return
     if FORCE_MODE == "gol_maket":  # yalnız deneme modu: son 8 günün maçlarından bir gol videosu
-        if not DRY_RUN:
-            print("::error::gol_maket modu yalnız deneme modunda (dry_run) çalışır.")
+        if not DRY_RUN:  # canlıda yalnız kullanıcının istediği kupa maçı elle paylaşılabilir
+            if not try_goal_model_cup(now_tr, data):
+                print("::warning::Maket gol: istenen kupa maçından video çıkmadı.")
         elif not try_goal_model_reel(now_tr, data, demo=True):
             print("::warning::Deneme: maket gol Reels'i üretilemedi.")
         return
@@ -8212,5 +8294,8 @@ if __name__ == "__main__":
     try:
         main()
     finally:
-        # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook hatası Instagram'ı etkileyemez
-        facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
+        # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook/YouTube hatası Instagram'ı etkileyemez
+        try:
+            facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
+        finally:
+            youtube_mac_sonu.flush(POSTED_FILE, shorts_telegram.send_reel_for_shorts)

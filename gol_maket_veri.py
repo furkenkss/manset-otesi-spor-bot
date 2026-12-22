@@ -206,6 +206,54 @@ def find_report(home: str, away: str, get=None) -> str | None:
         return None
 
 
+def _report_ok(text: str, home: str, away: str, day_text: str) -> bool:
+    """Bu maçın bitmiş maç yazısı mı: iki takım, kupa ve maçın tarihi geçer, en az bir gol dakikasıyla anlatılır."""
+    f = _fold(text)
+    names = [re.sub(r"spor$", "", _team_key(n)[1][0]) for n in (home, away)]
+    return all(n in f for n in names) and "kupa" in f and _fold(day_text) in f and bool(goal_paragraphs(text))
+
+
+def find_cup_report(home: str, away: str, day_text: str, links=(), get=None, get_url=None) -> str | None:
+    """Kupa maçının yazısı. beIN'de adres her zaman 'ev-deplasman' biçiminde değildir ('... kupada turladı'), bu yüzden
+    aday yazı içeriğiyle doğrulanır. beIN yazısında gol anlatımı yoksa `links` (haber akışındaki maç haberleri) denenir."""
+    try:
+        get = get or _default_get()
+        stems = [re.sub(r"spor$", "", _team_key(n)[1][0]) for n in (home, away)]
+        seen, cands = set(), []
+        for path in ("/lig/ziraat-turkiye-kupasi", f"/takim/{_team_key(home)[0]}"):
+            for slug in re.findall(r"/haber/([a-z0-9-]+)(?![a-z0-9.-])", get(path) or ""):
+                if slug in seen:
+                    continue
+                seen.add(slug)
+                hit = [any(t.startswith(n) for t in slug.split("-")) for n in stems]
+                if any(hit):
+                    cands.append((-sum(hit) * 2 - bool(re.search(r"kupa|tur|gol|ozet", slug)), len(cands), slug))
+        for _, _, slug in sorted(cands)[:MAX_REQUESTS - 2]:
+            text = _article_text(get(f"/haber/{slug}") or "")
+            if _report_ok(text, home, away, day_text):
+                print(f"[MAKET] maç yazısı: beIN /haber/{slug}")
+                return text
+        for link in list(links)[:5]:
+            text = _article_text((get_url or _get_url)(link))
+            if _report_ok(text, home, away, day_text) or (goal_paragraphs(text) and all(n in _fold(text) for n in stems)):
+                print(f"[MAKET] maç yazısı: {link}")
+                return text
+    except Exception as exc:
+        print(f"[MAKET] kupa maç yazısı aranamadı: {str(exc)[:100]}")
+    return None
+
+
+def _get_url(link: str) -> str:
+    import requests
+    try:
+        r = requests.get(link, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        r.encoding = r.apparent_encoding or "utf-8"
+        return r.text if r.status_code == 200 else ""
+    except Exception as exc:
+        print(f"[MAKET] sayfa alınamadı: {str(exc)[:80]}")
+        return ""
+
+
 # ---------------------------------------------------------------- gol paragrafları
 
 _MINUTE_RE = re.compile(r"^(?:Karşılaşmanın |Maçın )?(\d{1,3}(?:\+\d{1,2})?)\s*[.'’]\s*(?:dakikada|dakikasında|dk\b)")
