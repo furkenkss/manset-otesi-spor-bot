@@ -6461,6 +6461,7 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
 # ==========================================================
 import video_reels
 import data_reels
+import gol_maket
 import gunluk_seri
 import oyun_reels
 from neutral_headline import apply_neutral_title
@@ -7037,6 +7038,50 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """Oyuncak maket golü (gol_maket.py): dört büyüklerin son maçından bir gol, bir Reels turunun yerine; günde en çok 1.
+    Maç yazısı henüz yoksa ya da üretim/yayın başarısızsa False: tur normal akışla sürer, sonraki turda yeniden denenir."""
+    if not demo and not gol_maket.due(data, now_tr):
+        return False
+    shown = 0
+    for back in range(8 if demo else 2):
+        day = now_tr - timedelta(days=back)
+        for sport, lg, _label, lg_title in VIDEO_MATCH_LEAGUES:
+            for ev in fetch_espn_scoreboard(sport, lg, day.strftime("%Y%m%d")):
+                if ev["state"] != "post" or not gecenin_sonuclari.is_big4(f"{ev['home']} {ev['away']}"):
+                    continue
+                if not demo and not gol_maket.open_match(data, ev):
+                    continue
+                home, away = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
+                try:
+                    res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, lg_title)
+                    if res:
+                        ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
+                        print(f"[MAKET] {res['title']} ({why})")
+                        res = res if ok else None
+                except Exception as exc:
+                    print(f"::warning::[MAKET] Video üretilemedi, normal akış sürüyor: {str(exc)[:900]}", flush=True)
+                    gol_maket.note_try(data, ev)
+                    save_posted(data)
+                    return False  # çizim dakikalar sürer: aynı turda ikinci maç denenmez (tur süresi 20 dk)
+                gol_maket.note_try(data, ev)
+                if not res:
+                    save_posted(data)
+                    continue
+                follow_outro.set_next_reason(gol_maket.OUTRO)
+                if not _publish_video_special(data, now_tr, res["caption"], {"credit": "", "records": []}, f"gol_maket {res['title']}"):
+                    if demo:
+                        continue
+                    return False
+                gol_maket.mark_done(data, now_tr, ev)
+                save_posted(data)
+                write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], lg_title)
+                shown += 1
+                if not demo or shown >= 1:
+                    return True
+    return shown > 0
+
+
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > Salı akşamı
     Süper Lig puan durumu animasyonu > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
@@ -7094,6 +7139,10 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                         OUTPUT_REEL, f"{headline} | Maçın Akışı ({lg_title})", "match_flow")
                 return True
             save_posted(data)
+
+    # Oyuncak maket golü: maç akışı çıktıktan sonraki turlarda, maç yazısı yayımlanınca
+    if try_goal_model_reel(now_tr, data):
+        return True
 
     # 2. Süper Lig puan durumu (Salı 17-23, haftada bir)
     week = now_tr.strftime("%G-%V")
@@ -7331,6 +7380,12 @@ def main():
             print("::error::oyun modu yalnız deneme modunda (dry_run) çalışır.")
         elif not try_game_reel(now_tr, data, demo=True):
             print("::warning::Deneme: oyun Reels'i üretilemedi.")
+        return
+    if FORCE_MODE == "gol_maket":  # yalnız deneme modu: son 8 günün maçlarından bir gol videosu
+        if not DRY_RUN:
+            print("::error::gol_maket modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not try_goal_model_reel(now_tr, data, demo=True):
+            print("::warning::Deneme: maket gol Reels'i üretilemedi.")
         return
     if FORCE_MODE == "seri":  # yalnız deneme modu: günün seri bölümünü saatten bağımsız üretir
         if not DRY_RUN:
