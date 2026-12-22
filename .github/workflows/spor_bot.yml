@@ -59,7 +59,7 @@ on:
           - original
           - seri  # yalnız dry_run ile: günlük seri Reels bölümü denemesi
           - oyun  # yalnız dry_run ile: derbi simülasyonu / kariyerden tahmin Reels denemesi
-          - gol_maket  # yalnız dry_run ile: son maçlardan oyuncak maket gol Reels denemesi
+          - gol_maket  # dry_run ile deneme; canlıda yalnız gol_maket.CUP_MATCHES içindeki kupa maçını paylaşır
           - logolar  # yalnız dry_run ile: takım logolu kartların gerçek veriyle denemesi
           - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
           - gecenin_sonuclari  # yalnız dry_run ile: dünün Gecenin Sonuçları carousel + Story denemesi
