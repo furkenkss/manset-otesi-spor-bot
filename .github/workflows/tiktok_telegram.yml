@@ -1,8 +1,7 @@
 name: TikTok Videosu (Telegram'a)
 
 # Her gün bir oyun videosunu ve açıklamasını Telegram'a yollar; TikTok'a yüklemeyi furkan elle yapar.
-# KAPALI (22.12.2026): TikTok hesabı henüz yok. Açmak için aşağıdaki schedule bloğunun yorumunu kaldır,
-# cronjob_sync.yml > CRONJOB_WORKFLOW_FILE listesine tiktok_telegram.yml ekle ve senkronu çalıştır.
+# Hesap: @mansetotesispor (22.12.2026'da açıldı). Saat değişince cronjob_sync'i yeniden çalıştır.
 on:
   workflow_dispatch:
     inputs:
@@ -24,8 +23,8 @@ on:
         required: false
         default: false
         type: boolean
-#  schedule:
-#    - cron: '3 15 * * *'  # 18:03 TSİ
+  schedule:
+    - cron: '3 15 * * *'  # 18:03 TSİ
 
 concurrency:
   group: ${{ inputs.dry_run && format('tiktok-dry-{0}', github.run_id) || 'tiktok-telegram' }}
