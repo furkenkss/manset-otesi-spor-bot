@@ -224,12 +224,22 @@ def teams_in(text: str, limit: int = 3) -> list:
     return out[:limit]
 
 
+# Özetten yalnız haberdeki kişinin kendi kulübü alınır; rakip ya da eski takım logosu yanlış olur
+# ("Chicago Bulls karşısında 18 sayı attı" haberinde Bulls logosu çıkmamalı)
+_OWN_RE = re.compile(r"^(?:l[iu]\b|['’]?\s*(?:(?:n?[iu]n)\s+)?(?:[a-z0-9]+\s+){0,2}"
+                     r"(?:yildizi|futbolcusu|oyuncusu|kaptani|kalecisi|golcusu|teknik direktoru|bas antrenoru|baskani|formasi giyen)\b)")
+
+
 def news_logos(title: str, summary: str = "", limit: int = 3) -> list:
-    """Haber kartı için logolar: başlıktaki kulüpler; başlıkta yoksa özette tek bir kulüp geçiyorsa o."""
+    """Haber kartı için logolar: başlıktaki kulüpler; başlıkta yoksa özette kişinin kendi kulübü olarak anılan tek kulüp."""
     teams = teams_in(title, limit)
-    if not teams:
-        s = teams_in(summary, 2)
-        teams = s if len(s) == 1 else []
+    if not teams and len(teams_in(summary, 3)) == 1:
+        low = fold(summary)
+        for m in _NEWS_RE.finditer(low):
+            before = low[max(0, m.start() - 12):m.start()]
+            if _OWN_RE.search(low[m.end(1):]) and not re.search(r"\b(?:eski|rakip)\s+$", before):
+                teams = [_NEWS_MAP[m.group(1)]]
+                break
     return [lg for lg in (get(n, sp) for n, sp in teams) if lg is not None]
 
 

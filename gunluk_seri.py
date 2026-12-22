@@ -90,7 +90,8 @@ _SPORT_TOPICS = (
     ("MİLLİ TAKIM", r"milli takım|a milli|montella|milliler", 36),
     ("REKOR", r"rekor|tarihi|ilk kez|barajını", 36),
     ("AVRUPA", r"uefa|şampiyonlar ligi|avrupa ligi|konferans ligi|real madrid|premier lig|la liga", 30),
-    ("SÜPER LİG", r"süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor", 30),
+    ("SÜPER LİG", r"süper lig", 30),
+    ("FUTBOL", r"galatasaray|fenerbahçe|beşiktaş|trabzonspor", 30),
 )
 _SPORT_EXCLUDE = (r"öldü|hayatını kaybet|vefat|cenaze|kalp krizi|kavga|saldırı|şiddet|tutuk|gözaltı|bahis|iddaa|şike|filistin|israil|"
                   r"iddia|canlı yayın|hangi kanalda|saat kaçta|muhtemel")

@@ -42,6 +42,17 @@ def test_headlines():
     assert tl.teams_in("Alperen Şengün Rockets'ı sırtladı") == [("Houston Rockets", "nba")]
 
 
+def test_summary_only_own_club():
+    tl.fetch = _logo
+    n = lambda s: len(tl.news_logos("Klay Thompson 3 bin üçlük barajını aştı", s))
+    assert n("Chicago Bulls karşısında 18 sayı attı.") == 0      # rakip
+    assert n("Eski Galatasaray futbolcusu emekli oldu.") == 0
+    assert n("Icardi, Galatasaray ile Fenerbahçe maçında yok.") == 0
+    assert n("Galatasaray'ın yıldızı antrenmana çıktı.") == 1
+    assert n("Beşiktaşlı oyuncu sakatlandı.") == 1
+    assert n("Dallas Mavericks forması giyen oyuncu 18 sayı attı.") == 1
+
+
 def test_split():
     assert tl.split_match("Galatasaray-Paris Saint-Germain") == ("Galatasaray", "Paris Saint-Germain")
     assert tl.split_match("Boluspor-Sarıyer") == ("Boluspor", "Sarıyer")
