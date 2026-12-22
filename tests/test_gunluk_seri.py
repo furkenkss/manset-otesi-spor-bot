@@ -130,7 +130,7 @@ def test_ai_text_grounding():
     assert v and v["big"] == "8.939" and v["detail"], v
     assert gs.validate_ai(dict(ok, baslik="Sağlık Bakanlığı 9.500 işçi alacak"), it) is None
     assert gs.validate_ai(dict(ok, baslik="Kararı duyuran Mehmet Şimşek 8.939 işçi dedi"), it) is None
-    assert gs.validate_ai(dict(ok, vurgu="%50"), it)["big"] == "8 bin 939"
+    assert gs.validate_ai(dict(ok, vurgu="%50"), it)["big"] == "8.939"
     assert gs.validate_ai(dict(ok, detay="Başvuru için yorumlara yazın."), it)["detail"] == ""
 
 
@@ -148,6 +148,12 @@ def test_ai_cannot_add_claims():
     it = {"t": "Klay Thompson 3 bin barajını aştı", "s": "Miami maçında 18 sayı attı."}
     assert gs.validate_ai({"baslik": "Klay Thompson 3 bin üçlükle NBA'de bir ilki başardı"}, dict(it, s=it["s"] + " NBA")) is None
     assert gs.validate_ai({"baslik": "Klay Thompson 3 bin barajını aştı"}, it)
+
+
+def test_big_figure_explained_on_card():
+    it = {"t": "Kartlı ödemeler 3 trilyon lirayı aştı", "s": "Artış yüzde 34 oldu."}
+    v = gs.validate_ai({"baslik": "Kartlı ödemeler 3 trilyon lirayı aştı", "vurgu": "%34", "detay": ""}, it)
+    assert v["big"] == "3 trilyon TL" or v["big"] == "3 trilyon", v
 
 
 def test_vague_head_rejected():

@@ -200,8 +200,8 @@ def topic_of(text: str, kind: str) -> tuple:
 
 _BIG_RES = (
     re.compile(r"(?:%\s?|[Yy]üzde )(\d+(?:[.,]\d+)?)"),
-    re.compile(r"(\d+(?:[.,]\d+)?(?: bin(?: \d{1,3})?)?(?: (?:milyon|milyar|trilyon))? (?:lira|TL|euro|dolar)|"
-               r"\d+(?:[.,]\d+)? (?:milyon|milyar)(?: (?:lira|TL|euro|dolar))?)"),
+    re.compile(r"(\d+(?:[.,]\d+)?(?: bin(?: \d{1,3})?)?(?: (?:milyon|milyar|trilyon))? (?:lira|TL|euro|dolar)(?![\wçğıöşü])|"
+               r"\d+(?:[.,]\d+)? (?:milyon|milyar|trilyon)(?: (?:lira|TL|euro|dolar)(?![a-zçğıöşü]))?)"),
     re.compile(r"(\d+ bin(?: \d{1,3})?|\d{1,3}\.\d{3})(?!\d)"),
     re.compile(r"(\d+ (?:gün|puan|gol|sayı|maç|yıl|hafta|ay))(?![\wçğıöşü])"),
 )
@@ -393,8 +393,10 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     if detail and (not _text_ok(detail, source, MAX_DETAIL) or not re.search(r"[.!][\"”']?$", detail)):
         detail = ""
     big = " ".join(str(obj.get("vurgu") or "").split())
-    if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= _numbers(source):
-        big = big_figure(it["t"], kind)
+    # Büyük rakam kartta mutlaka açıklanmalı: başlıkta ya da detayda geçmiyorsa kullanılmaz
+    shown = _numbers(f"{head} {detail}")
+    if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= shown:
+        big = big_figure(head, kind) or big_figure(detail, kind)
     return {"head": head, "detail": detail, "big": big}
 
 
