@@ -2006,7 +2006,7 @@ def render_fixture_reel(out_path, rows, title, subtitle, date_str, source_note, 
         s_ = min(sh, sa)
         f = _font(s_, True)
         home_t, away_t = _ellipsize(r["home"], f, side_w), _ellipsize(r["away"], f, side_w)
-        info = " • ".join(x for x in (r["league"], r["tv"]) if x)
+        info = r["tv"] or r["league"]  # yalnız yayın kanalı (kullanıcı isteği 22.12.2026); kanal yoksa lig
         inf, il, _ = _fit_text(info, info_w, small, 14, False, 1) if info else (_font(small, False), [""], small)
         name_l = _tr_lower(r["home"] + " " + r["away"])
         prep.append((f, home_t, away_t, inf, il[0], any(h in name_l for h in hl)))

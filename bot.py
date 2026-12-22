@@ -2622,9 +2622,10 @@ def build_table_card_image(
             right_limit = W - 98
             if lg_str:
                 tv_ch = get_league_tv_channel(lg_str)
-                # Lig üstte, kanal altta: tek satırlık uzun etiket takım adına ve logoya yer bırakmıyordu
+                # Yalnız yayın kanalı (kullanıcı isteği 22.12.2026: "yayınlanan kanalı tek başına yaz"); lig rengi kapsülde ve
+                # ülke başlığında. Kanalı bilinmeyen ligde lig adı. "A Spor / ATV" gibi iki kanal iki satır.
                 lg_only = split_league_label(lg_str)[0]
-                pill_lines = [lg_only, tv_ch] if (tv_ch and tv_ch.lower() not in lg_only.lower()) else [lg_only]
+                pill_lines = [c.strip() for c in tv_ch.split("/") if c.strip()][:2] if tv_ch else [lg_only]
                 p_font = load_font(18 if len(pill_lines) == 2 else 21, bold=True)
                 lw = int(max(draw.textlength(ln, font=p_font) for ln in pill_lines)) + 26
                 ph = 24 if len(pill_lines) == 2 else 19
