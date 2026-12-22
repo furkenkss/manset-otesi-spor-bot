@@ -1,4 +1,4 @@
-"""TikTok için günlük video: haber dışı oyun videosunu üretir, TikTok ekranına sığdırır, Telegram'a yollar.
+"""TikTok için günde iki video: haber dışı oyun videosunu üretir, TikTok ekranına sığdırır, Telegram'a yollar.
 
 TikTok'a yüklemeyi furkan elle yapar (denetimsiz uygulamaların API yüklemesi herkese açık olmuyor); bu yüzden TikTok
 şifresi/anahtarı YOK. İki mesaj gider: video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
@@ -88,7 +88,7 @@ def send(video, caption: str) -> bool:
     with open(video, "rb") as fh:
         ok = _telegram("sendVideo", token, files={"video": ("tiktok.mp4", fh, "video/mp4")},
                        data={"chat_id": chat, "supports_streaming": "true", "width": W, "height": H,
-                             "caption": "🎵 Bugünün TikTok videosu hazır. Açıklaması bir sonraki mesajda."})
+                             "caption": "🎵 Yeni TikTok videon hazır. Açıklaması bir sonraki mesajda."})
     if ok and not (_telegram("sendMessage", token, data={"chat_id": chat, "text": caption})
                    or _telegram("sendMessage", token, data={"chat_id": chat, "text": caption})):
         print("::warning::TikTok açıklaması gönderilemedi, video gitti.")
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
             print(f"::warning::TikTok videosu denetimden geçmedi: {line}")
         if not item:
             if rejected and not args.dry_run:
-                shorts_denetim.notify("⚠️ Bugün TikTok videosu gönderilmedi, denetimden geçen video çıkmadı:\n" + "\n".join(rejected))
+                shorts_denetim.notify("⚠️ Bu saatin TikTok videosu gönderilmedi, denetimden geçen video çıkmadı:\n" + "\n".join(rejected))
             print("::warning::TikTok için gönderilecek video yok.")
             return 1 if rejected else 0
         if args.dry_run:
