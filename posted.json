@@ -76,17 +76,10 @@
     "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928",
     "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-erzincanspor-macina-saatler-kala-8-futbolcu-icin-flas-karar-hicbiri-oynayamayacak-435225",
-    "https://www.aspor.com.tr/voleybol/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti"
+    "https://www.aspor.com.tr/voleybol/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti",
+    "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Anadolu Ajansı",
-      "title": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı",
-      "sum": "Türkiye Basketbol Federasyonu (TBF) Başkanı Hidayet Türkoğlu, 21 Aralık Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı",
-      "link": "https://www.aa.com.tr/tr/spor/tbf-baskani-turkoglu-dunya-basketbol-gununu-kutladi/4166004",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -262,6 +255,16 @@
       "link": "https://www.aspor.com.tr/voleybol/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti",
       "img": "https://iaaspr.tmgrup.com.tr/4aa58a/1200/1200/100/0/707/606?u=https://iaspr.tmgrup.com.tr/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti-1797940721366.jpeg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri Beşiktaşlılar mest oldu",
+      "title_orig": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri neye uğradığını şaşırdı! Beşiktaşlılar mest oldu",
+      "sum": "Beşiktaş'ın yıldız golcüsü Dusan Vlahovic, performansıyla Avrupa'da da gözleri üzerine çevirdi. Son olarak İtalyan basını, Sırp futbolcu için 2 Premier Lig takımının teklif yapmaya hazır olduğunu belirtti. Nicolo Schira'nın haberine göre, D",
+      "link": "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220",
+      "img": "https://images.ntvspor.net/images/m23n523n523n52-704991.jpg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -293,15 +296,15 @@
     "2026-12-22": {
       "reels": 6,
       "posts": 2,
-      "stories": 8,
+      "stories": 9,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-22T15:42:48.193783+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "A Spor",
-  "last_category": "KADIN VOLEYBOLU",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -325,18 +328,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797857552.92635,
-      "kw": [
-        "basketbol",
-        "başkanı",
-        "dünya",
-        "günü",
-        "kutladı",
-        "türkoğlu"
-      ],
-      "title": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı"
-    },
     {
       "ts": 1797866361.44384,
       "kw": [
@@ -585,6 +576,22 @@
         "medicana"
       ],
       "title": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti!"
+    },
+    {
+      "ts": 1797945378.675522,
+      "kw": [
+        "beşiktaşlılar",
+        "kulüpleri",
+        "mest",
+        "neye",
+        "niyetini",
+        "premier",
+        "uğradığını",
+        "vlahovic",
+        "öğrenen",
+        "şaşırdı"
+      ],
+      "title": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri neye uğradığını şaşırdı! Beşiktaşlılar mest oldu"
     }
   ],
   "posted_scores": [
@@ -636,7 +643,7 @@
     "1127": 1797938864.1095285,
     "2039": 1797885588.8587425,
     "2117": 1797887865.3593452,
-    "1313": 1797889248.9572885,
+    "1313": 1797945227.9244435,
     "breaking-22": 1797891827.8991036,
     "0712": 1797923571.753854,
     "breaking-08": 1797927829.9995909,
@@ -808,6 +815,10 @@
       [
         1797943619.9,
         "feed"
+      ],
+      [
+        1797945378.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1231,6 +1242,12 @@
       "t": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti",
       "s": "Voleybol Vodafone Sultanlar Ligi'nin 10. haftasından ertelenen maçta Fenerbahçe Medicana, deplasmanda Aras Kargo'yu 3-0 yendi. Aras Kargo: İrem Çor, Ceren Nur Domaç, May, Bengisu Aygün, Kalandadze, Anthouli (Dilek Kınık Ekşi, Lila Şengün, S",
       "c": "KADIN VOLEYBOLU"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri Beşiktaşlılar mest oldu",
+      "s": "Beşiktaş'ın yıldız golcüsü Dusan Vlahovic, performansıyla Avrupa'da da gözleri üzerine çevirdi. Son olarak İtalyan basını, Sırp futbolcu için 2 Premier Lig takımının teklif yapmaya hazır olduğunu belirtti. Nicolo Schira'nın haberine göre, D",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1245,7 +1262,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 70,
+      "publish": 73,
       "other": 19,
       "limit": 2
     }
@@ -1623,7 +1640,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 1
+        "onay": 2
       }
     }
   }
