@@ -100,6 +100,33 @@ day_games = bot.euroleague_day_games("2026-12-23", now)
 check([g["home"] for g in day_games] == ["Fenerbahce"] and day_games[0]["tr_time"] == "20:45",
       f"Maçkolik yoksa EuroLeague API'den ({day_games})")
 
+# 4b) Maçkolik adlarına EuroLeague arması bağlanır (Maçkolik logosu GitHub'da 403)
+MATCHES_LOGO = {
+    "y1": {"id": "y1", "competitionId": "b1", "homeTeam": {"id": 77, "name": "Hapoel Tel Aviv"},
+           "awayTeam": {"id": 78, "name": "Partizan Mozzart Bet"}, "mstUtc": ms(2026, 12, 23, 20, 0),
+           "state": "pre", "substate": "notStarted"},
+}
+
+
+def fake_get_logo(url, params=None, headers=None, timeout=None):
+    if "mackolik" in url:
+        return FakeResp({"status": "success", "data": {"competitions": COMPS, "matches": MATCHES_LOGO}})
+    return FakeResp({"data": [
+        {"utcDate": "2026-12-23T17:00:00Z", "played": False,
+         "local": {"club": {"name": "Hapoel IBI Tel Aviv", "abbreviatedName": "Hapoel Tel Aviv",
+                            "images": {"crest": "https://media.euroleague.net/hta.png"}}},
+         "road": {"club": {"name": "Partizan Mozzart Bet Belgrade", "abbreviatedName": "Partizan",
+                           "images": {"crest": "https://media.euroleague.net/par.png"}}}},
+    ]})
+
+
+bot.requests.get = fake_get_logo
+day_games = bot.euroleague_day_games("2026-12-23", now)
+check([g["home"] for g in day_games] == ["Hapoel Tel Aviv"], f"Maçkolik maçı ({day_games})")
+check(bot.takim_logo.url("Partizan Mozzart Bet") == "https://media.euroleague.net/par.png",
+      f"deplasman arması EuroLeague'den ({bot.takim_logo.url('Partizan Mozzart Bet')})")
+check("mackolik" not in (bot.takim_logo.url("Hapoel Tel Aviv") or ""), "Maçkolik logo adresi kaydedilmez")
+
 # 5) Carousel 10 görsel sınırında EuroLeague kesilmez
 groups = {}
 for lbl, n in (("Süper Lig", 2), ("PL", 20), ("La Liga", 10), ("Serie A", 10), ("Bundesliga", 9), ("Ligue 1", 9),

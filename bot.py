@@ -2193,6 +2193,8 @@ def fetch_euroleague_games(now_tr: datetime) -> list:
                 takim_logo.register(_nm, (_club.get("images") or {}).get("crest", ""))
             if home_name and away_name:
                 results.append({
+                    "home_crest": (home_club.get("images") or {}).get("crest", ""),
+                    "away_crest": (away_club.get("images") or {}).get("crest", ""),
                     "home": home_name,
                     "away": away_name,
                     "home_score": str(h_score) if h_score is not None else "",
@@ -3168,9 +3170,8 @@ def fetch_mackolik_euroleague(date_iso: str, tries: int = 2) -> list | None:
             for m in (data.get("matches") or {}).values():
                 if m.get("competitionId") not in comps or not m.get("mstUtc"):
                     continue
-                for _t in (m.get("homeTeam") or {}, m.get("awayTeam") or {}):
-                    if _t.get("id"):
-                        takim_logo.register(_t.get("name", ""), MACKOLIK_LOGO_URL.format(_t["id"]))
+                # Logo burada kaydedilmez: Maçkolik logo adresi GitHub sunucularına 403 veriyor (22.12.2026), ilk kayıt
+                # kalıcı olduğu için EuroLeague'in kendi arması (euroleague_day_games) yerine geçemiyordu
                 dt_tr = datetime.fromtimestamp(int(m["mstUtc"]) / 1000, tz=timezone.utc).astimezone(TR_TZ)
                 out.append({
                     "label": "EuroLeague",
@@ -3447,21 +3448,40 @@ def mackolik_score_line(ev: dict) -> str:
 EUROLEAGUE_TR_TEAMS = ("anadolu efes", "fenerbahçe", "fenerbahce", "beşiktaş", "besiktas", "galatasaray", "türk telekom")
 
 
+def _hhmm_min(t: str) -> int:
+    try:
+        return int(t[:2]) * 60 + int(t[3:5])
+    except Exception:
+        return -999
+
+
 def euroleague_day_games(day_key: str, now_tr: datetime) -> list:
     """O günün oynanacak EuroLeague maçları [{home, away, tr_time}], saat sırasıyla. Ana kaynak Maçkolik basketbol
     (Türkçe adlar); Maçkolik yanıt vermez ya da o gün EuroLeague bulamazsa EuroLeague'in kendi API'si."""
     out, src = [], ""
     mk = fetch_mackolik_euroleague(day_key)
+    try:
+        api = fetch_euroleague_games(now_tr)  # arma (logo) ve yedek program
+    except Exception as exc:
+        api = []
+        FIXTURE_DIAG.append(f"EuroLeague API hatası: {str(exc)[:120]}")
+    api_day = [ev for ev in api if ev.get("tr_date") == day_key and ev.get("tr_time")]
     if mk:
         out = [ev for ev in mk if mackolik_upcoming(ev, day_key)]
         src = "Maçkolik"
+        n_logo = 0
+        for ev in out:  # Maçkolik'in Türkçe adlarına EuroLeague'in kendi armasını bağla (kartta logo eksik kalmasın)
+            for g in api_day:
+                if abs(_hhmm_min(g["tr_time"]) - _hhmm_min(ev["tr_time"])) <= 20 and (
+                        _same_team(ev["home"], g["home"]) or _same_team(ev["away"], g["away"])):
+                    for side in ("home", "away"):
+                        if g.get(f"{side}_crest"):
+                            takim_logo.register(ev[side], g[f"{side}_crest"])
+                            n_logo += 1
+                    break
+        FIXTURE_DIAG.append(f"EuroLeague {day_key}: {n_logo} arma Maçkolik adlarına bağlandı")
     if not out:
-        try:
-            api = fetch_euroleague_games(now_tr)
-        except Exception as exc:
-            api = []
-            FIXTURE_DIAG.append(f"EuroLeague API hatası: {str(exc)[:120]}")
-        out = [ev for ev in api if ev.get("tr_date") == day_key and not ev.get("played") and ev.get("tr_time")]
+        out = [ev for ev in api_day if not ev.get("played")]
         src = "EuroLeague API"
     msg = f"EuroLeague {day_key}: {len(out)} maç ({src}{', Maçkolik yanıt vermedi' if mk is None else ''})"
     print(msg)
@@ -5970,6 +5990,21 @@ def run_fixture_demo(now_tr: datetime, data: dict) -> bool:
               "Live Soccer TV": fetch_lstv_guide(now_tr)}
     for src, g in guides.items():
         print(f"[KANAL] {src}: {len(g)} kayıt; " + "; ".join(f"{e[0]} {e[1] or e[3]} {e[2][:50]}" for e in g[:6]))
+    # Geçici teşhis: Sofascore Türkiye kanal bilgisi GitHub sunucusundan alınabiliyor mu (EuroLeague S Sport numarası)
+    try:
+        r = requests.get(f"https://www.sofascore.com/api/v1/sport/basketball/scheduled-events/{base:%Y-%m-%d}", timeout=15, headers=_GUIDE_UA)
+        print(f"[SOFA] etkinlikler HTTP {r.status_code}")
+        evs = [e for e in (r.json().get("events") or []) if "euroleague" in _fold_tr((e.get("tournament") or {}).get("name", ""))] if r.status_code == 200 else []
+        for e in evs[:3]:
+            rr = requests.get(f"https://www.sofascore.com/api/v1/tv/event/{e['id']}/country-channels", timeout=15, headers=_GUIDE_UA)
+            ids = (rr.json().get("countryChannels") or {}).get("TR") if rr.status_code == 200 else None
+            names = []
+            for cid in ids or []:
+                rc = requests.get(f"https://www.sofascore.com/api/v1/tv/channel/{cid}", timeout=15, headers=_GUIDE_UA)
+                names.append(rc.json() if rc.status_code == 200 else rc.status_code)
+            print(f"[SOFA] {e['homeTeam']['name']} - {e['awayTeam']['name']}: kanal HTTP {rr.status_code} TR={ids} {str(names)[:300]}")
+    except Exception as exc:
+        print(f"[SOFA] hata {str(exc)[:200]}")
     el_day = sl_day = None
     for ahead in range(0, 7):
         day = base + timedelta(days=ahead)
