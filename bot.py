@@ -6880,13 +6880,13 @@ def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
 
 
 def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
-    """Derbi simülasyonu / kariyerden tahmin (oyun_reels.py): iki günde bir, akşam bir Reels turunun yerine.
+    """Derbi haftasında derbi simülasyonu, yoksa kariyerden tahmin (oyun_reels.py): iki günde bir, akşam bir Reels turunun yerine.
     Üretim ya da yayın başarısızsa False: tur normal haber Reels'iyle sürer."""
     if not demo and not oyun_reels.due(data, now_tr):
         return False
     oyun_reels.note_try(data, now_tr)
     try:
-        item = oyun_reels.pick(data, now_tr)
+        item = oyun_reels.pick(data, now_tr, oyun_reels.upcoming_derbies(now_tr, fetch_espn_scoreboard, fetch_mackolik_fixtures))
         if not item:
             print("[OYUN] Yeni içerik kalmadı; tur normal akışla sürüyor.")
             return False
