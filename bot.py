@@ -56,6 +56,7 @@ import feedparser
 import requests
 from site_artigi import strip_site_header
 import aciklama_denetcisi
+import son_denetim
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
@@ -4735,6 +4736,7 @@ def upload_to_imgbb(image_path: Path) -> str:
 
     if GITHUB_REPOSITORY:
         url = upload_image_to_github_raw(image_path)
+        _HOSTED_LOCAL_PATHS[url] = Path(image_path)
         time.sleep(10)
         return url
 
@@ -5006,6 +5008,9 @@ def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "fe
     """media_publish çağrısı. Konteyner FINISHED görünse de Instagram bazen 'Media ID is not available'
     (code 9007 / subcode 2207027) döner; bu geçici durumda artan bekleme ile yeniden dener.
     kind: feed | story (hesap koruma yayın günlüğü için)."""
+    if not son_denetim.consume_pass():
+        # Yeni bir paylaşım türü denetimi atlamış: denetlenmemiş hiçbir şey yayınlanmaz
+        raise RuntimeError("Son denetimden geçmemiş yayın engellendi: publish_* fonksiyonlarını ya da _final_gate'i kullan")
     if not DRY_RUN:
         account_guard.pace_before_publish()
     resp = _post_media_publish_raw(creation_id, max_attempts)
@@ -5294,6 +5299,8 @@ def run_matchday_card_demo(now_tr: datetime) -> bool:
                 build_matchday_image(ev, home_tr, away_tr, "SÜPER LİG", datetime.strptime(ev["tr_date"], "%Y-%m-%d").strftime("%d.%m.%Y"),
                                      out_dir / f"mac_gunu_{n}_{'story' if story else 'post'}.jpg", stats, is_story=story)
             print(f"Maç günü kartı denemesi {n}: {home_tr} - {away_tr}")
+            for kind in ("post", "story"):  # denetçi bu tasarımda yanlış alarm veriyor mu?
+                son_denetim.gate("story", [out_dir / f"mac_gunu_{n}_{kind}.jpg"], "", "@mansetotesispor")
             if n >= 4:
                 return True
     return n > 0
@@ -5395,6 +5402,14 @@ def _feed_paused() -> bool:
     return (not DRY_RUN) and account_guard.feed_paused()
 
 
+def _final_gate(kind: str, caption: str = "", urls: list | None = None, default: Path | None = None) -> str | None:
+    """Her yayının zorunlu son kapısı (son_denetim.gate). None = denetim engelledi, yayın yapılmaz. Dönen açıklama düzeltilmiş
+    olabilir. Yüklenen adreslerin yerel dosyaları denetlenir; bilinmiyorsa `default` (POST_IMAGE/STORY_IMAGE)."""
+    images = [p for p in (_HOSTED_LOCAL_PATHS.get(u) or default for u in urls or []) if p]
+    return son_denetim.gate(kind, images, caption, handle="@mansetotesispor", video=OUTPUT_REEL if kind == "reel" else None,
+                            notify=send_ops_notification)
+
+
 def publish_feed_post(image_url: str, caption: str):
     if _feed_paused():
         print("Akış gönderileri duraklatıldı (2207051 sonrası); Post başlatılmıyor.")
@@ -5407,6 +5422,7 @@ def publish_feed_post(image_url: str, caption: str):
             title=_title_hint,
             caption=caption,
             page_handle="@mansetotesispor",
+            use_ai=False,  # görsel ve metin okuması son denetimde (_final_gate)
         )
         print("Yönetim Kurulu (Post):", " | ".join(_board.get("log", [])))
         if not _board.get("approved", True):
@@ -5422,6 +5438,8 @@ def publish_feed_post(image_url: str, caption: str):
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Post).")
         return False
     caption = _guard_caption(caption, "Post")
+    if caption is not None:
+        caption = _final_gate("post", caption, [image_url], POST_IMAGE)
     if caption is None or not _pre_publish_gate("Post"):
         return False
     _note_publish_attempt(caption)
@@ -5474,6 +5492,7 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
             title=(caption or "").splitlines()[0][:120],
             caption=caption,
             page_handle="@mansetotesispor",
+            use_ai=False,  # görsel ve metin okuması son denetimde (_final_gate)
         )
         print("Yönetim Kurulu (Carousel):", " | ".join(_cboard.get("log", [])))
         if not _cboard.get("approved", True):
@@ -5489,6 +5508,8 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
         return ""
     caption = _guard_caption(sanitize_and_validate_caption(caption), "Carousel")
+    if caption is not None:
+        caption = _final_gate("carousel", caption, image_urls[:10], review_image)
     if caption is None or not _pre_publish_gate("Carousel"):
         return ""
     _note_publish_attempt(caption)
@@ -5530,7 +5551,7 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
         data={
             "media_type": "CAROUSEL",
             "children": ",".join(child_ids),
-            "caption": sanitize_and_validate_caption(caption),
+            "caption": caption,
             "access_token": IG_ACCESS_TOKEN,
         },
         timeout=30,
@@ -5552,6 +5573,7 @@ def publish_story(image_url: str):
             image_path=STORY_IMAGE if STORY_IMAGE.exists() else "",
             title="Story Paylaşımı",
             page_handle="@mansetotesispor",
+            use_ai=False,  # görsel ve metin okuması son denetimde (_final_gate)
         )
         print("Yönetim Kurulu (Story):", " | ".join(_sboard.get("log", [])))
         if not _sboard.get("approved", True):
@@ -5564,7 +5586,7 @@ def publish_story(image_url: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Story).")
         return False
-    if not _pre_publish_gate("Story"):
+    if _final_gate("story", "", [image_url], STORY_IMAGE) is None or not _pre_publish_gate("Story"):
         return False
     _note_publish_attempt("")
     target_url = image_url
@@ -5615,6 +5637,8 @@ def publish_reel(video_url: str, caption: str):
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
         return False
     caption = _guard_caption(caption, "Reels")
+    if caption is not None:
+        caption = _final_gate("reel", caption)
     if caption is None or not _pre_publish_gate("Reels"):
         return False
     _note_publish_attempt(caption)
@@ -5689,6 +5713,9 @@ def maybe_send_daily_report(data: dict, now_tr: datetime) -> None:
             lines.append(fb_line)
     except Exception:
         pass
+    denetim = son_denetim.report_line(data, now_tr)
+    if denetim:
+        lines.append(denetim)
     retries = {k: v for k, v in (data.get("score_retries") or {}).items() if k.startswith(y_key)}
     if retries:
         lines.append("Yayınlanamayan maç sonuçları: " + ", ".join(k.split("|", 2)[-1].replace("|", " - ") for k in retries))
@@ -5802,18 +5829,28 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
         delay = max(random.randint(60, 240), guard_wait)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
         time.sleep(delay)
-    ok, msg = run_original_carousel(
-        "sport", data, now_tr,
-        upload_fn=upload_to_imgbb,
-        publish_carousel_fn=publish_carousel_post,
-        publish_story_fn=publish_story,
-        sanitize_fn=sanitize_and_validate_caption,
-        max_daily_stories=MAX_DAILY_STORIES,
-        force=SKIP_JITTER,
-        recent_captions=fetch_recent_captions(),
-        save_fn=save_posted,
-        fix_fn=fix_mojibake,
-    )
+    def _run_original():
+        return run_original_carousel(
+            "sport", data, now_tr,
+            upload_fn=upload_to_imgbb,
+            publish_carousel_fn=publish_carousel_post,
+            publish_story_fn=publish_story,
+            sanitize_fn=sanitize_and_validate_caption,
+            max_daily_stories=MAX_DAILY_STORIES,
+            force=SKIP_JITTER,
+            recent_captions=fetch_recent_captions(),
+            save_fn=save_posted,
+            fix_fn=fix_mojibake,
+        )
+
+    son_denetim.begin()
+    _day_marks = {k: list(v) for k, v in (data.get("special_days") or {}).items()}
+    ok, msg = _run_original()
+    if not ok and son_denetim.turn_lost():
+        print("Son denetim özgün carousel'i engelledi; sıradaki kartla yeniden deneniyor.")
+        data["special_days"] = _day_marks  # slot kilidi geri alınır, engellenen kart 'kullanıldı' kalır
+        son_denetim.begin()
+        ok, msg = _run_original()
     print(("Özgün carousel yayınlandı: " if ok else "Özgün carousel yayınlanmadı: ") + msg)
     write_step_summary("CAROUSEL - ÖZGÜN BİLGİ" if ok else "ÖZGÜN İÇERİK ATLANDI", msg)
     if not ok and ("kurul" in msg or "çizilemedi" in msg or "yükleme" in msg):
@@ -6466,6 +6503,7 @@ def main():
 
     data = load_posted()
     account_guard.bind(data, POSTED_FILE)
+    son_denetim.bind(data, save_posted)
     if FORCE_MODE == "mac_gunu_karti":
         run_matchday_card_demo(now_tr)
         return
@@ -6550,7 +6588,7 @@ def main():
 
     # Maç önü "Kim kazanır?" Story'si: normal Story'nin yerine geçer, sayı artmaz (match_preview.py)
     if mode == "story" and data["daily_counts"][today_key].get("stories", 0) < MAX_DAILY_STORIES:
-        if match_preview.try_publish(now_tr, data, date_str, STORY_IMAGE, big_clubs=TURKISH_BIG_CLUBS,
+        if son_denetim.run_special(match_preview.try_publish, now_tr, data, date_str, STORY_IMAGE, big_clubs=TURKISH_BIG_CLUBS,
                                      upload=upload_to_imgbb, publish=publish_story,
                                      standings_fn=fetch_superlig_standings, color_fn=get_club_poster_color):
             data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
@@ -6559,12 +6597,12 @@ def main():
             return
 
     # Kaçan ya da gece bitmeyen "Gecenin Sonuçları" Story turunda önce gelir (sonuç eskimeden çıksın)
-    if mode == "story" and try_football_results(mode, now_tr, data):
+    if mode == "story" and son_denetim.run_special(try_football_results, mode, now_tr, data):
         return
 
     # Özel spor kartları (Tarihte Bugün, Hafta Sonu Rehberi, Maç Günü, Puan Durumu, Efsaneler, NBA)
     if mode in ("post", "story"):
-        if try_special_post_or_story(mode, now_tr, data, date_str):
+        if son_denetim.run_special(try_special_post_or_story, mode, now_tr, data, date_str):
             return
     _feed_skip = _feed_paused()
     if _feed_skip and mode in ("breaking", "post", "story"):
@@ -6572,18 +6610,18 @@ def main():
         # maç sonucu Reels'i sürer, Post'a düşecekse atlanır (try_instant_big_club_score_card). Story/Reels etkilenmez.
         print(f"Akış duraklatıldı: {account_guard.feed_pause_message()}; maç günü Post kartı atlandı.")
     if mode in ("breaking", "post", "story"):
-        if try_instant_big_club_score_card(now_tr, data, date_str):
+        if son_denetim.run_special(try_instant_big_club_score_card, now_tr, data, date_str):
             return
-        if mode in ("post", "breaking") and try_football_results(mode, now_tr, data):
+        if mode in ("post", "breaking") and son_denetim.run_special(try_football_results, mode, now_tr, data):
             return
-        if not _feed_skip and try_big_club_matchday_card(now_tr, data, date_str):
+        if not _feed_skip and son_denetim.run_special(try_big_club_matchday_card, now_tr, data, date_str):
             return
     elif mode == "reel":
         # Akşam en sık Reels turları var: dört büyüklerden birinin maçı yeni bittiyse sonucu bekletme
-        if try_instant_big_club_score_card(now_tr, data, date_str):
+        if son_denetim.run_special(try_instant_big_club_score_card, now_tr, data, date_str):
             return
         # Telifsiz veri animasyonu / liste Reels'i (maç akışı, puan durumu, günün listesi)
-        if try_video_special_reel(now_tr, data, date_str):
+        if son_denetim.run_special(try_video_special_reel, now_tr, data, date_str):
             return
 
     candidates = fetch_candidate_news(set(data["urls"]))
@@ -6593,6 +6631,7 @@ def main():
         return
 
     if mode == "breaking":
+        son_denetim.begin()
         b_article, is_major = pick_breaking_article(candidates, max_age_minutes=BREAKING_SCAN_MAX_AGE_MINUTES)
         if b_article and _is_duplicate_event_24h(b_article["title"], b_article.get("summary", ""), data.get("today_items", [])):
             print(f"Son dakika adayı bugün zaten paylaşıldı (24s olay kilidi): {b_article['title']}")
@@ -6627,6 +6666,10 @@ def main():
             b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
 
         # Kurul reddetse de link işaretlenir (her turda aynı habere takılmasın); sayaç yalnızca yayında artar
+        if not b_ok and son_denetim.turn_lost() and son_denetim.retry_later(b_article["link"]):
+            print("Son dakika son denetime takıldı; haber işaretlenmedi, sıradaki turda yeniden denenecek.")
+            save_posted(data)
+            return
         data["urls"].append(b_article["link"])
         if not b_ok:
             print("Son dakika yayınlanamadı (kurul reddi); sayaçlar artırılmadı.")
@@ -6650,7 +6693,27 @@ def main():
         write_step_summary("SON DAKİKA", b_article["title"], f"{b_article['category']} • {b_article['source']}")
         return
 
-    article = pick_verified_article(candidates, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", []))
+    # Haber turu: son denetim engellerse önce hatalı cümle çıkarılıp aynı haber, olmazsa sıradaki haber denenir (tur boşa gitmesin)
+    forced, started = None, time.time()
+    for _attempt in range(1, 4):
+        son_denetim.begin()
+        _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forced=forced)
+        if not son_denetim.turn_lost() or time.time() - started > NEWS_RETRY_MAX_SEC:
+            return
+        _art = son_denetim.current_article
+        forced = _art if _attempt == 1 and son_denetim.repair_article(_art) else None
+        candidates = [c for c in candidates if c.get("link") not in set(data["urls"])]
+        if not forced and not candidates:
+            return
+        print("Son denetim sonrası yeniden deneme: " + ("aynı haber, hatalı cümle çıkarıldı" if forced else "sıradaki haber"))
+
+
+NEWS_RETRY_MAX_SEC = 5 * 60  # yeniden deneme bu süreden sonra başlamaz (workflow zaman sınırı)
+
+
+def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forced: dict | None = None) -> None:
+    """Haber turunun Post/Story/Reels yayını. forced: son denetim sonrası düzeltilmiş aynı haber (yeniden seçilmez)."""
+    article = forced or pick_verified_article(candidates, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", []))
     if not article:
         print("Doğrulamadan geçen uygun spor haberi bulunamadı.")
         write_step_summary("BOŞ", "Doğrulamadan geçen spor haberi bulunamadı")
@@ -6658,7 +6721,8 @@ def main():
     for _n in desk_review(article):
         print(f"[KATEGORİ MASASI] {_n}")
         write_step_summary("KATEGORİ MASASI", article.get("title", "")[:60], _n)
-    article = _pick_prepared(candidates, data, now_tr, first=article)
+    if not forced:
+        article = _pick_prepared(candidates, data, now_tr, first=article)
     if not article:
         print("Metin hazırlığından geçen uygun spor haberi bulunamadı.")
         write_step_summary("BOŞ", "Kapalı/eksik başlık nedeniyle haber atlandı")
@@ -6681,6 +6745,7 @@ def main():
             # Kurul reddetse de link işaretlenir (her turda takılmasın); "paylaşıldı" kaydı yalnız yayında tutulur
             data["urls"].append(article["link"])
         img_url = upload_to_imgbb(STORY_IMAGE)
+        son_denetim.current_article = article
         if publish_story(img_url):
             data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
             if is_summary:
@@ -6727,6 +6792,7 @@ def main():
         build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg, standing=article.get("standing_line", ""))
         img_url = upload_to_imgbb(POST_IMAGE)
         print(f"Kontrol editörü onayı [POST]: {ed_reason}")
+        son_denetim.current_article = article
         post_ok = publish_feed_post(img_url, caption)
         data["urls"].append(article["link"])
         if not post_ok:
@@ -6793,6 +6859,7 @@ def main():
 
     print(f"Kontrol editörü onayı [REEL]: {ed_reason}")
 
+    son_denetim.current_article = article
     if not publish_reel(video_url, caption):
         # Kurul reddi: link işaretlenir (her turda takılmasın) ama sayaç artmaz
         data["urls"].append(article["link"])

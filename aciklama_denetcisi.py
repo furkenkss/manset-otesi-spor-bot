@@ -152,10 +152,10 @@ def _stems(text: str) -> set:
     return {w[:5] for w in re.findall(r"[a-zçğıöşüâîû]{4,}", _low(text).split("\n")[0])}
 
 
-def removable(piece: str, rest: str) -> bool:
+def removable(piece: str, rest: str, strict: bool = False) -> bool:
     """Gemini haberin arka plan cümlesini de "ilgisiz" sayabiliyor (deneme, 22.12.2026). Haberin kalanıyla en az 2 ortak
     sözcüğü olan Türkçe cümle, açık bir artık izi taşımıyorsa silinmez."""
-    return is_english(piece) or bool(_JUNK_RE.search(piece)) or len(_stems(piece) & _stems(rest)) < 2
+    return is_english(piece) or bool(_JUNK_RE.search(piece)) or (not strict and len(_stems(piece) & _stems(rest)) < 2)
 
 
 def _parts(lines: list, question: str) -> tuple[list, list]:
@@ -164,6 +164,45 @@ def _parts(lines: list, question: str) -> tuple[list, list]:
     body = [i for i, ln in enumerate(lines) if i and ln.strip() and i not in tag_idx and "@manset" not in ln.lower()
             and ln.strip() != question and not ln.startswith(("📊", "📌", "Kaynak:"))]
     return body, tag_idx
+
+
+def apply_findings(title: str, caption: str, res: dict, question: str = "", strict: bool = False) -> tuple[str, list, list]:
+    """Gemini'nin bildirdiği artık/etiket/soru bulgularını güvenlik sınırlarıyla uygular: (açıklama, silinenler, notlar).
+    strict: veri kartları (fikstür, skor listesi) için; yalnız yabancı dil ya da açık artık izi taşıyan parça silinir."""
+    question = (question or "").strip()
+    lines = caption.split("\n")
+    body_idx, tag_idx = _parts(lines, question)
+    body = "\n".join(lines[i] for i in body_idx)
+    tags = [t for i in tag_idx for t in lines[i].split()]
+    notes: list = []
+    removed = [s.strip() for s in (res.get("sil") or []) if isinstance(s, str) and len(s.strip()) >= 8 and s.strip() in body]
+    removed = [s for s in removed if removable(s, "" if strict else title + " " + body.replace(s, " ").replace("\n", " "), strict)]
+    new = {i: lines[i] for i in body_idx}
+    for s in removed:
+        for i in new:
+            new[i] = re.sub(r"[ \t]{2,}", " ", new[i].replace(s, " ")).strip()
+    # Güvenlik: gövdenin çoğunu sildirmek isteyen yanıt uygulanmaz
+    left = sum(len(v) for v in new.values())
+    if removed and (left < 60 or left < len(body) * 0.4):
+        notes.append("yapay zekâ metnin çoğunu silmek istedi, uygulanmadı")
+        removed = []
+    if removed:
+        for i, v in new.items():
+            lines[i] = v
+        notes.append("silinen artık: " + " | ".join(s[:70] for s in removed))
+    bad = {t.lower() for t in (res.get("alakasiz_etiketler") or []) if isinstance(t, str)}
+    # İlk etiket kategoridir, kalır; en az 3 etiket korunur
+    drop = [t for t in tags[1:] if t.lower() in bad][:max(len(tags) - 3, 0)]
+    if drop:
+        for i in tag_idx:
+            lines[i] = " ".join(t for t in lines[i].split() if t not in drop)
+        notes.append("çıkarılan etiket: " + " ".join(drop))
+    if question and res.get("soru_uygun") is False:
+        lines = [ln for ln in lines if ln.strip() != question]
+        notes.append("konuya uymayan soru çıkarıldı")
+    if not notes:
+        return caption, [], ["yapay zekâ okudu, temiz"]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip(), removed, notes
 
 
 def gemini_audit(title: str, caption: str, question: str = "", handle: str = "", requests_mod=None) -> tuple[str, list, list]:
@@ -186,34 +225,6 @@ def gemini_audit(title: str, caption: str, question: str = "", handle: str = "",
         if r is None or getattr(r, "status_code", 0) != 200:
             return caption, [], ["yapay zekâ okuması yapılamadı, kural denetimi geçerli"]
         res = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-        notes: list = []
-        removed = [s.strip() for s in (res.get("sil") or []) if isinstance(s, str) and len(s.strip()) >= 8 and s.strip() in body]
-        removed = [s for s in removed if removable(s, title + " " + body.replace(s, " ").replace("\n", " "))]
-        new = {i: lines[i] for i in body_idx}
-        for s in removed:
-            for i in new:
-                new[i] = re.sub(r"[ \t]{2,}", " ", new[i].replace(s, " ")).strip()
-        # Güvenlik: gövdenin çoğunu sildirmek isteyen yanıt uygulanmaz
-        left = sum(len(v) for v in new.values())
-        if removed and (left < 60 or left < len(body) * 0.4):
-            notes.append("yapay zekâ metnin çoğunu silmek istedi, uygulanmadı")
-            removed = []
-        if removed:
-            for i, v in new.items():
-                lines[i] = v
-            notes.append("silinen artık: " + " | ".join(s[:70] for s in removed))
-        bad = {t.lower() for t in (res.get("alakasiz_etiketler") or []) if isinstance(t, str)}
-        # İlk etiket kategoridir, kalır; en az 3 etiket korunur
-        drop = [t for t in tags[1:] if t.lower() in bad][:max(len(tags) - 3, 0)]
-        if drop:
-            for i in tag_idx:
-                lines[i] = " ".join(t for t in lines[i].split() if t not in drop)
-            notes.append("çıkarılan etiket: " + " ".join(drop))
-        if question and res.get("soru_uygun") is False:
-            lines = [ln for ln in lines if ln.strip() != question]
-            notes.append("konuya uymayan soru çıkarıldı")
-        if not notes:
-            return caption, [], ["yapay zekâ okudu, temiz"]
-        return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip(), removed, notes
+        return apply_findings(title, caption, res, question)
     except Exception as exc:
         return caption, [], [f"yapay zekâ okuması atlandı ({type(exc).__name__})"]

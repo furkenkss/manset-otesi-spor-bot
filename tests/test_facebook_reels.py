@@ -423,6 +423,8 @@ def test_publish_reel():
     bot.editor_audit_published_post = lambda *a, **k: None
     bot._guard_caption = lambda c, label: c
     bot._pre_publish_gate = lambda label: True
+    bot._final_gate = lambda kind, caption="", *a: caption
+    bot.son_denetim.consume_pass = lambda: True
     requests.request = forbidden
     caption = "Galatasaray maçtan galip ayrıldı ve liderliği sürdürdü"
 
