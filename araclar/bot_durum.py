@@ -122,6 +122,8 @@ def sure(sn: float) -> str:
 # ---------------------------------------------------------------- durum
 def kapi(t: float, mod: str, g: dict, a: dict, son_yayin: float) -> str:
     """Botun account_guard.check_turn kurallarının özeti: tur t anında yayın yapabilir mi? Boş metin = evet."""
+    if (g.get("access_lost") or {}).get("active"):
+        return "hesaba erişim yok"
     until = ts(g.get("cooldown_until"))
     if until > t:
         return "soğuma"
@@ -190,7 +192,12 @@ def bot_durumu(anahtar: str, kaynak: str = "", simdi: float | None = None) -> di
     engeller_24s = [x for x in g.get("blocks", []) if simdi - ts(x) < 24 * 3600]
 
     senden = ""
-    if api_engel and until > simdi:
+    if (g.get("access_lost") or {}).get("active"):
+        durum, kod = "Instagram hesabına erişim yok", "erisim_yok"
+        aciklama = "Meta, token'ın hesaba erişimini reddediyor (doğrulama, kısıtlama ya da token). Bot en sık saatte bir yokluyor, erişim dönünce devam eder."
+        senden = ("Instagram uygulamasında uyarı ya da doğrulama isteği var mı, hesap Facebook sayfasına bağlı mı kontrol et; "
+                  "gerekirse yeni token'ı IG_ACCESS_TOKEN secret'ına gir.")
+    elif api_engel and until > simdi:
         durum, kod = "Meta API erişimi engelli", "api_engeli"
         aciklama = (f"Meta, uygulamanın API erişimini durdurdu. Bot bitiş saatine ({saat(until, simdi)}) kadar denemiyor; "
                     "yeni token girilirse hemen döner.")
