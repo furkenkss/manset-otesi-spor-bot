@@ -297,14 +297,14 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 7,
+      "reels": 8,
       "posts": 2,
       "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-22T18:12:58.154494+03:00",
+  "last_post_iso": "2026-12-22T19:44:35.509585+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
   "last_source": "NTV Spor",
   "last_category": "AVRUPA",
@@ -331,18 +331,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797871606.6052177,
-      "kw": [
-        "belli",
-        "beşiktaş",
-        "derbisi",
-        "eksik",
-        "fenerbahçe",
-        "öncesi"
-      ],
-      "title": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu"
-    },
     {
       "ts": 1797873288.8342743,
       "kw": [
@@ -638,7 +626,7 @@
     "1512": 1797952378.1553588,
     "1524": 1797953092.3424869,
     "breaking-16": 1797956627.9651039,
-    "1642": 1797871372.5579062,
+    "1642": 1797957875.5132294,
     "0742": 1797925367.4369686,
     "1727": 1797874070.0719557,
     "1739": 1797874789.1826982,
@@ -826,6 +814,10 @@
       [
         1797953225.6,
         "story"
+      ],
+      [
+        1797958097.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -840,24 +832,16 @@
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "3f54f8888e",
+    "last_tagset": "27a3a0e04b",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1797866361.4,
-        "80e2ff529f268637"
-      ],
-      [
-        1797871606.6,
-        "94870198d29e1ecc"
-      ],
       [
         1797874148.3,
         "c42948125ec4fa1d"
@@ -921,6 +905,10 @@
       [
         1797952517.8,
         "cc170dc5f17832eb"
+      ],
+      [
+        1797958097.3,
+        "c08a5b373371a778"
       ]
     ],
     "cooldown_warmup": true,
@@ -1277,7 +1265,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 83,
+      "publish": 88,
       "other": 22,
       "limit": 2
     }
@@ -1657,7 +1645,7 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 5
+        "onay": 6
       }
     }
   },
@@ -1669,7 +1657,18 @@
       [
         1797952553.2,
         "2436598113810305"
+      ],
+      [
+        1797958129.9,
+        "1919886406123151"
       ]
+    ]
+  },
+  "oyun_reels": {
+    "tried": "2026-12-22",
+    "last": "2026-12-22",
+    "history": [
+      "sim:2026-12-22:galatasaray-fenerbahce"
     ]
   }
 }
