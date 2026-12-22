@@ -5,6 +5,7 @@ Required GitHub Secrets / env vars:
   - YT_CLIENT_ID
   - YT_CLIENT_SECRET
   - YT_REFRESH_TOKEN
+  - YT_CHANNEL_HANDLE: videoların yükleneceği kanal (@ad). İzin başka kanala aitse yükleme yapılmaz.
 
 Optional env vars:
   - YT_PRIVACY: "public" (default), "unlisted", or "private"
@@ -30,7 +31,10 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# readonly: yüklemeden ÖNCE iznin hangi kanala ait olduğunu görmek için
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
+# Kullanıcının kişisel kanalı: buraya hiçbir koşulda yükleme yapılmaz (kullanıcı isteği 22.12.2026)
+BLOCKED_HANDLES = {"furkenkss"}
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 TITLE_MAX = 100
 DESC_MAX = 5000
@@ -58,6 +62,22 @@ def _notify_telegram(message: str) -> None:
         )
     except Exception:
         pass
+
+
+def _handle(value: str) -> str:
+    return (value or "").strip().lstrip("@").lower()
+
+
+def check_channel(youtube) -> str:
+    """İzin beklenen kanala ait değilse açıklama döner (yükleme yapılmaz); her şey tamamsa boş metin."""
+    want = _handle(os.environ.get("YT_CHANNEL_HANDLE", ""))
+    if not want:
+        return "YT_CHANNEL_HANDLE ayarlı değil, hangi kanala yükleneceği belli değil."
+    items = (youtube.channels().list(part="snippet", mine=True).execute() or {}).get("items") or []
+    got = [_handle((i.get("snippet") or {}).get("customUrl", "")) for i in items]
+    if len(got) != 1 or got[0] != want or want in BLOCKED_HANDLES:
+        return f"YouTube izni beklenen kanala (@{want}) ait değil."
+    return ""
 
 
 def upload_short(
@@ -105,6 +125,11 @@ def upload_short(
 
     try:
         youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+        problem = check_channel(youtube)
+        if problem:
+            print(f"HATA: {problem} Yükleme yapılmadı.")
+            _notify_telegram(f"⚠️ YouTube Shorts yüklenmedi: {problem}")
+            return None
         body = {
             "snippet": {
                 "title": final_title,

@@ -131,6 +131,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ inputs.privacy || 'public' }}
+          YT_CHANNEL_HANDLE: ${{ vars.YT_CHANNEL_HANDLE }}
           SLOT_KEY: ${{ steps.meta.outputs.slot_key }}
         run: python3 yt_uploader.py --video shorts.mp4 --meta shorts_meta.json --privacy "$YT_PRIVACY" --slot-key "$SLOT_KEY"
 
