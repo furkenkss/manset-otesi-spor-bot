@@ -67,6 +67,7 @@ import account_guard
 import caption_label
 import shorts_telegram
 import sports_history
+import match_day_card
 import match_preview
 import ai_illustration
 
@@ -4967,6 +4968,24 @@ def build_matchday_poster_image(
     base.convert("RGB").save(out_path, format="JPEG", quality=95)
 
 
+def build_matchday_image(ev: dict, home_tr: str, away_tr: str, lg_label: str, date_str: str, out_path: Path,
+                         stats: dict, is_story: bool) -> None:
+    """İstatistikli Maç Günü kartı; istatistik yoksa ya da çizim hata verirse sade postere düşer."""
+    try:
+        if match_day_card.build_card(
+            ev, home_tr, away_tr, lg_label, ev.get("venue", ""), date_str, stats, out_path,
+            home_logo=_download_team_logo(ev.get("home_logo", "")), away_logo=_download_team_logo(ev.get("away_logo", "")),
+            tv=match_preview.tv_channel(lg_label), is_story=is_story,
+        ):
+            return
+    except Exception as exc:
+        print(f"Detaylı maç günü kartı çizilemedi, sade karta dönülüyor: {exc}")
+    build_matchday_poster_image(
+        home_tr, away_tr, lg_label, ev["tr_time"], ev.get("venue", ""), date_str, out_path,
+        ev.get("home_logo", ""), ev.get("away_logo", ""), is_story=is_story,
+    )
+
+
 def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Türk büyük kulüplerinin bugün oynanacak maçını Editör kontrolünde gün içinde Post + Story olarak paylaşır."""
     if not (9 <= now_tr.hour <= 19):
@@ -4994,14 +5013,15 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
             home_tr = normalize_tr_sports_name(ev['home'])
             away_tr = normalize_tr_sports_name(ev['away'])
             headline = f"{home_tr} - {away_tr}"
-            build_matchday_poster_image(
-                home_tr, away_tr, lg_label, ev['tr_time'], ev.get('venue', ''),
-                date_str, POST_IMAGE, ev.get('home_logo', ''), ev.get('away_logo', ''), is_story=False
-            )
+            # Detaylı kart (puan grafiği, son 5 maç, karşılaştırma, aralarındaki maçlar); veri yoksa sade poster
+            _md_stats = match_day_card.fetch_stats(ev, lg)
+            build_matchday_image(ev, home_tr, away_tr, lg_label, date_str, POST_IMAGE, _md_stats, is_story=False)
+            _md_lines = match_day_card.caption_lines(_md_stats, home_tr, away_tr)
             caption = sanitize_and_validate_caption(
                 f"[MAÇ GÜNÜ] {headline} ({lg_label})\n\n"
                 f"Bugün saat {ev['tr_time']} TSİ'de başlayacak karşılaşmada skor tahmininizi yorumlarda paylaşın.\n\n"
-                f"@mansetotesispor\n#maçgünü #süperlig #futbol #ManşetÖtesiSpor"
+                + (f"{_md_lines}\n\n" if _md_lines else "")
+                + f"@mansetotesispor\n#maçgünü #süperlig #futbol #ManşetÖtesiSpor"
             )
             _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
             if _p_ok:
@@ -5009,10 +5029,7 @@ def try_big_club_matchday_card(now_tr: datetime, data: dict, date_str: str) -> b
                 data.setdefault("posted_matchdays", []).append(md_key)
                 data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
                 save_posted(data)
-            build_matchday_poster_image(
-                home_tr, away_tr, lg_label, ev['tr_time'], ev.get('venue', ''),
-                date_str, STORY_IMAGE, ev.get('home_logo', ''), ev.get('away_logo', ''), is_story=True
-            )
+            build_matchday_image(ev, home_tr, away_tr, lg_label, date_str, STORY_IMAGE, _md_stats, is_story=True)
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if md_key not in data.get("posted_matchdays", []):
                 data.setdefault("posted_matchdays", []).append(md_key)
