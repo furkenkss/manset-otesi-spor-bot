@@ -6,8 +6,6 @@ on:
     # Dakikalar haber botuyla (instagram_news_bot.yml) AYNI Meta uygulamasını paylaştığı için onun [cron, cron+10 dk]
     # yayın pencerelerinden kaçınacak şekilde seçildi; yeni cron eklerken bu çakışmayı kontrol et.
     - cron: '42 5 * * *'   # 08:42 TSI
-    - cron: '12 7 * * *'    # 10:12 TSI
-    - cron: '42 8 * * *'   # 11:42 TSI
     - cron: '24 9 * * *'   # 12:24 TSI
     - cron: '27 11 * * *'  # 14:27 TSI
     - cron: '42 12 * * *'  # 15:42 TSI
@@ -17,6 +15,8 @@ on:
     - cron: '39 17 * * *'  # 20:39 TSI
     - cron: '12 19 * * *'   # 22:12 TSI
     - cron: '39 20 * * *'  # 23:39 TSI
+    - cron: '37 21 * * *'  # 00:37 TSI (gece Reels; 02:30 sessizlik öncesi)
+    - cron: '23 22 * * *'  # 01:23 TSI (gece Reels; 02:30 sessizlik öncesi)
     # POST & ÖZEL KARTLAR (7/gün: NBA, Öğlen Fikstür, Cuma Rehberi/Pzt Puan, Gün Sonu Skor Carousel)
     - cron: '3 16 * * *'   # 19:03 TSI NBA Bu Gecenin Fikstürü (+ Story ayna; gece değil gün içinde)
     - cron: '33 6 * * *'   # 09:33 TSI Sabah NBA Sonuçları (+ Story ayna)
@@ -134,7 +134,7 @@ jobs:
           else
             C="${{ github.event.schedule }}"
             case "$C" in
-              '42 5 * * *'|'12 7 * * *'|'42 8 * * *'|'24 9 * * *'|'27 11 * * *'|'42 12 * * *'|'24 13 * * *'|'12 15 * * *'|'42 16 * * *'|'39 17 * * *'|'12 19 * * *'|'39 20 * * *')
+              '42 5 * * *'|'24 9 * * *'|'27 11 * * *'|'42 12 * * *'|'24 13 * * *'|'12 15 * * *'|'42 16 * * *'|'39 17 * * *'|'12 19 * * *'|'39 20 * * *'|'37 21 * * *'|'23 22 * * *')
                 echo "mode=reel" >> "$GITHUB_OUTPUT"; echo "title=REEL" >> "$GITHUB_OUTPUT" ;;
               '3 16 * * *'|'33 6 * * *'|'24 7 * * *'|'12 12 * * *'|'33 14 * * *'|'27 17 * * *'|'22 20 * * *')
                 echo "mode=post" >> "$GITHUB_OUTPUT"; echo "title=POST" >> "$GITHUB_OUTPUT" ;;
