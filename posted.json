@@ -74,16 +74,10 @@
     "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-yarin-bandirmaspora-konuk-olacak/4166729",
     "https://www.ntvspor.net/futbol/galeri-anadolu-kulubunden-montellaya-tarihi-teklif-italyanlar-bir-anda-ortaya-cikip-bize-gelsin-dedi-435210",
     "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928",
-    "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454"
+    "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454",
+    "https://www.ntvspor.net/futbol/galeri-fenerbahcede-erzincanspor-macina-saatler-kala-8-futbolcu-icin-flas-karar-hicbiri-oynayamayacak-435225"
   ],
   "today_items": [
-    {
-      "category": "RESMİ TRANSFER",
-      "source": "A Spor",
-      "title": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
-      "sum": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
-      "d": "2026-12-20"
-    },
     {
       "category": "AVRUPA",
       "source": "Sözcü Spor",
@@ -254,6 +248,16 @@
       "sum": "Sezonun 20. galibiyetini elde eden Miami'de Giannis Antetokounmpo ve Bam Adebayo 24'er sayıyla takımın en skorer isimleri oldu. Pelle Larsson 20, Klay Thompson ise 18 sayılık katkı verdi. ONE OF THE ONLY 3 IN NBA HISTORY WITH 3,000 3-POINTE",
       "link": "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454",
       "d": "2026-12-22"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için karar. Hiçbiri oynayamayacak",
+      "title_orig": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için flaş karar! Hiçbiri oynayamayacak",
+      "sum": "Resmi Türkiye Kupası 5. Tur maçında Fenerbahçe, bu akşam saat 20.30'da Erzincanspor'u ağırlayacak. Sarı-lacivertlilerde 8 yabancı futbolcu bu karşılaşmada forma giyemeyecek. Fenerbahçe'de Ederson, Milan Skriniar, Archie Brown, Nelson Semedo",
+      "link": "https://www.ntvspor.net/futbol/galeri-fenerbahcede-erzincanspor-macina-saatler-kala-8-futbolcu-icin-flas-karar-hicbiri-oynayamayacak-435225",
+      "img": "https://images.ntvspor.net/images/m235n25n2n523-961989.jpg",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -285,15 +289,15 @@
     "2026-12-22": {
       "reels": 5,
       "posts": 1,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-22T14:27:44.109025+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "NBA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -548,6 +552,21 @@
         "thompson"
       ],
       "title": "NBA'de tarihi gece! Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı"
+    },
+    {
+      "ts": 1797939760.8427591,
+      "kw": [
+        "erzincanspor",
+        "fenerbahçe",
+        "flaş",
+        "futbolcu",
+        "hiçbiri",
+        "kala",
+        "maçına",
+        "oynayamayacak",
+        "saatler"
+      ],
+      "title": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için flaş karar! Hiçbiri oynayamayacak"
     }
   ],
   "posted_scores": [
@@ -606,7 +625,8 @@
     "breaking-08": 1797927829.9995909,
     "0924": 1797931492.1772487,
     "breaking-09": 1797932816.0500948,
-    "breaking-10": 1797935050.8911884
+    "breaking-10": 1797935050.8911884,
+    "1139": 1797939590.6421008
   },
   "daily_report_sent": "2026-12-21",
   "account_guard": {
@@ -758,6 +778,10 @@
       [
         1797939160.5,
         "feed"
+      ],
+      [
+        1797939760.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -768,8 +792,8 @@
     "last_limit_hit": 1797920134.7,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797935986.4,
-      "usage": 24,
+      "ts": 1797939590.6,
+      "usage": 26,
       "total": 100
     },
     "last_tagset": "fbb781a1ac",
@@ -1156,6 +1180,12 @@
       "t": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
       "s": "Sezonun 20. galibiyetini elde eden Miami'de Giannis Antetokounmpo ve Bam Adebayo 24'er sayıyla takımın en skorer isimleri oldu. Pelle Larsson 20, Klay Thompson ise 18 sayılık katkı verdi. ONE OF THE ONLY 3 IN NBA HISTORY WITH 3,000 3-POINTE",
       "c": "NBA"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için karar. Hiçbiri oynayamayacak",
+      "s": "Resmi Türkiye Kupası 5. Tur maçında Fenerbahçe, bu akşam saat 20.30'da Erzincanspor'u ağırlayacak. Sarı-lacivertlilerde 8 yabancı futbolcu bu karşılaşmada forma giyemeyecek. Fenerbahçe'de Ederson, Milan Skriniar, Archie Brown, Nelson Semedo",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1170,8 +1200,8 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 58,
-      "other": 16,
+      "publish": 61,
+      "other": 17,
       "limit": 1
     }
   },
