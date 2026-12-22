@@ -18,3 +18,8 @@ reel_check_frame.png
 
 # Telifsiz video Reels ara dosyaları (klipler, müzik, katmanlar)
 video_work/
+
+# YouTube Shorts ara dosyaları
+shorts*.mp4
+shorts_meta.json
+client_secret*.json
