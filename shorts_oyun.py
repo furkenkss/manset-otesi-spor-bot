@@ -127,9 +127,11 @@ PAIRS = [  # yerli ve önemli yabancı derbiler dönüşümlü (furkan 22.12.202
 ]
 
 
-def pick_sim(history, now_tr: datetime) -> dict | None:
-    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)]
-    age, neg = max(ages)
+def pick_sim(history, now_tr: datetime, pairs=None) -> dict | None:
+    """pairs verilirse yalnız o eşleşmelerden seçer (Instagram: bu hafta oynanacak derbiler)."""
+    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)
+            if pairs is None or (a, b) in pairs]
+    age, neg = max(ages, default=(0, 0))
     if age < PAIR_DAYS:
         return None
     a, b = PAIRS[-neg]

@@ -29,22 +29,48 @@ bot._publish_video_special = _pub
 START = datetime(2026, 12, 22, 19, 45, tzinfo=bot.TR_TZ)
 
 
-def test_60_days_no_repeat():
+bot.fetch_mackolik_fixtures = lambda d, **k: []
+
+
+def espn(when, home=432, away=436, state="pre", lg="tur.1", detail=""):
+    return lambda sport, league, month: [{"home_id": str(home), "away_id": str(away), "state": state, "status_detail": detail,
+                                         "start_ts": when.timestamp()}] if league == lg and month == f"{when:%Y%m}" else []
+
+
+def test_60_days_derby_only_in_its_week():
+    derby = START + timedelta(days=20)
+    bot.fetch_espn_scoreboard = espn(derby)
     d = {}
     for i in range(60):
         for h in (0, 1, 2):
             bot.try_game_reel(START + timedelta(days=i, hours=h), d)
     days = [p[0].date() for p in pub]
     assert all((b - a).days >= 2 for a, b in zip(days, days[1:])) and len(pub) == 30, len(pub)
-    kinds = [p[1].split(":")[0] for p in pub]
-    assert kinds[0] == "sim" and all(a != b for a, b in zip(kinds, kinds[1:])), kinds
+    sims = [p for p in pub if p[1].startswith("sim")]
+    assert len(sims) == 1 and timedelta(0) < derby - sims[0][0] <= timedelta(days=6), sims
+    assert sims[0][1].endswith("galatasaray-fenerbahce") and "maçına az kaldı" in sims[0][2]
     careers = [p[1] for p in pub if p[1].startswith("career")]
-    assert len(careers) == len(set(careers))
-    pairs = [p[1].split(":")[2] for p in pub if p[1].startswith("sim")]
-    assert len(set(pairs)) == len(pairs), pairs
+    assert len(careers) == len(set(careers)) == 29
     assert all(k == {"comment_cta": False} for k in built)
     for _n, _c, cap in pub:
         assert not gunluk_seri.BAIT_RE.search(cap) and len(re.findall(r"#\w+", cap)) <= 5, cap
+
+
+def test_upcoming_derbies():
+    f = lambda **k: oy.upcoming_derbies(START, espn(**k))
+    soon = START + timedelta(days=3)
+    assert f(when=soon) == [("Galatasaray", "Fenerbahçe")] == f(when=soon, home=436, away=432)  # ev sahibi fark etmez
+    assert f(when=START + timedelta(days=7)) == [] and f(when=START - timedelta(hours=1)) == []
+    assert f(when=soon, state="post") == [] and f(when=soon, detail="Postponed") == [] and f(when=soon, away=997, home=995) == []
+    assert oy.upcoming_derbies(START, lambda *a: []) == []
+    mk = lambda day: [{"home": "Beşiktaş", "away": "Galatasaray", "state": "pre", "substate": "", "tr_date": day, "tr_time": "20:30"}] \
+        if day == "2026-12-24" else None
+    assert oy.upcoming_derbies(START, espn(when=soon), mk) == [("Beşiktaş", "Galatasaray"), ("Galatasaray", "Fenerbahçe")]
+    both = lambda sp, lg, m: espn(when=soon)(sp, lg, m) + espn(when=START + timedelta(days=1), home=256, away=257, lg="sco.1")(sp, lg, m)
+    assert oy.upcoming_derbies(START, both) == [("Galatasaray", "Fenerbahçe"), ("Celtic", "Rangers")]  # yerli derbi önce
+    # 40 gün içinde çıkmış derbi tekrar etmez, kariyere düşer
+    d = {"oyun_reels": {"history": ["sim:2026-12-20:galatasaray-fenerbahce"]}}
+    assert oy.pick(d, START, [("Galatasaray", "Fenerbahçe")])["type"] == "career"
 
 
 def test_failed_publish_not_marked_and_one_try_a_day():
