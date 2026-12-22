@@ -1,5 +1,5 @@
 """Haber dışı oyun videoları (1080x1920, sıfır maliyet): kariyerden futbolcu tahmini, top simülasyonu, zirve yarışı.
-Diğer üç tür (misket yarışı, logodan takımı bil, penaltı düellosu) shorts_oyun_ek.py'dedir; pick_game/build hepsini kapsar.
+Dördüncü tür (logodan takımı bil) shorts_oyun_ek.py'dedir; pick_game/build hepsini kapsar.
 
 YouTube Shorts ve Instagram Reels aynı kodu kullanır. pick_* içerik sözlüğü (ya da None), build(item, yol) sesli mp4 üretir.
 Tekrar kilidi `history` listesiyledir (sıralı anahtarlar; Shorts'ta .shorts_history.json): futbolcu bir kez, eşleşme
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 CAREER_PATH = ROOT / "content_bank" / "shorts_kariyer.json"
 W, H, FPS, SR = 1080, 1920, 30, 44100
 SAFE_BOTTOM = 1560  # altı Shorts/Reels arayüzü kapatır
-PAIR_DAYS, PAIR_GAP_DAYS, RACE_DAYS, RACE_MIN_ROUNDS, RACE_NEW_ROUNDS = 40, 10, 14, 8, 2
+PAIR_DAYS, RACE_DAYS, RACE_MIN_ROUNDS, RACE_NEW_ROUNDS = 40, 14, 8, 2
 API = "https://site.api.espn.com/apis"
 WHITE, YELLOW, MUTED, DARK = (255, 255, 255), (255, 214, 80), (150, 166, 205), (15, 18, 40)
 
@@ -53,13 +53,7 @@ def _days_since(history, prefix: str, suffix: str, now_tr: datetime) -> float:
     return best
 
 
-GAMES = ("career", "sim", "logoquiz", "race", "penalty", "marble")
-
-
-def pair_free(history, kind: str, pair: str, now_tr: datetime) -> bool:
-    """Aynı derbi hem top simülasyonu hem penaltı olarak arka arkaya çıkmasın."""
-    other = "penalty" if kind == "sim" else "sim"
-    return _days_since(history, other, pair, now_tr) >= PAIR_GAP_DAYS
+GAMES = ("career", "sim", "logoquiz", "race")
 
 
 def game_order(history) -> list:
@@ -134,8 +128,7 @@ PAIRS = [  # yerli ve önemli yabancı derbiler dönüşümlü (furkan 22.12.202
 
 
 def pick_sim(history, now_tr: datetime) -> dict | None:
-    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)
-            if pair_free(history, "sim", _slug(a) + "-" + _slug(b), now_tr)]
+    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)]
     age, neg = max(ages)
     if age < PAIR_DAYS:
         return None
