@@ -6173,7 +6173,8 @@ def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
 
     items = gunluk_seri.pick_episode(
         "sport", data, now_tr, matches=_series_matches(now_tr),
-        fetch_fresh=lambda: fetch_candidate_news(set(data["urls"])), prepare=_prepare, generate=generate_content)
+        fetch_fresh=lambda: fetch_candidate_news(set()), prepare=_prepare,
+        enrich=lambda link, summ, title: enrich_summary_from_url(link, summ, title=title), generate=generate_content)
     return _publish_daily_series("sport", items, now_tr, data, dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
 
 

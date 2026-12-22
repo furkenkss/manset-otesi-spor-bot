@@ -76,7 +76,7 @@ _NEWS_TOPICS = (
 )
 _NEWS_EXCLUDE = (r"öldü|ölü\b|hayatını|yaralı|cinayet|saldırı|terör|şehit|gözaltı|tutuk|dava|mahkeme|mütalaa|savcı|operasyon|"
                  r"cumhurbaşkanlığı seçim|erken seçim|chp|ak parti|dem parti|mhp|imamoğlu|savaş|füze|deprem|kripto|bitcoin|coin|"
-                 r"hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
+                 r"avrupa merkez bankası|amb'|\bamb\b|fed\b|ecb\b|hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
 _SPORT_TOPICS = (
     ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme", 38),
     ("SAKATLIK", r"sakat|ameliyat|sahalardan uzak", 34),
@@ -92,7 +92,7 @@ _SPORT_TOPICS = (
 _SPORT_EXCLUDE = (r"öldü|hayatını kaybet|vefat|cenaze|kalp krizi|kavga|saldırı|şiddet|tutuk|gözaltı|bahis|iddaa|şike|filistin|israil|"
                   r"iddia|canlı yayın|hangi kanalda|saat kaçta|muhtemel")
 _BIG_CLUBS = ("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor")
-_TEASE_RE = re.compile(r"\?|\.\.\.|…|işte |belli oldu$|flaş|bomba|şok|fitil|ne zaman|ne kadar|sorgulama|ekranı", re.I)
+_TEASE_RE = re.compile(r"\?|\.\.\.|…|işte |belli oldu$|flaş|bomba|şok|fitil|ne zaman|ne kadar|sorgulama|ekranı|cepte|dikkat|tablosu|sıcak|istedi$|itiraf|dikkat çeken|gündem oldu|olay (?:söz|açıklama)", re.I)
 _DIRTY_RE = re.compile(
     r"Edit[öo]r\s*:|\bEDITION\b|\bEnglish\b|Fran[çc]ais|Espa[ñn]ol|Foto Galeri|t[ıi]klay[ıi]n|Son Dakika Haberleri|"
     r"Google['’]?\s?da|\bHaberleri\b|abone ol|#|https?://|www\.|\||Ã|Ä|Å|â€|\ufffd|[\u0400-\u04FF\u0600-\u06FF]", re.I)
@@ -244,7 +244,7 @@ def score_item(it: dict, kind: str, now_tr: datetime) -> int:
     if kind == "sport":
         pts += 18 if any(c in low for c in _BIG_CLUBS) else 0
     elif it.get("world"):
-        pts -= 30
+        return 0  # yabancı ülke ekonomisi okurun cebine dokunmuyor
     if it.get("d") and it["d"] < now_tr.strftime("%Y-%m-%d") and now_tr.hour >= 4:
         pts -= 12  # dünkü haber geride
     return pts
@@ -351,6 +351,8 @@ def validate_ai(obj: dict, it: dict) -> dict | None:
     source = f"{it['t']} {it.get('s', '')}"
     head = " ".join(str(obj.get("baslik") or "").split()).rstrip(".!")
     if len(head) < 15 or "?" in head or not _text_ok(head, source, MAX_HEAD):
+        print(f"[SERİ] Gemini başlığı reddedildi ({len(head)} krk, sayı farkı {sorted(_numbers(head) - _numbers(source))}, "
+              f"ad {'uygun' if _names_ok(head, source) else 'kaynakta yok'}): {head[:90]}")
         return None
     detail = " ".join(str(obj.get("detay") or "").split())
     if detail and (not _text_ok(detail, source, MAX_DETAIL) or not re.search(r"[.!][\"”']?$", detail)):
@@ -388,14 +390,17 @@ def write_texts(items: list, kind: str, generate=None) -> list:
                     i = int(obj.get("id", -1))
                     if 0 <= i < len(todo):
                         ai[i] = validate_ai(obj, todo[i])
-                        if ai[i] is None:
-                            print(f"[SERİ] Gemini metni kaynakla uyuşmadı, kural tabanlı metne düşülüyor: {todo[i]['t'][:70]}")
         except Exception as exc:
             print(f"[SERİ] Gemini hatası, kural tabanlı metin kullanılacak: {str(exc)[:100]}")
     for i, it in enumerate(todo):
-        txt = ai.get(i) or _rule_text(it, kind)
+        # Gemini yanıt verdiyse atladığı/yanlış yazdığı habere güvenilmez; kural tabanlı metin yalnız Gemini hiç yoksa
+        txt = ai.get(i) if any(ai.values()) else _rule_text(it, kind)
         if txt:
             it.update(txt)
+    if any(ai.values()) and sum(1 for it in items if it.get("head")) < ITEMS:
+        for it in todo:  # eksik kaldıysa bilgi saklamayan başlıkla tamamla
+            if not it.get("head"):
+                it.update(_rule_text(it, kind) or {})
     return [it for it in items if it.get("head")][:ITEMS]
 
 
@@ -408,18 +413,26 @@ def published_items(data: dict, now_tr: datetime) -> list:
             continue
         out.append({"t": str(it["title"]).strip(), "t_orig": it.get("title_orig", ""),
                     "s": clean_text(it.get("sum") or it.get("summary") or "", it["title"]),
-                    "c": it.get("category", ""), "d": it.get("d", "")})
+                    "c": it.get("category", ""), "d": it.get("d", ""), "link": it.get("link", "")})
     return out
 
 
-def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, is_world=None,
+def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, enrich=None, is_world=None,
                  generate=None) -> list:
     """Bölümün 3 maddesi ya da boş liste. Önce yeni RSS adayları ve paylaştıklarımız birlikte puanlanır;
     yalnız seçilen yeni adaylar `prepare` (sayfa metni + doğrulama) adımına gider."""
     pool = list(matches) + published_items(data, now_tr)
     if fetch_fresh:
         try:
-            for c in fetch_fresh() or []:
+            cands = fetch_fresh() or []
+            used = set(data.get("urls") or [])
+            # Paylaştıklarımızın özeti kısa/kirli saklanıyor: akışta duran aslından bağlantısını al, tam metni okunabilsin
+            links = {_fold(c["title"]): c.get("link", "") for c in cands}
+            for it in pool:
+                it["link"] = it.get("link") or links.get(_fold(it.get("t_orig") or it["t"])) or links.get(_fold(it["t"]), "")
+            for c in cands:
+                if c.get("link") in used:
+                    continue
                 if float(c.get("age_minutes") or 0) <= 20 * 60:
                     pool.append({"t": c["title"], "s": clean_text(c.get("summary", ""), c["title"]), "c": c.get("category", ""),
                                  "source": c.get("source", ""), "link": c.get("link", ""), "fresh": True, "_art": c})
@@ -428,10 +441,10 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
     if kind == "news" and is_world:
         for it in pool:
             it["world"] = bool(is_world({"title": it["t"], "summary": it.get("s", ""), "category": it.get("c", "")}))
-    ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=10)
+    ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=14)
     ready = []
     for it in ranked:
-        if len(ready) >= 6:
+        if len(ready) >= 8:
             break
         art = it.get("_art")
         if art is not None and prepare:
@@ -444,6 +457,15 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
             it["t"], it["s"] = art["title"], clean_text(art.get("summary", ""), art["title"])[:700]
             if score_item(it, kind, now_tr) <= 0:
                 continue  # tam metin gelince seri dışı kaldı (dava, siyaset, yatırım...)
+        elif it.get("link") and enrich and not it.get("ready"):
+            try:
+                full = clean_text(enrich(it["link"], it.get("s", ""), it["t"]), it["t"])[:700]
+                if len(full) > len(it.get("s", "")):
+                    it["s"] = full
+            except Exception as exc:
+                print(f"[SERİ] Tam metin alınamadı: {str(exc)[:80]}")
+            if score_item(it, kind, now_tr) <= 0:
+                continue
         ready.append(it)
     items = write_texts(ready, kind, generate)
     print(f"[SERİ] {len(pool)} aday, {len(ranked)} uygun, {len(items)} madde: " + " | ".join(i["head"] for i in items))
