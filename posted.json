@@ -73,15 +73,10 @@
     "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187",
     "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-yarin-bandirmaspora-konuk-olacak/4166729",
     "https://www.ntvspor.net/futbol/galeri-anadolu-kulubunden-montellaya-tarihi-teklif-italyanlar-bir-anda-ortaya-cikip-bize-gelsin-dedi-435210",
-    "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928"
+    "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928",
+    "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var",
-      "d": "2026-12-20"
-    },
     {
       "category": "RESMİ TRANSFER",
       "source": "A Spor",
@@ -250,6 +245,15 @@
       "sum": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti Trendyol Süper Lig'in 16. haftasında Kocaelispor'a 1-0 m",
       "link": "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928",
       "d": "2026-12-22"
+    },
+    {
+      "category": "NBA",
+      "source": "CNN Türk Spor",
+      "title": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
+      "title_orig": "NBA'de tarihi gece! Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
+      "sum": "Sezonun 20. galibiyetini elde eden Miami'de Giannis Antetokounmpo ve Bam Adebayo 24'er sayıyla takımın en skorer isimleri oldu. Pelle Larsson 20, Klay Thompson ise 18 sayılık katkı verdi. ONE OF THE ONLY 3 IN NBA HISTORY WITH 3,000 3-POINTE",
+      "link": "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454",
+      "d": "2026-12-22"
     }
   ],
   "daily_counts": {
@@ -279,17 +283,17 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 4,
+      "reels": 5,
       "posts": 1,
       "stories": 7,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-22T12:24:51.604988+03:00",
+  "last_post_iso": "2026-12-22T14:27:44.109025+03:00",
   "last_breaking_iso": "2026-12-19T17:25:52.282720+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -529,6 +533,21 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti"
+    },
+    {
+      "ts": 1797939160.488059,
+      "kw": [
+        "aştı",
+        "barajını",
+        "doncic",
+        "gece",
+        "klay",
+        "lakers",
+        "sırtladı",
+        "tarihi",
+        "thompson"
+      ],
+      "title": "NBA'de tarihi gece! Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı"
     }
   ],
   "posted_scores": [
@@ -578,7 +597,7 @@
     "0912": 1797930812.1291845,
     "1942": 1797882183.9903686,
     "1039": 1797935986.422094,
-    "1127": 1797884472.1468315,
+    "1127": 1797938864.1095285,
     "2039": 1797885588.8587425,
     "2117": 1797887865.3593452,
     "1313": 1797889248.9572885,
@@ -735,6 +754,10 @@
       [
         1797936128.4,
         "story"
+      ],
+      [
+        1797939160.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -749,14 +772,14 @@
       "usage": 24,
       "total": 100
     },
-    "last_tagset": "df772c82a2",
+    "last_tagset": "fbb781a1ac",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -822,6 +845,10 @@
       [
         1797932150.2,
         "057c87435a52fcbf"
+      ],
+      [
+        1797939160.5,
+        "ed896102e93535cf"
       ]
     ],
     "cooldown_warmup": true,
@@ -1123,6 +1150,12 @@
       "t": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
       "s": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti Trendyol Süper Lig'in 16. haftasında Kocaelispor'a 1-0 m",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-22",
+      "t": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
+      "s": "Sezonun 20. galibiyetini elde eden Miami'de Giannis Antetokounmpo ve Bam Adebayo 24'er sayıyla takımın en skorer isimleri oldu. Pelle Larsson 20, Klay Thompson ise 18 sayılık katkı verdi. ONE OF THE ONLY 3 IN NBA HISTORY WITH 3,000 3-POINTE",
+      "c": "NBA"
     }
   ],
   "meta_api_calls": {
@@ -1137,7 +1170,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 53,
+      "publish": 58,
       "other": 16,
       "limit": 1
     }
@@ -1399,7 +1432,7 @@
   },
   "ai_illustrations": {
     "2026-12-21": 16,
-    "2026-12-22": 11
+    "2026-12-22": 14
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1408,7 +1441,7 @@
     },
     "2026-12-22": {
       "onay": 0,
-      "red": 0
+      "red": 3
     }
   },
   "video_matches_done": [
