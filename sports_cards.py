@@ -352,7 +352,9 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
 
     # Skor bloğu (gol ve istatistik verisi olmayan gönderide blok büyür ve ortalanır, kartın altı boş kalmaz)
     bare = not story and not any(g.get("player") for g in goals or []) and not stats
-    details = [(str(k), str(v)) for k, v in (details or []) if str(k).strip() and str(v).strip()][:4] if bare else []
+    details = [(str(k), str(v)) for k, v in (details or []) if str(k).strip() and str(v).strip()][:4] if not story else []
+    if details and not bare:  # goller çizildiyse maç sonu zaten büyük skorda: panelde yalnız ek bilgi
+        details = [(k, v) for k, v in details if k != "Maç sonu"]
     top = (hy + 170 if details else 380) if bare else hy + 160
     blk = 420 if story else ((470 if details else 560) if bare else 300)
     d.rounded_rectangle([(64, top), (W - 64, top + blk)], radius=28, fill=CARD)
@@ -446,10 +448,10 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
             d.rounded_rectangle([(64, bar_y), (max(70, split), bar_y + 12)], radius=6, fill=accent)
             y += st_row_h
     if details:
-        # Kupa: golcü/istatistik yok, skorun altında maçın gerçek skor ayrıntıları (ilk yarı, penaltılar)
-        row_h, head_h = 84, 74
+        # Kupa: istatistik yok, skorun (ve varsa gollerin) altında gerçek skor ayrıntıları (ilk yarı, penaltılar)
+        row_h, head_h = (84, 74) if bare else (64, 60)
         panel_h = head_h + len(details) * row_h + 16
-        lo, hi = top + blk + 36, H - 112 - 36
+        lo, hi = (top + blk + 36 if bare else y + 10), H - 112 - 36
         py = lo + max(0, (hi - lo - panel_h) // 2)
         d.rounded_rectangle([(64, py), (W - 64, py + panel_h)], radius=28, fill=CARD)
         d.text((W // 2, py + 40), "MAÇ AYRINTILARI", font=_font(24, True), fill=DIM, anchor="mm")
