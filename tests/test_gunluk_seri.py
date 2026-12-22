@@ -134,6 +134,22 @@ def test_ai_text_grounding():
     assert gs.validate_ai(dict(ok, detay="Başvuru için yorumlara yazın."), it)["detail"] == ""
 
 
+def test_ai_cannot_add_claims():
+    it = {"t": "Klay Thompson 3 bin barajını aştı", "s": "Miami maçında 18 sayı attı."}
+    assert gs.validate_ai({"baslik": "Klay Thompson 3 bin üçlükle NBA'de bir ilki başardı"}, dict(it, s=it["s"] + " NBA")) is None
+    assert gs.validate_ai({"baslik": "Klay Thompson 3 bin barajını aştı"}, it)
+
+
+def test_fx_filler():
+    fx = gs.fx_item([("d", 42.0)] * 5 + [("d", 42.21)], [("d", 50.0)] * 6)
+    fx2 = gs.fx_item([("d", 42.0)] * 5 + [("d", 42.21)], [("d", 50.0)] * 5)
+    assert fx2 is None and fx["big"] == "42,21 TL" and "yüzde 0,50 arttı" in fx["head"] and "değişmedi" in fx["detail"], fx
+    assert len(fx["detail"]) <= gs.MAX_DETAIL
+    items = gs.pick_episode("news", data(NEWS[:2]), at(19), filler=lambda: fx)
+    assert len(items) == 3 and items[-1] is fx
+    assert gs.pick_episode("news", data(NEWS[:1]), at(19), filler=lambda: fx) == []
+
+
 def test_gemini_used_and_broken_json_safe():
     class R:
         def __init__(self, t): self.t = t

@@ -306,6 +306,20 @@ def match_item(home: str, away: str, hs, as_, league: str, goals: list) -> dict:
             "detail": detail, "ready": True, "teams": (home, away)}
 
 
+def fx_item(usd: list, eur: list) -> dict | None:
+    """Dolar/TL ve Euro/TL günlük referans kurundan hazır madde (bir haftalık değişimle). Veri eksikse None."""
+    if len(usd) < 6 or len(eur) < 6:
+        return None
+
+    def change(p):
+        pct = round((p[-1][1] - p[-6][1]) / p[-6][1] * 100, 2)
+        return "değişmedi" if pct == 0 else f"yüzde {dr._fmt_tr(abs(pct))} " + ("arttı" if pct > 0 else "azaldı")
+    u, e = dr._fmt_tr(usd[-1][1]), dr._fmt_tr(eur[-1][1])
+    head = f"Dolar {u} TL, son bir haftada {change(usd)}"
+    return {"t": head, "s": "", "c": "EKONOMİ", "topic": "DÖVİZ", "big": f"{u} TL", "head": head, "ready": True,
+            "detail": f"Euro {e} TL oldu ve son bir haftada {change(eur)}. Günlük referans kurdur."}
+
+
 # ---------------------------------------------------------------- metin yazımı (Gemini + kural)
 def _prompt(items: list, kind: str) -> str:
     rows = "\n".join(f"[{i}] BAŞLIK: {it['t']} | METİN: {it.get('s') or '-'}" for i, it in enumerate(items))
@@ -343,9 +357,20 @@ def _names_ok(text: str, source: str) -> bool:
     return True
 
 
+# Kesinlik/üstünlük iddiaları: kaynakta aynı ifade yoksa Gemini eklemiş demektir (22.12.2026 denemesi: "NBA tarihinde bir ilk")
+_CLAIMS = (r"bir ilk", r"ilk kez|ilk defa", r"rekor", r"kesinleş", r"garanti", r"resmen|resmî|resmi", r"tarihi\b", r"tarihinde|tarihinin",
+           r"en (?:çok|az|yüksek|büyük|düşük|iyi|kötü|fazla)", r"\btek\b", r"şampiyon", r"imzala", r"anlaş")
+
+
+def _claims_ok(text: str, source: str) -> bool:
+    t, src = _low(text), _low(source)
+    return all(re.search(p, src) for p in _CLAIMS if re.search(p, t))
+
+
 def _text_ok(text: str, source: str, limit: int) -> bool:
     return bool(text) and len(text) <= limit and not _DIRTY_RE.search(text) and not BAIT_RE.search(text) \
-        and _numbers(text) <= _numbers(source) and _names_ok(text, source)
+        and _numbers(text) <= _numbers(source) and _names_ok(text, source) \
+        and _claims_ok(text, source)
 
 
 def validate_ai(obj: dict, it: dict) -> dict | None:
@@ -353,6 +378,7 @@ def validate_ai(obj: dict, it: dict) -> dict | None:
     head = " ".join(str(obj.get("baslik") or "").split()).rstrip(".!")
     if len(head) < 15 or "?" in head or not _text_ok(head, source, MAX_HEAD):
         print(f"[SERİ] Gemini başlığı reddedildi ({len(head)} krk, sayı farkı {sorted(_numbers(head) - _numbers(source))}, "
+              f"iddia {'uygun' if _claims_ok(head, source) else 'kaynakta yok'}, "
               f"ad {'uygun' if _names_ok(head, source) else 'kaynakta yok'}): {head[:90]}")
         return None
     detail = " ".join(str(obj.get("detay") or "").split())
@@ -417,7 +443,7 @@ def published_items(data: dict, now_tr: datetime) -> list:
 
 
 def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, enrich=None, is_world=None,
-                 generate=None) -> list:
+                 generate=None, filler=None) -> list:
     """Bölümün 3 maddesi ya da boş liste. Önce yeni RSS adayları ve paylaştıklarımız birlikte puanlanır;
     yalnız seçilen yeni adaylar `prepare` (sayfa metni + doğrulama) adımına gider."""
     pool = list(matches) + published_items(data, now_tr)
@@ -467,6 +493,14 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
                 continue
         ready.append(it)
     items = write_texts(ready, kind, generate)
+    if filler and len(items) == ITEMS - 1:  # "her akşam" sözü tutulsun: tek eksik madde canlı veriyle tamamlanır
+        try:
+            extra = filler()
+        except Exception as exc:
+            print(f"[SERİ] Veri maddesi alınamadı: {str(exc)[:80]}")
+            extra = None
+        if extra and not any(it.get("topic") == extra["topic"] for it in items):
+            items.append(extra)
     print(f"[SERİ] {len(pool)} aday, {len(ranked)} uygun, {len(items)} madde: " + " | ".join(i["head"] for i in items))
     return items if len(items) == ITEMS else []
 
@@ -481,7 +515,7 @@ def build_caption(kind: str, items: list, no: int, now_tr: datetime, follow_line
     cfg = SERIES[kind]
     rows = []
     for n, it in enumerate(items, 1):
-        head = it["t"] if it.get("ready") else it["head"]
+        head = it["t"] if it.get("teams") else it["head"]
         rows.append(f"{n}. {head}." + (f" {it['detail']}" if it.get("detail") else ""))
     # İlk satır haberin kendisi: "devamı" kesiminden önce görünen tek yer orası (kullanıcı isteği 21.12.2026)
     return "\n\n".join([rows[0], follow_line, *rows[1:], f"{cfg['caption']} | {date_tr(now_tr)}, Bölüm {no}"]
@@ -512,7 +546,7 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
     for it in items:
         big = it.get("big") or ""
         label = it.get("topic") or it.get("c") or ""
-        if it.get("ready") or not big:  # veri yoksa bilgi saklanmaz: başlığın kendisi yazılır
+        if it.get("teams") or not big:  # veri yoksa bilgi saklanmaz: başlığın kendisi yazılır
             label = it["head"]
         teasers.append((fit(big, 330, 62, 30, True, 1) if big else None, fit(label, 500 if big else 850, 42, 24, True, 2)))
 
