@@ -58,9 +58,19 @@ KITS = {
     "eyupspor": ("#7b4fb0", "#ffd21f", "cizgili", "#7b4fb0", "#ffd21f", "#51307d", "#ffe169"),
     "basaksehir": ("#f47b20", "#1b2f5c", "duz", "#1b2f5c", "#f47b20", "#1b2f5c", "#ffbd8a"),
     "erzurumspor": ("#2467c4", "#f7f7f7", "cizgili", "#f7f7f7", "#2467c4", "#184684", "#d3e5ff"),
+    "erzincan": ("#d8202f", "#17181c", "cizgili", "#17181c", "#d8202f", "#17181c", "#ffd9dc"),
     "corum": ("#d8202f", "#17181c", "cizgili", "#17181c", "#d8202f", "#17181c", "#ffd9dc"),
     "amed": ("#0c8a45", "#d8202f", "cizgili", "#f7f7f7", "#0c8a45", "#0a5c2f", "#d9f5e4"),
 }
+
+
+# Türkiye Kupası maçları normalde canlandırılmaz; kullanıcının tek tek istediği maçlar (gün, ev, deplasman).
+# 22.12.2026: furkan bugünkü Fenerbahçe kupa maçını istedi.
+CUP_MATCHES = {("2026-12-22", "Fenerbahçe", "Erzincanspor")}
+
+
+def cup_wanted(ev: dict) -> bool:
+    return (ev.get("tr_date"), ev.get("home"), ev.get("away")) in CUP_MATCHES
 
 
 # ---------------------------------------------------------------- renkler

@@ -7215,11 +7215,55 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
+    """Kullanıcının istediği Türkiye Kupası maçından maket gol (gol_maket.CUP_MATCHES). ESPN'de kupa yok: skor Maçkolik,
+    golcüler beIN, golün gelişimi maç yazısından. Yazıda gol anlatımı yoksa hiçbir şey uydurulmaz, video çıkmaz."""
+    recent = {(now_tr - timedelta(days=b)).strftime("%Y-%m-%d") for b in (0, 1)}
+    if not any(d in recent for d, _h, _a in gol_maket.CUP_MATCHES):
+        return False
+    for label, events in _cup_score_events(now_tr).items():
+        for ev in events:
+            if not gol_maket.cup_wanted(ev) or not gol_maket.open_match(data, ev):
+                continue
+            ev = bein_enrich_cup_event(ev)
+            if not ev.get("goals") or ev.get("pen"):
+                print(f"[MAKET] {ev['home']}-{ev['away']}: golcü verisi yok ya da penaltılarla bitti, video yapılmadı.")
+                continue
+            home, away = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
+            day_text = f"{int(ev['tr_date'][8:])} {TR_MONTHS[int(ev['tr_date'][5:7]) - 1]} {ev['tr_date'][:4]}"
+            links = [a["link"] for a in find_match_articles(ev, home, away, limit=5)]
+            report = gol_maket.veri.find_cup_report(home, away, day_text, links)
+            if not report:
+                print(f"[MAKET] {home}-{away}: gol anlatımı olan maç yazısı henüz yok.")
+                continue
+            try:
+                res = gol_maket.build(ev, home, away, gecenin_sonuclari.is_big4, OUTPUT_REEL, label, report=report)
+                if res:
+                    ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
+                    print(f"[MAKET] {res['title']} ({why})")
+                    res = res if ok else None
+            except Exception as exc:
+                print(f"::warning::[MAKET] Video üretilemedi, normal akış sürüyor: {str(exc)[:900]}", flush=True)
+                res = None
+            gol_maket.note_try(data, ev)
+            save_posted(data)
+            if not res:
+                continue
+            follow_outro.set_next_reason(gol_maket.OUTRO)
+            if _publish_video_special(data, now_tr, res["caption"], {"credit": "", "records": []}, f"gol_maket {res['title']}"):
+                gol_maket.mark_done(data, now_tr, ev)
+                save_posted(data)
+                write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], label)
+                return True
+    return False
+
+
 def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     """Oyuncak maket golü (gol_maket.py): dört büyüklerin son maçından bir gol, bir Reels turunun yerine; günde en çok 1.
     Maç yazısı henüz yoksa ya da üretim/yayın başarısızsa False: tur normal akışla sürer, sonraki turda yeniden denenir."""
-    if not demo and not gol_maket.due(data, now_tr):
-        return False
+    cup = try_goal_model_cup(now_tr, data)
+    if cup or (not demo and not gol_maket.due(data, now_tr)):
+        return bool(cup)
     shown = 0
     for back in range(8 if demo else 2):
         day = now_tr - timedelta(days=back)
@@ -7559,8 +7603,9 @@ def main():
             print("::warning::Deneme: oyun Reels'i üretilemedi.")
         return
     if FORCE_MODE == "gol_maket":  # yalnız deneme modu: son 8 günün maçlarından bir gol videosu
-        if not DRY_RUN:
-            print("::error::gol_maket modu yalnız deneme modunda (dry_run) çalışır.")
+        if not DRY_RUN:  # canlıda yalnız kullanıcının istediği kupa maçı elle paylaşılabilir
+            if not try_goal_model_cup(now_tr, data):
+                print("::warning::Maket gol: istenen kupa maçından video çıkmadı.")
         elif not try_goal_model_reel(now_tr, data, demo=True):
             print("::warning::Deneme: maket gol Reels'i üretilemedi.")
         return
