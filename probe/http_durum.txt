@@ -1,5 +1,0 @@
-mackolik 200
-tff_mac 200
-tff_fikstur 200
-bein_mac 200
-bein_fikstur 200

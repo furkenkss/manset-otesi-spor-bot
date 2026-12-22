@@ -28,6 +28,11 @@ jobs:
           curl -sSL -m 30 -A "$UA" "https://www.tff.org/default.aspx?6438pg=22&pageId=458" -o probe/tff_fikstur.html -w "tff_fikstur %{http_code}\n" || true
           curl -sSL -m 30 -A "$UA" "https://beinsports.com.tr/mac-merkezi/kasimpasa-malatya-yesilyurt/1521537" -o probe/bein_mac.html -w "bein_mac %{http_code}\n" || true
           curl -sSL -m 30 -A "$UA" "https://beinsports.com.tr/lig/ziraat-turkiye-kupasi/fikstur" -o probe/bein_fikstur.html -w "bein_fikstur %{http_code}\n" || true
+          for u in "api/match/1521537" "api/match/1521537/events" "api/live/scores?date=2026-12-22" "api/live/scores?date=22.12.2026"; do
+            f="probe/bein_api_$(echo "$u" | tr '/?=.' '____').json"
+            curl -sS -m 30 -A "$UA" -H "Accept: application/json" -H "Origin: https://beinsports.com.tr" -H "Referer: https://beinsports.com.tr/" \
+              "https://apigateway.beinsports.com.tr/$u" -o "$f" -w "bein $u %{http_code}\n" || true
+          done
           } > probe/http_durum.txt 2>&1
           grep -oE '(src|href)="[^"]+\.js[^"]*"' probe/bein_mac.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u > probe/bein_js.txt || true
           i=0
@@ -36,7 +41,7 @@ jobs:
             i=$((i+1)); curl -sSL -m 20 -A "$UA" "$url" -o "probe/js_$i.js" || true
           done < probe/bein_js.txt
           grep -ohE '"https?://[^"]*(api|Api|API|match|Match|opta|feed|data)[^"]*"|"/api/[^"]*"' probe/js_*.js 2>/dev/null | sort -u > probe/bein_endpoints.txt || true
-          grep -ohE '.{0,100}(halfTime|HalfTime|htScore|firstHalf|matchcenter|MatchCenter|getMatch|matchDetail|MatchDetail|mac-merkezi).{0,160}' probe/js_*.js 2>/dev/null | head -80 > probe/bein_keywords.txt || true
+          grep -ohE '.{0,100}(halfTime|HalfTime|htScore|firstHalf|matchcenter|MatchCenter|getMatch|matchDetail|MatchDetail|mac-merkezi|live/scores|H\\$=).{0,160}' probe/js_*.js 2>/dev/null | head -80 > probe/bein_keywords.txt || true
           rm -f probe/js_*.js
           python3 araclar/kupa_veri_testi.py probe/mackolik.json probe/mackolik_kupa.json
           rm -f probe/mackolik.json
