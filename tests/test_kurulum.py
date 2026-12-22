@@ -39,5 +39,6 @@ kod, log, ayna = calistir(1)
 assert kod == 0 and log.count("--download-only") == 2 and "--no-download" in log and "pip install" in log
 assert "azure" not in ayna and "archive.ubuntu.com" in ayna, "takılınca ana sunucuya geçer"
 kod, log, ayna = calistir(9)
+assert "ONEK=sudo dene" in BETIK.read_text(encoding="utf-8"), "timeout sudo'nun içinde olmalı; dışında root sürecini kesemez"
 assert kod == 1 and log.count("--download-only") == 3 and "--no-download" not in log and "pip" not in log, "hep takılırsa bot başlamaz"
 print("TÜM TESTLER GEÇTİ")
