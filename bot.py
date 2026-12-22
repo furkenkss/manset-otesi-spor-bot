@@ -1788,24 +1788,48 @@ def fetch_candidate_news(posted_urls: set):
     return publishable
 
 
-def _has_blocklist_hit(text_l: str, words: list) -> bool:
+# Spor bağlamında da geçebilen "yumuşak" kelimeler: başlıkta açık spor bağlamı (kulüp, TFF, milli takım...)
+# varsa haberi elemez. Örn. TFF olağanüstü genel kurul seçimi, kulüp başkanlık seçimi.
+SOFT_NON_SPORTS_WORDS = {
+    "seçim", "oy oranı", "meclis", "tbmm", "diplomasi", "büyükelçi", "dışişleri",
+    "cumhurbaşkanlığı", "para transferi", "veri transferi", "gözaltı", "tutuklandı",
+}
+
+
+def _blocklist_hit_word(text_l: str, words: list) -> str:
+    """Eşleşen yasaklı kelimeyi döner (yoksa ""). Kelime başından eşleşir: "seçim" "seçimi"ni yakalar
+    ama başka bir kelimenin ortasındaki harf dizisini yakalamaz."""
     for kw in words:
         if len(kw) <= 4 and " " not in kw:
-            if re.search(r"(?<![a-zçğıöşü])" + re.escape(kw) + r"(?![a-zçğıöşü])", text_l):
-                return True
-        elif kw in text_l:
-            return True
-    return False
+            pat = r"(?<![a-zçğıöşü])" + re.escape(kw) + r"(?![a-zçğıöşü])"
+        else:
+            pat = r"(?<![a-zçğıöşü])" + re.escape(kw)
+        if re.search(pat, text_l):
+            return kw
+    return ""
+
+
+def _has_blocklist_hit(text_l: str, words: list) -> bool:
+    return bool(_blocklist_hit_word(text_l, words))
+
+
+def _sports_text(text: str) -> str:
+    """Küçük harf + şapkalı harfleri sadeleştirir ("Millî" → "milli") ki anahtar kelimeler eşleşsin."""
+    return text.lower().replace("î", "i").replace("â", "a").replace("û", "u").replace("’", "'")
 
 def verify_sports_relevance(article: dict) -> bool:
     """Paylaşımdan hemen önce haberin tam metniyle spor sayfasına uygunluğunu doğrular."""
-    title_l = article["title"].lower()
-    full_l = f"{article['title']} {article.get('summary', '')}".lower()
-    if _has_blocklist_hit(full_l, NON_SPORTS_BLOCKLIST):
-        print(f"Doğrulama reddi [Spor Dışı]: {article['title']}")
+    title_l = _sports_text(article["title"])
+    full_l = _sports_text(f"{article['title']} {article.get('summary', '')}")
+    hit = _blocklist_hit_word(full_l, NON_SPORTS_BLOCKLIST)
+    if hit and hit in SOFT_NON_SPORTS_WORDS and any(kw in title_l for kw in MAINSTREAM_SPORTS_KEYWORDS):
+        hit = ""
+    if hit:
+        print(f"Doğrulama reddi [Spor Dışı: '{hit}']: {article['title']}")
         return False
-    if any(kw in full_l for kw in NICHE_SPORTS_BLOCKLIST):
-        print(f"Doğrulama reddi [Niş Branş]: {article['title']}")
+    niche = _blocklist_hit_word(full_l, NICHE_SPORTS_BLOCKLIST)
+    if niche:
+        print(f"Doğrulama reddi [Niş Branş: '{niche}']: {article['title']}")
         return False
     if has_keyword(full_l, SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
         print(f"Doğrulama reddi [Tıklama Tuzağı / Soru Başlık]: {article['title']}")
@@ -5534,7 +5558,16 @@ def fetch_recent_captions(limit: int = 30) -> list[str]:
 
 def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None:
     """Telifsiz özgün bilgi carousel'ı (original_content.py + content_bank/). Günde en çok 2 (sabah/akşam)."""
-    from original_content import run_original_carousel
+    from original_content import run_original_carousel, original_slot_key
+    # Geciken GitHub cron kopyası (ör. 09:20 slotu akşam 18:32'de gelirse) akşam hakkını kullanmasın:
+    # slotun planlandığı yarım gün ile şu anki yarım gün farklıysa tur atlanır.
+    if RUN_SLOT.isdigit() and len(RUN_SLOT) == 4:
+        planned_tr = now_tr.replace(hour=(int(RUN_SLOT[:2]) + 3) % 24, minute=int(RUN_SLOT[2:]))
+        if original_slot_key(planned_tr) != original_slot_key(now_tr):
+            msg = f"slot {RUN_SLOT} {original_slot_key(planned_tr)} içindi, {now_tr:%H:%M} TSİ'de geldi; geciken tur atlandı"
+            print("Özgün carousel yayınlanmadı: " + msg)
+            write_step_summary("ÖZGÜN İÇERİK ATLANDI", msg)
+            return
     if not SKIP_JITTER:
         delay = max(random.randint(60, 240), guard_wait)
         print(f"Doğal zamanlama gecikmesi: {delay} saniye bekleniyor...")
