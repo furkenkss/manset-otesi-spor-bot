@@ -43,28 +43,28 @@ def main():
 
     # Kapatma bayrağı ve eksik anahtar
     os.environ["SHORTS_TELEGRAM"] = "0"
-    assert st.send_reel_for_shorts(tmp, "x", "fixture") is False
+    assert st.send_reel_for_shorts(tmp, "Derbi", "derby") is False
     os.environ.pop("SHORTS_TELEGRAM")
     os.environ["TELEGRAM_CHAT_ID"] = ""
-    assert st.send_reel_for_shorts(tmp, "x", "fixture") is False
+    assert st.send_reel_for_shorts(tmp, "Derbi", "derby") is False
     os.environ["TELEGRAM_CHAT_ID"] = "42"
 
     # Dosya yok / çok büyük
-    assert st.send_reel_for_shorts(tmp.parent / "yok.mp4", "x", "fixture") is False
+    assert st.send_reel_for_shorts(tmp.parent / "yok.mp4", "Derbi", "derby") is False
     old = st.MAX_BYTES
     st.MAX_BYTES = 10
-    assert st.send_reel_for_shorts(tmp, "x", "fixture") is False
+    assert st.send_reel_for_shorts(tmp, "Derbi", "derby") is False
     st.MAX_BYTES = old
 
     # Başlık 100 karaktere kısalır
-    assert len(st.youtube_title("a" * 300)) == 100
+    assert len(st._clean_title("a" * 300)) == 100
 
     # Hata turu düşürmez, token loga sızmaz
     import io, contextlib
     st.requests.post = boom
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        assert st.send_reel_for_shorts(tmp, "x", "standings") is False
+        assert st.send_reel_for_shorts(tmp, "Derbi", "derby") is False
     assert "SECRET123" not in buf.getvalue() and "***" in buf.getvalue()
     print("test_shorts_telegram: tümü geçti")
 

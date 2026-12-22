@@ -426,6 +426,8 @@ def _synthesize_gemini_tts(text: str, out_wav: str) -> bool:
                 json=payload, headers={"x-goog-api-key": api_key}, timeout=60)
             if resp.status_code != 200:
                 print(f"Gemini TTS [{model}] HTTP {resp.status_code}: {resp.text[:160]!r}")
+                if resp.status_code in (403, 404, 429):
+                    GEMINI_TTS_MODELS.remove(model)  # bu turda bir daha deneme
                 continue
             audio = base64.b64decode(resp.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
             if audio[:4] == b"RIFF":
@@ -1141,6 +1143,7 @@ def main() -> None:
     meta = build_meta(kind, item)
     print(f"Shorts üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB, {_probe_duration(out):.1f} sn)")
     print(f"Tür: {kind} • Başlık: {meta['title']}")
+    print(f"İçerik: {json.dumps(item, ensure_ascii=False)}")
     if args.meta_out:
         with open(args.meta_out, "w", encoding="utf-8") as fh:
             json.dump(meta, fh, ensure_ascii=False, indent=2)

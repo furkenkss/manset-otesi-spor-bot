@@ -30,7 +30,7 @@ on:
           - unlisted
           - private
       dry_run:
-        description: 'Deneme: videoyu üret, YouTube''a YÜKLEME (çalıştırma sayfasındaki Artifacts bölümüne konur)'
+        description: 'Deneme: videoyu üret, YouTube''a YÜKLEME (bağlantısı loga yazılır, 2 saat kalır)'
         required: false
         default: false
         type: boolean
@@ -116,15 +116,11 @@ jobs:
           MODE: ${{ steps.meta.outputs.mode }}
         run: python3 shorts_generator.py --mode "$MODE" --out shorts.mp4 --meta-out shorts_meta.json
 
-      - name: Deneme çıktısını sakla
+      - name: Deneme çıktısını media dalına koy
         if: steps.meta.outputs.skip == '0' && inputs.dry_run
-        uses: actions/upload-artifact@v4
-        with:
-          name: shorts-deneme
-          path: |
-            shorts.mp4
-            shorts_meta.json
-          retention-days: 3
+        run: |
+          mkdir -p dryrun_out && mv shorts.mp4 shorts_meta.json dryrun_out/
+          python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-shorts'), sep='\n')"
 
       - name: YouTube'a yükle
         if: steps.meta.outputs.skip == '0' && !inputs.dry_run
