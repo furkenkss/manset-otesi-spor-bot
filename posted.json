@@ -295,14 +295,14 @@
       "originals": 1
     },
     "2026-12-22": {
-      "reels": 6,
+      "reels": 7,
       "posts": 2,
       "stories": 9,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-22T15:42:48.193783+03:00",
+  "last_post_iso": "2026-12-22T18:12:58.154494+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
   "last_source": "AjansSpor",
   "last_category": "SÜPER LİG",
@@ -634,13 +634,12 @@
     "1324": 1797946845.6029034,
     "breaking-14": 1797949427.3682015,
     "1427": 1797891120.5509918,
-    "1433": 1797777251.3816729,
     "1603": 1797782758.9372268,
     "1912": 1797880375.213046,
     "0542": 1797918174.052622,
     "0612": 1797919974.3095837,
     "1242": 1797943368.5792162,
-    "1512": 1797866032.2362113,
+    "1512": 1797952378.1553588,
     "1524": 1797866694.1455448,
     "breaking-16": 1797870227.6996922,
     "1642": 1797871372.5579062,
@@ -668,10 +667,6 @@
   "daily_report_sent": "2026-12-21",
   "account_guard": {
     "log": [
-      [
-        1797776991.5,
-        "story"
-      ],
       [
         1797794079.0,
         "feed"
@@ -827,6 +822,10 @@
       [
         1797949486.8,
         "story"
+      ],
+      [
+        1797952517.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -841,24 +840,16 @@
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "d1c8eb4b16",
+    "last_tagset": "3f54f8888e",
     "recent_ctas": [
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797857552.7,
-        "3aaa7b4fe2742c0e"
-      ],
-      [
-        1797863053.3,
-        "54f8e79b169e8d46"
-      ],
       [
         1797866361.4,
         "80e2ff529f268637"
@@ -926,6 +917,10 @@
       [
         1797943619.9,
         "1e361e8ce7db0d8d"
+      ],
+      [
+        1797952517.8,
+        "cc170dc5f17832eb"
       ]
     ],
     "cooldown_warmup": true,
@@ -1276,7 +1271,7 @@
       "limit": 3
     },
     "2026-12-22": {
-      "publish": 76,
+      "publish": 80,
       "other": 21,
       "limit": 2
     }
@@ -1286,7 +1281,9 @@
     "2026-12-21": [
       "day_list"
     ],
-    "2026-12-22": []
+    "2026-12-22": [
+      "standings"
+    ]
   },
   "media_licenses": [
     {
@@ -1654,8 +1651,19 @@
   "son_denetim": {
     "gunler": {
       "2026-12-22": {
-        "onay": 3
+        "onay": 4
       }
     }
+  },
+  "video_standings_week": "2026-52",
+  "facebook_reels": {
+    "token_fp": "eee0586abd4e",
+    "notified_at": 0,
+    "log": [
+      [
+        1797952553.2,
+        "2436598113810305"
+      ]
+    ]
   }
 }
