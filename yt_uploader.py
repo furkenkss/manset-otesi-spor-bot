@@ -198,6 +198,11 @@ def main() -> int:
     if not title:
         print("HATA: başlık yok (--title ya da --meta gerekli).")
         return 1
+    import shorts_denetim
+    if not shorts_denetim.approved(args.video, meta):
+        print("HATA: video yayın öncesi denetimden geçmemiş ya da sonradan değişmiş, yüklenmedi.")
+        _notify_telegram("⚠️ YouTube Shorts yüklenmedi: video denetim onayı taşımıyor.")
+        return 1
     url = upload_short(args.video, title, args.description or meta.get("description", ""), tags=meta.get("tags"),
                        privacy=args.privacy)
     if not url:

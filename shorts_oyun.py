@@ -1,12 +1,15 @@
 """Haber dışı oyun videoları (1080x1920, sıfır maliyet): kariyerden futbolcu tahmini, top simülasyonu, zirve yarışı.
+Diğer üç tür (misket yarışı, logodan takımı bil, penaltı düellosu) shorts_oyun_ek.py'dedir; pick_game/build hepsini kapsar.
 
 YouTube Shorts ve Instagram Reels aynı kodu kullanır. pick_* içerik sözlüğü (ya da None), build(item, yol) sesli mp4 üretir.
 Tekrar kilidi `history` listesiyledir (sıralı anahtarlar; Shorts'ta .shorts_history.json): futbolcu bir kez, eşleşme
 PAIR_DAYS, aynı ligin yarışı RACE_DAYS günden önce tekrar çıkmaz; hepsi yeniyse None döner, eski video yeniden yapılmaz.
-Maç görüntüsü, fotoğraf, kulüp arması ve hazır müzik yoktur; sesleri kod üretir. Seslendirme olmadığından TTS gerekmez.
+Kulüpler orijinal logosuyla gösterilir (furkan 22.12.2026), logo inmezse renkleriyle. Maç görüntüsü, fotoğraf ve hazır
+müzik yoktur; sesleri kod üretir. Seslendirme olmadığından TTS gerekmez.
 """
 from __future__ import annotations
 
+import io
 import json
 import math
 import random
@@ -27,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 CAREER_PATH = ROOT / "content_bank" / "shorts_kariyer.json"
 W, H, FPS, SR = 1080, 1920, 30, 44100
 SAFE_BOTTOM = 1560  # altı Shorts/Reels arayüzü kapatır
-PAIR_DAYS, RACE_DAYS, RACE_MIN_ROUNDS, RACE_NEW_ROUNDS = 40, 14, 8, 2
+PAIR_DAYS, PAIR_GAP_DAYS, RACE_DAYS, RACE_MIN_ROUNDS, RACE_NEW_ROUNDS = 40, 10, 14, 8, 2
 API = "https://site.api.espn.com/apis"
 WHITE, YELLOW, MUTED, DARK = (255, 255, 255), (255, 214, 80), (150, 166, 205), (15, 18, 40)
 
@@ -50,9 +53,18 @@ def _days_since(history, prefix: str, suffix: str, now_tr: datetime) -> float:
     return best
 
 
+GAMES = ("career", "sim", "logoquiz", "race", "penalty", "marble")
+
+
+def pair_free(history, kind: str, pair: str, now_tr: datetime) -> bool:
+    """Aynı derbi hem top simülasyonu hem penaltı olarak arka arkaya çıkmasın."""
+    other = "penalty" if kind == "sim" else "sim"
+    return _days_since(history, other, pair, now_tr) >= PAIR_GAP_DAYS
+
+
 def game_order(history) -> list:
-    """Üç oyunun sırası: en uzun süredir yapılmayan önce."""
-    last = {k: -1 for k in ("career", "sim", "race")}
+    """Oyunların sırası: en uzun süredir yapılmayan önce."""
+    last = {k: -1 for k in GAMES}
     for i, key in enumerate(history or ()):
         kind = str(key).split(":")[0]
         if kind in last:
@@ -122,7 +134,8 @@ PAIRS = [  # yerli ve önemli yabancı derbiler dönüşümlü (furkan 22.12.202
 
 
 def pick_sim(history, now_tr: datetime) -> dict | None:
-    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)]
+    ages = [(_days_since(history, "sim", _slug(a) + "-" + _slug(b), now_tr), -i) for i, (a, b) in enumerate(PAIRS)
+            if pair_free(history, "sim", _slug(a) + "-" + _slug(b), now_tr)]
     age, neg = max(ages)
     if age < PAIR_DAYS:
         return None
@@ -196,7 +209,7 @@ def _league_race(league: str, get) -> dict | None:
             return None
         name = tr_names.pick_team_name(ent["team"])
         name = _RACE_NAMES.get(name, name)
-        teams[name] = {"rows": rows, "colors": _race_colors(name, payload.get("team") or {})}
+        teams[name] = {"id": tid, "rows": rows, "colors": _race_colors(name, payload.get("team") or {})}
     played = [len(t["rows"]) - 1 for t in teams.values()]
     if len(teams) < 10 or max(played) - min(played) > 3:
         return None
@@ -228,7 +241,9 @@ def pick_race(history, now_tr: datetime, get=requests.get) -> dict | None:
 
 def pick_game(history, now_tr: datetime, get=requests.get) -> dict | None:
     """Sıradaki oyun; içeriği kalmayan tür atlanır, hiçbiri yoksa None."""
-    pickers = {"career": lambda: pick_career(history), "sim": lambda: pick_sim(history, now_tr),
+    import shorts_oyun_ek  # o modül bunu içe aktarıyor
+    pickers = {k: (lambda f=f: f(history, now_tr)) for k, f in shorts_oyun_ek.PICKERS.items()}
+    pickers |= {"career": lambda: pick_career(history), "sim": lambda: pick_sim(history, now_tr),
                "race": lambda: pick_race(history, now_tr, get)}
     for kind in game_order(history):
         try:
@@ -239,6 +254,61 @@ def pick_game(history, now_tr: datetime, get=requests.get) -> dict | None:
         if item:
             return item
     return None
+
+
+# ---------------------------------------------------------------- kulüp logoları
+LOGO_URL = "https://a.espncdn.com/i/teamlogos/soccer/500/{}.png"
+ESPN_IDS = {  # yalnız ESPN takım listelerinden doğrulanan kimlikler
+    "Galatasaray": 432, "Fenerbahçe": 436, "Beşiktaş": 1895, "Trabzonspor": 997, "Real Madrid": 86, "Barcelona": 83,
+    "Atlético Madrid": 1068, "Milan": 103, "Inter": 110, "Juventus": 111, "Roma": 104, "Lazio": 112, "Fiorentina": 109,
+    "Sampdoria": 2734, "Padova": 3952, "Brescia": 108, "Reggina": 117, "Liverpool": 364, "Everton": 368, "Arsenal": 359,
+    "Tottenham": 367, "Chelsea": 363, "Aston Villa": 362, "Portsmouth": 385, "Manchester United": 360, "Manchester City": 382,
+    "Bayern Münih": 132, "Dortmund": 124, "Schalke 04": 133, "Stuttgart": 134, "Wolfsburg": 138, "Darmstadt 98": 3812,
+    "PSG": 160, "Marsilya": 176, "Lyon": 167, "Monaco": 174, "Le Mans": 2697, "Guingamp": 171, "Bordeaux": 159,
+    "Ajax": 139, "Feyenoord": 142, "PSV": 148, "Benfica": 1929, "Porto": 437, "Sporting": 2250, "Celtic": 256, "Rangers": 257,
+    "Boca Juniors": 5, "River Plate": 16, "Botafogo": 6086, "Cruzeiro": 2022, "Dinamo Kiev": 440, "Malmö FF": 2720,
+    "Başakşehir": 7914, "Samsunspor": 11429, "Göztepe": 789, "Konyaspor": 7648, "Kasımpaşa": 6870, "Kocaelispor": 995,
+    "Çaykur Rizespor": 7656, "Gençlerbirliği": 996, "Alanyaspor": 9078, "Gaziantep FK": 20070, "Eyüpspor": 20729,
+    "New York Red Bulls": 190, "Shanghai Shenhua": 977, "Sydney FC": 5327, "Sagan Tosu": 6911,
+}
+_LOGOS: dict = {}
+
+
+def crest(name: str, size: int, team_id=None) -> Image.Image | None:
+    """Kulüp logosu (saydam, size kutusuna sığar). Kimlik yoksa ya da inmezse None; her logo bir kez indirilir."""
+    tid = team_id or ESPN_IDS.get(name)
+    if not tid:
+        return None
+    if tid not in _LOGOS:
+        _LOGOS[tid] = None
+        try:
+            r = requests.get(LOGO_URL.format(tid), timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+            if r.status_code == 200:
+                img = Image.open(io.BytesIO(r.content)).convert("RGBA")
+                _LOGOS[tid] = img.crop(img.getchannel("A").getbbox())
+        except Exception as exc:
+            print(f"Logo inmedi ({name}): {str(exc)[:80]}")
+    if _LOGOS[tid] is None:
+        return None
+    logo = _LOGOS[tid].copy()
+    logo.thumbnail((size, size), Image.Resampling.LANCZOS)
+    return logo
+
+
+def badge(name: str, diameter: int, colors=None, team_id=None, ring: int = 0) -> Image.Image | None:
+    """Beyaz disk üstünde logo; koyu ve açık logolar her zeminde okunur. ring: takım renginde halka kalınlığı."""
+    n, k = diameter * 3, 3
+    logo = crest(name, int((diameter - 2 * ring) * .74) * k, team_id)
+    if logo is None:
+        return None
+    img = Image.new("RGBA", (n, n))
+    d = ImageDraw.Draw(img)
+    if ring:
+        d.pieslice([0, 0, n - 1, n - 1], 90, 270, fill=colors[0])
+        d.pieslice([0, 0, n - 1, n - 1], -90, 90, fill=colors[1])
+    d.ellipse([ring * k, ring * k, n - 1 - ring * k, n - 1 - ring * k], fill=WHITE)
+    img.alpha_composite(logo, ((n - logo.width) // 2, (n - logo.height) // 2))
+    return img.resize((diameter, diameter), Image.Resampling.LANCZOS)
 
 
 # ---------------------------------------------------------------- çizim yardımcıları
@@ -372,6 +442,7 @@ def career_scene(item: dict) -> tuple:
     t2 = t1 + wait
     base = _background((30, 12, 60), (8, 16, 44), [(540, 300, 420, (120, 50, 190)), (900, 1500, 400, (20, 90, 160))])
     y0 = 560 + (6 - len(stops)) * 40
+    logos = [badge(club, 98) for _, club, _ in stops]
 
     def frame(t):
         img = base.copy()
@@ -408,9 +479,12 @@ def career_scene(item: dict) -> tuple:
             d.rounded_rectangle([x, y, x + 960, y + 126], 28, fill=(58, 60, 140) if t < min(t1, start + step) else (36, 40, 92))
             d.rounded_rectangle([x, y, x + 144, y + 126], 28, fill=_STOP_COLORS[i])
             _text(d, x + 72, y + 63, str(i + 1), 62)
-            _text(d, x + 176, y + 44, club, 58, anchor="lm", maxw=500)
-            _text(d, x + 176, y + 96, country, 34, (180, 190, 230), "SemiBold", anchor="lm")
-            _text(d, x + 930, y + 63, years, 44, YELLOW, "ExtraBold", anchor="rm")
+            if logos[i]:
+                img.paste(logos[i], (x + 158, y + 14), logos[i])
+            left = x + 274
+            _text(d, left, y + 44, club, 54, anchor="lm", maxw=430)
+            _text(d, left, y + 96, country, 34, (180, 190, 230), "SemiBold", anchor="lm")
+            _text(d, x + 936, y + 63, years, 40, YELLOW, "ExtraBold", anchor="rm")
         if t > t2 + .8 and item.get("comment_cta", True):
             _text(d, 540, y0 + len(stops) * 152 + 43, f"{item['cta']} Yoruma yaz", 50)
         return img
@@ -522,7 +596,10 @@ def sim_scene(item: dict) -> tuple:
     colors = [CLUBS[n] for n in names]
     frames, events, _ = good_match(item["seed"])
     goals = [(t, i) for t, kind, i in events if kind == "gol"]
-    sprites = [_ball_sprites(*c) for c in colors]
+    logos = [badge(n, 2 * BALL, c, ring=7) for n, c in zip(names, colors)]
+    # İki logo da inmişse toplar dik duran logolu diskler, değilse ikisi de iki renkli top
+    sprites = [[b] for b in logos] if all(logos) else [_ball_sprites(*c) for c in colors]
+    small = [badge(n, 92) if all(logos) else None for n in names]
     # Zemin rengi eşleşmeye göre değişir: videolar birbirinin kopyası gibi durmasın
     tint = random.Random("-".join(sorted(names))).choice(((20, 120, 80), (30, 90, 170), (110, 50, 150), (150, 80, 30), (20, 120, 140)))
     floor = _mix(tint, (8, 16, 36), .22)
@@ -543,7 +620,10 @@ def sim_scene(item: dict) -> tuple:
         for i, x in enumerate((60, 560)):
             d.rounded_rectangle([x, 232, x + 460, 372], 28, fill=colors[i][0], outline=_mix(WHITE, colors[i][0], .3), width=3)
             d.rectangle([x + 30, 360, x + 430, 370], fill=colors[i][1])
-            _text(d, x + 28, 300, names[i], 48, weight="ExtraBold", maxw=310, anchor="lm")
+            if small[i]:
+                img.paste(small[i], (x + 20, 250), small[i])
+            left = 126 if small[i] else 28
+            _text(d, x + left, 300, names[i], 48, weight="ExtraBold", maxw=336 - left, anchor="lm")
             _text(d, x + 400, 300, str(score[i]), 96 + int(50 * pop[i]))
         minute = min(90, int(90 * t / SIM_SEC))
         _text(d, 540, 428, f"{minute}'", 60, WHITE if minute < 80 else (255, 110, 90))
@@ -563,7 +643,7 @@ def sim_scene(item: dict) -> tuple:
                         d.ellipse([x - z, y - z, x + z, y + z], fill=_mix(colors[i][1], floor, .08 + .025 * (9 - q)))
             for i in (0, 1):
                 x, y = balls[i]
-                sprite = sprites[i][int((k * (7 if i else -7)) % 360 / 6)]
+                sprite = sprites[i][int((k * (7 if i else -7)) % 360 / 6) % len(sprites[i])]
                 img.paste(sprite, (int(x - BALL), int(y - BALL)), sprite)
             for g, i in goals:
                 u = t - g
@@ -618,6 +698,7 @@ def race_scene(item: dict) -> tuple:
     leaders = [""] + [min(r, key=r.get) for r in ranks[1:]]
     hook, step = 1.3, max(.5, min(1.05, 17 / rounds))
     done = hook + rounds * step
+    logos = {name: badge(name, 62, team_id=t.get("id")) for name, t in teams.items()}
     top_pts = max(t["rows"][rounds][0] for t in teams.values())
     y0, row_h, show = 496, 92, 10
     base = _background((9, 14, 34), (20, 26, 66), [(150, 300, 420, (60, 40, 140)), (950, 1500, 460, (20, 90, 150))])
@@ -645,16 +726,20 @@ def race_scene(item: dict) -> tuple:
             if r > show - .5:
                 continue
             fade, y = min(1, (show - .5 - r) * 2), y0 + r * row_h
-            width = 300 + 520 * pts / max(1, top_pts)
+            width = 350 + 470 * pts / max(1, top_pts)
             if t < hook:
                 width *= _back((t + .3 - r * .03) / .6)
             width = max(width, 60)
             a, b = (_mix(c, (16, 22, 52), fade) for c in teams[name]["colors"])
             d.rounded_rectangle([60, y, 60 + width, y + 76], 18, fill=a)
             d.rounded_rectangle([60, y, 84, y + 76], 8, fill=b)
+            logo = logos[name]
+            if logo and width > 170:
+                img.paste(logo, (94, int(y) + 7), logo)
+            left = 168 if logo else 104
             if width > 260:
                 light = .3 * a[0] + .59 * a[1] + .11 * a[2] > 150
-                _text(d, 104, y + 38, name, 42, DARK if light else WHITE, "ExtraBold", maxw=min(width - 60, 330), anchor="lm")
+                _text(d, left, y + 38, name, 42, DARK if light else WHITE, "ExtraBold", maxw=min(width + 44 - left, 330), anchor="lm")
             _text(d, 78 + width, y + 38, str(int(pts + .5)), 50, YELLOW if round(r) == 0 else WHITE, anchor="lm")
         if t > done + .5 and item.get("comment_cta", True):
             z = _back((t - done - .5) / .4)
@@ -683,5 +768,6 @@ SCENES = {"career": career_scene, "sim": sim_scene, "race": race_scene}
 
 def build(item: dict, out_path, comment_cta: bool = True) -> str:
     """pick_* çıktısından sesli mp4 üretir, yolu döner. comment_cta=False yorum çağrısını kaldırır (Instagram)."""
-    frame, audio = SCENES[item["type"]]({**item, "comment_cta": comment_cta})
+    import shorts_oyun_ek
+    frame, audio = (SCENES | shorts_oyun_ek.SCENES)[item["type"]]({**item, "comment_cta": comment_cta})
     return _encode(frame, audio, out_path)

@@ -16,6 +16,7 @@ for name, attrs in {"google": [], "google.oauth2": [], "google.oauth2.credential
     sys.modules[name] = mod
 import cronjob_sync  # noqa: E402
 import shorts_content as sc  # noqa: E402
+import shorts_denetim  # noqa: E402
 import shorts_generator as g  # noqa: E402
 import yt_uploader as yt  # noqa: E402
 
@@ -111,13 +112,20 @@ def test_uploader():
     tmp = Path(tempfile.mkdtemp())
     sc.HISTORY_PATH = tmp / "h.json"
     (tmp / "m.json").write_text(json.dumps({"title": "T", "description": "D", "tags": ["x"], "key": "quiz:1"}))
+    (tmp / "v.mp4").write_bytes(b"video")
     got = {}
 
     def fake(video, title, desc, tags=None, privacy=None):
         got.update(title=title, desc=desc, tags=tags)
         return got.get("url")
     yt.upload_short = fake
-    sys.argv = ["yt", "--video", "v.mp4", "--meta", str(tmp / "m.json"), "--slot-key", "slot:2026-12-22:1007"]
+    sys.argv = ["yt", "--video", str(tmp / "v.mp4"), "--meta", str(tmp / "m.json"), "--slot-key", "slot:2026-12-22:1007"]
+    got["url"] = "x"
+    assert yt.main() == 1 and "title" not in got  # denetim onayı yok: yükleme denenmez
+    del got["url"]
+    meta = json.loads((tmp / "m.json").read_text())
+    meta["denetim"] = {"ok": True, "sha": shorts_denetim.fingerprint(tmp / "v.mp4")}
+    (tmp / "m.json").write_text(json.dumps(meta))
     assert yt.main() == 1 and not sc.HISTORY_PATH.exists()  # yükleme başarısız: kullanıldı sayılmaz
     got["url"] = "https://youtube.com/shorts/x"
     assert yt.main() == 0 and got["title"] == "T" and got["tags"] == ["x"]

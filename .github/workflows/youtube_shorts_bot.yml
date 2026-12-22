@@ -10,7 +10,7 @@ on:
         default: 'news'
         options:
           - donusum  # büyük olay varsa haber, yoksa sıradaki oyun
-          - game  # kariyerden tahmin / top simülasyonu / zirve yarışı
+          - game  # sıradaki oyun videosu
           - news
           - gunun_ozel  # günün büyük maçı > tarihte bugün > sıradaki oyun
           - comparison
@@ -115,6 +115,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          # Denetimden geçen video çıkmazsa haber verir (denemede sessiz)
+          TELEGRAM_BOT_TOKEN: ${{ !inputs.dry_run && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ steps.meta.outputs.mode }}
         run: python3 shorts_generator.py --mode "$MODE" --out shorts.mp4 --meta-out shorts_meta.json
 

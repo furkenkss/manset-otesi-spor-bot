@@ -36,6 +36,7 @@ except ImportError:
     requests = None  # type: ignore
 
 import shorts_content
+import shorts_denetim
 import shorts_oyun
 
 try:
@@ -1142,6 +1143,25 @@ def build_meta(kind: str, item: dict) -> dict:
     return {"kind": kind, "title": title, "description": desc, "tags": [t.lstrip("#") for t in tags], "key": item["key"]}
 
 
+MAX_TRIES = 3
+
+
+def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: str) -> Tuple[str, dict, dict]:
+    """Üretir ve denetler; denetimden geçmeyen video silinir, yerine başka içerikle yenisi yapılır."""
+    published, skip, reasons = list(history), [], []
+    for _ in range(MAX_TRIES):
+        kind, item = pick_content(mode, published + skip, now_tr)
+        meta = build_meta(kind, item)
+        render(kind, item, out_path)
+        meta["denetim"] = shorts_denetim.audit(out_path, meta, item, published)
+        if meta["denetim"]["ok"]:
+            return kind, item, meta
+        reasons.append(f"{meta['title']}: {'; '.join(meta['denetim']['issues'])}")
+        skip.append(item["key"])
+        os.remove(out_path)
+    raise RuntimeError("Denetimden geçen video üretilemedi.\n" + "\n".join(reasons))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="YouTube Shorts dikey video üreticisi")
     parser.add_argument("--mode", choices=sorted(CHAIN), default="news")
@@ -1155,9 +1175,12 @@ def main() -> None:
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
 
     now_tr = datetime.datetime.now(shorts_content.TR_TZ)
-    kind, item = pick_content(args.mode, shorts_content.load_history(), now_tr)
-    out = render(kind, item, args.out)
-    meta = build_meta(kind, item)
+    try:
+        kind, item, meta = make_checked(args.mode, shorts_content.load_history(), now_tr, args.out)
+    except RuntimeError as exc:
+        shorts_denetim.notify(f"⚠️ YouTube Shorts bu tur çıkmadı ({args.mode}):\n{exc}")
+        raise
+    out = args.out
     print(f"Shorts üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB, {_probe_duration(out):.1f} sn)")
     print(f"Tür: {kind} • Başlık: {meta['title']}")
     print(f"İçerik: {json.dumps({k: v for k, v in item.items() if k != 'teams'}, ensure_ascii=False)}")
