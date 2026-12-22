@@ -1,0 +1,598 @@
+"""Günlük Reels serisi: haberde "CEBİNE DOKUNAN 3 GELİŞME", sporda "GECENİN 3 OLAYI" (iki repoda aynı dosya).
+
+Amaç: Reels'i yabancılar izliyor ama takip etmiyor; her gün aynı biçimde gelen numaralı bölüm takip için sebep verir.
+Mevcut bir Reels turunun YERİNE geçer: günlük Reels sayısı ve tempo değişmez.
+
+Instagram kurallarına karşı sınırlar (22.12.2026 kontrolü):
+- Yalnız kendi çizdiğimiz grafik: haber fotoğrafı, yayıncı görüntüsü, kulüp logosu yok (özgün içerik şartı).
+- Takip çağrısı koşulsuz; "yorum yaz / etiketle / beğen" ve karşılık vaadi yok (etkileşim yemi).
+- Açıklama her gün o günün haberlerinden oluşur, takip satırı döner. "Her akşam" denir, saat sözü verilmez
+  (GitHub gecikebilir; tutulmayan söz vermeyelim).
+- Yatırım yönlendirmesi, kripto, ölüm/suç/dava haberi seriye girmez.
+"""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timedelta
+
+from PIL import ImageDraw
+
+import data_reels as dr
+
+ITEMS = 3
+INTRO_SEC = 2.6
+ITEM_SEC = 5.0
+DURATION = INTRO_SEC + ITEMS * ITEM_SEC
+MAX_TRIES = 2          # aynı gün en çok bu kadar tur denenir; sonra tur normal haber Reels'ine kalır
+MAX_HEAD = 80
+MAX_DETAIL = 130
+STATE_KEY = "gunluk_seri"
+MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
+
+SERIES = {
+    "news": {
+        "name": ("CEBİNE", "DOKUNAN", "3 GELİŞME"),
+        "caption": "Cebine dokunan 3 gelişme",
+        "hours": (19, 20, 21, 22),
+        "note": "Bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.",
+        "outro": "Her akşam cebine dokunan 3 gelişme, 20 saniyede",
+        "follow": ("Her akşam cebine dokunan 3 gelişme için @manset.otesi'ni takip et.",
+                   "Serinin yeni bölümü her akşam @manset.otesi'nde: takip et.",
+                   "Zam, maaş, faiz: günün özeti her akşam burada, @manset.otesi'ni takip et."),
+        "tags": "@manset.otesi\n#ekonomi #zam #maaş #emekli #gündem",
+    },
+    "sport": {
+        "name": ("GECENİN", "3 OLAYI"),
+        "caption": "Gecenin 3 olayı",
+        "hours": (22, 23, 0, 1, 2),
+        "note": "",
+        "outro": "Her gece sporun 3 olayı, 20 saniyede",
+        "follow": ("Her gece sporun 3 olayı için @mansetotesispor'u takip et.",
+                   "Serinin yeni bölümü her gece @mansetotesispor'da: takip et.",
+                   "Maçı kaçırsan da özeti her gece burada, @mansetotesispor'u takip et."),
+        "tags": "@mansetotesispor\n#spor #futbol #süperlig #günözeti #ManşetÖtesiSpor",
+    },
+}
+
+_B = r"(?<![\wçğıöşü])"
+# (etiket, desen, puan): sıra önemli, ilk eşleşen konu olur
+_NEWS_TOPICS = (
+    ("ASGARİ ÜCRET", r"asgari ücre", 60),
+    ("EMEKLİ", r"emekli|bağ-?kur|ssk\b", 55),
+    ("MAAŞ", r"maaş|memur zamm|ikramiye|kıdem tazminat|toplu sözleşme", 50),
+    ("AKARYAKIT", r"akaryakıt|benzin|motorin|lpg\b|otogaz", 55),
+    ("FATURA", r"elektrik (?:fiyat|tarife|fatura|zamm)|doğalgaz|fatura", 50),
+    ("KİRA", r"kira(?:\b|cı|lar|ya|da|sı)|konut|tapu|aidat", 45),
+    ("ENFLASYON", r"enflasyon|tüfe\b|tüik", 45),
+    ("FAİZ", r"faiz|merkez bankası|tcmb|kredi|mevduat", 42),
+    ("VERGİ", r"vergi|mtv\b|kdv\b|ötv\b|harç|yeniden değerleme", 45),
+    ("ALTIN", r"altın(?:ın|da|a|ı)?\b", 35),
+    ("DÖVİZ", r"dolar|euro\b|döviz|kur\b", 32),
+    ("ZAM", r"zam(?:m[ıi]|lı|lan|lar|\b)|fiyat|indirim", 40),
+    ("DESTEK", r"destek(?: öde|ler)|hibe|burs\b|sosyal yardım|teşvik", 40),
+    ("İŞ İLANI", r"(?:işçi|personel|memur|öğretmen) (?:al|ata)|istihdam|işsizlik", 38),
+    ("BORSA", r"borsa|bist\b", 15),
+)
+_NEWS_EXCLUDE = (r"öldü|ölü\b|hayatını|yaralı|cinayet|saldırı|terör|şehit|gözaltı|tutuk|dava|mahkeme|mütalaa|savcı|operasyon|"
+                 r"cumhurbaşkanlığı seçim|erken seçim|chp|ak parti|dem parti|mhp|imamoğlu|savaş|füze|deprem|kripto|bitcoin|coin|"
+                 r"hisse (?:öneri|tavsiye)|hedef fiyat|alım sinyal|kazandıran|zengin|uzman|iddia|kahin|burç|bahis|kumar|şans oyun")
+_SPORT_TOPICS = (
+    ("TRANSFER", r"transfer|kadrosuna kat|imzala|bonservis|kiralık|sözleşme", 38),
+    ("SAKATLIK", r"sakat|ameliyat|sahalardan uzak", 34),
+    ("CEZA", r"ceza(?!yir)|pfdk|tahkim|kırmızı kart|fifa'dan", 34),
+    ("MİLLİ TAKIM", r"milli takım|a milli|montella|milliler", 36),
+    ("REKOR", r"rekor|tarihi|ilk kez|barajını", 36),
+    ("NBA", r"nba\b|lakers|alperen|cedi osman", 28),
+    ("BASKETBOL", r"basketbol|euroleague|potada", 26),
+    ("VOLEYBOL", r"voleybol|filenin", 26),
+    ("AVRUPA", r"uefa|şampiyonlar ligi|avrupa ligi|konferans ligi|real madrid|premier lig|la liga", 30),
+    ("SÜPER LİG", r"süper lig|galatasaray|fenerbahçe|beşiktaş|trabzonspor", 30),
+)
+_SPORT_EXCLUDE = (r"öldü|hayatını kaybet|vefat|cenaze|kalp krizi|kavga|saldırı|şiddet|tutuk|gözaltı|bahis|iddaa|şike|filistin|israil|"
+                  r"iddia|canlı yayın|hangi kanalda|saat kaçta|muhtemel")
+_BIG_CLUBS = ("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor")
+_TEASE_RE = re.compile(r"\?|\.\.\.|…|işte |belli oldu$|flaş|bomba|şok|fitil|ne zaman|ne kadar|sorgulama|ekranı", re.I)
+_DIRTY_RE = re.compile(
+    r"Edit[öo]r\s*:|\bEDITION\b|\bEnglish\b|Fran[çc]ais|Espa[ñn]ol|Foto Galeri|t[ıi]klay[ıi]n|Son Dakika Haberleri|"
+    r"Google['’]?\s?da|\bHaberleri\b|abone ol|#|https?://|www\.|\||Ã|Ä|Å|â€|\ufffd|[\u0400-\u04FF\u0600-\u06FF]", re.I)
+# Etkileşim yemi: serinin kendi metinlerine ve Gemini çıktısına uygulanır
+BAIT_RE = re.compile(r"yorum(?:lar)?(?:a|da)?\s+yaz|yoruma|etiketle|beğen(?:meyi|\b)|numarasını|paylaşmayı unutma|kaydetmeyi unutma|"
+                     r"takip edene|çekiliş|hediye|kazan(?:mak|ın)\b", re.I)
+
+
+# ---------------------------------------------------------------- durum
+def series_day(now_tr: datetime) -> str:
+    """Gece yarısından sonraki tur (00-03) bir önceki günün bölümüdür: aynı gece iki bölüm çıkmaz."""
+    return (now_tr - timedelta(hours=4)).strftime("%Y-%m-%d")
+
+
+def due(data: dict, now_tr: datetime, kind: str) -> bool:
+    st = data.get(STATE_KEY) or {}
+    day = series_day(now_tr)
+    tries = st.get("tries") or {}
+    return (now_tr.hour in SERIES[kind]["hours"] and st.get("last") != day
+            and int(tries.get(day, 0)) < MAX_TRIES)
+
+
+def note_try(data: dict, now_tr: datetime) -> None:
+    st = data.setdefault(STATE_KEY, {})
+    day = series_day(now_tr)
+    st["tries"] = {day: int((st.get("tries") or {}).get(day, 0)) + 1}
+
+
+def next_no(data: dict) -> int:
+    return int((data.get(STATE_KEY) or {}).get("no", 0)) + 1
+
+
+def mark_done(data: dict, now_tr: datetime, items: list) -> None:
+    """Yalnız yayın başarılıysa çağrılır. Yeni (daha önce paylaşılmamış) haberler 24 saatlik tekrar kilidine girer."""
+    st = data.setdefault(STATE_KEY, {})
+    st["no"] = next_no(data)
+    st["last"] = series_day(now_tr)
+    st["recent"] = (st.get("recent") or [])[-12:] + [it["t"][:140] for it in items]
+    for it in items:
+        if not it.get("fresh"):
+            continue
+        if it.get("link"):
+            data.setdefault("urls", []).append(it["link"])
+        data.setdefault("today_items", []).append({
+            "category": it.get("c", ""), "source": it.get("source", ""), "title": it["t"],
+            "sum": str(it.get("s", ""))[:240], "d": now_tr.strftime("%Y-%m-%d"), "seri": True})
+
+
+# ---------------------------------------------------------------- metin yardımcıları
+def _low(s: str) -> str:
+    return dr._tr_lower(str(s or "")).replace("’", "'")
+
+
+def _fold(s: str) -> str:
+    return _low(s).translate(str.maketrans("çğıöşüâîû", "cgiosuaiu"))
+
+
+def _stems(s: str) -> set:
+    return {w[:5] for w in re.findall(r"[a-z0-9]+", _fold(s)) if len(w) >= 4 or w.isdigit()}
+
+
+def _same_event(a: str, b: str) -> bool:
+    x, y = _stems(a), _stems(b)
+    common = len(x & y)
+    return common >= 4 or (bool(x and y) and common / min(len(x), len(y)) >= 0.5)
+
+
+def _numbers(text: str) -> set:
+    """Metindeki sayılar; '8 bin 939' ve '8.939' aynı sayılır."""
+    t = re.sub(r"(\d+) bin (\d{1,3})(?!\d)", lambda m: f"{m.group(1)}{int(m.group(2)):03d}", str(text or ""))
+    out = set()
+    for n in re.findall(r"\d+(?:[.,]\d+)*", t):
+        out.add(re.sub(r"\.(?=\d{3}(?:\D|$))", "", n).replace(",", "."))
+    return out
+
+
+def clean_text(s: str, title: str = "") -> str:
+    """Site artığını ve yarım kalan son cümleyi atar; hâlâ kirliyse boş döner (karta basılmaz)."""
+    text = " ".join(str(s or "").split())
+    try:
+        import site_artigi
+        text = site_artigi.strip_site_header(text, title)
+    except Exception:
+        pass
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ\"“'])", text)
+    if parts and not re.search(r"[.!?][\"”')]?$", parts[-1]):
+        parts = parts[:-1]
+    good = []
+    for p in parts:
+        if _DIRTY_RE.search(p) or re.search(r"(?:\b[A-ZÇĞİÖŞÜ][\w.']*\s+){7,}", p):
+            continue
+        good.append(p)
+    return " ".join(good)
+
+
+def topic_of(text: str, kind: str) -> tuple:
+    low = _low(text)
+    for label, pat, pts in (_NEWS_TOPICS if kind == "news" else _SPORT_TOPICS):
+        if re.search(_B + "(?:" + pat + ")", low):
+            return label, pts
+    return "", 0
+
+
+_BIG_RES = (
+    re.compile(r"(?:%\s?|[Yy]üzde )(\d+(?:[.,]\d+)?)"),
+    re.compile(r"(\d+(?:[.,]\d+)?(?: bin(?: \d{1,3})?)?(?: (?:milyon|milyar|trilyon))? (?:lira|TL|euro|dolar)|"
+               r"\d+(?:[.,]\d+)? (?:milyon|milyar)(?: (?:lira|TL|euro|dolar))?)"),
+    re.compile(r"(\d+ bin(?: \d{1,3})?|\d{1,3}\.\d{3})(?!\d)"),
+    re.compile(r"(\d+ (?:gün|puan|gol|sayı|maç|yıl|hafta|ay))(?![\wçğıöşü])"),
+)
+
+
+def big_figure(title: str, kind: str) -> str:
+    """Başlıktaki en çarpıcı veri. Bulunamazsa boş (kartta konu adı büyük yazılır)."""
+    t = str(title or "")
+    if kind == "sport":
+        m = re.search(r"(?<![\d.,-])(\d{1,3})\s?-\s?(\d{1,3})(?![\d.,-])", t)
+        if m:
+            return f"{m.group(1)}-{m.group(2)}"
+    m = re.search(r"(?:(\d+) lira )?(\d{1,2}) kuruş", t)  # "2 lira 15 kuruş" -> 2,15 TL (kuruş düşerse yanlış bilgi olur)
+    if m:
+        return f"{int(m.group(1) or 0)},{int(m.group(2)):02d} TL"
+    for i, rx in enumerate(_BIG_RES):
+        m = rx.search(t)
+        if m:
+            return ("%" + m.group(1)) if i == 0 else re.sub(r"\blira\b", "TL", m.group(1))
+    return ""
+
+
+# ---------------------------------------------------------------- seçim
+def score_item(it: dict, kind: str, now_tr: datetime) -> int:
+    """0 ya da altı: seriye girmez."""
+    title, summ = it.get("t", ""), it.get("s", "")
+    low = _low(f"{it.get('t_orig') or ''} {title} {summ}")
+    if re.search(_B + "(?:" + (_NEWS_EXCLUDE if kind == "news" else _SPORT_EXCLUDE) + ")", low):
+        return 0
+    if len(title) < 20 or _DIRTY_RE.search(title):
+        return 0
+    label, pts = topic_of(title, kind)
+    if not label:
+        label, pts = topic_of(summ, kind)
+        pts //= 2
+    if not label:
+        return 0
+    it["topic"] = label
+    pts += 15 if big_figure(title, kind) else 0
+    if _TEASE_RE.search(title):
+        pts -= 18  # bilgi saklayan başlık
+    if kind == "sport":
+        pts += 18 if any(c in low for c in _BIG_CLUBS) else 0
+    elif it.get("world"):
+        pts -= 30
+    if it.get("d") and it["d"] < now_tr.strftime("%Y-%m-%d") and now_tr.hour >= 4:
+        pts -= 12  # dünkü haber geride
+    return pts
+
+
+def _club(it: dict) -> str:
+    low = _low(it.get("t", ""))
+    return next((c for c in _BIG_CLUBS if c in low), "")
+
+
+def rank_items(pool: list, kind: str, now_tr: datetime, recent: list, limit: int = 6) -> list:
+    """Puana göre sıralı, birbirinden farklı olaylar; önce konu çeşitliliği, yetmezse aynı konudan tamamlanır."""
+    scored = []
+    for it in pool:
+        s = 1000 if it.get("ready") else score_item(it, kind, now_tr)
+        if s > 0 and not any(_same_event(it["t"], r) for r in recent):
+            scored.append((s, it))
+    scored.sort(key=lambda x: -x[0])
+    uniq = []
+    for _s, it in scored:
+        if not any(_same_event(f"{it['t']}", f"{u['t']}") or _same_match(it, u) for u in uniq):
+            uniq.append(it)
+    first, rest, topics, clubs = [], [], set(), set()
+    for it in uniq:
+        cl = _club(it) if kind == "sport" else ""
+        if it.get("ready") or (it.get("topic") not in topics and (not cl or cl not in clubs)):
+            first.append(it)
+            topics.add(it.get("topic"))
+            clubs.add(cl)
+        else:
+            rest.append(it)
+    return (first + rest)[:limit]
+
+
+def _same_match(a: dict, b: dict) -> bool:
+    """Skor kartı zaten varsa aynı maçın haberi ikinci madde olmaz."""
+    for x, y in ((a, b), (b, a)):
+        teams = x.get("teams")
+        if teams:
+            low = _low(f"{y.get('t', '')} {y.get('s', '')}")
+            if all(_low(t) in low for t in teams):
+                return True
+    return False
+
+
+def match_item(home: str, away: str, hs, as_, league: str, goals: list) -> dict:
+    """Biten maçtan doğrudan veriyle madde (Gemini'ye gitmez): skor + golcü/dakika kartta görünür."""
+    parts = [f"{g['minute']} {g['player']}".strip() for g in goals if g.get("player")]
+    detail = ""
+    for n in range(len(parts), 0, -1):
+        cand = "Goller: " + ", ".join(parts[:n]) + (" ve diğerleri" if n < len(parts) else "")
+        if len(cand) <= MAX_DETAIL:
+            detail = cand
+            break
+    if not detail and str(hs) == "0" and str(as_) == "0":
+        detail = "Karşılaşma golsüz tamamlandı."
+    title = f"{home} {hs}-{as_} {away}"
+    return {"t": title, "s": detail, "c": league, "topic": league, "big": f"{hs}-{as_}", "head": f"{home} - {away}",
+            "detail": detail, "ready": True, "teams": (home, away)}
+
+
+# ---------------------------------------------------------------- metin yazımı (Gemini + kural)
+def _prompt(items: list, kind: str) -> str:
+    rows = "\n".join(f"[{i}] BAŞLIK: {it['t']} | METİN: {it.get('s') or '-'}" for i, it in enumerate(items))
+    ask = ("Okuyan, haberin günlük bütçesine etkisini anlasın." if kind == "news" else "Okuyan, ne olduğunu ve kime olduğunu anlasın.")
+    return (
+        "Türkçe haber editörüsün. Aşağıdaki her haber için bir video kartı metni yaz. " + ask + "\n"
+        "KURALLAR:\n"
+        "- YALNIZCA verilen başlık ve metindeki bilgiyi kullan. Tahmin, yorum, dış bilgi, tavsiye YOK.\n"
+        f"- baslik: en çok {MAX_HEAD - 10} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
+        "Soru, ünlem, merak uyandırıp bilgi saklama yok.\n"
+        "- vurgu: haberdeki en önemli veri, en çok 12 karakter, metindeki rakamla birebir (örnek: %9,49 ya da 8.939 ya da 2-1). "
+        "Rakam yoksa boş bırak.\n"
+        f"- detay: başlıkta OLMAYAN ek bilgiyi veren tek tam cümle, en çok {MAX_DETAIL - 15} karakter. Ek bilgi yoksa boş bırak.\n"
+        "- Haber bir teklif, beklenti ya da görüşmeyse bunu açıkça belirt; kesinleşmiş gibi yazma.\n"
+        "- Metin yetersiz ya da belirsizse o haberi atla.\n"
+        'ÇIKTI: yalnızca JSON dizisi: [{"id":0,"baslik":"...","vurgu":"...","detay":"..."}]\n\nHABERLER:\n' + rows)
+
+
+def _names_ok(text: str, source: str) -> bool:
+    """Cümle başı dışındaki her özel ad kaynakta geçmeli."""
+    src = re.findall(r"[a-z0-9]+", _fold(source))
+    start = True
+    for tok in text.split():
+        core = tok.strip("\"“”'’.,;:!?()")
+        first, start = start, tok[-1:] in ".!?:"
+        if not core or not core[0].isupper():
+            continue
+        apostrophe = re.search(r"['’]", core)
+        stem = re.sub(r"[^a-z0-9]", "", _fold(re.split(r"['’]", core)[0]))
+        if not stem or (first and not apostrophe) or stem in ("tl", "turkiye", "avrupa"):
+            continue
+        if not any(w.startswith(stem[:5]) for w in src):
+            return False
+    return True
+
+
+def _text_ok(text: str, source: str, limit: int) -> bool:
+    return bool(text) and len(text) <= limit and not _DIRTY_RE.search(text) and not BAIT_RE.search(text) \
+        and _numbers(text) <= _numbers(source) and _names_ok(text, source)
+
+
+def validate_ai(obj: dict, it: dict) -> dict | None:
+    source = f"{it['t']} {it.get('s', '')}"
+    head = " ".join(str(obj.get("baslik") or "").split()).rstrip(".!")
+    if len(head) < 15 or "?" in head or not _text_ok(head, source, MAX_HEAD):
+        return None
+    detail = " ".join(str(obj.get("detay") or "").split())
+    if detail and (not _text_ok(detail, source, MAX_DETAIL) or not re.search(r"[.!][\"”']?$", detail)):
+        detail = ""
+    big = " ".join(str(obj.get("vurgu") or "").split())
+    if not re.search(r"\d", big) or len(big) > 14 or not _numbers(big) <= _numbers(source):
+        big = ""
+    return {"head": head, "detail": detail, "big": big}
+
+
+def _rule_text(it: dict, kind: str) -> dict | None:
+    """Gemini yoksa: başlık olduğu gibi + özetin ilk temiz cümlesi. Bilgi saklayan ya da uzun başlık elenir."""
+    head = " ".join(it["t"].split()).rstrip(".!")
+    if len(head) > 105 or _TEASE_RE.search(head):
+        return None
+    detail = ""
+    for s in re.split(r"(?<=[.!?])\s+", it.get("s") or ""):
+        if 30 <= len(s) <= MAX_DETAIL and re.search(r"[.!]$", s) and not BAIT_RE.search(s) and not _same_event(s, head):
+            detail = s
+            break
+    return {"head": head, "detail": detail, "big": big_figure(head, kind)}
+
+
+def write_texts(items: list, kind: str, generate=None) -> list:
+    """Maddelere head/detail/big ekler; yazılamayan ya da doğrulanamayan maddeyi atar. İlk ITEMS madde döner."""
+    todo = [it for it in items if not it.get("ready")]
+    ai = {}
+    if todo and generate:
+        try:
+            r, model = generate({"contents": [{"parts": [{"text": _prompt(todo, kind)}]}],
+                                 "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}, timeout=40)
+            if model and r is not None:
+                raw = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                for obj in json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)):
+                    i = int(obj.get("id", -1))
+                    if 0 <= i < len(todo):
+                        ai[i] = validate_ai(obj, todo[i])
+                        if ai[i] is None:
+                            print(f"[SERİ] Gemini metni kaynakla uyuşmadı, kural tabanlı metne düşülüyor: {todo[i]['t'][:70]}")
+        except Exception as exc:
+            print(f"[SERİ] Gemini hatası, kural tabanlı metin kullanılacak: {str(exc)[:100]}")
+    for i, it in enumerate(todo):
+        txt = ai.get(i) or _rule_text(it, kind)
+        if txt:
+            it.update(txt)
+    return [it for it in items if it.get("head")][:ITEMS]
+
+
+def published_items(data: dict, now_tr: datetime) -> list:
+    """Son bir günde kendi paylaştığımız (zaten doğrulanmış) haberler."""
+    min_day = (now_tr - timedelta(hours=24)).strftime("%Y-%m-%d")
+    out = []
+    for it in data.get("today_items", []) or []:
+        if not it.get("title") or str(it.get("d", now_tr.strftime("%Y-%m-%d"))) < min_day:
+            continue
+        out.append({"t": str(it["title"]).strip(), "t_orig": it.get("title_orig", ""),
+                    "s": clean_text(it.get("sum") or it.get("summary") or "", it["title"]),
+                    "c": it.get("category", ""), "d": it.get("d", "")})
+    return out
+
+
+def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, is_world=None,
+                 generate=None) -> list:
+    """Bölümün 3 maddesi ya da boş liste. Önce yeni RSS adayları ve paylaştıklarımız birlikte puanlanır;
+    yalnız seçilen yeni adaylar `prepare` (sayfa metni + doğrulama) adımına gider."""
+    pool = list(matches) + published_items(data, now_tr)
+    if fetch_fresh:
+        try:
+            for c in fetch_fresh() or []:
+                if float(c.get("age_minutes") or 0) <= 20 * 60:
+                    pool.append({"t": c["title"], "s": clean_text(c.get("summary", ""), c["title"]), "c": c.get("category", ""),
+                                 "source": c.get("source", ""), "link": c.get("link", ""), "fresh": True, "_art": c})
+        except Exception as exc:
+            print(f"[SERİ] Yeni haberler alınamadı, paylaşılanlarla devam: {str(exc)[:100]}")
+    if kind == "news" and is_world:
+        for it in pool:
+            it["world"] = bool(is_world({"title": it["t"], "summary": it.get("s", ""), "category": it.get("c", "")}))
+    ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=10)
+    ready = []
+    for it in ranked:
+        if len(ready) >= 6:
+            break
+        art = it.get("_art")
+        if art is not None and prepare:
+            try:
+                if not prepare(art):
+                    continue
+            except Exception as exc:
+                print(f"[SERİ] Haber hazırlanamadı: {str(exc)[:80]}")
+                continue
+            it["t"], it["s"] = art["title"], clean_text(art.get("summary", ""), art["title"])[:700]
+            if score_item(it, kind, now_tr) <= 0:
+                continue  # tam metin gelince seri dışı kaldı (dava, siyaset, yatırım...)
+        ready.append(it)
+    items = write_texts(ready, kind, generate)
+    print(f"[SERİ] {len(pool)} aday, {len(ranked)} uygun, {len(items)} madde: " + " | ".join(i["head"] for i in items))
+    return items if len(items) == ITEMS else []
+
+
+# ---------------------------------------------------------------- açıklama
+def date_tr(now_tr: datetime) -> str:
+    d = now_tr - timedelta(hours=4)
+    return f"{d.day} {MONTHS[d.month - 1]}"
+
+
+def build_caption(kind: str, items: list, no: int, now_tr: datetime, follow_line: str) -> str:
+    cfg = SERIES[kind]
+    rows = []
+    for n, it in enumerate(items, 1):
+        head = it["t"] if it.get("ready") else it["head"]
+        rows.append(f"{n}. {head}." + (f" {it['detail']}" if it.get("detail") else ""))
+    # İlk satır haberin kendisi: "devamı" kesiminden önce görünen tek yer orası (kullanıcı isteği 21.12.2026)
+    return "\n\n".join([rows[0], follow_line, *rows[1:], f"{cfg['caption']} | {date_tr(now_tr)}, Bölüm {no}"]
+                       + ([cfg["note"]] if cfg["note"] else []) + [cfg["tags"]])
+
+
+# ---------------------------------------------------------------- çizim (1080x1920, data_reels stili)
+def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURATION, audio_path=None):
+    """Açılış (seri adı + 3 maddenin verisi) ve her madde için bir sahne. Metin sığmazsa ValueError: kesik kart yayınlanmaz."""
+    cfg = SERIES[kind]
+    brand = dr._check_brand(brand)
+    accent = brand["accent"]
+    if len(items) != ITEMS:
+        raise ValueError("Seri bölümü 3 madde ister.")
+    # Marka hapı ve kaynak notu zeminde; hap üstünde Instagram arayüzü yok
+    base = dr._make_base(brand, cfg["note"], [(0.88, 0.17, 340, 0.55), (0.05, 0.85, 280, 0.25)])
+    bright = dr._lighten(accent, 0.42)
+
+    def fit(text, w, size, mn, bold, lines):
+        f, ls, s = dr._fit_text(text, w, size, mn, bold, lines)
+        if ls and ls[-1].endswith("…"):
+            raise ValueError(f"Metin karta sığmadı: {text[:60]}")
+        return f, ls, s
+
+    ep = f"BÖLÜM {no}  •  {date_str}"
+    name_font = min((fit(ln, dr.CONTENT_W, 148, 70, True, 1)[0] for ln in cfg["name"]), key=lambda f: f.size)
+    teasers = []
+    for it in items:
+        big = it.get("big") or ""
+        label = it.get("topic") or it.get("c") or ""
+        if it.get("ready") or not big:  # veri yoksa bilgi saklanmaz: başlığın kendisi yazılır
+            label = it["head"]
+        teasers.append((fit(big, 330, 62, 30, True, 1) if big else None, fit(label, 500 if big else 850, 42, 24, True, 2)))
+
+    scenes = []
+    for it in items:
+        big = it.get("big") or it.get("topic") or ""
+        scenes.append({"big": fit(big, dr.CONTENT_W, 230 if it.get("big") else 150, 70, True, 1),
+                       "head": fit(it["head"], dr.CONTENT_W, 74, 50, True, 4),
+                       "detail": fit(it["detail"], dr.CONTENT_W - 88, 44, 34, False, 4) if it.get("detail") else None,
+                       "topic": dr._tr_upper(it.get("topic") or it.get("c") or "")})
+
+    def progress(im, idx, frac):
+        gap, y = 14, 322
+        w = (dr.CONTENT_W - gap * (ITEMS - 1)) / ITEMS
+        for i in range(ITEMS):
+            x = dr.SAFE_X + i * (w + gap)
+            dr._rr(im, x, y, x + w, y + 10, 5, (51, 65, 85))
+            f = 1.0 if i < idx else frac if i == idx else 0.0
+            if f > 0.02:
+                dr._rr(im, x, y, x + w * f, y + 10, 5, bright)
+
+    def intro(im, d, t):
+        y = 372
+        dr._text(d, (dr.SAFE_X, y), ep, dr._font(38, True), dr.GREY, 1)
+        y += 78
+        step = int(name_font.size * 1.12)
+        for i, ln in enumerate(cfg["name"]):
+            dx = (1 - dr._ease(dr._seg(t, 0.0 + i * 0.06, 0.3))) * -60
+            d.text((dr.SAFE_X + dx, y), ln, font=name_font, fill=bright if "3" in ln else dr.WHITE)
+            y += step
+        y = max(y + 40, 960)
+        for i, (bg, lb) in enumerate(teasers):
+            a = dr._ease(dr._seg(t, 0.15 + i * 0.12, 0.3))
+            if a <= 0.01:
+                continue
+            x0, y0 = dr.SAFE_X + (1 - a) * 80, y + i * 160
+            dr._rr(im, x0, y0, x0 + dr.CONTENT_W, y0 + 140, 24, dr.CARD, a)
+            dr._rr(im, x0, y0, x0 + 12, y0 + 140, 6, accent, a)
+            tx = x0 + 46
+            if bg:
+                d.text((tx, y0 + 70), bg[1][0], font=bg[0], fill=bright, anchor="lm")
+                tx += 360
+            lf, ll, ls = lb
+            yy = y0 + 70 - (len(ll) - 1) * ls * 0.6
+            for ln in ll:
+                d.text((tx, yy), ln, font=lf, fill=dr.WHITE, anchor="lm")
+                yy += ls * 1.2
+
+    def scene(im, d, idx, t):
+        s = scenes[idx]
+        progress(im, idx, min(1.0, t / ITEM_SEC))
+        f = dr._font(34, True)
+        lab = f"{idx + 1}/{ITEMS}"
+        dr._text(d, (dr.SAFE_X, 366), lab, f, bright, 1)
+        if items[idx].get("big"):  # büyük yazı zaten konu adıysa tekrar yazma
+            dr._text(d, (dr.SAFE_X + dr._tw(f, lab) + 24, 366), s["topic"], f, dr.GREY, 1)
+        hf, hl, hs = s["head"]
+        bf, bl, bs = s["big"]
+        det = s["detail"]
+        head_h = len(hl) * hs * 1.2
+        det_h = (len(det[1]) * det[2] * 1.35 + 76) if det else 0
+        total = bs * 1.15 + 36 + head_h + (54 + det_h if det else 0)
+        y = 440 + max(0, (dr.CONTENT_BOTTOM - 440 - total) * 0.42)
+        a = dr._ease(dr._seg(t, 0.0, 0.35))
+        dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
+        y += bs * 1.15 + 36
+        a = dr._ease(dr._seg(t, 0.12, 0.35))
+        for ln in hl:
+            dr._text(d, (dr.SAFE_X, y + (1 - a) * 40), ln, hf, dr.WHITE, a)
+            y += hs * 1.2
+        if det:
+            y += 54
+            a = dr._ease(dr._seg(t, 0.45, 0.4))
+            if a > 0.01:
+                y0 = y + (1 - a) * 40
+                dr._rr(im, dr.SAFE_X, y0, dr.SAFE_X + dr.CONTENT_W, y0 + det_h, 26, dr.CARD, a)
+                dr._rr(im, dr.SAFE_X, y0, dr.SAFE_X + 12, y0 + det_h, 6, accent, a)
+                yy = y0 + 38
+                for ln in det[1]:
+                    d.text((dr.SAFE_X + 48, yy), ln, font=det[0], fill=dr._mix(dr.CARD, (226, 232, 240), a))
+                    yy += det[2] * 1.35
+
+    n = int(round(duration * dr.FPS))
+    settled = {}
+
+    def frame(t):
+        idx = -1 if t < INTRO_SEC else min(ITEMS - 1, int((t - INTRO_SEC) / ITEM_SEC))
+        local = t if idx < 0 else t - INTRO_SEC - idx * ITEM_SEC
+        if local > 1.0:  # hareket bitti: sahne bir kez çizilir, yalnız ilerleme çubuğu akar
+            if idx not in settled:
+                im = base.copy()
+                d = ImageDraw.Draw(im)
+                intro(im, d, 9.0) if idx < 0 else scene(im, d, idx, 1.0)
+                settled[idx] = im
+            im = settled[idx].copy()
+            if idx >= 0:
+                progress(im, idx, min(1.0, local / ITEM_SEC))
+            return im
+        im = base.copy()
+        d = ImageDraw.Draw(im)
+        intro(im, d, local) if idx < 0 else scene(im, d, idx, local)
+        return im
+
+    return dr._encode((frame(i / dr.FPS) for i in range(n)), out_path, dr.FPS, duration, audio_path)

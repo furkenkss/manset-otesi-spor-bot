@@ -5701,6 +5701,8 @@ def run_original_mode(data: dict, now_tr: datetime, guard_wait: int = 0) -> None
 # ==========================================================
 import video_reels
 import data_reels
+import gunluk_seri
+from neutral_headline import apply_neutral_title
 import foto_uygunluk
 import cizim_denetcisi
 
@@ -6111,6 +6113,70 @@ def _publish_video_special(data: dict, now_tr: datetime, caption: str, res: dict
     return bool(ok)
 
 
+def _publish_daily_series(kind: str, items: list, now_tr: datetime, data: dict, brand: dict) -> bool:
+    """Bölümü çizer ve yayınlar; bölüm numarası ve kilit yalnız yayın başarılıysa ilerler."""
+    if not items:
+        print("[SERİ] Bugün 3 sağlam madde çıkmadı; tur normal akışla sürüyor.")
+        save_posted(data)
+        return False
+    no = gunluk_seri.next_no(data)
+    res = video_reels.render_data_reel(
+        gunluk_seri.render_series_reel, OUTPUT_REEL, data=data, profile=kind, synth_wav_fn=_video_synth_wav,
+        duration=gunluk_seri.DURATION, kind=kind, items=items, no=no, date_str=gunluk_seri.date_tr(now_tr), brand=brand)
+    if not res:
+        save_posted(data)
+        return False
+    cfg = gunluk_seri.SERIES[kind]
+    follow_outro.set_next_reason(cfg["outro"])
+    cap = gunluk_seri.build_caption(kind, items, no, now_tr, cfg["follow"][no % len(cfg["follow"])])
+    if not _publish_video_special(data, now_tr, cap, res, f"seri {no}"):
+        return False
+    gunluk_seri.mark_done(data, now_tr, items)
+    save_posted(data)
+    write_step_summary("REEL - GÜNLÜK SERİ", f"{cfg['caption']} (Bölüm {no})", " | ".join(i["head"] for i in items))
+    return True
+
+
+def _series_matches(now_tr: datetime) -> list:
+    """Bu akşam biten büyük kulüp maçları (ESPN verisi, en çok 2): serinin ilk maddeleri."""
+    out = []
+    for sport, lg, _lbl, lg_title in VIDEO_MATCH_LEAGUES:
+        days = [now_tr] + ([now_tr - timedelta(days=1)] if now_tr.hour < 4 else [])
+        for ev in [e for d in days for e in fetch_espn_scoreboard(sport, lg, d.strftime("%Y%m%d"))]:
+            if ev["state"] != "post" or not 0 < now_tr.timestamp() - float(ev.get("start_ts") or 0) < 14 * 3600:
+                continue
+            if not any(b in f"{ev['home']} {ev['away']}".lower() for b in _VIDEO_BIG_FOOTBALL):
+                continue
+            goals = [dict(g, player=g["player"] + (" (k.k.)" if g.get("own_goal") else " (pen.)" if g.get("penalty") else ""))
+                     for g in (ev.get("goals") or []) if g.get("player")]
+            out.append(gunluk_seri.match_item(normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"]),
+                                              ev["home_score"], ev["away_score"], lg_title, goals))
+    uniq = {m["t"]: m for m in out}
+    return list(uniq.values())[:2]
+
+
+def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """Günlük seri "GECENİN 3 OLAYI" (gunluk_seri.py): gece bir Reels turunun yerine geçer (eski "günün spor gündemi" listesi).
+    3 sağlam madde yoksa ya da üretim/kurul başarısızsa False: tur normal akışla sürer."""
+    if not demo and not gunluk_seri.due(data, now_tr, "sport"):
+        return False
+    gunluk_seri.note_try(data, now_tr)
+
+    def _prepare(art):
+        if _is_duplicate_event_24h(art["title"], art.get("summary", ""), data.get("today_items", [])):
+            return False  # aynı olay zaten paylaşıldı; paylaşılan sürümü havuzda var
+        art["summary"] = enrich_summary_from_url(art["link"], art["summary"], title=art.get("title", ""))
+        if not verify_sports_relevance(art):
+            return False
+        apply_neutral_title(art)
+        return True
+
+    items = gunluk_seri.pick_episode(
+        "sport", data, now_tr, matches=_series_matches(now_tr),
+        fetch_fresh=lambda: fetch_candidate_news(set(data["urls"])), prepare=_prepare, generate=generate_content)
+    return _publish_daily_series("sport", items, now_tr, data, dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
+
+
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > Salı akşamı
     Süper Lig puan durumu animasyonu > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
@@ -6120,7 +6186,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
         vs.pop(k, None)
     done = vs.setdefault(day, [])
     if len(done) >= MAX_DAILY_VIDEO_SPECIALS:
-        return False
+        return try_daily_series_reel(now_tr, data)  # seri günlük özel video sınırına takılmaz
     h = now_tr.hour
     brand = dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD)
 
@@ -6194,8 +6260,15 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 return True
         save_posted(data)
 
-    # 3. Günün spor manşetleri: hızlı geçişli geri sayım (her madde ayrı telifsiz spor klibi)
-    if (h >= 21 or h <= 2) and "day_list" not in done:
+    # 3. Günlük seri "Gecenin 3 olayı"
+    if try_daily_series_reel(now_tr, data):
+        return True
+
+    # 4. Yedek (seri iki denemede de çıkamadıysa) günün spor manşetleri: hızlı geçişli geri sayım (her madde ayrı telifsiz spor klibi)
+    series_state = data.get(gunluk_seri.STATE_KEY) or {}
+    series_failed = int((series_state.get("tries") or {}).get(gunluk_seri.series_day(now_tr), 0)) > 0 \
+        and series_state.get("last") != gunluk_seri.series_day(now_tr)
+    if (h >= 23 or h <= 2) and series_failed and "day_list" not in done:
         items = [it for it in data.get("today_items", [])[-8:] if it.get("title")]
         items = list({it["title"]: it for it in items}.values())[-5:][::-1]
         if len(items) >= 4:
@@ -6332,6 +6405,12 @@ def main():
 
     data = load_posted()
     account_guard.bind(data, POSTED_FILE)
+    if FORCE_MODE == "seri":  # yalnız deneme modu: günün seri bölümünü saatten bağımsız üretir
+        if not DRY_RUN:
+            print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
+        elif not try_daily_series_reel(now_tr, data, demo=True):
+            print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
     if FORCE_MODE == "mac_gunu_karti":
         run_matchday_card_demo(now_tr)
         return
@@ -6430,6 +6509,9 @@ def main():
             return
     elif mode == "reel":
         # Akşam en sık Reels turları var: büyük kulüp maçı yeni bittiyse sonucu bekletme; diğer işler Reels'i bozmaz
+        # Gecenin son Reels turunda seri önce gelir (biten maçın skoru zaten ilk maddesi); skor kartı sonraki turda çıkar
+        if (now_tr.hour == 23 or now_tr.hour <= 2) and try_daily_series_reel(now_tr, data):
+            return
         if try_instant_big_club_score_card(now_tr, data, date_str, big_only=True):
             return
         # Telifsiz veri animasyonu / liste Reels'i (maç akışı, puan durumu, günün listesi)

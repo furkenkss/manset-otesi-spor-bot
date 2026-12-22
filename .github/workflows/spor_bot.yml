@@ -57,6 +57,7 @@ on:
           - story
           - breaking
           - original
+          - seri  # yalnız dry_run ile: günlük seri Reels bölümü denemesi
           - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
           - mac_gunu_karti  # yalnız dry_run ile: sıradaki büyük kulüp maçlarının Maç Günü kartı denemesi
       slot:
