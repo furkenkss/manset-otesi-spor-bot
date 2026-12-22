@@ -130,6 +130,7 @@ def upload_short(
             print(f"HATA: {problem} Yükleme yapılmadı.")
             _notify_telegram(f"⚠️ YouTube Shorts yüklenmedi: {problem}")
             return None
+        print(f"Kanal doğrulandı: @{_handle(os.environ['YT_CHANNEL_HANDLE'])}")
         body = {
             "snippet": {
                 "title": final_title,
