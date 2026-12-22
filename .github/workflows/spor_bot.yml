@@ -24,7 +24,7 @@ on:
     - cron: '12 12 * * *'   # 15:12 TSI Haber Post (Pazar: Efsaneler)
     - cron: '33 14 * * *'  # 17:33 TSI Haber Post
     - cron: '27 17 * * *'  # 20:27 TSI Post (Pzt: Puan Durumu / Cuma: Hafta Sonu Rehberi)
-    - cron: '22 20 * * *'  # 23:22 TSI Günün Maç Sonuçları Carousel (+ Story ayna)
+    - cron: '22 20 * * *'  # 23:22 TSI Gecenin Sonuçları (maçlar bitmediyse gece/sabah sonraki turlar dener)
     # ÖZGÜN BİLGİ CAROUSEL'I (2/gün, telifsiz, original_content.py) — mevcut paylaşımlara EK
     - cron: '12 6 * * *'    # 09:12 TSI Özgün carousel (sabah; 09:33 NBA ile yığılmasın)
     - cron: '34 18 * * *'  # 21:34 TSI Özgün carousel (akşam)
@@ -58,6 +58,7 @@ on:
           - breaking
           - original
           - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
+          - gecenin_sonuclari  # yalnız dry_run ile: dünün Gecenin Sonuçları carousel + Story denemesi
           - mac_gunu_karti  # yalnız dry_run ile: sıradaki büyük kulüp maçlarının Maç Günü kartı denemesi
       slot:
         description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
