@@ -36,6 +36,7 @@ except ImportError:
     requests = None  # type: ignore
 
 import shorts_content
+import shorts_denetim
 import shorts_oyun
 
 try:
@@ -181,6 +182,14 @@ def _make_monogram_badge(club_key: str, size: int) -> Image.Image:
     return im
 
 
+def _square(im: Image.Image, size: int) -> Image.Image:
+    """Oranı bozmadan saydam kareye yerleştirir."""
+    side = max(im.size)
+    box = Image.new("RGBA", (side, side))
+    box.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    return box.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
     key = _norm_key(club_name)
     if key in _LOGO_CACHE and _LOGO_CACHE[key] is not None:
@@ -206,6 +215,13 @@ def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
                 return im.resize((size, size), Image.Resampling.LANCZOS)
         except Exception as exc:
             print(f"Logo indirilemedi ({club_name}): {str(exc)[:80]}")
+
+    # Listede olmayan ya da inmeyen logo: ESPN (ilgili takımın logosu hep görünsün, kullanıcı isteği 22.12.2026)
+    name = next((n for n in shorts_oyun.ESPN_IDS if shorts_oyun._slug(n) == shorts_oyun._slug(club_name)), "")
+    im = shorts_oyun.crest(name, 500) if name else None
+    if im is not None:
+        _LOGO_CACHE[key] = _square(im, 500)
+        return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
 
     _LOGO_CACHE[key] = _make_monogram_badge(key, 500)  # aynı karede tekrar tekrar indirmeyi deneme
     return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
@@ -1142,6 +1158,25 @@ def build_meta(kind: str, item: dict) -> dict:
     return {"kind": kind, "title": title, "description": desc, "tags": [t.lstrip("#") for t in tags], "key": item["key"]}
 
 
+MAX_TRIES = 3
+
+
+def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: str) -> Tuple[str, dict, dict]:
+    """Üretir ve denetler; denetimden geçmeyen video silinir, yerine başka içerikle yenisi yapılır."""
+    published, skip, reasons = list(history), [], []
+    for _ in range(MAX_TRIES):
+        kind, item = pick_content(mode, published + skip, now_tr)
+        meta = build_meta(kind, item)
+        render(kind, item, out_path)
+        meta["denetim"] = shorts_denetim.audit(out_path, meta, item, published)
+        if meta["denetim"]["ok"]:
+            return kind, item, meta
+        reasons.append(f"{meta['title']}: {'; '.join(meta['denetim']['issues'])}")
+        skip.append(item["key"])
+        os.remove(out_path)
+    raise RuntimeError("Denetimden geçen video üretilemedi.\n" + "\n".join(reasons))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="YouTube Shorts dikey video üreticisi")
     parser.add_argument("--mode", choices=sorted(CHAIN), default="news")
@@ -1155,9 +1190,12 @@ def main() -> None:
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
 
     now_tr = datetime.datetime.now(shorts_content.TR_TZ)
-    kind, item = pick_content(args.mode, shorts_content.load_history(), now_tr)
-    out = render(kind, item, args.out)
-    meta = build_meta(kind, item)
+    try:
+        kind, item, meta = make_checked(args.mode, shorts_content.load_history(), now_tr, args.out)
+    except RuntimeError as exc:
+        shorts_denetim.notify(f"⚠️ YouTube Shorts bu tur çıkmadı ({args.mode}):\n{exc}")
+        raise
+    out = args.out
     print(f"Shorts üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB, {_probe_duration(out):.1f} sn)")
     print(f"Tür: {kind} • Başlık: {meta['title']}")
     print(f"İçerik: {json.dumps({k: v for k, v in item.items() if k != 'teams'}, ensure_ascii=False)}")
