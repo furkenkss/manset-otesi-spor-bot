@@ -2487,10 +2487,8 @@ def _nba_card_games(events: list) -> list:
     return out
 
 
-def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix: str = "nba_slide") -> tuple[list, list, dict | None]:
-    """NBA gece sonuçları: Türk oyuncu maçı başa, 6'şar maçlık slaytlar (vurgulu ilk slaytta 5).
-    Dönüş: (slayt yolları, açıklama satırları, türk oyuncu vurgusu)"""
-    import sports_cards
+def _nba_night_games(events: list) -> tuple[list, dict | None]:
+    """NBA gecesinin kart satırları (Türk oyuncunun maçı başta) ve Türk oyuncu vurgusu."""
     highlight = None
     def _has_tr(ev):
         txt = f"{ev.get('home_full', '')} {ev.get('away_full', '')} {ev.get('home', '')} {ev.get('away', '')}".lower()
@@ -2504,7 +2502,14 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
                     highlight = {"label": "TÜRK OYUNCU", "name": display, "team": f"{line['team']} • {line['min']} dk" if line.get("min") else line["team"],
                                  "line": f"{line['pts']} SAYI • {line['reb']} RİB • {line['ast']} AST", "color": line.get("color", "")}
                 break
-    games = _nba_card_games(events)
+    return _nba_card_games(events), highlight
+
+
+def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix: str = "nba_slide") -> tuple[list, list, dict | None]:
+    """NBA gece sonuçları: Türk oyuncu maçı başa, 6'şar maçlık slaytlar (vurgulu ilk slaytta 5).
+    Dönüş: (slayt yolları, açıklama satırları, türk oyuncu vurgusu)"""
+    import sports_cards
+    games, highlight = _nba_night_games(events)
     chunks, first = [], (5 if highlight else 6)
     chunks.append(games[:first])
     rest = games[first:]
@@ -2553,8 +2558,10 @@ def build_superlig_standings_slide(data: dict, date_str: str, subtitle: str, out
     return st
 
 
-def story_from_post(post_path: Path, story_path: Path, note: str = "YENİ POST YAYINDA") -> None:
-    """Post kartını 1080x1920 Story'ye yerleştirir (ayna Story)."""
+def story_from_post(post_path: Path, story_path: Path, note: str, *, post_live: bool) -> None:
+    """Post kartını 1080x1920 Story'ye yerleştirir (ayna Story).
+    post_live: gönderi bu turda gerçekten yayınlandı mı? Yalnız o zaman "profildeki son gönderi" yönlendirmesi yazılır
+    (22.12.2026: gönderisi olmayan NBA Story'si takipçiyi profilde bulunmayan gönderiye yolluyordu)."""
     W, H = 1080, 1920
     canvas = Image.new("RGB", (W, H), BG_DARK)
     with Image.open(post_path) as im:
@@ -2564,7 +2571,8 @@ def story_from_post(post_path: Path, story_path: Path, note: str = "YENİ POST Y
     f = load_font(40, bold=True)
     d.rounded_rectangle([(40, 150), (W - 40, 250)], radius=24, fill=CARD_DARK)
     d.text((W // 2, 200), note, font=f, fill=TEXT_WHITE, anchor="mm")
-    d.text((W // 2, 1640), "Tamamı profildeki son gönderide", font=load_font(32), fill=TEXT_MUTED, anchor="mm")
+    if post_live:
+        d.text((W // 2, 1640), "Tamamı profildeki son gönderide", font=load_font(32), fill=TEXT_MUTED, anchor="mm")
     canvas.save(story_path, format="JPEG", quality=92)
 
 
@@ -2865,7 +2873,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             _arm_special(data, done_specials, "nba_fixture_night")
             _p_ok = publish_feed_post(p_url, sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "nba_fixture_night", count_key, _p_ok)
-            sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str, "Yeni post yayında", story=True)
+            sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str,
+                                                "Yeni post yayında" if _p_ok else "Tüm maç saatleri TSİ", story=True)
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if "nba_fixture_night" not in done_specials:
                 done_specials.append("nba_fixture_night")
@@ -2892,7 +2901,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
             if ok:
                 _special_post_done(data, done_specials, "nba_results_morning", count_key, ok)
-                story_from_post(slides[0], STORY_IMAGE)
+                story_from_post(slides[0], STORY_IMAGE, note="YENİ POST YAYINDA", post_live=True)
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             if "nba_results_morning" not in done_specials:
@@ -2991,7 +3000,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                     _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "daily_fixture_noon", count_key, _p_ok)
             build_table_card_image(
-                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ",
+                "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
@@ -3136,7 +3145,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
             _special_post_done(data, done_specials, "weekend_guide", count_key, _p_ok)
             build_table_card_image(
-                "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ",
+                "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248)
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
@@ -3201,11 +3210,14 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
     if mode == "story" and 13 <= h <= 19 and "nba_results_morning" not in done_specials and "nba_results" not in done_specials:
         finished = [g for g in fetch_espn_scoreboard("basketball", "nba", yest_espn) if g["state"] == "post"]
         if finished:
-            slides, _lines, _hl = build_nba_night_slides(finished, date_str, "Dün gece", prefix="nba_story")
-            story_from_post(slides[0], STORY_IMAGE, note="NBA • GECENİN SONUÇLARI")
-            publish_story(upload_to_imgbb(STORY_IMAGE))
+            # Bu Story yalnız sabah gönderisi çıkmadıysa çalışır: yönlendirecek gönderi yok, bütün maçlar Story'nin içinde
+            import sports_cards
+            games, hl = _nba_night_games(finished)
+            sports_cards.build_nba_results_story(games, STORY_IMAGE, date_str, f"Dün gece • {len(games)} maç", highlight=hl)
+            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             done_specials.append("nba_results")
-            data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
+            if _s_ok:
+                data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
             write_step_summary("STORY - NBA", "NBA'de Gecenin Skorları", f"{len(finished)} maç")
             return True
@@ -3336,7 +3348,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
 
             # Aynı günün Story kotası müsaitse gönderilen Post'un özetini Story'ye ekle
             if data["daily_counts"][count_key].get("stories", 0) < MAX_DAILY_STORIES:
-                story_from_post(Path("carousel_slide_0.jpg"), STORY_IMAGE, note="GÜNÜN MAÇ SONUÇLARI • YENİ POST")
+                story_from_post(Path("carousel_slide_0.jpg"), STORY_IMAGE, post_live=bool(scores_ok),
+                                note="GÜNÜN MAÇ SONUÇLARI • YENİ POST" if scores_ok else "GÜNÜN MAÇ SONUÇLARI")
                 if publish_story(upload_to_imgbb(STORY_IMAGE)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
 
@@ -3823,7 +3836,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str,
                 _quiz_score(data, home_tr, away_tr, ev, lg_label)
                 data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
                 save_posted(data)
-            story_from_post(POST_IMAGE, STORY_IMAGE, note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
+            story_from_post(POST_IMAGE, STORY_IMAGE, post_live=bool(post_ok),
+                            note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
             story_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if story_ok:
                 data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
