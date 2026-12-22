@@ -68,6 +68,25 @@ def _handle(value: str) -> str:
     return (value or "").strip().lstrip("@").lower()
 
 
+def key_format_report(client_id: str, client_secret: str, refresh_token: str) -> str:
+    """İzin hatasında hangi anahtarın yanlış yapıştırıldığını biçiminden söyler; anahtarın içeriğini yazmaz."""
+    notes = []
+    if not re.fullmatch(r"\d+-[a-z0-9]+\.apps\.googleusercontent\.com", client_id):
+        notes.append("YT_CLIENT_ID biçimi hatalı")
+    if client_secret.startswith("1//") or client_secret.startswith("ya29."):
+        notes.append("YT_CLIENT_SECRET alanına token yapıştırılmış")
+    elif "googleusercontent" in client_secret:
+        notes.append("YT_CLIENT_SECRET alanına Client ID yapıştırılmış")
+    elif "*" in client_secret or "•" in client_secret or "…" in client_secret:
+        notes.append("YT_CLIENT_SECRET gizlenmiş haliyle kopyalanmış")
+    elif not re.fullmatch(r"GOCSPX-[A-Za-z0-9_-]{28}", client_secret):
+        notes.append(f"YT_CLIENT_SECRET biçimi beklenenden farklı ({'GOCSPX- ile başlıyor' if client_secret.startswith('GOCSPX-') else 'GOCSPX- ile başlamıyor'}, "
+                     f"{len(client_secret)} karakter, beklenen 35)")
+    if not refresh_token.startswith("1//"):
+        notes.append("YT_REFRESH_TOKEN 1// ile başlamıyor")
+    return "; ".join(notes) or "üç anahtarın da biçimi doğru görünüyor"
+
+
 def check_channel(youtube) -> str:
     """İzin beklenen kanala ait değilse açıklama döner (yükleme yapılmaz); her şey tamamsa boş metin."""
     want = _handle(os.environ.get("YT_CHANNEL_HANDLE", ""))
@@ -188,6 +207,8 @@ def upload_short(
             if s:
                 msg = msg.replace(s, "***")
         print(f"YouTube yükleme hatası: {msg[:240]}")
+        if "invalid_client" in msg or "unauthorized_client" in msg or "invalid_grant" in msg:
+            print(f"Anahtar biçimi: {key_format_report(client_id, client_secret, refresh_token)}")
         _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
         return None
 
