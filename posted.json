@@ -325,8 +325,8 @@
     },
     "2026-12-23": {
       "reels": 7,
-      "posts": 4,
-      "stories": 13,
+      "posts": 5,
+      "stories": 14,
       "breaking": 2,
       "originals": 1
     }
@@ -362,7 +362,8 @@
       "original_am",
       "nba_results_morning",
       "daily_fixture_noon",
-      "matchday"
+      "matchday",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
@@ -653,7 +654,8 @@
     "2223": 1797978299.605936,
     "0633": 1798007732.2066994,
     "0724": 1798010687.3461363,
-    "1212": 1798027989.8051481
+    "1212": 1798027989.8051481,
+    "1603": 1798041839.5162752
   },
   "daily_report_sent": "2026-12-22",
   "account_guard": {
@@ -937,6 +939,14 @@
       [
         1798039739.8,
         "story"
+      ],
+      [
+        1798042033.5,
+        "feed"
+      ],
+      [
+        1798042141.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -947,11 +957,11 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798038004.1,
+      "ts": 1798041839.5,
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "940d340031",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
@@ -1040,6 +1050,10 @@
       [
         1798039188.3,
         "7e5631976bbbe674"
+      ],
+      [
+        1798042033.5,
+        "f463ebe52aafd69c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1417,8 +1431,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 111,
-      "other": 49
+      "publish": 118,
+      "other": 52
     }
   },
   "video_specials": {
@@ -1832,7 +1846,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 28,
+        "onay": 30,
         "duzeltme": 3,
         "engel": 5
       }
@@ -1910,6 +1924,10 @@
       [
         1798039221.7,
         "3398576040342327"
+      ],
+      [
+        1798042175.1,
+        "1003603175843727"
       ]
     ]
   },
