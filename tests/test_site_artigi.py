@@ -54,4 +54,26 @@ class R:
 bot.requests.get = lambda *a, **k: R()
 got = bot.enrich_summary_from_url("https://x/1", "", title="2026 yılını Galatasaray zirvede bitirdi")
 assert got == BODY, got
+
+# CNN Türk (23.12.2026): <article> içindeki svg <path> etiketi paragraf sayılıyor, yan menü haber metnine giriyordu
+MENU = ('<svg><path d="M11 5L7 9"/></svg></button><h2>Son Dakika Haberler</h2><a>10:46 Merkez Bankası açıkladı! Vatandaşın enflasyon '
+        'algısı yükseldi</a><h2>Öne Çıkanlar</h2><a>Zemheri başladı ama kara kış gelmedi!</a>')
+RSS = "Fenerbahçe Başkan Vekili Barış Göktürk, istifa ettiğini açıkladı."
+
+
+class C:
+    status_code = 200
+    text = f"<title>Barış Göktürk istifa etti</title><article>{MENU}<p>Kısa.</p></article>"
+
+
+bot.requests.get = lambda *a, **k: C()
+assert bot.enrich_summary_from_url("https://x/2", RSS, title="Barış Göktürk istifa etti") == RSS
+C.text = f'<title>Barış Göktürk istifa etti</title><article><p class="a">{RSS} Kararını kulüp yönetimine iletti.</p>{MENU}<p>Kısa.</p></article>'
+assert bot.enrich_summary_from_url("https://x/3", RSS, title="Barış Göktürk istifa etti") == f"{RSS} Kararını kulüp yönetimine iletti."
+
+# Kısa kulüp haberi geçer, ekonomi haberi yine elenir
+A = {"title": "Barış Göktürk istifa etti", "summary": RSS, "tier": 1, "lang": "tr", "corroborations": 3}
+assert bot.verify_sports_relevance(dict(A))
+assert not bot.verify_sports_relevance({**A, "corroborations": 1})
+assert not bot.verify_sports_relevance({**A, "title": "Merkez Bankası enflasyon beklentisini açıkladı", "summary": "Fenerbahçe Üniversitesi uzmanı enflasyon ve faiz kararını yorumladı."})
 print("TÜM TESTLER GEÇTİ")

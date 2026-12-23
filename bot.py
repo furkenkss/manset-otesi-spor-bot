@@ -1366,7 +1366,8 @@ def _fetch_article_summary(link: str, current_summary: str, min_target: int = 90
             scan_html = art_match.group(1) if art_match else page_html
             # Sayfa içi JavaScript/CSS özet sanılmasın
             scan_html = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", scan_html, flags=re.IGNORECASE | re.DOTALL)
-            paras = re.findall(r"<p[^>]*>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
+            # "<p[^>]*>" svg içindeki <path> etiketini de paragraf sanıp yan menüyü haber metnine katıyordu (CNN Türk, 23.12.2026)
+            paras = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
             collected = []
             for raw_p in paras:
                 txt = strip_agency_boilerplate(strip_ui_junk(clean_html(raw_p)))
@@ -1897,7 +1898,8 @@ def verify_sports_relevance(article: dict) -> bool:
     if hit and hit in SOFT_NON_SPORTS_WORDS and sports_ctx:
         hit = ""
     if hit:
-        print(f"Doğrulama reddi [Spor Dışı: '{hit}']: {article['title']}")
+        at = full_l.find(hit)
+        print(f"Doğrulama reddi [Spor Dışı: '{hit}']: {article['title']} | ...{full_l[max(0, at - 120):at + 120]}...")
         return False
     niche = _blocklist_hit_word(full_l, NICHE_SPORTS_BLOCKLIST)
     # "genel kurul" gibi idari kelimeler başlıkta TFF/kulüp geçiyorsa elemez (TFF Başkanı açıklaması vb.);
@@ -1926,6 +1928,10 @@ def verify_sports_relevance(article: dict) -> bool:
         print(f"Doğrulama reddi [Açıklama Eksik/Yarım]: {article['title']}")
         return False
     if title_hits >= 1 or full_hits >= 2:
+        return True
+    # Başlığında yalnız kişi adı olan kısa haber ("Barış Göktürk istifa etti", Fenerbahçe başkan vekili): akışların hepsi spor
+    # akışıdır, metinde bir spor anahtarı ve ikinci kaynak yeterli
+    if full_hits >= 1 and article.get("corroborations", 1) >= 2:
         return True
     print(f"Doğrulama reddi [Yetersiz Spor Bağlamı]: {article['title']}")
     return False
