@@ -30,6 +30,7 @@ import post_reels
 from contrast import readable_on_dark, text_on
 
 import original_content as oc
+import kalite
 from original_content import (
     CATEGORY_ACCENTS, DEFAULT_ACCENT, DIM, H, MARGIN, MUTED, PAGES, W, WHITE,
     _backdrop, _badge, _draw_lines, _fit_block, _font, _footer, _progress, _text_w, _wrap,
@@ -495,7 +496,7 @@ def render_quiz_cover(page_kind: str, n: int, accent: tuple, out: Path, total: i
     d.text((W - MARGIN - pw // 2, py + 35), label, font=pf, fill=WHITE, anchor="mm")
     d.text((MARGIN, py + 35), "KAYDET", font=_font(26, True), fill=MUTED, anchor="lm")
     _footer(d, W, H, page, accent, "")
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -525,7 +526,7 @@ def render_question(q: dict, idx: int, n: int, page_kind: str, accent: tuple, ou
         _draw_lines(d, (MARGIN + 110, ty), lo, fo, lho, WHITE)
         y += box_h + gap
     _footer(d, W, H, page, accent, f"{idx + 2}/{total}" + post_reels.kaydir("  •  KAYDIR →", ""))
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -561,7 +562,7 @@ def render_answers(questions: list[dict], page_kind: str, accent: tuple, out: Pa
         if i < len(rows) - 1:
             d.line([(MARGIN + 120, y - gap // 2), (W - MARGIN, y - gap // 2)], fill=(255, 255, 255, 30), width=1)
     _footer(d, W, H, page, accent, f"{total - 1}/{total}" + post_reels.kaydir("  •  KAYDIR →", ""))
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -588,7 +589,7 @@ def render_quiz_outro(n: int, page_kind: str, accent: tuple, out: Path, total: i
     d.text((W // 2, cy + 200), "Kaydet  •  Paylaş  •  Her hafta yeni test", font=_font(30, True), fill=fg, anchor="mm")
     d.text((W // 2, cy + 290), page["sister_line"], font=_font(28, True), fill=MUTED, anchor="mm")
     _footer(d, W, H, page, accent, f"{total}/{total}")
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 

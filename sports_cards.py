@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 import takim_logo
 import tr_names
 from contrast import readable_on_dark, text_on
+import kalite
 
 W, H = 1080, 1350
 BG_TOP = (11, 17, 32)
@@ -173,7 +174,7 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
         d.text((96, top + 112), highlight.get("team", ""), font=_font(22), fill=MUTED)
         d.text((W - 96, top + 90), highlight.get("line", ""), font=_font(34, True), fill=hc, anchor="rm")
     _footer(d, NBA_BLUE, "")
-    img.save(out_path, format="JPEG", quality=93)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
 
@@ -255,7 +256,7 @@ def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, su
     d.rounded_rectangle([(64, footer_top + 24), (114, footer_top + 74)], radius=10, fill=accent)
     d.text((89, footer_top + 49), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, footer_top + 49), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
-    img.save(out_path, format="JPEG", quality=93)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
 
@@ -307,7 +308,7 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
             d.text((x, cy), str(vals[k] if vals[k] is not None else ""), font=f_b if k == "P" else f_reg,
                    fill=WHITE if k == "P" else MUTED, anchor="rm")
     _footer(d, SUPERLIG_RED, "")
-    img.save(out_path, format="JPEG", quality=93)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
 
@@ -474,7 +475,7 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
     d.rounded_rectangle([(64, base - 86), (114, base - 36)], radius=10, fill=accent)
     d.text((89, base - 61), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, base - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
-    img.save(out_path, format="JPEG", quality=93)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
 
@@ -649,5 +650,5 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, fy + 51), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - 64, fy + 51), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
-    img.save(out_path, format="JPEG", quality=93)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path

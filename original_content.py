@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import post_reels
 from contrast import readable_on_dark, text_on
+import kalite
 
 W, H = 1080, 1350
 SW, SH = 1080, 1920
@@ -354,7 +355,7 @@ def render_cover(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     d.text((W - MARGIN - pw // 2, py + 35), label, font=pf, fill=WHITE, anchor="mm")
     d.text((MARGIN, py + 35), "KAYDET", font=_font(26, True), fill=MUTED, anchor="lm")
     _footer(d, W, H, page, accent, "")
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -397,7 +398,7 @@ def render_point(item: dict, idx: int, page: dict, accent: tuple, out: Path, tot
     y += 46
     _draw_lines(d, (MARGIN, y), lb, fb, lhb, (226, 232, 240))
     _footer(d, W, H, page, accent, f"{idx + 2}/{total}" + post_reels.kaydir("  •  KAYDIR →", ""))
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -429,7 +430,7 @@ def render_outro(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     d.text((W // 2, cy + 200), "Kaydet  •  Paylaş  •  Her gün yeni kart", font=_font(30, True), fill=fg, anchor="mm")
     d.text((W // 2, cy + 290), page["sister_line"], font=_font(28, True), fill=MUTED, anchor="mm")
     _footer(d, W, H, page, accent, f"{total}/{total}")
-    im.convert("RGB").save(out, "JPEG", quality=94)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -453,7 +454,7 @@ def render_story_mirror(item: dict, page: dict, accent: tuple, cover_path: Path,
     ty = cy + ch + 70
     d.text((SW // 2, ty), post_reels.kaydir("Profilde: kaydır, kaydet", "Profilde: izle, kaydet"), font=_font(44, True), fill=WHITE, anchor="mm")
     d.text((SW // 2, ty + 70), page["handle"], font=_font(38, True), fill=(*readable_on_dark(accent), 255), anchor="mm")
-    im.convert("RGB").save(out, "JPEG", quality=93)
+    im.convert("RGB").save(out, "JPEG", **kalite.JPEG)
     return out
 
 

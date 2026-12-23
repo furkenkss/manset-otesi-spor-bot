@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import sports_cards as sc
 import tr_names
 from contrast import readable_on_dark, text_on
+import kalite
 
 TR_TZ = timezone(timedelta(hours=3))
 API = "https://site.api.espn.com/apis"
@@ -505,5 +506,5 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
     fy = 1735 if is_story else 1312
     d.text((X0, fy), "Skor tahminini yorumlara yaz!" if not is_story else "Skor tahminini DM'den yaz!", font=sc._font(27, True), fill=AMBER, anchor="lm")
     d.text((X1, fy), sc.HANDLE, font=sc._font(27, True), fill=sc.WHITE, anchor="rm")
-    img.save(out_path, format="JPEG", quality=95)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return True

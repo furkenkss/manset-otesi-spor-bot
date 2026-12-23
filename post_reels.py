@@ -16,6 +16,7 @@ from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 import account_guard
 import video_reels
+import kalite
 
 W, H = 1080, 1920
 FPS = 30
@@ -82,8 +83,7 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
             last = f"x{i}"
         fc.append(f"[{last}]format=yuv420p[v]")
     cmd += ["-i", str(music), "-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{len(frames)}:a",
-            "-t", f"{total:.2f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
+            "-t", f"{total:.2f}", "-r", str(FPS), *kalite.VIDEO, "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
     subprocess.run(cmd, check=True, timeout=300, capture_output=True)
     ok, why = video_reels.verify_reel(Path(out_mp4), total)
     if not ok:

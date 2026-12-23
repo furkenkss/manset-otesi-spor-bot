@@ -15,6 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from contrast import text_on
+import kalite
 
 OUTRO_SEC = 1.8
 MAX_TOTAL_SEC = 90.0
@@ -189,7 +190,7 @@ def append_follow_outro(mp4_path, profile: str = "sport") -> bool:
                 fc = f"{vf_main};{vf_out};[mv][ov]concat=n=2:v=1:a=0[v]"
                 maps = ["-map", "[v]", "-map", "2:a"]
             cmd += ["-filter_complex", fc, *maps,
-                    "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", f"{fps:.3f}",
+                    *kalite.VIDEO, "-r", f"{fps:.3f}",
                     "-c:a", "aac", "-ar", str(sr), "-shortest", "-movflags", "+faststart", str(out)]
             subprocess.run(cmd, check=True, timeout=240, capture_output=True)
             new = _probe(out)
