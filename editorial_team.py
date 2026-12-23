@@ -494,6 +494,13 @@ _TOPIC_STOPWORDS = frozenset({
 })
 
 
+# Tek başına olay kanıtı olmayan sözcükler: yalnız bunlar ortaksa iki haber aynı sayılmaz (23.12.2026: Göktürk istifası,
+# "istifa / tek / açıkladı" yüzünden TFF Başkanı haberiyle karıştı ve atlandı)
+_TOPIC_GENERIC = frozenset({
+    "tek", "açıkladı", "açıklandı", "duyurdu", "istifa", "etti", "resmen", "resmi", "karar", "belli", "şartını",
+})
+
+
 def extract_topic_signature(title: str) -> set[str]:
     """Başlıktan anlamlı konu/kişi kelimelerini çıkarır."""
     words = re.findall(r"[a-zçğıöşü0-9]{3,}", (title or "").lower())
@@ -511,6 +518,8 @@ def is_same_topic_within_24h(title: str, recent_titles: list[str], min_overlap: 
     for prev in recent_titles or []:
         prev_sig = extract_topic_signature(prev)
         shared = sig & prev_sig
+        if not shared - _TOPIC_GENERIC:
+            continue
         if len(shared) >= min_overlap:
             return True, f"eslesen_konu={sorted(shared)[:5]}"
         if len(sig) >= 4 and len(prev_sig) >= 4:

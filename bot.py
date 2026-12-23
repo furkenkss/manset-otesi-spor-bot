@@ -4714,7 +4714,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                                                  logos=takim_logo.pair(ev["home"], ev["away"]), pen=ev.get("pen"),
                                                  details=details)
             hashtag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", tr_names.tr_lower(lg_base))
-            goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
+            goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals)
             detail_txt = "".join(f"{k}: {v}\n" for k, v in details if k not in ("Maç sonu", "Penaltılar"))  # penaltı başlıkta
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
@@ -7773,7 +7773,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
             done.append("match_flow")
             if res:
                 headline = f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}"
-                goal_txt = "\n".join(f"⚽ {g['minute']} {g['player']}{g['tag']} ({home_tr if g['side'] == 'home' else away_tr})" for g in goals[:8])
+                goal_txt = "\n".join(f"⚽ {g['minute']} {g['player']}{g['tag']} ({home_tr if g['side'] == 'home' else away_tr})" for g in goals)
                 tag_lg = re.sub(r"[^a-zçğıöşü0-9]", "", lg_label.lower())
                 cap = (f"MAÇIN AKIŞI | {headline} ({lg_label})\n\n" + (goal_txt + "\n\n" if goal_txt else "Golsüz bitti.\n\n")
                        + "Maçın kırılma anı hangi goldü? Yorumlarda yaz.\n\n"
@@ -7917,7 +7917,7 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
                                              f"{_d:%d.%m.%Y}" + date_str[10:], POST_IMAGE, goals=goals, stats=stats,
                                              accent=accent, logos=takim_logo.pair(ev["home"], ev["away"]))
         if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
-            goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals[:6])
+            goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals)
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
                 + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
