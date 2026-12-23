@@ -547,8 +547,17 @@ def _match_extra(ev: dict, get) -> str:
     return ""
 
 
+def is_big_match(ev: dict) -> bool:
+    """Derbi (iki Türk büyüğü, EuroLeague dahil) ya da dört büyüklerin Avrupa kupası futbol maçı.
+    Sıradan maç günü kartı 88 izlenmede kaldı, derbi 735 aldı (furkan 23.12.2026: yerine çok izlenen tür gelsin)."""
+    if ev["big"] == 2:
+        return True
+    return not ev["basket"] and ev["league_code"] != "tur.1" and any(
+        match_preview._is_big(ev[s], ev["league_code"], match_preview.DOMESTIC_BIG) for s in ("home", "away"))
+
+
 def next_big_match(now_tr: datetime, history: set, get=requests.get) -> dict | None:
-    """30 saat içindeki büyük kulüp maçı; iki büyük kulüplü maç önceliklidir."""
+    """30 saat içindeki büyük maç (is_big_match); derbi önceliklidir."""
     try:
         used = set(history or ())
         cands = []
@@ -557,6 +566,7 @@ def next_big_match(now_tr: datetime, history: set, get=requests.get) -> dict | N
                 cands += source(now_tr, get)
             except Exception as exc:
                 print(f"Shorts maç kaynağı atlandı: {exc}")
+        cands = [ev for ev in cands if is_big_match(ev)]
         cands.sort(key=lambda e: (-(e["big"] == 2), e["start"]))
         for ev in cands:
             mins = (ev["start"] - now_tr).total_seconds() / 60
