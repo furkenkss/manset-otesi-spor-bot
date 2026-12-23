@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import sports_cards as sc
+import kart_anim
 import takim_logo
 from contrast import readable_on_dark, text_on
 import kalite
@@ -306,16 +307,19 @@ def build_cards(sections: list, out_prefix: str, label: str, logo_fn=None, max_s
         k = 1 + pad / 170
         y = y_start + max(0, (cap - used - pad * n) // 2)          # kalan boşluk üste ve alta eşit
         i = 0
+        boxes = []
         for title, rows in page:
             _league_header(d, title, 64, W - 64, y, 28)
+            boxes.append((64, y, W - 63, y + HEAD_H))
             y += HEAD_H
             for m, scorers, h in rows:
+                boxes.append((64, y, W - 63, y + h + pad + 1))
                 _row(img, d, m, 64, W - 64, y, h + pad, int(30 * k), int(44 * k), logo_fn, i % 2 == 0, scorers)
                 y += h + pad + ROW_GAP
                 i += 1
         sc._footer(d, ACCENT, "")
         p = Path(f"{out_prefix}_{pi}.jpg")
-        img.save(p, format="JPEG", **kalite.JPEG)
+        img.save(p, format="JPEG", comment=kart_anim.comment(boxes), **kalite.JPEG)
         paths.append(p)
     return paths
 
@@ -341,8 +345,10 @@ def _split_columns(sections: list, cost) -> list:
     return [left, right]
 
 
-def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_live: bool = False) -> int:
+def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_live: bool = False,
+                leftover: list | None = None) -> int:
     """Bütün sonuçlar tek 1080x1920 Story'de; 12 maçtan sonra iki sütun. Dönen: karta sığmayan maç sayısı.
+    Sığmayanlar leftover listesine [(lig başlığı, [maç])] olarak eklenir: çağıran onları 2. Story yapar.
     post_live: yalnız bu turda gerçekten yayınlanan gönderiye yönlendirir."""
     Hh = 1920
     img = Image.new("RGB", (W, Hh), sc.BG_TOP)
@@ -379,7 +385,12 @@ def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_l
         row_h = min(130, (bot - top) / units)
         if row_h >= min_h or sum(len(ms) for _t, ms in shown) <= 1:
             break
-        shown[-1][1].pop()                           # en düşük öncelikli ligin son maçı
+        title, last = shown[-1][0], shown[-1][1].pop()  # en düşük öncelikli ligin son maçı
+        if leftover is not None:
+            if leftover and leftover[0][0] == title:
+                leftover[0][1].insert(0, last)
+            else:
+                leftover.insert(0, (title, [last]))
         hidden += 1
         shown = [s for s in shown if s[1]]
     xs = [(64, W // 2 - 10), (W // 2 + 10, W - 64)] if two else [(64, W - 64)]
@@ -409,6 +420,6 @@ def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_l
     d.text((89, footer_top + 49), "MÖ", font=sc._font(22, True), fill=text_on(ACCENT), anchor="mm")
     d.text((130, footer_top + 49), sc.HANDLE, font=sc._font(28, True), fill=sc.WHITE, anchor="lm")
     if hidden:
-        d.text((W - 64, footer_top + 49), f"+{hidden} maç daha", font=sc._font(24), fill=sc.MUTED, anchor="rm")
+        d.text((W - 64, footer_top + 49), "Devamı sıradaki Story'de", font=sc._font(24), fill=sc.MUTED, anchor="rm")
     img.save(out_path, format="JPEG", **kalite.JPEG)
     return hidden

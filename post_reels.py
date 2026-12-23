@@ -3,6 +3,7 @@
 
 Tek görselli akış gönderilerinin erişimi Reels'in çok altında; bu yüzden her tek Post, kartı yavaşça yakınlaştıran
 kısa bir Reels olarak yayınlanır. Akış duraklatılmışken (code 4 + 2207051) carousel'lar da slayt gösterisi Reels'i olur.
+Satır kutusu taşıyan liste kartlarında (kart_anim.py) satırlar sırayla kayarak gelir; 2+ kart sayfa sayfa gösterilir.
 Kart hiçbir zaman kırpılmaz: bulanık dikey zeminin ortasına yerleştirilir, yakınlaştırma payı kenar boşluğundan küçüktür.
 Burada yalnız video üretilir; yayın, son denetim ve sayaçlar bot.py tarafındadır. Müzik: video_reels.prepare_music.
 """
@@ -10,18 +11,20 @@ from __future__ import annotations
 
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 import account_guard
+import kart_anim
 import video_reels
 import kalite
 
 W, H = 1080, 1920
 FPS = 30
-CARD_SEC = 7.0          # tek kart
-SLIDE_SEC = 2.8         # slayt başına
+CARD_SEC = 10.0         # tek kart
+SLIDE_SEC = 4.5         # slayt başına
 FADE_SEC = 0.4          # slaytlar arası yumuşak geçiş
 ZOOM = 0.065            # toplam yakınlaşma: kenardan en çok ~33 px (yan) / ~59 px (üst-alt) gider
 MARGIN_X, MARGIN_Y = 40, 72
@@ -37,17 +40,58 @@ def kaydir(normal: str, video: str) -> str:
     return video if slayt_modu() else normal
 
 
+def _compose(card: Image.Image, bg_from: Image.Image | None = None) -> tuple[Image.Image, tuple]:
+    """1080x1920 kare ve kartın yerleşimi (sol, üst, ölçek). Zemin, kartın bulanık ve koyu hâlidir."""
+    bg = ImageOps.fit(bg_from or card, (W // 4, H // 4), method=Image.Resampling.BILINEAR)
+    bg = bg.filter(ImageFilter.GaussianBlur(8)).resize((W, H), Image.Resampling.BICUBIC)
+    bg = ImageEnhance.Brightness(bg).enhance(0.35)
+    fg = ImageOps.contain(card, (W - 2 * MARGIN_X, H - 2 * MARGIN_Y), method=Image.Resampling.LANCZOS)
+    pos = ((W - fg.width) // 2, (H - fg.height) // 2)
+    bg.paste(fg, pos)
+    return bg, (*pos, fg.width / card.width)
+
+
 def compose_frame(card_path: Path, out_png: Path) -> Path:
     """Kartı kırpmadan, aynı kartın bulanık ve koyu hâlinden yapılan 1080x1920 zeminin ortasına yerleştirir."""
     with Image.open(card_path) as raw:
         card = raw.convert("RGB")
-    bg = ImageOps.fit(card, (W // 4, H // 4), method=Image.Resampling.BILINEAR)
-    bg = bg.filter(ImageFilter.GaussianBlur(8)).resize((W, H), Image.Resampling.BICUBIC)
-    bg = ImageEnhance.Brightness(bg).enhance(0.35)
-    fg = ImageOps.contain(card, (W - 2 * MARGIN_X, H - 2 * MARGIN_Y), method=Image.Resampling.LANCZOS)
-    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
-    bg.save(out_png, "PNG")
+    _compose(card)[0].save(out_png, "PNG")
     return out_png
+
+
+def _page(card_path: Path) -> tuple:
+    """Animasyon sayfası: (tam kare, satırsız kare, karedeki satır kutuları)."""
+    rects = kart_anim.boxes(card_path)
+    with Image.open(card_path) as raw:
+        card = raw.convert("RGB")
+    full, (ox, oy, k) = _compose(card)
+    if not rects:
+        return full, full, []
+    empty = _compose(kart_anim.erase(card, rects), bg_from=card)[0]
+    return full, empty, [(ox + int(x0 * k), oy + int(y0 * k), ox + int(round(x1 * k)), oy + int(round(y1 * k)))
+                         for x0, y0, x1, y1 in rects]
+
+
+def _render_animated(out_mp4: Path, music: Path, total: float, frames) -> None:
+    """Kareleri ffmpeg'e borular."""
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+           "-i", "-", "-i", str(music), "-map", "0:v", "-map", "1:a", "-t", f"{total:.2f}", *kalite.VIDEO,
+           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
+    with tempfile.TemporaryFile() as err:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err)
+        try:
+            for im in frames:
+                proc.stdin.write(im.tobytes())
+            proc.stdin.close()
+        except BrokenPipeError:
+            pass
+        except BaseException:
+            proc.kill()
+            proc.wait()
+            raise
+        if proc.wait(timeout=600) != 0:
+            err.seek(0)
+            raise RuntimeError(f"ffmpeg başarısız: {err.read().decode('utf-8', 'replace')[-800:]}")
 
 
 def duration_for(n: int) -> float:
@@ -61,10 +105,16 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
         raise ValueError("kart yok")
     work = video_reels.WORK_DIR
     work.mkdir(exist_ok=True)
-    frames = [compose_frame(Path(c), work / f"kart_{i}.png") for i, c in enumerate(cards)]
-    total = duration_for(len(frames))
+    anim = None
+    if any(kart_anim.boxes(c) for c in cards):
+        anim = kart_anim.frames([_page(Path(c)) for c in cards], FPS, FADE_SEC)
+    frames = [] if anim else [compose_frame(Path(c), work / f"kart_{i}.png") for i, c in enumerate(cards)]
+    total = anim[0] if anim else duration_for(len(frames))
     music = work / "kart_muzik.m4a"
     rec = video_reels.prepare_music(music, total, synth_wav_fn=synth_wav_fn, data=data, profile=profile)
+    if anim:
+        _render_animated(Path(out_mp4), music, total, anim[1])
+        return _verified(out_mp4, total, len(cards), rec)
 
     cmd = ["ffmpeg", "-y", "-v", "error"]
     if len(frames) == 1:
@@ -84,9 +134,13 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
         fc.append(f"[{last}]format=yuv420p[v]")
     cmd += ["-i", str(music), "-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{len(frames)}:a",
             "-t", f"{total:.2f}", "-r", str(FPS), *kalite.VIDEO, "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
-    subprocess.run(cmd, check=True, timeout=300, capture_output=True)
+    subprocess.run(cmd, check=True, timeout=600, capture_output=True)
+    return _verified(out_mp4, total, len(frames), rec)
+
+
+def _verified(out_mp4, total: float, n: int, rec: dict | None) -> dict | None:
     ok, why = video_reels.verify_reel(Path(out_mp4), total)
     if not ok:
         raise RuntimeError(f"kart videosu doğrulanamadı: {why}")
-    print(f"Kart Reels hazır: {len(frames)} görsel, {why}")
+    print(f"Kart Reels hazır: {n} görsel, {why}")
     return rec

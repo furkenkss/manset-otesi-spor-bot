@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import kart_anim
 import takim_logo
 import tr_names
 from contrast import readable_on_dark, text_on
@@ -126,8 +127,10 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
     d.text((W - 64, y + 6), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
     y += 44
     row_h, gap = 118, 14
+    rows_boxes = []
     for i, g in enumerate(games):
         top = y + i * (row_h + gap)
+        rows_boxes.append((64, top, W - 63, top + row_h + 1))
         d.rounded_rectangle([(64, top), (W - 64, top + row_h)], radius=18, fill=CARD if i % 2 == 0 else CARD_ALT)
         try:
             a_s, h_s = int(g.get("away_score") or 0), int(g.get("home_score") or 0)
@@ -167,6 +170,7 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
     if highlight:
         top = y + len(games) * (row_h + gap) + 8
         hc = _hex_to_rgb(highlight.get("color", ""), GOLD)
+        rows_boxes.append((64, top, W - 63, top + 151))
         d.rounded_rectangle([(64, top), (W - 64, top + 150)], radius=20, fill=(30, 27, 20), outline=GOLD, width=3)
         d.text((96, top + 26), "★ " + highlight.get("label", "TÜRK OYUNCU"), font=_font(22, True), fill=GOLD)
         nm, nf = _fit(d, highlight.get("name", ""), 40, 520)
@@ -174,7 +178,7 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
         d.text((96, top + 112), highlight.get("team", ""), font=_font(22), fill=MUTED)
         d.text((W - 96, top + 90), highlight.get("line", ""), font=_font(34, True), fill=hc, anchor="rm")
     _footer(d, NBA_BLUE, "")
-    img.save(out_path, format="JPEG", **kalite.JPEG)
+    img.save(out_path, format="JPEG", comment=kart_anim.comment(rows_boxes), **kalite.JPEG)
     return out_path
 
 
@@ -280,8 +284,10 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
     logos = [logo_fn(str(r.get("team", ""))) if logo_fn else None for r in rows]
     ls = row_h - 10 if any(lg is not None for lg in logos) else 0
     tx = 176 + (ls + 12 if ls else 0)
+    rows_boxes = []
     for i, r in enumerate(rows):
         top = y + i * row_h
+        rows_boxes.append((64, top, W - 63, top + row_h - 3))
         team = str(r.get("team", ""))
         is_hl = any(h in team.lower() for h in hl)
         fill = (38, 30, 22) if is_hl else (CARD if i % 2 == 0 else CARD_ALT)
@@ -308,7 +314,7 @@ def build_standings_card(rows: list[dict], out_path: Path, date_str: str, subtit
             d.text((x, cy), str(vals[k] if vals[k] is not None else ""), font=f_b if k == "P" else f_reg,
                    fill=WHITE if k == "P" else MUTED, anchor="rm")
     _footer(d, SUPERLIG_RED, "")
-    img.save(out_path, format="JPEG", **kalite.JPEG)
+    img.save(out_path, format="JPEG", comment=kart_anim.comment(rows_boxes), **kalite.JPEG)
     return out_path
 
 
@@ -535,7 +541,7 @@ def _wrap_px(d: ImageDraw.ImageDraw, text: str, font, max_w: int, max_lines: int
 
 def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, subtitle: str,
                            story: bool = False, max_games: int = 8,
-                           highlight_terms: tuple = ("houston", "rockets"), logo_fn=None) -> Path:
+                           highlight_terms: tuple = ("houston", "rockets"), logo_fn=None, page: str = "") -> Path:
     """Gece NBA fikstürü: deplasman @ ev sahibi, TSİ saat, yayıncı şeridi.
     games: [{tr_time, away, away_abbr, away_full, away_color, home, home_abbr, home_full, home_color}]
     Satır yüksekliği maç sayısına göre büyür; az maçta kart boş kalmaz, blok dikeyde ortalanır.
@@ -558,19 +564,18 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     d.text((64 + bw + 22, hy + 28), date_str, font=_font(25), fill=MUTED, anchor="lm")
     t_txt, t_font = _fit(d, "BU GECE PARKEDE KİMLER VAR?", 50, W - 128)
     d.text((64, hy + 88), t_txt, font=t_font, fill=WHITE)
-    d.text((64, hy + 156), subtitle, font=_font(28, True), fill=(96, 165, 250))
+    d.text((64, hy + 156), subtitle + (f"  •  {page}" if page else ""), font=_font(28, True), fill=(96, 165, 250))
     d.line([(64, hy + 208), (W - 64, hy + 208)], fill=LINE, width=2)
     d.line([(64, hy + 208), (200, hy + 208)], fill=accent, width=4)
 
     shown = list(games[:max_games])
-    extra = max(0, len(games) - len(shown))
     footer_top = Hh - (300 if story else 112)
     strip_h = 70
     area_top = hy + 236
     area_bot = footer_top - strip_h - 28
     n = max(1, len(shown))
-    gap = 16
-    row_h = int(min(420 if story else 360, max(80, (area_bot - area_top - 40 - gap * (n - 1)) / n)))
+    gap = 16 if n <= 10 else 8   # Story'de bütün gece (15 maça kadar) tek karta sığar
+    row_h = int(min(420 if story else 360, max(56, (area_bot - area_top - 40 - gap * (n - 1)) / n)))
     block_h = 40 + n * row_h + gap * (n - 1)
     y0 = area_top + max(0, (area_bot - area_top - block_h) // 2)
 
@@ -578,8 +583,10 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
     y = y0 + 40
     k = row_h / 120.0  # yazı ölçeği
+    rows_boxes = []
     for i, g in enumerate(shown):
         top = y + i * (row_h + gap)
+        rows_boxes.append((64, top, W - 63, top + row_h + 1))
         hl = any(term in f"{g.get('home_full', '')} {g.get('away_full', '')} {g.get('home', '')} {g.get('away', '')}".lower()
                  for term in highlight_terms)
         d.rounded_rectangle([(64, top), (W - 64, top + row_h)], radius=18,
@@ -639,8 +646,6 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     sy = footer_top - strip_h - 8
     d.rounded_rectangle([(64, sy), (W - 64, sy + strip_h)], radius=20, fill=CARD_ALT)
     info = "Yayın: S Sport  •  Tüm saatler TSİ"
-    if extra:
-        info += f"  •  +{extra} maç daha"
     d.text((W // 2, sy + strip_h // 2), info, font=_font(26, True), fill=MUTED, anchor="mm")
 
     # Altlık
@@ -650,5 +655,5 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
     d.text((130, fy + 51), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - 64, fy + 51), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
-    img.save(out_path, format="JPEG", **kalite.JPEG)
+    img.save(out_path, format="JPEG", comment=kart_anim.comment(rows_boxes), **kalite.JPEG)
     return out_path

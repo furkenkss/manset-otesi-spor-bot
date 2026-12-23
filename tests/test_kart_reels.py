@@ -105,7 +105,7 @@ def main():
           "tek Post Reels olarak gider")
     check(gates == [("post", 1)], "son denetim kartın kendisini okur")
     info = video_reels.probe_media(bot.OUTPUT_REEL)
-    check(abs(info["duration"] - post_reels.CARD_SEC) < 0.3 and info["audio"], "kart videosu ~7 sn, müzikli")
+    check(abs(info["duration"] - post_reels.CARD_SEC) < 0.3 and info["audio"], "kart videosu ~10 sn, müzikli")
     check([e[1] for e in data["account_guard"]["log"]] == ["feed"] and not data["daily_counts"],
           "hesap koruma akış yayını sayar, Reels sayacına dokunulmaz")
 
@@ -124,6 +124,18 @@ def main():
     bot.publish_carousel_post(URLS, cap())
     check(any(d.get("media_type") == "CAROUSEL" for d in sent), "akış açıkken carousel aynen kalır")
 
+    # Satır kutusu taşıyan liste kartı: animasyonlu, 2 sayfa tek videoda
+    import kart_anim
+    pages = []
+    for i in range(2):
+        with Image.open(CARDS[i]) as im:
+            im.save(TMP / f"liste{i}.jpg", quality=95, comment=kart_anim.comment([(100, 200, 981, 601)]))
+        pages.append(TMP / f"liste{i}.jpg")
+    check(kart_anim.boxes(pages[0]) == [(100, 200, 981, 601)] and not kart_anim.boxes(CARDS[0]), "satır kutuları karttan okunur")
+    post_reels.render(pages, TMP / "liste.mp4", profile="sport", synth_wav_fn=bot._video_synth_wav)
+    info = video_reels.probe_media(TMP / "liste.mp4")
+    want = kart_anim.plan([1, 1], post_reels.FADE_SEC)[2]
+    check(abs(info["duration"] - want) < 0.3 and want >= 7, "animasyonlu 2 sayfalık liste videosu")
     real = post_reels.render
     post_reels.render = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("ffmpeg yok"))
     reset()
