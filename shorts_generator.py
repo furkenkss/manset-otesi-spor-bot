@@ -1128,8 +1128,8 @@ CHAIN = {
     "derby": ("match", "comparison", "quiz"),
     "record": ("history", "comparison", "quiz"),
     "quiz": ("quiz", "comparison"),
-    # 17:37 turu: günün maçı > tarihte bugün > sıradaki oyun
-    "gunun_ozel": ("match", "history", "game", "comparison", "quiz"),
+    # 17:37 turu: yalnız büyük maç varsa maç günü, yoksa oyun > tarihte bugün > quiz
+    "gunun_ozel": ("match", "game", "history", "quiz"),
 }
 # Bu turlar kariyer futbolcularını harcamaz; futbolcu tekrar çıkmadığı için hepsi 19:23 turuna kalır
 NO_CAREER = ("donusum", "gunun_ozel")
