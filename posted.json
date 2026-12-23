@@ -339,7 +339,7 @@
     "2026-12-24": {
       "reels": 1,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -375,7 +375,8 @@
       "nba_results_morning",
       "daily_fixture_noon",
       "matchday",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
@@ -681,7 +682,7 @@
     "breaking-10": 1798021433.6363041,
     "1139": 1798025988.6207542,
     "breaking-12": 1798028631.9866784,
-    "1732": 1797960810.764601,
+    "1732": 1798063322.46233,
     "breaking-18": 1798050225.0558555,
     "1834": 1797964498.4311092,
     "2022": 1798057370.2203996,
@@ -972,6 +973,10 @@
       [
         1798062333.8,
         "feed"
+      ],
+      [
+        1798063490.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1446,8 +1451,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 8,
-      "other": 4
+      "publish": 12,
+      "other": 5
     }
   },
   "video_specials": {
@@ -1867,7 +1872,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 2,
+        "onay": 3,
         "engel": 1
       }
     }
