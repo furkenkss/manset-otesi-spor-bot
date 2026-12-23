@@ -1359,5 +1359,2477 @@
    "Türkiye"
   ],
   "source": "https://worldathletics.org/news/report/world-champs-london-2017-guliyev-carter"
+ },
+ {
+  "id": "gk-1963-oktay",
+  "question": "1962-63 sezonunda 38 golle gol kralı olan Galatasaraylı kimdi?",
+  "options": [
+   "Metin Oktay",
+   "Tanju Çolak",
+   "Hakan Şükür",
+   "Güven Önüt"
+  ],
+  "correct_index": 0,
+  "fact": "Metin Oktay 1962-63 sezonunu 38 golle gol kralı olarak tamamladı.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-1988-tanju",
+  "question": "1987-88 sezonunda 39 gol atarak gol kralı olan Galatasaraylı kimdi?",
+  "options": [
+   "Metin Oktay",
+   "Aykut Kocaman",
+   "Tanju Çolak",
+   "Feyyaz Uçar"
+  ],
+  "correct_index": 2,
+  "fact": "Tanju Çolak 1987-88 sezonunda Galatasaray formasıyla 39 gol attı.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-1997-sukur",
+  "question": "1996-97 sezonunda 38 golle gol kralı olan Galatasaraylı kimdi?",
+  "options": [
+   "Tanju Çolak",
+   "Hakan Şükür",
+   "Arif Erdem",
+   "Aykut Kocaman"
+  ],
+  "correct_index": 1,
+  "fact": "Hakan Şükür 1996-97 sezonunda Galatasaray formasıyla 38 gol attı.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2009-baros",
+  "question": "2008-09 sezonunda Süper Lig gol kralı olan Galatasaraylı forvet kimdi?",
+  "options": [
+   "Shabani Nonda",
+   "Harry Kewell",
+   "Ümit Karan",
+   "Milan Baroš"
+  ],
+  "correct_index": 3,
+  "fact": "Milan Baroš 2008-09 sezonunda 20 golle gol kralı oldu.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2018-gomis",
+  "question": "2017-18 sezonunda 29 golle gol kralı olan Galatasaraylı kimdi?",
+  "options": [
+   "Mbaye Diagne",
+   "Bafétimbi Gomis",
+   "Burak Yılmaz",
+   "Eren Derdiyok"
+  ],
+  "correct_index": 1,
+  "fact": "Bafétimbi Gomis 2017-18 sezonunda 29 golle gol kralı oldu.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gs-1989-ceyrek",
+  "question": "Galatasaray 1988-89 Şampiyon Kulüpler Kupası çeyrek finalinde kimi eledi?",
+  "options": [
+   "Porto",
+   "Werder Bremen",
+   "Benfica",
+   "Monaco"
+  ],
+  "correct_index": 3,
+  "fact": "Galatasaray, Monaco'yu toplamda 2-1 geçerek yarı finale çıktı.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Galatasaray_S.K._in_international_football"
+ },
+ {
+  "id": "gs-1992-werder",
+  "question": "1991-92 Kupa Galipleri Kupası çeyrek finalinde Galatasaray'ı kim eledi?",
+  "options": [
+   "Werder Bremen",
+   "Feyenoord",
+   "Monaco",
+   "Hamburg"
+  ],
+  "correct_index": 0,
+  "fact": "Werder Bremen, Galatasaray'ı toplamda 2-1 ile eledi.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Galatasaray_S.K._in_international_football"
+ },
+ {
+  "id": "gs-2009-hamburg",
+  "question": "2008-09 UEFA Kupası son 16 turunda Galatasaray'ı hangi takım eledi?",
+  "options": [
+   "Werder Bremen",
+   "Schalke 04",
+   "Hamburg",
+   "Stuttgart"
+  ],
+  "correct_index": 2,
+  "fact": "Hamburg, son 16 turunda Galatasaray'ı toplamda 4-3 ile eledi.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Galatasaray_S.K._in_international_football"
+ },
+ {
+  "id": "gs-2001-ceyrek",
+  "question": "2000-01 Şampiyonlar Ligi çeyrek final ilk maçında Galatasaray kimi 3-2 yendi?",
+  "options": [
+   "Real Madrid",
+   "Barcelona",
+   "Milan",
+   "Bayern Münih"
+  ],
+  "correct_index": 0,
+  "fact": "Galatasaray ilk maçı 3-2 kazandı, rövanşı 3-0 kaybedip elendi.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Galatasaray_S.K._in_international_football"
+ },
+ {
+  "id": "gs-2005-kupa",
+  "question": "2005 Türkiye Kupası finalinde Galatasaray, Fenerbahçe'yi kaç kaç yendi?",
+  "options": [
+   "4-0",
+   "3-2",
+   "5-1",
+   "2-1"
+  ],
+  "correct_index": 2,
+  "fact": "Galatasaray 2004-05 kupa finalinde Fenerbahçe'yi 5-1 yendi.",
+  "clubs": [
+   "Galatasaray",
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "gs-2000-kupa",
+  "question": "1999-2000 Türkiye Kupası finalinde Galatasaray hangi takımı 5-3 yendi?",
+  "options": [
+   "Gaziantepspor",
+   "Antalyaspor",
+   "Konyaspor",
+   "Samsunspor"
+  ],
+  "correct_index": 1,
+  "fact": "Galatasaray uzatmaya giden finalde Antalyaspor'u 5-3 yendi.",
+  "clubs": [
+   "Galatasaray"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "gk-1989-kocaman",
+  "question": "1988-89 sezonunda 29 golle gol kralı olan Fenerbahçeli kimdi?",
+  "options": [
+   "Rıdvan Dilmen",
+   "Tanju Çolak",
+   "Oğuz Çetin",
+   "Aykut Kocaman"
+  ],
+  "correct_index": 3,
+  "fact": "Aykut Kocaman 1988-89 sezonunu 29 golle gol kralı tamamladı.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-1983-yula",
+  "question": "1981-82 ve 1982-83'te üst üste gol kralı olan Fenerbahçeli kimdi?",
+  "options": [
+   "Cemil Turan",
+   "Selçuk Yula",
+   "Osman Arpacıoğlu",
+   "Aykut Kocaman"
+  ],
+  "correct_index": 1,
+  "fact": "Selçuk Yula iki sezonda sırasıyla 16 ve 19 gol atarak kral oldu.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2008-semih",
+  "question": "2007-08 sezonunda 17 golle gol kralı olan Fenerbahçeli kimdi?",
+  "options": [
+   "Alex de Souza",
+   "Mateja Kežman",
+   "Deivid",
+   "Semih Şentürk"
+  ],
+  "correct_index": 3,
+  "fact": "Semih Şentürk 2007-08 sezonunda 17 golle gol kralı oldu.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2011-alex",
+  "question": "2010-11 sezonunda 28 golle gol kralı olan Fenerbahçeli yıldız kimdi?",
+  "options": [
+   "Alex de Souza",
+   "Mamadou Niang",
+   "Semih Şentürk",
+   "Miroslav Stoch"
+  ],
+  "correct_index": 0,
+  "fact": "Brezilyalı Alex 2010-11 sezonunda 28 golle gol kralı oldu.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2023-valencia",
+  "question": "2022-23 sezonunda 29 golle gol kralı olan Fenerbahçeli kimdi?",
+  "options": [
+   "Michy Batshuayi",
+   "Joshua King",
+   "Enner Valencia",
+   "Edin Džeko"
+  ],
+  "correct_index": 2,
+  "fact": "Enner Valencia 2022-23 sezonunu 29 golle gol kralı tamamladı.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "fb-2013-lazio",
+  "question": "2012-13 Avrupa Ligi çeyrek finalinde Fenerbahçe hangi takımı eledi?",
+  "options": [
+   "Lazio",
+   "Napoli",
+   "Basel",
+   "Newcastle"
+  ],
+  "correct_index": 0,
+  "fact": "Fenerbahçe, Lazio'yu toplamda 3-1 geçerek yarı finale çıktı.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._in_European_football"
+ },
+ {
+  "id": "fb-2024-olympiacos",
+  "question": "2023-24 Konferans Ligi çeyrek finalinde Fenerbahçe penaltılarda kime elendi?",
+  "options": [
+   "Aston Villa",
+   "Fiorentina",
+   "Olympiacos",
+   "Club Brugge"
+  ],
+  "correct_index": 2,
+  "fact": "Toplam skor 3-3 oldu, penaltıları Olympiacos 3-2 kazandı.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._in_European_football"
+ },
+ {
+  "id": "fb-2025-rangers",
+  "question": "2024-25 Avrupa Ligi son 16 turunda Fenerbahçe'yi penaltılarla kim eledi?",
+  "options": [
+   "Ajax",
+   "Rangers",
+   "Lyon",
+   "Anderlecht"
+  ],
+  "correct_index": 1,
+  "fact": "Toplam skor 3-3 oldu, Rangers penaltıları 3-2 kazandı.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._in_European_football"
+ },
+ {
+  "id": "fb-1960-nice",
+  "question": "1959-60 Şampiyon Kulüpler Kupası'nda Fenerbahçe'yi hangi Fransız takımı eledi?",
+  "options": [
+   "Marsilya",
+   "Lyon",
+   "Bordeaux",
+   "Nice"
+  ],
+  "correct_index": 3,
+  "fact": "Eşitlik sonrası oynanan üçüncü maçı Nice 5-1 kazandı.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._in_European_football"
+ },
+ {
+  "id": "fb-2012-kupa",
+  "question": "2012 Türkiye Kupası finalinde Fenerbahçe hangi takımı 4-0 yendi?",
+  "options": [
+   "Konyaspor",
+   "Bursaspor",
+   "Sivasspor",
+   "Antalyaspor"
+  ],
+  "correct_index": 1,
+  "fact": "Fenerbahçe 2011-12 kupa finalinde Bursaspor'u 4-0 yendi.",
+  "clubs": [
+   "Fenerbahçe"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "gk-1990-feyyaz",
+  "question": "1989-90 sezonunda 28 golle gol kralı olan Beşiktaşlı kimdi?",
+  "options": [
+   "Metin Tekin",
+   "Ali Gültiken",
+   "Rıza Çalımbay",
+   "Feyyaz Uçar"
+  ],
+  "correct_index": 3,
+  "fact": "Feyyaz Uçar 1989-90 sezonunda 28 golle gol kralı oldu.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2002-mansiz",
+  "question": "2001-02'de gol krallığını Arif Erdem'le paylaşan Beşiktaşlı kimdi?",
+  "options": [
+   "İlhan Mansız",
+   "Pascal Nouma",
+   "Ahmet Dursun",
+   "Sergen Yalçın"
+  ],
+  "correct_index": 0,
+  "fact": "İlhan Mansız ve Arif Erdem 21'er golle krallığı paylaştı.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2016-gomez",
+  "question": "2015-16 sezonunda 26 golle gol kralı olan Beşiktaşlı kimdi?",
+  "options": [
+   "Cenk Tosun",
+   "Demba Ba",
+   "Mario Gómez",
+   "Vincent Aboubakar"
+  ],
+  "correct_index": 2,
+  "fact": "Mario Gómez 2015-16 sezonunda 26 golle gol kralı oldu.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "bjk-2015-liverpool",
+  "question": "2014-15 Avrupa Ligi'nde Beşiktaş penaltılarda hangi İngiliz devini eledi?",
+  "options": [
+   "Liverpool",
+   "Arsenal",
+   "Tottenham",
+   "Chelsea"
+  ],
+  "correct_index": 0,
+  "fact": "Toplamda 1-1 biten eşleşmede Beşiktaş penaltıları 5-4 kazandı.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_J.K._in_European_football"
+ },
+ {
+  "id": "bjk-2017-lyon",
+  "question": "2016-17 Avrupa Ligi çeyrek finalinde Beşiktaş'ı penaltılarla kim eledi?",
+  "options": [
+   "Ajax",
+   "Celta Vigo",
+   "Lyon",
+   "Anderlecht"
+  ],
+  "correct_index": 2,
+  "fact": "Toplam skor 3-3 oldu, Lyon penaltılarda 7-6 üstün geldi.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_J.K._in_European_football"
+ },
+ {
+  "id": "bjk-1958-rakip",
+  "question": "Beşiktaş 1958-59 Şampiyon Kulüpler Kupası'nda hangi İspanyol deviyle eşleşti?",
+  "options": [
+   "Barcelona",
+   "Real Madrid",
+   "Atlético Madrid",
+   "Valencia"
+  ],
+  "correct_index": 1,
+  "fact": "Beşiktaş, Real Madrid'e deplasmanda 2-0 yenildi, evinde 1-1 yaptı.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_J.K._in_European_football"
+ },
+ {
+  "id": "bjk-2009-kupa",
+  "question": "2009 Türkiye Kupası finalinde Beşiktaş hangi takımı 4-2 yendi?",
+  "options": [
+   "Galatasaray",
+   "Trabzonspor",
+   "Bursaspor",
+   "Fenerbahçe"
+  ],
+  "correct_index": 3,
+  "fact": "Beşiktaş 2008-09 kupa finalinde Fenerbahçe'yi 4-2 yendi.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "gk-1964-onut",
+  "question": "1963-64 sezonunda 19 golle gol kralı olan Beşiktaşlı kimdi?",
+  "options": [
+   "Sanlı Sarıalioğlu",
+   "Güven Önüt",
+   "Yusuf Tunaoğlu",
+   "Ahmet Özacar"
+  ],
+  "correct_index": 1,
+  "fact": "Güven Önüt 1963-64 sezonunda Beşiktaş formasıyla 19 gol attı.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "bjk-2011-kupa",
+  "question": "2011 Türkiye Kupası finalinde Beşiktaş penaltılarla kimi yendi?",
+  "options": [
+   "Gaziantepspor",
+   "Bursaspor",
+   "Kayserispor",
+   "Başakşehir"
+  ],
+  "correct_index": 3,
+  "fact": "Beşiktaş, o dönemki adıyla İstanbul BB'yi 2-2'nin ardından penaltılarda 4-3 geçti.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "bjk-2021-kupa",
+  "question": "2021 Ziraat Türkiye Kupası finalinde Beşiktaş kimi 2-0 yendi?",
+  "options": [
+   "Antalyaspor",
+   "Alanyaspor",
+   "Konyaspor",
+   "Başakşehir"
+  ],
+  "correct_index": 0,
+  "fact": "Beşiktaş 2020-21 kupa finalinde Antalyaspor'u 2-0 yendi.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "bjk-2024-kupa",
+  "question": "2024 Ziraat Türkiye Kupası finalinde Beşiktaş hangi takımı 3-2 yendi?",
+  "options": [
+   "Galatasaray",
+   "Fenerbahçe",
+   "Trabzonspor",
+   "Başakşehir"
+  ],
+  "correct_index": 2,
+  "fact": "Beşiktaş 2023-24 kupa finalinde Trabzonspor'u 3-2 yendi.",
+  "clubs": [
+   "Beşiktaş"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "gk-1977-perekli",
+  "question": "1976-77 sezonunda 18 golle gol kralı olan Trabzonsporlu kimdi?",
+  "options": [
+   "Necmi Perekli",
+   "Ali Kemal Denizci",
+   "Hami Mandıralı",
+   "Şenol Güneş"
+  ],
+  "correct_index": 0,
+  "fact": "Necmi Perekli 1976-77 sezonunda 18 golle gol kralı oldu.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-1996-arveladze",
+  "question": "1995-96 sezonunda 25 golle gol kralı olan Trabzonsporlu kimdi?",
+  "options": [
+   "Hami Mandıralı",
+   "Archil Arveladze",
+   "Shota Arveladze",
+   "Orhan Çıkırıkçı"
+  ],
+  "correct_index": 2,
+  "fact": "Shota Arveladze 1995-96 sezonunda 25 golle gol kralı oldu.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2005-tekke",
+  "question": "2004-05 sezonunda 31 golle gol kralı olan Trabzonsporlu kimdi?",
+  "options": [
+   "Gökdeniz Karadeniz",
+   "Fatih Tekke",
+   "Hami Mandıralı",
+   "Mehmet Yılmaz"
+  ],
+  "correct_index": 1,
+  "fact": "Fatih Tekke 2004-05 sezonunu 31 golle gol kralı tamamladı.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2012-burak",
+  "question": "2011-12 sezonunda 33 golle gol kralı olan Trabzonsporlu kimdi?",
+  "options": [
+   "Umut Bulut",
+   "Paulo Henrique",
+   "Halil Altıntop",
+   "Burak Yılmaz"
+  ],
+  "correct_index": 3,
+  "fact": "Burak Yılmaz 2011-12 sezonunda 33 golle gol kralı oldu.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "gk-2020-sorloth",
+  "question": "2019-20 sezonunda 24 golle gol kralı olan Trabzonsporlu kimdi?",
+  "options": [
+   "Hugo Rodallega",
+   "Alexander Sørloth",
+   "Anthony Nwakaeme",
+   "Caleb Ekuban"
+  ],
+  "correct_index": 1,
+  "fact": "Norveçli Alexander Sørloth 2019-20'de 24 golle gol kralı oldu.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_S%C3%BCper_Lig_top_scorers"
+ },
+ {
+  "id": "ts-1976-liverpool",
+  "question": "Trabzonspor 1976'da sahasında hangi İngiliz devini 1-0 yendi?",
+  "options": [
+   "Arsenal",
+   "Manchester United",
+   "Leeds United",
+   "Liverpool"
+  ],
+  "correct_index": 3,
+  "fact": "Trabzonspor ilk maçı 1-0 kazandı ama turu Liverpool geçti.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Trabzonspor_in_European_football"
+ },
+ {
+  "id": "ts-1990-barcelona",
+  "question": "1990-91 Kupa Galipleri Kupası'nda Trabzonspor evinde hangi devi 1-0 yendi?",
+  "options": [
+   "Barcelona",
+   "Juventus",
+   "Manchester United",
+   "Sampdoria"
+  ],
+  "correct_index": 0,
+  "fact": "Trabzonspor ilk maçı 1-0 kazandı, rövanşta 7-2 yenildi.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Trabzonspor_in_European_football"
+ },
+ {
+  "id": "ts-1991-lyon",
+  "question": "1991-92 UEFA Kupası'nda Trabzonspor iki maçı da kazanarak kimi eledi?",
+  "options": [
+   "Bordeaux",
+   "Marsilya",
+   "Lyon",
+   "Monaco"
+  ],
+  "correct_index": 2,
+  "fact": "Trabzonspor, Lyon'u 4-1 ve 4-3 yenip toplamda 8-4 ile geçti.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Trabzonspor_in_European_football"
+ },
+ {
+  "id": "ts-1994-aston-villa",
+  "question": "1994-95 UEFA Kupası'nda Trabzonspor deplasman golüyle kimi eledi?",
+  "options": [
+   "Aston Villa",
+   "Everton",
+   "Newcastle",
+   "Leeds United"
+  ],
+  "correct_index": 0,
+  "fact": "Toplam skor 2-2 oldu, Trabzonspor deplasman golüyle turladı.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Trabzonspor_in_European_football"
+ },
+ {
+  "id": "ts-2022-monaco",
+  "question": "2022-23 Avrupa Ligi grubunda Trabzonspor evinde kimi 4-0 yendi?",
+  "options": [
+   "Ferencváros",
+   "Lazio",
+   "Monaco",
+   "Roma"
+  ],
+  "correct_index": 2,
+  "fact": "Trabzonspor, grup maçında sahasında Monaco'yu 4-0 yendi.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Trabzonspor_in_European_football"
+ },
+ {
+  "id": "ts-2020-kupa",
+  "question": "2020 Ziraat Türkiye Kupası finalinde Trabzonspor kimi 2-0 yendi?",
+  "options": [
+   "Antalyaspor",
+   "Sivasspor",
+   "Konyaspor",
+   "Alanyaspor"
+  ],
+  "correct_index": 3,
+  "fact": "Trabzonspor 2019-20 kupa finalinde Alanyaspor'u 2-0 yendi.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "ts-2003-kupa",
+  "question": "2003 Türkiye Kupası finalinde Trabzonspor hangi takımı 3-1 yendi?",
+  "options": [
+   "Kocaelispor",
+   "Gençlerbirliği",
+   "Gaziantepspor",
+   "Malatyaspor"
+  ],
+  "correct_index": 1,
+  "fact": "Trabzonspor 2002-03 kupa finalinde Gençlerbirliği'ni 3-1 yendi.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "ts-2026-kupa",
+  "question": "2026 Ziraat Türkiye Kupası finalinde Trabzonspor hangi takımı 2-1 yendi?",
+  "options": [
+   "Alanyaspor",
+   "Konyaspor",
+   "Antalyaspor",
+   "Başakşehir"
+  ],
+  "correct_index": 1,
+  "fact": "Trabzonspor 2025-26 kupa finalinde Konyaspor'u 2-1 yendi.",
+  "clubs": [
+   "Trabzonspor"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkish_Cup"
+ },
+ {
+  "id": "cl1993-marsilya",
+  "question": "1993'te Münih'teki finalde Milan'ı yenip Avrupa'nın zirvesine çıkan takım hangisiydi?",
+  "options": [
+   "PSG",
+   "Marsilya",
+   "Ajax",
+   "Porto"
+  ],
+  "correct_index": 1,
+  "fact": "Marsilya, 1993 finalinde Milan'ı 1-0 yenerek kupayı kazandı.",
+  "clubs": [
+   "Milan"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl1994-milan",
+  "question": "1994 Şampiyonlar Ligi finalinde Barcelona'yı 4-0 yenen takım hangisiydi?",
+  "options": [
+   "Milan",
+   "Juventus",
+   "Ajax",
+   "Marsilya"
+  ],
+  "correct_index": 0,
+  "fact": "Milan, Atina'daki 1994 finalinde Barcelona'yı 4-0 yendi.",
+  "clubs": [
+   "Barcelona"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl1995-ajax",
+  "question": "1995'te Viyana'daki finalde Milan'ı 1-0 yenen takım hangisiydi?",
+  "options": [
+   "Porto",
+   "Juventus",
+   "Dortmund",
+   "Ajax"
+  ],
+  "correct_index": 3,
+  "fact": "Ajax, 1995 Şampiyonlar Ligi finalinde Milan'ı 1-0 yendi.",
+  "clubs": [
+   "Milan"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl1996-juventus-rakip",
+  "question": "1996 finalinde Juventus, Roma'da penaltılarla hangi takımı yendi?",
+  "options": [
+   "Milan",
+   "Porto",
+   "Ajax",
+   "Dortmund"
+  ],
+  "correct_index": 2,
+  "fact": "Juventus, 1-1 biten 1996 finalinde Ajax'ı penaltılarla geçti.",
+  "clubs": [
+   "Juventus"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl1997-dortmund",
+  "question": "1997'de Münih'teki finalde Juventus'u 3-1 yenen takım hangisiydi?",
+  "options": [
+   "Ajax",
+   "Dortmund",
+   "Leverkusen",
+   "Real Madrid"
+  ],
+  "correct_index": 1,
+  "fact": "Dortmund, 1997 Şampiyonlar Ligi finalinde Juventus'u 3-1 yendi.",
+  "clubs": [
+   "Juventus"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2000-valencia",
+  "question": "2000 finalinde Real Madrid'in 3-0 yendiği İspanyol takımı hangisiydi?",
+  "options": [
+   "Valencia",
+   "Barcelona",
+   "Atlético Madrid",
+   "Málaga"
+  ],
+  "correct_index": 0,
+  "fact": "Real Madrid, 2000 finalinde Valencia'yı 3-0 yenerek kupayı aldı.",
+  "clubs": [
+   "Real Madrid"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2003-milan",
+  "question": "2003'te Old Trafford'da Juventus'u penaltılarla yenen takım hangisiydi?",
+  "options": [
+   "Real Madrid",
+   "Inter",
+   "Bayern Münih",
+   "Milan"
+  ],
+  "correct_index": 3,
+  "fact": "Milan, golsüz biten 2003 finalinde Juventus'u penaltılarla yendi.",
+  "clubs": [
+   "Juventus"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2006-barcelona",
+  "question": "2006'da Paris'teki finalde Arsenal'i 2-1 yenen takım hangisiydi?",
+  "options": [
+   "Milan",
+   "Chelsea",
+   "Barcelona",
+   "Porto"
+  ],
+  "correct_index": 2,
+  "fact": "Barcelona, 2006 Şampiyonlar Ligi finalinde Arsenal'i 2-1 yendi.",
+  "clubs": [
+   "Arsenal"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2008-moskova",
+  "question": "2008'de Moskova'daki finalde Chelsea'yi penaltılarla yenen takım hangisiydi?",
+  "options": [
+   "Liverpool",
+   "Manchester United",
+   "Barcelona",
+   "Milan"
+  ],
+  "correct_index": 1,
+  "fact": "Manchester United, 2008 finalinde Chelsea'yi penaltılarla geçti.",
+  "clubs": [
+   "Chelsea"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2010-inter",
+  "question": "2010'da Madrid'deki finalde Bayern Münih'i 2-0 yenen takım hangisiydi?",
+  "options": [
+   "Inter",
+   "Barcelona",
+   "Manchester United",
+   "Chelsea"
+  ],
+  "correct_index": 0,
+  "fact": "Inter, 2010 finalinde Bayern Münih'i 2-0 yenerek kupayı aldı.",
+  "clubs": [
+   "Bayern Münih"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2019-tottenham",
+  "question": "2019'da Madrid'deki finalde Liverpool'un 2-0 yendiği takım hangisiydi?",
+  "options": [
+   "Manchester City",
+   "Arsenal",
+   "Ajax",
+   "Tottenham"
+  ],
+  "correct_index": 3,
+  "fact": "Liverpool, 2019 finalinde Tottenham'ı 2-0 yenerek şampiyon oldu.",
+  "clubs": [
+   "Liverpool"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2021-chelsea",
+  "question": "2021'de Porto'daki finalde Manchester City'yi 1-0 yenen takım hangisiydi?",
+  "options": [
+   "Liverpool",
+   "PSG",
+   "Chelsea",
+   "Real Madrid"
+  ],
+  "correct_index": 2,
+  "fact": "Chelsea, 2021 finalinde Manchester City'yi 1-0 yendi.",
+  "clubs": [
+   "Manchester City"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2025-psg",
+  "question": "2025 Şampiyonlar Ligi finalinde Inter'i 5-0 yenen takım hangisiydi?",
+  "options": [
+   "Barcelona",
+   "PSG",
+   "Bayern Münih",
+   "Arsenal"
+  ],
+  "correct_index": 1,
+  "fact": "PSG, Münih'teki 2025 finalinde Inter'i 5-0 yendi.",
+  "clubs": [
+   "Inter"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "cl2026-arsenal",
+  "question": "2026'da Budapeşte'deki finalde PSG, penaltılarla hangi takımı yendi?",
+  "options": [
+   "Arsenal",
+   "Liverpool",
+   "Inter",
+   "Bayern Münih"
+  ],
+  "correct_index": 0,
+  "fact": "PSG, 1-1 biten 2026 finalinde Arsenal'i penaltılarla yendi.",
+  "clubs": [
+   "PSG"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+ },
+ {
+  "id": "wc1938-macaristan",
+  "question": "1938 Dünya Kupası finalinde İtalya'nın 4-2 yendiği ülke hangisiydi?",
+  "options": [
+   "Brezilya",
+   "Fransa",
+   "İsveç",
+   "Macaristan"
+  ],
+  "correct_index": 3,
+  "fact": "İtalya, 1938 finalinde Macaristan'ı 4-2 yenerek kupayı kazandı.",
+  "clubs": [
+   "İtalya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1954-bern",
+  "question": "1954 Dünya Kupası finali hangi ülkede oynandı?",
+  "options": [
+   "İsveç",
+   "Fransa",
+   "İsviçre",
+   "İtalya"
+  ],
+  "correct_index": 2,
+  "fact": "1954 finali İsviçre'nin Bern kentinde oynandı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1958-brezilya",
+  "question": "1958 finalinde ev sahibi İsveç'i 5-2 yenen ülke hangisiydi?",
+  "options": [
+   "Uruguay",
+   "Brezilya",
+   "Fransa",
+   "Arjantin"
+  ],
+  "correct_index": 1,
+  "fact": "Brezilya, 1958 Dünya Kupası finalinde İsveç'i 5-2 yendi.",
+  "clubs": [
+   "İsveç"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1962-sili",
+  "question": "Brezilya, 1962 Dünya Kupası'nı hangi ülkede kazandı?",
+  "options": [
+   "Şili",
+   "Meksika",
+   "Peru",
+   "Uruguay"
+  ],
+  "correct_index": 0,
+  "fact": "1962 finali Şili'nin başkenti Santiago'da oynandı.",
+  "clubs": [
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1974-hollanda",
+  "question": "1974 Dünya Kupası finalinde Batı Almanya'ya 2-1 kaybeden ülke hangisiydi?",
+  "options": [
+   "İtalya",
+   "Polonya",
+   "Brezilya",
+   "Hollanda"
+  ],
+  "correct_index": 3,
+  "fact": "Batı Almanya, 1974 finalinde Hollanda'yı 2-1 yendi.",
+  "clubs": [
+   "Batı Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1982-italya",
+  "question": "1982'de Madrid'deki finalde Batı Almanya'yı 3-1 yenen ülke hangisiydi?",
+  "options": [
+   "Brezilya",
+   "Fransa",
+   "İtalya",
+   "Arjantin"
+  ],
+  "correct_index": 2,
+  "fact": "İtalya, 1982 Dünya Kupası finalinde Batı Almanya'yı 3-1 yendi.",
+  "clubs": [
+   "Batı Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1986-azteca",
+  "question": "Arjantin'in kupayı aldığı 1986 Dünya Kupası finali hangi statta oynandı?",
+  "options": [
+   "Maracana",
+   "Azteca",
+   "Wembley",
+   "Bernabéu"
+  ],
+  "correct_index": 1,
+  "fact": "Arjantin, Azteca'daki 1986 finalinde Batı Almanya'yı 3-2 yendi.",
+  "clubs": [
+   "Arjantin"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc1990-italya",
+  "question": "1990 finalinde Batı Almanya, Arjantin'i 1-0 yendi; turnuva hangi ülkedeydi?",
+  "options": [
+   "İtalya",
+   "İspanya",
+   "Meksika",
+   "Fransa"
+  ],
+  "correct_index": 0,
+  "fact": "1990 Dünya Kupası finali İtalya'nın başkenti Roma'da oynandı.",
+  "clubs": [
+   "Batı Almanya",
+   "Arjantin"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc2006-italya",
+  "question": "2006 Dünya Kupası finalinde Fransa'yı penaltılarla yenen ülke hangisiydi?",
+  "options": [
+   "Almanya",
+   "Brezilya",
+   "Portekiz",
+   "İtalya"
+  ],
+  "correct_index": 3,
+  "fact": "İtalya, Berlin'deki 2006 finalinde Fransa'yı penaltılarla yendi.",
+  "clubs": [
+   "Fransa"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc2018-hirvatistan",
+  "question": "2018 Dünya Kupası finalinde Fransa'nın 4-2 yendiği ülke hangisiydi?",
+  "options": [
+   "Belçika",
+   "İngiltere",
+   "Hırvatistan",
+   "Arjantin"
+  ],
+  "correct_index": 2,
+  "fact": "Fransa, 2018 finalinde Hırvatistan'ı 4-2 yenerek şampiyon oldu.",
+  "clubs": [
+   "Fransa"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc2026-sampiyon",
+  "question": "2026 Dünya Kupası finalinde Arjantin'i uzatmada yenip kupayı kim aldı?",
+  "options": [
+   "Fransa",
+   "İspanya",
+   "İngiltere",
+   "Portekiz"
+  ],
+  "correct_index": 1,
+  "fact": "İspanya, 2026 finalinde Arjantin'i uzatmada 1-0 yendi.",
+  "clubs": [
+   "Arjantin"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals"
+ },
+ {
+  "id": "wc2026-ferran",
+  "question": "2026 Dünya Kupası finalinde İspanya'ya kupayı getiren golü kim attı?",
+  "options": [
+   "Ferran Torres",
+   "Lamine Yamal",
+   "Pedri",
+   "Mikel Oyarzabal"
+  ],
+  "correct_index": 0,
+  "fact": "Ferran Torres, finalin 106. dakikasında Arjantin'e golü attı.",
+  "clubs": [
+   "İspanya"
+  ],
+  "source": "https://www.aljazeera.com/sports/2026/7/19/spain-battle-past-10-man-argentina-1-0-in-extra-time-to-win-2026-world-cup"
+ },
+ {
+  "id": "wc2026-ucuncu",
+  "question": "2026 Dünya Kupası'nı üçüncü sırada bitiren ülke hangisiydi?",
+  "options": [
+   "Fransa",
+   "Portekiz",
+   "Brezilya",
+   "İngiltere"
+  ],
+  "correct_index": 3,
+  "fact": "İngiltere, 2026 Dünya Kupası'nı üçüncü, Fransa dördüncü bitirdi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+ },
+ {
+  "id": "wc2026-altin-top",
+  "question": "2026 Dünya Kupası'nda Altın Top'u kazanan İspanyol kimdi?",
+  "options": [
+   "Pedri",
+   "Lamine Yamal",
+   "Rodri",
+   "Dani Olmo"
+  ],
+  "correct_index": 2,
+  "fact": "Rodri, 2026 Dünya Kupası'nın Altın Top ödülünü kazandı.",
+  "clubs": [
+   "İspanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+ },
+ {
+  "id": "wc2026-gol-krali",
+  "question": "Mbappé, 2026 Dünya Kupası'nda kaç golle Altın Ayakkabı'yı kazandı?",
+  "options": [
+   "7",
+   "10",
+   "8",
+   "9"
+  ],
+  "correct_index": 1,
+  "fact": "Mbappé, 2026 Dünya Kupası'nda 10 golle gol kralı oldu.",
+  "clubs": [
+   "Fransa"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+ },
+ {
+  "id": "euro1988-hollanda",
+  "question": "EURO 88'de Münih'teki finali 2-0 kazanıp kupayı alan ülke hangisiydi?",
+  "options": [
+   "Hollanda",
+   "Almanya",
+   "İtalya",
+   "İspanya"
+  ],
+  "correct_index": 0,
+  "fact": "Hollanda, 1988 finalinde Sovyetler Birliği'ni 2-0 yendi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+ },
+ {
+  "id": "euro1996-cekya",
+  "question": "EURO 96 finalinde Almanya'ya altın golle kaybeden ülke hangisiydi?",
+  "options": [
+   "İngiltere",
+   "Fransa",
+   "Portekiz",
+   "Çekya"
+  ],
+  "correct_index": 3,
+  "fact": "Almanya, Wembley'deki 1996 finalinde Çekya'yı altın golle yendi.",
+  "clubs": [
+   "Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+ },
+ {
+  "id": "euro2000-fransa",
+  "question": "EURO 2000 finalinde İtalya'yı altın golle yenen ülke hangisiydi?",
+  "options": [
+   "Portekiz",
+   "Hollanda",
+   "Fransa",
+   "İspanya"
+  ],
+  "correct_index": 2,
+  "fact": "Fransa, Rotterdam'daki 2000 finalinde İtalya'yı 2-1 yendi.",
+  "clubs": [
+   "İtalya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+ },
+ {
+  "id": "euro2012-skor",
+  "question": "EURO 2012 finalinde İspanya, İtalya'yı hangi skorla yendi?",
+  "options": [
+   "2-0",
+   "4-0",
+   "3-1",
+   "1-0"
+  ],
+  "correct_index": 1,
+  "fact": "İspanya, Kiev'deki 2012 finalinde İtalya'yı 4-0 yendi.",
+  "clubs": [
+   "İspanya",
+   "İtalya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+ },
+ {
+  "id": "euro1980-belcika",
+  "question": "1980 Avrupa Şampiyonası finalinde Batı Almanya'ya yenilen ülke hangisiydi?",
+  "options": [
+   "Belçika",
+   "İtalya",
+   "Hollanda",
+   "İspanya"
+  ],
+  "correct_index": 0,
+  "fact": "Batı Almanya, 1980 finalinde Belçika'yı 2-1 yendi.",
+  "clubs": [
+   "Batı Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals"
+ },
+ {
+  "id": "copa2001-kolombiya",
+  "question": "2001 Copa América finalinde Meksika'yı 1-0 yenen ev sahibi hangi ülkeydi?",
+  "options": [
+   "Uruguay",
+   "Peru",
+   "Paraguay",
+   "Kolombiya"
+  ],
+  "correct_index": 3,
+  "fact": "Kolombiya, Bogota'daki 2001 finalinde Meksika'yı 1-0 yendi.",
+  "clubs": [
+   "Meksika"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+ },
+ {
+  "id": "copa2015-sili",
+  "question": "2015 Copa América finalinde Arjantin'i penaltılarla yenen ülke hangisiydi?",
+  "options": [
+   "Uruguay",
+   "Brezilya",
+   "Şili",
+   "Kolombiya"
+  ],
+  "correct_index": 2,
+  "fact": "Şili, Santiago'daki 2015 finalinde Arjantin'i penaltılarla yendi.",
+  "clubs": [
+   "Arjantin"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+ },
+ {
+  "id": "copa2019-peru",
+  "question": "2019 Copa América finalinde Brezilya'nın 3-1 yendiği ülke hangisiydi?",
+  "options": [
+   "Arjantin",
+   "Peru",
+   "Şili",
+   "Paraguay"
+  ],
+  "correct_index": 1,
+  "fact": "Brezilya, Maracana'daki 2019 finalinde Peru'yu 3-1 yendi.",
+  "clubs": [
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+ },
+ {
+  "id": "copa2021-arjantin",
+  "question": "Arjantin, 2021 Copa América finalinde Maracana'da hangi takımı yendi?",
+  "options": [
+   "Brezilya",
+   "Uruguay",
+   "Kolombiya",
+   "Peru"
+  ],
+  "correct_index": 0,
+  "fact": "Arjantin, 2021 finalinde Brezilya'yı 1-0 yenerek kupayı aldı.",
+  "clubs": [
+   "Arjantin"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Copa_Am%C3%A9rica_finals"
+ },
+ {
+  "id": "afcon2004-tunus",
+  "question": "2004 Afrika Kupası finalinde Fas'ı 2-1 yenen ev sahibi hangi ülkeydi?",
+  "options": [
+   "Mısır",
+   "Cezayir",
+   "Senegal",
+   "Tunus"
+  ],
+  "correct_index": 3,
+  "fact": "Tunus, 2004 Afrika Kupası finalinde Fas'ı 2-1 yendi.",
+  "clubs": [
+   "Fas"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+ },
+ {
+  "id": "afcon2010-misir",
+  "question": "2010 Afrika Kupası finalinde Gana'yı 1-0 yenen ülke hangisiydi?",
+  "options": [
+   "Nijerya",
+   "Kamerun",
+   "Mısır",
+   "Cezayir"
+  ],
+  "correct_index": 2,
+  "fact": "Mısır, Angola'daki 2010 finalinde Gana'yı 1-0 yendi.",
+  "clubs": [
+   "Gana"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+ },
+ {
+  "id": "afcon2017-kamerun",
+  "question": "2017 Afrika Kupası finalinde Mısır'ı 2-1 yenen ülke hangisiydi?",
+  "options": [
+   "Senegal",
+   "Kamerun",
+   "Gana",
+   "Cezayir"
+  ],
+  "correct_index": 1,
+  "fact": "Kamerun, Gabon'daki 2017 finalinde Mısır'ı 2-1 yendi.",
+  "clubs": [
+   "Mısır"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+ },
+ {
+  "id": "afcon2019-cezayir",
+  "question": "2019 Afrika Kupası finalinde Senegal'i 1-0 yenen ülke hangisiydi?",
+  "options": [
+   "Cezayir",
+   "Tunus",
+   "Nijerya",
+   "Fas"
+  ],
+  "correct_index": 0,
+  "fact": "Cezayir, Kahire'deki 2019 finalinde Senegal'i 1-0 yendi.",
+  "clubs": [
+   "Senegal"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+ },
+ {
+  "id": "afcon2023-fildisi",
+  "question": "2023 Afrika Kupası finalinde Nijerya'yı 2-1 yenen ev sahibi hangi ülkeydi?",
+  "options": [
+   "Senegal",
+   "Kamerun",
+   "Gana",
+   "Fildişi Sahili"
+  ],
+  "correct_index": 3,
+  "fact": "Fildişi Sahili, Abidjan'daki finalde Nijerya'yı 2-1 yendi.",
+  "clubs": [
+   "Nijerya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Africa_Cup_of_Nations_finals"
+ },
+ {
+  "id": "ballon1995-weah",
+  "question": "1995'te Milan forması giyerken Ballon d'Or kazanan futbolcu kimdi?",
+  "options": [
+   "Roberto Baggio",
+   "Marco van Basten",
+   "George Weah",
+   "Paolo Maldini"
+  ],
+  "correct_index": 2,
+  "fact": "George Weah, 1995 Ballon d'Or ödülünü Milan'dayken kazandı.",
+  "clubs": [
+   "Milan"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "ballon2001-owen",
+  "question": "2001 Ballon d'Or'u kazanan Liverpoollu futbolcu kimdi?",
+  "options": [
+   "Steven Gerrard",
+   "Michael Owen",
+   "Robbie Fowler",
+   "Emile Heskey"
+  ],
+  "correct_index": 1,
+  "fact": "Michael Owen, 2001 Ballon d'Or ödülünün sahibi oldu.",
+  "clubs": [
+   "Liverpool"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "ballon2003-nedved",
+  "question": "2003 Ballon d'Or'u kazanan Juventuslu futbolcu kimdi?",
+  "options": [
+   "Pavel Nedvěd",
+   "A. Del Piero",
+   "D. Trezeguet",
+   "G. Buffon"
+  ],
+  "correct_index": 0,
+  "fact": "Pavel Nedvěd, 2003 Ballon d'Or ödülünü Juventus'tayken aldı.",
+  "clubs": [
+   "Juventus"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "ballon2007-kaka",
+  "question": "2007 Ballon d'Or'u kazanan Milanlı yıldız kimdi?",
+  "options": [
+   "Andrea Pirlo",
+   "Clarence Seedorf",
+   "Filippo Inzaghi",
+   "Kaká"
+  ],
+  "correct_index": 3,
+  "fact": "Kaká, 2007 Ballon d'Or ödülünü Milan formasıyla kazandı.",
+  "clubs": [
+   "Milan"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "ballon2018-modric",
+  "question": "2018'de Ballon d'Or'u kazanan Real Madridli futbolcu kimdi?",
+  "options": [
+   "Sergio Ramos",
+   "Toni Kroos",
+   "Luka Modrić",
+   "Raphaël Varane"
+  ],
+  "correct_index": 2,
+  "fact": "Luka Modrić, 2018 Ballon d'Or ödülünün sahibi oldu.",
+  "clubs": [
+   "Real Madrid"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "ballon2025-dembele",
+  "question": "2025 Ballon d'Or'u kazanan PSG'li futbolcu kimdi?",
+  "options": [
+   "Achraf Hakimi",
+   "Ousmane Dembélé",
+   "Vitinha",
+   "Désiré Doué"
+  ],
+  "correct_index": 1,
+  "fact": "Ousmane Dembélé, 2025 Ballon d'Or ödülünü PSG'deyken aldı.",
+  "clubs": [
+   "PSG"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+ },
+ {
+  "id": "tr1996-ronaldo",
+  "question": "1996'da Ronaldo, PSV'den hangi takıma transfer oldu?",
+  "options": [
+   "Barcelona",
+   "Inter",
+   "Real Madrid",
+   "Milan"
+  ],
+  "correct_index": 0,
+  "fact": "Ronaldo, 1996'da PSV'den Barcelona'ya transfer oldu.",
+  "clubs": [
+   "PSV"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr1996-shearer",
+  "question": "1996'da rekor bedelle Newcastle'a geçen İngiliz golcü kimdi?",
+  "options": [
+   "Michael Owen",
+   "Teddy Sheringham",
+   "Les Ferdinand",
+   "Alan Shearer"
+  ],
+  "correct_index": 3,
+  "fact": "Alan Shearer, 1996'da Blackburn'den Newcastle'a transfer oldu.",
+  "clubs": [
+   "Newcastle"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr1999-vieri",
+  "question": "1999'da Lazio'dan Inter'e transfer olan İtalyan golcü kimdi?",
+  "options": [
+   "Filippo Inzaghi",
+   "A. Del Piero",
+   "Christian Vieri",
+   "Hernán Crespo"
+  ],
+  "correct_index": 2,
+  "fact": "Christian Vieri, 1999'da Lazio'dan Inter'e geçti.",
+  "clubs": [
+   "Lazio",
+   "Inter"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr2000-figo",
+  "question": "2000'de Barcelona'dan Real Madrid'e geçen Portekizli yıldız kimdi?",
+  "options": [
+   "Rivaldo",
+   "Luís Figo",
+   "Patrick Kluivert",
+   "Marc Overmars"
+  ],
+  "correct_index": 1,
+  "fact": "Luís Figo, 2000'de Barcelona'dan Real Madrid'e transfer oldu.",
+  "clubs": [
+   "Barcelona",
+   "Real Madrid"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr2001-zidane",
+  "question": "2001'de Zidane hangi takımdan Real Madrid'e transfer oldu?",
+  "options": [
+   "Juventus",
+   "Milan",
+   "Inter",
+   "Bordeaux"
+  ],
+  "correct_index": 0,
+  "fact": "Zidane, 2001'de Juventus'tan Real Madrid'e transfer oldu.",
+  "clubs": [
+   "Real Madrid"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr2013-bale",
+  "question": "2013'te Gareth Bale hangi takımdan Real Madrid'e transfer oldu?",
+  "options": [
+   "Southampton",
+   "Arsenal",
+   "Liverpool",
+   "Tottenham"
+  ],
+  "correct_index": 3,
+  "fact": "Gareth Bale, 2013'te Tottenham'dan Real Madrid'e geçti.",
+  "clubs": [
+   "Real Madrid"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr2016-pogba",
+  "question": "Paul Pogba 2016'da Juventus'tan rekor bedelle hangi takıma transfer oldu?",
+  "options": [
+   "Manchester City",
+   "Real Madrid",
+   "Manchester United",
+   "PSG"
+  ],
+  "correct_index": 2,
+  "fact": "Paul Pogba, 2016'da Juventus'tan Manchester United'a geçti.",
+  "clubs": [
+   "Juventus"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "tr2017-neymar",
+  "question": "2017'de Neymar, Barcelona'dan hangi takıma transfer oldu?",
+  "options": [
+   "Manchester City",
+   "PSG",
+   "Chelsea",
+   "Bayern Münih"
+  ],
+  "correct_index": 1,
+  "fact": "Neymar, 2017'de Barcelona'dan PSG'ye transfer oldu.",
+  "clubs": [
+   "Barcelona"
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_most_expensive_association_football_transfers"
+ },
+ {
+  "id": "pl2016-ikinci",
+  "question": "2015-16'da sürpriz şampiyon Leicester City'nin ardından ligi kim ikinci bitirdi?",
+  "options": [
+   "Arsenal",
+   "Tottenham",
+   "Manchester City",
+   "Manchester United"
+  ],
+  "correct_index": 0,
+  "fact": "Arsenal 71 puanla ikinci, Leicester 81 puanla şampiyon oldu.",
+  "clubs": [
+   "Leicester City"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2015%E2%80%9316_Premier_League"
+ },
+ {
+  "id": "kural-kaleci-8sn",
+  "question": "2025'te değişen kurala göre kaleci topu elinde en fazla kaç saniye tutabilir?",
+  "options": [
+   "5",
+   "10",
+   "12",
+   "8"
+  ],
+  "correct_index": 3,
+  "fact": "2025'te kalecinin topu tutma süresi 6 saniyeden 8 saniyeye çıktı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Laws_of_the_Game_(association_football)"
+ },
+ {
+  "id": "kural-kaleci-korner",
+  "question": "2025 kuralına göre topu elinde fazla tutan kaleciye karşı rakibe ne verilir?",
+  "options": [
+   "Penaltı",
+   "Taç atışı",
+   "Korner",
+   "Hakem atışı"
+  ],
+  "correct_index": 2,
+  "fact": "2025'ten beri süreyi aşan kalecinin rakibine korner veriliyor.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Laws_of_the_Game_(association_football)"
+ },
+ {
+  "id": "kural-bes-degisiklik",
+  "question": "2022'de standart oyuncu değişikliği hakkı 3'ten kaça çıktı?",
+  "options": [
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "correct_index": 1,
+  "fact": "2022'de oyuncu değişikliği hakkı 3'ten 5'e yükseltildi.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Laws_of_the_Game_(association_football)"
+ },
+ {
+  "id": "kural-altin-gol",
+  "question": "Uzatmada atılan ilk golün maçı bitirdiği eski kuralın adı neydi?",
+  "options": [
+   "Altın gol",
+   "Gümüş gol",
+   "Erken gol",
+   "Deplasman golü"
+  ],
+  "correct_index": 0,
+  "fact": "Altın gol kuralı 1993 ile 2004 arasında uygulandı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/Laws_of_the_Game_(association_football)"
+ },
+ {
+  "id": "wc2014-7-1",
+  "question": "2014 Dünya Kupası yarı finalinde Almanya, Brezilya'yı hangi skorla yendi?",
+  "options": [
+   "5-1",
+   "6-0",
+   "4-1",
+   "7-1"
+  ],
+  "correct_index": 3,
+  "fact": "Almanya, Belo Horizonte'deki yarı finalde Brezilya'yı 7-1 yendi.",
+  "clubs": [
+   "Almanya",
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Brazil_v_Germany_(2014_FIFA_World_Cup)"
+ },
+ {
+  "id": "wc2014-ilk-yari",
+  "question": "Brezilya'nın 7-1 yenildiği 2014 yarı finalinde ilk yarı kaç kaç bitti?",
+  "options": [
+   "3-0",
+   "4-0",
+   "5-0",
+   "4-1"
+  ],
+  "correct_index": 2,
+  "fact": "Almanya ilk yarıyı 5-0 önde kapattı.",
+  "clubs": [
+   "Brezilya",
+   "Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Brazil_v_Germany_(2014_FIFA_World_Cup)"
+ },
+ {
+  "id": "wc2014-neymar",
+  "question": "2014'te sakatlığı yüzünden Almanya yarı finalinde oynayamayan Brezilyalı kimdi?",
+  "options": [
+   "Oscar",
+   "Neymar",
+   "Hulk",
+   "Willian"
+  ],
+  "correct_index": 1,
+  "fact": "Neymar, çeyrek finalde sakatlandığı için yarı finalde oynayamadı.",
+  "clubs": [
+   "Almanya",
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Brazil_v_Germany_(2014_FIFA_World_Cup)"
+ },
+ {
+  "id": "nba16-mvp",
+  "question": "2016 NBA finalinde Cavaliers'ın Warriors'ı devirdiği serinin MVP'si kimdi?",
+  "options": [
+   "LeBron James",
+   "Kyrie Irving",
+   "Stephen Curry",
+   "Kevin Love"
+  ],
+  "correct_index": 0,
+  "fact": "2016 NBA finalinde Final MVP'si oy birliğiyle LeBron James seçildi.",
+  "clubs": [
+   "Cavaliers basket",
+   "Warriors basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2016_NBA_Finals"
+ },
+ {
+  "id": "nba16-geridonus",
+  "question": "2016 NBA finalinde 3-1 geriden gelip şampiyon olan takım hangisiydi?",
+  "options": [
+   "Warriors",
+   "Thunder",
+   "Spurs",
+   "Cavaliers"
+  ],
+  "correct_index": 3,
+  "fact": "Cavaliers 3-1'den dönüp Warriors'ı 4-3 yenerek ilk şampiyonluğunu aldı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2016_NBA_Finals",
+  "sport": "basketbol"
+ },
+ {
+  "id": "nba16-mac7",
+  "question": "2016 NBA finalinin 7. maçında Cavaliers, Warriors'ı hangi skorla yendi?",
+  "options": [
+   "95-93",
+   "101-98",
+   "93-89",
+   "89-86"
+  ],
+  "correct_index": 2,
+  "fact": "Cavaliers deplasmandaki 7. maçı 93-89 kazanıp şampiyon oldu.",
+  "clubs": [
+   "Cavaliers basket",
+   "Warriors basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2016_NBA_Finals"
+ },
+ {
+  "id": "nba11-sampiyon",
+  "question": "2011 NBA finalinde Miami Heat'i 4-2 yenip şampiyon olan takım hangisiydi?",
+  "options": [
+   "Lakers",
+   "Mavericks",
+   "Celtics",
+   "Spurs"
+  ],
+  "correct_index": 1,
+  "fact": "Mavericks 2011'de Heat'i 4-2 yenerek tarihinin ilk şampiyonluğunu kazandı.",
+  "clubs": [
+   "Heat basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2011_NBA_Finals",
+  "sport": "basketbol"
+ },
+ {
+  "id": "nba11-mvp",
+  "question": "2011 NBA finalinde Mavericks'i şampiyonluğa taşıyan Final MVP'si kimdi?",
+  "options": [
+   "Jason Kidd",
+   "Dirk Nowitzki",
+   "Jason Terry",
+   "Dwyane Wade"
+  ],
+  "correct_index": 1,
+  "fact": "2011 NBA finalinde Final MVP ödülünü Dirk Nowitzki kazandı.",
+  "clubs": [
+   "Mavericks basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2011_NBA_Finals"
+ },
+ {
+  "id": "nba21-sampiyon",
+  "question": "2021 NBA finalinde 0-2 geriden gelip Suns'ı 4-2 yenen takım hangisiydi?",
+  "options": [
+   "Bucks",
+   "Nets",
+   "76ers",
+   "Hawks"
+  ],
+  "correct_index": 0,
+  "fact": "Bucks ilk iki maçı kaybettiği seriyi 4-2 kazanıp şampiyon oldu.",
+  "clubs": [
+   "Suns basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_NBA_Finals",
+  "sport": "basketbol"
+ },
+ {
+  "id": "nba21-50sayi",
+  "question": "2021 NBA finalinin Suns'a karşı 6. maçında 50 sayı atan Bucks yıldızı kimdi?",
+  "options": [
+   "Khris Middleton",
+   "Jrue Holiday",
+   "Devin Booker",
+   "G. Antetokounmpo"
+  ],
+  "correct_index": 3,
+  "fact": "Giannis Antetokounmpo 50 sayı attı, Bucks maçı 105-98 kazandı.",
+  "clubs": [
+   "Bucks basket",
+   "Suns basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_NBA_Finals"
+ },
+ {
+  "id": "sengun-takas",
+  "question": "2021 NBA draftının ardından Alperen Şengün'ün hakları hangi takıma takas edildi?",
+  "options": [
+   "Celtics",
+   "Grizzlies",
+   "Rockets",
+   "Spurs"
+  ],
+  "correct_index": 2,
+  "fact": "Thunder, seçilen Şengün'ün haklarını Rockets'a takas etti.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_NBA_draft",
+  "sport": "basketbol"
+ },
+ {
+  "id": "sengun-sira",
+  "question": "Alperen Şengün 2021 NBA draftında kaçıncı sıradan seçildi?",
+  "options": [
+   "6.",
+   "23.",
+   "16.",
+   "31."
+  ],
+  "correct_index": 2,
+  "fact": "Alperen Şengün 2021 NBA draftında 16. sıradan seçildi.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_NBA_draft"
+ },
+ {
+  "id": "cedi-takim",
+  "question": "2015 draftında seçilen Cedi Osman, NBA'de ilk olarak hangi takımda oynadı?",
+  "options": [
+   "Timberwolves",
+   "Cavaliers",
+   "Spurs",
+   "Hawks"
+  ],
+  "correct_index": 1,
+  "fact": "Cedi Osman'ın hakları draft gecesi Cavaliers'a geçti, NBA'de orada oynadı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Cedi_Osman",
+  "sport": "basketbol"
+ },
+ {
+  "id": "cedi-draft",
+  "question": "Cedi Osman 2015 NBA draftında hangi takım tarafından seçilmişti?",
+  "options": [
+   "Timberwolves",
+   "Cavaliers",
+   "Knicks",
+   "Magic"
+  ],
+  "correct_index": 0,
+  "fact": "Timberwolves, Cedi'yi 31. sıradan seçip haklarını aynı gece takas etti.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Cedi_Osman",
+  "sport": "basketbol"
+ },
+ {
+  "id": "hedo-draft",
+  "question": "Hidayet Türkoğlu 2000 NBA draftında hangi takım tarafından seçildi?",
+  "options": [
+   "Magic",
+   "Raptors",
+   "Spurs",
+   "Kings"
+  ],
+  "correct_index": 3,
+  "fact": "Sacramento Kings, Hidayet'i 2000 draftında 16. sıradan seçti.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Hedo_T%C3%BCrko%C4%9Flu",
+  "sport": "basketbol"
+ },
+ {
+  "id": "hedo-final",
+  "question": "Hidayet Türkoğlu 2009 NBA finalinde hangi takımın formasıyla oynadı?",
+  "options": [
+   "Kings",
+   "Suns",
+   "Raptors",
+   "Magic"
+  ],
+  "correct_index": 3,
+  "fact": "Hidayet, 2009 finalinde Magic formasıyla Lakers'a karşı oynadı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Hedo_T%C3%BCrko%C4%9Flu",
+  "sport": "basketbol"
+ },
+ {
+  "id": "nba09-mvp",
+  "question": "Lakers'ın Orlando Magic'i 4-1 yendiği 2009 NBA finalinin MVP'si kimdi?",
+  "options": [
+   "Pau Gasol",
+   "Kobe Bryant",
+   "Dwight Howard",
+   "Lamar Odom"
+  ],
+  "correct_index": 1,
+  "fact": "2009 NBA finalinde Final MVP'si Lakers'tan Kobe Bryant oldu.",
+  "clubs": [
+   "Lakers basket",
+   "Magic basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2009_NBA_Finals"
+ },
+ {
+  "id": "nba15-mvp",
+  "question": "2015 NBA finalinde Warriors, Cavaliers'ı yenerken Final MVP'si kim seçildi?",
+  "options": [
+   "Andre Iguodala",
+   "Stephen Curry",
+   "Klay Thompson",
+   "Draymond Green"
+  ],
+  "correct_index": 0,
+  "fact": "2015 NBA finalinin MVP'si Warriors'tan Andre Iguodala seçildi.",
+  "clubs": [
+   "Warriors basket",
+   "Cavaliers basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2015_NBA_Finals"
+ },
+ {
+  "id": "nba23-sampiyon",
+  "question": "2023'te Miami Heat'i 4-1 yenerek ilk NBA şampiyonluğunu yaşayan takım hangisiydi?",
+  "options": [
+   "Nuggets",
+   "Suns",
+   "Timberwolves",
+   "Grizzlies"
+  ],
+  "correct_index": 0,
+  "fact": "Denver Nuggets 2023 finalini 4-1 alıp tarihinde ilk kez şampiyon oldu.",
+  "clubs": [
+   "Heat basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2023_NBA_Finals",
+  "sport": "basketbol"
+ },
+ {
+  "id": "nba23-mvp",
+  "question": "Nuggets'ın şampiyon olduğu 2023 NBA finallerinde MVP kim seçildi?",
+  "options": [
+   "Jamal Murray",
+   "Jimmy Butler",
+   "Aaron Gordon",
+   "Nikola Jokić"
+  ],
+  "correct_index": 3,
+  "fact": "Nikola Jokić 2023'te oy birliğiyle NBA Final MVP'si seçildi.",
+  "clubs": [
+   "Nuggets basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2023_NBA_Finals"
+ },
+ {
+  "id": "draft03-ilk",
+  "question": "LeBron James 2003 NBA draftında hangi takım tarafından ilk sıradan seçildi?",
+  "options": [
+   "Nuggets",
+   "Pistons",
+   "Cavaliers",
+   "Raptors"
+  ],
+  "correct_index": 2,
+  "fact": "2003 draftının ilk sırasında Cavaliers, LeBron James'i seçti.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2003_NBA_draft",
+  "sport": "basketbol"
+ },
+ {
+  "id": "draft03-iki",
+  "question": "2003 NBA draftında LeBron James'in ardından 2. sırada hangi oyuncu seçildi?",
+  "options": [
+   "Carmelo Anthony",
+   "Darko Miličić",
+   "Dwyane Wade",
+   "Chris Bosh"
+  ],
+  "correct_index": 1,
+  "fact": "Pistons 2. sırada Darko Miličić'i seçti; Carmelo Anthony 3. sıradaydı.",
+  "clubs": [
+   "Pistons basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2003_NBA_draft"
+ },
+ {
+  "id": "el12-sampiyon",
+  "question": "2012 EuroLeague finalinde CSKA Moskova'yı son saniye basketiyle kim yendi?",
+  "options": [
+   "Barcelona",
+   "Olympiacos",
+   "Real Madrid",
+   "Fenerbahçe"
+  ],
+  "correct_index": 1,
+  "fact": "Olympiacos, Printezis'in bitime 0,7 saniye kala attığı basketle kazandı.",
+  "clubs": [
+   "CSKA Moskova basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2012_EuroLeague_Final_Four",
+  "sport": "basketbol"
+ },
+ {
+  "id": "el12-mvp",
+  "question": "Olympiacos'un şampiyon olduğu 2012 EuroLeague Final Four'unda MVP kimdi?",
+  "options": [
+   "Vassilis Spanoulis",
+   "G. Printezis",
+   "Andrei Kirilenko",
+   "Miloš Teodosić"
+  ],
+  "correct_index": 0,
+  "fact": "Vassilis Spanoulis 2012 Final Four'unun MVP'si seçildi.",
+  "clubs": [
+   "Olympiacos basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2012_EuroLeague_Final_Four"
+ },
+ {
+  "id": "el23-mvp",
+  "question": "Real Madrid'in kazandığı 2023 EuroLeague Final Four'unda MVP kim seçildi?",
+  "options": [
+   "Sergio Llull",
+   "Sasha Vezenkov",
+   "Mario Hezonja",
+   "Edy Tavares"
+  ],
+  "correct_index": 3,
+  "fact": "Real Madrid'in pivotu Edy Tavares 2023 Final Four MVP'si oldu.",
+  "clubs": [
+   "Real Madrid basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2023_EuroLeague_Final_Four"
+ },
+ {
+  "id": "el23-sehir",
+  "question": "Real Madrid ile Olympiacos'un oynadığı 2023 EuroLeague finali hangi şehirdeydi?",
+  "options": [
+   "Belgrad",
+   "Berlin",
+   "Kaunas",
+   "Atina"
+  ],
+  "correct_index": 2,
+  "fact": "2023 Final Four, Litvanya'nın Kaunas şehrindeki Zalgiris Arena'daydı.",
+  "clubs": [
+   "Real Madrid basket",
+   "Olympiacos basket"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2023_EuroLeague_Final_Four"
+ },
+ {
+  "id": "bolt09-sure",
+  "question": "Usain Bolt Almanya'daki 2009 Dünya Şampiyonası'nda 100 metreyi kaç saniyede koştu?",
+  "options": [
+   "9.63",
+   "9.69",
+   "9.58",
+   "9.72"
+  ],
+  "correct_index": 2,
+  "fact": "Bolt, Berlin'de 9.58'lik dereceyle altın madalyayı kazandı.",
+  "clubs": [
+   "Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2009_World_Championships_in_Athletics_%E2%80%93_Men%27s_100_metres"
+ },
+ {
+  "id": "bolt09-ikinci",
+  "question": "Almanya'daki 2009 finalinde Bolt'un 9.58 koştuğu 100 metrede ikinci kim oldu?",
+  "options": [
+   "Asafa Powell",
+   "Tyson Gay",
+   "Yohan Blake",
+   "Justin Gatlin"
+  ],
+  "correct_index": 1,
+  "fact": "ABD'li Tyson Gay 9.71'lik derecesiyle Bolt'un ardından ikinci oldu.",
+  "clubs": [
+   "Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2009_World_Championships_in_Athletics_%E2%80%93_Men%27s_100_metres"
+ },
+ {
+  "id": "wimbledon-2008",
+  "question": "2008 Wimbledon finalinde Roger Federer'i beş sette yenen tenisçi kimdi?",
+  "options": [
+   "Rafael Nadal",
+   "Novak Djokovic",
+   "Andy Murray",
+   "Andy Roddick"
+  ],
+  "correct_index": 0,
+  "fact": "Rafael Nadal, Federer'i son seti 9-7 alarak yendi ve şampiyon oldu.",
+  "clubs": [
+   "İsviçre"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2008_Wimbledon_Championships_%E2%80%93_Men%27s_singles"
+ },
+ {
+  "id": "usopen-2021",
+  "question": "2021 US Open'da elemelerden gelip kadınlar şampiyonu olan tenisçi kimdi?",
+  "options": [
+   "Leylah Fernandez",
+   "Coco Gauff",
+   "Iga Świątek",
+   "Emma Raducanu"
+  ],
+  "correct_index": 3,
+  "fact": "Emma Raducanu finalde Leylah Fernandez'i 6-4, 6-3 yendi.",
+  "clubs": [
+   "ABD"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_US_Open_%E2%80%93_Women%27s_singles"
+ },
+ {
+  "id": "rg09-soderling",
+  "question": "2009 Fransa Açık'ta Rafael Nadal'ı dördüncü turda eleyen tenisçi kimdi?",
+  "options": [
+   "Roger Federer",
+   "Novak Djokovic",
+   "Andy Murray",
+   "Robin Söderling"
+  ],
+  "correct_index": 3,
+  "fact": "Robin Söderling'in galibiyeti Nadal'ın Fransa Açık'taki ilk yenilgisiydi.",
+  "clubs": [
+   "İspanya",
+   "Fransa"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2009_French_Open_%E2%80%93_Men%27s_singles"
+ },
+ {
+  "id": "rg09-federer",
+  "question": "2009 Fransa Açık erkekler finalinde Robin Söderling'i yenen şampiyon kimdi?",
+  "options": [
+   "Rafael Nadal",
+   "Novak Djokovic",
+   "Roger Federer",
+   "Andy Murray"
+  ],
+  "correct_index": 2,
+  "fact": "Roger Federer 2009 Fransa Açık finalini 3-0 kazandı.",
+  "clubs": [
+   "Fransa"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2009_French_Open_%E2%80%93_Men%27s_singles"
+ },
+ {
+  "id": "wimbledon-2001",
+  "question": "2001 Wimbledon'ı özel davetiyeyle (wild card) katılıp kazanan tenisçi kimdi?",
+  "options": [
+   "Patrick Rafter",
+   "Goran Ivanišević",
+   "Tim Henman",
+   "Andre Agassi"
+  ],
+  "correct_index": 1,
+  "fact": "Goran Ivanišević finalde Patrick Rafter'ı beş sette yendi.",
+  "clubs": [
+   "İngiltere"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2001_Wimbledon_Championships_%E2%80%93_Men%27s_singles"
+ },
+ {
+  "id": "f1-2021-abu",
+  "question": "2021 Abu Dabi GP'sinde Hamilton'ı son turda geçip şampiyon olan pilot kimdi?",
+  "options": [
+   "Max Verstappen",
+   "Carlos Sainz",
+   "Charles Leclerc",
+   "Lando Norris"
+  ],
+  "correct_index": 0,
+  "fact": "Max Verstappen son turdaki geçişle ilk dünya şampiyonluğunu kazandı.",
+  "clubs": [
+   "İngiltere"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_Abu_Dhabi_Grand_Prix"
+ },
+ {
+  "id": "f1-2008-sampiyon",
+  "question": "2008 Brezilya GP'sinde son virajdaki geçişle dünya şampiyonu olan pilot kimdi?",
+  "options": [
+   "Lewis Hamilton",
+   "Felipe Massa",
+   "Kimi Räikkönen",
+   "Fernando Alonso"
+  ],
+  "correct_index": 0,
+  "fact": "Hamilton, Glock'u geçip beşinci oldu ve şampiyonluğu 1 puanla aldı.",
+  "clubs": [
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2008_Brazilian_Grand_Prix"
+ },
+ {
+  "id": "f1-2008-yaris",
+  "question": "2008 Brezilya GP'sini kazandığı halde şampiyonluğu 1 puanla kaçıran pilot kimdi?",
+  "options": [
+   "Lewis Hamilton",
+   "Fernando Alonso",
+   "Kimi Räikkönen",
+   "Felipe Massa"
+  ],
+  "correct_index": 3,
+  "fact": "Felipe Massa evindeki yarışı kazandı ama şampiyonluk Hamilton'ın oldu.",
+  "clubs": [
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2008_Brazilian_Grand_Prix"
+ },
+ {
+  "id": "f1-tr-2006",
+  "question": "2006 Formula 1 Türkiye Grand Prix'sini pole pozisyonundan kazanan pilot kimdi?",
+  "options": [
+   "Fernando Alonso",
+   "M. Schumacher",
+   "Felipe Massa",
+   "Kimi Räikkönen"
+  ],
+  "correct_index": 2,
+  "fact": "Felipe Massa kazandı; Alonso ikinci, Michael Schumacher üçüncü oldu.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2006_Turkish_Grand_Prix"
+ },
+ {
+  "id": "tokyo-arican",
+  "question": "Ferhat Arıcan Tokyo 2020'de cimnastiğin hangi aletinde bronz madalya kazandı?",
+  "options": [
+   "Halka",
+   "Paralel bar",
+   "Barfiks",
+   "Kulplu beygir"
+  ],
+  "correct_index": 1,
+  "fact": "Ferhat Arıcan, Tokyo'da paralel bar finalinde bronz madalya aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2020_Summer_Olympics"
+ },
+ {
+  "id": "tokyo-adar",
+  "question": "Yasemin Adar Tokyo 2020 Olimpiyatları'nda hangi branşta bronz madalya aldı?",
+  "options": [
+   "Halter",
+   "Güreş",
+   "Judo",
+   "Tekvando"
+  ],
+  "correct_index": 1,
+  "fact": "Yasemin Adar, kadınlar serbest güreş 76 kiloda bronz madalya kazandı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2020_Summer_Olympics"
+ },
+ {
+  "id": "tokyo-samdan",
+  "question": "Eray Şamdan Tokyo 2020 Olimpiyatları'nda hangi sporda gümüş madalya kazandı?",
+  "options": [
+   "Karate",
+   "Tekvando",
+   "Boks",
+   "Güreş"
+  ],
+  "correct_index": 0,
+  "fact": "Eray Şamdan, erkekler karate 67 kiloda gümüş madalya aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2020_Summer_Olympics"
+ },
+ {
+  "id": "paris-dikec",
+  "question": "Yusuf Dikeç ile Paris 2024 karışık takımda gümüş alan milli sporcu kimdi?",
+  "options": [
+   "Hatice Akbaş",
+   "Buse Naz Çakıroğlu",
+   "Nafia Kuş",
+   "Ş. İlayda Tarhan"
+  ],
+  "correct_index": 3,
+  "fact": "Yusuf Dikeç ve Şevval İlayda Tarhan havalı tabancada gümüş aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2024_Summer_Olympics"
+ },
+ {
+  "id": "paris-okculuk",
+  "question": "Paris 2024'te Türkiye erkek okçuluk takımı hangi madalyayı kazandı?",
+  "options": [
+   "Altın",
+   "Gümüş",
+   "Bronz",
+   "Madalya alamadı"
+  ],
+  "correct_index": 2,
+  "fact": "Mete Gazoz, Berkim Tümer ve Abdullah Yıldırmış bronz madalya aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2024_Summer_Olympics"
+ },
+ {
+  "id": "paris-nafia",
+  "question": "Nafia Kuş Paris 2024'te hangi branşta bronz madalya kazandı?",
+  "options": [
+   "Boks",
+   "Güreş",
+   "Tekvando",
+   "Judo"
+  ],
+  "correct_index": 2,
+  "fact": "Nafia Kuş, kadınlar tekvando +67 kiloda bronz madalya kazandı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2024_Summer_Olympics"
+ },
+ {
+  "id": "atina-taylan",
+  "question": "Nurcan Taylan 2004 Atina Olimpiyatları'nda hangi sporda altın madalya kazandı?",
+  "options": [
+   "Güreş",
+   "Halter",
+   "Judo",
+   "Tekvando"
+  ],
+  "correct_index": 1,
+  "fact": "Nurcan Taylan, Atina'da halter 48 kiloda altın madalya kazandı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2004_Summer_Olympics"
+ },
+ {
+  "id": "atina-sagir",
+  "question": "2004 Atina'da halterde erkekler 77 kiloda altın alan milli sporcu kimdi?",
+  "options": [
+   "Taner Sağır",
+   "Halil Mutlu",
+   "Naim Süleymanoğlu",
+   "Reyhan Arabacıoğlu"
+  ],
+  "correct_index": 0,
+  "fact": "Taner Sağır, 2004 Atina'da 77 kiloda olimpiyat şampiyonu oldu.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/Turkey_at_the_2004_Summer_Olympics"
+ },
+ {
+  "id": "voley21-bronz",
+  "question": "2021 Avrupa Şampiyonası'nda Filenin Sultanları bronz maçında kimi 3-0 yendi?",
+  "options": [
+   "Polonya",
+   "Fransa",
+   "Belçika",
+   "Hollanda"
+  ],
+  "correct_index": 3,
+  "fact": "Filenin Sultanları Hollanda'yı 3-0 yenip bronz madalya kazandı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_Women%27s_European_Volleyball_Championship"
+ },
+ {
+  "id": "voley21-sampiyon",
+  "question": "2021 Kadınlar Avrupa Voleybol Şampiyonası finalinde Sırbistan'ı hangi ülke yendi?",
+  "options": [
+   "Hollanda",
+   "Polonya",
+   "Rusya",
+   "İtalya"
+  ],
+  "correct_index": 3,
+  "fact": "İtalya, finalde Sırbistan'ı 3-1 yenerek Avrupa şampiyonu oldu.",
+  "clubs": [
+   "Sırbistan"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2021_Women%27s_European_Volleyball_Championship"
  }
 ]
