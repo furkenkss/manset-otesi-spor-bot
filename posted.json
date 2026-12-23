@@ -312,9 +312,10 @@
     },
     "2026-12-23": {
       "reels": 3,
-      "posts": 1,
-      "stories": 3,
-      "breaking": 0
+      "posts": 2,
+      "stories": 4,
+      "breaking": 0,
+      "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T08:42:52.848393+03:00",
@@ -344,7 +345,9 @@
       "daily_scores",
       "daily_scores_story"
     ],
-    "2026-12-23": []
+    "2026-12-23": [
+      "original_am"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
@@ -577,7 +580,7 @@
     "1427": 1797891120.5509918,
     "1912": 1797966796.4396012,
     "0542": 1798004573.1821144,
-    "0612": 1797919974.3095837,
+    "0612": 1798006371.3767338,
     "1242": 1797943368.5792162,
     "1512": 1797952378.1553588,
     "1524": 1797953092.3424869,
@@ -613,10 +616,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797833804.7,
-        "feed"
-      ],
       [
         1797857552.7,
         "feed"
@@ -828,6 +827,14 @@
       [
         1798005033.3,
         "feed"
+      ],
+      [
+        1798006674.9,
+        "feed"
+      ],
+      [
+        1798006822.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -842,7 +849,7 @@
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "eb61395493",
+    "last_tagset": "f58f779696",
     "recent_ctas": [
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -852,10 +859,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797920135.3,
-        "a5f84299194b69d4"
-      ],
       [
         1797924043.2,
         "f2a8bef68fde9cfd"
@@ -927,6 +930,10 @@
       [
         1798005033.3,
         "594e7ef625f136e9"
+      ],
+      [
+        1798006674.9,
+        "23adf220aa42c2b1"
       ]
     ],
     "cooldown_warmup": true,
@@ -1304,8 +1311,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 24,
-      "other": 12
+      "publish": 42,
+      "other": 15
     }
   },
   "video_specials": {
@@ -1573,10 +1580,11 @@
       "kural-ofsayt",
       "basket-24-saniye",
       "taktik-gegenpress",
-      "antrenman-toparlanma"
+      "antrenman-toparlanma",
+      "nasil-transfer-donemleri"
     ],
-    "last_series": "ANTRENMAN VE PERFORMANS",
-    "last_category": "GENEL"
+    "last_series": "NASIL İŞLER?",
+    "last_category": "FUTBOL"
   },
   "ai_illustrations": {
     "2026-12-21": 16,
@@ -1706,7 +1714,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 7,
+        "onay": 9,
         "duzeltme": 1,
         "engel": 1
       }
