@@ -100,19 +100,11 @@
     "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
     "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271",
     "https://www.fotospor.com.tr/fenerbahce/fenerbahcede-istifa-baris-ozturk-resmen-birakti-719967",
-    "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119"
+    "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119",
+    "https://www.sozcu.com.tr/italya-dan-getirilen-cimler-rams-park-a-seriliyor-galatasaray-taraftarinin-bekledigi-haber-geldi-p393077",
+    "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için karar. Hiçbiri oynayamayacak",
-      "title_orig": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için flaş karar! Hiçbiri oynayamayacak",
-      "sum": "Resmi Türkiye Kupası 5. Tur maçında Fenerbahçe, bu akşam saat 20.30'da Erzincanspor'u ağırlayacak. Sarı-lacivertlilerde 8 yabancı futbolcu bu karşılaşmada forma giyemeyecek. Fenerbahçe'de Ederson, Milan Skriniar, Archie Brown, Nelson Semedo",
-      "link": "https://www.ntvspor.net/futbol/galeri-fenerbahcede-erzincanspor-macina-saatler-kala-8-futbolcu-icin-flas-karar-hicbiri-oynayamayacak-435225",
-      "img": "https://images.ntvspor.net/images/m235n25n2n523-961989.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "KADIN VOLEYBOLU",
       "source": "A Spor",
@@ -287,6 +279,14 @@
       "sum": "İngiltere Premier Ligi'nde peş peşe aldığı kötü sonuçlarla ligin dibine demir atan Manchester United, yeşil sahalardaki kötü performansının aksine borsada doludizgin ilerliyor. Borsada işlem gören kulüpler arasında piyasa değeri en yüksek o",
       "link": "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "Samsunspor, Kupa’da Sivasspor’u geçti",
+      "sum": "Ziraat Türkiye Kupası 5. turunda Ekenler Beton Sivasspor ile Samsunspor, BG Grup 4 Eylül Stadyumu'nda karşı karşıya geldi. Konuk Samsunspor, müsabakayı 2-0’lık skorla kazanarak adını son 16 turuna yazdıran taraf oldu. Karadeniz temsilcisini",
+      "link": "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -323,17 +323,17 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 6,
+      "reels": 7,
       "posts": 4,
       "stories": 12,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T17:11:54.252569+03:00",
+  "last_post_iso": "2026-12-23T18:13:41.418567+03:00",
   "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "AVRUPA",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -571,6 +571,16 @@
         "united"
       ],
       "title": "Manchester United ligde kümeye, borsada tepeye oynuyor"
+    },
+    {
+      "ts": 1798039188.6056492,
+      "kw": [
+        "geçti",
+        "kupa",
+        "samsunspor",
+        "sivasspor"
+      ],
+      "title": "Samsunspor, Kupa’da Sivasspor’u geçti"
     }
   ],
   "posted_scores": [
@@ -607,7 +617,7 @@
     "0542": 1798004573.1821144,
     "0612": 1798006371.3767338,
     "1242": 1798029767.7696877,
-    "1512": 1797952378.1553588,
+    "1512": 1798038821.4198306,
     "1524": 1797953092.3424869,
     "breaking-16": 1797956627.9651039,
     "1642": 1797957875.5132294,
@@ -644,10 +654,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797866361.4,
-        "feed"
-      ],
       [
         1797866886.9,
         "story"
@@ -923,6 +929,10 @@
       [
         1798036226.0,
         "story"
+      ],
+      [
+        1798039188.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -937,20 +947,16 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "3c1c8644bc",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1797952517.8,
-        "cc170dc5f17832eb"
-      ],
       [
         1797958097.3,
         "c08a5b373371a778"
@@ -1026,6 +1032,10 @@
       [
         1798035203.9,
         "1a83c3d1a75c546c"
+      ],
+      [
+        1798039188.3,
+        "7e5631976bbbe674"
       ]
     ],
     "cooldown_warmup": true,
@@ -1058,14 +1068,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı",
@@ -1384,6 +1388,12 @@
       "t": "Manchester United ligde kümeye, borsada tepeye oynuyor",
       "s": "İngiltere Premier Ligi'nde peş peşe aldığı kötü sonuçlarla ligin dibine demir atan Manchester United, yeşil sahalardaki kötü performansının aksine borsada doludizgin ilerliyor. Borsada işlem gören kulüpler arasında piyasa değeri en yüksek o",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Samsunspor, Kupa’da Sivasspor’u geçti",
+      "s": "Ziraat Türkiye Kupası 5. turunda Ekenler Beton Sivasspor ile Samsunspor, BG Grup 4 Eylül Stadyumu'nda karşı karşıya geldi. Konuk Samsunspor, müsabakayı 2-0’lık skorla kazanarak adını son 16 turuna yazdıran taraf oldu. Karadeniz temsilcisini",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1403,8 +1413,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 103,
-      "other": 47
+      "publish": 108,
+      "other": 48
     }
   },
   "video_specials": {
@@ -1694,7 +1704,7 @@
   "ai_illustrations": {
     "2026-12-21": 16,
     "2026-12-22": 29,
-    "2026-12-23": 15
+    "2026-12-23": 22
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1706,8 +1716,8 @@
       "red": 15
     },
     "2026-12-23": {
-      "onay": 2,
-      "red": 13
+      "onay": 6,
+      "red": 16
     }
   },
   "video_matches_done": [
@@ -1819,9 +1829,9 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 26,
+        "onay": 27,
         "duzeltme": 3,
-        "engel": 4
+        "engel": 5
       }
     }
   },
@@ -1830,10 +1840,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797952553.2,
-        "2436598113810305"
-      ],
       [
         1797958129.9,
         "1919886406123151"
@@ -1897,6 +1903,10 @@
       [
         1798035236.7,
         "1636542607788338"
+      ],
+      [
+        1798039221.7,
+        "3398576040342327"
       ]
     ]
   },
