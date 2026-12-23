@@ -61,6 +61,7 @@ from site_artigi import strip_site_header
 import aciklama_denetcisi
 import acil
 import acil_tarama
+import ayni_olay
 import son_denetim
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
@@ -1961,7 +1962,12 @@ def _is_duplicate_event_24h(title: str, summary: str, today_items: list | None) 
                     return True
     if is_same_topic_within_24h(combined, recent_texts)[0]:
         return True
-    return False
+    # Paylaşılanların özeti "sum" alanında; başlıkları farklı aynı olay özetle birlikte yakalanır.
+    old = ayni_olay.find_shared(title, summary, today_items)
+    if old:
+        print(f"[AYNI OLAY] Zaten paylaşıldı, atlandı: {(title or '')[:80]}  ==  {old[:80]}")
+    return bool(old)
+
 
 def _spor_secim_onerilen(remaining: list, today_items: list | None) -> list | None:
     """Branş/Türk sporcu payı (spor_secim): kota devredeyse uygun adayları öne alır; hata verirse normal seçim."""
