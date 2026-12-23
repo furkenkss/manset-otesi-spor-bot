@@ -110,18 +110,11 @@
     "https://www.fotospor.com.tr/basketbol/galatasaray-mct-technic-cibona-zagreb-85-56-mac-sonucu-720001",
     "https://www.aspor.com.tr/galatasaray/2026/12/23/mus-spor-galibiyetinin-ardindan-okan-buruktan-zemin-aciklamasi",
     "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158",
-    "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday"
+    "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday",
+    "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
+    "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
-      "sum": "Fenerbahçe, Erzincanspor maçında sakatlanan Oppong ile ilgili açıklama yaptı. Fenerbahçe'nin açıklaması şu şekilde: \"Futbolcumuz Kojo Peprah Oppong, karşılaşma sırasında boyun bölgesine aldığı darbe nedeniyle kontrol amaçlı hastaneye götürü",
-      "link": "https://www.sozcu.com.tr/fenerbahce-de-korkutan-sakatlik-hastaneye-kaldirildi-p392807",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20261222-211934png-sFM8pfC4Yki5tLjqm6G64g.png",
-      "d": "2026-12-22"
-    },
     {
       "category": "FUTBOL",
       "source": "A Spor",
@@ -292,6 +285,15 @@
       "link": "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday",
       "img": "https://iaaspr.tmgrup.com.tr/9d53b4/1200/1200/20/0/553/533?u=https://iaspr.tmgrup.com.tr/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday-1798051589501.jpeg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "Sabah Spor",
+      "title": "Jankat Yılmaz: \"Bütün kupalara talibiz\"",
+      "sum": "Galatasaray'da Jankat Yılmaz, 7-0 galibyetle tamamlanan Muş Spor maçını değerlendirdi. \"Hem rakip takımı hem de kendi takım arkadaşlarımı tebrik ederim. Bizim için güzel bir maç oldu, bol gollü oldu. Tüm kupalara talibiz, Galatasaray'a bu y",
+      "link": "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
+      "img": "https://iasbh.tmgrup.com.tr/fcee4b/1200/675/68/0/553/273?u=https://isbh.tmgrup.com.tr/sbh/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz-1798057293435.jpeg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -335,16 +337,16 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-23T23:39:47.414166+03:00",
+  "last_post_iso": "2026-12-24T00:38:05.464292+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Sabah Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -606,6 +608,17 @@
         "ödülüne"
       ],
       "title": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday!"
+    },
+    {
+      "ts": 1798062333.9808133,
+      "kw": [
+        "bütün",
+        "jankat",
+        "kupalara",
+        "talibiz",
+        "yılmaz"
+      ],
+      "title": "Jankat Yılmaz: \"Bütün kupalara talibiz\""
     }
   ],
   "posted_scores": [
@@ -672,7 +685,7 @@
     "breaking-18": 1798050225.0558555,
     "1834": 1797964498.4311092,
     "2022": 1798057370.2203996,
-    "2137": 1797975485.4350712,
+    "2137": 1798061885.4656515,
     "2223": 1797978299.605936,
     "0633": 1798007732.2066994,
     "0724": 1798010687.3461363,
@@ -684,14 +697,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797887962.2,
-        "story"
-      ],
-      [
-        1797889364.0,
-        "story"
-      ],
       [
         1797891250.2,
         "story"
@@ -963,6 +968,10 @@
       [
         1798060745.4,
         "story"
+      ],
+      [
+        1798062333.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -977,20 +986,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "2641508ce1",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797975667.7,
-        "39b9fd2d5df12ac8"
-      ],
       [
         1797977808.9,
         "9e89da28d2844cdd"
@@ -1066,6 +1071,10 @@
       [
         1798058578.9,
         "f2839c0faf5560ae"
+      ],
+      [
+        1798062333.8,
+        "0e145e3b68aa13c7"
       ]
     ],
     "cooldown_warmup": true,
@@ -1098,19 +1107,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Beşiktaş 3-0 Çaykur Rizespor",
-      "s": "",
-      "c": "SÜPER LİG",
-      "k": "score",
-      "h": "Beşiktaş",
-      "a": "Çaykur Rizespor",
-      "hs": 3,
-      "as": 0
-    },
     {
       "d": "2026-12-21",
       "t": "Samsunspor 1-1 Gaziantep",
@@ -1419,6 +1417,12 @@
       "t": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday",
       "s": "Real Madrid'de forma giyen milli futbolcu Arda Güler, LaLiga'da aralık ayının oyuncusu ödülüne aday gösterildi. Ödülün diğer adayları Barcelona'dan Raphinha, Ral Betis'ten Isco, Athletic Bilbao'dan Aymeric Laporte ve Alaves'ten Toni Martine",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Jankat Yılmaz: \"Bütün kupalara talibiz\"",
+      "s": "Galatasaray'da Jankat Yılmaz, 7-0 galibyetle tamamlanan Muş Spor maçını değerlendirdi. \"Hem rakip takımı hem de kendi takım arkadaşlarımı tebrik ederim. Bizim için güzel bir maç oldu, bol gollü oldu. Tüm kupalara talibiz, Galatasaray'a bu y",
+      "c": "FUTBOL"
     }
   ],
   "meta_api_calls": {
@@ -1442,8 +1446,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 3,
-      "other": 2
+      "publish": 8,
+      "other": 3
     }
   },
   "video_specials": {
@@ -1454,7 +1458,8 @@
     "2026-12-22": [
       "standings"
     ],
-    "2026-12-23": []
+    "2026-12-23": [],
+    "2026-12-24": []
   },
   "media_licenses": [
     {
@@ -1862,7 +1867,8 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 1
+        "onay": 2,
+        "engel": 1
       }
     }
   },
@@ -1871,10 +1877,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797975702.5,
-        "2386764868779099"
-      ],
       [
         1797977977.4,
         "2372378333595096"
@@ -1942,6 +1944,10 @@
       [
         1798058610.6,
         "2430404024446747"
+      ],
+      [
+        1798062353.2,
+        "2136796490305733"
       ]
     ]
   },
