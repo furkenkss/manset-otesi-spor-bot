@@ -329,6 +329,7 @@ LEGENDS_DATA = [
 
 CATEGORY_PIXABAY_QUERIES = {
     "SÜPER LİG": ["soccer stadium", "football match", "soccer ball"],
+    "TÜRKİYE KUPASI": ["soccer stadium", "football match", "soccer ball"],
     "1. LİG": ["soccer stadium", "football match", "soccer ball"],
     "RESMİ TRANSFER": ["soccer stadium", "football jersey", "soccer pitch"],
     "TRANSFER": ["soccer stadium", "football match", "soccer pitch"],
@@ -342,6 +343,7 @@ CATEGORY_PIXABAY_QUERIES = {
 
 CATEGORY_QUESTIONS = {
     "SÜPER LİG": "Sizce bu gelişme Süper Lig yarışını nasıl etkiler? Yorumlarda paylaşın.",
+    "TÜRKİYE KUPASI": "Kupada bu gelişmeyi nasıl değerlendiriyorsunuz? Yorumlarda paylaşın.",
     "1. LİG": "1. Lig'de bu sonuç yükselme yarışını nasıl etkiler? Yorumlarda paylaşın.",
     "RESMİ TRANSFER": "Bu resmi transfer ilk 11'de nasıl bir etki yaratır? Görüşünüzü yazın.",
     "TRANSFER": "Bu transfer gelişmesini nasıl değerlendiriyorsunuz? Yorumlara yazın.",
@@ -356,6 +358,7 @@ CATEGORY_QUESTIONS = {
 CATEGORY_HASHTAGS = {
     "SÜPER LİG": ["#süperlig", "#futbol", "#spor", "#türkiye"],
     "1. LİG": ["#1lig", "#tff1lig", "#futbol", "#spor"],
+    "TÜRKİYE KUPASI": ["#türkiyekupası", "#futbol", "#spor", "#türkiye"],
     "RESMİ TRANSFER": ["#transfer", "#resmitransfer", "#süperlig", "#futbol"],
     "TRANSFER": ["#transfer", "#futbol", "#süperlig", "#spor"],
     "AVRUPA": ["#avrupa", "#futbol", "#şampiyonlarligi", "#spor"],
@@ -502,6 +505,7 @@ LEAGUE_ACCENT_COLORS = {
     "RESMİ TRANSFER": (245, 158, 11),  # Altın damga
     "SÜPER LİG": (225, 29, 72),        # Kırmızı
     "1. LİG": (249, 115, 22),          # Turuncu
+    "TÜRKİYE KUPASI": (225, 29, 72),
     "AVRUPA": (56, 189, 248),          # UEFA Açık Mavi
     "MİLLİ TAKIM": (225, 29, 46),      # Milli Kırmızı
     "BASKETBOL": (249, 115, 22),       # Parke Turuncu
@@ -630,6 +634,9 @@ def classify_sport_category(title: str, summary: str) -> str:
     # Futbol: önce başlık. UEFA turnuvası -> AVRUPA; Süper Lig kulübü (UEFA yok) -> SÜPER LİG; yabancı lig/kulüp -> AVRUPA.
     if _SP_UEFA_RE.search(tl):
         return "AVRUPA"
+    # Kupa maçı/haberi "SÜPER LİG" etiketiyle çıkarsa son denetim paylaşımı engelliyor
+    if "süper lig" not in tl and ("türkiye kupası" in tl or "ziraat türkiye kupası" in al[:300]):
+        return "TÜRKİYE KUPASI"
     if _SP_TR_CLUB_RE.search(tl):
         return "SÜPER LİG"
     if _SP_FOREIGN_RE.search(tl):
@@ -1719,6 +1726,7 @@ def extract_keywords(title: str) -> set:
 CATEGORY_PRIORITY_BONUS = {
     "RESMİ TRANSFER": 30,
     "SÜPER LİG": 24,
+    "TÜRKİYE KUPASI": 24,
     "1. LİG": 14,
     "AVRUPA": 22,
     "MİLLİ TAKIM": 20,
@@ -1800,7 +1808,8 @@ def fetch_candidate_news(posted_urls: set):
             fixed = acil_tarama.fix_clock(stamps, now_ts)
             if fixed != stamps:
                 print(f"[RSS SAATİ] {src['source']}: akış saati 3 saat ileri, düzeltildi.")
-            for idx, entry in enumerate(feed.entries[:12]):
+            # Son dakikada tarayıcı 15 başlık okur; bot daha azını okursa bulunan haber adaylarda yoktur
+            for idx, entry in enumerate(feed.entries[:15 if FORCE_MODE == "breaking" else 12]):
                 link = (entry.get("link") or "").strip()
                 title = clean_html(entry.get("title", ""))
                 summary = clean_html(entry.get("summary") or entry.get("description") or "")
@@ -4252,7 +4261,7 @@ PIXABAY_SPORTS_TAGS = (
 
 # Kategori → varsayılan branş (başlık/özette branş kelimesi yoksa)
 _CATEGORY_SPORT = {
-    "SÜPER LİG": "football", "1. LİG": "football", "RESMİ TRANSFER": "football", "TRANSFER": "football",
+    "SÜPER LİG": "football", "TÜRKİYE KUPASI": "football", "1. LİG": "football", "RESMİ TRANSFER": "football", "TRANSFER": "football",
     "AVRUPA": "football", "MİLLİ TAKIM": "football", "FUTBOL": "football", "KADIN FUTBOLU": "football",
     "BASKETBOL": "basketball", "NBA": "basketball", "KADIN BASKETBOLU": "basketball",
     "VOLEYBOL": "volleyball", "KADIN VOLEYBOLU": "volleyball", "FORMULA 1": "racing",
@@ -8019,6 +8028,110 @@ def run_departure_demo(now_tr: datetime, data: dict) -> None:
             print("story", departure_story(art, photo, data), "reels", bool(departure_reel(art, data)))
 
 
+def _publish_spor_breaking(b_article: dict, is_major: bool, data: dict, now_tr: datetime, date_str: str, candidates: list) -> bool:
+    """Seçilmiş son dakika haberini yayınlar: her zaman Story, çok büyükse ayrıca Post. Yayınlandıysa True."""
+    today_key = now_tr.strftime("%Y-%m-%d")
+    b_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(b_article, ARTICLE_BG_IMG, candidates) else None
+    if not departure_story(b_article, b_bg, data):
+        build_single_story_image(b_article, date_str, is_breaking=True, bg_image=b_bg)
+    s_url = upload_to_imgbb(STORY_IMAGE)
+    son_denetim.current_article = b_article
+    b_ok = publish_story(s_url)
+
+    if is_major:
+        build_feed_post_image(
+            b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg,
+            standing=b_article.get("standing_line", "")
+        )
+        departure_card(b_article, b_bg, data, POST_IMAGE)
+        p_url = upload_to_imgbb(POST_IMAGE)
+        b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
+
+    # Kurul reddetse de link işaretlenir (her turda aynı habere takılmasın); sayaç yalnızca yayında artar
+    if not b_ok and not acil.duplicate() and son_denetim.turn_lost() and son_denetim.retry_later(b_article["link"]):
+        print("Son dakika son denetime takıldı; haber işaretlenmedi, sıradaki turda yeniden denenecek.")
+        save_posted(data)
+        return False
+    data["urls"].append(b_article["link"])
+    if not b_ok:
+        print("Son dakika yayınlanamadı (kurul reddi); sayaçlar artırılmadı.")
+        save_posted(data)
+        return False
+    record_recent_topic(data, b_article.get("title_orig") or b_article["title"])
+    data["today_items"].append({
+        "category": b_article["category"],
+        "source": b_article["source"],
+        "title": b_article["title"],
+        **({"title_orig": b_article["title_orig"]} if b_article.get("title_orig") else {}),
+        "sum": str(b_article.get("summary", ""))[:240],
+        "link": b_article.get("link", ""),
+        **({"img": b_article["image_url"]} if b_article.get("image_url") else {}),
+    })
+    data["daily_counts"][today_key]["breaking"] = data["daily_counts"][today_key].get("breaking", 0) + 1
+    data["last_breaking_iso"] = now_tr.isoformat()
+    data["last_source"] = b_article["source"]
+    data["last_category"] = b_article["category"]
+    save_posted(data)
+    write_step_summary("SON DAKİKA", b_article["title"], f"{b_article['category']} • {b_article['source']}")
+    return True
+
+
+BREAKING_MAX_TRIES = 6
+
+
+def _run_breaking(candidates: list, data: dict, now_tr: datetime, date_str: str) -> bool:
+    """Son dakika turu. Seçilen aday elenirse (tekrar, metin/uygunluk denetimi, son denetim) tur boşa gitmez: sıradaki aday
+    denenir; tarayıcının bulduğu haberde bu, aynı olayın başka kaynaktaki hâlidir. Yayınlandıysa True."""
+    pool, reasons, started = list(candidates), [], time.time()
+    for _attempt in range(BREAKING_MAX_TRIES):
+        if time.time() - started - acil.waited_sec() > NEWS_RETRY_MAX_SEC:
+            break
+        son_denetim.begin()
+        art, is_major = pick_breaking_article(pool, max_age_minutes=BREAKING_SCAN_MAX_AGE_MINUTES)
+        if not art:
+            break
+        link = art.get("link")
+        pool = [c for c in pool if c is not art and c.get("link") != link]
+        if _is_duplicate_event_24h(art["title"], art.get("summary", ""), data.get("today_items", [])):
+            print(f"Son dakika adayı bugün zaten paylaşıldı (24s olay kilidi): {art['title']}")
+            reasons.append(f"{art['source']}: bugün zaten paylaşılmış sayıldı")
+            data["urls"].append(link)
+            save_posted(data)
+            continue
+        for _n in desk_review(art):
+            print(f"[KATEGORİ MASASI] {_n}")
+        art["summary"] = enrich_summary_from_url(link, art["summary"], title=art.get("title", ""))
+        if not _spor_metin_hazirla(art, data, now_tr) or not verify_sports_relevance(art):
+            reasons.append(f"{art['source']}: içerik doğrulaması reddetti")
+            continue
+        if _publish_spor_breaking(art, is_major, data, now_tr, date_str, candidates):
+            return True
+        if acil.duplicate() or son_denetim.turn_skipped():
+            return False
+        # Son denetim engellediyse hatalı cümle çıkarılıp aynı haber hemen yeniden denenir (15 dk sonraki tur beklenmez)
+        if son_denetim.turn_lost() and son_denetim.repair_article(art, "FUTBOL"):
+            print("Son denetim sonrası yeniden deneme: aynı haber, hatası düzeltildi")
+            son_denetim.begin()
+            if _publish_spor_breaking(art, is_major, data, now_tr, date_str, candidates):
+                return True
+        reasons.append(f"{art['source']}: yayın denetimi engelledi")
+    print(f"Son {BREAKING_SCAN_MAX_AGE_MINUTES} dakikada kritik Son Dakika spor haberi yok. Sessizce çıkılıyor.")
+    write_step_summary("SON DAKİKA YOK", f"Son {BREAKING_SCAN_MAX_AGE_MINUTES} dakikada kritik spor haberi yok")
+    _report_unshared_urgent(reasons)
+    return False
+
+
+def _report_unshared_urgent(reasons: list) -> None:
+    """Tarayıcının başlattığı tur paylaşamadıysa nedeni Telegram'a yazılır (sessiz gecikme olmasın)."""
+    try:
+        title = json.loads(os.environ.get("ACIL_HABER") or "{}").get("titles", [""])[0]
+    except (ValueError, IndexError, AttributeError):
+        return
+    if title:
+        why = "; ".join(reasons) or "haber botun adayları arasında yok (saat, tazelik ya da başlık filtresi)"
+        send_ops_notification("Acil haber paylaşılamadı", f"{title}\nNeden: {why}", level="warn")
+
+
 def main():
     if not IG_USER_ID or not IG_ACCESS_TOKEN:
         print("IG_USER_ID veya IG_ACCESS_TOKEN eksik.")
@@ -8213,69 +8326,7 @@ def main():
         return
 
     if mode == "breaking":
-        son_denetim.begin()
-        b_article, is_major = pick_breaking_article(candidates, max_age_minutes=BREAKING_SCAN_MAX_AGE_MINUTES)
-        if b_article and _is_duplicate_event_24h(b_article["title"], b_article.get("summary", ""), data.get("today_items", [])):
-            print(f"Son dakika adayı bugün zaten paylaşıldı (24s olay kilidi): {b_article['title']}")
-            data["urls"].append(b_article["link"])
-            save_posted(data)
-            b_article = None
-        if b_article:
-            for _n in desk_review(b_article):
-                print(f"[KATEGORİ MASASI] {_n}")
-            b_article["summary"] = enrich_summary_from_url(b_article["link"], b_article["summary"], title=b_article.get("title", ""))
-            if not _spor_metin_hazirla(b_article, data, now_tr):
-                b_article = None
-        if b_article:
-            if not verify_sports_relevance(b_article):
-                b_article = None
-        if not b_article:
-            print(f"Son {BREAKING_SCAN_MAX_AGE_MINUTES} dakikada kritik Son Dakika spor haberi yok. Sessizce çıkılıyor.")
-            write_step_summary("SON DAKİKA YOK", f"Son {BREAKING_SCAN_MAX_AGE_MINUTES} dakikada kritik spor haberi yok")
-            return
-
-        b_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(b_article, ARTICLE_BG_IMG, candidates) else None
-        if not departure_story(b_article, b_bg, data):
-            build_single_story_image(b_article, date_str, is_breaking=True, bg_image=b_bg)
-        s_url = upload_to_imgbb(STORY_IMAGE)
-        son_denetim.current_article = b_article
-        b_ok = publish_story(s_url)
-
-        if is_major:
-            build_feed_post_image(
-                b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg,
-                standing=b_article.get("standing_line", "")
-            )
-            departure_card(b_article, b_bg, data, POST_IMAGE)
-            p_url = upload_to_imgbb(POST_IMAGE)
-            b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
-
-        # Kurul reddetse de link işaretlenir (her turda aynı habere takılmasın); sayaç yalnızca yayında artar
-        if not b_ok and not acil.duplicate() and son_denetim.turn_lost() and son_denetim.retry_later(b_article["link"]):
-            print("Son dakika son denetime takıldı; haber işaretlenmedi, sıradaki turda yeniden denenecek.")
-            save_posted(data)
-            return
-        data["urls"].append(b_article["link"])
-        if not b_ok:
-            print("Son dakika yayınlanamadı (kurul reddi); sayaçlar artırılmadı.")
-            save_posted(data)
-            return
-        record_recent_topic(data, b_article.get("title_orig") or b_article["title"])
-        data["today_items"].append({
-            "category": b_article["category"],
-            "source": b_article["source"],
-            "title": b_article["title"],
-            **({"title_orig": b_article["title_orig"]} if b_article.get("title_orig") else {}),
-            "sum": str(b_article.get("summary", ""))[:240],
-            "link": b_article.get("link", ""),
-            **({"img": b_article["image_url"]} if b_article.get("image_url") else {}),
-        })
-        data["daily_counts"][today_key]["breaking"] = data["daily_counts"][today_key].get("breaking", 0) + 1
-        data["last_breaking_iso"] = now_tr.isoformat()
-        data["last_source"] = b_article["source"]
-        data["last_category"] = b_article["category"]
-        save_posted(data)
-        write_step_summary("SON DAKİKA", b_article["title"], f"{b_article['category']} • {b_article['source']}")
+        _run_breaking(candidates, data, now_tr, date_str)
         return
 
     # Haber turu: son denetim engellerse önce hatalı cümle çıkarılıp aynı haber, olmazsa sıradaki haber denenir (tur boşa gitmesin)
@@ -8293,7 +8344,7 @@ def main():
         print("Son denetim sonrası yeniden deneme: " + ("aynı haber, hatası düzeltildi" if forced else "sıradaki haber"))
 
 
-_FOOTBALL_CATEGORIES = ("SÜPER LİG", "1. LİG", "AVRUPA", "MİLLİ TAKIM", "TRANSFER", "RESMİ TRANSFER")
+_FOOTBALL_CATEGORIES = ("SÜPER LİG", "TÜRKİYE KUPASI", "1. LİG", "AVRUPA", "MİLLİ TAKIM", "TRANSFER", "RESMİ TRANSFER")
 NEWS_RETRY_MAX_SEC = 5 * 60  # yeniden deneme bu süreden sonra başlamaz (workflow zaman sınırı)
 
 

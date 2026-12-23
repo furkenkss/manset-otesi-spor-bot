@@ -79,9 +79,11 @@ def quake_reason(title: str, summary: str) -> str:
     return category_desks.major_earthquake_reason(f"{title} {summary}", title=title)
 
 
-def find_big_news(items: list[dict], now_ts: float, kind: str) -> dict | None:
+def find_big_news(items: list[dict], now_ts: float, kind: str, skip=None) -> dict | None:
     """Kesin dilli büyük haber: en az 2 farklı kaynak (biri 1. kademe) aynı olayı yazıyorsa. Büyük depremde 1. kademe tek
-    kaynak yeter (ana botun Afet Masası da öyle). items: {source, tier, title, summary, pub_ts}."""
+    kaynak yeter (ana botun Afet Masası da öyle). items: {source, tier, title, summary, pub_ts}.
+    skip(başlıklar): zaten paylaşılmış olay atlanır, arkasındaki başka büyük haber gölgede kalmaz."""
+    skip = skip or (lambda titles: False)
     rx = _NEWS_RE if kind == "haber" else _SPORT_RE
     fresh = []
     for it in items:
@@ -91,13 +93,13 @@ def find_big_news(items: list[dict], now_ts: float, kind: str) -> dict | None:
         t = low(it["title"])
         if _SOFT_RE.search(t):
             continue
-        if kind == "haber" and it.get("tier") == 1 and quake_reason(it["title"], it.get("summary", "")):
+        if kind == "haber" and it.get("tier") == 1 and quake_reason(it["title"], it.get("summary", "")) and not skip([it["title"]]):
             return {"titles": [it["title"]], "sources": [it["source"]]}
         if rx.search(t) and not (kind == "spor" and _ROUTINE_RE.search(t)):
             fresh.append(it)
     for it in fresh:
         same = [o for o in fresh if len(_stems(it["title"]) & _stems(o["title"])) >= 3]
-        if len({o["source"] for o in same}) >= 2 and any(o.get("tier") == 1 for o in same):
+        if len({o["source"] for o in same}) >= 2 and any(o.get("tier") == 1 for o in same) and not skip([o["title"] for o in same][:3]):
             return {"titles": [o["title"] for o in same][:3], "sources": sorted({o["source"] for o in same})}
     return None
 
@@ -252,13 +254,12 @@ def start_bot(kind: str, reason: str, gap_min: int, dry: bool, now_ts: float, fo
 
 def scan_news(kind: str, items: list[dict], posted: dict, dry: bool) -> bool:
     now_ts, now_tr = time.time(), datetime.now(TR_TZ)
-    hit = find_big_news(items, now_ts, kind)
+    hit = find_big_news(items, now_ts, kind, skip=lambda titles: already_shared(posted, titles))
     if not hit:
         print("Acil büyük haber yok.")
         return False
     print(f"BULUNDU: {hit['sources']}: {hit['titles']}")
-    why = blocked_reason(posted, now_tr) or news_limit(posted, now_tr) or \
-        ("zaten paylaşılmış" if already_shared(posted, hit["titles"]) else "")
+    why = blocked_reason(posted, now_tr) or news_limit(posted, now_tr)
     if why:
         print(f"Tur başlatılmadı: {why}.")
         return False

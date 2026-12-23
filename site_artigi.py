@@ -20,6 +20,10 @@ _PREFIX_RE = re.compile(rf"^\s*(?:HABERLER\s+)?(?:Son Dakika Haberleri|(?:{_W}\s
 _TAIL_RE = re.compile(
     r"\s*(?:Haberlerimizi Google['’]?\s?da Takip Edin|(?:Haberin\s+)?Devamı için tıklayınız|"
     r"\|\s*(?:Anadolu Ajansı|NTV|TRT Haber|Hürriyet|Milliyet|Sabah|Sözcü)\s*$)[\s.!]*", re.I)
+# Haber metninin içine karışan bülten / "tercih edilen kaynak" çağrısı cümlesi (23.12.2026: son denetim Reels'i engelledi)
+_PROMO_RE = re.compile(
+    r"(?:Gelişmelerden anında haberdar olun|(?:Türkiye ve [Dd]ünyadaki )?[Ee]n güncel gelişmelerden haberdar olmak|"
+    r"Google['’]?\s?da tercih edilen kaynak)[^.!?…]*[.!?…]?")
 # Anadolu Ajansı dil menüsü: "... EDITION Türkçe English ... Bahasa Indonesia Español Spor Futbol <başlık> <haber>"
 _EDITION_RE = re.compile(r"\bEDITION\s+Türkçe\s+English\b.{0,160}?\bEspañol\b\s*", re.S)
 # Fotoğraf künyesi: "Reuters Son olarak ..." ("Reuters Haber Ajansı", "Reuters'a konuşan" dokunulmaz)
@@ -43,7 +47,7 @@ def _low(s: str) -> str:
 def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
-    out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", text)).strip())
+    out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", _PROMO_RE.sub(" ", text))).strip())
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
         out = no_credit
