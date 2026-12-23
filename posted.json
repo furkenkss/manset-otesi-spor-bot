@@ -93,7 +93,9 @@
     "https://www.fotospor.com.tr/basketbol/anadolu-efese-maccabi-oncesi-dozier-ve-fernandodan-iyi-haber-719958",
     "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-resmen-aciklandi-p393025",
     "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201",
-    "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi"
+    "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
+    "https://www.hurriyet.com.tr/sporarena/fenerbahcede-kerem-akturkoglu-ve-dorgeles-nenenin-performansi-portekiz-basininda-gollerine-geri-dondu-43424133",
+    "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-son-16-turuna-yukseldi/4168650"
   ],
   "today_items": [
     {
@@ -361,19 +363,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1797943619.9313402,
-      "kw": [
-        "aras",
-        "deplasmanda",
-        "etti",
-        "fenerbahçe",
-        "kargo",
-        "mağlup",
-        "medicana"
-      ],
-      "title": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti!"
-    },
-    {
       "ts": 1797945378.675522,
       "kw": [
         "beşiktaşlılar",
@@ -599,7 +588,7 @@
     "1912": 1797966796.4396012,
     "0542": 1798004573.1821144,
     "0612": 1798006371.3767338,
-    "1242": 1797943368.5792162,
+    "1242": 1798029767.7696877,
     "1512": 1797952378.1553588,
     "1524": 1797953092.3424869,
     "breaking-16": 1797956627.9651039,
@@ -918,14 +907,14 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "47074e13ae",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1039,7 +1028,7 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
     {
       "d": "2026-12-20",
@@ -1385,7 +1374,7 @@
     },
     "2026-12-23": {
       "publish": 84,
-      "other": 33
+      "other": 35
     }
   },
   "video_specials": {
@@ -1675,7 +1664,7 @@
   "ai_illustrations": {
     "2026-12-21": 16,
     "2026-12-22": 29,
-    "2026-12-23": 8
+    "2026-12-23": 15
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1687,8 +1676,8 @@
       "red": 15
     },
     "2026-12-23": {
-      "onay": 1,
-      "red": 7
+      "onay": 2,
+      "red": 13
     }
   },
   "video_matches_done": [
@@ -1802,7 +1791,7 @@
       "2026-12-23": {
         "onay": 21,
         "duzeltme": 3,
-        "engel": 2
+        "engel": 4
       }
     }
   },
