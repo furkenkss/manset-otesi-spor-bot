@@ -109,19 +109,10 @@
     "https://www.fotospor.com.tr/futbol/fenerbahce-arsavev-ilk-yariyi-zirvede-tamamladi-719993",
     "https://www.fotospor.com.tr/basketbol/galatasaray-mct-technic-cibona-zagreb-85-56-mac-sonucu-720001",
     "https://www.aspor.com.tr/galatasaray/2026/12/23/mus-spor-galibiyetinin-ardindan-okan-buruktan-zemin-aciklamasi",
-    "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158"
+    "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158",
+    "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday"
   ],
   "today_items": [
-    {
-      "category": "RESMİ TRANSFER",
-      "source": "NTV Spor",
-      "title": "Nübel'den flaş Süper Lig itirafı \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
-      "title_orig": "Nübel'den flaş Süper Lig itirafı! \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
-      "sum": "Resmi Beşiktaş'ın sezon başında kadrosuna kattığı Alman kaleci Alexander Nübel, RTL Sport'a çok özel açıklamalarda bulundu. Soru: “Mario Basler Süper Lig için ‘emekli ligi’ diyor, Didi Hamann ise Leroy Sane'nin kariyerini bitirdiğini söylüy",
-      "link": "https://www.ntvspor.net/futbol/galeri-nubelden-flas-super-lig-itirafi-baska-bir-seviyede-diyerek-3-isim-verdi-biri-ezeli-rakipten-435234",
-      "img": "https://images.ntvspor.net/images/94356-144981.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -291,6 +282,16 @@
       "sum": "Türkiye Kupası'nı 19 kezle en çok kazanan takım ünvanına sahip Galatasaray, bu sezon 5. turdan dahil olduğu organizasyonda Nesine 2. Lig ekibi Muşspor'u konuk etti. Maçın 12. dakikasında Galatasaray öne geçti. Orta alanda topu alan Nhaga'nı",
       "link": "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158",
       "d": "2026-12-23"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday",
+      "title_orig": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday!",
+      "sum": "Real Madrid'de forma giyen milli futbolcu Arda Güler, LaLiga'da aralık ayının oyuncusu ödülüne aday gösterildi. Ödülün diğer adayları Barcelona'dan Raphinha, Ral Betis'ten Isco, Athletic Bilbao'dan Aymeric Laporte ve Alaves'ten Toni Martine",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday",
+      "img": "https://iaaspr.tmgrup.com.tr/9d53b4/1200/1200/20/0/553/533?u=https://iaspr.tmgrup.com.tr/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday-1798051589501.jpeg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -327,17 +328,17 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 9,
+      "reels": 10,
       "posts": 7,
       "stories": 16,
       "breaking": 3,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T23:04:14.935839+03:00",
+  "last_post_iso": "2026-12-23T23:39:47.414166+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -371,18 +372,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797971218.222004,
-      "kw": [
-        "davada",
-        "diego",
-        "ilgili",
-        "maradona",
-        "çıktı",
-        "ölümüyle"
-      ],
-      "title": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı"
-    },
     {
       "ts": 1797978612.6450126,
       "kw": [
@@ -598,6 +587,19 @@
         "ziraat"
       ],
       "title": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı"
+    },
+    {
+      "ts": 1798058579.0106926,
+      "kw": [
+        "aday",
+        "arda",
+        "ayın",
+        "güler",
+        "laliga",
+        "oyuncusu",
+        "ödülüne"
+      ],
+      "title": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday!"
     }
   ],
   "posted_scores": [
@@ -648,7 +650,7 @@
     "1942": 1798054977.3445067,
     "1039": 1798022384.1591,
     "1127": 1798025269.5328658,
-    "2039": 1797885588.8587425,
+    "2039": 1798058387.7953136,
     "2117": 1797974277.237503,
     "1313": 1798031625.2373374,
     "breaking-22": 1797891827.8991036,
@@ -675,10 +677,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797884802.5,
-        "feed"
-      ],
       [
         1797885988.8,
         "feed"
@@ -954,6 +952,10 @@
       [
         1798056549.1,
         "feed"
+      ],
+      [
+        1798058578.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -964,24 +966,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798054551.9,
-      "usage": 41,
+      "ts": 1798058387.8,
+      "usage": 38,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "2641508ce1",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1797971218.2,
-        "0b572ad3b7247be3"
-      ],
       [
         1797975667.7,
         "39b9fd2d5df12ac8"
@@ -1057,6 +1055,10 @@
       [
         1798056549.1,
         "c6d5b787a605e9a7"
+      ],
+      [
+        1798058578.9,
+        "f2839c0faf5560ae"
       ]
     ],
     "cooldown_warmup": true,
@@ -1089,19 +1091,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Genclerbirli 2-1 Çorum FK",
-      "s": "",
-      "c": "SÜPER LİG",
-      "k": "score",
-      "h": "Genclerbirli",
-      "a": "Çorum FK",
-      "hs": 2,
-      "as": 1
-    },
     {
       "d": "2026-12-20",
       "t": "Beşiktaş 3-0 Çaykur Rizespor",
@@ -1415,6 +1406,12 @@
       "t": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı",
       "s": "Türkiye Kupası'nı 19 kezle en çok kazanan takım ünvanına sahip Galatasaray, bu sezon 5. turdan dahil olduğu organizasyonda Nesine 2. Lig ekibi Muşspor'u konuk etti. Maçın 12. dakikasında Galatasaray öne geçti. Orta alanda topu alan Nhaga'nı",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday",
+      "s": "Real Madrid'de forma giyen milli futbolcu Arda Güler, LaLiga'da aralık ayının oyuncusu ödülüne aday gösterildi. Ödülün diğer adayları Barcelona'dan Raphinha, Ral Betis'ten Isco, Athletic Bilbao'dan Aymeric Laporte ve Alaves'ten Toni Martine",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1434,8 +1431,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 150,
-      "other": 65
+      "publish": 154,
+      "other": 67
     }
   },
   "video_specials": {
@@ -1849,7 +1846,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 38,
+        "onay": 39,
         "duzeltme": 3,
         "engel": 6
       }
@@ -1860,10 +1857,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797971254.6,
-        "2643416162807840"
-      ],
       [
         1797975702.5,
         "2386764868779099"
@@ -1931,6 +1924,10 @@
       [
         1798056581.9,
         "1706581177541240"
+      ],
+      [
+        1798058610.6,
+        "2430404024446747"
       ]
     ]
   },
