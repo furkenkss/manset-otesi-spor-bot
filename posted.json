@@ -327,7 +327,7 @@
     "2026-12-23": {
       "reels": 9,
       "posts": 6,
-      "stories": 15,
+      "stories": 16,
       "breaking": 3,
       "originals": 1
     }
@@ -593,7 +593,8 @@
     "2026-12-20|tur.1|Beşiktaş|Çaykur Rizespor",
     "2026-12-20|tur.1|Samsunspor|Gaziantep FK",
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor",
-    "2026-12-22|Türkiye Kupası|Fenerbahçe|Erzincanspor"
+    "2026-12-22|Türkiye Kupası|Fenerbahçe|Erzincanspor",
+    "2026-12-23|Türkiye Kupası|Galatasaray|Muş Spor"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -658,10 +659,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797880746.9,
-        "feed"
-      ],
       [
         1797882273.5,
         "story"
@@ -937,6 +934,10 @@
       [
         1798053377.2,
         "feed"
+      ],
+      [
+        1798053993.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -951,7 +952,7 @@
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "f08de2e626",
+    "last_tagset": "56d07ee019",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1425,8 +1426,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 142,
-      "other": 60
+      "publish": 145,
+      "other": 63
     }
   },
   "video_specials": {
@@ -1840,9 +1841,9 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 36,
+        "onay": 37,
         "duzeltme": 3,
-        "engel": 5
+        "engel": 6
       }
     }
   },
