@@ -48,6 +48,7 @@ bot.write_step_summary = lambda *a, **k: None
 bot.video_reels.render_data_reel = lambda *a, **k: {"credit": "", "records": []}
 bot.video_reels.fetch_recent_quakes = lambda **k: ([], "")
 if KIND == "sport":
+    bot.haftalik_siralama.due = lambda *a: None  # haftalık sıralama serisi ayrı test edilir (tests/test_haftalik_siralama.py)
     bot.fetch_espn_scoreboard = lambda *a, **k: []
     bot.fetch_superlig_standings = lambda *a, **k: []
     bot.fetch_mackolik_fixtures = lambda *a, **k: []
