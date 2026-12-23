@@ -103,19 +103,10 @@
     "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119",
     "https://www.sozcu.com.tr/italya-dan-getirilen-cimler-rams-park-a-seriliyor-galatasaray-taraftarinin-bekledigi-haber-geldi-p393077",
     "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri Beşiktaşlılar mest oldu",
-      "title_orig": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri neye uğradığını şaşırdı! Beşiktaşlılar mest oldu",
-      "sum": "Beşiktaş'ın yıldız golcüsü Dusan Vlahovic, performansıyla Avrupa'da da gözleri üzerine çevirdi. Son olarak İtalyan basını, Sırp futbolcu için 2 Premier Lig takımının teklif yapmaya hazır olduğunu belirtti. Nicolo Schira'nın haberine göre, D",
-      "link": "https://www.ntvspor.net/futbol/galeri-vlahovicin-niyetini-ogrenen-premier-lig-kulupleri-neye-ugradigini-sasirdi-besiktaslilar-mest-oldu-435220",
-      "img": "https://images.ntvspor.net/images/m23n523n523n52-704991.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "AjansSpor",
@@ -288,6 +279,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret",
       "img": "https://iaaspr.tmgrup.com.tr/613b80/1200/1200/0/0/715/715?u=https://iaspr.tmgrup.com.tr/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret-1798039075020.jpeg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
+      "title_orig": "Fenerbahçe'ye Arsenal'den transfer yanıtı! Cristhian Mosquera için resmi açıklama",
+      "sum": "Arsenal Teknik Direktörü Mikel Arteta, Fenerbahçe'nin transfer gündeminde yer alan Cristhian Mosquera'nın geleceği hakkında açıklamalarda bulundu. İspanyol teknik adam, genç savunmacıyı kadroda tutmak istediklerini belirterek ayrılığa kapıy",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama",
+      "img": "https://iaaspr.tmgrup.com.tr/fa99ad/0/0/0/0/2048/1366?u=https://iaspr.tmgrup.com.tr/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama-1798039987747.jpeg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -327,14 +328,14 @@
       "reels": 7,
       "posts": 5,
       "stories": 14,
-      "breaking": 2,
+      "breaking": 3,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T18:13:41.418567+03:00",
-  "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
+  "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
   "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -586,6 +587,20 @@
         "çocuklara"
       ],
       "title": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret!"
+    },
+    {
+      "ts": 1798043291.4606879,
+      "kw": [
+        "arsenal",
+        "açıklama",
+        "cristhian",
+        "fenerbahçe",
+        "mosquera",
+        "resmi",
+        "transfer",
+        "yanıtı"
+      ],
+      "title": "Fenerbahçe'ye Arsenal'den transfer yanıtı! Cristhian Mosquera için resmi açıklama"
     }
   ],
   "posted_scores": [
@@ -624,7 +639,7 @@
     "1242": 1798029767.7696877,
     "1512": 1798038821.4198306,
     "1524": 1798039492.9350543,
-    "breaking-16": 1797956627.9651039,
+    "breaking-16": 1798043054.5608916,
     "1642": 1797957875.5132294,
     "0742": 1798011794.7598252,
     "1727": 1797977608.0888186,
@@ -947,6 +962,14 @@
       [
         1798042141.6,
         "story"
+      ],
+      [
+        1798043112.5,
+        "story"
+      ],
+      [
+        1798043291.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -961,14 +984,14 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "940d340031",
+    "last_tagset": "cb85961ac4",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1054,6 +1077,10 @@
       [
         1798042033.5,
         "f463ebe52aafd69c"
+      ],
+      [
+        1798043291.3,
+        "72c7d85d6cb30b33"
       ]
     ],
     "cooldown_warmup": true,
@@ -1088,12 +1115,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor",
-      "s": "",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-20",
       "t": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!",
@@ -1412,6 +1433,12 @@
       "t": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret",
       "s": "Fenerbahçeli milli futbolcu Kerem Aktürkoğlu, soykırımcı İsrail'in Filistin'de sürdürdüğü zulme sessiz kalmayarak anlamlı bir harekete imza attı. Sadece sahadaki performansıyla değil, toplumsal duyarlılığıyla da sık sık gündeme gelen başarı",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
+      "s": "Arsenal Teknik Direktörü Mikel Arteta, Fenerbahçe'nin transfer gündeminde yer alan Cristhian Mosquera'nın geleceği hakkında açıklamalarda bulundu. İspanyol teknik adam, genç savunmacıyı kadroda tutmak istediklerini belirterek ayrılığa kapıy",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1431,8 +1458,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 118,
-      "other": 52
+      "publish": 126,
+      "other": 54
     }
   },
   "video_specials": {
@@ -1846,7 +1873,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 30,
+        "onay": 32,
         "duzeltme": 3,
         "engel": 5
       }
@@ -1928,6 +1955,10 @@
       [
         1798042175.1,
         "1003603175843727"
+      ],
+      [
+        1798043325.4,
+        "4762610130730794"
       ]
     ]
   },
