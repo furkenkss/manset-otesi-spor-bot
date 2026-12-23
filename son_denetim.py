@@ -26,6 +26,7 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 import aciklama_denetcisi
+import kalite
 from gemini_client import generate_content
 
 STATE_KEY = "son_denetim"
@@ -225,8 +226,8 @@ def rule_issues(kind: str, images: list, caption: str) -> list:
         issues.append("görsel/video dosyası okunamadı")
     elif (all if kind == "reel" else any)(_blank(im) for im in images):
         issues.append("görsel boş ya da tek renk")
-    if kind != "reel" and any(im.width < 600 or im.height < 600 for im in images):
-        issues.append("görsel çok küçük")
+    if kind != "reel" and any(im.width < kalite.MIN_W or im.height < (kalite.STORY_H if kind == "story" else 600) for im in images):
+        issues.append("görsel Full HD ölçüsünün altında (en az 1080 genişlik, Story 1080x1920)")
     if kind != "story":
         if len((caption or "").strip()) < 20:
             issues.append("açıklama boş")

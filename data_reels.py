@@ -27,6 +27,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 import takim_logo
 from contrast import readable_on_dark
+import kalite
 
 # ----------------------------------------------------------------------------
 # Sabitler
@@ -470,7 +471,7 @@ def _encode(frames_iter, out_path, fps, duration, audio_path=None):
     if audio_path:
         cmd += ["-i", str(audio_path), "-map", "0:v", "-map", "1:a",
                 "-c:a", "aac", "-b:a", "128k", "-shortest", "-t", f"{duration:.3f}"]
-    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+    cmd += [*kalite.VIDEO,
             "-movflags", "+faststart", str(out_path)]
     errf = tempfile.TemporaryFile()
     try:

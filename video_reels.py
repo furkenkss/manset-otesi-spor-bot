@@ -34,6 +34,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import takim_logo
 from contrast import readable_on_dark, text_on
+import kalite
 
 W, H = 1080, 1920
 FPS = 30
@@ -741,7 +742,7 @@ def compose_segments_reel(segments: list[dict], out_mp4: Path, music_m4a: Path, 
         last = "g"
     fc.append(f"[{last}][{bar_idx}:v]overlay=x='-W+(W*t/{duration:.2f})':y=H-10:format=auto,format=yuv420p[v]")
     cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{a_idx}:a", "-t", f"{duration:.2f}", "-r", str(FPS),
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+            *kalite.VIDEO,
             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
@@ -896,7 +897,7 @@ def _compose_with_persistent_overlay(segs, overlay_png, out_mp4, music, duration
     fc.append(f"[v1][{b}:v]overlay=0:0:format=auto[v2]")
     fc.append(f"[v2][{bar}:v]overlay=x='-W+(W*t/{duration:.2f})':y=H-10:format=auto,format=yuv420p[v]")
     cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", f"{a}:a", "-t", f"{duration:.2f}", "-r", str(FPS),
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+            *kalite.VIDEO,
             "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
@@ -1034,8 +1035,7 @@ def photo_to_clip(img: Path, out_mp4: Path, duration: float, motion: str = "zoom
               f"format=yuv420p[v]")
     try:
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(img), "-filter_complex", fc,
-                            "-map", "[v]", "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast",
-                            "-crf", "20", "-pix_fmt", "yuv420p", str(out_mp4)], capture_output=True, text=True, timeout=120)
+                            "-map", "[v]", "-frames:v", str(frames), *kalite.ARA_VIDEO, str(out_mp4)], capture_output=True, text=True, timeout=120)
         if r.returncode != 0 or not out_mp4.exists():
             print(f"Fotoğraf klibi üretilemedi: {r.stderr[-300:]}")
             return None
@@ -1055,8 +1055,7 @@ def video_to_framed_clip(src: Path, out_mp4: Path, duration: float, top: int = 3
           f"[bg][fg]overlay=0:{top},fps={FPS},format=yuv420p[v]")
     try:
         r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src), "-t", f"{duration:.2f}",
-                            "-filter_complex", fc, "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast",
-                            "-crf", "20", "-pix_fmt", "yuv420p", str(out_mp4)], capture_output=True, text=True, timeout=180)
+                            "-filter_complex", fc, "-map", "[v]", "-an", *kalite.ARA_VIDEO, str(out_mp4)], capture_output=True, text=True, timeout=180)
         if r.returncode != 0 or not out_mp4.exists():
             print(f"Haber videosu çerçevelenemedi: {r.stderr[-300:]}")
             return None
@@ -1340,7 +1339,7 @@ def fetch_unsplash_photo(queries: list[str], out_path: Path, used: set | None = 
                     im.load()
                     ok = im.width >= 800 and im.height >= 450
                     if im.mode != "RGB" or im.format != "JPEG":
-                        im.convert("RGB").save(out_path, format="JPEG", quality=94)
+                        im.convert("RGB").save(out_path, format="JPEG", **kalite.JPEG)
                 if not ok:
                     continue
             except Exception as exc:

@@ -10,25 +10,54 @@ from __future__ import annotations
 import html
 import io
 import re
+import shutil
+from pathlib import Path
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
+import kalite
+
 GOOD_W, GOOD_H = 1920, 1080   # bu ölçüdeki fotoğraf için daha büyüğü aranmaz
 MAX_SIDE = 2880               # daha büyüğü küçültülür (6000x4000 ajans fotoğrafı işlemleri yavaşlatmasın)
 MAX_TRIES = 4                 # fotoğraf başına en çok ek indirme
+MAX_OTHERS = 2                # küçük fotoğrafta denenecek başka kaynak
 MAX_BYTES = 20_000_000
 MIN_DETAIL = 1.0              # bundan az yeni ayrıntı getiren "büyük" kopya, şişirilmiş kopyadır
 _UA = {"User-Agent": "Mozilla/5.0"}
 _IMG_URL_RE = re.compile(r"""https?:(?:\\?/){2}[^"'\s<>()]+?\.(?:jpe?g|png|webp)(?:\?[^"'\s<>()]*)?""", re.I)
 
 
-_width = 0
+_width = GOOD_W
 
 
-def last_width() -> int:
-    """Son indirilen fotoğrafın, bizim büyütmemizden önceki gerçek genişliği."""
-    return _width
+def begin() -> None:
+    """Yeni haber için fotoğraf aranıyor (kendi çizdiğimiz harita gibi indirilmeyen görsel "küçük" sayılmasın)."""
+    global _width
+    _width = GOOD_W
+
+
+def small() -> bool:
+    """Son indirilen fotoğraf (bizim büyütmemizden önce) 1080 pikselden dar mı?"""
+    return _width < kalite.MIN_W
+
+
+def prefer_large(out_img: Path, others, fetch) -> None:
+    """out_img'deki fotoğraf küçükse aynı olayın başka kaynaktaki büyük fotoğrafıyla değiştirir; yoksa dokunmaz.
+    others: aynı olayın diğer haberleri. fetch(haber, yol): fotoğrafı indirip denetleyen fonksiyon."""
+    if not small():
+        return
+    tmp = out_img.with_name(out_img.stem + "_buyuk" + out_img.suffix)
+    try:
+        for b in list(others)[:MAX_OTHERS]:
+            if fetch(b, tmp) and not small():
+                shutil.move(str(tmp), str(out_img))
+                print(f"Küçük fotoğraf yerine aynı olayın büyük fotoğrafı: {b.get('source', '')}")
+                return
+    except Exception as exc:
+        print(f"Büyük fotoğraf için başka kaynak denenemedi: {type(exc).__name__}")
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def _rules(url: str) -> list:
@@ -85,9 +114,9 @@ def larger_urls(url: str, page: str = "", min_w: int = 0) -> list:
         for raw in _IMG_URL_RE.findall(page):
             u = html.unescape(raw.replace("\\/", "/").replace("\\u0026", "&")).rstrip("\\")
             if _file_key(u) == key:
-                out += _rules(u)
-                if not 0 < _named_width(u) <= min_w:
-                    out.append(u)
+                rules = _rules(u)  # aslı biliniyorsa ölçülü kopya denenmez: küçük aslın şişirilmişi olabilir
+                if rules or not 0 < _named_width(u) <= min_w:
+                    out += rules or [u]
     seen, uniq = {url}, []
     for u in out:
         u = urljoin(url, u)

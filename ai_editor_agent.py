@@ -40,6 +40,7 @@ from typing import Optional
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from graph_config import GRAPH_BASE
 from gemini_client import generate_content
+import kalite
 
 try:
     import requests as _default_requests
@@ -233,7 +234,7 @@ def build_highlight_cover(label: str, out_path: Path | str, accent=(56, 189, 248
     lb = draw.textbbox((0, 0), txt, font=f_lbl)
     draw.text(((size - (lb[2] - lb[0])) // 2, 575), txt, font=f_lbl, fill=(248, 250, 252))
     img = apply_subtle_vignette(img, 0.25)
-    img.save(out, "JPEG", quality=95)
+    img.save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -283,7 +284,7 @@ def build_h2h_derby_card(
     draw.line([(72, 1240), (w - 72, 1240)], fill=(45, 58, 82), width=2)
     draw.text((72, 1266), "MÖ", font=_load_font(30, bold=True), fill=(56, 189, 248))
     draw.text((138, 1268), handle, font=_load_font(28, bold=False), fill=(205, 215, 230))
-    apply_subtle_vignette(img, 0.22).save(out, "JPEG", quality=95)
+    apply_subtle_vignette(img, 0.22).save(out, "JPEG", **kalite.JPEG)
     return out
 
 
@@ -558,7 +559,7 @@ def build_quote_card(quote_text: str, speaker: str, role: str, out_path: Path | 
     draw.line([(80, 1240), (w - 80, 1240)], fill=(45, 58, 82), width=2)
     draw.text((80, 1266), "MÖ", font=_load_font(30, bold=True), fill=accent)
     draw.text((146, 1268), handle, font=_load_font(28, bold=False), fill=(205, 215, 230))
-    apply_subtle_vignette(img, 0.24).save(out, "JPEG", quality=95)
+    apply_subtle_vignette(img, 0.24).save(out, "JPEG", **kalite.JPEG)
     return out
 
 

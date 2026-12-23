@@ -26,6 +26,7 @@ import requests
 from PIL import Image, ImageFont
 
 import takim_logo
+import kalite
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "assets" / "fonts"
@@ -456,7 +457,7 @@ def render(style: str, info: dict, photo: Path, out: Path, day: datetime, focus:
         with Image.open(shot) as im:
             if im.width < W or im.height < H:
                 raise RuntimeError(f"ekran görüntüsü küçük: {im.size}")
-            im.convert("RGB").crop((0, 0, W, H)).save(out, format="JPEG", quality=94)
+            im.convert("RGB").crop((0, 0, W, H)).save(out, format="JPEG", **kalite.JPEG)
         return Path(out)
     except Exception as exc:
         print(f"[YOLLAR AYRILDI] çizilemedi: {type(exc).__name__}: {str(exc)[:200]}")

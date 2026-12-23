@@ -46,12 +46,13 @@ def one(job):
         out.append(f"## {src} | {e.get('title', '')[:50]}")
         for u in urls[:2]:
             out.append(f"  ASIL {size(u)} {u[:200]}")
-            for c in fb.larger_urls(u, page)[:7]:
+            for c in fb.larger_urls(u, page)[:fb.MAX_TRIES]:
                 out.append(f"     -> {size(c)} {c[:200]}")
             try:
                 c0 = requests.get(u, timeout=15, headers=fb._UA).content
                 c1 = fb.best(c0, u, page, urls, requests)
-                out.append(f"  SONUC {Image.open(io.BytesIO(c0)).size} => {Image.open(io.BytesIO(c1)).size}")
+                i0, i1 = fb._open(c0), fb._open(c1)
+                out.append(f"  SONUC {src}: {i0.size} {len(c0) // 1024}KB => {i1.size} {len(c1) // 1024}KB" + (f" ayrinti {fb._detail(i1, i0.width):.1f}" if i1.width > i0.width else ""))
             except Exception as x:
                 out.append(f"  SONUC {type(x).__name__}")
         big = collections.Counter(re.sub(r"\d{5,}", "N", x.replace("\\/", "/"))[:140] for x in fb._IMG_URL_RE.findall(page) if re.search(r"1920|2048|1600|/0x0/|original", x))

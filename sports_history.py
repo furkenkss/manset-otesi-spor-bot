@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import takim_logo
 from contrast import readable_on_dark, text_on
+import kalite
 
 BANK_PATH = Path(__file__).with_name("assets") / "spor_tarihte_bugun.json"
 W, H = 1080, 1920
@@ -507,7 +508,7 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     d.text((margin + 74, fy + 28), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - margin, fy + 28), "MANŞET ÖTESİ SPOR", font=_font(22, True), fill=MUTED, anchor="rm")
 
-    canvas.convert("RGB").save(out_path, format="JPEG", quality=93)
+    canvas.convert("RGB").save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
 

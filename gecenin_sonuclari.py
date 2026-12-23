@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 import sports_cards as sc
 import takim_logo
 from contrast import readable_on_dark, text_on
+import kalite
 
 TR_MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 TR_DAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
@@ -314,7 +315,7 @@ def build_cards(sections: list, out_prefix: str, label: str, logo_fn=None, max_s
                 i += 1
         sc._footer(d, ACCENT, "")
         p = Path(f"{out_prefix}_{pi}.jpg")
-        img.save(p, format="JPEG", quality=93)
+        img.save(p, format="JPEG", **kalite.JPEG)
         paths.append(p)
     return paths
 
@@ -409,5 +410,5 @@ def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_l
     d.text((130, footer_top + 49), sc.HANDLE, font=sc._font(28, True), fill=sc.WHITE, anchor="lm")
     if hidden:
         d.text((W - 64, footer_top + 49), f"+{hidden} maç daha", font=sc._font(24), fill=sc.MUTED, anchor="rm")
-    img.save(out_path, format="JPEG", quality=93)
+    img.save(out_path, format="JPEG", **kalite.JPEG)
     return hidden
