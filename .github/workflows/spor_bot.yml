@@ -69,6 +69,11 @@ on:
           - gecenin_sonuclari  # yalnız dry_run ile: dünün Gecenin Sonuçları carousel + Story denemesi
           - mac_gunu_karti  # yalnız dry_run ile: sıradaki büyük kulüp maçlarının Maç Günü kartı denemesi
           - fikstur  # yalnız dry_run ile: 7 günlük fikstür kaynak teşhisi, EuroLeague'li carousel ve Süper Lig fikstür Reels'i
+      acil_haber:
+        description: 'Acil tarayıcı doldurur: bulduğu haberin başlıkları ve kaynakları (elle BOŞ bırak)'
+        required: false
+        default: ''
+        type: string
       slot:
         description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
         required: false
@@ -203,6 +208,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # acil.py: çalışan turlar ve güncel posted.json (yalnız okur)
           ACIL: ${{ github.event_name == 'workflow_dispatch' && inputs.slot == '' && !inputs.dry_run && '1' || '0' }}
+          ACIL_HABER: ${{ inputs.acil_haber }}
           # Opsiyonel repo degiskenleri (Settings > Variables > Actions); bos ise kod varsayilani kullanilir
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}

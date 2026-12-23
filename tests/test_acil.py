@@ -178,4 +178,40 @@ try:
 except SystemExit as exc:
     assert exc.code == 0 and saved
 assert not posts
+# 10) Richarlison (23.12.2026): CNN Türk saati 3 saat ileri olduğu için bot tek kaynak görmüştü; tarayıcının bulgusu bota geçer
+f = at.fix_clock([now + 175 * 60, now + 100 * 60, now - 5 * 60, 0.0], now)
+assert [round((now - x) / 60) for x in f[:3]] == [5, 80, 185] and f[3] == 0.0
+assert at.fix_clock([now + 170 * 60, now - 60], now) == [now - 10 * 60, now - 60], "tek ileri damga yalnız kendisi düzelir"
+assert at.fix_clock([now - 60, now + 60], now) == [now - 60, now + 60]
+R1, R2 = "Trabzonspor'da Richarlison imzayı attı!", "Richarlison imzayı attı! İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti..."
+hit = at.find_big_news([it("CNN Türk Spor", R1), it("AjansSpor", R2, 2)], now, "spor")
+assert hit
+cand = lambda t, tier=2, age=5: {"source": "AjansSpor", "tier": tier, "title": t, "summary": "", "link": "", "age_minutes": age, "corroborations": 1, "trusted_corroborations": 0}  # noqa: E731
+bot.enrich_summary_from_url = lambda link, s, **k: s
+os.environ["ACIL_HABER"] = ""
+assert bot.pick_breaking_article([cand(R2)]) == (None, False), "tarayıcı bulgusu yoksa tek kaynak yetmez"
+import json  # noqa: E402
+sent, runs = [], []
+
+
+def gh_api(method, url, token, **kw):
+    if method == "POST":
+        sent.append(kw["json"]["inputs"])
+    return type("X", (), {"status_code": 204, "raise_for_status": lambda s: None, "json": lambda s: {"workflow_runs": [
+        {"display_title": at.TITLE_BREAKING, "created_at": iso(now - m * 60)} for m in runs]}})()
+
+
+at._gh = gh_api
+os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+start = lambda: at.start_bot("spor", R1, at.NEWS_RETRY_MIN, False, now, hit)  # noqa: E731
+assert start()
+for runs, ok in (([5], False), ([20], True), ([20, 40, 60], False), ([80, 100, 120], True)):
+    assert start() is ok, runs
+os.environ["ACIL_HABER"] = sent[0]["acil_haber"]
+art, major = bot.pick_breaking_article([cand("Fenerbahçe kupada rakibini farklı yendi"), cand(R2)])
+assert art["title"] == R2 and major and art["corroborations"] == 2 and art["trusted_corroborations"] == 1
+assert bot.pick_breaking_article([cand("Fenerbahçe kupada rakibini farklı yendi")]) == (None, False)
+os.environ["ACIL_HABER"] = json.dumps({"titles": [R1], "sources": ["AjansSpor"]})
+assert bot.pick_breaking_article([cand(R2)]) == (None, False)
+assert "ACIL_HABER: ${{ inputs.acil_haber }}" in text and "      acil_haber:" in text
 print("test_acil: TAMAM")
