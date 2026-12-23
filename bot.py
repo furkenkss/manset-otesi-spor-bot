@@ -4327,28 +4327,32 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
             if resp.status_code == 200 and len(resp.content) > 5_000:
                 # RSS/og:image çoğu zaman küçük kopya verir: aynı fotoğrafın büyük aslı indirilir
                 content = foto_buyut.best(resp.content, img_url, page, candidates, requests)
-                if len(content) <= 20_000:
-                    continue
-                out_img.write_bytes(content)
-                crosscheck_decoders(out_img, img_url)
-                _is_glitch, _g_reason = detect_image_corruption_or_glitch(out_img)
-                if _is_glitch:
-                    print(f'Bozuk/glitch görsel reddedildi ({_g_reason}): {img_url[:80]}')
-                    continue
-                # DİKKAT: Image.open tembel açar. is_valid_article_photo (enhance_image_to_hd) aynı dosyanın üzerine
-                # yeni JPEG yazabilir; eski nesneyle sonradan convert() yapmak yeni dosyanın verisini eski başlıkla
-                # çözer ve fotoğrafı dijital çöpe (mor/yeşil/mavi bloklar) çevirir. Bu yüzden önce tam yükle ve kapat.
-                with Image.open(out_img) as im:
-                    w, h = im.size
-                    rgb = im.convert("RGB")
-                rgb.save(out_img, format="JPEG", **kalite.JPEG)
-                if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
-                    _photo_ok, _photo_why = gorsel_secimi.check_photo(out_img, article, requests)
-                    if not _photo_ok:
-                        print(f"Haber görseli kullanılmadı ({_photo_why}): {img_url[:110]}")
+                # Büyük aslı bozuk/kalitesiz sayılırsa küçük kopya yine denenir: haber fotoğrafsız kalmasın
+                for content in dict.fromkeys((content, resp.content)):
+                    if len(content) <= 20_000:
                         continue
-                    print(f"Haberin kendi görseli kullanılıyor ({w}x{h}): {img_url}")
-                    return True
+                    out_img.write_bytes(content)
+                    crosscheck_decoders(out_img, img_url)
+                    _is_glitch, _g_reason = detect_image_corruption_or_glitch(out_img)
+                    if _is_glitch:
+                        print(f'Bozuk/glitch görsel reddedildi ({_g_reason}): {img_url[:80]}')
+                        continue
+                    # DİKKAT: Image.open tembel açar. is_valid_article_photo (enhance_image_to_hd) aynı dosyanın üzerine
+                    # yeni JPEG yazabilir; eski nesneyle sonradan convert() yapmak yeni dosyanın verisini eski başlıkla
+                    # çözer ve fotoğrafı dijital çöpe (mor/yeşil/mavi bloklar) çevirir. Bu yüzden önce tam yükle ve kapat.
+                    with Image.open(out_img) as im:
+                        w, h = im.size
+                        rgb = im.convert("RGB")
+                    if content is resp.content:
+                        foto_buyut.used(w)
+                    rgb.save(out_img, format="JPEG", **kalite.JPEG)
+                    if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
+                        _photo_ok, _photo_why = gorsel_secimi.check_photo(out_img, article, requests)
+                        if not _photo_ok:
+                            print(f"Haber görseli kullanılmadı ({_photo_why}): {img_url[:110]}")
+                            break  # aynı fotoğrafın küçüğü de reddedilir
+                        print(f"Haberin kendi görseli kullanılıyor ({w}x{h}): {img_url}")
+                        return True
         except Exception:
             pass
     return False

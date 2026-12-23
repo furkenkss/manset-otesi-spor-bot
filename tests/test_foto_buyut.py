@@ -93,6 +93,17 @@ with tempfile.TemporaryDirectory() as d:
     with Image.open(out) as im:
         assert im.size == (2400, 1350)
 
+    # büyük aslı "bozuk" sayılırsa indirilen küçük kopya kullanılır (23.12.2026: Sabah 2047x1364 renk gürültüsü)
+    def glitch(p, *a, **k):
+        with Image.open(p) as im:
+            return (im.width > 2000, "deneme")
+    bot.detect_image_corruption_or_glitch = glitch
+    bot.requests = Net({AA: small, BIG_AA: jpg(big)})
+    assert bot.fetch_article_image({"title": "Örnek haber", "image_url": AA}, out)
+    with Image.open(out) as im:
+        assert im.width < 2000 and fb.small()
+    bot.detect_image_corruption_or_glitch = lambda *a, **k: (False, "")
+
     # küçük kalan fotoğraf: aynı olayın büyük fotoğrafı varsa o, yoksa eldeki
     def fetch(b, path):
         fb._width = b["w"]

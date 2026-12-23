@@ -42,6 +42,12 @@ def small() -> bool:
     return _width < kalite.MIN_W
 
 
+def used(width: int) -> None:
+    """Büyük aslı elenip indirilen kopya kullanıldı: küçüklük onun ölçüsüne göre."""
+    global _width
+    _width = width
+
+
 def prefer_large(out_img: Path, others, fetch) -> None:
     """out_img'deki fotoğraf küçükse aynı olayın başka kaynaktaki büyük fotoğrafıyla değiştirir; yoksa dokunmaz.
     others: aynı olayın diğer haberleri. fetch(haber, yol): fotoğrafı indirip denetleyen fonksiyon."""
