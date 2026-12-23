@@ -92,17 +92,10 @@
     "https://www.aa.com.tr/tr/spor/uefa-baskani-ceferin-rusyanin-men-edilmesi-icin-siyasi-baski-gorduklerini-soyledi/4168242",
     "https://www.fotospor.com.tr/basketbol/anadolu-efese-maccabi-oncesi-dozier-ve-fernandodan-iyi-haber-719958",
     "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-resmen-aciklandi-p393025",
-    "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201"
+    "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201",
+    "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak",
-      "sum": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak Gençlerbirliği, Ziraat Türkiye Kupası 5",
-      "link": "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-yarin-bandirmaspora-konuk-olacak/4166729",
-      "d": "2026-12-22"
-    },
     {
       "category": "MİLLİ TAKIM",
       "source": "NTV Spor",
@@ -278,6 +271,16 @@
       "sum": "Chobani'nin kurucusu ve CEO'su Hamdi Ulukaya, Fenerbahçe'ye desteğinin koşulsuz şekilde süreceğini kaydetti. . turunda Fenerbahçe ile Erzincan Futbol Yatırımları'nın Chobani Stadı'nda oynadığı müsabaka öncesi AA muhabirinin sorularını yanıt",
       "link": "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201",
       "d": "2026-12-23"
+    },
+    {
+      "category": "KADIN BASKETBOLU",
+      "source": "A Spor",
+      "title": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
+      "title_orig": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı!",
+      "sum": "Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı, Fransız başantrenör Frederic Dusart ile yollarını ayırma kararı aldı. Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederi",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
+      "img": "https://iaaspr.tmgrup.com.tr/b6cb9c/1200/1200/273/0/948/675?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi-1798022981622.jpg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -315,16 +318,16 @@
     },
     "2026-12-23": {
       "reels": 5,
-      "posts": 3,
+      "posts": 4,
       "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T14:27:49.531427+03:00",
+  "last_post_iso": "2026-12-23T15:13:09.803865+03:00",
   "last_breaking_iso": "2026-12-23T09:51:12.710266+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "KADIN BASKETBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -548,6 +551,19 @@
         "yönetim"
       ],
       "title": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti"
+    },
+    {
+      "ts": 1798028207.2970262,
+      "kw": [
+        "ayrıldı",
+        "dusart",
+        "faktoring",
+        "frederic",
+        "galatasaray",
+        "yollar",
+        "çağdaş"
+      ],
+      "title": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı!"
     }
   ],
   "posted_scores": [
@@ -615,7 +631,8 @@
     "2137": 1797975485.4350712,
     "2223": 1797978299.605936,
     "0633": 1798007732.2066994,
-    "0724": 1798010687.3461363
+    "0724": 1798010687.3461363,
+    "1212": 1798027989.8051481
   },
   "daily_report_sent": "2026-12-22",
   "account_guard": {
@@ -883,6 +900,10 @@
       [
         1798026192.7,
         "story"
+      ],
+      [
+        1798028207.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -897,20 +918,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "67104b532e",
+    "last_tagset": "47074e13ae",
     "recent_ctas": [
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797939160.5,
-        "ed896102e93535cf"
-      ],
       [
         1797942266.4,
         "479b200f19cbdc8b"
@@ -986,6 +1003,10 @@
       [
         1798025432.2,
         "3d7d9d09168002aa"
+      ],
+      [
+        1798028207.1,
+        "0558f84ff5538b6a"
       ]
     ],
     "cooldown_warmup": true,
@@ -1020,12 +1041,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\"",
@@ -1344,6 +1359,12 @@
       "t": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti",
       "s": "Chobani'nin kurucusu ve CEO'su Hamdi Ulukaya, Fenerbahçe'ye desteğinin koşulsuz şekilde süreceğini kaydetti. . turunda Fenerbahçe ile Erzincan Futbol Yatırımları'nın Chobani Stadı'nda oynadığı müsabaka öncesi AA muhabirinin sorularını yanıt",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
+      "s": "Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı, Fransız başantrenör Frederic Dusart ile yollarını ayırma kararı aldı. Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederi",
+      "c": "KADIN BASKETBOLU"
     }
   ],
   "meta_api_calls": {
@@ -1363,8 +1384,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 80,
-      "other": 31
+      "publish": 84,
+      "other": 32
     }
   },
   "video_specials": {
@@ -1779,7 +1800,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 20,
+        "onay": 21,
         "duzeltme": 3,
         "engel": 2
       }
@@ -1845,6 +1866,10 @@
       [
         1798018480.0,
         "1232236972797954"
+      ],
+      [
+        1798028224.8,
+        "1177069571721552"
       ]
     ]
   },
