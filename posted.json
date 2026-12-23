@@ -85,18 +85,11 @@
     "https://www.ntvspor.net/futbol/galeri-nubelden-flas-super-lig-itirafi-baska-bir-seviyede-diyerek-3-isim-verdi-biri-ezeli-rakipten-435234",
     "https://www.sozcu.com.tr/fenerbahce-de-korkutan-sakatlik-hastaneye-kaldirildi-p392807",
     "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti",
-    "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255"
+    "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255",
+    "https://www.aa.com.tr/tr/spor/interi-2-1-yenen-lazio-italya-super-kupasinin-sahibi-oldu/4167913",
+    "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "AjansSpor",
-      "title": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
-      "sum": "Futbol Haberleri Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Trabzonspor Kocaelispor Süper Lig Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Editör: Orhan Gülek Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardın",
-      "link": "https://ajansspor.com/haber/berkan-kutludan-trabzonspor-maci-sonrasi-transfer-itirafi-741539",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/fc9cfd33-39c9-4ed0-94e3-fc84d53b244e.jpeg",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Fotospor",
@@ -272,6 +265,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255",
       "img": "https://images.ntvspor.net/images/ertugruldogan-486939.jpg",
       "d": "2026-12-22"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
+      "title_orig": "Galatasaray'da Boteli gelişmesi! İşte yeni transfer formülü",
+      "sum": "Galatasaray'da ara transfer dönemi için çalışmalar hız kazandı. Sarı-kırmızılılarda takımdan ayrılacak isimler kadar yapılacak transferlerde netleşmeye başladı. Hücum hattını genç ve potansiyelli bir golcüyle güçlendirmek isteyen sarı-kırmı",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu",
+      "img": "https://iaaspr.tmgrup.com.tr/46955d/1200/1200/0/0/1170/1170?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu-1797977003286.jpg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -308,16 +311,16 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 2,
+      "reels": 3,
       "posts": 1,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-23T01:24:59.604509+03:00",
+  "last_post_iso": "2026-12-23T08:42:52.848393+03:00",
   "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -345,22 +348,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797918444.9418786,
-      "kw": [
-        "ateşlenecek",
-        "açtı",
-        "dediği",
-        "fitil",
-        "galatasaray",
-        "richarlison",
-        "sane",
-        "tamam",
-        "transferi",
-        "önünü"
-      ],
-      "title": "Richarlison transferi Galatasaray'ın önünü açtı! Sane \"Tamam\" dediği an fitil ateşlenecek"
-    },
     {
       "ts": 1797924043.1543899,
       "kw": [
@@ -545,6 +532,17 @@
         "vermedi"
       ],
       "title": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı"
+    },
+    {
+      "ts": 1798005033.3635454,
+      "kw": [
+        "boteli",
+        "formülü",
+        "galatasaray",
+        "gelişmesi",
+        "transfer"
+      ],
+      "title": "Galatasaray'da Boteli gelişmesi! İşte yeni transfer formülü"
     }
   ],
   "posted_scores": [
@@ -578,7 +576,7 @@
     "breaking-14": 1797949427.3682015,
     "1427": 1797891120.5509918,
     "1912": 1797966796.4396012,
-    "0542": 1797918174.052622,
+    "0542": 1798004573.1821144,
     "0612": 1797919974.3095837,
     "1242": 1797943368.5792162,
     "1512": 1797952378.1553588,
@@ -615,10 +613,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797831967.8,
-        "feed"
-      ],
       [
         1797833804.7,
         "feed"
@@ -830,6 +824,10 @@
       [
         1798002471.4,
         "story"
+      ],
+      [
+        1798005033.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -840,24 +838,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1797999834.4,
+      "ts": 1798004573.2,
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "584b76dc36",
+    "last_tagset": "eb61395493",
     "recent_ctas": [
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797918444.6,
-        "cb694dd1bd8c5b05"
-      ],
       [
         1797920135.3,
         "a5f84299194b69d4"
@@ -929,6 +923,10 @@
       [
         1797978612.6,
         "e39a85a9008043fe"
+      ],
+      [
+        1798005033.3,
+        "594e7ef625f136e9"
       ]
     ],
     "cooldown_warmup": true,
@@ -963,12 +961,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Galatasaray Madeş Mobilya set vermedi",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "Salah'tan Trabzonspor'a müjdeli haber",
@@ -1287,6 +1279,12 @@
       "t": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı",
       "s": "Türkiye Futbol Federasyonu (TFF) Tahkim Kurulu, bahis eylemi sebebiyle PFDK'ye sevk edilen 448 kişiden 447'sini cezalandırdı. TFF'nin sitesinde yer alan açıklamaya göre, TFF Hukuk Müşavirliği'nin yaptığı itiraz üzerine toplanan kurul, daha",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
+      "s": "Galatasaray'da ara transfer dönemi için çalışmalar hız kazandı. Sarı-kırmızılılarda takımdan ayrılacak isimler kadar yapılacak transferlerde netleşmeye başladı. Hücum hattını genç ve potansiyelli bir golcüyle güçlendirmek isteyen sarı-kırmı",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1306,8 +1304,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 20,
-      "other": 7
+      "publish": 24,
+      "other": 12
     }
   },
   "video_specials": {
@@ -1582,7 +1580,8 @@
   },
   "ai_illustrations": {
     "2026-12-21": 16,
-    "2026-12-22": 29
+    "2026-12-22": 29,
+    "2026-12-23": 8
   },
   "cizim_denetcisi": {
     "2026-12-21": {
@@ -1592,6 +1591,10 @@
     "2026-12-22": {
       "onay": 3,
       "red": 15
+    },
+    "2026-12-23": {
+      "onay": 1,
+      "red": 7
     }
   },
   "video_matches_done": [
@@ -1703,8 +1706,9 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 6,
-        "duzeltme": 1
+        "onay": 7,
+        "duzeltme": 1,
+        "engel": 1
       }
     }
   },
@@ -1752,6 +1756,10 @@
       [
         1797978630.3,
         "2301197170452627"
+      ],
+      [
+        1798005051.1,
+        "1529260862454132"
       ]
     ]
   },
