@@ -11,6 +11,7 @@ on:
         options:
           - donusum  # büyük olay varsa haber, yoksa sıradaki oyun
           - game  # sıradaki oyun videosu
+          - kariyer  # Kim bu futbolcu?
           - news
           - gunun_ozel  # günün büyük maçı > tarihte bugün > sıradaki oyun
           - comparison
@@ -37,10 +38,12 @@ on:
         default: false
         type: boolean
   schedule:
-    # Günde 3 video. cron-job.org aynı slotu tam zamanında tetikler; GitHub'ın saatlerce geciken kopyası slot
+    # Günde 5 video. cron-job.org aynı slotu tam zamanında tetikler; GitHub'ın saatlerce geciken kopyası slot
     # kilidiyle atlanır. Biçim (tek tırnak, case bloğu) cronjob_sync.py tarafından okunur; saat değişince senkronla.
     - cron: '7 10 * * *'   # 13:07 TSİ Dönüşüm (büyük haber ya da oyun)
+    - cron: '23 12 * * *'  # 15:23 TSİ Quiz
     - cron: '37 14 * * *'  # 17:37 TSİ Günün özeli (maç / tarihte bugün / oyun)
+    - cron: '23 16 * * *'  # 19:23 TSİ Kim bu futbolcu?
     - cron: '7 18 * * *'   # 21:07 TSİ Quiz
 
 concurrency:
@@ -78,7 +81,9 @@ jobs:
                 echo "mode=donusum" >> "$GITHUB_OUTPUT" ;;
               '37 14 * * *')
                 echo "mode=gunun_ozel" >> "$GITHUB_OUTPUT" ;;
-              '7 18 * * *')
+              '23 16 * * *')
+                echo "mode=kariyer" >> "$GITHUB_OUTPUT" ;;
+              '23 12 * * *'|'7 18 * * *')
                 echo "mode=quiz" >> "$GITHUB_OUTPUT" ;;
               *) echo "::error::Bilinmeyen cron: $CRON"; exit 1 ;;
             esac

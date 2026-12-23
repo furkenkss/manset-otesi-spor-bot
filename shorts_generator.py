@@ -1080,9 +1080,11 @@ def build_comparison_short(
 # Her türün yedek sırası: içerik yoksa bir sonrakine düşer. match = sıradaki büyük maç (derbi dahil).
 CHAIN = {
     "news": ("news", "match", "comparison", "quiz"),
-    # 13:07 turu: büyük olay varsa haber, yoksa sıradaki oyun (kariyerden tahmin / top simülasyonu / zirve yarışı)
+    # 13:07 turu: büyük olay varsa haber, yoksa sıradaki oyun (logo bilmecesi / derbi simülasyonu / zirve yarışı)
     "donusum": ("big_news", "game", "comparison", "quiz"),
     "game": ("game", "quiz"),
+    # 19:23 turu: en çok izlenen tür (furkan 23.12.2026: video sayısı artsın)
+    "kariyer": ("career", "game", "quiz"),
     "comparison": ("comparison", "quiz"),
     "derby": ("match", "comparison", "quiz"),
     "record": ("history", "comparison", "quiz"),
@@ -1090,6 +1092,8 @@ CHAIN = {
     # 17:37 turu: günün maçı > tarihte bugün > sıradaki oyun
     "gunun_ozel": ("match", "history", "game", "comparison", "quiz"),
 }
+# Bu turlar kariyer futbolcularını harcamaz; futbolcu tekrar çıkmadığı için hepsi 19:23 turuna kalır
+NO_CAREER = ("donusum", "gunun_ozel")
 # shorts_telegram.py'nin tanıdığı tür adları
 _TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz",
                   "game": "quiz"}
@@ -1124,7 +1128,10 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
                     break
                 tried.append(news["key"])
         elif kind == "game":
-            item = shorts_oyun.pick_game(history, now_tr)
+            kinds = [k for k in shorts_oyun.GAMES if k != "career"] if mode in NO_CAREER else None
+            item = shorts_oyun.pick_game(history, now_tr, kinds=kinds)
+        elif kind == "career":
+            item = shorts_oyun.pick_career(history)
         elif kind == "match":
             item = shorts_content.next_big_match(now_tr, history)
         elif kind == "history":
@@ -1134,7 +1141,7 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         else:
             item = shorts_content.pick_quiz(history)
         if item:
-            return "news" if kind == "big_news" else kind, item
+            return {"big_news": "news", "career": "game"}.get(kind, kind), item
         print(f"Shorts: '{kind}' için uygun içerik yok, sıradaki türe geçiliyor.")
     raise RuntimeError("Hiçbir türde içerik bulunamadı.")
 
