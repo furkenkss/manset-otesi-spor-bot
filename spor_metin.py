@@ -168,7 +168,12 @@ CLOSED_PATTERNS: list[tuple[str, re.Pattern]] = [
     ("anadolu", re.compile(r"\b(?i:Anadolu\s+)(?i:(kulüb|kulüp))(?!l[ae]r)(\w*)" + _NOT_NAMED)),
     ("person", re.compile(r"(?i:\b" + _ADJ + r"\s+)(?i:(" + _ROLE + r"))(\w*)" + _NOT_NAMED)),
     ("person", re.compile(r"(?i:\b(?:o|bu)\s+)(?i:(isim|futbolcu|oyuncu))(\w*)" + _NOT_NAMED)),
+    # "3 isim verdi, biri ezeli rakipten": isimler başlıkta yok ("3 isim verdi: Osimhen, Sane" kapalı sayılmaz)
+    ("names", re.compile(r"(?i:\b\d+\s+)(?i:(isim|ismi|futbolcu|oyuncu))()\s+(?i:verdi|saydı|açıkladı|paylaştı|söyledi)\b(?!\s*:)")),
 ]
+# İsimler metinden doldurulamazsa başlığın yalnız bu merak uyandıran kısmı atılır, haber boşa gitmez
+_COUNT_TEASE_RE = re.compile(r"\s*,?\s*(?:diyerek\s+)?\d+\s+(?:isim|ismi|futbolcu|oyuncu)\s+(?:verdi|saydı|açıkladı|paylaştı|söyledi)\b"
+                             r"(?:\s*[,.]?\s*(?:biri|birisi|ikisi)\b[^.!?]*)?[.!?…]*\s*$", re.IGNORECASE)
 _LEMMA_FIX = {"ekib": "ekip", "ism": "isim"}
 
 
@@ -316,7 +321,7 @@ def _ai_resolve_closed(title: str, body: str, generate) -> str:
     STATE["closed_calls"] += 1
     prompt = (
         "Bir spor editörüsün. Aşağıdaki başlıkta okuyucudan bilgi saklayan kapalı ifadeler var "
-        "(ör. 'X gol yiyen takım', 'yıldız futbolcu', 'ünlü teknik direktör', 'konuk takım', 'o isim'). "
+        "(ör. 'X gol yiyen takım', 'yıldız futbolcu', 'ünlü teknik direktör', 'konuk takım', 'o isim', '3 isim verdi'). "
         "Bu ifadeyi METİNDE geçen gerçek isimle (kulüp ya da kişi adı) değiştirerek başlığı yeniden yaz. Kurallar: "
         "1) Başlıktaki tüm sayıları ve diğer özel adları AYNEN koru. 2) İsim yalnızca metinde geçiyorsa yaz; emin değilsen "
         "tam olarak YOK yaz. 3) Ünlem, üç nokta, tık tuzağı ifadesi kullanma. 4) Tek satır, doğru Türkçe, ek halleri doğru. "
@@ -365,6 +370,10 @@ def resolve_closed(title: str, body: str, generate=None, extra_clubs: list | tup
         if ok:
             return cand, "gemini"
         print(f"[SPOR-METIN] Gemini çıktısı reddedildi ({why}): {cand[:80]}")
+    if all(e["kind"] == "names" for e in entries):
+        cut = re.sub(r"[.!:]\s+(?=[\"“][^\"”]+[\"”]$)", ": ", _COUNT_TEASE_RE.sub("", title)).strip(" ,;:")
+        if cut != title and len(cut) >= 20 and len(cut.split()) >= 3 and not has_closed(cut) and _nh._grammar_ok(cut):
+            return cut, "kısaltma"
     return "", "atla"
 
 
