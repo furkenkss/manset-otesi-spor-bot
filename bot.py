@@ -7867,7 +7867,7 @@ def run_departure_demo(now_tr: datetime, data: dict) -> None:
     found = [c for c in live if yollar_ayrildi.is_departure(c.get("title_orig") or c["title"], c.get("summary", ""))]
     print(f"Akışta {len(live)} haber, ayrılık sayılan: {[c['title'] for c in found]}")
     print(f"Ayrılık sözü geçip sayılmayan: {[c['title'] for c in live if c not in found and yollar_ayrildi._TITLE_RE.search(yollar_ayrildi._low(c['title']))]}")
-    for i, art in enumerate(arts + found[:4]):
+    for i, art in enumerate(arts + found[:3]):
         title, link = art["title"], art["link"]
         art["summary"] = enrich_summary_from_url(link, art.get("summary", ""), title=title)
         print(f"--- {title}\nayrılık haberi: {yollar_ayrildi.is_departure(title, art['summary'])} | {art['summary'][:500]}")

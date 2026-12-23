@@ -108,7 +108,7 @@ def dogrula(**degisen):
 
 ok = dogrula()
 assert ok == {"ad": "Şenol Güneş", "kulup": "Trabzonspor", "spor": "futbol", "gorev": "Teknik Direktör",
-              "bilgi": "Deneyimli teknik adam görevini yönetime bıraktı.", "karne": (10, 4, 2, 4), "maclar": []}, ok
+              "bilgi": "Deneyimli teknik adam görevini yönetime bıraktı.", "karne": (10, 4, 2, 4), "karne_tam": True, "maclar": []}, ok
 assert dogrula(kesin=False) is None and dogrula(kesin="true") is None
 assert dogrula(ad="Fatih Terim") is None                     # haberde olmayan isim
 assert dogrula(ad="Güneş") is None and dogrula(ad="") is None
@@ -314,4 +314,20 @@ if ya.grounded("Mourinho görevini yönetime bıraktı, teknik adam istifa etti.
     hatalar.append("grounded: cümle başındaki uydurma ad kabul edildi (Mourinho görevini yönetime bıraktı...)")
 
 assert not hatalar, "BİLİNEN MODÜL HATALARI:\n  " + "\n  ".join(hatalar)
+# 23.12.2026 deneme turu: alıntıdan kalan birinci kişi cümlesi karta girmez; rakamı yazmayan karne işaretlenir
+_h = "Fenerbahçe Başkan Vekili Barış Göktürk istifa etti. Seçim sonrasında başkanla taban tabana zıt görüşlerimiz sebebiyle istifa ettim. 9 maçta 3 galibiyet"
+_v = {"kesin": True, "ad": "Barış Göktürk", "kulup": "Fenerbahçe", "gorev": "Başkan Vekili", "mac": 9, "galibiyet": 3, "beraberlik": 0,
+      "maglubiyet": 6, "bilgi": "Seçim sonrasında başkanla taban tabana zıt görüşlerimiz sebebiyle istifa ettim."}
+_r = ya.validate(_v, "", _h)
+assert _r["bilgi"] == "" and _r["karne"] == (9, 3, 0, 6) and _r["karne_tam"] is False, _r
+
+
+class _Sayfa:
+    status_code, encoding = 200, "utf-8"
+    text = "<nav><p>" + "menü " * 20 + "</p></nav><p>kısa</p><p>Burak Y&#305;lmaz yönetiminde çıkılan <b>9 maçta</b> 3 galibiyet alındı.</p>"
+
+
+assert ya.page_text("https://x", lambda *a, **k: _Sayfa) == "Burak Yılmaz yönetiminde çıkılan 9 maçta 3 galibiyet alındı."
+assert ya.page_text("") == ""
+
 print("yollar_ayrildi testleri geçti")
