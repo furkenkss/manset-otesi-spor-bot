@@ -65,6 +65,7 @@ on:
           - oyun  # yalnız dry_run ile: derbi simülasyonu / kariyerden tahmin Reels denemesi
           - gol_maket  # dry_run ile deneme; canlıda yalnız gol_maket.CUP_MATCHES içindeki kupa maçını paylaşır
           - en_degerli  # yalnız elle: en değerli 20 takım animasyonu (canlıda paylaşır; aynı liste ikinci kez çıkmaz)
+          - yollar_ayrildi  # yalnız dry_run ile: gerçek ayrılık haberleriyle "YOLLAR AYRILDI" kartlarının denemesi
           - logolar  # yalnız dry_run ile: takım logolu kartların gerçek veriyle denemesi
           - mac_sonu_cizim  # yalnız dry_run ile: son büyük kulüp maçından çizimli maç sonu Reels denemesi
           - gecenin_sonuclari  # yalnız dry_run ile: dünün Gecenin Sonuçları carousel + Story denemesi
