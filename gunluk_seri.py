@@ -539,10 +539,17 @@ def published_items(data: dict, now_tr: datetime) -> list:
 
 
 def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, enrich=None, is_world=None,
-                 generate=None, filler=None, kickoff=None) -> list:
+                 generate=None, filler=None, kickoff=None, stale=None) -> list:
     """Bölümün 3 maddesi ya da boş liste. Önce yeni RSS adayları ve paylaştıklarımız birlikte puanlanır;
     yalnız seçilen yeni adaylar `prepare` (sayfa metni + doğrulama) adımına gider.
-    kickoff(madde) -> henüz oynanmamış maçın 'gün saat • kanal' yazısı ya da '' (sporda bot.py verir)."""
+    kickoff(madde) -> henüz oynanmamış maçın 'gün saat • kanal' yazısı ya da '' (sporda bot.py verir).
+    stale(madde) -> doğruysa madde önceki günün maç sonucudur, bu gecenin olayı sayılmaz."""
+    def is_stale(it):
+        try:
+            return bool(stale) and not it.get("ready") and stale(it)
+        except Exception as exc:
+            print(f"[SERİ] Maç günü denetlenemedi: {str(exc)[:80]}")
+            return False
     def add_kickoff(it):
         if kickoff and not it.get("ready"):
             try:
@@ -569,6 +576,7 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
     if kind == "news" and is_world:
         for it in pool:
             it["world"] = bool(is_world({"title": it["t"], "summary": it.get("s", ""), "category": it.get("c", "")}))
+    pool = [it for it in pool if not is_stale(it)]
     for it in pool:
         add_kickoff(it)
     ranked = rank_items(pool, kind, now_tr, (data.get(STATE_KEY) or {}).get("recent") or [], limit=18)

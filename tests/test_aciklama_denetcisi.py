@@ -87,6 +87,8 @@ check(removed == ["Haberler Spor Galeri Menü"] and "Galeri" not in cap and HEAD
 check(not ad.removable("Karşılaşma salı akşamı oynanacak.", HEAD), "noktayla biten Türkçe cümle ilgisiz sayılsa da silinmez")
 check(cap.endswith("@mansetotesispor\n#nba #basketbol #spor"), "ilgisiz etiket düşer, kategori etiketi kalır")
 check("Soru mu?" not in cap, "uymayan soru çıkar")
+brand = run({"sil": [], "alakasiz_etiketler": ["#ManşetÖtesiSpor", "#ardagüler"]}, cap=CAP + " #ManşetÖtesiSpor")[0]
+check("#ManşetÖtesiSpor" in brand and "#ardagüler" not in brand, "sayfanın kendi etiketi silinmez")
 check(run({"sil": ["metinde olmayan uydurma cümle"], "alakasiz_etiketler": [], "soru_uygun": True})[0] == CAP, "metinde olmayan parça yok sayılır")
 check(run({"sil": [HEAD, TAIL], "soru_uygun": True})[0] == CAP, "metnin çoğunu silen yanıt uygulanmaz")
 ISR = "Genelkurmay Başkanı Zamir, İran'la savaşın bitmediğini ve tüm cephelerin açık olduğunu söyledi. Eisenkot bugün Trump ile görüşecek."

@@ -197,7 +197,7 @@ def apply_findings(title: str, caption: str, res: dict, question: str = "", stri
         notes.append("silinen artık: " + " | ".join(s[:70] for s in removed))
     bad = {t.lower() for t in (res.get("alakasiz_etiketler") or []) if isinstance(t, str)}
     # İlk etiket kategoridir, kalır; en az 3 etiket korunur
-    drop = [t for t in tags[1:] if t.lower() in bad][:max(len(tags) - 3, 0)]
+    drop = [t for t in tags[1:] if t.lower() in bad and "manşetötesi" not in _low(t)][:max(len(tags) - 3, 0)]
     if drop:
         for i in tag_idx:
             lines[i] = " ".join(t for t in lines[i].split() if t not in drop)

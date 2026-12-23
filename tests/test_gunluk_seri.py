@@ -50,6 +50,8 @@ bot.video_reels.fetch_recent_quakes = lambda **k: ([], "")
 if KIND == "sport":
     bot.fetch_espn_scoreboard = lambda *a, **k: []
     bot.fetch_superlig_standings = lambda *a, **k: []
+    bot.fetch_mackolik_fixtures = lambda *a, **k: []
+    bot.fetch_euroleague_games = lambda *a, **k: []
 
 
 def _pub(d, now, cap, res, ctx):
@@ -283,6 +285,28 @@ def test_kickoff_lookup():
         assert bot._series_kickoff(at(21, 23))({"t": "Galatasaray kupada Muşspor'u ağırlıyor", "s": ""}) == ""  # başladı
     finally:
         bot.fetch_mackolik_fixtures, bot.fetch_euroleague_games, bot.fetch_bein_guide = old
+
+
+def test_cup_result_and_stale_match():
+    if KIND != "sport":
+        return
+    old = bot.fetch_mackolik_fixtures, bot.bein_enrich_cup_event
+    row = lambda lbl, h, a, hs, as_, day: {"label": lbl, "home": h, "away": a, "home_score": hs, "away_score": as_, "tr_time": "20:30",
+                                           "tr_date": day, "state": "post", "substate": "", "pen": None}
+    days = {"2026-12-21": [row("Süper Lig", "Trabzonspor", "Kocaelispor", "0", "1", "2026-12-21")],
+            "2026-12-22": [row("Türkiye Kupası", "Fenerbahçe", "Erzincanspor", "3", "0", "2026-12-22"),
+                           row("Türkiye Kupası", "Kasımpaşa", "Yeşilyurt SK", "2", "0", "2026-12-22")]}
+    bot.fetch_mackolik_fixtures = lambda d, **k: days.get(d, [])
+    bot.bein_enrich_cup_event = lambda ev: dict(ev, goals=[{"minute": "31'", "player": "Nene"}])
+    try:
+        for now in (at(23), at(0, 23)):
+            assert [(m["t"], m["detail"]) for m in bot._series_matches(now)] == [("Fenerbahçe 3-0 Erzincanspor", "Goller: 31' Nene")]
+            st = bot._series_stale(now)
+            assert st({"t": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti"})
+            assert not st({"t": "Trabzonspor, Aksel Baran Potur transferi için temaslara başladı"})
+            assert not st({"t": "Fenerbahçe kupada Erzincanspor'u 3-0 yendi"}) and not st({"t": "Lakers 110-100 kazandı"})
+    finally:
+        bot.fetch_mackolik_fixtures, bot.bein_enrich_cup_event = old
 
 
 if __name__ == "__main__":
