@@ -102,14 +102,6 @@
   ],
   "today_items": [
     {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
-      "sum": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti Trendyol Süper Lig'in 16. haftasında Kocaelispor'a 1-0 m",
-      "link": "https://www.aa.com.tr/tr/spor/trabzonspor-super-ligde-218-gun-sonra-sahasinda-kaybetti/4166928",
-      "d": "2026-12-22"
-    },
-    {
       "category": "NBA",
       "source": "CNN Türk Spor",
       "title": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
@@ -330,14 +322,14 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 5,
+      "reels": 6,
       "posts": 4,
       "stories": 11,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T15:13:09.803865+03:00",
+  "last_post_iso": "2026-12-23T17:11:54.252569+03:00",
   "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
   "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
@@ -924,6 +916,10 @@
       [
         1798032511.7,
         "story"
+      ],
+      [
+        1798035203.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -938,15 +934,14 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "6e7f215a05",
+    "last_tagset": "3c1c8644bc",
     "recent_ctas": [
-      "Bu haberi görmesi gereken arkadaşına gönder.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1026,12 +1021,8 @@
         "231526242098c161"
       ],
       [
-        1797942266.4,
-        "479b200f19cbdc8b"
-      ],
-      [
-        1797943619.9,
-        "1e361e8ce7db0d8d"
+        1798035203.9,
+        "1a83c3d1a75c546c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1066,12 +1057,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!",
-      "s": "",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-20",
       "t": "Galatasaray son dakikada 2 puan kaybetti",
@@ -1415,8 +1400,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 96,
-      "other": 43
+      "publish": 100,
+      "other": 45
     }
   },
   "video_specials": {
@@ -1831,7 +1816,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 24,
+        "onay": 25,
         "duzeltme": 3,
         "engel": 4
       }
@@ -1905,6 +1890,10 @@
       [
         1798032044.5,
         "2292984478768412"
+      ],
+      [
+        1798035236.7,
+        "1636542607788338"
       ]
     ]
   },
@@ -1941,5 +1930,11 @@
       "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
       "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı"
     ]
+  },
+  "deger_siralamasi": {
+    "done": [
+      "kadro-degeri-2026-12"
+    ],
+    "last": "2026-12-23"
   }
 }
