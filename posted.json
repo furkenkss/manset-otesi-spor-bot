@@ -89,19 +89,10 @@
     "https://www.aa.com.tr/tr/spor/interi-2-1-yenen-lazio-italya-super-kupasinin-sahibi-oldu/4167913",
     "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu",
     "https://ajansspor.com/haber/richarlison-imzayi-atti-iste-trabzonsporun-yeni-transferinin-sozlesme-suresi-ve-maliyeti-741710",
-    "https://www.aa.com.tr/tr/spor/uefa-baskani-ceferin-rusyanin-men-edilmesi-icin-siyasi-baski-gorduklerini-soyledi/4168242"
+    "https://www.aa.com.tr/tr/spor/uefa-baskani-ceferin-rusyanin-men-edilmesi-icin-siyasi-baski-gorduklerini-soyledi/4168242",
+    "https://www.fotospor.com.tr/basketbol/anadolu-efese-maccabi-oncesi-dozier-ve-fernandodan-iyi-haber-719958"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Manchester United efsanelerinden Osimhen sözleri",
-      "title_orig": "Manchester United efsanelerinden Osimhen sözleri!",
-      "sum": "Manchester United'lı eski futbolcular Rio Ferdinand, Ryan Giggs ve Patrice Evra, Carlos Tevez'in veda maçı için Arjantin'de buluştu. Üç efsane, kaldıkları otelin odasında bir araya gelerek Kırmızı Şeytanlar'ın gündemine dair değerlendirmele",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri",
-      "img": "https://iaaspr.tmgrup.com.tr/4d5df7/1200/1200/543/0/1074/531?u=https://iaspr.tmgrup.com.tr/2026/12/21/manchester-united-efsanelerinden-osimhen-sozleri-1797884691655.jpg",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "AjansSpor",
@@ -278,6 +269,15 @@
       "sum": "UEFA Başkanı Aleksander Ceferin, Rusya'nın futbol turnuvalarından men edilmesi sürecinde \"siyasi baskı\" altında kaldıklarını açıkladı. Slovenya televizyon kanalı Pop TV'ye konuşan Ceferin, Avrupa futbolunun yönetim organının, 2022'deki Ukra",
       "link": "https://www.aa.com.tr/tr/spor/uefa-baskani-ceferin-rusyanin-men-edilmesi-icin-siyasi-baski-gorduklerini-soyledi/4168242",
       "d": "2026-12-23"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Fotospor",
+      "title": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber",
+      "title_orig": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber!",
+      "sum": "Temsilcimiz Anadolu Efes'e, EuroLeague'in 19. haftasında Belgrad'da oynanacak Maccabi Tel Aviv maçı öncesinde sakatlıkları bulunan PJ Dozier ile Bruno Fernando'dan iyi haber geldi.",
+      "link": "https://www.fotospor.com.tr/basketbol/anadolu-efese-maccabi-oncesi-dozier-ve-fernandodan-iyi-haber-719958",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -316,15 +316,15 @@
     "2026-12-23": {
       "reels": 4,
       "posts": 3,
-      "stories": 8,
+      "stories": 9,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T12:24:58.608412+03:00",
   "last_breaking_iso": "2026-12-23T09:51:12.710266+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "AVRUPA",
+  "last_source": "Fotospor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -540,6 +540,18 @@
         "uefa"
       ],
       "title": "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi"
+    },
+    {
+      "ts": 1798022487.5699546,
+      "kw": [
+        "anadolu",
+        "dozier",
+        "efes",
+        "fernando",
+        "maccabi",
+        "öncesi"
+      ],
+      "title": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber!"
     }
   ],
   "posted_scores": [
@@ -587,7 +599,7 @@
     "1827": 1797964063.3510196,
     "0912": 1798017182.7320657,
     "1942": 1797968573.5396295,
-    "1039": 1797935986.422094,
+    "1039": 1798022384.1591,
     "1127": 1797938864.1095285,
     "2039": 1797885588.8587425,
     "2117": 1797974277.237503,
@@ -863,6 +875,10 @@
       [
         1798018448.3,
         "feed"
+      ],
+      [
+        1798022487.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -873,7 +889,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798017899.0,
+      "ts": 1798022384.2,
       "usage": 34,
       "total": 100
     },
@@ -1000,12 +1016,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Çimsa ÇBK Mersin-BOTAŞ maç sonucu: 86-75",
-      "s": "",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-20",
       "t": "Beşiktaş, Süper Lig'de yarın Çaykur Rizespor'u ağırlayacak",
@@ -1324,6 +1334,12 @@
       "t": "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi",
       "s": "UEFA Başkanı Aleksander Ceferin, Rusya'nın futbol turnuvalarından men edilmesi sürecinde \"siyasi baskı\" altında kaldıklarını açıkladı. Slovenya televizyon kanalı Pop TV'ye konuşan Ceferin, Avrupa futbolunun yönetim organının, 2022'deki Ukra",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber",
+      "s": "Temsilcimiz Anadolu Efes'e, EuroLeague'in 19. haftasında Belgrad'da oynanacak Maccabi Tel Aviv maçı öncesinde sakatlıkları bulunan PJ Dozier ile Bruno Fernando'dan iyi haber geldi.",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1343,8 +1359,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 70,
-      "other": 26
+      "publish": 73,
+      "other": 28
     }
   },
   "video_specials": {
@@ -1759,7 +1775,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 17,
+        "onay": 18,
         "duzeltme": 3,
         "engel": 2
       }
