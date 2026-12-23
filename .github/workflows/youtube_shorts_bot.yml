@@ -121,6 +121,10 @@ jobs:
           MODE: ${{ steps.meta.outputs.mode }}
         run: python3 shorts_generator.py --mode "$MODE" --out shorts.mp4 --meta-out shorts_meta.json
 
+      - name: Logo denetimi (yalnız deneme)
+        if: steps.meta.outputs.skip == '0' && inputs.dry_run
+        run: python3 araclar/shorts_logo_denetim.py
+
       - name: Deneme çıktısını media dalına koy
         if: steps.meta.outputs.skip == '0' && inputs.dry_run
         run: |

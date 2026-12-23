@@ -140,6 +140,7 @@ def test_comparison():
 
 
 def test_match():
+    sc.shorts_logo.find = lambda name: object()  # ağ yok: bütün logolar iniyor say
     boards = {("tur.1", "20261222"): scoreboard("1", "Besiktas", "Fenerbahce", 2, 6, "2026-12-22T17:00Z"),
               ("uefa.europa", "20261222"): scoreboard("2", "Samsunspor", "Ajax", 11, 12, "2026-12-22T14:00Z")}
     m = sc.next_big_match(NOW, set(), get=fake_get(boards, table()))
@@ -155,6 +156,9 @@ def test_match():
     e = sc.next_big_match(NOW, set(), get=fake_get(euro=euro))
     check(e["badge"] == "DERBİ" and e["clubs"] == ["besiktas basket", "fenerbahce basket"]
           and e["bullets"][1] == "Yayın: S Sport", "EuroLeague derbisi")
+    sc.shorts_logo.find = lambda name: None if "Fenerbahçe" in name else object()
+    check(sc.next_big_match(NOW, {m2["key"]}, get=fake_get(boards, table())) is None, "bir takımın logosu yoksa maç videosu yapılmaz")
+    sc.shorts_logo.find = lambda name: object()
     late = {("tur.1", "20261224"): scoreboard("3", "Galatasaray", "Fenerbahce", 1, 6, "2026-12-24T17:00Z")}
     tbd = {("tur.1", "20261222"): scoreboard("4", "Galatasaray", "Fenerbahce", 1, 6, "2026-12-22T17:00Z", False)}
     check(sc.next_big_match(NOW, set(), get=fake_get(late)) is None

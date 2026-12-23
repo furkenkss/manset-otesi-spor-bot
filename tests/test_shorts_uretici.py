@@ -173,6 +173,25 @@ def test_anahtar_bicimi():
     assert "YT_CLIENT_ID" in yt.key_format_report("x", gizli, token) and "1//" in yt.key_format_report(kimlik, gizli, "ya29.x")
 
 
+def test_quiz_logolari():
+    """Şık logoları ya hep ya hiç (ipucu olmasın); üstteki logo cevabı vermez."""
+    eski = g.shorts_logo.find
+    try:
+        g.shorts_logo.find = lambda n: object()
+        q = {"options": ["Milan", "Barcelona"], "basket": True}
+        assert g.quiz_option_logos(q) == ["Milan basket", "Barcelona basket"]
+        g.shorts_logo.find = lambda n: None if "Milan" in n else object()
+        assert g.quiz_option_logos(q) == []
+    finally:
+        g.shorts_logo.find = eski
+    for q in sc.load_quiz_bank():
+        ust = {sc._slug(re.sub(" basket$", "", c)) for c in q["clubs"]}
+        assert not ust & {sc._slug(o) for o in q["options"]}, q["id"]
+    assert g.shorts_logo.match_teams("Galatasaray 0–0 Arsenal", False) == ["Galatasaray", "Arsenal"]
+    assert g.shorts_logo.match_teams("Fenerbahçe 80–64 Olympiacos", True)[1] == "Olympiacos basket"
+    assert g.shorts_logo.match_teams("", False) == []
+
+
 def test_cron():
     wf = ROOT / ".github/workflows/youtube_shorts_bot.yml"
     slots = cronjob_sync.parse_workflow(wf)
@@ -185,6 +204,6 @@ def test_cron():
 
 
 if __name__ == "__main__":
-    for fn in (test_kanal_kilidi, test_anahtar_bicimi, test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
+    for fn in (test_kanal_kilidi, test_anahtar_bicimi, test_quiz_logolari, test_cron, test_chain, test_quiz_rotation, test_tts_tek_ses, test_uploader, test_layout):
         fn()
         print("✓", fn.__name__)

@@ -37,6 +37,7 @@ except ImportError:
 
 import shorts_content
 import shorts_denetim
+import shorts_logo
 import shorts_oyun
 
 try:
@@ -216,13 +217,13 @@ def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
         except Exception as exc:
             print(f"Logo indirilemedi ({club_name}): {str(exc)[:80]}")
 
-    # Listede olmayan ya da inmeyen logo: ESPN (ilgili takımın logosu hep görünsün, kullanıcı isteği 22.12.2026)
-    name = next((n for n in shorts_oyun.ESPN_IDS if shorts_oyun._slug(n) == shorts_oyun._slug(club_name)), "")
-    im = shorts_oyun.crest(name, 500) if name else None
+    # Listede olmayan ya da inmeyen logo: ESPN, EuroLeague, ülke bayrağı (takımın logosu hep görünsün, kullanıcı isteği)
+    im = shorts_logo.find(club_name)
     if im is not None:
         _LOGO_CACHE[key] = _square(im, 500)
         return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
 
+    print(f"Logo bulunamadı, baş harf kullanıldı: {club_name}")
     _LOGO_CACHE[key] = _make_monogram_badge(key, 500)  # aynı karede tekrar tekrar indirmeyi deneme
     return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)
 
@@ -677,6 +678,7 @@ def _render_quiz_frame(
     fact: str,
     clubs: Sequence[str] = (),
     reading_phase: bool = False,
+    option_logos: Sequence[str] = (),
 ) -> Image.Image:
     theme = THEMES["quiz"]
     img = _make_background("quiz")
@@ -708,7 +710,12 @@ def _render_quiz_frame(
         bg = (0, 185, 110) if is_correct else (28, 40, 78)
         border = (0, 255, 155) if is_correct else (70, 92, 145)
         draw.rounded_rectangle([90, opt_y, WIDTH - 90, opt_y + 112], radius=26, fill=bg, outline=border, width=4)
-        draw.text((135, opt_y + 30), f"{letters[idx]})  {opt}", font=opt_font, fill=(255, 255, 255))
+        if option_logos:  # dört şıkkın da logosu varsa hepsinde; biri eksikse hiçbirinde (ipucu olmasın)
+            draw.text((135, opt_y + 30), f"{letters[idx]})", font=opt_font, fill=(255, 255, 255))
+            _paste_logo_circle(img, _fetch_club_logo(option_logos[idx], 160), 262, opt_y + 56, 74)
+            draw.text((330, opt_y + 30), opt, font=opt_font, fill=(255, 255, 255))
+        else:
+            draw.text((135, opt_y + 30), f"{letters[idx]})  {opt}", font=opt_font, fill=(255, 255, 255))
         opt_y += 130
 
     if reading_phase:
@@ -742,6 +749,7 @@ def build_quiz_short(
     fact: str,
     clubs: Sequence[str] = (),
     out_path: str = "shorts_quiz.mp4",
+    option_logos: Sequence[str] = (),
 ) -> str:
     """Reads question+options first, then full 8s countdown with ticks, then reveal."""
     tmp_dir = tempfile.mkdtemp(prefix="shorts_quiz_")
@@ -759,18 +767,21 @@ def build_quiz_short(
         slides: List[Tuple[str, float]] = []
         # Phase 1: hold while reading question
         p_read = os.path.join(tmp_dir, "read.png")
-        _render_quiz_frame(question, options, correct_index, None, False, fact, clubs=clubs, reading_phase=True).save(p_read)
+        _render_quiz_frame(question, options, correct_index, None, False, fact, clubs=clubs, reading_phase=True,
+                           option_logos=option_logos).save(p_read)
         slides.append((p_read, q_dur))
 
         # Phase 2: full countdown (default 8 seconds)
         for sec in range(COUNTDOWN_SECONDS, 0, -1):
             p = os.path.join(tmp_dir, f"c_{sec}.png")
-            _render_quiz_frame(question, options, correct_index, sec, False, fact, clubs=clubs).save(p)
+            _render_quiz_frame(question, options, correct_index, sec, False, fact, clubs=clubs,
+                               option_logos=option_logos).save(p)
             slides.append((p, 1.0))
 
         # Phase 3: reveal
         p_rev = os.path.join(tmp_dir, "reveal.png")
-        _render_quiz_frame(question, options, correct_index, None, True, fact, clubs=clubs).save(p_rev)
+        _render_quiz_frame(question, options, correct_index, None, True, fact, clubs=clubs,
+                           option_logos=option_logos).save(p_rev)
         slides.append((p_rev, a_dur))
 
         audio_parts: List[str] = []
@@ -1128,19 +1139,24 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
     raise RuntimeError("Hiçbir türde içerik bulunamadı.")
 
 
+def quiz_option_logos(item: dict) -> list:
+    """Şıkların dördü de takım/ülkeyse ve hepsinin logosu iniyorsa logo adları, yoksa boş liste."""
+    names = [f"{o} basket" if item.get("basket") else o for o in item["options"]]
+    return names if shorts_logo.all_found(names) else []
+
+
 def render(kind: str, item: dict, out_path: str) -> str:
     if kind == "game":
         return shorts_oyun.build(item, out_path)
     if kind == "quiz":
         return build_quiz_short(item["question"], item["options"], item["correct_index"], item["fact"],
-                                clubs=item.get("clubs", ()), out_path=out_path)
+                                clubs=item.get("clubs", ()), out_path=out_path, option_logos=quiz_option_logos(item))
     if kind == "comparison":
-        # Logosu olmayan takım adının baş harfleriyle gösterilir
-        keys = [k if k in item["clubs"] else _norm_key(n) for k, n in
-                ((_norm_key(item["left"]), item["left"]), (_norm_key(item["right"]), item["right"]))]
+        keys = [item["left"], item["right"]]
         return build_comparison_short(item["heading"], item["left"], item["right"], item["stats"],
                                       cta=item["cta"], clubs=keys, out_path=out_path)
-    return build_hook_short(item["badge"], item["hook"], item["bullets"], cta=item["cta"], clubs=item.get("clubs", ()),
+    return build_hook_short(item["badge"], item["hook"], item["bullets"], cta=item["cta"],
+                            clubs=item.get("teams") or item.get("clubs", ()),
                             out_path=out_path, kind="derby" if kind == "match" else "record")
 
 
