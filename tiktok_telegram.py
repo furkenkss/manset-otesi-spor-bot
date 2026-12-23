@@ -237,7 +237,7 @@ def send_past(keys: list, history: list, now_tr: datetime, out: Path, dry: bool)
         caption, result = _produce(*found, video, history)
         if not result["ok"]:
             print(f"::warning::TikTok geçmiş: {key} denetimden geçmedi: {'; '.join(result['issues'])}")
-            failed = 1
+            failed = 0 if dry else 1  # deneme hatası GitHub'dan hata maili attırmasın
             continue
         if dry:
             (out / f"gecmis{n}.txt").write_text(caption + "\n", encoding="utf-8")
