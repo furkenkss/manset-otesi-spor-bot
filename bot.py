@@ -6809,6 +6809,7 @@ import data_reels
 import gol_maket
 import gunluk_seri
 import oyun_reels
+import deger_siralamasi
 from neutral_headline import apply_neutral_title
 import foto_uygunluk
 import cizim_denetcisi
@@ -7416,6 +7417,30 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def run_value_ranking(now_tr: datetime, data: dict) -> bool:
+    """Yalnız elle (mode=en_degerli): en değerli 20 takım animasyonu (deger_siralamasi.py). Aynı liste ikinci kez paylaşılmaz."""
+    try:
+        d = deger_siralamasi.load()
+        if deger_siralamasi.posted(data, d["key"]) and not DRY_RUN:
+            print(f"::warning::[DEĞER] Bu liste zaten paylaşıldı: {d['key']}")
+            return False
+        deger_siralamasi.build(d, OUTPUT_REEL)
+        ok, why = video_reels.verify_reel(OUTPUT_REEL, deger_siralamasi.clock()[2])
+        print(f"[DEĞER] {d['key']} ({why})")
+        if not ok:
+            return False
+    except Exception as exc:
+        print(f"::warning::[DEĞER] Video üretilemedi: {str(exc)[:200]}")
+        return False
+    follow_outro.set_next_reason(deger_siralamasi.OUTRO)
+    if not _publish_video_special(data, now_tr, deger_siralamasi.caption(d), {"credit": "", "records": []}, d["key"]):
+        return False
+    deger_siralamasi.mark_done(data, now_tr, d["key"])
+    save_posted(data)
+    write_step_summary("REEL - EN DEĞERLİ TAKIMLAR", "En değerli 20 takım", d["key"])
+    return True
+
+
 # Elle çalıştırmada verilen resmi gol videoları (workflow girdisi video_url; yalnız mode=gol_maket)
 GOAL_VIDEO_URLS = [u.strip() for u in os.getenv("GOAL_VIDEO_URL", "").split(",") if u.strip()][:4]
 
@@ -7880,6 +7905,11 @@ def main():
     # atlanan slotu, aynı slotun geç gelen kopyası (cron-job.org / GitHub) daha sonra doldurabilir.
     guard_ok, guard_wait = account_guard_gate(mode, now_tr)
     if not guard_ok:
+        return
+
+    if FORCE_MODE == "en_degerli":  # yalnız elle; canlıda da çalışır
+        if not run_value_ranking(now_tr, data):
+            print("::warning::En değerli takımlar Reels'i paylaşılmadı.")
         return
 
     # Zamanlı tur kilidi: aynı slot hem cron-job.org hem GitHub cron'u ile tetiklenirse ikinci tur hiçbir şey yapmaz
