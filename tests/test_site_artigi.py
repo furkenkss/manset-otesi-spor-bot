@@ -41,6 +41,8 @@ CASES = [
 for text, title, want in CASES:
     got = s(text, title)
     assert got == want, f"\n  got : {got}\n  want: {want}"
+assert s("Resmi Beşiktaş'ın sezon başında kadrosuna kattığı kaleci konuştu.", "") == "Beşiktaş'ın sezon başında kadrosuna kattığı kaleci konuştu."
+assert s("Resmi Gazete'de yayımlanan karar yürürlüğe girdi.", "").startswith("Resmi Gazete")
 assert s("", "x") == "" and s(None, "x") == ""
 
 

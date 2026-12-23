@@ -526,15 +526,34 @@ def rgb_to_ffmpeg_hex(rgb: tuple) -> str:
     return f"0x{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}"
 
 
+# "RESMİ TRANSFER" yalnız başlık tamamlanmış bir transferi söylüyorsa verilir. Özetteki geçmiş bilgi ("sezon başında
+# kadrosuna kattığı kaleci konuştu", Nübel röportajı 22.12.2026) ya da "galibiyete imza attı" deyimi etiket getirmez.
+_TRANSFER_DONE_RE = re.compile(
+    r"kadrosuna (?:kattı|katmıştır)\b|kadrosuna katt(?:ığını|ıklarını) (?:açıkladı|duyurdu|bildirdi)|\bimzayı attı\b|sözleşme(?:yi|ye)? (?:imzaladı|imza attı)\b|"
+    r"['’](?:n?[ae]|y[ae]) (?:resmen )?imza attı\b|\byıllık imza(?:yı)? attı\b|resmen imza(?:yı|ladı)?\b|"
+    r"\bresmen (?:[\wçğıöşü]+['’](?:de|da|te|ta)|transfer (?:etti|oldu))(?!\w)|"
+    r"transferi(?:ni)? (?:resmen )?(?:açıkladı|duyurdu|bitirdi|tamamladı|tamamlandı|resmileşti|kap['’]a bildirdi)\b")
+_TRANSFER_OFFICIAL_RE = re.compile(
+    r"kap bildirimi|kap['’]a bildir|resmi açıklama|resmen|resmileş|imzayı att|imza att|imzala|kadrosuna katt[ıi]\b|kadrosuna katt(?:ığını|ıklarını)")
+_TRANSFER_NOT_DONE_RE = re.compile(
+    r"\?|iddia|yalanla|\bimza(?:yı)? at(?:acak|ıyor|mak|madı)|bekleniyor|(?:uzat|yenile)(?:dı|di|tı|ti|n|rek|yan|yen)|sponsor|teknik direktör|"
+    r"\b(?:gol|galibiyet|zafer|rekor|tarih|gece|maç|başarı|şampiyonlu)[\wçğıöşü]*(?:['’]\w+)? (?:resmen )?imza")
+
+
+def is_completed_transfer(title: str, summary: str = "") -> bool:
+    tl = re.sub(r"\s+", " ", _tr_lower(title))
+    al = re.sub(r"\s+", " ", _tr_lower(f"{title} {summary}"))
+    if not _TRANSFER_DONE_RE.search(tl) or _TRANSFER_NOT_DONE_RE.search(tl) or not _TRANSFER_OFFICIAL_RE.search(al):
+        return False
+    return any(k in al for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadrosuna"))
+
+
 def detect_official_transfer(article: dict) -> bool:
     if not article:
         return False
     if article.get("tier", 2) != 1 and article.get("trusted_corroborations", 0) < 1:
         return False
-    text_l = f"{article.get('title', '')} {article.get('summary', '')}".lower()
-    official_kws = ("kap bildirimi", "kap'a bildirdi", "resmi açıklama", "imzayı attı", "kadrosuna kattı", "anlaşma sağladı", "sözleşme imzaladı", "resmen açıkladı")
-    transfer_kws = ("transfer", "bonservis", "kiralık", "sözleşme", "imza", "kadrosuna")
-    return any(k in text_l for k in official_kws) and any(k in text_l for k in transfer_kws)
+    return is_completed_transfer(article.get("title", ""), article.get("summary", ""))
 
 
 def write_step_summary(kind: str, title: str, detail: str = ""):
@@ -574,9 +593,7 @@ def classify_sport_category(title: str, summary: str) -> str:
     # Özette yalnızca lig/takım ifadeleri sayılır ("kadın taraftarlar" gibi geçişler erkek haberini değiştirmesin)
     women = bool(_SP_WOMEN_RE.search(tl) or _SP_WOMEN_LEAGUE_RE.search(al))
 
-    if any(k in al for k in ("kap bildirimi", "resmi açıklama", "imzayı attı", "kadrosuna kattı", "anlaşma sağladı")) and any(
-        k in al for k in ("transfer", "bonservis", "kiralık", "sözleşme", "imza")
-    ) and not women:
+    if not women and is_completed_transfer(title, summary):
         return "RESMİ TRANSFER"
     if _SP_VOLLEY_RE.search(tl) or (not _SP_BASKET_RE.search(tl) and _SP_VOLLEY_RE.search(al)):
         if women or "sultanlar" in al or "filenin sultanları" in al:
@@ -5016,8 +5033,8 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     font_sum = load_font(34, bold=False)
     font_credit = load_font(28, bold=True)
 
-    badge_lbl = "RESMİ TRANSFER" if category == "RESMİ TRANSFER" else "MÖ SPOR"
-    badge_x2 = 385 if category == "RESMİ TRANSFER" else 320
+    # Kategori zaten başlığın üstünde yazıyor; rozette tekrarlanmaz (RESMİ TRANSFER iki kez çıkıyor ve kutudan taşıyordu)
+    badge_lbl, badge_x2 = "MÖ SPOR", 320
     draw.rounded_rectangle([(70, 250), (badge_x2, 318)], radius=10, fill=(*accent, 255))
     draw.text(((70 + badge_x2) // 2, 284), badge_lbl, font=font_brand, fill=(*text_on(accent), 255), anchor="mm")
     # Tarih yazısı fotoğraf üstünde okunsun: yarı saydam koyu hap (Post/Story ile aynı)
@@ -5235,9 +5252,9 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     font_credit = load_font(26, bold=True)
 
     accent = get_dynamic_accent(category, title, is_breaking=is_breaking)
-    badge_text = "SON DAKİKA" if is_breaking else ("RESMİ TRANSFER" if category == "RESMİ TRANSFER" else "MÖ SPOR")
+    badge_text = "SON DAKİKA" if is_breaking else "MÖ SPOR"
     badge_fg = text_on(accent)
-    badge_w = 400 if category == "RESMİ TRANSFER" and not is_breaking else 340
+    badge_w = 340
     draw.rounded_rectangle([(80, 90), (badge_w, 152)], radius=8, fill=accent)
     draw.text(((80 + badge_w) // 2, 121), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
     draw_date_pill(img, (badge_w + 41, 121), date_str, font_meta)
@@ -5298,7 +5315,7 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
     font_credit = load_font(28, bold=True)
 
     accent = get_dynamic_accent(article["category"], article["title"], is_breaking=is_breaking)
-    badge_text = "SON DAKİKA" if is_breaking else ("RESMİ TRANSFER" if article["category"] == "RESMİ TRANSFER" else "MÖ SPOR")
+    badge_text = "SON DAKİKA" if is_breaking else "MÖ SPOR"
     badge_fg = text_on(accent)
     draw.rounded_rectangle([(80, 140), (360, 212)], radius=10, fill=accent)
     draw.text((220, 176), badge_text, font=font_brand, fill=badge_fg, anchor="mm")

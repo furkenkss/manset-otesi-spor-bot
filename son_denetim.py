@@ -242,7 +242,7 @@ def rule_issues(kind: str, images: list, caption: str) -> list:
 
 
 # ---------------------------------------------------------------- Gemini
-_TYPES = ("kesik_metin", "ust_uste", "bozuk_karakter", "artik", "yabanci_dil", "yer_tutucu", "bozuk_gorsel", "celiski", "alakasiz_gorsel")
+_TYPES = ("kesik_metin", "ust_uste", "bozuk_karakter", "artik", "yabanci_dil", "yer_tutucu", "bozuk_gorsel", "celiski", "alakasiz_gorsel", "yanlis_etiket")
 _TEXT_TYPES = ("artik", "yabanci_dil", "bozuk_karakter", "yer_tutucu")
 _PROMPT = """Sen {handle} Instagram sayfasının yayın öncesi son denetçisisin. Ekteki {what} ve aşağıdaki açıklama birazdan yayınlanacak.
 Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun göreceği GERÇEK hataları bildir. Sadece şu JSON'u döndür:
@@ -259,8 +259,10 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
 - bozuk_gorsel: boş, yırtık, mor/yeşil piksel bozulmalı görsel
 - celiski: görsel ile açıklama ya da kartın kendi içindeki bilgiler çelişiyor (farklı skor, takım, isim, sayı)
 - alakasiz_gorsel: fotoğraf açıkça başka bir konuya ait (futbol haberinde basketbol maçı gibi)
+- yanlis_etiket: kartın kategori etiketi haberle açıkça uyuşmuyor: "RESMİ TRANSFER" yazıyor ama haber tamamlanmış bir transfer değil (röportaj,
+  iddia, maç), ya da etiket başka bir spor dalı. "alinti" yalnız etiketin kendisi olsun. Genel ya da geniş etiket (SÜPER LİG, AVRUPA, GÜNDEM, SPOR) hata DEĞİL
 
-HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MANŞET ÖTESİ", "MANŞET ÖTESİ SPOR" doğru yazımdır), hesap adı, "TAKİP ET" düğmesi, tarih/saat damgası, kategori etiketi, tasarım zevki, boş alan;
+HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MANŞET ÖTESİ", "MANŞET ÖTESİ SPOR" doğru yazımdır), hesap adı, "TAKİP ET" düğmesi, tarih/saat damgası, haberle uyuşan kategori etiketi, tasarım zevki, boş alan;
 özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı ve takım kısaltmaları (SA, NY, GS gibi); genel (temsili) stok ya da arşiv görüntüsü,
 fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması.

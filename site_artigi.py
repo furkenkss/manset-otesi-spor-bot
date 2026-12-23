@@ -32,6 +32,9 @@ _BYLINE_RE = re.compile(rf"(?:(?<=[.!?…]\s)(?:{_W}[\s,]+){{1,6}})?{_DAY}\s*•
 _HEAD_LIMIT = 900   # menü/başlık bloğu bundan uzun olmaz; haberin içindeki tarihler kesilmesin
 _MIN_REST = 45
 
+# Fotoğraf alt yazısından kalan sözcük: "Resmi Beşiktaş'ın sezon başında..." ("Resmi Gazete'de" kalır)
+_IMG_ALT_RE = re.compile(r"^\s*Resmi\s+(?!Gazete|Site|Kurum)(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü]+['’])")
+
 
 def _low(s: str) -> str:
     return (s or "").replace("İ", "i").replace("I", "ı").replace("’", "'").lower()
@@ -40,7 +43,7 @@ def _low(s: str) -> str:
 def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
-    out = _BYLINE_RE.sub("", _TAIL_RE.sub(" ", text)).strip()
+    out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", text)).strip())
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
         out = no_credit
