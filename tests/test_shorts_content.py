@@ -142,14 +142,19 @@ def test_comparison():
 def test_match():
     sc.shorts_logo.find = lambda name: object()  # ağ yok: bütün logolar iniyor say
     boards = {("tur.1", "20261222"): scoreboard("1", "Besiktas", "Fenerbahce", 2, 6, "2026-12-22T17:00Z"),
-              ("uefa.europa", "20261222"): scoreboard("2", "Samsunspor", "Ajax", 11, 12, "2026-12-22T14:00Z")}
+              ("uefa.europa", "20261222"): scoreboard("2", "Galatasaray", "Ajax", 11, 12, "2026-12-22T14:00Z")}
     m = sc.next_big_match(NOW, set(), get=fake_get(boards, table()))
     check(m["badge"] == "DERBİ" and m["hook"] == "Beşiktaş - Fenerbahçe" and m["clubs"] == ["besiktas", "fenerbahce"]
           and "20:00 TSİ" in m["bullets"][0] and m["bullets"][1] == "Yayın: beIN Sports" and "35 puan" in m["bullets"][2],
           "derbi öncelikli: saat, yayıncı, sıra/puan")
     m2 = sc.next_big_match(NOW, {m["key"]}, get=fake_get(boards, table()))
-    check(m2["badge"] == "MAÇ GÜNÜ" and "Samsunspor" in m2["hook"] and "Form:" in m2["bullets"][2],
+    check(m2["badge"] == "MAÇ GÜNÜ" and "Galatasaray" in m2["hook"] and "Form:" in m2["bullets"][2],
           "kullanılan maç atlanır; Avrupa maçında form")
+    small = {("tur.1", "20261222"): scoreboard("5", "Galatasaray", "Konyaspor", 1, 7, "2026-12-22T17:00Z"),
+             ("uefa.europa", "20261222"): scoreboard("6", "Samsunspor", "Ajax", 11, 12, "2026-12-22T14:00Z")}
+    solo = {"data": [{"utcDate": "2026-12-22T17:00:00Z", "played": False, "local": {"club": {"name": "Maccabi Tel Aviv"}},
+                      "road": {"club": {"name": "Anadolu Efes Istanbul"}}}]}
+    check(sc.next_big_match(NOW, set(), get=fake_get(small, table(), euro=solo)) is None, "sıradan maçta maç günü videosu yok")
     euro = {"data": [{"utcDate": "2026-12-22T17:00:00Z", "played": False,
                       "local": {"club": {"name": "Besiktas Fibabanka Istanbul"}},
                       "road": {"club": {"name": "Fenerbahce Beko Istanbul"}}}]}
