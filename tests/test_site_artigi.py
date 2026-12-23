@@ -76,4 +76,14 @@ A = {"title": "Barış Göktürk istifa etti", "summary": RSS, "tier": 1, "lang"
 assert bot.verify_sports_relevance(dict(A))
 assert not bot.verify_sports_relevance({**A, "corroborations": 1})
 assert not bot.verify_sports_relevance({**A, "title": "Merkez Bankası enflasyon beklentisini açıkladı", "summary": "Fenerbahçe Üniversitesi uzmanı enflasyon ve faiz kararını yorumladı."})
+
+# Reklam kutusu: "SPONSORLU" başlığından sonrası ve iki kez geçen tanıtım satırı metne girmez
+AD = "<p>Balayınızı Kıbrıs’ın En Lüks Otellerinde Geçirin!</p>"
+BODY2 = f'<p>{RSS} Kararını kulüp yönetimine iletti.</p>'
+for tail in (f"<span>SPONSORLU</span>{AD}", AD + AD, f"<h3>ÖNE ÇIKANLAR</h3>{AD}"):
+    C.text = f"<title>Barış Göktürk istifa etti</title><article>{BODY2}{tail}</article>"
+    got = bot.enrich_summary_from_url("https://x/4", RSS, title="Barış Göktürk istifa etti")
+    assert got == f"{RSS} Kararını kulüp yönetimine iletti.", got
+C.text = f"<title>Barış Göktürk istifa etti</title><article><h3>En Çok Okunanlar</h3>{BODY2}</article>"
+assert "Kararını" in bot.enrich_summary_from_url("https://x/5", RSS, title="Barış Göktürk istifa etti")
 print("TÜM TESTLER GEÇTİ")
