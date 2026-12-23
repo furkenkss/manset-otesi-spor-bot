@@ -98,20 +98,26 @@ def duration_for(n: int) -> float:
     return CARD_SEC if n == 1 else n * SLIDE_SEC + FADE_SEC
 
 
-def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = "news", synth_wav_fn=None) -> dict | None:
+def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = "news", synth_wav_fn=None,
+           max_total: float = kart_anim.MAX_TOTAL, own_music: bool = False) -> dict | None:
     """cards: yerel görseller (1 = yavaş yakınlaştırma, 2+ = slayt gösterisi). Dönen: müziğin lisans kaydı
-    (sentez müzikte None). Video üretilemez ya da doğrulanamazsa istisna fırlatır."""
+    (sentez müzikte None). Video üretilemez ya da doğrulanamazsa istisna fırlatır.
+    Story videosu için: max_total (Story en çok 60 sn) ve own_music (açıklaması olmayan yayında atıf yazılamaz)."""
     if not cards:
         raise ValueError("kart yok")
     work = video_reels.WORK_DIR
     work.mkdir(exist_ok=True)
     anim = None
     if any(kart_anim.boxes(c) for c in cards):
-        anim = kart_anim.frames([_page(Path(c)) for c in cards], FPS, FADE_SEC)
+        anim = kart_anim.frames([_page(Path(c)) for c in cards], FPS, FADE_SEC, max_total)
     frames = [] if anim else [compose_frame(Path(c), work / f"kart_{i}.png") for i, c in enumerate(cards)]
     total = anim[0] if anim else duration_for(len(frames))
-    music = work / "kart_muzik.m4a"
-    rec = video_reels.prepare_music(music, total, synth_wav_fn=synth_wav_fn, data=data, profile=profile)
+    if own_music and synth_wav_fn is not None:
+        music, rec = work / "kart_sentez.wav", None
+        synth_wav_fn(music, total)
+    else:
+        music = work / "kart_muzik.m4a"
+        rec = video_reels.prepare_music(music, total, synth_wav_fn=synth_wav_fn, data=data, profile=profile)
     if anim:
         _render_animated(Path(out_mp4), music, total, anim[1])
         return _verified(out_mp4, total, len(cards), rec)

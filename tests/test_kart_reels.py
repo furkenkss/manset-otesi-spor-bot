@@ -136,6 +136,19 @@ def main():
     info = video_reels.probe_media(TMP / "liste.mp4")
     want = kart_anim.plan([1, 1], post_reels.FADE_SEC)[2]
     check(abs(info["duration"] - want) < 0.3 and want >= 7, "animasyonlu 2 sayfalık liste videosu")
+    # Maç listesi Story'si: sayfalar tek videoda; video üretilemezse sabit görsel
+    reset()
+    real_media, bot.publish_media = bot.publish_media, lambda path, repo, **k: "https://x/story.mp4"
+    if hasattr(bot, "with_video"):
+        check(bot.publish_story(bot.with_video(URLS[0], pages)) == "video", "liste Story'si video olarak yayınlanır")
+        check(sent[0].get("media_type") == "STORIES" and sent[0].get("video_url") == "https://x/story.mp4",
+              "Story videosu video_url ile gider")
+        check(gates == [("story", 2)], "videodaki bütün sayfalar denetlenir")
+        check(video_reels.probe_media(bot.STORY_VIDEO)["duration"] <= 60, "Story videosu 60 sn'yi aşmaz")
+        reset()
+        check(bot.publish_story(bot.with_video(URLS[0], [TMP / "yok.jpg"])) is True and sent[0].get("image_url") == URLS[0],
+              "video yoksa sabit Story")
+    bot.publish_media = real_media
     real = post_reels.render
     post_reels.render = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("ffmpeg yok"))
     reset()

@@ -3762,7 +3762,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str,
                                                 "Yeni post yayında" if _p_ok else "Tüm maç saatleri TSİ", story=True,
                                                 max_games=len(upcoming), logo_fn=takim_logo.get_nba)
-            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), paths))
             if "nba_fixture_night" not in done_specials:
                 done_specials.append("nba_fixture_night")
             if _s_ok:
@@ -3789,7 +3789,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             if ok:
                 _special_post_done(data, done_specials, "nba_results_morning", count_key, ok)
                 story_from_post(slides[0], STORY_IMAGE, note="YENİ POST YAYINDA", post_live=True)
-                if publish_story(upload_to_imgbb(STORY_IMAGE)):
+                if publish_story(with_video(upload_to_imgbb(STORY_IMAGE), slides)):
                     data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             if "nba_results_morning" not in done_specials:
                 done_specials.append("nba_results_morning")
@@ -3845,8 +3845,9 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 rows, "", date_str, POST_IMAGE, is_story=False, by_country=True
             )
             _p_ok = None
+            story_pages = [POST_IMAGE]
             if use_carousel:
-                slide_paths = [POST_IMAGE]
+                slide_paths = story_pages = [POST_IMAGE]
                 for idx_s, (pg_title, pg_sub, pg_rows) in enumerate(league_pages):
                     sp = Path(f"fixture_slide_{idx_s}.jpg")
                     build_table_card_image("GÜNÜN FİKSTÜRÜ", pg_title, pg_sub, pg_rows, "", date_str, sp, is_story=False)
@@ -3870,7 +3871,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True, by_country=True
             )
-            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), story_pages))
             if "daily_fixture_noon" not in done_specials:
                 done_specials.append("daily_fixture_noon")
             if _s_ok:
@@ -3932,7 +3933,17 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
                 rows, "", date_str, STORY_IMAGE, is_story=True, by_country=True
             )
-            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            # İlk sayfa öne çıkanlar; sığmayan maçlar videonun sonraki sayfalarında (kesilmez)
+            rest = sorted((m for m in matches + el_matches if m not in selected_md), key=lambda x: x[1])
+            pages = [STORY_IMAGE]
+            for i in range(0, min(len(rest), 40), 8):
+                p = Path(f"matchday_page_{i // 8}.jpg")
+                build_table_card_image(
+                    "MAÇ GÜNÜ", "GÜNÜN DİĞER MAÇLARI", f"{len(matches) + len(el_matches)} maç • Saatler TSİ",
+                    add_exact_channels([m[2] for m in rest[i:i + 8]], now_tr), "", date_str, p, is_story=True, by_country=True
+                )
+                pages.append(p)
+            _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), pages))
             done_specials.append("matchday")
             if _s_ok:
                 data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
@@ -4067,7 +4078,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             games, hl = _nba_night_games(finished)
             sports_cards.build_nba_results_story(games, STORY_IMAGE, date_str, f"Dün gece • {len(games)} maç", highlight=hl,
                                                 logo_fn=takim_logo.get_nba)
-            _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            slides = build_nba_night_slides(finished, date_str, "Dün gece", prefix="nba_story_slide")[0]
+            _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), slides))
             done_specials.append("nba_results")
             if _s_ok:
                 data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
@@ -4190,7 +4202,11 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
     if want_story:
         leftover: list = []
         gecenin_sonuclari.build_story(sections, STORY_IMAGE, label, _cached_team_logo, post_live=post_ok, leftover=leftover)
-        story_ok = bool(publish_story(upload_to_imgbb(STORY_IMAGE)))
+        cards = gecenin_sonuclari.build_cards(sections, "gecenin_sonuclari", label, _cached_team_logo)
+        shown = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), cards))
+        story_ok = bool(shown)
+        if shown == "video":
+            leftover = []  # video bütün maçları gösteriyor
         if story_ok:
             done.append("daily_scores_story")
             counts["stories"] = counts.get("stories", 0) + 1
@@ -6555,7 +6571,35 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     return pub_id
 
 
+STORY_VIDEO = Path("story_video.mp4")
+STORY_VIDEO_MAX_SEC = 58.0   # Instagram Story videosu en çok 60 sn
+_STORY_PAGES: dict = {}      # Story görselinin adresi -> animasyonlu videonun sayfaları
+
+
+def with_video(image_url: str, cards: list) -> str:
+    """Maç/sonuç listesi Story'si (kullanıcı isteği 23.12.2026): publish_story bu kartları satır satır gelen, sayfa sayfa
+    ilerleyen video olarak yayınlar. Video üretilemezse image_url'deki sabit görsel yayınlanır."""
+    _STORY_PAGES[image_url] = list(cards)
+    return image_url
+
+
+def _story_video(cards: list | None) -> str:
+    """Story videosunu üretip barındırır; "" = sabit görselle devam."""
+    if not cards or not GITHUB_REPOSITORY or not all(Path(c).exists() for c in cards):
+        return ""
+    try:
+        post_reels.render(cards, STORY_VIDEO, profile="sport", synth_wav_fn=_video_synth_wav,
+                          max_total=STORY_VIDEO_MAX_SEC, own_music=True)
+        url = publish_media(STORY_VIDEO, GITHUB_REPOSITORY)
+        time.sleep(15)
+        return url
+    except Exception as exc:
+        print(f"::warning::Story videosu üretilemedi, sabit görselle devam: {str(exc)[:200]}")
+        return ""
+
+
 def publish_story(image_url: str):
+    cards = _STORY_PAGES.pop(image_url, None)
     # --- 7 AJANLI YÖNETİM KURULU (STORY: DENİZ, KEREM, ECE, KAAN) ---
     try:
         _sboard = run_management_board_review(
@@ -6575,9 +6619,28 @@ def publish_story(image_url: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Story).")
         return False
-    if _final_gate("story", "", [image_url], STORY_IMAGE) is None or not _pre_publish_gate("Story"):
+    video_url = _story_video(cards)
+    if video_url:  # videodaki bütün sayfalar denetlenir
+        _HOSTED_LOCAL_PATHS.update({str(c): Path(c) for c in cards})
+        gate_urls = [str(c) for c in cards]
+    else:
+        gate_urls = [image_url]
+    if _final_gate("story", "", gate_urls, STORY_IMAGE) is None or not _pre_publish_gate("Story"):
         return False
     _note_publish_attempt("")
+    if video_url:
+        c_resp = requests.post(
+            f"{GRAPH_BASE}/{IG_USER_ID}/media",
+            data={"video_url": video_url, "media_type": "STORIES", "access_token": IG_ACCESS_TOKEN},
+            timeout=30,
+        )
+        creation_id = ig_check_response(c_resp, "story_create")["id"]
+        wait_for_container(creation_id, video=True)
+        p_resp = _post_media_publish(creation_id, kind="story")
+        pub_id = ig_check_response(p_resp, "story_publish").get("id", "")
+        print("Spor Story (video) başarıyla yayınlandı.")
+        editor_audit_published_post(pub_id, "STORIES")
+        return "video"
     target_url = image_url
     if not _ensure_public_image_ok(target_url, wait_sec=3) and STORY_IMAGE.exists() and GITHUB_REPOSITORY:
         print("ImgBB URL dogrulamasi basarisiz, GitHub Raw URL deneniyor...")
