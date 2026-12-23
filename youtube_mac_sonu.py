@@ -11,7 +11,7 @@ videosu. Bunlar kendi çizdiğimiz grafik/çizimdir; yayıncı videosu, foto kur
 - Günlük sınır YouTube kota günüyle (gece yarısı Pasifik saati = 11:00 TSİ) sayılır: `YT_MATCH_END_DAILY_MAX`
   (varsayılan 4). Kanalın günlük yükleme sınırı (uploadLimitExceeded) ya da kota hatasında sonraki kota gününe,
   izin/kanal hatasında 24 saat duraklar; o sürede maç sonu videoları Telegram'a gider.
-- Zamanlı Shorts botu (youtube_shorts_bot.yml, günde 3) ayrı çalışır ve `.shorts_history.json`'a yazar; bu modül
+- Zamanlı Shorts botu (youtube_shorts_bot.yml, günde 5) ayrı çalışır ve `.shorts_history.json`'a yazar; bu modül
   ona dokunmaz.
 
 Secret: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (Shorts botuyla aynı), YT_CHANNEL_HANDLE (yt_uploader yalnız

@@ -681,5 +681,683 @@
    "Türkiye"
   ],
   "source": "https://www.turkiyegazetesi.com.tr/spor/altin-madalya-mete-gazozun-798257"
+ },
+ {
+  "id": "bjk-2003-lazio",
+  "question": "2002-03 UEFA Kupası çeyrek finalinde Beşiktaş'ı hangi takım eledi?",
+  "options": [
+   "Málaga",
+   "Lazio",
+   "Porto",
+   "Celtic"
+  ],
+  "correct_index": 1,
+  "fact": "Lazio, çeyrek finalde Beşiktaş'ı toplamda 3-1 ile eledi.",
+  "clubs": [
+   "besiktas"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_Be%C5%9Fikta%C5%9F_J.K._season"
+ },
+ {
+  "id": "bjk-100-yil-hoca",
+  "question": "Beşiktaş'ı 100. yılında, 2002-03 sezonunda şampiyon yapan teknik direktör kimdi?",
+  "options": [
+   "Vicente del Bosque",
+   "Christoph Daum",
+   "Gordon Milne",
+   "Mircea Lucescu"
+  ],
+  "correct_index": 3,
+  "fact": "Rumen teknik adam Mircea Lucescu, Beşiktaş'a 100. yılında lig şampiyonluğu yaşattı.",
+  "clubs": [
+   "besiktas"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2002%E2%80%9303_Be%C5%9Fikta%C5%9F_J.K._season"
+ },
+ {
+  "id": "gs-2013-ceyrek-final",
+  "question": "2012-13 Şampiyonlar Ligi çeyrek finalinde Galatasaray'ı hangi takım eledi?",
+  "options": [
+   "Bayern Münih",
+   "Barcelona",
+   "Real Madrid",
+   "Dortmund"
+  ],
+  "correct_index": 2,
+  "fact": "İstanbul'daki rövanşı Galatasaray 3-2 kazansa da turu Real Madrid geçti.",
+  "clubs": [
+   "galatasaray"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/news/025b-0f0e0f9dbf3b-cce5901ef1b8-1000--champions-league-classics-galatasaray-3-2-real-madrid"
+ },
+ {
+  "id": "gs-juventus-kar-golu",
+  "question": "2013'te karlı İstanbul maçında Galatasaray'a Juventus karşısında turu getiren golü kim attı?",
+  "options": [
+   "Burak Yılmaz",
+   "Didier Drogba",
+   "Selçuk İnan",
+   "Wesley Sneijder"
+  ],
+  "correct_index": 3,
+  "fact": "Sneijder'in golüyle 1-0 kazanan Galatasaray, Şampiyonlar Ligi'nde son 16'ya kaldı.",
+  "clubs": [
+   "galatasaray",
+   "Juventus"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/news/0210-0ea0bac1202b-bdbe0cc53953-1000--sneijder-strike-sends-galatasaray-through"
+ },
+ {
+  "id": "fb-2008-volkan",
+  "question": "2008'de Sevilla ile penaltılara giden maçta üç penaltı kurtaran Fenerbahçe kalecisi kimdi?",
+  "options": [
+   "Rüştü Reçber",
+   "Volkan Babacan",
+   "Volkan Demirel",
+   "Serdar Kulbilge"
+  ],
+  "correct_index": 2,
+  "fact": "Volkan Demirel üç penaltı kurtardı ve Fenerbahçe çeyrek finale yükseldi.",
+  "clubs": [
+   "fenerbahce"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/news/0254-0d7bc1dafa46-1c521275404a-1000/"
+ },
+ {
+  "id": "sivasspor-2022-kupa",
+  "question": "2022'de tarihinde ilk kez Ziraat Türkiye Kupası'nı kazanan takım hangisiydi?",
+  "options": [
+   "Alanyaspor",
+   "Antalyaspor",
+   "Kayserispor",
+   "Sivasspor"
+  ],
+  "correct_index": 3,
+  "fact": "Sivasspor finalde Kayserispor'u uzatmalarda 3-2 yenerek kupayı aldı.",
+  "clubs": [],
+  "source": "https://www.aa.com.tr/en/sports/sivasspor-win-turkish-cup-for-1st-time/2598753"
+ },
+ {
+  "id": "fb-2023-kupa-rakip",
+  "question": "2023 Ziraat Türkiye Kupası finalinde Fenerbahçe hangi takımı yendi?",
+  "options": [
+   "Trabzonspor",
+   "Sivasspor",
+   "Kayserispor",
+   "Başakşehir"
+  ],
+  "correct_index": 3,
+  "fact": "Fenerbahçe finalde Başakşehir'i 2-0 yenerek kupayı kazandı.",
+  "clubs": [
+   "fenerbahce"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2023_Turkish_Cup_final"
+ },
+ {
+  "id": "trabzon-2022-hoca",
+  "question": "Trabzonspor'u 2021-22 sezonunda Süper Lig şampiyonu yapan teknik direktör kimdi?",
+  "options": [
+   "Abdullah Avcı",
+   "Ünal Karaman",
+   "Ersun Yanal",
+   "Şenol Güneş"
+  ],
+  "correct_index": 0,
+  "fact": "Abdullah Avcı yönetimindeki Trabzonspor uzun bir aradan sonra şampiyon oldu.",
+  "clubs": [
+   "trabzonspor"
+  ],
+  "source": "https://www.dailysabah.com/sports/football/abdullah-avci-architect-of-trabzonspors-title-winning-campaign"
+ },
+ {
+  "id": "wc2002-teknik-direktor",
+  "question": "2002 Dünya Kupası'nda A Milli Takım'ı üçüncülüğe taşıyan teknik direktör kimdi?",
+  "options": [
+   "Şenol Güneş",
+   "Mustafa Denizli",
+   "Ersun Yanal",
+   "Fatih Terim"
+  ],
+  "correct_index": 0,
+  "fact": "Şenol Güneş yönetimindeki milli takım 2002'de dünya üçüncüsü oldu.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.japantimes.co.jp/sports/2002/06/28/soccer/world-cup/turks-can-go-home-with-heads-held-high"
+ },
+ {
+  "id": "wc2002-japonya-golu",
+  "question": "2002 Dünya Kupası son 16 turunda Japonya'yı eleyen golü kim attı?",
+  "options": [
+   "Hakan Şükür",
+   "Hasan Şaş",
+   "Ümit Davala",
+   "Yıldıray Baştürk"
+  ],
+  "correct_index": 2,
+  "fact": "Ümit Davala'nın golüyle Türkiye ev sahibi Japonya'yı 1-0 yendi.",
+  "clubs": [
+   "Türkiye",
+   "Japonya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/%C3%9Cmit_Davala"
+ },
+ {
+  "id": "euro2000-ceyrek-final",
+  "question": "EURO 2000 çeyrek finalinde Türkiye'yi 2-0 yenerek eleyen ülke hangisiydi?",
+  "options": [
+   "İtalya",
+   "Portekiz",
+   "Hollanda",
+   "Fransa"
+  ],
+  "correct_index": 1,
+  "fact": "Türkiye, EURO 2000 çeyrek finalinde Portekiz'e 2-0 yenildi.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/match/65179--turkey-vs-portugal/postmatch/report"
+ },
+ {
+  "id": "euro2024-merih",
+  "question": "EURO 2024 son 16 turunda Avusturya'ya iki gol atan milli futbolcu kimdi?",
+  "options": [
+   "Arda Güler",
+   "Kerem Aktürkoğlu",
+   "Hakan Çalhanoğlu",
+   "Merih Demiral"
+  ],
+  "correct_index": 3,
+  "fact": "Merih Demiral'ın iki golüyle Türkiye 2-1 kazanıp çeyrek finale çıktı.",
+  "clubs": [
+   "Türkiye",
+   "Avusturya"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/028f-1b46350c809b-ab598840e92e-1000--austria-1-2-turkiye-merih-demiral-double-sends-turkiye-into"
+ },
+ {
+  "id": "euro2024-ceyrek-final",
+  "question": "EURO 2024 çeyrek finalinde Türkiye hangi ülkeye 2-1 yenildi?",
+  "options": [
+   "İspanya",
+   "Fransa",
+   "Hollanda",
+   "İngiltere"
+  ],
+  "correct_index": 2,
+  "fact": "Öne geçen Türkiye, Berlin'deki maçı Hollanda'ya 2-1 kaybetti.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/028f-1b4e44ac4633-c981ede0480b-1000--netherlands-2-1-turkiye-oranje-stage-comeback-to-set-up-eng"
+ },
+ {
+  "id": "euro2008-isvicre-golu",
+  "question": "EURO 2008'de İsviçre'ye uzatma dakikalarında galibiyet golünü kim attı?",
+  "options": [
+   "Arda Turan",
+   "Tuncay Şanlı",
+   "Semih Şentürk",
+   "Nihat Kahveci"
+  ],
+  "correct_index": 0,
+  "fact": "Arda Turan'ın son anlardaki golüyle Türkiye ev sahibi İsviçre'yi 2-1 yendi.",
+  "clubs": [
+   "Türkiye",
+   "İsviçre"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/0253-0d7bf20f4baa-545cfb3ade8e-1000--turkey-s-arda-shatters-switzerland-s-dreams-in-euro-2008-gr"
+ },
+ {
+  "id": "wc2022-hattrick",
+  "question": "2022 Dünya Kupası finalinde üç gol attığı halde kupayı kaybeden futbolcu kimdi?",
+  "options": [
+   "Kylian Mbappé",
+   "Julián Álvarez",
+   "Olivier Giroud",
+   "Lionel Messi"
+  ],
+  "correct_index": 0,
+  "fact": "Mbappé üç gol attı ama Arjantin penaltılarla Fransa'yı geçti.",
+  "clubs": [
+   "Arjantin",
+   "Fransa"
+  ],
+  "source": "https://www.olympics.com/ioc/news/lionel-messi-world-cup-final-trophy-argentina-france-2022-penalties"
+ },
+ {
+  "id": "wc2022-ucuncu",
+  "question": "2022 Dünya Kupası üçüncülük maçında Fas'ı hangi ülke yendi?",
+  "options": [
+   "Hırvatistan",
+   "Brezilya",
+   "Portekiz",
+   "Fransa"
+  ],
+  "correct_index": 0,
+  "fact": "Hırvatistan, Fas'ı 2-1 yenerek turnuvayı üçüncü bitirdi.",
+  "clubs": [],
+  "source": "https://www.nbcbayarea.com/news/local/every-third-place-game-result-in-fifa-world-cup-history/3102549/?amp=1"
+ },
+ {
+  "id": "wc2010-iniesta",
+  "question": "2010 Dünya Kupası finalinde İspanya'ya kupayı getiren golü kim attı?",
+  "options": [
+   "Fernando Torres",
+   "Xavi",
+   "David Villa",
+   "Andrés Iniesta"
+  ],
+  "correct_index": 3,
+  "fact": "Iniesta uzatmada attığı golle İspanya'ya Hollanda karşısında kupayı getirdi.",
+  "clubs": [
+   "İspanya",
+   "Hollanda"
+  ],
+  "source": "https://www.uefa.com/european-qualifiers/news/0253-0d7c93af147b-ec4c815d5574-1000--spain-make-history-in-johannesburg/"
+ },
+ {
+  "id": "wc1998-zidane",
+  "question": "1998 Dünya Kupası finalinde Brezilya'ya iki kafa golü atan futbolcu kimdi?",
+  "options": [
+   "Zinedine Zidane",
+   "Youri Djorkaeff",
+   "Thierry Henry",
+   "Emmanuel Petit"
+  ],
+  "correct_index": 0,
+  "fact": "Zidane'ın iki kafa golüyle Fransa, Brezilya'yı 3-0 yendi.",
+  "clubs": [
+   "Fransa",
+   "Brezilya"
+  ],
+  "source": "https://www.inside.fifa.com/news/zidane-heads-france-the-heavens-2134354"
+ },
+ {
+  "id": "wc1994-final",
+  "question": "1994 Dünya Kupası finalinde Brezilya penaltılarla hangi ülkeyi yendi?",
+  "options": [
+   "İtalya",
+   "İsveç",
+   "Almanya",
+   "Hollanda"
+  ],
+  "correct_index": 0,
+  "fact": "Golsüz biten finalde Brezilya penaltılarda İtalya'ya 3-2 üstünlük kurdu.",
+  "clubs": [
+   "Brezilya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_final"
+ },
+ {
+  "id": "wc2002-final-goller",
+  "question": "2002 Dünya Kupası finalinde Brezilya'nın iki golünü de kim attı?",
+  "options": [
+   "Rivaldo",
+   "Ronaldinho",
+   "Ronaldo",
+   "Roberto Carlos"
+  ],
+  "correct_index": 2,
+  "fact": "Ronaldo'nun iki golüyle Brezilya, Almanya'yı 2-0 yendi.",
+  "clubs": [
+   "Brezilya",
+   "Almanya"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_final"
+ },
+ {
+  "id": "euro2016-eder",
+  "question": "EURO 2016 finalinde Portekiz'e kupayı getiren golü kim attı?",
+  "options": [
+   "Cristiano Ronaldo",
+   "Ricardo Quaresma",
+   "Nani",
+   "Éder"
+  ],
+  "correct_index": 3,
+  "fact": "Éder'in uzatmadaki golü Portekiz'e Fransa karşısında 1-0'lık zaferi getirdi.",
+  "clubs": [
+   "Portekiz",
+   "Fransa"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-and-venues/"
+ },
+ {
+  "id": "euro1992-sampiyon",
+  "question": "EURO 92 finalinde Almanya'yı yenip sürpriz şampiyon olan ülke hangisiydi?",
+  "options": [
+   "Hollanda",
+   "İsveç",
+   "Fransa",
+   "Danimarka"
+  ],
+  "correct_index": 3,
+  "fact": "Danimarka finalde Almanya'yı 2-0 yenerek Avrupa şampiyonu oldu.",
+  "clubs": [
+   "Almanya"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-and-venues/"
+ },
+ {
+  "id": "euro2020-final",
+  "question": "EURO 2020 finalinde İngiltere'yi penaltılarla yenen ülke hangisiydi?",
+  "options": [
+   "İspanya",
+   "Danimarka",
+   "İtalya",
+   "Belçika"
+  ],
+  "correct_index": 2,
+  "fact": "1-1 biten finalde İtalya, Wembley'de penaltıları 3-2 kazandı.",
+  "clubs": [
+   "İngiltere"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-and-venues/"
+ },
+ {
+  "id": "euro2024-final-golu",
+  "question": "EURO 2024 finalinde İspanya'ya kupayı getiren golü kim attı?",
+  "options": [
+   "Nico Williams",
+   "Mikel Oyarzabal",
+   "Álvaro Morata",
+   "Lamine Yamal"
+  ],
+  "correct_index": 1,
+  "fact": "Oyarzabal'ın 86. dakikadaki golüyle İspanya, İngiltere'yi 2-1 yendi.",
+  "clubs": [
+   "İspanya",
+   "İngiltere"
+  ],
+  "source": "https://www.uefa.com/uefaeuro/history/news/0259-0e5e039dd8b6-ac24fc62a240-1000--all-the-euro-finals-scorers-line-ups-and-venues/"
+ },
+ {
+  "id": "cl2002-zidane-vole",
+  "question": "Zidane'ın unutulmaz volesini attığı 2002 Şampiyonlar Ligi finalinde Real Madrid'in rakibi kimdi?",
+  "options": [
+   "Valencia",
+   "Leverkusen",
+   "Bayern Münih",
+   "Juventus"
+  ],
+  "correct_index": 1,
+  "fact": "Real Madrid, Glasgow'daki finalde Bayer Leverkusen'i 2-1 yendi.",
+  "clubs": [
+   "Real Madrid"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/match/69489--leverkusen-vs-real-madrid/postmatch/report/"
+ },
+ {
+  "id": "cl1999-solskjaer",
+  "question": "1999 Şampiyonlar Ligi finalinde Manchester United'ın uzatma dakikalarındaki galibiyet golünü kim attı?",
+  "options": [
+   "Beckham",
+   "Solskjaer",
+   "Sheringham",
+   "Andy Cole"
+  ],
+  "correct_index": 1,
+  "fact": "Sonradan oyuna giren Solskjaer'in golüyle United, Bayern Münih'i 2-1 yendi.",
+  "clubs": [
+   "Manchester United",
+   "Bayern Münih"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/news/01e8-0e6a21aa8a51-871133889c58-1000--1998-99-man-united-2-1-bayern-report/"
+ },
+ {
+  "id": "cl2012-final",
+  "question": "2012 Şampiyonlar Ligi finalinde Chelsea penaltılarla hangi takımı yendi?",
+  "options": [
+   "Bayern Münih",
+   "Milan",
+   "Real Madrid",
+   "Barcelona"
+  ],
+  "correct_index": 0,
+  "fact": "Chelsea, kendi stadında oynayan Bayern Münih'i penaltılarda yenip kupayı aldı.",
+  "clubs": [
+   "Chelsea"
+  ],
+  "source": "https://en.wikipedia.org/wiki/2012_UEFA_Champions_League_final"
+ },
+ {
+  "id": "cl2023-rodri",
+  "question": "İstanbul'daki 2023 Şampiyonlar Ligi finalinde Manchester City'nin golünü kim attı?",
+  "options": [
+   "Erling Haaland",
+   "Kevin De Bruyne",
+   "Phil Foden",
+   "Rodri"
+  ],
+  "correct_index": 3,
+  "fact": "Rodri'nin golüyle Manchester City, Inter'i 1-0 yendi.",
+  "clubs": [
+   "Manchester City",
+   "Inter"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/news/0282-183fa8a707c0-4056c043e3d1-1000--in-the-zone-man-city-1-0-inter-performance-analysis"
+ },
+ {
+  "id": "cl2004-porto",
+  "question": "2004 Şampiyonlar Ligi finalinde Monaco'yu 3-0 yenip kupayı kazanan takım hangisiydi?",
+  "options": [
+   "Milan",
+   "Arsenal",
+   "Porto",
+   "Chelsea"
+  ],
+  "correct_index": 2,
+  "fact": "José Mourinho'nun çalıştırdığı Porto, finalde Monaco'yu 3-0 yendi.",
+  "clubs": [
+   "Monaco"
+  ],
+  "source": "https://www.uefa.com/uefachampionsleague/news/0250-0c50f100f076-ecb0d9d85bb1-1000--2003-04-porto-pull-off-biggest-surprise"
+ },
+ {
+  "id": "fb-2025-euroleague",
+  "question": "2025 EuroLeague finalinde Fenerbahçe hangi takımı yendi?",
+  "options": [
+   "Olympiacos",
+   "Panathinaikos",
+   "Monaco",
+   "Barcelona"
+  ],
+  "correct_index": 2,
+  "fact": "Fenerbahçe, Abu Dabi'deki finalde Monaco'yu 81-70 yenip ikinci kez şampiyon oldu.",
+  "clubs": [
+   "fenerbahce basket"
+  ],
+  "source": "https://www.euroleaguebasketball.net/euroleague/news/fenerbahce-crowned-2025-champion-with-70-81-win-over-monaco",
+  "sport": "basketbol"
+ },
+ {
+  "id": "eurobasket-2025-final",
+  "question": "EuroBasket 2025 finalinde 12 Dev Adam hangi ülkeye yenildi?",
+  "options": [
+   "Litvanya",
+   "Almanya",
+   "Yunanistan",
+   "Sırbistan"
+  ],
+  "correct_index": 1,
+  "fact": "Riga'daki finali Almanya 88-83 kazandı, Türkiye gümüş madalya aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.fiba.basketball/en/news/germany-win-incredible-final-against-tuerkiye-eb-25",
+  "sport": "basketbol"
+ },
+ {
+  "id": "fb-kadin-2023-euroleague",
+  "question": "2023 Kadınlar EuroLeague finalinde Fenerbahçe hangi takımı yendi?",
+  "options": [
+   "USK Prag",
+   "Mersin",
+   "Galatasaray",
+   "Schio"
+  ],
+  "correct_index": 1,
+  "fact": "Fenerbahçe, Türk takımları arasındaki finalde Mersin'i yenerek ilk kupasını aldı.",
+  "clubs": [
+   "fenerbahce basket"
+  ],
+  "source": "https://www.fiba.basketball/euroleaguewomen/22-23/news/record-breaking-stewie-show-takes-fenerbahce-past-mersin-to-first-title",
+  "sport": "basketbol"
+ },
+ {
+  "id": "turkoglu-gelisim-odulu",
+  "question": "2008'de NBA'de En Çok Gelişme Gösteren Oyuncu ödülünü kazanan Türk kimdi?",
+  "options": [
+   "Hidayet Türkoğlu",
+   "Ömer Aşık",
+   "Ersan İlyasova",
+   "Mehmet Okur"
+  ],
+  "correct_index": 0,
+  "fact": "Hidayet Türkoğlu, Orlando Magic formasıyla 2007-08 sezonunda bu ödülü aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.nba.com/magic/news/orlando-magic-35th-anniversary-spotlight-hedo-turkoglu",
+  "sport": "basketbol"
+ },
+ {
+  "id": "voleybol-2025-dunya-final",
+  "question": "2025 Dünya Şampiyonası finalinde Filenin Sultanları hangi ülkeye yenildi?",
+  "options": [
+   "İtalya",
+   "Japonya",
+   "Polonya",
+   "Brezilya"
+  ],
+  "correct_index": 0,
+  "fact": "İtalya finali 3-2 kazandı, Filenin Sultanları dünya ikincisi oldu.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://en.volleyballworld.com/volleyball/competitions/women-world-championship/news/italy-continue-dominate-claim-world-title"
+ },
+ {
+  "id": "voleybol-2019-avrupa-final",
+  "question": "Ankara'da oynanan 2019 Avrupa Voleybol Şampiyonası finalinde Filenin Sultanları kime yenildi?",
+  "options": [
+   "İtalya",
+   "Hollanda",
+   "Polonya",
+   "Sırbistan"
+  ],
+  "correct_index": 3,
+  "fact": "Sırbistan finali 3-2 kazandı, Türkiye gümüş madalya aldı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.cev.eu/articles/volleyball/serbia-silence-record-breaking-crowd-to-retain-eurovolley-crown"
+ },
+ {
+  "id": "voleybol-paris-bronz",
+  "question": "Paris 2024 bronz madalya maçında Filenin Sultanları hangi ülkeye yenildi?",
+  "options": [
+   "Çin",
+   "ABD",
+   "Brezilya",
+   "İtalya"
+  ],
+  "correct_index": 2,
+  "fact": "Brezilya maçı 3-1 kazandı, Türkiye olimpiyatı dördüncü bitirdi.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.fivb.com/brazil-bounce-back-and-leave-paris-with-bronze/"
+ },
+ {
+  "id": "voleybol-libero",
+  "question": "Voleybolda takım arkadaşlarından farklı renkte forma giyen savunma oyuncusuna ne denir?",
+  "options": [
+   "Libero",
+   "Pasör",
+   "Orta oyuncu",
+   "Pasör çaprazı"
+  ],
+  "correct_index": 0,
+  "fact": "Libero farklı renk forma giyer ve arka hatta savunma yapar.",
+  "clubs": [],
+  "source": "https://www.fivb.com/volleyball/the-game/basic-rules/"
+ },
+ {
+  "id": "naim-olimpiyat-altin",
+  "question": "Cep Herkülü Naim Süleymanoğlu kaç olimpiyat altın madalyası kazandı?",
+  "options": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "correct_index": 1,
+  "fact": "Naim Süleymanoğlu 1988, 1992 ve 1996 olimpiyatlarında altın madalya kazandı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://olympics.com/en/news/weightlifting-king-suleymanoglu-conquers-third-olympic-gold-in-epic-record-break"
+ },
+ {
+  "id": "f1-istanbul-2005",
+  "question": "2005'te İstanbul Park'taki ilk Formula 1 Türkiye Grand Prix'sini kim kazandı?",
+  "options": [
+   "Fernando Alonso",
+   "Kimi Räikkönen",
+   "Michael Schumacher",
+   "Juan Pablo Montoya"
+  ],
+  "correct_index": 1,
+  "fact": "İstanbul Park'taki ilk yarışı McLaren pilotu Kimi Räikkönen kazandı.",
+  "clubs": [],
+  "source": "https://en.wikipedia.org/wiki/2005_Turkish_Grand_Prix"
+ },
+ {
+  "id": "f1-istanbul-2020",
+  "question": "Lewis Hamilton yedinci dünya şampiyonluğunu 2020'de hangi ülkedeki yarışta garantiledi?",
+  "options": [
+   "İtalya",
+   "Türkiye",
+   "İspanya",
+   "Belçika"
+  ],
+  "correct_index": 1,
+  "fact": "Hamilton, İstanbul'daki ıslak zeminli yarışı kazanarak yedinci şampiyonluğuna ulaştı.",
+  "clubs": [],
+  "source": "https://www.formula1.com/en/latest/article/hamilton-seals-historic-7th-title-with-peerless-wet-weather-victory-in.4wK1atemiXDvWXQxOknL4J"
+ },
+ {
+  "id": "surmeneli-tokyo",
+  "question": "Busenaz Sürmeneli Tokyo 2020'de hangi branşta olimpiyat şampiyonu oldu?",
+  "options": [
+   "Tekvando",
+   "Boks",
+   "Karate",
+   "Judo"
+  ],
+  "correct_index": 1,
+  "fact": "Busenaz Sürmeneli, Türkiye'ye boksta ilk olimpiyat altınını kazandırdı.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://www.dailysabah.com/sports/boxer-busenaz-surmeneli-grabs-turkeys-first-boxing-gold/news"
+ },
+ {
+  "id": "guliyev-2017",
+  "question": "2017 Dünya Atletizm Şampiyonası'nda Ramil Guliyev hangi mesafede altın kazandı?",
+  "options": [
+   "200 metre",
+   "400 metre",
+   "800 metre",
+   "100 metre"
+  ],
+  "correct_index": 0,
+  "fact": "Guliyev, Londra'da 200 metrede Türkiye'ye dünya şampiyonluğu getirdi.",
+  "clubs": [
+   "Türkiye"
+  ],
+  "source": "https://worldathletics.org/news/report/world-champs-london-2017-guliyev-carter"
  }
 ]
