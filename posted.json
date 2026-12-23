@@ -98,7 +98,8 @@
     "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-son-16-turuna-yukseldi/4168650",
     "https://www.ntvspor.net/futbol/galeri-baris-gokturk-fenerbahcede-gorevlerinden-istifa-ettigini-acikladi-435280",
     "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
-    "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271"
+    "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271",
+    "https://www.fotospor.com.tr/fenerbahce/fenerbahcede-istifa-baris-ozturk-resmen-birakti-719967"
   ],
   "today_items": [
     {
@@ -598,7 +599,7 @@
     "0504": 1798002301.7212098,
     "breaking-06": 1798008673.2046802,
     "1324": 1797946845.6029034,
-    "breaking-14": 1797949427.3682015,
+    "breaking-14": 1798035854.2030566,
     "1427": 1797891120.5509918,
     "1912": 1797966796.4396012,
     "0542": 1798004573.1821144,
@@ -641,10 +642,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797863052.8,
-        "feed"
-      ],
       [
         1797866361.4,
         "feed"
