@@ -13,7 +13,7 @@ on:
           - game  # sıradaki oyun videosu
           - kariyer  # Kim bu futbolcu?
           - news
-          - gunun_ozel  # günün büyük maçı > tarihte bugün > sıradaki oyun
+          - gunun_ozel  # derbi/Avrupa maçı > sıradaki oyun > tarihte bugün > quiz
           - comparison
           - quiz
           - derby
@@ -42,7 +42,7 @@ on:
     # kilidiyle atlanır. Biçim (tek tırnak, case bloğu) cronjob_sync.py tarafından okunur; saat değişince senkronla.
     - cron: '7 10 * * *'   # 13:07 TSİ Dönüşüm (büyük haber ya da oyun)
     - cron: '23 12 * * *'  # 15:23 TSİ Quiz
-    - cron: '37 14 * * *'  # 17:37 TSİ Günün özeli (maç / tarihte bugün / oyun)
+    - cron: '37 14 * * *'  # 17:37 TSİ Günün özeli (büyük maç / oyun / tarihte bugün / quiz)
     - cron: '23 16 * * *'  # 19:23 TSİ Kim bu futbolcu?
     - cron: '7 18 * * *'   # 21:07 TSİ Quiz
 
