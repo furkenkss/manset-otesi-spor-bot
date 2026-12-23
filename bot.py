@@ -63,6 +63,7 @@ import acil
 import acil_tarama
 import ayni_olay
 import son_denetim
+import gorsel_secimi
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
@@ -4305,6 +4306,9 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
         lower_u = img_url.lower()
         if any(bad in lower_u for bad in ("logo", "favicon", "default", "placeholder", "avatar")):
             continue
+        if gorsel_secimi.template_url(img_url):
+            print(f"Kanalın hazır görseli kullanılmadı (adres): {img_url[:110]}")
+            continue
         try:
             resp = requests.get(img_url, timeout=12, headers={"User-Agent": "Mozilla/5.0"})
             if resp.status_code == 200 and len(resp.content) > 20_000:
@@ -4322,6 +4326,10 @@ def fetch_article_image(article: dict, out_img: Path) -> bool:
                     rgb = im.convert("RGB")
                 rgb.save(out_img, format="JPEG", quality=92)
                 if w >= 500 and h >= 280 and is_valid_article_photo(out_img):
+                    _photo_ok, _photo_why = gorsel_secimi.check_photo(out_img, article, requests)
+                    if not _photo_ok:
+                        print(f"Haber görseli kullanılmadı ({_photo_why}): {img_url[:110]}")
+                        continue
                     print(f"Haberin kendi görseli kullanılıyor ({w}x{h}): {img_url}")
                     return True
         except Exception:
