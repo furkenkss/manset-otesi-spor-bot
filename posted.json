@@ -105,18 +105,10 @@
     "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
     "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret",
     "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama",
-    "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825"
+    "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825",
+    "https://www.fotospor.com.tr/futbol/fenerbahce-arsavev-ilk-yariyi-zirvede-tamamladi-719993"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Haaland için 310 milyon Euro",
-      "sum": "Reuters Mali usulsüzlük sebebiyle ağır cezalarla karşı karşıya kalması beklenen Manchester City'de Erling Haaland'ın geleceği şekillenmeye başladı. İspanyol basınından Sport'un haberine göre; Barcelona Teknik Direktörü Hansi Flick, imkan ol",
-      "link": "https://www.ntvspor.net/futbol/galeri-boylesi-gorulmedi-erling-haaland-icin-310-milyon-euro-gozden-cikarildi-435233",
-      "img": "https://images.ntvspor.net/images/erling-haaland-235-221207.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "BASKETBOL",
       "source": "A Spor",
@@ -289,6 +281,14 @@
       "sum": "Sezon içinde yeni çim serilen RAMS Park'ın zemininde oluşan bozulma sebebiyle sarı-kırmızılı kulüp, bir kez daha yenileme çalışması başlattı. Ligin 16. haftasındaki Corendon Alanyaspor müsabakasının ardından RAMS Park'ın zeminini kaldıran k",
       "link": "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825",
       "d": "2026-12-23"
+    },
+    {
+      "category": "KADIN FUTBOLU",
+      "source": "Fotospor",
+      "title": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı",
+      "sum": "Suwen Kadın Futbol Süper Ligi'nde ilk yarı 15. hafta maçlarıyla tamamlandı.",
+      "link": "https://www.fotospor.com.tr/futbol/fenerbahce-arsavev-ilk-yariyi-zirvede-tamamladi-719993",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -327,15 +327,15 @@
     "2026-12-23": {
       "reels": 8,
       "posts": 6,
-      "stories": 14,
+      "stories": 15,
       "breaking": 3,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T20:28:10.346078+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "KADIN FUTBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -369,17 +369,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797964179.9206874,
-      "kw": [
-        "fenerbahçe",
-        "hastaneye",
-        "kaldırıldı",
-        "korkutan",
-        "sakatlık"
-      ],
-      "title": "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı"
-    },
     {
       "ts": 1797971218.222004,
       "kw": [
@@ -584,6 +573,17 @@
         "zeminini"
       ],
       "title": "Galatasaray, RAMS Park'ın zeminini yeniliyor"
+    },
+    {
+      "ts": 1798050764.1850717,
+      "kw": [
+        "arsavev",
+        "fenerbahçe",
+        "tamamladı",
+        "yarıyı",
+        "zirvede"
+      ],
+      "title": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı"
     }
   ],
   "posted_scores": [
@@ -628,7 +628,7 @@
     "1727": 1798046890.9194732,
     "1739": 1797961227.2166715,
     "0842": 1797928975.326414,
-    "1827": 1797964063.3510196,
+    "1827": 1798050579.1144748,
     "0912": 1798017182.7320657,
     "1942": 1797968573.5396295,
     "1039": 1798022384.1591,
@@ -658,10 +658,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797877862.4,
-        "story"
-      ],
       [
         1797879400.3,
         "feed"
@@ -941,6 +937,10 @@
       [
         1798047179.7,
         "feed"
+      ],
+      [
+        1798050763.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -951,8 +951,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798046890.9,
-      "usage": 41,
+      "ts": 1798050579.1,
+      "usage": 40,
       "total": 100
     },
     "last_tagset": "1dab9c1b7d",
@@ -1090,12 +1090,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
@@ -1414,6 +1408,12 @@
       "t": "Galatasaray, RAMS Park'ın zeminini yeniliyor",
       "s": "Sezon içinde yeni çim serilen RAMS Park'ın zemininde oluşan bozulma sebebiyle sarı-kırmızılı kulüp, bir kez daha yenileme çalışması başlattı. Ligin 16. haftasındaki Corendon Alanyaspor müsabakasının ardından RAMS Park'ın zeminini kaldıran k",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı",
+      "s": "Suwen Kadın Futbol Süper Ligi'nde ilk yarı 15. hafta maçlarıyla tamamlandı.",
+      "c": "KADIN FUTBOLU"
     }
   ],
   "meta_api_calls": {
@@ -1433,8 +1433,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 134,
-      "other": 57
+      "publish": 137,
+      "other": 59
     }
   },
   "video_specials": {
@@ -1848,7 +1848,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 34,
+        "onay": 35,
         "duzeltme": 3,
         "engel": 5
       }
