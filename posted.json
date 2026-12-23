@@ -112,18 +112,10 @@
     "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158",
     "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday",
     "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
-    "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz"
+    "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
+    "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "A Spor",
-      "title": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
-      "sum": "Arjantin'de 2020 yılında hayatını kaybeden Diego Maradona'nın ölümüyle ilgili davada karar çıktı. Maradona'nın sağlık ekibinden altı kişinin, eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildiği belirtildi. Olası kastl",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti",
-      "img": "https://iaaspr.tmgrup.com.tr/e8e633/1200/1200/128/0/660/533?u=https://iaspr.tmgrup.com.tr/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti-1797968817388.jpeg",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -294,6 +286,16 @@
       "link": "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
       "img": "https://iasbh.tmgrup.com.tr/fcee4b/1200/675/68/0/553/273?u=https://isbh.tmgrup.com.tr/sbh/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz-1798057293435.jpeg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "A Spor",
+      "title": "Türk Telekom 3 sayıyla mağlup oldu",
+      "title_orig": "Türk Telekom 3 sayıyla mağlup oldu!",
+      "sum": "Siauliai Arena'da oynanan karşılaşmada ilk çeyreği ev sahibi takım 19-14 önde geçerken, ikinci çeyrekte daha etkili oynayan Türk Telekom farkı eritti ve devreye 38-36 üstün girmeyi başardı. Karşılaşmanın üçüncü periyodunda da iyi oynayan An",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu",
+      "img": "https://iaaspr.tmgrup.com.tr/58e259/1200/1200/97/0/630/533?u=https://iaspr.tmgrup.com.tr/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu-1798054202330.jpeg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -337,16 +339,16 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 1,
+      "reels": 2,
       "posts": 0,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-24T00:38:05.464292+03:00",
+  "last_post_iso": "2026-12-24T01:23:56.956520+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Sabah Spor",
-  "last_category": "FUTBOL",
+  "last_source": "A Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -620,6 +622,16 @@
         "yılmaz"
       ],
       "title": "Jankat Yılmaz: \"Bütün kupalara talibiz\""
+    },
+    {
+      "ts": 1798064822.7528794,
+      "kw": [
+        "mağlup",
+        "sayıyla",
+        "telekom",
+        "türk"
+      ],
+      "title": "Türk Telekom 3 sayıyla mağlup oldu!"
     }
   ],
   "posted_scores": [
@@ -674,7 +686,6 @@
     "2039": 1798058387.7953136,
     "2117": 1798060662.458984,
     "1313": 1798031625.2373374,
-    "breaking-22": 1797891827.8991036,
     "0712": 1797923571.753854,
     "breaking-08": 1798014241.8406,
     "0924": 1798017899.008754,
@@ -687,7 +698,7 @@
     "1834": 1797964498.4311092,
     "2022": 1798057370.2203996,
     "2137": 1798061885.4656515,
-    "2223": 1797978299.605936,
+    "2223": 1798064636.9578774,
     "0633": 1798007732.2066994,
     "0724": 1798010687.3461363,
     "1212": 1798027989.8051481,
@@ -698,10 +709,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797891250.2,
-        "story"
-      ],
       [
         1797916028.5,
         "story"
@@ -977,6 +984,10 @@
       [
         1798063490.7,
         "story"
+      ],
+      [
+        1798064822.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -991,20 +1002,16 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "545e56d6a0",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797977808.9,
-        "9e89da28d2844cdd"
-      ],
       [
         1797978612.6,
         "e39a85a9008043fe"
@@ -1080,6 +1087,10 @@
       [
         1798062333.8,
         "0e145e3b68aa13c7"
+      ],
+      [
+        1798064822.6,
+        "a0f99446a346716b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1112,19 +1123,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Samsunspor 1-1 Gaziantep",
-      "s": "",
-      "c": "SÜPER LİG",
-      "k": "score",
-      "h": "Samsunspor",
-      "a": "Gaziantep",
-      "hs": 1,
-      "as": 1
-    },
     {
       "d": "2026-12-21",
       "t": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
@@ -1428,6 +1428,12 @@
       "t": "Jankat Yılmaz: \"Bütün kupalara talibiz\"",
       "s": "Galatasaray'da Jankat Yılmaz, 7-0 galibyetle tamamlanan Muş Spor maçını değerlendirdi. \"Hem rakip takımı hem de kendi takım arkadaşlarımı tebrik ederim. Bizim için güzel bir maç oldu, bol gollü oldu. Tüm kupalara talibiz, Galatasaray'a bu y",
       "c": "FUTBOL"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Türk Telekom 3 sayıyla mağlup oldu",
+      "s": "Siauliai Arena'da oynanan karşılaşmada ilk çeyreği ev sahibi takım 19-14 önde geçerken, ikinci çeyrekte daha etkili oynayan Türk Telekom farkı eritti ve devreye 38-36 üstün girmeyi başardı. Karşılaşmanın üçüncü periyodunda da iyi oynayan An",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1451,8 +1457,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 12,
-      "other": 5
+      "publish": 15,
+      "other": 6
     }
   },
   "video_specials": {
@@ -1872,7 +1878,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 3,
+        "onay": 4,
         "engel": 1
       }
     }
@@ -1882,10 +1888,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797977977.4,
-        "2372378333595096"
-      ],
       [
         1797978630.3,
         "2301197170452627"
@@ -1953,6 +1955,10 @@
       [
         1798062353.2,
         "2136796490305733"
+      ],
+      [
+        1798064844.2,
+        "1846782523298553"
       ]
     ]
   },
