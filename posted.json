@@ -97,7 +97,8 @@
     "https://www.hurriyet.com.tr/sporarena/fenerbahcede-kerem-akturkoglu-ve-dorgeles-nenenin-performansi-portekiz-basininda-gollerine-geri-dondu-43424133",
     "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-son-16-turuna-yukseldi/4168650",
     "https://www.ntvspor.net/futbol/galeri-baris-gokturk-fenerbahcede-gorevlerinden-istifa-ettigini-acikladi-435280",
-    "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655"
+    "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
+    "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271"
   ],
   "today_items": [
     {
@@ -283,6 +284,16 @@
       "sum": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin. 'de @anadoluajansi ve X’te @AACanli hesap",
       "link": "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Italiano'nun raporuyla her şey tersine döndü. Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
+      "title_orig": "Italiano'nun raporuyla her şey tersine döndü! Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
+      "sum": "Trendyol Süper Lig'de ara transferde yapacağı hamleler için çalışmalarını sürdüren Beşiktaş yol haritasını belirledi. Yapılacak takviyelerin yanı sıra yolları ayrılması planlanan isimler de belirlendi. Beşiktaş'ın önceliğinin stoper ve sağ ",
+      "link": "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271",
+      "img": "https://images.ntvspor.net/images/vincenzo-italiano-2-966866.jpg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -321,14 +332,14 @@
     "2026-12-23": {
       "reels": 5,
       "posts": 4,
-      "stories": 10,
+      "stories": 11,
       "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T15:13:09.803865+03:00",
   "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
-  "last_source": "Anadolu Ajansı",
+  "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -550,6 +561,21 @@
         "vekili"
       ],
       "title": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti"
+    },
+    {
+      "ts": 1798032511.9565492,
+      "kw": [
+        "beşiktaş",
+        "derken",
+        "döndü",
+        "gitti",
+        "italiano",
+        "kalıyor",
+        "raporuyla",
+        "takımda",
+        "tersine"
+      ],
+      "title": "Italiano'nun raporuyla her şey tersine döndü! Beşiktaş'tan \"Gitti\" derken takımda kalıyor"
     }
   ],
   "posted_scores": [
@@ -601,7 +627,7 @@
     "1127": 1798025269.5328658,
     "2039": 1797885588.8587425,
     "2117": 1797974277.237503,
-    "1313": 1797945227.9244435,
+    "1313": 1798031625.2373374,
     "breaking-22": 1797891827.8991036,
     "0712": 1797923571.753854,
     "breaking-08": 1798014241.8406,
@@ -894,6 +920,10 @@
       [
         1798032010.3,
         "feed"
+      ],
+      [
+        1798032511.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -915,7 +945,8 @@
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -993,6 +1024,14 @@
       [
         1798032010.3,
         "231526242098c161"
+      ],
+      [
+        1797942266.4,
+        "479b200f19cbdc8b"
+      ],
+      [
+        1797943619.9,
+        "1e361e8ce7db0d8d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1351,6 +1390,12 @@
       "t": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
       "s": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin. 'de @anadoluajansi ve X’te @AACanli hesap",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Italiano'nun raporuyla her şey tersine döndü. Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
+      "s": "Trendyol Süper Lig'de ara transferde yapacağı hamleler için çalışmalarını sürdüren Beşiktaş yol haritasını belirledi. Yapılacak takviyelerin yanı sıra yolları ayrılması planlanan isimler de belirlendi. Beşiktaş'ın önceliğinin stoper ve sağ",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1370,8 +1415,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 93,
-      "other": 39
+      "publish": 96,
+      "other": 42
     }
   },
   "video_specials": {
@@ -1786,7 +1831,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 23,
+        "onay": 24,
         "duzeltme": 3,
         "engel": 4
       }
