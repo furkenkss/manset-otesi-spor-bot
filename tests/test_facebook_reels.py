@@ -287,6 +287,20 @@ def test_bildirim_araligi_ve_diger_hata():
     check(len(notes) == 1 and not state(posted).get("pause_until"), "diğer hata: duraklatma yok, 24 saatte tek bildirim")
 
 
+def test_red_yeniden_deneme():
+    posted = fresh()
+    answers = [err(6000, 1363130, "problem uploading"), Resp({"success": True})]
+    graph({"finish": lambda kw: answers.pop(0)})
+    run(posted)
+    check(steps().count("start") == 2 and len(state(posted)["log"]) == 1 and not notes,
+          "6000 (video reddedildi): bir kez baştan denendi ve yayınlandı")
+    posted = fresh()
+    graph({"finish": err(6000, 1363130, "problem uploading")})
+    run(posted)
+    check(steps().count("start") == 2 and not state(posted)["log"] and len(notes) == 1,
+          "6000 iki kez: üçüncü deneme yok, tek bildirim")
+
+
 def test_yayinla_zaman_asimi():
     posted = fresh()
     graph({"finish": requests.Timeout(f"read timeout ?access_token={PAGE_TOKEN}")})
@@ -507,6 +521,7 @@ def main():
     test_190_duraklatma()
     test_368_limit()
     test_bildirim_araligi_ve_diger_hata()
+    test_red_yeniden_deneme()
     test_yayinla_zaman_asimi()
     test_token_sizmaz()
     test_yayinci_videosu()
