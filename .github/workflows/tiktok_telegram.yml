@@ -1,7 +1,7 @@
 name: TikTok Videosu (Telegram'a)
 
-# Her gün üç oyun videosunu ve açıklamasını Telegram'a yollar; TikTok'a yüklemeyi furkan elle yapar.
-# Hesap: @mansetotesispor (22.12.2026'da açıldı). Saat değişince cronjob_sync'i yeniden çalıştır.
+# Yalnız elle. Günlük 5 TikTok videosunu youtube_shorts_bot.yml yollar: YouTube'a çıkan her Shorts'un TikTok hâli
+# (furkan 23.12.2026). Buradan deneme, fazladan oyun videosu ya da geçmiş Shorts gönderilir. Hesap: @mansetotesispor.
 on:
   workflow_dispatch:
     inputs:
@@ -13,8 +13,13 @@ on:
         options:
           - tiktok
           - hepsi
+      gecmis:
+        description: 'YouTube''da çıkmış içeriklerin anahtarları, virgülle (career:.., quiz:.., match:..)'
+        required: false
+        default: ''
+        type: string
       slot:
-        description: 'Zamanlı tetikleme slotu (cron-job.org doldurur; elle çalıştırırken BOŞ bırak)'
+        description: 'Slot kilidi (elle çalıştırırken BOŞ bırak)'
         required: false
         default: ''
         type: string
@@ -28,10 +33,6 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    - cron: '3 10 * * *'  # 13:03 TSİ
-    - cron: '3 15 * * *'  # 18:03 TSİ
-    - cron: '3 18 * * *'  # 21:03 TSİ
 
 concurrency:
   group: ${{ inputs.dry_run && format('tiktok-dry-{0}', github.run_id) || 'tiktok-telegram' }}
@@ -52,20 +53,8 @@ jobs:
         id: meta
         env:
           IN_SLOT: ${{ inputs.slot }}
-          CRON: ${{ github.event.schedule }}
         run: |
           SLOT="$IN_SLOT"
-          case "$CRON" in
-            '3 10 * * *')
-              echo "mode=tiktok" >> "$GITHUB_OUTPUT"
-              SLOT=1003 ;;
-            '3 15 * * *')
-              echo "mode=tiktok" >> "$GITHUB_OUTPUT"
-              SLOT=1503 ;;
-            '3 18 * * *')
-              echo "mode=tiktok" >> "$GITHUB_OUTPUT"
-              SLOT=1803 ;;
-          esac
           case "$SLOT" in ''|[0-9][0-9][0-9][0-9]) ;; *) echo "::error::Geçersiz slot"; exit 1 ;; esac
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
 
@@ -75,14 +64,15 @@ jobs:
 
       - name: Gerekli paketleri kur
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          pip install -q pillow requests numpy
+          bash .github/scripts/kurulum.sh  # takılan indirmeyi kesip yeniden dener
+          pip install -q pillow requests numpy edge-tts
 
       - name: Deneme
         if: inputs.dry_run
         env:
           MODE: ${{ inputs.mode }}
+          GECMIS: ${{ inputs.gecmis }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
           ORNEK: ${{ inputs.ornek_gonder && '--ornek' || '' }}
           TELEGRAM_BOT_TOKEN: ${{ inputs.ornek_gonder && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ inputs.ornek_gonder && secrets.TELEGRAM_CHAT_ID || '' }}
@@ -90,6 +80,11 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           mkdir -p dryrun_out
+          if [ -n "$GECMIS" ]; then
+            python3 tiktok_telegram.py --gecmis "$GECMIS" --dry-run dryrun_out
+            python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
+            exit 0
+          fi
           if [ "$MODE" = "hepsi" ]; then TYPES=$(python3 -c "import tiktok_telegram; print(*tiktok_telegram.KINDS)"); else TYPES=""; fi
           for t in ${TYPES:-siradaki}; do
             if [ "$t" = siradaki ]; then ONLY=""; else ONLY="$t"; fi
@@ -106,7 +101,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           SLOT: ${{ steps.meta.outputs.slot }}
-        run: python3 tiktok_telegram.py --slot "$SLOT"
+          GECMIS: ${{ inputs.gecmis }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+        run: python3 tiktok_telegram.py --slot "$SLOT" --gecmis "$GECMIS"
 
       - name: Tekrar önleyici geçmişi kaydet
         if: always() && !inputs.dry_run
