@@ -325,14 +325,14 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 7,
+      "reels": 8,
       "posts": 5,
       "stories": 14,
       "breaking": 3,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T18:13:41.418567+03:00",
+  "last_post_iso": "2026-12-23T19:42:50.552786+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
   "last_source": "A Spor",
   "last_category": "TRANSFER",
@@ -640,7 +640,7 @@
     "1512": 1798038821.4198306,
     "1524": 1798039492.9350543,
     "breaking-16": 1798043054.5608916,
-    "1642": 1797957875.5132294,
+    "1642": 1798044170.554427,
     "0742": 1798011794.7598252,
     "1727": 1797977608.0888186,
     "1739": 1797961227.2166715,
@@ -970,6 +970,10 @@
       [
         1798043291.3,
         "feed"
+      ],
+      [
+        1798044370.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -984,14 +988,14 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "cb85961ac4",
+    "last_tagset": "08a93afb72",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1081,6 +1085,10 @@
       [
         1798043291.3,
         "72c7d85d6cb30b33"
+      ],
+      [
+        1798044370.6,
+        "7f8d4c7bf55a0aeb"
       ]
     ],
     "cooldown_warmup": true,
@@ -1458,8 +1466,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 126,
-      "other": 54
+      "publish": 130,
+      "other": 55
     }
   },
   "video_specials": {
@@ -1873,7 +1881,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 32,
+        "onay": 33,
         "duzeltme": 3,
         "engel": 5
       }
@@ -1959,6 +1967,10 @@
       [
         1798043325.4,
         "4762610130730794"
+      ],
+      [
+        1798044424.5,
+        "1035454829623474"
       ]
     ]
   },
@@ -2001,5 +2013,14 @@
       "kadro-degeri-2026-12"
     ],
     "last": "2026-12-23"
+  },
+  "quiz_reels": {
+    "tried": "2026-12-23",
+    "last": "2026-12-23",
+    "used": [
+      "bolt09-sure",
+      "gs-1989-yari-final",
+      "cl2025-psg"
+    ]
   }
 }
