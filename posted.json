@@ -310,7 +310,7 @@
     "2026-12-23": {
       "reels": 2,
       "posts": 1,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
@@ -340,7 +340,8 @@
       "original_pm",
       "daily_scores",
       "daily_scores_story"
-    ]
+    ],
+    "2026-12-23": []
   },
   "used_legends": [],
   "recent_topics": [
@@ -571,7 +572,7 @@
   "score_retries": {},
   "run_slots": {
     "breaking-04": 1797999834.3581698,
-    "0504": 1797915912.6943085,
+    "0504": 1798002301.7212098,
     "breaking-06": 1797920631.9334402,
     "1324": 1797946845.6029034,
     "breaking-14": 1797949427.3682015,
@@ -614,14 +615,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797827057.1,
-        "story"
-      ],
-      [
-        1797829629.3,
-        "story"
-      ],
       [
         1797831967.8,
         "feed"
@@ -833,6 +826,10 @@
       [
         1797978612.6,
         "feed"
+      ],
+      [
+        1798002471.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1309,8 +1306,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 17,
-      "other": 6
+      "publish": 20,
+      "other": 7
     }
   },
   "video_specials": {
@@ -1393,6 +1390,16 @@
       "author": "OLJ Archives",
       "license": "CC0",
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "at": "2026-12-23T05:07:51Z",
+      "context": "Tarihte bugün: Karlı zeminde Sneijder golü Juventus'u eledi",
+      "provider": "pixabay",
+      "id": "488714",
+      "page_url": "https://pixabay.com/photos/football-ball-soccer-field-stadium-488714/",
+      "author": "jarmoluk",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/"
     }
   ],
   "video_clips_used": [
@@ -1402,7 +1409,8 @@
     "pixabay:202759",
     "coverr:NmMcoUvLql",
     "wikimedia:151165347",
-    "wikimedia:126571138"
+    "wikimedia:126571138",
+    "pixabay:488714"
   ],
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452,
@@ -1541,25 +1549,25 @@
   },
   "channel_summary_sent": "2026-12-22",
   "sports_history": {
-    "day": "2026-12-22",
+    "day": "2026-12-23",
     "plan": [
       {
-        "id": "wc-final-2022",
-        "kind": "week"
+        "id": "gs-juve-2013",
+        "kind": "archive"
       },
       {
-        "id": "pele-anma-2022",
-        "kind": "week"
+        "id": "fb-gs-6-0-2002",
+        "kind": "archive"
       }
     ],
     "done": [
-      "wc-final-2022",
-      "pele-anma-2022"
+      "gs-juve-2013"
     ],
     "used": {
       "mu-cwc-2008": "2026-12-21",
       "wc-final-2022": "2026-12-22",
-      "pele-anma-2022": "2026-12-22"
+      "pele-anma-2022": "2026-12-22",
+      "gs-juve-2013": "2026-12-23"
     }
   },
   "original_content": {
@@ -1695,7 +1703,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 5,
+        "onay": 6,
         "duzeltme": 1
       }
     }
