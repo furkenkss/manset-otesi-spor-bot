@@ -37,6 +37,6 @@ jobs:
         env:
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
           CRONJOB_GH_TOKEN: ${{ secrets.CRONJOB_GH_TOKEN }}
-          CRONJOB_WORKFLOW_FILE: spor_bot.yml,tiktok_telegram.yml,youtube_shorts_bot.yml
+          CRONJOB_WORKFLOW_FILE: spor_bot.yml,youtube_shorts_bot.yml
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python cronjob_sync.py "${{ inputs.action }}"

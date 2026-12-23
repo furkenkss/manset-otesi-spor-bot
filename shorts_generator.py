@@ -15,6 +15,7 @@ import asyncio
 import base64
 import datetime
 import glob
+import hashlib
 import io
 import json
 import os
@@ -39,6 +40,7 @@ import shorts_content
 import shorts_denetim
 import shorts_logo
 import shorts_oyun
+import shorts_oyun_ek
 
 try:
     from shorts_telegram import send_reel_for_shorts
@@ -192,6 +194,8 @@ def _square(im: Image.Image, size: int) -> Image.Image:
 
 
 def _fetch_club_logo(club_name: str, size: int = 180) -> Image.Image:
+    if shorts_oyun._NO_LOGOS and not shorts_logo.is_country(club_name):  # TikTok: arma yerine renkli baş harf rozeti
+        return shorts_oyun_ek.badge(re.sub(r"\s+basket$", "", club_name), size)
     key = _norm_key(club_name)
     if key in _LOGO_CACHE and _LOGO_CACHE[key] is not None:
         return _LOGO_CACHE[key].resize((size, size), Image.Resampling.LANCZOS)  # type: ignore
@@ -483,8 +487,38 @@ def _phonetic_tr_sports(text: str) -> str:
     return text
 
 
+ALLOW_EDGE = True  # TikTok'ta False: edge-tts sesi istenmiyor (furkan 22.12.2026), Gemini yoksa anlatımsız
+last_voice = ""  # son videonun sesi: "gemini", "edge" ya da ""
+
+
 def _voice_all(texts: Sequence[str], tmp_dir: str) -> List[Optional[str]]:
+    """Sesleri üretir. SHORTS_VOICE_DIR verilmişse saklar ve aynı metinde yeniden kullanır: aynı içeriğin TikTok hâli
+    ikinci kez TTS kotası harcamaz ve YouTube'dakiyle aynı sesi taşır."""
+    global last_voice
+    keep = os.environ.get("SHORTS_VOICE_DIR", "").strip()
+    if not keep:
+        return _make_voices(texts, tmp_dir)
+    os.makedirs(keep, exist_ok=True)
+    stem = hashlib.sha256(json.dumps(list(texts), ensure_ascii=False).encode()).hexdigest()[:16]
+    saved = [sorted(glob.glob(os.path.join(keep, f"{stem}_{i}.*"))) for i in range(len(texts))]
+    if texts and all(saved):
+        last_voice = "gemini" if saved[0][0].endswith(".wav") else "edge"
+        if last_voice == "edge" and not ALLOW_EDGE:
+            last_voice = ""
+            return [None] * len(texts)
+        print("Seslendirme: YouTube videosunun sesi yeniden kullanılıyor")
+        return [s[0] for s in saved]
+    voices = _make_voices(texts, tmp_dir)
+    for i, v in enumerate(voices):
+        if v:
+            shutil.copyfile(v, os.path.join(keep, f"{stem}_{i}{os.path.splitext(v)[1]}"))
+    return voices
+
+
+def _make_voices(texts: Sequence[str], tmp_dir: str) -> List[Optional[str]]:
     """Videonun bütün cümlelerini TEK sesle okur: Gemini biri için bile olmazsa hepsi edge-tts ile."""
+    global last_voice
+    last_voice = ""
     texts = [_phonetic_tr_sports(t) for t in texts]
     out: List[Optional[str]] = []
     for i, t in enumerate(texts):
@@ -494,7 +528,11 @@ def _voice_all(texts: Sequence[str], tmp_dir: str) -> List[Optional[str]]:
         out.append(path)
     if len(out) == len(texts):
         print("Seslendirme: Gemini TTS")
+        last_voice = "gemini"
         return out
+    if not ALLOW_EDGE:
+        print("Seslendirme yok: Gemini sesi alınamadı, edge-tts kapalı.")
+        return [None] * len(texts)
     out = []
     try:
         for i, t in enumerate(texts):
@@ -503,6 +541,7 @@ def _voice_all(texts: Sequence[str], tmp_dir: str) -> List[Optional[str]]:
                 raise RuntimeError("boş ses")
             out.append(path)
         print("Seslendirme: edge-tts")
+        last_voice = "edge"
         return out
     except Exception as exc:
         if os.environ.get("SHORTS_ALLOW_SILENT", "") != "1":
@@ -1149,6 +1188,8 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
 def quiz_option_logos(item: dict) -> list:
     """Şıkların dördü de takım/ülkeyse ve hepsinin logosu iniyorsa logo adları, yoksa boş liste."""
     names = [f"{o} basket" if item.get("basket") else o for o in item["options"]]
+    if shorts_oyun._NO_LOGOS and not all(shorts_logo.is_country(n) for n in names):
+        return []
     return names if shorts_logo.all_found(names) else []
 
 
@@ -1224,7 +1265,7 @@ def main() -> None:
     print(f"İçerik: {json.dumps({k: v for k, v in item.items() if k != 'teams'}, ensure_ascii=False)}")
     if args.meta_out:
         with open(args.meta_out, "w", encoding="utf-8") as fh:
-            json.dump(meta, fh, ensure_ascii=False, indent=2)
+            json.dump({**meta, "item": item}, fh, ensure_ascii=False, indent=2)  # item: TikTok hâli için
     if args.send and send_reel_for_shorts is not None:
         send_reel_for_shorts(out, meta["title"], _TELEGRAM_KIND[kind], description=meta["description"])
 

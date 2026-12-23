@@ -1,5 +1,5 @@
 """TikTok videosunu Telegram'a gönderme testleri (sahte requests). Çalıştır: python3 tests/test_tiktok_telegram.py"""
-import contextlib, io, os, re, sys, tempfile
+import contextlib, io, json, os, re, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -119,9 +119,58 @@ def main():
         assert not tt.send(tmp / "d" / "tiktok.mp4", "x")
     assert "SECRET123" not in buf.getvalue()
 
-    # cron-job.org köprüsü slotu doğru okur
-    slots = cronjob_sync.parse_workflow(ROOT / ".github/workflows/tiktok_telegram.yml")
-    assert [(s["slot"], s["mode"]) for s in slots] == [("1003", "tiktok"), ("1503", "tiktok"), ("1803", "tiktok")]
+    # Günlük gönderim Shorts iş akışında: TikTok'un kendi saati yok, yükleme adımından sonra çağrılır
+    assert cronjob_sync.parse_workflow(ROOT / ".github/workflows/tiktok_telegram.yml") == []
+    wf = (ROOT / ".github/workflows/youtube_shorts_bot.yml").read_text(encoding="utf-8")
+    assert len(cronjob_sync.parse_workflow(ROOT / ".github/workflows/youtube_shorts_bot.yml")) == 5
+    assert wf.index("yt_uploader.py --video") < wf.index("--short shorts_meta.json --slot-key") < wf.index("git add")
+
+    # Shorts'un TikTok hâli
+    import shorts_generator as sg
+    tt.requests.post = fake_post
+    calls.clear()
+    verdicts.clear()
+    rendered = []
+
+    def fake_render(kind, item, out):
+        rendered.append((kind, item["key"], shorts_oyun._NO_LOGOS, sg.ALLOW_EDGE))
+        sg.last_voice = "gemini"
+        Path(out).write_bytes(b"r")
+    sg.render = fake_render
+    shorts_content.HISTORY_PATH = tmp / "shorts.json"
+    tt.HISTORY_PATH = tmp / "h2.json"
+    quiz = {**shorts_content.pick_quiz([])}
+    path = tmp / "meta.json"
+
+    def short(kind, item, slot):
+        path.write_text(json.dumps({"kind": kind, "item": item}), encoding="utf-8")
+        assert tt.main(["--short", str(path), "--slot-key", slot]) == 0
+        return shorts_content.load_history(tt.HISTORY_PATH)
+    hist = short("quiz", quiz, "slot:2026-12-23:1807")
+    assert rendered == [("quiz", quiz["key"], True, False)] and hist == [quiz["key"], "slot:2026-12-23:1807"]
+    cap = calls[1][1]["text"]
+    assert cap.startswith(quiz["question"]) and "#Shorts" not in cap and tt.tiktok_ozgun.AI_VOICE_NOTE in cap
+    assert quiz["options"][quiz["correct_index"]] not in cap.replace(quiz["question"], "")
+    n = len(calls)
+    assert short("quiz", quiz, "slot:2026-12-23:1807") == hist and len(calls) == n  # aynı tur ikinci kez gitmez
+    career = shorts_oyun.pick_career([])
+    hist = short("game", career, "slot:2026-12-23:1623")
+    assert career["key"] in hist
+    # TikTok'a gitmiş futbolcu ve logo bilmecesi yerine kariyer dışı yeni oyun gider; YouTube'a çıkmış derbi seçilmez
+    sim = shorts_oyun.pick_sim([], datetime.now(tt.TR))
+    shorts_content.mark_used(sim["key"], path=shorts_content.HISTORY_PATH)
+    for item in (career, {"type": "logoquiz", "key": "logoquiz:x"}):
+        before = len(hist)
+        hist = short("game", item, "")
+        assert len(hist) == before + 1 and hist[-1].split(":")[0] in ("sim", "race") and hist[-1] != sim["key"], hist
+    assert tt.already_sent({"type": "race", "key": "race:2026-12-24:tur.1:16"}, ["race:2026-12-23:tur.1:16"], NOW)
+    assert not tt.already_sent({"type": "race", "key": "race:2026-12-24:tur.1:18"}, ["race:2026-12-23:tur.1:16"], NOW)
+    # Geçmiş: gitmemiş olan gider, gitmiş/bilinmeyen atlanır
+    calls.clear()
+    other = next(c["id"] for c in shorts_oyun.load_careers() if "career:" + c["id"] not in hist)
+    assert tt.main(["--gecmis", f"career:{other},{career['key']},quiz:yok"]) == 0
+    assert [c[0] for c in calls] == ["sendVideo", "sendMessage"]
+    assert shorts_content.load_history(tt.HISTORY_PATH)[-1] == "career:" + other
     print("test_tiktok_telegram: tümü geçti")
 
 
