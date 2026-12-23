@@ -43,7 +43,10 @@ EDIT_PROMPT = (
 
 
 def enabled() -> bool:
-    """CF anahtarları tanımlıysa True (DRY_RUN'da da açık: deneme çıktısı görülebilsin)."""
+    """Kapalı (kullanıcı isteği 23.12.2026: manken figürlü çizim videoları paylaşılmasın). Yalnız AI_ILLUSTRATION=1
+    ve CF anahtarları tanımlıyken açılır; kapalıyken haber fotoğraf montajına, maç sonu maç akışı videosuna döner."""
+    if os.environ.get("AI_ILLUSTRATION", "").strip() != "1":
+        return False
     return bool(os.environ.get("CF_ACCOUNT_ID", "").strip() and os.environ.get("CF_API_TOKEN", "").strip())
 
 
