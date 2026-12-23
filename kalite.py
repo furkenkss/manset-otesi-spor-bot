@@ -4,7 +4,7 @@
 Instagram her dosyayı kendisi yeniden sıkıştırır; ona ne kadar temiz dosya verilirse sonuç o kadar net olur.
 Meta sınırları: görsel JPEG, en çok 8 MB; Reels en çok 25 Mbps, 4:2:0. Aşağıdaki ayarlar bu sınırların altında kalır.
 """
-MIN_W, STORY_H = 1080, 1920      # yayınlanan en küçük genişlik; Story ve Reels yüksekliği
+MIN_W = 1080      # yayınlanan görselin en küçük kenarı (Story ve Reels 1080x1920)
 
 # Kart, slayt, Story: 4:4:4 renk, kırmızı/renkli yazıların kenarı bulanmasın
 JPEG = {"quality": 96, "subsampling": 0}

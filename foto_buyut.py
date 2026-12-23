@@ -20,7 +20,7 @@ import kalite
 
 GOOD_W, GOOD_H = 1920, 1080   # bu ölçüdeki fotoğraf için daha büyüğü aranmaz
 MAX_SIDE = 2880               # daha büyüğü küçültülür (6000x4000 ajans fotoğrafı işlemleri yavaşlatmasın)
-MAX_TRIES = 4                 # fotoğraf başına en çok ek indirme
+MAX_TRIES = 5                 # fotoğraf başına en çok ek indirme
 MAX_OTHERS = 2                # küçük fotoğrafta denenecek başka kaynak
 MAX_BYTES = 20_000_000
 MIN_DETAIL = 1.0              # bundan az yeni ayrıntı getiren "büyük" kopya, şişirilmiş kopyadır
@@ -187,8 +187,8 @@ def best(content: bytes, url: str, page: str = "", others=(), requests_mod=None)
         return content
     _width = first.width
     try:
-        urls = larger_urls(url, page, first.width) + [u for u in others if u != url]
-        for u in list(dict.fromkeys(urls))[:MAX_TRIES]:
+        urls = larger_urls(url, page, first.width) + [x for u in others if u != url for x in (*_rules(u), u)]
+        for u in list(dict.fromkeys(u for u in urls if u != url))[:MAX_TRIES]:
             if cur.width >= GOOD_W and cur.height >= GOOD_H:
                 break
             try:
