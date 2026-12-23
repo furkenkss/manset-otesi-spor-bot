@@ -23,8 +23,11 @@ import requests
 ROOT = Path(__file__).resolve().parent
 TR_TZ = timezone(timedelta(hours=3))
 FRESH_MINUTES = 60
-FUTURE_MINUTES = 190         # CNN Türk RSS saati TSİ'yi UTC diye yazıyor (econ_flash.py)
+FUTURE_MINUTES = 190         # CNN Türk RSS saati TSİ'yi UTC diye yazıyor (fix_clock düzeltir)
+CLOCK_SHIFT_SEC = 3 * 3600
 NEWS_GAP_MIN = 60            # bot.MIN_MINUTES_BETWEEN_BREAKING
+NEWS_RETRY_MIN = 15          # acil tur paylaşamadan bittiyse aynı haber için yeniden deneme arası
+MAX_NEWS_TRIES = 3           # 75 dk içinde
 MATCH_GAP_MIN = 20
 MAX_NEWS_DAY = 4             # bot.MAX_DAILY_BREAKING
 MAX_DISPATCH_6H = 6
@@ -55,6 +58,15 @@ def low(s: str) -> str:
 
 def fold(s: str) -> str:
     return low(s).translate(str.maketrans("çğıöşü", "cgiosu"))
+
+
+def fix_clock(stamps: list[float], now_ts: float) -> list[float]:
+    """Akış saati TSİ'yi UTC diye yazıyorsa (CNN Türk) taze haber ~3 saat "gelecekte" görünür: ana bot onu yok sayıyor,
+    çapraz doğrulamada kaynak eksik kalıyordu (23.12.2026, Richarlison). 30 dakikadan çok ileri damga 3 saat geri alınır;
+    akışta en az iki böyle haber varsa saat bütün akışta yanlıştır, hepsi geri alınır."""
+    ahead = [bool(t) and 30 * 60 < t - now_ts <= FUTURE_MINUTES * 60 for t in stamps]
+    whole = sum(ahead) >= 2
+    return [t - CLOCK_SHIFT_SEC if t and (whole or a) else t for t, a in zip(stamps, ahead)]
 
 
 def _stems(title: str) -> set:
@@ -88,6 +100,28 @@ def find_big_news(items: list[dict], now_ts: float, kind: str) -> dict | None:
         if len({o["source"] for o in same}) >= 2 and any(o.get("tier") == 1 for o in same):
             return {"titles": [o["title"] for o in same][:3], "sources": sorted({o["source"] for o in same})}
     return None
+
+
+def pick_found(candidates: list[dict], max_age_min: float) -> dict | None:
+    """Ana botta: bu turu başlatan haber (`ACIL_HABER`, tarayıcı doldurur). Tarayıcı en az iki kaynağı zaten gördüğü için
+    bot aynı doğrulamayı yeniden aramaz; adaylardan aynı olayı anlatan en üst kademe, en taze haber döner."""
+    try:
+        found = json.loads(os.environ.get("ACIL_HABER") or "{}")
+        titles, sources = [str(t) for t in found["titles"]], {str(s) for s in found["sources"]}
+    except (ValueError, KeyError, TypeError):
+        return None
+    if len(sources) < 2:
+        return None
+    ok = [c for c in candidates if c.get("tier", 2) in (1, 2) and c.get("lang", "tr") == "tr" and c.get("age_minutes", 999) <= max_age_min
+          and not _SOFT_RE.search(low(c["title"])) and any(len(_stems(c["title"]) & _stems(t)) >= 3 for t in titles)]
+    if not ok:
+        print(f"Tarayıcının bulduğu haber botun adayları arasında yok: {titles[0]}")
+        return None
+    best = min(ok, key=lambda c: (c.get("tier", 2), c.get("age_minutes", 999)))
+    best["corroborations"] = max(best.get("corroborations", 1), len(sources))
+    best["trusted_corroborations"] = max(best.get("trusted_corroborations", 0), 1)
+    print(f"ACİL HABER (tarayıcı doğruladı: {', '.join(sorted(sources))}): {best['title']}")
+    return best
 
 
 def already_shared(posted: dict, titles: list[str]) -> bool:
@@ -183,7 +217,7 @@ def recent_breaking_runs(repo: str, workflow: str, token: str, now_ts: float) ->
     return [t for t in ts if now_ts - t < 6 * 3600]
 
 
-def start_bot(kind: str, reason: str, gap_min: int, dry: bool, now_ts: float) -> bool:
+def start_bot(kind: str, reason: str, gap_min: int, dry: bool, now_ts: float, found: dict | None = None) -> bool:
     if dry:
         print(f"DENEME: acil tur başlatılacaktı ({reason})")
         return True
@@ -192,10 +226,19 @@ def start_bot(kind: str, reason: str, gap_min: int, dry: bool, now_ts: float) ->
     if any(now_ts - t < gap_min * 60 for t in recent) or len(recent) >= MAX_DISPATCH_6H:
         print(f"Acil tur yakın zamanda başlatıldı (6 saatte {len(recent)}); yeniden başlatılmıyor.")
         return False
+    tries = sum(now_ts - t < 75 * 60 for t in recent)
+    if found and tries >= MAX_NEWS_TRIES:
+        print(f"Bu haber için {tries} acil tur denendi, paylaşılamadı; yeniden başlatılmıyor.")
+        return False
+    inputs = {"mode": "breaking"}
+    if found:
+        inputs["acil_haber"] = json.dumps(found, ensure_ascii=False)
     r = _gh("POST", f"https://api.github.com/repos/{repo}/actions/workflows/{WORKFLOW[kind]}/dispatches", token,
-            json={"ref": os.environ.get("DISPATCH_REF", "main"), "inputs": {"mode": "breaking"}})
+            json={"ref": os.environ.get("DISPATCH_REF", "main"), "inputs": inputs})
     if r.status_code not in (200, 204):
         raise RuntimeError(f"workflow_dispatch başarısız: {r.status_code} {r.text[:200]}")
+    if found and tries:
+        reason += f" • {tries + 1}. deneme"
     print(f"Acil tur başlatıldı: {reason}")
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if tok and chat:
@@ -219,7 +262,7 @@ def scan_news(kind: str, items: list[dict], posted: dict, dry: bool) -> bool:
     if why:
         print(f"Tur başlatılmadı: {why}.")
         return False
-    return start_bot(kind, f"{hit['titles'][0]} ({', '.join(hit['sources'][:4])})", NEWS_GAP_MIN, dry, now_ts)
+    return start_bot(kind, f"{hit['titles'][0]} ({', '.join(hit['sources'][:4])})", NEWS_RETRY_MIN, dry, now_ts, hit)
 
 
 # ---------------------------------------------------------------- spor taraması
@@ -244,11 +287,12 @@ def fetch_items(sources: list[dict], limit: int = 15) -> list[dict]:
             print(f"RSS hatası ({src['source']}): {type(exc).__name__}")
             return []
         out = []
-        for e in feed.entries[:limit]:
-            pt = e.get("published_parsed") or e.get("updated_parsed")
+        stamps = [e.get("published_parsed") or e.get("updated_parsed") for e in feed.entries]
+        stamps = fix_clock([float(calendar.timegm(p)) if p else 0.0 for p in stamps], time.time())
+        for e, ts in zip(feed.entries[:limit], stamps):
             clean = lambda s: html.unescape(re.sub(r"<[^>]+>", " ", s or "")).strip()  # noqa: E731
             out.append({"source": src["source"], "tier": src.get("tier", 2), "lang": src.get("lang", "tr"), "title": clean(e.get("title")),
-                        "summary": clean(e.get("summary"))[:600], "pub_ts": float(calendar.timegm(pt)) if pt else 0.0})
+                        "summary": clean(e.get("summary"))[:600], "pub_ts": ts})
         return out
 
     with ThreadPoolExecutor(8) as ex:
