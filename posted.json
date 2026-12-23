@@ -104,18 +104,10 @@
     "https://www.sozcu.com.tr/italya-dan-getirilen-cimler-rams-park-a-seriliyor-galatasaray-taraftarinin-bekledigi-haber-geldi-p393077",
     "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
     "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama",
+    "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "AjansSpor",
-      "title": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı",
-      "sum": "TFF Başkanı İbrahim Hacıosmanoğlu, görevini hemen bırakması için gereken şartı açıkladı. Google'da tercih edilen kaynak olarak ekleyin Türkiye Futbol Federasyonu ( TFF) Başkanı İbrahim Hacıosmanoğlu, olağanüstü yönetim kurulu toplantısının ",
-      "link": "https://ajansspor.com/haber/ibrahim-haciosmanoglu-istifa-etmek-icin-tek-sartini-acikladi-741619",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/bb4282ac-cdc7-4100-a825-ea0700c8c9c7.png",
-      "d": "2026-12-22"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -289,6 +281,14 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama",
       "img": "https://iaaspr.tmgrup.com.tr/fa99ad/0/0/0/0/2048/1366?u=https://iaspr.tmgrup.com.tr/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama-1798039987747.jpeg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Galatasaray, RAMS Park'ın zeminini yeniliyor",
+      "sum": "Sezon içinde yeni çim serilen RAMS Park'ın zemininde oluşan bozulma sebebiyle sarı-kırmızılı kulüp, bir kez daha yenileme çalışması başlattı. Ligin 16. haftasındaki Corendon Alanyaspor müsabakasının ardından RAMS Park'ın zeminini kaldıran k",
+      "link": "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -326,16 +326,16 @@
     },
     "2026-12-23": {
       "reels": 8,
-      "posts": 5,
+      "posts": 6,
       "stories": 14,
       "breaking": 3,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T19:42:50.552786+03:00",
+  "last_post_iso": "2026-12-23T20:28:10.346078+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -601,6 +601,17 @@
         "yanıtı"
       ],
       "title": "Fenerbahçe'ye Arsenal'den transfer yanıtı! Cristhian Mosquera için resmi açıklama"
+    },
+    {
+      "ts": 1798047179.8315616,
+      "kw": [
+        "galatasaray",
+        "park",
+        "rams",
+        "yeniliyor",
+        "zeminini"
+      ],
+      "title": "Galatasaray, RAMS Park'ın zeminini yeniliyor"
     }
   ],
   "posted_scores": [
@@ -642,7 +653,7 @@
     "breaking-16": 1798043054.5608916,
     "1642": 1798044170.554427,
     "0742": 1798011794.7598252,
-    "1727": 1797977608.0888186,
+    "1727": 1798046890.9194732,
     "1739": 1797961227.2166715,
     "0842": 1797928975.326414,
     "1827": 1797964063.3510196,
@@ -675,18 +686,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797871606.6,
-        "feed"
-      ],
-      [
-        1797873308.8,
-        "story"
-      ],
-      [
-        1797874147.9,
-        "feed"
-      ],
       [
         1797874973.9,
         "feed"
@@ -974,6 +973,10 @@
       [
         1798044370.6,
         "feed"
+      ],
+      [
+        1798047179.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -984,24 +987,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798041839.5,
-      "usage": 37,
+      "ts": 1798046890.9,
+      "usage": 41,
       "total": 100
     },
-    "last_tagset": "08a93afb72",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797958097.3,
-        "c08a5b373371a778"
-      ],
       [
         1797961620.9,
         "c57b24f33498af0e"
@@ -1089,6 +1088,10 @@
       [
         1798044370.6,
         "7f8d4c7bf55a0aeb"
+      ],
+      [
+        1798047179.7,
+        "f55199cc6658d8fd"
       ]
     ],
     "cooldown_warmup": true,
@@ -1123,12 +1126,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Barcelona sahasında Real Sociedad'ı 3 golle geçti!",
-      "s": "",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-20",
       "t": "Uğur Uçar: Galatasaray'da çok kaliteli oyuncular var",
@@ -1447,6 +1444,12 @@
       "t": "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
       "s": "Arsenal Teknik Direktörü Mikel Arteta, Fenerbahçe'nin transfer gündeminde yer alan Cristhian Mosquera'nın geleceği hakkında açıklamalarda bulundu. İspanyol teknik adam, genç savunmacıyı kadroda tutmak istediklerini belirterek ayrılığa kapıy",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Galatasaray, RAMS Park'ın zeminini yeniliyor",
+      "s": "Sezon içinde yeni çim serilen RAMS Park'ın zemininde oluşan bozulma sebebiyle sarı-kırmızılı kulüp, bir kez daha yenileme çalışması başlattı. Ligin 16. haftasındaki Corendon Alanyaspor müsabakasının ardından RAMS Park'ın zeminini kaldıran k",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1466,8 +1469,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 130,
-      "other": 55
+      "publish": 134,
+      "other": 57
     }
   },
   "video_specials": {
@@ -1881,7 +1884,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 33,
+        "onay": 34,
         "duzeltme": 3,
         "engel": 5
       }
@@ -1892,10 +1895,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797958129.9,
-        "1919886406123151"
-      ],
       [
         1797961654.9,
         "1325758383064143"
@@ -1971,6 +1970,10 @@
       [
         1798044424.5,
         "1035454829623474"
+      ],
+      [
+        1798047213.4,
+        "2600989187032550"
       ]
     ]
   },
