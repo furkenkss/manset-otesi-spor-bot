@@ -412,7 +412,7 @@ def _claims_ok(text: str, source: str) -> bool:
 
 
 # Rakamı saklayan başlık: "oranlar belli oldu" gibi
-_VAGUE_RE = re.compile(r"belli oldu|netleş|açıklandı$|duyuruldu$|dikkat çek", re.I)
+_VAGUE_RE = re.compile(r"belli oldu|netleş|açıklandı$|duyuruldu$|dikkat çek|açıklama(?:lar)? yaptı$|değerlendirmelerde bulundu$|(?:hakkında|üzerine) konuştu$", re.I)
 
 
 def _text_ok(text: str, source: str, limit: int) -> bool:
