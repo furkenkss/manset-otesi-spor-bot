@@ -295,6 +295,16 @@ ESPN_IDS = {  # yalnız ESPN takım listelerinden doğrulanan kimlikler
     "Orlando City": 12011, "New York City FC": 17606,
     "Antalyaspor": 3794, "Basel": 989, "Real Zaragoza": 91, "Den Bosch": 271,
     "New York Red Bulls": 190, "Shanghai Shenhua": 977, "Sydney FC": 5327, "Sagan Tosu": 6911,
+    "Marítimo": 552, "Utrecht": 153, "Espanyol": 88, "Leeds United": 357, "Melbourne Victory": 5328, "Osasuna": 97,
+    "Getafe": 2922, "Villarreal": 102, "Leganés": 17534, "Mallorca": 84, "Hoffenheim": 7911, "Vålerenga": 2791,
+    "Rosenborg": 438, "Hertha Berlin": 129, "Genoa": 3263, "Sevilla": 243, "Wolverhampton": 380,
+    "Leicester City": 375, "Nagoya Grampus": 7108, "Zwolle": 2565, "CSKA Sofya": 10834, "Peñarol": 2683,
+    "Coventry City": 388, "DC United": 193, "Derby County": 374, "Middlesbrough": 369, "Fulham": 370,
+    "Bristol City": 333, "Blackburn": 365, "Crystal Palace": 384, "Bournemouth": 349, "QPR": 334, "Norwich City": 381,
+    "Nantes": 165, "Celta Vigo": 85, "Reims": 3243, "Auxerre": 172, "Sunderland": 366, "Panathinaikos": 443,
+    "Grenoble": 6994, "Strasbourg": 180, "Argentinos Juniors": 3, "Vicenza": 120, "Bologna": 107, "Independiente": 11,
+    "Internacional": 1936, "Estudiantes": 8, "Real Sociedad": 89, "Eibar": 3752, "Albacete": 2737, "Racing Club": 15,
+    "Olympiacos": 435, "Valladolid": 95, "Cambuur": 3736, "Willem II": 156, "Real Betis": 244,
 }
 _LOGOS: dict = {}
 _NO_LOGOS = False

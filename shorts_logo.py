@@ -21,9 +21,18 @@ COUNTRIES = {
     "Gürcistan": "geo", "Hırvatistan": "cro", "Hollanda": "ned", "İngiltere": "eng", "İspanya": "esp", "İsveç": "swe",
     "İsviçre": "sui", "İtalya": "ita", "Japonya": "jpn", "Litvanya": "ltu", "Polonya": "pol", "Portekiz": "por",
     "Rusya": "rus", "Senegal": "sen", "Sırbistan": "srb", "Uruguay": "uru", "Yunanistan": "gre", "ABD": "usa",
+    "Fas": "mar", "Gana": "gha", "Kamerun": "cmr", "Cezayir": "alg", "Tunus": "tun", "Mısır": "egy", "Nijerya": "nga",
+    "Fildişi Sahili": "civ", "Meksika": "mex", "Kolombiya": "col", "Şili": "chi", "Peru": "per", "Paraguay": "par",
+    "Macaristan": "hun",
 }
 NBA = {"Jazz": "Utah Jazz", "Bulls": "Chicago Bulls", "Lakers": "Los Angeles Lakers", "Raptors": "Toronto Raptors",
-       "Warriors": "Golden State Warriors", "Knicks": "New York Knicks"}
+       "Warriors": "Golden State Warriors", "Knicks": "New York Knicks",
+       "76ers": "Philadelphia 76ers", "Bucks": "Milwaukee Bucks", "Cavaliers": "Cleveland Cavaliers",
+       "Celtics": "Boston Celtics", "Grizzlies": "Memphis Grizzlies", "Hawks": "Atlanta Hawks", "Heat": "Miami Heat",
+       "Kings": "Sacramento Kings", "Magic": "Orlando Magic", "Mavericks": "Dallas Mavericks", "Nets": "Brooklyn Nets",
+       "Nuggets": "Denver Nuggets", "Pistons": "Detroit Pistons", "Rockets": "Houston Rockets",
+       "Spurs": "San Antonio Spurs", "Suns": "Phoenix Suns", "Thunder": "Oklahoma City Thunder",
+       "Timberwolves": "Minnesota Timberwolves"}
 EURO_GAMES = "https://api-live.euroleague.net/v2/competitions/E/seasons/E{year}/games"
 # EuroLeague'deki resmi adın içinde geçen parça -> bizim yazdığımız ad
 EURO_NAMES = {"fenerbahce": "Fenerbahçe", "besiktas": "Beşiktaş", "anadoluefes": "Anadolu Efes", "cskamoscow": "CSKA Moskova",
