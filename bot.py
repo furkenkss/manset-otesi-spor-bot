@@ -7538,14 +7538,11 @@ GOAL_VIDEO_URLS = [u.strip() for u in os.getenv("GOAL_VIDEO_URL", "").split(",")
 
 
 def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
-    """Kullanıcının istediği Türkiye Kupası maçından maket gol (gol_maket.CUP_MATCHES). ESPN'de kupa yok: skor Maçkolik,
+    """Dört büyüklerin biten Türkiye Kupası / Süper Kupa maçından maket gol. ESPN'de kupa yok: skor Maçkolik,
     golcüler beIN, golün gelişimi maç yazısından. Yazıda gol anlatımı yoksa hiçbir şey uydurulmaz, video çıkmaz."""
-    recent = {(now_tr - timedelta(days=b)).strftime("%Y-%m-%d") for b in (0, 1)}
-    if not any(d in recent for d, _h, _a in gol_maket.CUP_MATCHES):
-        return False
     for label, events in _cup_score_events(now_tr).items():
         for ev in events:
-            if not gol_maket.cup_wanted(ev) or not gol_maket.open_match(data, ev):
+            if not gecenin_sonuclari.is_big4(f"{ev['home']} {ev['away']}") or not gol_maket.open_match(data, ev):
                 continue
             ev = bein_enrich_cup_event(ev)
             if not ev.get("goals") or ev.get("pen"):
@@ -7584,11 +7581,13 @@ def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
 
 
 def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
-    """Oyuncak maket golü (gol_maket.py): dört büyüklerin son maçından bir gol, bir Reels turunun yerine; günde en çok 1.
+    """Oyuncak maket golü (gol_maket.py): dört büyüklerin her maçından bir gol (maç başına bir video), bir Reels turunun
+    yerine.
     Maç yazısı henüz yoksa ya da üretim/yayın başarısızsa False: tur normal akışla sürer, sonraki turda yeniden denenir."""
-    cup = try_goal_model_cup(now_tr, data)
-    if cup or (not demo and not gol_maket.due(data, now_tr)):
-        return bool(cup)
+    if not demo and not gol_maket.due(data, now_tr):
+        return False
+    if try_goal_model_cup(now_tr, data):
+        return True
     shown = 0
     for back in range(8 if demo else 2):
         day = now_tr - timedelta(days=back)
