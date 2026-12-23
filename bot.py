@@ -70,6 +70,7 @@ from contrast import readable_on_dark, text_on
 import insights_weekly
 import takim_logo
 import tr_names
+import yollar_ayrildi
 from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
@@ -5339,6 +5340,41 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     img.save(POST_IMAGE, format="JPEG", quality=94)
 
 
+def departure_card(article: dict, photo: Path | None, data: dict, out: Path, style: str = "") -> bool:
+    """Kesinleşmiş ayrılık haberinde "YOLLAR AYRILDI" kartını `out`'a çizer (yollar_ayrildi.py). False: normal kart kullanılır."""
+    try:
+        return yollar_ayrildi.build(article, photo, out, data, datetime.now(TR_TZ), focus_fn=lambda p: video_reels.find_focus(p, default=(0.5, 0.3)),
+                                    rival_name=normalize_tr_sports_name, style=style) is not None
+    except Exception as exc:
+        print(f"::warning::Yollar ayrıldı kartı atlandı: {type(exc).__name__}: {str(exc)[:160]}")
+        return False
+
+
+def departure_story(article: dict, photo: Path | None, data: dict) -> bool:
+    """Ayrılık kartının Story hâli: kart kırpılmadan dikey zemine yerleşir."""
+    card = ARTICLE_BG_IMG.with_name("ayrilik_kart.jpg")
+    if not departure_card(article, photo, data, card):
+        return False
+    tmp = post_reels.compose_frame(card, card.with_suffix(".png"))
+    with Image.open(tmp) as im:
+        im.convert("RGB").save(STORY_IMAGE, format="JPEG", quality=94)
+    return True
+
+
+def departure_reel(article: dict, data: dict, candidates: list | None = None) -> dict | None:
+    """Ayrılık kartından Reels (OUTPUT_REEL). None: normal Reels yapılır; aksi halde {"music": lisans kaydı ya da None}."""
+    if not yollar_ayrildi.is_departure(article.get("title_orig") or article.get("title", ""), article.get("summary", "")):
+        return None
+    card = ARTICLE_BG_IMG.with_name("ayrilik_kart.jpg")
+    try:
+        if not fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) or not departure_card(article, ARTICLE_BG_IMG, data, card):
+            return None
+        return {"music": post_reels.render([card], OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav)}
+    except Exception as exc:
+        print(f"::warning::Ayrılık Reels'i üretilemedi, normal Reels yapılacak: {str(exc)[:200]}")
+        return None
+
+
 def build_single_story_image(article: dict, date_str: str, is_breaking: bool = False, bg_image: Path | None = None):
     W, H = 1080, 1920
     img = compose_photo_background(W, H, bg_image, photo_window_end=0.35)
@@ -7810,6 +7846,41 @@ def run_logo_demo(now_tr: datetime, date_str: str) -> None:
     print("Logo denemesi bitti.")
 
 
+DEPARTURE_DEMO = (  # gerçek haberler: maç karneli hoca, basketbol koçu (başlık, bağlantı, fotoğraf, yayın zamanı)
+    ("Çorum FK'de Burak Yılmaz ile yollar ayrıldı!", "https://www.fanatik.com.tr/son-dakika/son-dakika-corum-fkde-burak-yilmaz-ile-yollar-ayrildi-super-lig-ekibi-resmen-duyurdu-2648360",
+     "", 1797420000),
+    ("Galatasaray'da Frederic Dusart ile yollar ayrıldı", "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
+     "https://iaaspr.tmgrup.com.tr/b6cb9c/1200/1200/273/0/948/675?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi-1798022981622.jpg", 0),
+)
+
+
+def run_departure_demo(now_tr: datetime, data: dict) -> None:
+    """Yalnız deneme modu (mode=yollar_ayrildi): gerçek ayrılık haberleriyle uygun bütün tasarımları dryrun_out/ klasörüne çizer."""
+    if not DRY_RUN:
+        print("::error::yollar_ayrildi modu yalnız deneme modunda (dry_run) çalışır.")
+        return
+    out = Path("dryrun_out")
+    out.mkdir(exist_ok=True)
+    arts = [{"title": t, "link": u, "image_url": img, "pub_ts": ts, "category": "SÜPER LİG", "source": "Deneme", "summary": ""}
+            for t, u, img, ts in DEPARTURE_DEMO]
+    live = fetch_candidate_news(set())  # bugünkü akıştan tanınan ayrılık haberleri
+    found = [c for c in live if yollar_ayrildi.is_departure(c.get("title_orig") or c["title"], c.get("summary", ""))]
+    print(f"Akışta {len(live)} haber, ayrılık sayılan: {[c['title'] for c in found]}")
+    print(f"Ayrılık sözü geçip sayılmayan: {[c['title'] for c in live if c not in found and yollar_ayrildi._TITLE_RE.search(yollar_ayrildi._low(c['title']))]}")
+    for i, art in enumerate(arts + found[:3]):
+        title, link = art["title"], art["link"]
+        art["summary"] = enrich_summary_from_url(link, art.get("summary", ""), title=title)
+        print(f"--- {title}\nayrılık haberi: {yollar_ayrildi.is_departure(title, art['summary'])} | {art['summary'][:500]}")
+        photo = ARTICLE_BG_IMG if fetch_article_image(art, ARTICLE_BG_IMG) else None
+        for style in yollar_ayrildi.STYLES:
+            if style == "karne" and not (art.get("_ayrilik") or {}).get("maclar"):
+                continue
+            print(style, departure_card(art, photo, data, out / f"ayrilik_{i}_{style}.jpg", style=style))
+        print(f"bilgi: {art.get('_ayrilik')}")
+        if i == 0:
+            print("story", departure_story(art, photo, data), "reels", bool(departure_reel(art, data)))
+
+
 def main():
     if not IG_USER_ID or not IG_ACCESS_TOKEN:
         print("IG_USER_ID veya IG_ACCESS_TOKEN eksik.")
@@ -7850,6 +7921,9 @@ def main():
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
         elif not try_daily_series_reel(now_tr, data, demo=True):
             print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
+    if FORCE_MODE == "yollar_ayrildi":
+        run_departure_demo(now_tr, data)
         return
     if FORCE_MODE == "logolar":
         run_logo_demo(now_tr, date_str)
@@ -8013,7 +8087,8 @@ def main():
             return
 
         b_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(b_article, ARTICLE_BG_IMG, candidates) else None
-        build_single_story_image(b_article, date_str, is_breaking=True, bg_image=b_bg)
+        if not departure_story(b_article, b_bg, data):
+            build_single_story_image(b_article, date_str, is_breaking=True, bg_image=b_bg)
         s_url = upload_to_imgbb(STORY_IMAGE)
         son_denetim.current_article = b_article
         b_ok = publish_story(s_url)
@@ -8023,6 +8098,7 @@ def main():
                 b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg,
                 standing=b_article.get("standing_line", "")
             )
+            departure_card(b_article, b_bg, data, POST_IMAGE)
             p_url = upload_to_imgbb(POST_IMAGE)
             b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
 
@@ -8080,6 +8156,8 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         print("Doğrulamadan geçen uygun spor haberi bulunamadı.")
         write_step_summary("BOŞ", "Doğrulamadan geçen spor haberi bulunamadı")
         return
+    if forced:
+        article["_ayrilik"] = {}  # son denetim özel kartı ya da metni engelledi: ikinci deneme normal kartla
     for _n in desk_review(article):
         print(f"[KATEGORİ MASASI] {_n}")
         write_step_summary("KATEGORİ MASASI", article.get("title", "")[:60], _n)
@@ -8102,7 +8180,8 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         else:
             is_summary = False
             art_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) else None
-            build_single_story_image(article, date_str, bg_image=art_bg)
+            if not departure_story(article, art_bg, data):
+                build_single_story_image(article, date_str, bg_image=art_bg)
             summary_title = article["title"]
             # Kurul reddetse de link işaretlenir (her turda takılmasın); "paylaşıldı" kaydı yalnız yayında tutulur
             data["urls"].append(article["link"])
@@ -8152,6 +8231,7 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
             return
         art_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) else None
         build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg, standing=article.get("standing_line", ""))
+        departure_card(article, art_bg, data, POST_IMAGE)  # ayrılık haberiyse özel kart, değilse normal kart kalır
         img_url = upload_to_imgbb(POST_IMAGE)
         print(f"Kontrol editörü onayı [POST]: {ed_reason}")
         son_denetim.current_article = article
@@ -8207,7 +8287,8 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         return
 
     try:
-        stock_video = build_reel_with_stock_video(article, date_str, candidates, data)
+        departure = departure_reel(article, data, candidates)
+        stock_video = None if departure else build_reel_with_stock_video(article, date_str, candidates, data)
     except ReelImageError as _rie:
         # Görselsiz (üstü boş) Reels yayınlanmaz: haber işaretlenir (her turda takılmasın), sayaç artmaz
         print(f"::warning::Reels atlandı, görselsiz paylaşılmayacak: {_rie} | {article['title'][:70]}")
@@ -8215,7 +8296,12 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         save_posted(data)
         write_step_summary("ATLANDI", "Görselsiz Reels engellendi", article["title"])
         return
-    if stock_video:
+    if departure:
+        global _reel_has_publisher_video
+        _reel_has_publisher_video = False
+        if departure["music"]:
+            caption = video_reels.append_credit(caption, video_reels.credit_line([departure["music"]]))
+    elif stock_video:
         caption = video_reels.append_credit(caption, stock_video["credit"])
     elif video_reels.pending_credit():
         caption = video_reels.append_credit(caption, video_reels.pending_credit())
@@ -8231,6 +8317,8 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         save_posted(data)
         return
 
+    if departure and departure["music"]:
+        video_reels.record_licenses(data, [departure["music"]], article["title"])
     if stock_video:
         video_reels.record_licenses(data, stock_video["records"], article["title"])
     data["urls"].append(article["link"])
