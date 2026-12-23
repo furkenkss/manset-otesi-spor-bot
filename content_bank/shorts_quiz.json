@@ -1189,38 +1189,8 @@
   "sport": "basketbol"
  },
  {
-  "id": "gs-2016-eurocup",
-  "question": "2016'da basketbolda EuroCup'ı kazanan Türk takımı hangisiydi?",
-  "options": [
-   "Fenerbahçe",
-   "Galatasaray",
-   "Beşiktaş",
-   "Anadolu Efes"
-  ],
-  "correct_index": 1,
-  "fact": "Galatasaray, finalde Fransız ekibi Strasbourg'u geçerek EuroCup'ı kazandı.",
-  "clubs": [],
-  "source": "https://en.wikipedia.org/wiki/2016_Eurocup_Finals",
-  "sport": "basketbol"
- },
- {
-  "id": "darussafaka-2018-eurocup",
-  "question": "2018 EuroCup'ta Lokomotiv Kuban'ı yenerek şampiyon olan İstanbul takımı hangisiydi?",
-  "options": [
-   "Beşiktaş",
-   "Galatasaray",
-   "Darüşşafaka",
-   "Büyükçekmece"
-  ],
-  "correct_index": 2,
-  "fact": "Darüşşafaka, final serisinde Lokomotiv Kuban'ı yenerek EuroCup şampiyonu oldu.",
-  "clubs": [],
-  "source": "https://en.wikipedia.org/wiki/2018_EuroCup_Finals",
-  "sport": "basketbol"
- },
- {
   "id": "fb-kadin-2023-euroleague",
-  "question": "Fenerbahçe kadın basketbol takımı 2023'te ilk EuroLeague şampiyonluğu için finalde kimi yendi?",
+  "question": "2023 Kadınlar EuroLeague finalinde Fenerbahçe hangi takımı yendi?",
   "options": [
    "USK Prag",
    "Mersin",
@@ -1299,20 +1269,6 @@
    "Türkiye"
   ],
   "source": "https://www.fivb.com/brazil-bounce-back-and-leave-paris-with-bronze/"
- },
- {
-  "id": "eczacibasi-2015-sampiyonlar",
-  "question": "2015'te kadın voleybolunda CEV Şampiyonlar Ligi'ni kazanan Türk takımı hangisiydi?",
-  "options": [
-   "Galatasaray",
-   "Fenerbahçe",
-   "Eczacıbaşı",
-   "VakıfBank"
-  ],
-  "correct_index": 2,
-  "fact": "Eczacıbaşı VitrA, 2015'te Avrupa'nın en büyük kulüp kupasını kazandı.",
-  "clubs": [],
-  "source": "https://www.dailysabah.com/sports/2015/04/05/turkeys-eczacibasi-vitra-win-volleyball-champions-league"
  },
  {
   "id": "voleybol-libero",
