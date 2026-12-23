@@ -69,6 +69,7 @@ from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
 import insights_weekly
 import takim_logo
+import kart_anim
 import tr_names
 import yollar_ayrildi
 from gemini_client import generate_content
@@ -2807,6 +2808,7 @@ def build_table_card_image(
                  min(114 if is_story else 88, (avail_h - total_overhead) // max(len(display_rows), 1)))
 
     last_hdr = ""
+    row_boxes = []
     for idx, row_text in enumerate(display_rows):
         lbl = row_headers[idx]
         if lbl and lbl != last_hdr:
@@ -2815,10 +2817,12 @@ def build_table_card_image(
             draw.text((84, y + hdr_h // 2 - 2), lbl, font=font_day, fill=(*readable_on_dark(accent), 235), anchor="lm")
             lbl_w = draw.textbbox((0, 0), lbl, font=font_day)[2]
             draw.line([(98 + lbl_w, y + hdr_h // 2 - 2), (W - 76, y + hdr_h // 2 - 2)], fill=(255, 255, 255, 26), width=1)
+            row_boxes.append((76, y, W - 75, y + hdr_h))
             y += hdr_h
             last_hdr = lbl
 
         # Glassmorphic koyu satır kartı + ince kenarlık
+        row_boxes.append((76, y, W - 75, y + card_h + 1))
         fill_col = (18, 28, 48, 215) if idx % 2 == 0 else (14, 22, 39, 200)
         draw.rounded_rectangle([(76, y), (W - 76, y + card_h)], radius=18, fill=fill_col, outline=(255, 255, 255, 26), width=1)
 
@@ -2905,7 +2909,7 @@ def build_table_card_image(
     draw.text((144, footer_y + 49), footer_line, font=font_credit, fill=TEXT_WHITE, anchor="lm")
     draw.text((W - 76, footer_y + 49), "MANŞET ÖTESİ SPOR", font=font_tag, fill=(148, 163, 184), anchor="rm")
 
-    canvas.convert("RGB").save(out_path, format="JPEG", **kalite.JPEG)
+    canvas.convert("RGB").save(out_path, format="JPEG", comment=kart_anim.comment(row_boxes), **kalite.JPEG)
 
 
 
@@ -3096,7 +3100,7 @@ def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict
     try:
         res = video_reels.render_data_reel(
             data_reels.render_fixture_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-            duration=12.0, rows=items, title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?",
+            duration=15.0, rows=items, title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?",
             date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
             brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)), crest_fn=takim_logo.match_crests)
     except Exception as exc:
@@ -3618,7 +3622,7 @@ def build_superlig_fixture_reel(rows: list, now_tr: datetime, data: dict, out_pa
     n = len(items)
     return video_reels.render_data_reel(
         data_reels.render_fixture_reel, out_path or OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-        duration=10.0 if n <= 3 else 12.0, rows=items, title="SÜPER LİG FİKSTÜRÜ",
+        duration=12.0 if n <= 3 else 15.0, rows=items, title="SÜPER LİG FİKSTÜRÜ",
         subtitle=f"Bugün {n} maç", date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
         brand=dict(SPORT_VIDEO_BRAND, accent=get_dynamic_accent("Süper Lig", "")), crest_fn=takim_logo.match_crests)
 
@@ -3732,22 +3736,32 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             upcoming.sort(key=lambda e: (0 if any(b in f"{e['home']} {e['away']}".lower() for b in ("houston", "rockets", "76ers", "philadelphia")) else 1, e["tr_time"]))
             import sports_cards
             # NBA geleneği: deplasman @ ev sahibi
-            rows = [f"{ev['tr_time']} | {ev['away']} @ {ev['home']}" for ev in upcoming[:8]]
-            sports_cards.build_nba_fixture_card(upcoming, POST_IMAGE, date_str, "Tüm maç saatleri TSİ", story=False,
-                                                logo_fn=takim_logo.get_nba)
+            rows = [f"{ev['tr_time']} | {ev['away']} @ {ev['home']}" for ev in upcoming]
             caption = (
                 f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
                 + "\n".join(rows)
                 + "\n\nBu gece en çok hangi maçı bekliyorsunuz?\n\n"
                 "#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
             )
-            p_url = upload_to_imgbb(POST_IMAGE)
+            # 8'den fazla maç 2. sayfaya geçer; sayfalar tek animasyonlu videoda arka arkaya gösterilir
+            n_pages = -(-len(upcoming) // 8)
+            size = -(-len(upcoming) // n_pages)
+            paths = []
+            for i in range(n_pages):
+                p = POST_IMAGE if i == 0 else Path(f"nba_fixture_{i}.jpg")
+                sports_cards.build_nba_fixture_card(upcoming[i * size:(i + 1) * size], p, date_str, "Tüm maç saatleri TSİ",
+                                                    story=False, logo_fn=takim_logo.get_nba,
+                                                    page=f"{i + 1}/{n_pages}" if n_pages > 1 else "")
+                paths.append(p)
+            urls = [upload_to_imgbb(p) for p in paths]
             _arm_special(data, done_specials, "nba_fixture_night")
-            _p_ok = publish_feed_post(p_url, sanitize_and_validate_caption(caption))
+            caption = sanitize_and_validate_caption(caption)
+            _p_ok = publish_carousel_post(urls, caption, review_image=POST_IMAGE, as_reel=True) if n_pages > 1 \
+                else publish_feed_post(urls[0], caption)
             _special_post_done(data, done_specials, "nba_fixture_night", count_key, _p_ok)
             sports_cards.build_nba_fixture_card(upcoming, STORY_IMAGE, date_str,
                                                 "Yeni post yayında" if _p_ok else "Tüm maç saatleri TSİ", story=True,
-                                                logo_fn=takim_logo.get_nba)
+                                                max_games=len(upcoming), logo_fn=takim_logo.get_nba)
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
             if "nba_fixture_night" not in done_specials:
                 done_specials.append("nba_fixture_night")
@@ -3771,7 +3785,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             )
             urls = [upload_to_imgbb(p) for p in slides]
             _arm_special(data, done_specials, "nba_results_morning")
-            ok = publish_carousel_post(urls, caption, review_image=slides[0]) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
+            ok = publish_carousel_post(urls, caption, review_image=slides[0], as_reel=True) if len(urls) >= 2 else publish_feed_post(urls[0], caption)
             if ok:
                 _special_post_done(data, done_specials, "nba_results_morning", count_key, ok)
                 story_from_post(slides[0], STORY_IMAGE, note="YENİ POST YAYINDA", post_live=True)
@@ -3807,7 +3821,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption_rows = country_caption(rows)
             if use_carousel:
                 per_country = {c: sum(len(v) for lbl, v in groups.items() if league_country(lbl) == c) for c in COUNTRY_ORDER}
-                caption_rows = "ÖNE ÇIKANLAR\n\n" + caption_rows + "\n\n" + post_reels.kaydir("Kaydır, tüm maçlar slaytlarda: ", "Tüm maçlar videoda: ") + ", ".join(
+                caption_rows = "ÖNE ÇIKANLAR\n\n" + caption_rows + "\n\n" + "Tüm maçlar: " + ", ".join(
                     f"{c} ({n})" for c, n in per_country.items() if n)
             caption = (
                 f"[GÜNÜN FİKSTÜRÜ] {now_tr.strftime('%d.%m.%Y')} Maç Programı\n\n"
@@ -3827,7 +3841,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption = qa_data["caption"]
             build_table_card_image(
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?",
-                (f"Öne çıkanlar • {n_total} maç" + post_reels.kaydir(", kaydır", "") if use_carousel else "Tüm başlama saatleri TSİ"),
+                (f"Öne çıkanlar • {n_total} maç" if use_carousel else "Tüm başlama saatleri TSİ"),
                 rows, "", date_str, POST_IMAGE, is_story=False, by_country=True
             )
             _p_ok = None
@@ -3839,7 +3853,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                     slide_paths.append(sp)
                 urls = [upload_to_imgbb(p) for p in slide_paths]
                 _arm_special(data, done_specials, "daily_fixture_noon")
-                _p_ok = publish_carousel_post(urls, sanitize_and_validate_caption(caption), review_image=POST_IMAGE)
+                _p_ok = publish_carousel_post(urls, sanitize_and_validate_caption(caption), review_image=POST_IMAGE,
+                                              as_reel=True)
                 write_step_summary("CAROUSEL - GÜNÜN FİKSTÜRÜ", "Ülke ülke maç programı",
                                    f"{n_total} maç, {len(slide_paths)} slayt")
             else:
@@ -4147,7 +4162,7 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
         urls = [upload_to_imgbb(p) for p in cards + ([standings_path] if standings_path else [])]
         _arm_special(data, done, "daily_scores")
         if len(urls) >= 2:
-            post_ok = bool(publish_carousel_post(urls, caption, review_image=cards[0]))
+            post_ok = bool(publish_carousel_post(urls, caption, review_image=cards[0], as_reel=True))
         else:
             import shutil
             shutil.copyfile(cards[0], POST_IMAGE)  # kurul denetimi POST_IMAGE'ı okur
@@ -4173,12 +4188,24 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
         save_posted(data)
     story_ok = False
     if want_story:
-        gecenin_sonuclari.build_story(sections, STORY_IMAGE, label, _cached_team_logo, post_live=post_ok)
+        leftover: list = []
+        gecenin_sonuclari.build_story(sections, STORY_IMAGE, label, _cached_team_logo, post_live=post_ok, leftover=leftover)
         story_ok = bool(publish_story(upload_to_imgbb(STORY_IMAGE)))
         if story_ok:
             done.append("daily_scores_story")
             counts["stories"] = counts.get("stories", 0) + 1
             save_posted(data)
+            # Tek karta sığmayan maçlar kesilmez: 2. (gerekirse 3.) Story
+            for _ in range(2):
+                if not leftover or counts.get("stories", 0) >= MAX_DAILY_STORIES:
+                    break
+                rest: list = []
+                gecenin_sonuclari.build_story(leftover, STORY_IMAGE, label, _cached_team_logo, post_live=post_ok, leftover=rest)
+                leftover = rest
+                if not publish_story(upload_to_imgbb(STORY_IMAGE)):
+                    break
+                counts["stories"] = counts.get("stories", 0) + 1
+                save_posted(data)
     if post_ok or story_ok:
         write_step_summary("GECENİN SONUÇLARI", label, f"{n_matches} maç, {len(sections)} lig"
                            + ("" if post_ok else " (yalnız Story)"))
@@ -6429,8 +6456,9 @@ def publish_feed_post(image_url: str, caption: str):
 
 
 
-def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None):
-    """Birden fazla görseli Instagram Carousel (çoklu fotoğraf) gönderisi olarak yayınlar."""
+def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None, as_reel: bool = False):
+    """Birden fazla görseli Instagram Carousel (çoklu fotoğraf) gönderisi olarak yayınlar.
+    as_reel: maç listeleri (fikstür, sonuçlar) sayfa sayfa animasyonlu Reels olarak çıkar; video üretilemezse carousel."""
     # Yönetim Kurulu carousel'ı da denetler (ilk slayt + açıklama); reddederse yayın yapılmaz
     try:
         _cboard = run_management_board_review(
@@ -6453,6 +6481,10 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
         return ""
+    if as_reel:
+        _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
+        if _reels is not None:
+            return "reels" if _reels else ""
     if _feed_paused():
         # Akış duraklatılmış: carousel atlanmaz, slaytlar sırayla gösterilen Reels olarak çıkar
         _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
