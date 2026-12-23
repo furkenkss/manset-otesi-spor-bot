@@ -125,6 +125,9 @@ Secret değerlerini sohbete/loga yazma.
 - Kullanıcı şimdilik **ücretsiz** ilerliyor (Gemini ücretsiz katman, ImgBB, public repo ile Actions). Ücretli servis ekleme, önce sor.
 - Dil: kullanıcıyla Türkçe konuş; kod yorumları ve commit mesajları Türkçe.
 
+## Fotoğraf gürültü filtresi
+`media_hd.detect_image_corruption_or_glitch`: yalnız doygunluk yüksekliği ret sebebi değildir (kırmızı bayrak/forma dolu gerçek fotoğraf reddedilebiliyordu, 23.12.2026); ayrıca renk sıçraması ya da sert kenar gerekir. İki repoda aynı.
+
 ## Bilinen açık konular
 - `SPORTS_EXCLUDE_KEYWORDS` bu botta tanımlı değil; yalnızca `not is_sports_bot` dalında geçtiği için zararsız ölü kod (haber botunda tanımlı).
 - `editorial_team.py` / `media_hd.py` içinde bot.py'de yeniden tanımlandığı için kullanılmayan kopyalar var (`strip_ui_junk`, `LEAGUE_TV_CHANNELS_TR` vb.). Çalışan sürüm `bot.py`'dekidir.

@@ -108,6 +108,8 @@ def compose_framed_reel_bg(src_img_path: Path, out_bg_path: Path, accent: tuple 
 NOISE_SATURATED_LIMIT = 0.25
 NOISE_COLORJUMP_LIMIT = 70.0
 NOISE_STRONG_EDGE_LIMIT = 0.14
+NOISE_SATURATED_COLORJUMP = 45.0
+NOISE_SATURATED_EDGE = 0.08
 
 
 def image_noise_metrics(im) -> dict:
@@ -134,7 +136,9 @@ def image_has_color_noise(im) -> tuple[bool, str]:
     except Exception as exc:
         print(f"Gürültü ölçümü yapılamadı: {exc}")
         return False, f"olcum_hatasi:{str(exc)[:40]}"
-    if m["doymus"] > NOISE_SATURATED_LIMIT:
+    # Yalnız doygunluk yetmez: kırmızı bayraklı toplantı, sarı yelek gibi gerçek fotoğraflar da doygundur
+    # (23.12.2026: Sabah'ın toplantı fotoğrafı "gürültü" sayıldı, karta boş harita çıktı). Dijital karda keskin sıçrama da olur.
+    if m["doymus"] > NOISE_SATURATED_LIMIT and (m["renk_sicrama"] > NOISE_SATURATED_COLORJUMP or m["guclu_kenar"] > NOISE_SATURATED_EDGE):
         return True, f"renk_gurultusu(doymus={m['doymus']:.2f})"
     if m["renk_sicrama"] > NOISE_COLORJUMP_LIMIT and m["guclu_kenar"] > NOISE_STRONG_EDGE_LIMIT:
         return True, f"renk_gurultusu(sicrama={m['renk_sicrama']:.0f},kenar={m['guclu_kenar']:.2f})"
