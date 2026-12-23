@@ -1341,6 +1341,20 @@ def _page_title(page: str) -> str:
     return clean_html(m.group(1)) if m else ""
 
 
+# Haberden sonra gelen yan kutuların başlığı ("SPONSORLU", "En Çok Okunanlar"...): etiketin tek başına metni
+_SIDE_BOX_RE = re.compile(r">\s*(?:sponsorlu(?:\s+içerik)?|son dakika haberler[i]?|öne çıkanlar|en çok okunanlar)\s*<", re.I)
+
+
+def _cut_side_boxes(scan_html: str) -> str:
+    """Haber paragrafından sonraki ilk yan kutudan itibarı atılır (CNN Türk: "Balayınızı Kıbrıs'ın En Lüks Otellerinde
+    Geçirin!" reklamı açıklamaya girmişti, 23.12.2026). Kutudan önce gerçek paragraf yoksa sayfaya dokunulmaz."""
+    for m in _SIDE_BOX_RE.finditer(scan_html.replace("I", "ı").replace("İ", "i")):
+        before = scan_html[:m.start() + 1]
+        if any(len(clean_html(p)) >= 45 for p in re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", before, flags=re.I | re.S)):
+            return before
+    return scan_html
+
+
 def enrich_summary_from_url(link: str, current_summary: str, min_target: int = 900, title: str = "") -> str:
     """Haber sayfasındaki tam metin; baştaki menü/başlık/editör satırı ve sondaki site artıkları temizlenmiş."""
     return aciklama_denetcisi.clean_text(strip_site_header(_fetch_article_summary(link, current_summary, min_target), title))
@@ -1366,7 +1380,9 @@ def _fetch_article_summary(link: str, current_summary: str, min_target: int = 90
             scan_html = art_match.group(1) if art_match else page_html
             # Sayfa içi JavaScript/CSS özet sanılmasın
             scan_html = re.sub(r"<(script|style|noscript)\b[^>]*>.*?</\1\s*>", " ", scan_html, flags=re.IGNORECASE | re.DOTALL)
-            paras = re.findall(r"<p[^>]*>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
+            scan_html = _cut_side_boxes(scan_html)
+            # "<p[^>]*>" svg içindeki <path> etiketini de paragraf sanıp yan menüyü haber metnine katıyordu (CNN Türk, 23.12.2026)
+            paras = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", scan_html, flags=re.IGNORECASE | re.DOTALL)
             collected = []
             for raw_p in paras:
                 txt = strip_agency_boilerplate(strip_ui_junk(clean_html(raw_p)))
@@ -1374,6 +1390,8 @@ def _fetch_article_summary(link: str, current_summary: str, min_target: int = 90
                     collected.append(txt)
                     if len(" ".join(collected)) >= min_target * 2:
                         break
+            # Aynı satır iki kez geçiyorsa (görsel yazısı + başlık) haber değil, tanıtım kutusudur
+            collected = [p for p in collected if len(p) > 120 or collected.count(p) == 1]
             collected = _drop_unrelated_paragraphs(collected, f"{_page_title(r.text)} {clean}")
             while len(collected) > 1 and len(" ".join(collected[:-1])) >= min_target:
                 collected.pop()
@@ -1897,7 +1915,8 @@ def verify_sports_relevance(article: dict) -> bool:
     if hit and hit in SOFT_NON_SPORTS_WORDS and sports_ctx:
         hit = ""
     if hit:
-        print(f"Doğrulama reddi [Spor Dışı: '{hit}']: {article['title']}")
+        at = full_l.find(hit)
+        print(f"Doğrulama reddi [Spor Dışı: '{hit}']: {article['title']} | ...{full_l[max(0, at - 120):at + 120]}...")
         return False
     niche = _blocklist_hit_word(full_l, NICHE_SPORTS_BLOCKLIST)
     # "genel kurul" gibi idari kelimeler başlıkta TFF/kulüp geçiyorsa elemez (TFF Başkanı açıklaması vb.);
@@ -1926,6 +1945,10 @@ def verify_sports_relevance(article: dict) -> bool:
         print(f"Doğrulama reddi [Açıklama Eksik/Yarım]: {article['title']}")
         return False
     if title_hits >= 1 or full_hits >= 2:
+        return True
+    # Başlığında yalnız kişi adı olan kısa haber ("Barış Göktürk istifa etti", Fenerbahçe başkan vekili): akışların hepsi spor
+    # akışıdır, metinde bir spor anahtarı ve ikinci kaynak yeterli
+    if full_hits >= 1 and article.get("corroborations", 1) >= 2:
         return True
     print(f"Doğrulama reddi [Yetersiz Spor Bağlamı]: {article['title']}")
     return False
