@@ -312,8 +312,8 @@
     },
     "2026-12-23": {
       "reels": 3,
-      "posts": 2,
-      "stories": 4,
+      "posts": 3,
+      "stories": 5,
       "breaking": 0,
       "originals": 1
     }
@@ -346,7 +346,8 @@
       "daily_scores_story"
     ],
     "2026-12-23": [
-      "original_am"
+      "original_am",
+      "nba_results_morning"
     ]
   },
   "used_legends": [],
@@ -611,7 +612,8 @@
     "1834": 1797964498.4311092,
     "2022": 1797970987.4538724,
     "2137": 1797975485.4350712,
-    "2223": 1797978299.605936
+    "2223": 1797978299.605936,
+    "0633": 1798007732.2066994
   },
   "daily_report_sent": "2026-12-22",
   "account_guard": {
@@ -835,6 +837,14 @@
       [
         1798006822.7,
         "story"
+      ],
+      [
+        1798007881.9,
+        "feed"
+      ],
+      [
+        1798007981.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -849,7 +859,7 @@
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "f58f779696",
+    "last_tagset": "3c97797728",
     "recent_ctas": [
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -934,6 +944,10 @@
       [
         1798006674.9,
         "23adf220aa42c2b1"
+      ],
+      [
+        1798007881.9,
+        "b0d9e4e163fb6856"
       ]
     ],
     "cooldown_warmup": true,
@@ -1311,8 +1325,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 42,
-      "other": 15
+      "publish": 49,
+      "other": 17
     }
   },
   "video_specials": {
@@ -1714,8 +1728,8 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 9,
-        "duzeltme": 1,
+        "onay": 11,
+        "duzeltme": 2,
         "engel": 1
       }
     }
@@ -1768,6 +1782,10 @@
       [
         1798005051.1,
         "1529260862454132"
+      ],
+      [
+        1798008002.1,
+        "1536685124970806"
       ]
     ]
   },
