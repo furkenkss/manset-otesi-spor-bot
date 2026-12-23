@@ -91,19 +91,10 @@
     "https://ajansspor.com/haber/richarlison-imzayi-atti-iste-trabzonsporun-yeni-transferinin-sozlesme-suresi-ve-maliyeti-741710",
     "https://www.aa.com.tr/tr/spor/uefa-baskani-ceferin-rusyanin-men-edilmesi-icin-siyasi-baski-gorduklerini-soyledi/4168242",
     "https://www.fotospor.com.tr/basketbol/anadolu-efese-maccabi-oncesi-dozier-ve-fernandodan-iyi-haber-719958",
-    "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-resmen-aciklandi-p393025"
+    "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-resmen-aciklandi-p393025",
+    "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "NTV Spor",
-      "title": "Richarlison transferi Galatasaray'ın önünü açtı. Sane \"Tamam\" dediği an fitil ateşlenecek",
-      "title_orig": "Richarlison transferi Galatasaray'ın önünü açtı! Sane \"Tamam\" dediği an fitil ateşlenecek",
-      "sum": "Trendyol Süper Lig'de devre arasına lider giren Galatasaray, kış transfer dönemi için çalışmalarına hız verdi. Victor Osimhen'in yokluğunda Deniz Gül'den istediği performansı alamayan sarı-kırmızılılar, golcü transferi yapmaya karar verdi. ",
-      "link": "https://www.ntvspor.net/futbol/galeri-richarlison-transferi-galatasarayin-onunu-acti-sane-tamam-dedigi-an-fitil-ateslenecek-435187",
-      "img": "https://images.ntvspor.net/images/91232154-519695.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -279,6 +270,14 @@
       "link": "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-resmen-aciklandi-p393025",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20261223-135654png-Fbn4HYRF1kKaO2_uJllXhg.png",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti",
+      "sum": "Chobani'nin kurucusu ve CEO'su Hamdi Ulukaya, Fenerbahçe'ye desteğinin koşulsuz şekilde süreceğini kaydetti. . turunda Fenerbahçe ile Erzincan Futbol Yatırımları'nın Chobani Stadı'nda oynadığı müsabaka öncesi AA muhabirinin sorularını yanıt",
+      "link": "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -317,15 +316,15 @@
     "2026-12-23": {
       "reels": 5,
       "posts": 3,
-      "stories": 9,
+      "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T14:27:49.531427+03:00",
   "last_breaking_iso": "2026-12-23T09:51:12.710266+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "KADIN BASKETBOLU",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -358,36 +357,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797939160.488059,
-      "kw": [
-        "aştı",
-        "barajını",
-        "doncic",
-        "gece",
-        "klay",
-        "lakers",
-        "sırtladı",
-        "tarihi",
-        "thompson"
-      ],
-      "title": "NBA'de tarihi gece! Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı"
-    },
-    {
-      "ts": 1797939760.8427591,
-      "kw": [
-        "erzincanspor",
-        "fenerbahçe",
-        "flaş",
-        "futbolcu",
-        "hiçbiri",
-        "kala",
-        "maçına",
-        "oynayamayacak",
-        "saatler"
-      ],
-      "title": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için flaş karar! Hiçbiri oynayamayacak"
-    },
     {
       "ts": 1797943619.9313402,
       "kw": [
@@ -563,6 +532,22 @@
         "resmen"
       ],
       "title": "Galatasaray'da flaş ayrılık: Resmen açıklandı"
+    },
+    {
+      "ts": 1798026193.0630343,
+      "kw": [
+        "başkanı",
+        "belirtti",
+        "chobani",
+        "desteğinin",
+        "fenerbahçe",
+        "hamdi",
+        "kurulu",
+        "süreceğini",
+        "ulukaya",
+        "yönetim"
+      ],
+      "title": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti"
     }
   ],
   "posted_scores": [
@@ -621,7 +606,7 @@
     "0924": 1798017899.008754,
     "breaking-09": 1797932816.0500948,
     "breaking-10": 1798021433.6363041,
-    "1139": 1797939590.6421008,
+    "1139": 1798025988.6207542,
     "breaking-12": 1797942244.6003814,
     "1732": 1797960810.764601,
     "breaking-18": 1797963828.9905953,
@@ -894,6 +879,10 @@
       [
         1798025432.2,
         "feed"
+      ],
+      [
+        1798026192.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -904,7 +893,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798022384.2,
+      "ts": 1798025988.6,
       "usage": 34,
       "total": 100
     },
@@ -1031,12 +1020,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Manchester City 2-1 Hull City (Premier Lig)",
-      "s": "",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-20",
       "t": "Galatasaray taraftarından Alanyaspor’lu futbolcuya büyük destek! Oyundan çıkarken alkış tufanı koptu",
@@ -1355,6 +1338,12 @@
       "t": "Galatasaray'da ayrılık: Resmen açıklandı",
       "s": "Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederic Dusart ile yollarımızı ayırma kararı alınmıştır.\" denildi. www.sozcu.com.tr internet sitesinde yayınlanan yazı, haber ve",
       "c": "KADIN BASKETBOLU"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti",
+      "s": "Chobani'nin kurucusu ve CEO'su Hamdi Ulukaya, Fenerbahçe'ye desteğinin koşulsuz şekilde süreceğini kaydetti. . turunda Fenerbahçe ile Erzincan Futbol Yatırımları'nın Chobani Stadı'nda oynadığı müsabaka öncesi AA muhabirinin sorularını yanıt",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1374,8 +1363,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 77,
-      "other": 29
+      "publish": 80,
+      "other": 31
     }
   },
   "video_specials": {
@@ -1790,7 +1779,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 19,
+        "onay": 20,
         "duzeltme": 3,
         "engel": 2
       }
