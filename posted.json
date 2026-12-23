@@ -107,18 +107,11 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama",
     "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825",
     "https://www.fotospor.com.tr/futbol/fenerbahce-arsavev-ilk-yariyi-zirvede-tamamladi-719993",
-    "https://www.fotospor.com.tr/basketbol/galatasaray-mct-technic-cibona-zagreb-85-56-mac-sonucu-720001"
+    "https://www.fotospor.com.tr/basketbol/galatasaray-mct-technic-cibona-zagreb-85-56-mac-sonucu-720001",
+    "https://www.aspor.com.tr/galatasaray/2026/12/23/mus-spor-galibiyetinin-ardindan-okan-buruktan-zemin-aciklamasi",
+    "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "A Spor",
-      "title": "Beşiktaş Fuzul-Fenerbahçe Tarfin",
-      "sum": "EuroLeague'de heyecan sürüyor. Dev turnuvada 19. hafta karşılaşmasında Beşiktaş Fuzul ile Fenerbahçe Tarfin karşı karşıya geliyor. EuroLeague'deki Türk derbisini haberimizden canlı olarak takip edebilirsiniz. Skoru güncellemek için tıklayın",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta",
-      "img": "https://iaaspr.tmgrup.com.tr/06c240/1200/1200/149/0/783/634?u=https://iaspr.tmgrup.com.tr/2026/12/22/besiktas-fuzul-fenerbahce-tarfin-canli-euroleague-19-hafta-1797950935811.jpeg",
-      "d": "2026-12-22"
-    },
     {
       "category": "RESMİ TRANSFER",
       "source": "NTV Spor",
@@ -290,6 +283,14 @@
       "sum": "Suwen Kadın Futbol Süper Ligi'nde ilk yarı 15. hafta maçlarıyla tamamlandı.",
       "link": "https://www.fotospor.com.tr/futbol/fenerbahce-arsavev-ilk-yariyi-zirvede-tamamladi-719993",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı",
+      "sum": "Türkiye Kupası'nı 19 kezle en çok kazanan takım ünvanına sahip Galatasaray, bu sezon 5. turdan dahil olduğu organizasyonda Nesine 2. Lig ekibi Muşspor'u konuk etti. Maçın 12. dakikasında Galatasaray öne geçti. Orta alanda topu alan Nhaga'nı",
+      "link": "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -327,16 +328,16 @@
     },
     "2026-12-23": {
       "reels": 9,
-      "posts": 6,
+      "posts": 7,
       "stories": 16,
       "breaking": 3,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T22:12:53.689712+03:00",
+  "last_post_iso": "2026-12-23T23:04:14.935839+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Fotospor",
-  "last_category": "KADIN FUTBOLU",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -585,6 +586,18 @@
         "zirvede"
       ],
       "title": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı"
+    },
+    {
+      "ts": 1798056549.2897282,
+      "kw": [
+        "galatasaray",
+        "kaldı",
+        "kupası",
+        "turuna",
+        "türkiye",
+        "ziraat"
+      ],
+      "title": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı"
     }
   ],
   "posted_scores": [
@@ -655,15 +668,12 @@
     "0633": 1798007732.2066994,
     "0724": 1798010687.3461363,
     "1212": 1798027989.8051481,
-    "1603": 1798041839.5162752
+    "1603": 1798041839.5162752,
+    "1433": 1798056254.9371517
   },
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797882273.5,
-        "story"
-      ],
       [
         1797884802.5,
         "feed"
@@ -939,6 +949,10 @@
       [
         1798053993.8,
         "story"
+      ],
+      [
+        1798056549.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -953,28 +967,16 @@
       "usage": 41,
       "total": 100
     },
-    "last_tagset": "56d07ee019",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797967240.0,
-        "74c8c5e35df2b291"
-      ],
-      [
-        1797968893.9,
-        "d848496cdc0ad48d"
-      ],
-      [
-        1797970088.0,
-        "d7dc0e683f092aeb"
-      ],
       [
         1797971218.2,
         "0b572ad3b7247be3"
@@ -1050,6 +1052,10 @@
       [
         1798053377.2,
         "46ffd27057207893"
+      ],
+      [
+        1798056549.1,
+        "c6d5b787a605e9a7"
       ]
     ],
     "cooldown_warmup": true,
@@ -1084,12 +1090,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Beşiktaş, Reggie Perry'yi kadrosuna kattı",
-      "s": "Beşiktaş Erkek Basketbol Takımı, ABD'li oyuncu Reggie Perry'yi kadrosuna kattı. Beşiktaş Erkek Basketbol Takımı, 26 yaşındaki ABD'li pivot Reggie Perry ile sözleşme imzalandığını açıkladı. Kulübün sosyal medya hesabından konuyla ilgili yapı",
-      "c": "RESMİ TRANSFER"
-    },
     {
       "d": "2026-12-20",
       "t": "Genclerbirli 2-1 Çorum FK",
@@ -1408,6 +1408,12 @@
       "t": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı",
       "s": "Suwen Kadın Futbol Süper Ligi'nde ilk yarı 15. hafta maçlarıyla tamamlandı.",
       "c": "KADIN FUTBOLU"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı",
+      "s": "Türkiye Kupası'nı 19 kezle en çok kazanan takım ünvanına sahip Galatasaray, bu sezon 5. turdan dahil olduğu organizasyonda Nesine 2. Lig ekibi Muşspor'u konuk etti. Maçın 12. dakikasında Galatasaray öne geçti. Orta alanda topu alan Nhaga'nı",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1427,8 +1433,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 145,
-      "other": 64
+      "publish": 150,
+      "other": 65
     }
   },
   "video_specials": {
@@ -1842,7 +1848,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 37,
+        "onay": 38,
         "duzeltme": 3,
         "engel": 6
       }
@@ -1853,18 +1859,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797967275.3,
-        "2090879121629867"
-      ],
-      [
-        1797969026.6,
-        "1714555943548258"
-      ],
-      [
-        1797970123.7,
-        "1448038780431892"
-      ],
       [
         1797971254.6,
         "2643416162807840"
@@ -1932,6 +1926,10 @@
       [
         1798053412.9,
         "975529765497079"
+      ],
+      [
+        1798056581.9,
+        "1706581177541240"
       ]
     ]
   },
