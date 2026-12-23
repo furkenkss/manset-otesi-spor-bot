@@ -316,7 +316,7 @@
     "2026-12-23": {
       "reels": 3,
       "posts": 3,
-      "stories": 5,
+      "stories": 6,
       "breaking": 1,
       "originals": 1
     }
@@ -350,25 +350,12 @@
     ],
     "2026-12-23": [
       "original_am",
-      "nba_results_morning"
+      "nba_results_morning",
+      "daily_fixture_noon"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797924043.1543899,
-      "kw": [
-        "bandırmaspor",
-        "gençlerbirliği",
-        "konuk",
-        "kupası",
-        "olacak",
-        "türkiye",
-        "yarın",
-        "ziraat"
-      ],
-      "title": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak"
-    },
     {
       "ts": 1797929144.446093,
       "kw": [
@@ -630,7 +617,8 @@
     "2022": 1797970987.4538724,
     "2137": 1797975485.4350712,
     "2223": 1797978299.605936,
-    "0633": 1798007732.2066994
+    "0633": 1798007732.2066994,
+    "0724": 1798010687.3461363
   },
   "daily_report_sent": "2026-12-22",
   "account_guard": {
@@ -870,6 +858,10 @@
       [
         1798008866.1,
         "feed"
+      ],
+      [
+        1798010805.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -884,7 +876,7 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "9637d9ef41",
+    "last_tagset": "3c5d931237",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
@@ -1354,8 +1346,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 57,
-      "other": 20
+      "publish": 60,
+      "other": 21
     }
   },
   "video_specials": {
@@ -1757,9 +1749,9 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 13,
+        "onay": 14,
         "duzeltme": 3,
-        "engel": 1
+        "engel": 2
       }
     }
   },
