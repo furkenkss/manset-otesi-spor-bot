@@ -316,7 +316,7 @@
     "2026-12-23": {
       "reels": 3,
       "posts": 3,
-      "stories": 7,
+      "stories": 8,
       "breaking": 1,
       "originals": 1
     }
@@ -357,23 +357,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797929144.446093,
-      "kw": [
-        "anadolu",
-        "anda",
-        "bize",
-        "gelsin",
-        "kulübünden",
-        "montella",
-        "ortaya",
-        "talyanlar",
-        "tarihi",
-        "teklif",
-        "çıkıp"
-      ],
-      "title": "Anadolu kulübünden Montella'ya tarihi teklif! İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi"
-    },
     {
       "ts": 1797932150.2071135,
       "kw": [
@@ -597,7 +580,7 @@
     "1739": 1797961227.2166715,
     "0842": 1797928975.326414,
     "1827": 1797964063.3510196,
-    "0912": 1797930812.1291845,
+    "0912": 1798017182.7320657,
     "1942": 1797968573.5396295,
     "1039": 1797935986.422094,
     "1127": 1797938864.1095285,
@@ -866,6 +849,10 @@
       ],
       [
         1798011885.1,
+        "story"
+      ],
+      [
+        1798017257.8,
         "story"
       ]
     ],
@@ -1351,8 +1338,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 63,
-      "other": 23
+      "publish": 66,
+      "other": 24
     }
   },
   "video_specials": {
@@ -1445,6 +1432,16 @@
       "author": "jarmoluk",
       "license": "Pixabay Content License",
       "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2026-12-23T09:14:17Z",
+      "context": "Tarihte bugün: Derbi tarihine geçen 6–0",
+      "provider": "pixabay",
+      "id": "488700",
+      "page_url": "https://pixabay.com/photos/soccer-ball-stadium-field-488700/",
+      "author": "jarmoluk",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/"
     }
   ],
   "video_clips_used": [
@@ -1455,7 +1452,8 @@
     "coverr:NmMcoUvLql",
     "wikimedia:151165347",
     "wikimedia:126571138",
-    "pixabay:488714"
+    "pixabay:488714",
+    "pixabay:488700"
   ],
   "match_previews": {
     "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452,
@@ -1606,13 +1604,15 @@
       }
     ],
     "done": [
-      "gs-juve-2013"
+      "gs-juve-2013",
+      "fb-gs-6-0-2002"
     ],
     "used": {
       "mu-cwc-2008": "2026-12-21",
       "wc-final-2022": "2026-12-22",
       "pele-anma-2022": "2026-12-22",
-      "gs-juve-2013": "2026-12-23"
+      "gs-juve-2013": "2026-12-23",
+      "fb-gs-6-0-2002": "2026-12-23"
     }
   },
   "original_content": {
@@ -1754,7 +1754,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 15,
+        "onay": 16,
         "duzeltme": 3,
         "engel": 2
       }
