@@ -74,7 +74,9 @@
   ],
   "correct_index": 1,
   "fact": "Türkiye, Güney Kore'yi 3-2 yenerek dünya üçüncüsü oldu.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://www.olympics.com/ioc/news/fastest-goal-in-fifa-world-cup-football-player-time"
  },
  {
@@ -88,7 +90,10 @@
   ],
   "correct_index": 0,
   "fact": "Hakan Şükür, Güney Kore maçında başlama vuruşundan 11 saniye sonra gol attı.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye",
+   "Güney Kore"
+  ],
   "source": "https://www.olympics.com/ioc/news/fastest-goal-in-fifa-world-cup-football-player-time"
  },
  {
@@ -102,7 +107,10 @@
   ],
   "correct_index": 2,
   "fact": "İlhan Mansız'ın uzatmada attığı altın gol Türkiye'yi yarı finale taşıdı.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye",
+   "Senegal"
+  ],
   "source": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup"
  },
  {
@@ -116,7 +124,9 @@
   ],
   "correct_index": 2,
   "fact": "Türkiye, Saitama'daki yarı finalde Brezilya'ya 1-0 yenildi.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup"
  },
  {
@@ -130,7 +140,9 @@
   ],
   "correct_index": 0,
   "fact": "Türkiye ilk Dünya Kupası maçlarını 1954'te İsviçre'de oynadı.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://en.wikipedia.org/wiki/Turkey_at_the_FIFA_World_Cup"
  },
  {
@@ -144,7 +156,10 @@
   ],
   "correct_index": 1,
   "fact": "Semih Şentürk son anda eşitliği sağladı, Türkiye penaltılarda turu geçti.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye",
+   "Hırvatistan"
+  ],
   "source": "https://www.uefa.com/uefaeuro/match/301700--croatia-vs-turkey/postmatch/report/"
  },
  {
@@ -158,7 +173,10 @@
   ],
   "correct_index": 1,
   "fact": "Nihat Kahveci son dakikalarda iki gol atarak 2-0'dan gelen galibiyeti tamamladı.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye",
+   "Çekya"
+  ],
   "source": "https://www.uefa.com/uefaeuro/history/news/025b-0f0b1823034c-c2412c4fb4a6-1000--turkey-3-2-czech-rep-the-full-story"
  },
  {
@@ -172,7 +190,9 @@
   ],
   "correct_index": 0,
   "fact": "Basel'deki yarı finalde Almanya, Türkiye'yi 3-2 yendi.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://www.uefa.com/uefaeuro/history/news/025d-0f57a6530896-885d2eb146c5-1000--euro-classics-germany-3-2-turkey"
  },
  {
@@ -186,7 +206,9 @@
   ],
   "correct_index": 2,
   "fact": "Fransa'daki turnuvada Türkiye üçüncü, Kolombiya dördüncü oldu.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://en.wikipedia.org/wiki/2003_FIFA_Confederations_Cup"
  },
  {
@@ -239,7 +261,7 @@
   "options": [
    "Bursaspor",
    "Sivasspor",
-   "Eskişehirspor",
+   "Antalyaspor",
    "Kayserispor"
   ],
   "correct_index": 0,
@@ -374,7 +396,10 @@
   ],
   "correct_index": 2,
   "fact": "Geoff Hurst'ün üç golüyle İngiltere, Batı Almanya'yı uzatmada 4-2 yendi.",
-  "clubs": [],
+  "clubs": [
+   "İngiltere",
+   "Batı Almanya"
+  ],
   "source": "https://www.thefa.com/news/2014/Jul/29/england-west-germany-world-cup-final-1966-4-2"
  },
  {
@@ -388,7 +413,10 @@
   ],
   "correct_index": 2,
   "fact": "Götze 113. dakikada attığı golle Almanya'yı Arjantin karşısında 1-0 öne geçirdi.",
-  "clubs": [],
+  "clubs": [
+   "Almanya",
+   "Arjantin"
+  ],
   "source": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final"
  },
  {
@@ -447,7 +475,8 @@
   "clubs": [
    "fenerbahce basket"
   ],
-  "source": "https://en.wikipedia.org/wiki/2017_EuroLeague_Final_Four"
+  "source": "https://en.wikipedia.org/wiki/2017_EuroLeague_Final_Four",
+  "sport": "basketbol"
  },
  {
   "id": "fb-2017-mvp",
@@ -476,8 +505,11 @@
   ],
   "correct_index": 2,
   "fact": "Anadolu Efes, 2021'de Köln'deki finalde Barcelona'yı 86-81 yendi.",
-  "clubs": [],
-  "source": "https://www.fcbarcelona.com/en/news/2163118/barca-81-86-anadolu-efes-a-brave-effort"
+  "clubs": [
+   "Anadolu Efes basket"
+  ],
+  "source": "https://www.fcbarcelona.com/en/news/2163118/barca-81-86-anadolu-efes-a-brave-effort",
+  "sport": "basketbol"
  },
  {
   "id": "efes-2022-final",
@@ -490,8 +522,11 @@
   ],
   "correct_index": 3,
   "fact": "Efes, Belgrad'daki finalde Real Madrid'i yenerek üst üste ikinci kez şampiyon oldu.",
-  "clubs": [],
-  "source": "https://www.euroleaguebasketball.net/euroleague/news/micic-repeats-as-final-four-mvp"
+  "clubs": [
+   "Anadolu Efes basket"
+  ],
+  "source": "https://www.euroleaguebasketball.net/euroleague/news/micic-repeats-as-final-four-mvp",
+  "sport": "basketbol"
  },
  {
   "id": "efes-korac-1996",
@@ -504,7 +539,9 @@
   ],
   "correct_index": 3,
   "fact": "Koraç Kupası, Türk basketbolunda kulüpler düzeyindeki ilk Avrupa kupasıdır.",
-  "clubs": [],
+  "clubs": [
+   "Anadolu Efes basket"
+  ],
   "source": "https://www.trthaber.com/haber/spor/anadolu-efesten-24-yil-once-tarihi-zafer-466899.html"
  },
  {
@@ -518,7 +555,9 @@
   ],
   "correct_index": 0,
   "fact": "12 Dev Adam, İstanbul'daki finalde ABD'ye yenilip dünya ikincisi oldu.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://www.fiba.basketball/en/news/tur-usa-usa-cruise-past-turkey-to-end-16-year-wait-for-world-championship-crown"
  },
  {
@@ -532,7 +571,9 @@
   ],
   "correct_index": 1,
   "fact": "İstanbul'daki finali Yugoslavya 78-69 kazandı, Türkiye gümüş madalya aldı.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://www.fiba.basketball/en/history/208-fiba-eurobasket/1835/games/3841-TUR-YUG"
  },
  {
@@ -546,7 +587,9 @@
   ],
   "correct_index": 0,
   "fact": "Mehmet Okur, 2004'te Detroit Pistons ile NBA şampiyonu oldu.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://en.wikipedia.org/wiki/Mehmet_Okur"
  },
  {
@@ -588,7 +631,9 @@
   ],
   "correct_index": 2,
   "fact": "A Milli Kadın Voleybol Takımı finalde Çin'i 3-1 yenip ilk VNL altınını aldı.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://www.fivb.com/turkiye-shine-the-brightest-and-secure-their-first-ever-vnl-gold/"
  },
  {
@@ -602,7 +647,9 @@
   ],
   "correct_index": 0,
   "fact": "Filenin Sultanları finalde Sırbistan'ı 3-2 yenerek Avrupa şampiyonu oldu.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://medyascope.tv/2023/09/04/2023-cev-kadinlar-avrupa-voleybol-sampiyonasinda-sampiyon-turkiye-filenin-sultanlari-sirbistani-3-2-yendi/"
  },
  {
@@ -630,7 +677,9 @@
   ],
   "correct_index": 1,
   "fact": "Mete Gazoz, Türkiye'ye okçulukta ilk olimpiyat madalyasını altınla getirdi.",
-  "clubs": [],
+  "clubs": [
+   "Türkiye"
+  ],
   "source": "https://www.turkiyegazetesi.com.tr/spor/altin-madalya-mete-gazozun-798257"
  }
 ]

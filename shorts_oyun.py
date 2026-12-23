@@ -91,7 +91,8 @@ def pick_career(history, path=CAREER_PATH) -> dict | None:
     fresh = [c for c in load_careers(path) if "career:" + c["id"] not in used]
     if not fresh:
         return None
-    c = random.choice(fresh)
+    # Önce bütün kulüplerinin orijinal logosu olan futbolcular (kullanıcı isteği 23.12.2026: logosuz video olmasın)
+    c = random.choice([c for c in fresh if all(s[1] in ESPN_IDS for s in c["stops"])] or fresh)
     clubs = [s[1] for s in c["stops"]]
     return {**c, "type": "career", "key": "career:" + c["id"],
             # Başlık her videoda kulüplerle değişir ve cevabı vermez
@@ -292,6 +293,7 @@ ESPN_IDS = {  # yalnız ESPN takım listelerinden doğrulanan kimlikler
     "Werder Bremen": 137, "Kaiserslautern": 130, "Groningen": 145, "Heerenveen": 146, "Sparta Prag": 433, "São Paulo": 2026,
     "Corinthians": 874, "Palmeiras": 2029, "Atlético Mineiro": 7632, "Newell's Old Boys": 14, "LA Galaxy": 187,
     "Orlando City": 12011, "New York City FC": 17606,
+    "Antalyaspor": 3794, "Basel": 989, "Real Zaragoza": 91, "Den Bosch": 271,
     "New York Red Bulls": 190, "Shanghai Shenhua": 977, "Sydney FC": 5327, "Sagan Tosu": 6911,
 }
 _LOGOS: dict = {}

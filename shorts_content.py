@@ -18,8 +18,11 @@ import requests
 import gemini_client
 import match_day_card
 import match_preview
+import shorts_logo
+import shorts_oyun
 import site_artigi
 import sports_history
+import takim_logo
 import tr_names
 
 TR_TZ = timezone(timedelta(hours=3))
@@ -325,6 +328,8 @@ def _validate_script(data, news: dict) -> dict | None:
             if key not in clubs:
                 clubs.append(key)
     out["clubs"] = clubs
+    if not clubs:  # listemizdeki yedi kulüp dışındaki takımlar (yalnız başlıkta geçen)
+        out["teams"] = [n for n, sp in takim_logo.teams_in(news.get("title", ""), 2) if sp == "futbol"]
 
     # Kaynakta karşılığı olmayan etiket atılır
     tags = []
@@ -498,6 +503,7 @@ def _euroleague_events(now_tr: datetime, get) -> list:
     year = now_tr.year if now_tr.month >= 9 else now_tr.year - 1
     payload = _get_json(get, EUROLEAGUE_GAMES.format(year=year))
     games = payload.get("data", payload) if isinstance(payload, dict) else payload
+    shorts_logo.register_euro_games(games)
     out = []
     for g in games if isinstance(games, list) else []:
         try:
@@ -570,6 +576,14 @@ def next_big_match(now_tr: datetime, history: set, get=requests.get) -> dict | N
                 bullets.append(extra)
             elif channel:
                 bullets.append(f"Organizasyon: {league}")
+            # İki takımın da orijinal logosu yoksa maç videosu yapılmaz (kullanıcı isteği 23.12.2026)
+            teams = [f"{t} basket" if ev["basket"] else t for t in (home, away)]
+            for team, tid in zip(teams, ev.get("ids", ("", ""))):
+                if tid:
+                    shorts_logo.register(team, shorts_oyun.LOGO_URL.format(tid))
+            if not shorts_logo.all_found(teams):
+                print(f"Shorts maçı atlandı, logo yok: {home} - {away}")
+                continue
             hook = f"{home} - {away}"
             title = f"{home} - {away} | {start:%d.%m} {clock} | {league}"
             if len(title) > MAX_TITLE:
@@ -580,7 +594,7 @@ def next_big_match(now_tr: datetime, history: set, get=requests.get) -> dict | N
             clubs = _club_keys(f"{home} {away}", ev["basket"])
             out = {"badge": "DERBİ" if ev["big"] == 2 else "MAÇ GÜNÜ", "hook": hook, "bullets": bullets,
                    "cta": "Sence kim kazanır?", "title": title, "description": desc,
-                   "hashtags": _tags(home, away, league), "clubs": clubs, "key": key}
+                   "hashtags": _tags(home, away, league), "clubs": clubs, "teams": teams, "key": key}
             if _script_ok(out):
                 return out
     except Exception as exc:
@@ -629,6 +643,12 @@ def _history_script(e: dict, badge: str) -> dict | None:
            "title": title, "description": desc,
            "hashtags": _tags(*(CLUB_NAMES[c] for c in _clubs_in(text)[:2]), sport, "TarihteBugün"),
            "clubs": clubs, "key": "hist:" + str(e["id"])}
+    teams = e.get("teams") or shorts_logo.match_teams(e.get("score"), e.get("sport") == "basketbol")
+    if shorts_logo.all_found(teams):
+        out["teams"] = teams
+    elif not clubs:
+        # Skorsuz ya da rakibinin logosu olmayan olay: logosu olan taraf, yoksa Türk sporcunun/takımın bayrağı
+        out["teams"] = [t for t in teams if shorts_logo.find(t) is not None][:1] or (["Türkiye"] if e.get("tr") else [])
     return out if _script_ok(out) else None
 
 
@@ -682,7 +702,8 @@ def load_quiz_bank(path=QUIZ_PATH) -> list | None:
                 seen.add(str(q["id"]))
                 items.append({"id": str(q["id"]), "question": q["question"], "options": list(q["options"]),
                               "correct_index": q["correct_index"], "fact": q["fact"],
-                              "clubs": [str(c) for c in q.get("clubs", [])]})
+                              "clubs": [str(c) for c in q.get("clubs", [])],
+                              "basket": q.get("sport") == "basketbol"})
         return items or None
     except Exception as exc:
         print(f"Quiz bankası okunamadı: {str(exc)[:80]}")
