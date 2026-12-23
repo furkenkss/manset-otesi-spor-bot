@@ -61,12 +61,12 @@ def _timing(n: int, pages: int) -> tuple[float, float]:
     return stag, max(total, MIN_SINGLE) if pages == 1 else total
 
 
-def plan(counts: list, fade: float) -> tuple[list, list, float]:
+def plan(counts: list, fade: float, max_total: float = MAX_TOTAL) -> tuple[list, list, float]:
     """counts: sayfa başına satır sayısı. Dönen: (sayfa başlangıçları, satır aralıkları, toplam süre)."""
     timing = [_timing(n, len(counts)) for n in counts]
     secs = [s for _st, s in timing]
-    if sum(secs) + fade > MAX_TOTAL:
-        k = (MAX_TOTAL - fade) / sum(secs)
+    if sum(secs) + fade > max_total:
+        k = (max_total - fade) / sum(secs)
         secs = [s * k for s in secs]
     starts = [sum(secs[:i]) for i in range(len(secs))]
     return starts, [st for st, _s in timing], sum(secs) + (fade if len(secs) > 1 else 0.0)
@@ -77,9 +77,9 @@ def _ease(x: float) -> float:
     return 1 - (1 - x) ** 3
 
 
-def frames(pages: list, fps: int, fade: float):
+def frames(pages: list, fps: int, fade: float, max_total: float = MAX_TOTAL):
     """pages: [(tam kare, satırsız kare, [kare pikselinde kutular])]. Dönen: (toplam süre, RGB kare üreteci)."""
-    starts, stags, total = plan([len(p[2]) for p in pages], fade)
+    starts, stags, total = plan([len(p[2]) for p in pages], fade, max_total)
 
     def page_frame(i: int, t: float) -> Image.Image:
         full, empty, rects = pages[i]
