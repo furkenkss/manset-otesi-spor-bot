@@ -53,7 +53,7 @@ concurrency:
 jobs:
   publish_short:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: write
 
@@ -110,8 +110,7 @@ jobs:
       - name: Gerekli paketleri kur
         if: steps.meta.outputs.skip == '0'
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          bash .github/scripts/kurulum.sh  # takılan indirmeyi kesip yeniden dener
           pip install -q pillow requests numpy edge-tts google-api-python-client google-auth-oauthlib
 
       - name: Videoyu üret
@@ -124,11 +123,22 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ !inputs.dry_run && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ steps.meta.outputs.mode }}
+          SHORTS_VOICE_DIR: ${{ runner.temp }}/shorts_ses  # TikTok hâli aynı sesi kullanır, TTS kotası iki kez harcanmaz
         run: python3 shorts_generator.py --mode "$MODE" --out shorts.mp4 --meta-out shorts_meta.json
 
       - name: Logo denetimi (yalnız deneme)
         if: steps.meta.outputs.skip == '0' && inputs.dry_run
         run: python3 araclar/shorts_logo_denetim.py
+
+      - name: TikTok hâli (deneme)
+        if: steps.meta.outputs.skip == '0' && inputs.dry_run
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          SHORTS_VOICE_DIR: ${{ runner.temp }}/shorts_ses
+        run: python3 tiktok_telegram.py --short shorts_meta.json --dry-run dryrun_out
 
       - name: Deneme çıktısını media dalına koy
         if: steps.meta.outputs.skip == '0' && inputs.dry_run
@@ -149,13 +159,26 @@ jobs:
           SLOT_KEY: ${{ steps.meta.outputs.slot_key }}
         run: python3 yt_uploader.py --video shorts.mp4 --meta shorts_meta.json --privacy "$YT_PRIVACY" --slot-key "$SLOT_KEY"
 
+      # Yalnız gerçekten yayınlanan video; TikTok hatası YouTube turunu düşürmez
+      - name: TikTok hâlini Telegram'a yolla
+        if: steps.meta.outputs.skip == '0' && !inputs.dry_run && (inputs.privacy || 'public') == 'public'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
+          SHORTS_VOICE_DIR: ${{ runner.temp }}/shorts_ses
+          SLOT_KEY: ${{ steps.meta.outputs.slot_key }}
+        run: python3 tiktok_telegram.py --short shorts_meta.json --slot-key "$SLOT_KEY"
+
       - name: Tekrar önleyici geçmişi kaydet
         if: always() && steps.meta.outputs.skip == '0' && !inputs.dry_run
         run: |
-          [ -f .shorts_history.json ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .shorts_history.json
+          for f in .shorts_history.json .tiktok_history.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -q -m "chore: update shorts history"
           # main'e aynı anda spor botu da yazar; bu dosyaya yalnız bu iş akışı dokunduğu için rebase çakışmaz

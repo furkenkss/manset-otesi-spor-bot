@@ -42,6 +42,10 @@ def _basket(name: str) -> tuple[str, bool]:
     return base, base != str(name or "").strip()
 
 
+def is_country(name: str) -> bool:
+    return takim_logo.key(name) in {takim_logo.key(n) for n in COUNTRIES}
+
+
 def register(name: str, link: str) -> None:
     """Maç verisiyle gelen kesin logo adresi."""
     if name and str(link or "").startswith("http"):
