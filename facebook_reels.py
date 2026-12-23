@@ -33,7 +33,10 @@ DAILY_CAP = 25                 # Meta sınırı kayan 24 saatte 30
 AUTH_PAUSE_H = 24              # token/izin hatası: token değişirse hemen kalkar
 LIMIT_PAUSE_H = 12             # istek limiti / eylem engeli
 NOTIFY_GAP_H = 24
-MAX_RUN_AGE_SEC = 14 * 60      # workflow 20 dk: tur bu kadar sürdüyse Facebook adımı atlanır
+# Tur bu kadar sürdüyse Facebook adımı atlanır (workflow süresi dolmasın). Spor iş akışı 20 dk; haberde FACEBOOK_MAX_RUN_MIN=35
+MAX_RUN_AGE_SEC = int(os.environ.get("FACEBOOK_MAX_RUN_MIN", "").strip() or 14) * 60
+RETRY_CODES = {6000}           # Meta videoyu açıkça reddetti ("problem uploading your video file"): yayın yok, bir kez yeniden denenir
+RETRY_WAIT_SEC = 30
 STATUS_POLLS = (10, 15, 20)    # yayından sonra işleme hatası var mı (sn)
 
 AUTH_CODES = {10, 190, 200, 102, 100033}
@@ -223,7 +226,14 @@ def _process(posted_path: Path, ig_user_id: str, notify) -> None:
             return
         page_id, page_token = resolve_page(token, ig_user_id)
         for item in _queue:
-            video_id = upload_reel(item["path"], item["caption"], page_id, page_token)
+            try:
+                video_id = upload_reel(item["path"], item["caption"], page_id, page_token)
+            except FacebookError as exc:
+                if exc.code not in RETRY_CODES:
+                    raise
+                print(f"Facebook Reels ilk denemede reddedildi ({exc}); {RETRY_WAIT_SEC} sn sonra bir kez daha deneniyor.")
+                time.sleep(RETRY_WAIT_SEC)
+                video_id = upload_reel(item["path"], item["caption"], page_id, page_token)
             state["log"].append([round(time.time(), 1), video_id])
             print(f"Facebook Reels yayınlandı (video {video_id}).")
     except FacebookError as exc:
