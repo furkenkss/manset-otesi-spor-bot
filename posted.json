@@ -96,19 +96,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
     "https://www.hurriyet.com.tr/sporarena/fenerbahcede-kerem-akturkoglu-ve-dorgeles-nenenin-performansi-portekiz-basininda-gollerine-geri-dondu-43424133",
     "https://www.aa.com.tr/tr/spor/genclerbirligi-ziraat-turkiye-kupasinda-son-16-turuna-yukseldi/4168650",
-    "https://www.ntvspor.net/futbol/galeri-baris-gokturk-fenerbahcede-gorevlerinden-istifa-ettigini-acikladi-435280"
+    "https://www.ntvspor.net/futbol/galeri-baris-gokturk-fenerbahcede-gorevlerinden-istifa-ettigini-acikladi-435280",
+    "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655"
   ],
   "today_items": [
-    {
-      "category": "MİLLİ TAKIM",
-      "source": "NTV Spor",
-      "title": "Anadolu kulübünden Montella'ya tarihi teklif. İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi",
-      "title_orig": "Anadolu kulübünden Montella'ya tarihi teklif! İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi",
-      "sum": "Reuters Son olarak A Milli Takım'ı çalıştıran Vincenzo Montella, an itibarıyla boşta. Dönem dönem birçok takımla adı anılan İtalyan çalıştırıcı için son olarak Çorum FK iddiaları gündeme gelmiş, Anadolu kulübünün Montella'ya 5 milyon eurola",
-      "link": "https://www.ntvspor.net/futbol/galeri-anadolu-kulubunden-montellaya-tarihi-teklif-italyanlar-bir-anda-ortaya-cikip-bize-gelsin-dedi-435210",
-      "img": "https://images.ntvspor.net/images/m23n51n5-516514.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -284,6 +275,14 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
       "img": "https://iaaspr.tmgrup.com.tr/b6cb9c/1200/1200/273/0/948/675?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi-1798022981622.jpg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
+      "sum": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin. 'de @anadoluajansi ve X’te @AACanli hesap",
+      "link": "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -323,14 +322,14 @@
       "reels": 5,
       "posts": 4,
       "stories": 10,
-      "breaking": 1,
+      "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T15:13:09.803865+03:00",
-  "last_breaking_iso": "2026-12-23T09:51:12.710266+03:00",
-  "last_source": "A Spor",
-  "last_category": "KADIN BASKETBOLU",
+  "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -363,22 +362,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797945378.675522,
-      "kw": [
-        "beşiktaşlılar",
-        "kulüpleri",
-        "mest",
-        "neye",
-        "niyetini",
-        "premier",
-        "uğradığını",
-        "vlahovic",
-        "öğrenen",
-        "şaşırdı"
-      ],
-      "title": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri neye uğradığını şaşırdı! Beşiktaşlılar mest oldu"
-    },
     {
       "ts": 1797949487.9517426,
       "kw": [
@@ -554,6 +537,19 @@
         "çağdaş"
       ],
       "title": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı!"
+    },
+    {
+      "ts": 1798032010.4648812,
+      "kw": [
+        "başkan",
+        "etti",
+        "fenerbahçe",
+        "göktürk",
+        "görevinden",
+        "istifa",
+        "vekili"
+      ],
+      "title": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti"
     }
   ],
   "posted_scores": [
@@ -627,10 +623,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797857552.7,
-        "feed"
-      ],
       [
         1797863052.8,
         "feed"
@@ -894,6 +886,14 @@
       [
         1798028207.1,
         "feed"
+      ],
+      [
+        1798031811.7,
+        "story"
+      ],
+      [
+        1798032010.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -908,24 +908,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "6e7f215a05",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797942266.4,
-        "479b200f19cbdc8b"
-      ],
-      [
-        1797943619.9,
-        "1e361e8ce7db0d8d"
-      ],
       [
         1797952517.8,
         "cc170dc5f17832eb"
@@ -997,6 +989,10 @@
       [
         1798028207.1,
         "0558f84ff5538b6a"
+      ],
+      [
+        1798032010.3,
+        "231526242098c161"
       ]
     ],
     "cooldown_warmup": true,
@@ -1031,12 +1027,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Manchester United'da Pochettino: \"Para tek çıkış yolu değil\"",
-      "s": "",
-      "c": "FUTBOL"
-    },
     {
       "d": "2026-12-20",
       "t": "Uğurcan Çakır: 3. bölgede daha keskin olmalıydık!",
@@ -1355,6 +1345,12 @@
       "t": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
       "s": "Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı, Fransız başantrenör Frederic Dusart ile yollarını ayırma kararı aldı. Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederi",
       "c": "KADIN BASKETBOLU"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
+      "s": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin. 'de @anadoluajansi ve X’te @AACanli hesap",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1374,8 +1370,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 84,
-      "other": 35
+      "publish": 93,
+      "other": 39
     }
   },
   "video_specials": {
@@ -1790,7 +1786,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 21,
+        "onay": 23,
         "duzeltme": 3,
         "engel": 4
       }
@@ -1860,6 +1856,10 @@
       [
         1798028224.8,
         "1177069571721552"
+      ],
+      [
+        1798032044.5,
+        "2292984478768412"
       ]
     ]
   },
