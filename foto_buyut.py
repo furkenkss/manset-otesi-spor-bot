@@ -12,14 +12,23 @@ import io
 import re
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps, ImageStat
 
 GOOD_W, GOOD_H = 1920, 1080   # bu ölçüdeki fotoğraf için daha büyüğü aranmaz
 MAX_SIDE = 2880               # daha büyüğü küçültülür (6000x4000 ajans fotoğrafı işlemleri yavaşlatmasın)
 MAX_TRIES = 4                 # fotoğraf başına en çok ek indirme
 MAX_BYTES = 20_000_000
+MIN_DETAIL = 1.0              # bundan az yeni ayrıntı getiren "büyük" kopya, şişirilmiş kopyadır
 _UA = {"User-Agent": "Mozilla/5.0"}
 _IMG_URL_RE = re.compile(r"""https?:(?:\\?/){2}[^"'\s<>()]+?\.(?:jpe?g|png|webp)(?:\?[^"'\s<>()]*)?""", re.I)
+
+
+_width = 0
+
+
+def last_width() -> int:
+    """Son indirilen fotoğrafın, bizim büyütmemizden önceki gerçek genişliği."""
+    return _width
 
 
 def _rules(url: str) -> list:
@@ -34,19 +43,23 @@ def _rules(url: str) -> list:
         out += parse_qs(parts.query).get("u", [])
     m = re.match(r"(/i/[^/]+/)\d+/\d+x\d+(/.+)", path)  # CNN Türk, Hürriyet, Milliyet, Fanatik
     if m:
-        out += [f"{base}{m.group(1)}100/0x0{m.group(2)}", f"{base}{m.group(1)}100/1920x1080{m.group(2)}"]
+        # 0x0 = yüklenen asıl dosya. Sabit ölçü (1920x1080) isteme: sunucu küçük fotoğrafı şişirip gönderiyor
+        out.append(f"{base}{m.group(1)}100/0x0{m.group(2)}")
     m = re.match(r"/(?:mnc|mn)[a-z]*/\d+/\d+(/.+)", path)  # Yeni Şafak
     if m:
-        out += [f"{base}/mncropresize/1920/1080{m.group(1)}", f"{base}{m.group(1)}"]
+        out.append(f"{base}{m.group(1)}")
     m = re.match(r"/rcman/[^/]+(/.+)", path)  # Dünya, Ekonomim
     if m:
         out.append(f"{base}{m.group(1)}")
     if re.search(r"_cover\.\w+$", path):
         out.append(re.sub(r"_cover(\.\w+)$", r"\1", f"{base}{re.sub(r'^/rcman/[^/]+', '', path)}"))
-    m = re.search(r"-\d{3,4}x\d{3,4}(\.\w+)$", path)  # WordPress
+    m = re.search(r"[-_]\d{2,4}x\d{2,4}(\.\w+)$", path)  # WordPress, Webrazzi
     if m:
         out.append(f"{base}{path[:m.start()]}{m.group(1)}")
-    if parts.query and re.search(r"(?:^|&)(?:w|h|width|height|quality|resize|fit)=", parts.query):
+    m = re.match(r"(.*/)\d{3,4}x\d{3,4}(_?)([^/]+)$", path)  # Euronews (en büyüğü 1920), DonanımHaber
+    if m:
+        out.append(f"{base}{m.group(1)}1920x1080_{m.group(3)}" if m.group(2) else f"{base}{m.group(1)}{m.group(3)}")
+    if parts.query and re.search(r"(?:^|&)(?:w|h|width|height|quality|resize|fit|format|mode)=", parts.query):
         out.append(f"{base}{path}")
     return out
 
@@ -55,18 +68,26 @@ def _file_key(url: str) -> str:
     """Aynı fotoğrafın farklı ölçülerinde değişmeyen dosya adı (ölçü ekleri atılır)."""
     name = unquote(urlsplit(url).path).rsplit("/", 1)[-1].lower()
     name = re.sub(r"\.\w{2,5}$", "", name)
-    return re.sub(r"^thumbs_[a-z]_[a-z]_|[-_]\d{2,4}x\d{2,4}$|_(?:cover|big|large|small|thumb|\d{1,2}|\d{2,4}px?)$", "", name)
+    return re.sub(r"^thumbs_[a-z]_[a-z]_|^\d{3,4}x\d{3,4}_?|[-_]\d{2,4}x\d{2,4}$|_(?:cover|big|large|small|thumb|\d{1,2}|\d{2,4}px?)$", "", name)
 
 
-def larger_urls(url: str, page: str = "") -> list:
+def _named_width(url: str) -> int:
+    """Adreste yazan genişlik (yoksa 0)."""
+    m = re.search(r"(?:[?&]w(?:idth)?=|(?<!\d))(\d{2,4})(?:x\d{2,4}(?!\d)|(?=&|$))", url)
+    return int(m.group(1)) if m else 0
+
+
+def larger_urls(url: str, page: str = "", min_w: int = 0) -> list:
+    """Aynı fotoğrafın daha büyük olabilecek adresleri; ölçüsü adresinde yazan küçük kopyalar (< min_w) atılır."""
     out = [u for u in _rules(url) if u]
     key = _file_key(url)
     if page and len(key) >= 8:
         for raw in _IMG_URL_RE.findall(page):
-            u = html.unescape(raw.replace("\\/", "/"))
+            u = html.unescape(raw.replace("\\/", "/").replace("\\u0026", "&")).rstrip("\\")
             if _file_key(u) == key:
-                out.append(u)
                 out += _rules(u)
+                if not 0 < _named_width(u) <= min_w:
+                    out.append(u)
     seen, uniq = {url}, []
     for u in out:
         u = urljoin(url, u)
@@ -96,11 +117,25 @@ def same_photo(small: Image.Image, big: Image.Image) -> bool:
     cw, ch = min(big.width, round(big.height * ratio)), min(big.height, round(big.width / ratio))
     if cw * ch < 0.5 * big.width * big.height:
         return False
-    for f in (0.5, 0.0, 0.25, 0.75, 1.0):
+    for f in (0.5, 0.0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9, 1.0):
         x, y = round((big.width - cw) * f), round((big.height - ch) * f)
         if _similar(small, big.crop((x, y, x + cw, y + ch))) >= 0.93:
             return True
     return False
+
+
+def _detail(im: Image.Image, base_w: int) -> float:
+    """Görselin, `base_w` genişliğindeki kopyasında bulunmayan ayrıntısı. Sunucunun şişirdiği kopyada ~0."""
+    g = im.convert("L")
+    small = g.resize((base_w, max(1, round(g.height * base_w / g.width))), Image.Resampling.LANCZOS)
+    return ImageStat.Stat(ImageChops.difference(g, small.resize(g.size, Image.Resampling.BICUBIC))).rms[0]
+
+
+def _better(cur: Image.Image, cur_bytes: int, im: Image.Image, im_bytes: int) -> bool:
+    if im.width >= cur.width * 1.05 and im.height >= cur.height:
+        return _detail(im, cur.width) >= MIN_DETAIL
+    # Ölçü yakın ama çok daha az sıkıştırılmış: asıl dosya (CNN Türk/Hürriyet 0x0, NTV Spor)
+    return im.width >= cur.width * 0.95 and im.height >= cur.height * 0.9 and im_bytes >= cur_bytes * 1.8
 
 
 def _shrink(content: bytes, im: Image.Image) -> bytes:
@@ -116,12 +151,14 @@ def _shrink(content: bytes, im: Image.Image) -> bytes:
 def best(content: bytes, url: str, page: str = "", others=(), requests_mod=None) -> bytes:
     """`content` (url'den inen görsel) için aynı fotoğrafın en büyük halini döner; yoksa kendisini. Hata fırlatmaz.
     others: haberin diğer görsel adresleri (RSS/og:image); aynı fotoğrafın büyüğüyse kullanılır."""
+    global _width
     try:
         first = cur = _open(content)
     except Exception:
         return content
+    _width = first.width
     try:
-        urls = larger_urls(url, page) + [u for u in others if u != url]
+        urls = larger_urls(url, page, first.width) + [u for u in others if u != url]
         for u in list(dict.fromkeys(urls))[:MAX_TRIES]:
             if cur.width >= GOOD_W and cur.height >= GOOD_H:
                 break
@@ -132,8 +169,9 @@ def best(content: bytes, url: str, page: str = "", others=(), requests_mod=None)
                 im = _open(r.content)
             except Exception:
                 continue
-            if im.width >= cur.width * 1.05 and im.height >= cur.height and same_photo(first, im):
+            if same_photo(first, im) and _better(cur, len(content), im, len(r.content)):
                 content, cur = r.content, im
+        _width = cur.width
         if cur is not first:
             print(f"Fotoğrafın büyük hali bulundu: {first.width}x{first.height} -> {cur.width}x{cur.height}")
         return _shrink(content, cur)
