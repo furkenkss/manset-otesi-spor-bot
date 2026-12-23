@@ -95,6 +95,14 @@ def _nums(s: str) -> set:
     return set(re.findall(r"\d+(?:[.,]\d+)*", s or ""))
 
 
+_NUM_WORDS = {1: "bir", 2: "iki", 3: "üç", 4: "dör[td]", 5: "beş", 6: "altı", 7: "yedi", 8: "sekiz", 9: "dokuz", 10: "on"}
+
+
+def _says(n: int, src: str) -> bool:
+    """Sayı haberde rakamla ya da yazıyla ("dokuz maçın üçünü") geçiyor mu?"""
+    return str(n) in _nums(src) or n in _NUM_WORDS and re.search(rf"\b{_NUM_WORDS[n]}(?:[ıiuü]?(?:n?[ıiuü]n?)?|s[ıi]n?[ıi]?)\b", _low(src)) is not None
+
+
 def grounded(sentence: str, source: str) -> bool:
     """Cümledeki her sayı, her özel ad ve sözcüklerin en az %80'i (gövde olarak) haberde geçmeli."""
     if not _nums(sentence) <= _nums(source):
@@ -132,9 +140,9 @@ def validate(raw: dict, title: str, text: str) -> dict | None:
         m, g, b, l = (int(raw[k]) if raw.get(k) is not None else None for k in ("mac", "galibiyet", "beraberlik", "maglubiyet"))
         if m and g is not None and l is not None:
             b = m - g - l if b is None else b
-            if b >= 0 and m == g + b + l and str(m) in _nums(src):
+            if b >= 0 and m == g + b + l and _says(m, src):
                 rec = (m, g, b, l)
-                full = all(str(n) in _nums(src) for n in (g, b, l) if n)
+                full = all(_says(n, src) for n in (g, b, l) if n)
     except (TypeError, ValueError):
         pass
     return {"ad": name, "kulup": known[0][0], "spor": known[0][1], "gorev": role, "bilgi": info, "karne": rec, "karne_tam": full, "maclar": []}
@@ -172,6 +180,7 @@ def extract(article: dict, generate=None) -> dict | None:
         raw = json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
         raw = raw[0] if isinstance(raw, list) and raw else raw
         out = validate(raw, title, text)
+        print(f"[YOLLAR AYRILDI] haberdeki karne: {[raw.get(k) for k in ('mac', 'galibiyet', 'beraberlik', 'maglubiyet')]}, {len(text)} karakter okundu")
         if out is None:
             print(f"[YOLLAR AYRILDI] bilgi doğrulanamadı: {json.dumps(raw, ensure_ascii=False)[:200]}")
         return out
