@@ -64,8 +64,7 @@ jobs:
 
       - name: Gerekli paketleri kur
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          bash .github/scripts/kurulum.sh  # takılan indirmeyi kesip yeniden dener
           pip install -q pillow requests numpy edge-tts
 
       - name: Deneme
