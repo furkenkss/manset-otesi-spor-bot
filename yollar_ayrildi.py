@@ -68,8 +68,8 @@ COACH = ("Teknik Direktör",)
 _PROMPT = """Aşağıdaki spor haberinden bir "YOLLAR AYRILDI" kartı için bilgi çıkar. Yalnız şu JSON'u döndür:
 {{"kesin": true/false, "ad": "", "kulup": "", "gorev": "", "bilgi": "", "mac": null, "galibiyet": null, "beraberlik": null, "maglubiyet": null}}
 
-- kesin: haberin ana konusu, adı yazan TEK bir kişinin kulübünden ayrıldığı ve bu kesinleşti ise true. İhtimal, iddia, talep ya da
-  birden çok eşit önemde kişi varsa false.
+- kesin: haberin ana konusu, adı yazan bir kişinin kulübünden ayrıldığı ve ayrılık gerçekleşti ya da resmen açıklandı ise true. Aynı haberde
+  başka ayrılanlar da varsa başlıktaki ana kişiyi yaz, yine true. İhtimal, iddia, talep, plan ise ya da ana kişi belli değilse false.
 - ad: ayrılan kişinin haberde yazan adı ve soyadı (unvansız).
 - kulup: ayrıldığı kulübün kısa adı (sponsor adı olmadan, haberde yazdığı gibi, ek almadan).
 - gorev: şu listeden biri: {roles}. Haberden anlaşılmıyorsa "".

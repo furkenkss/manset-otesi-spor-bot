@@ -7846,10 +7846,11 @@ def run_logo_demo(now_tr: datetime, date_str: str) -> None:
     print("Logo denemesi bitti.")
 
 
-DEPARTURE_DEMO = (  # gerçek haberler: maç karneli hoca, basketbol koçu, yönetici
-    ("Çorum FK'de Burak Yılmaz ile yollar ayrıldı!", "https://www.fanatik.com.tr/son-dakika/son-dakika-corum-fkde-burak-yilmaz-ile-yollar-ayrildi-super-lig-ekibi-resmen-duyurdu-2648360"),
-    ("Galatasaray'da Frederic Dusart ile yollar ayrıldı", "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi"),
-    ("Fenerbahçe'de Barış Göktürk istifa etti!", "https://www.beinsports.com.tr/haber/fenerbahce-baskan-vekili-baris-gokturk-istifa-etti"),
+DEPARTURE_DEMO = (  # gerçek haberler: maç karneli hoca, basketbol koçu (başlık, bağlantı, fotoğraf, yayın zamanı)
+    ("Çorum FK'de Burak Yılmaz ile yollar ayrıldı!", "https://www.fanatik.com.tr/son-dakika/son-dakika-corum-fkde-burak-yilmaz-ile-yollar-ayrildi-super-lig-ekibi-resmen-duyurdu-2648360",
+     "", 1797420000),
+    ("Galatasaray'da Frederic Dusart ile yollar ayrıldı", "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
+     "https://iaaspr.tmgrup.com.tr/b6cb9c/1200/1200/273/0/948/675?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi-1798022981622.jpg", 0),
 )
 
 
@@ -7860,8 +7861,15 @@ def run_departure_demo(now_tr: datetime, data: dict) -> None:
         return
     out = Path("dryrun_out")
     out.mkdir(exist_ok=True)
-    for i, (title, link) in enumerate(DEPARTURE_DEMO):
-        art = {"title": title, "link": link, "category": "SÜPER LİG", "source": "Deneme", "summary": enrich_summary_from_url(link, "", title=title)}
+    arts = [{"title": t, "link": u, "image_url": img, "pub_ts": ts, "category": "SÜPER LİG", "source": "Deneme", "summary": ""}
+            for t, u, img, ts in DEPARTURE_DEMO]
+    live = fetch_candidate_news(set())  # bugünkü akıştan tanınan ayrılık haberleri
+    found = [c for c in live if yollar_ayrildi.is_departure(c.get("title_orig") or c["title"], c.get("summary", ""))]
+    print(f"Akışta {len(live)} haber, ayrılık sayılan: {[c['title'] for c in found]}")
+    print(f"Ayrılık sözü geçip sayılmayan: {[c['title'] for c in live if c not in found and yollar_ayrildi._TITLE_RE.search(yollar_ayrildi._low(c['title']))]}")
+    for i, art in enumerate(arts + found[:4]):
+        title, link = art["title"], art["link"]
+        art["summary"] = enrich_summary_from_url(link, art.get("summary", ""), title=title)
         print(f"--- {title}\nayrılık haberi: {yollar_ayrildi.is_departure(title, art['summary'])} | {art['summary'][:500]}")
         photo = ARTICLE_BG_IMG if fetch_article_image(art, ARTICLE_BG_IMG) else None
         for style in yollar_ayrildi.STYLES:
