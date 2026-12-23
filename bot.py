@@ -1844,6 +1844,9 @@ SOFT_NON_SPORTS_WORDS = {
 }
 
 
+NICHE_ADMIN_WORDS = {"taslak faaliyet", "faaliyet takvimi", "genel kurul", "çalıştay", "sempozyum", "panel düzenlendi"}
+
+
 def _blocklist_hit_word(text_l: str, words: list) -> str:
     """Eşleşen yasaklı kelimeyi döner (yoksa ""). Kelime başından eşleşir: "seçim" "seçimi"ni yakalar
     ama başka bir kelimenin ortasındaki harf dizisini yakalamaz."""
@@ -1870,12 +1873,19 @@ def verify_sports_relevance(article: dict) -> bool:
     title_l = _sports_text(article["title"])
     full_l = _sports_text(f"{article['title']} {article.get('summary', '')}")
     hit = _blocklist_hit_word(full_l, NON_SPORTS_BLOCKLIST)
-    if hit and hit in SOFT_NON_SPORTS_WORDS and any(kw in title_l for kw in MAINSTREAM_SPORTS_KEYWORDS):
+    # Açık spor bağlamı: başlıkta bir ana akım spor anahtarı ya da metnin tamamında en az iki farklı anahtar
+    sports_ctx = any(kw in title_l for kw in MAINSTREAM_SPORTS_KEYWORDS) or \
+        sum(1 for kw in MAINSTREAM_SPORTS_KEYWORDS if kw in full_l) >= 2
+    if hit and hit in SOFT_NON_SPORTS_WORDS and sports_ctx:
         hit = ""
     if hit:
         print(f"Doğrulama reddi [Spor Dışı: '{hit}']: {article['title']}")
         return False
     niche = _blocklist_hit_word(full_l, NICHE_SPORTS_BLOCKLIST)
+    # "genel kurul" gibi idari kelimeler başlıkta TFF/kulüp geçiyorsa elemez (TFF Başkanı açıklaması vb.);
+    # gerçek niş branşlar (güreş, golf...) her durumda elenir.
+    if niche in NICHE_ADMIN_WORDS and any(kw in title_l for kw in MAINSTREAM_SPORTS_KEYWORDS):
+        niche = ""
     if niche:
         print(f"Doğrulama reddi [Niş Branş: '{niche}']: {article['title']}")
         return False
