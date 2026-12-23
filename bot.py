@@ -7189,21 +7189,54 @@ def _publish_daily_series(kind: str, items: list, now_tr: datetime, data: dict, 
 
 
 def _series_matches(now_tr: datetime) -> list:
-    """Bu akşam biten büyük kulüp maçları (ESPN verisi, en çok 2): serinin ilk maddeleri."""
+    """Bu akşam biten büyük kulüp maçları (ESPN; Türkiye Kupası ve Süper Kupa Maçkolik + beIN, en çok 2): serinin ilk maddeleri."""
     out = []
+
+    def add(ev, title):
+        goals = [dict(g, player=g["player"] + (" (k.k.)" if g.get("own_goal") else " (pen.)" if g.get("penalty") else ""))
+                 for g in (ev.get("goals") or []) if g.get("player")]
+        out.append(gunluk_seri.match_item(normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"]),
+                                          ev["home_score"], ev["away_score"], title, goals))
     for sport, lg, _lbl, lg_title in VIDEO_MATCH_LEAGUES:
         days = [now_tr] + ([now_tr - timedelta(days=1)] if now_tr.hour < 4 else [])
         for ev in [e for d in days for e in fetch_espn_scoreboard(sport, lg, d.strftime("%Y%m%d"))]:
             if ev["state"] != "post" or not 0 < now_tr.timestamp() - float(ev.get("start_ts") or 0) < 14 * 3600:
                 continue
-            if not any(b in f"{ev['home']} {ev['away']}".lower() for b in _VIDEO_BIG_FOOTBALL):
-                continue
-            goals = [dict(g, player=g["player"] + (" (k.k.)" if g.get("own_goal") else " (pen.)" if g.get("penalty") else ""))
-                     for g in (ev.get("goals") or []) if g.get("player")]
-            out.append(gunluk_seri.match_item(normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"]),
-                                              ev["home_score"], ev["away_score"], lg_title, goals))
+            if any(b in f"{ev['home']} {ev['away']}".lower() for b in _VIDEO_BIG_FOOTBALL):
+                add(ev, lg_title)
+    for lbl, evs in _cup_score_events(now_tr).items():
+        for ev in evs:
+            if gecenin_sonuclari.is_big4(f"{ev['home']} {ev['away']}") and 0 < now_tr.timestamp() - ev["start_ts"] < 14 * 3600:
+                add(bein_enrich_cup_event(ev), FIXTURE_TITLES.get(lbl, lbl))
     uniq = {m["t"]: m for m in out}
     return list(uniq.values())[:2]
+
+
+_RESULT_WORDS = re.compile(r"\d\s?-\s?\d|yendi|yenil|mağlup|mağlub|kaybet|kazan|galib|galip|berabere|puan kayb|devirdi|geçti")
+
+
+def _series_stale(now_tr: datetime):
+    """Bir önceki gün oynanmış maçın sonucu "gecenin olayı" olmasın (22.12.2026: pazartesi maçı salı bölümüne girdi).
+    Kulüp dün oynadı, bugün oynamadıysa sonuç anlatan futbol haberi bayattır."""
+    day = datetime.strptime(gunluk_seri.series_day(now_tr), "%Y-%m-%d")
+    played = {}
+
+    def clubs(d):
+        key = d.strftime("%Y-%m-%d")
+        if key not in played:
+            names = tr_names.tr_lower(" ".join(f"{m['home']} {m['away']}" for m in fetch_mackolik_fixtures(key) or []
+                                               if mackolik_finished(m, key)))
+            played[key] = {c for c in gecenin_sonuclari.BIG4 if c in names}
+        return played[key]
+
+    def check(it: dict) -> bool:
+        title = tr_names.tr_lower(it.get("t", ""))
+        named = {c for c in gecenin_sonuclari.BIG4 if c in title}
+        if not named or not _RESULT_WORDS.search(title) or gunluk_seri.topic_of(title, "sport")[0] in ("BASKETBOL", "VOLEYBOL", "NBA"):
+            return False
+        return bool(named & clubs(day - timedelta(days=1))) and not named & clubs(day)
+
+    return check
 
 
 def _series_kickoff(now_tr: datetime):
@@ -7283,7 +7316,7 @@ def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
         "sport", data, now_tr, matches=_series_matches(now_tr),
         fetch_fresh=lambda: fetch_candidate_news(set()), prepare=_prepare,
         enrich=lambda link, summ, title: enrich_summary_from_url(link, summ, title=title), generate=generate_content,
-        kickoff=_series_kickoff(now_tr))
+        kickoff=_series_kickoff(now_tr), stale=_series_stale(now_tr))
     return _publish_daily_series("sport", items, now_tr, data, dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
 
 
