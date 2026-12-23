@@ -87,17 +87,10 @@
     "https://www.aspor.com.tr/futbol/2026/12/22/diego-maradonanin-olumuyle-ilgili-davada-karar-cikti",
     "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255",
     "https://www.aa.com.tr/tr/spor/interi-2-1-yenen-lazio-italya-super-kupasinin-sahibi-oldu/4167913",
-    "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu"
+    "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu",
+    "https://ajansspor.com/haber/richarlison-imzayi-atti-iste-trabzonsporun-yeni-transferinin-sozlesme-suresi-ve-maliyeti-741710"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Fotospor",
-      "title": "Thomas Reis: 5 puan fazla gibi gözüküyor ama...",
-      "sum": "Süper Lig'in 16. haftasında Trabzonspor zirve yarışında Kocaelispor'a 1-0'lık skorla mağlup oldu. Karşılaşmanın ardından bordo-mavililerde teknik direktör Thomas Reis açıklamalarda bulundu.",
-      "link": "https://www.fotospor.com.tr/trabzonspor/reis-5-puan-fazla-gibi-gozukuyor-ama-719846",
-      "d": "2026-12-21"
-    },
     {
       "category": "SÜPER LİG",
       "source": "AjansSpor",
@@ -275,6 +268,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu",
       "img": "https://iaaspr.tmgrup.com.tr/46955d/1200/1200/0/0/1170/1170?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu-1797977003286.jpg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "AjansSpor",
+      "title": "Richarlison imzayı attı: İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
+      "title_orig": "Richarlison imzayı attı! İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
+      "sum": "Trabzonspor,Tottenham'ın Brezilyalı yıldızı Richarlison'un transferini bitirdi. 29 yaşındaki yıldızın dün akşam kendisini bordo mavilil renklere bağlayan sözleşmeye imza attığı kaydedildi. Google'da tercih edilen kaynak olarak ekleyin Trabz",
+      "link": "https://ajansspor.com/haber/richarlison-imzayi-atti-iste-trabzonsporun-yeni-transferinin-sozlesme-suresi-ve-maliyeti-741710",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/595696f2-e3c2-4d62-bf09-e320b2d2d3da.jpeg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -314,14 +317,14 @@
       "reels": 3,
       "posts": 3,
       "stories": 5,
-      "breaking": 0,
+      "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T08:42:52.848393+03:00",
-  "last_breaking_iso": "2026-12-22T17:23:47.367585+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_breaking_iso": "2026-12-23T09:51:12.710266+03:00",
+  "last_source": "AjansSpor",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -547,6 +550,20 @@
         "transfer"
       ],
       "title": "Galatasaray'da Boteli gelişmesi! İşte yeni transfer formülü"
+    },
+    {
+      "ts": 1798008866.3023574,
+      "kw": [
+        "attı",
+        "imzayı",
+        "maliyeti",
+        "richarlison",
+        "sözleşme",
+        "süresi",
+        "trabzonspor",
+        "transferinin"
+      ],
+      "title": "Richarlison imzayı attı! İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti..."
     }
   ],
   "posted_scores": [
@@ -575,7 +592,7 @@
   "run_slots": {
     "breaking-04": 1797999834.3581698,
     "0504": 1798002301.7212098,
-    "breaking-06": 1797920631.9334402,
+    "breaking-06": 1798008673.2046802,
     "1324": 1797946845.6029034,
     "breaking-14": 1797949427.3682015,
     "1427": 1797891120.5509918,
@@ -845,6 +862,14 @@
       [
         1798007981.7,
         "story"
+      ],
+      [
+        1798008710.4,
+        "story"
+      ],
+      [
+        1798008866.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -855,18 +880,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798004573.2,
-      "usage": 29,
+      "ts": 1798008673.2,
+      "usage": 33,
       "total": 100
     },
-    "last_tagset": "3c97797728",
+    "last_tagset": "9637d9ef41",
     "recent_ctas": [
-      "Bu haberi görmesi gereken arkadaşına gönder.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -948,6 +973,10 @@
       [
         1798007881.9,
         "b0d9e4e163fb6856"
+      ],
+      [
+        1798008866.1,
+        "a6d73b1e10ea02f1"
       ]
     ],
     "cooldown_warmup": true,
@@ -982,12 +1011,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Salah'tan Trabzonspor'a müjdeli haber",
-      "s": "",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-20",
       "t": "Trabzonspor'dan 5 gollük galibiyet!",
@@ -1306,6 +1329,12 @@
       "t": "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
       "s": "Galatasaray'da ara transfer dönemi için çalışmalar hız kazandı. Sarı-kırmızılılarda takımdan ayrılacak isimler kadar yapılacak transferlerde netleşmeye başladı. Hücum hattını genç ve potansiyelli bir golcüyle güçlendirmek isteyen sarı-kırmı",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Richarlison imzayı attı: İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
+      "s": "Trabzonspor,Tottenham'ın Brezilyalı yıldızı Richarlison'un transferini bitirdi. 29 yaşındaki yıldızın dün akşam kendisini bordo mavilil renklere bağlayan sözleşmeye imza attığı kaydedildi. Google'da tercih edilen kaynak olarak ekleyin Trabz",
+      "c": "RESMİ TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1325,8 +1354,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 49,
-      "other": 17
+      "publish": 57,
+      "other": 20
     }
   },
   "video_specials": {
@@ -1728,8 +1757,8 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 11,
-        "duzeltme": 2,
+        "onay": 13,
+        "duzeltme": 3,
         "engel": 1
       }
     }
@@ -1786,6 +1815,10 @@
       [
         1798008002.1,
         "1536685124970806"
+      ],
+      [
+        1798008899.8,
+        "1527861995904145"
       ]
     ]
   },
