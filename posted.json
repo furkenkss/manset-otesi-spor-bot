@@ -102,19 +102,10 @@
     "https://www.fotospor.com.tr/fenerbahce/fenerbahcede-istifa-baris-ozturk-resmen-birakti-719967",
     "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119",
     "https://www.sozcu.com.tr/italya-dan-getirilen-cimler-rams-park-a-seriliyor-galatasaray-taraftarinin-bekledigi-haber-geldi-p393077",
-    "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366"
+    "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret"
   ],
   "today_items": [
-    {
-      "category": "KADIN VOLEYBOLU",
-      "source": "A Spor",
-      "title": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti",
-      "title_orig": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti!",
-      "sum": "Voleybol Vodafone Sultanlar Ligi'nin 10. haftasından ertelenen maçta Fenerbahçe Medicana, deplasmanda Aras Kargo'yu 3-0 yendi. Aras Kargo: İrem Çor, Ceren Nur Domaç, May, Bengisu Aygün, Kalandadze, Anthouli (Dilek Kınık Ekşi, Lila Şengün, S",
-      "link": "https://www.aspor.com.tr/voleybol/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti",
-      "img": "https://iaaspr.tmgrup.com.tr/4aa58a/1200/1200/100/0/707/606?u=https://iaspr.tmgrup.com.tr/2026/12/22/fenerbahce-medicana-deplasmanda-aras-kargoyu-maglup-etti-1797940721366.jpeg",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -287,6 +278,16 @@
       "sum": "Ziraat Türkiye Kupası 5. turunda Ekenler Beton Sivasspor ile Samsunspor, BG Grup 4 Eylül Stadyumu'nda karşı karşıya geldi. Konuk Samsunspor, müsabakayı 2-0’lık skorla kazanarak adını son 16 turuna yazdıran taraf oldu. Karadeniz temsilcisini",
       "link": "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
       "d": "2026-12-23"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret",
+      "title_orig": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret!",
+      "sum": "Fenerbahçeli milli futbolcu Kerem Aktürkoğlu, soykırımcı İsrail'in Filistin'de sürdürdüğü zulme sessiz kalmayarak anlamlı bir harekete imza attı. Sadece sahadaki performansıyla değil, toplumsal duyarlılığıyla da sık sık gündeme gelen başarı",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret",
+      "img": "https://iaaspr.tmgrup.com.tr/613b80/1200/1200/0/0/715/715?u=https://iaspr.tmgrup.com.tr/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret-1798039075020.jpeg",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -325,14 +326,14 @@
     "2026-12-23": {
       "reels": 7,
       "posts": 4,
-      "stories": 12,
+      "stories": 13,
       "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T18:13:41.418567+03:00",
   "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
-  "last_source": "CNN Türk Spor",
+  "last_source": "A Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -366,15 +367,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797953225.640514,
-      "kw": [
-        "euro",
-        "haaland",
-        "milyon"
-      ],
-      "title": "Haaland için 310 milyon Euro"
-    },
     {
       "ts": 1797960928.6153286,
       "kw": [
@@ -581,6 +573,18 @@
         "sivasspor"
       ],
       "title": "Samsunspor, Kupa’da Sivasspor’u geçti"
+    },
+    {
+      "ts": 1798039740.3136032,
+      "kw": [
+        "aktürkoğlu",
+        "gazzeli",
+        "kerem",
+        "ndan",
+        "ziyaret",
+        "çocuklara"
+      ],
+      "title": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret!"
     }
   ],
   "posted_scores": [
@@ -618,7 +622,7 @@
     "0612": 1798006371.3767338,
     "1242": 1798029767.7696877,
     "1512": 1798038821.4198306,
-    "1524": 1797953092.3424869,
+    "1524": 1798039492.9350543,
     "breaking-16": 1797956627.9651039,
     "1642": 1797957875.5132294,
     "0742": 1798011794.7598252,
@@ -654,10 +658,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797866886.9,
-        "story"
-      ],
       [
         1797871606.6,
         "feed"
@@ -933,6 +933,10 @@
       [
         1798039188.3,
         "feed"
+      ],
+      [
+        1798039739.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1070,12 +1074,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "8 gol yiyen takımın teknik direktöründen basın toplantısında olay istek! Kimse ne olduğunu anlayamadı",
-      "s": "",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-20",
       "t": "Okan Buruk: Transfer yapabilmemiz için yer açmamız gerekiyor",
@@ -1394,6 +1392,12 @@
       "t": "Samsunspor, Kupa’da Sivasspor’u geçti",
       "s": "Ziraat Türkiye Kupası 5. turunda Ekenler Beton Sivasspor ile Samsunspor, BG Grup 4 Eylül Stadyumu'nda karşı karşıya geldi. Konuk Samsunspor, müsabakayı 2-0’lık skorla kazanarak adını son 16 turuna yazdıran taraf oldu. Karadeniz temsilcisini",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret",
+      "s": "Fenerbahçeli milli futbolcu Kerem Aktürkoğlu, soykırımcı İsrail'in Filistin'de sürdürdüğü zulme sessiz kalmayarak anlamlı bir harekete imza attı. Sadece sahadaki performansıyla değil, toplumsal duyarlılığıyla da sık sık gündeme gelen başarı",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1413,8 +1417,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 108,
-      "other": 48
+      "publish": 111,
+      "other": 49
     }
   },
   "video_specials": {
@@ -1531,7 +1535,6 @@
     "pixabay:488700"
   ],
   "match_previews": {
-    "401888215|2026-12-20|beşiktaş|çaykur rizespor": 1797776991.5398452,
     "401888220|2026-12-21|trabzonspor|kocaelispor": 1797866886.9173071
   },
   "insights_weekly": {
@@ -1829,7 +1832,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 27,
+        "onay": 28,
         "duzeltme": 3,
         "engel": 5
       }
