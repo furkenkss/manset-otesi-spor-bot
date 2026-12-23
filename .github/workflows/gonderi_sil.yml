@@ -1,0 +1,29 @@
+# Yayınlanmış gönderileri siler (araclar/gonderi_sil.py). Yalnız elle çalışır; silme geri alınamaz.
+name: Gönderi sil
+on:
+  workflow_dispatch:
+    inputs:
+      ig:
+        description: "Instagram kısa kodları (virgüllü)"
+        required: false
+      fb:
+        description: "Facebook video kimlikleri (virgüllü)"
+        required: false
+permissions:
+  contents: read
+jobs:
+  sil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Sil
+        env:
+          SIL_IG: ${{ inputs.ig }}
+          SIL_FB: ${{ inputs.fb }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+        run: python3 araclar/gonderi_sil.py

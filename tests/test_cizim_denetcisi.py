@@ -123,6 +123,7 @@ check(data["cizim_denetcisi"][day] == {"onay": 2, "red": 1} and len(log) == 3, "
 
 # --- generate_scene_images denetçiden geçer ---
 os.environ["CF_ACCOUNT_ID"], os.environ["CF_API_TOKEN"] = "acc", "tok"
+os.environ["AI_ILLUSTRATION"] = "1"  # üretimde kapalı; denetçi akışı açıkken sınanır
 orig_cf, orig_audit = ai.cf_generate, cd.audit_drawings
 ai.cf_generate = lambda prompt, out, **k: make_img(out) and True
 seen = {}
