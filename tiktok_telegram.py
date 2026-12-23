@@ -154,6 +154,8 @@ def _produce(kind: str, item: dict, video, history) -> tuple:
                     shorts_generator.render(kind, item, str(raw))
             if kind != "game":  # slaytlı videonun anlatımı kendi içinde
                 voiced = bool(shorts_generator.last_voice)
+                if not voiced:  # sessiz slayt TikTok'ta izlenmez; kendi sesi olan oyun videosu gider
+                    raise RuntimeError("Gemini sesi yok, anlatımsız slayt gönderilmez")
             else:
                 ready = Path(tmp) / "sesli.mp4"
                 voiced = tiktok_ozgun.add_voice(raw, item, ready)
