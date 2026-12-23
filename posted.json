@@ -99,18 +99,10 @@
     "https://www.ntvspor.net/futbol/galeri-baris-gokturk-fenerbahcede-gorevlerinden-istifa-ettigini-acikladi-435280",
     "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
     "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271",
-    "https://www.fotospor.com.tr/fenerbahce/fenerbahcede-istifa-baris-ozturk-resmen-birakti-719967"
+    "https://www.fotospor.com.tr/fenerbahce/fenerbahcede-istifa-baris-ozturk-resmen-birakti-719967",
+    "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "CNN Türk Spor",
-      "title": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
-      "title_orig": "NBA'de tarihi gece! Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
-      "sum": "Sezonun 20. galibiyetini elde eden Miami'de Giannis Antetokounmpo ve Bam Adebayo 24'er sayıyla takımın en skorer isimleri oldu. Pelle Larsson 20, Klay Thompson ise 18 sayılık katkı verdi. ONE OF THE ONLY 3 IN NBA HISTORY WITH 3,000 3-POINTE",
-      "link": "https://www.cnnturk.com/spor/nba/nbade-tarihi-gece-klay-thompson-3-bin-barajini-asti-doncic-lakersi-sirtladi-3510454",
-      "d": "2026-12-22"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -287,6 +279,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271",
       "img": "https://images.ntvspor.net/images/vincenzo-italiano-2-966866.jpg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Anadolu Ajansı",
+      "title": "Manchester United ligde kümeye, borsada tepeye oynuyor",
+      "sum": "İngiltere Premier Ligi'nde peş peşe aldığı kötü sonuçlarla ligin dibine demir atan Manchester United, yeşil sahalardaki kötü performansının aksine borsada doludizgin ilerliyor. Borsada işlem gören kulüpler arasında piyasa değeri en yüksek o",
+      "link": "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119",
+      "d": "2026-12-23"
     }
   ],
   "daily_counts": {
@@ -325,15 +325,15 @@
     "2026-12-23": {
       "reels": 6,
       "posts": 4,
-      "stories": 11,
+      "stories": 12,
       "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-23T17:11:54.252569+03:00",
   "last_breaking_iso": "2026-12-23T16:15:02.862030+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -366,17 +366,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1797949487.9517426,
-      "kw": [
-        "brahim",
-        "etmek",
-        "hacıosmanoğlu",
-        "istifa",
-        "şartını"
-      ],
-      "title": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı"
-    },
     {
       "ts": 1797953225.640514,
       "kw": [
@@ -569,6 +558,19 @@
         "tersine"
       ],
       "title": "Italiano'nun raporuyla her şey tersine döndü! Beşiktaş'tan \"Gitti\" derken takımda kalıyor"
+    },
+    {
+      "ts": 1798036226.2369497,
+      "kw": [
+        "borsada",
+        "kümeye",
+        "ligde",
+        "manchester",
+        "oynuyor",
+        "tepeye",
+        "united"
+      ],
+      "title": "Manchester United ligde kümeye, borsada tepeye oynuyor"
     }
   ],
   "posted_scores": [
@@ -600,7 +602,7 @@
     "breaking-06": 1798008673.2046802,
     "1324": 1797946845.6029034,
     "breaking-14": 1798035854.2030566,
-    "1427": 1797891120.5509918,
+    "1427": 1798036063.8203325,
     "1912": 1797966796.4396012,
     "0542": 1798004573.1821144,
     "0612": 1798006371.3767338,
@@ -917,6 +919,10 @@
       [
         1798035203.9,
         "feed"
+      ],
+      [
+        1798036226.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1054,12 +1060,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-20",
-      "t": "Galatasaray son dakikada 2 puan kaybetti",
-      "s": "",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-20",
       "t": "Galatasaray'da Roland Sallai Gaziantep maçında cezalı duruma düştü!",
@@ -1378,6 +1378,12 @@
       "t": "Italiano'nun raporuyla her şey tersine döndü. Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
       "s": "Trendyol Süper Lig'de ara transferde yapacağı hamleler için çalışmalarını sürdüren Beşiktaş yol haritasını belirledi. Yapılacak takviyelerin yanı sıra yolları ayrılması planlanan isimler de belirlendi. Beşiktaş'ın önceliğinin stoper ve sağ",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-23",
+      "t": "Manchester United ligde kümeye, borsada tepeye oynuyor",
+      "s": "İngiltere Premier Ligi'nde peş peşe aldığı kötü sonuçlarla ligin dibine demir atan Manchester United, yeşil sahalardaki kötü performansının aksine borsada doludizgin ilerliyor. Borsada işlem gören kulüpler arasında piyasa değeri en yüksek o",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1397,8 +1403,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 100,
-      "other": 45
+      "publish": 103,
+      "other": 46
     }
   },
   "video_specials": {
@@ -1813,7 +1819,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 25,
+        "onay": 26,
         "duzeltme": 3,
         "engel": 4
       }
