@@ -142,6 +142,7 @@ def _wire(build, publish=True):
     pub = []
     bot.save_posted = lambda d: None
     bot.write_step_summary = lambda *a, **k: None
+    bot._cup_score_events = lambda n: {}
     bot.fetch_espn_scoreboard = lambda s, lg, d: [EV] if lg == "tur.1" and d == "20261220" else []
     bot.gol_maket.build = build
     bot.video_reels.probe_media = lambda p: {"duration": 22.0}
@@ -150,14 +151,15 @@ def _wire(build, publish=True):
     return pub
 
 
-def test_bot_once_per_match_and_day():
+def test_bot_once_per_match():
     d = {}
     pub = _wire(lambda *a, **k: {"title": "t", "caption": "c"})
     assert bot.try_goal_model_reel(NOW.replace(hour=3), d) is False              # gece
     assert bot.try_goal_model_reel(NOW, d) is True
-    assert bot.try_goal_model_reel(NOW + timedelta(hours=2), d) is False         # aynı gün
-    d["gol_maket"]["last"] = "2026-12-01"
-    assert bot.try_goal_model_reel(NOW, d) is False and len(pub) == 1            # aynı maç
+    assert bot.try_goal_model_reel(NOW + timedelta(hours=2), d) is False and len(pub) == 1   # aynı maç
+    second = dict(EV, home="Galatasaray", away="Göztepe")
+    bot.fetch_espn_scoreboard = lambda s, lg, d: [EV, second] if lg == "tur.1" and d == "20261220" else []
+    assert bot.try_goal_model_reel(NOW, d) is True and len(pub) == 2                             # aynı günün ikinci maçı
 
 
 def test_bot_failures_fall_through():
@@ -192,10 +194,10 @@ def test_cup_report_found_by_content_only():
     assert "36. dakikada" in find("22 Aralık 2026", ["https://x/1"], lambda u: "".join(f"<p>{l}</p>" for l in CUP_TEXT.split("\n")))
 
 
-def test_requested_cup_match_only():
+def test_cup_matches_of_big_four_only():
     ev = dict(label="Türkiye Kupası", home="Fenerbahçe", away="Erzincanspor", tr_date="2026-12-22", home_score="1", away_score="0",
               state="post", start_ts=1.0, id="", home_id="", goals=[], pen=None, ht=None)
-    other = dict(ev, home="Beşiktaş", away="Rizespor")
+    other = dict(ev, home="Göztepe", away="Rizespor")
     now = datetime(2026, 12, 22, 23, 40, tzinfo=bot.TR_TZ)
     names = ("_cup_score_events", "bein_enrich_cup_event", "find_match_articles", "_publish_video_special", "save_posted", "write_step_summary")
     old, old_v, old_b, old_r = {n: getattr(bot, n) for n in names}, bot.video_reels.verify_reel, gm.build, gm.veri.find_cup_report
@@ -216,7 +218,6 @@ def test_requested_cup_match_only():
         assert bot.try_goal_model_cup(now, d) is True
         assert [b[0] for b in built] == ["Fenerbahçe"] and len(pub) == 1
         assert bot.try_goal_model_cup(now, d) is False                           # aynı maç ikinci kez çıkmaz
-        assert bot.try_goal_model_cup(now + timedelta(days=3), {}) is False
     finally:
         for n, f in old.items():
             setattr(bot, n, f)

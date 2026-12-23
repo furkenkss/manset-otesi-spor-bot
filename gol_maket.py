@@ -65,15 +65,6 @@ KITS = {
 }
 
 
-# Türkiye Kupası maçları normalde canlandırılmaz; kullanıcının tek tek istediği maçlar (gün, ev, deplasman).
-# 22.12.2026: furkan bugünkü Fenerbahçe kupa maçını istedi.
-CUP_MATCHES = {("2026-12-22", "Fenerbahçe", "Erzincanspor")}
-
-
-def cup_wanted(ev: dict) -> bool:
-    return (ev.get("tr_date"), ev.get("home"), ev.get("away")) in CUP_MATCHES
-
-
 # ---------------------------------------------------------------- renkler
 
 def _rgb(h: str) -> tuple:
@@ -359,8 +350,9 @@ def render(data: dict, out_mp4: Path) -> None:
 # ---------------------------------------------------------------- hangi maç, hangi gol
 
 def due(data: dict, now_tr: datetime) -> bool:
-    st = data.get(STATE_KEY) or {}
-    return now_tr.hour in HOURS and st.get("last") != now_tr.strftime("%Y-%m-%d")
+    """Yalnız saat penceresi: dört büyüklerin her maçına bir video (kullanıcı isteği 23.12.2026), günlük sınır yok;
+    tekrar kilidi maç başınadır (open_match)."""
+    return now_tr.hour in HOURS
 
 
 def match_key(ev: dict) -> str:
@@ -383,7 +375,6 @@ def note_try(data: dict, ev: dict) -> None:
 def mark_done(data: dict, now_tr: datetime, ev: dict) -> None:
     """Yalnız yayın başarılıysa."""
     st = data.setdefault(STATE_KEY, {})
-    st["last"] = now_tr.strftime("%Y-%m-%d")
     st["done"] = ((st.get("done") or []) + [match_key(ev)])[-60:]
 
 
