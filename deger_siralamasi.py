@@ -3,6 +3,8 @@
 Yalnız elle: workflow `mode=en_degerli` (canlı ya da dry_run). Takımlar kadro değeri yüksekliğinde kule olur, kamera
 20. sıradan zirveye gider, sonunda kaydetmelik tam liste gelir. Veri `content_bank/takim_degerleri.json`: yeni liste
 gelince değerlerle birlikte `key` de değişir (aynı `key` ikinci kez paylaşılmaz). Sayı uydurulmaz, dosyadaki yazılır.
+Kule animasyonunun kendisi (`scene`) geneldir: haftalık gol krallığı ve puan durumu serisi de onu kullanır
+(`haftalik_siralama.py`); her video bir `spec` sözlüğüyle anlatılır, bkz. `value_spec`.
 Fotoğraf ve Transfermarkt tasarımı kullanılmaz; kaynak adı videoda ve açıklamada yazar. Logosu inmeyen takım varsa video çıkmaz.
 """
 from __future__ import annotations
@@ -24,7 +26,7 @@ OUTRO = "Transferler, değerler ve maç sonuçları her gün burada"
 COUNT = 20
 MEDALS = ((255, 205, 70), (205, 214, 228), (222, 150, 92))
 
-GROUND, SCALE = 1370, 800 / 1500   # kulelerin tabanı; 1 milyon € kaç piksel (sıfırdan başlar, oran doğru)
+GROUND, MAX_H = 1370, 800         # kulelerin tabanı ve en yüksek kule (sıfırdan başlar, oran doğru)
 SLOT, TOWER, LOGO = 262, 222, 176
 FOCUS_X = 640                      # sıradaki kulenin ekrandaki yeri
 HOOK = 2.0
@@ -80,12 +82,12 @@ def caption(d: dict) -> str:
 
 
 # ---------------------------------------------------------------- zaman çizelgesi
-def clock() -> tuple[list, float, float]:
-    """Her kulenin (20. -> 1.) odağa geldiği an, listenin geldiği an, toplam süre. Zirveye yaklaştıkça yavaşlar."""
+def clock(count: int = COUNT) -> tuple[list, float, float]:
+    """Her kulenin (sondan 1.'ye) odağa geldiği an, listenin geldiği an, toplam süre. Zirveye yaklaştıkça yavaşlar."""
     times, t = [], HOOK + .45
-    for k in range(COUNT):
+    for k in range(count):
         times.append(t)
-        rank = COUNT - k
+        rank = count - k
         t += .5 if rank > 11 else .72 if rank > 4 else 1.2
     table = times[-1] + 2.9
     return times, table, table + TABLE_LEN
@@ -94,74 +96,141 @@ def clock() -> tuple[list, float, float]:
 def _camera(times: list, dur: float):
     """Kule sırası olarak kamera konumu; duraksız kaysın diye yumuşatılır."""
     n = int(dur * so.FPS) + 2
-    raw = np.interp(np.arange(n) / so.FPS, times, np.arange(COUNT))
+    raw = np.interp(np.arange(n) / so.FPS, times, np.arange(len(times)))
     pad, win = 12, np.hanning(27)[1:-1]
     smooth = np.convolve(np.pad(raw, pad, mode="edge"), win / win.sum(), "valid")
     return lambda t: float(smooth[min(n - 1, int(round(t * so.FPS)))])
 
 
-def _tower(team: dict, rank: int) -> Image.Image:
-    """Tam boy kule. Kendi renginde, üstte ikinci renk şapka; yazılar her karede üstüne çizilir."""
-    main, trim = (tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in team["renk"])
-    h = round(team["deger"] * SCALE)
-    k = np.linspace(1.0, .62, h)[:, None, None] * np.linspace(1.06, .86, TOWER)[None, :, None]
-    img = Image.fromarray(np.clip(np.array(main) * k, 0, 255).astype("uint8"))
+def _tower(it: dict, medal, scale: float, plinth: int, balls: bool) -> Image.Image:
+    """Tam boy kule: üstte değerle orantılı, takım renginde gövde (balls: her birim bir blok ve bir top), altta varsa
+    sıra numarasının kaidesi. Değişen yazılar her karede üstüne çizilir."""
+    main, trim = it["renk"]
+    body = max(14, round(it["deger"] * scale))
+    k = np.linspace(1.0, .62, body)[:, None, None] * np.linspace(1.06, .86, TOWER)[None, :, None]
+    img = Image.new("RGB", (TOWER, body + plinth), (30, 38, 78))
+    img.paste(Image.fromarray(np.clip(np.array(main) * k, 0, 255).astype("uint8")), (0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, TOWER, 13], fill=MEDALS[rank - 1] if rank <= 3 else trim)
-    d.rectangle([0, 0, 5, h], fill=so._mix(trim, main, .6))
-    ink = so.DARK if .3 * main[0] + .59 * main[1] + .11 * main[2] > 150 else so.WHITE
-    img.info["ink"] = ink
+    d.rectangle([0, 0, 5, body], fill=so._mix(trim, main, .6))
+    if balls:
+        n = it["deger"]
+        size = max(8, min(46, int(body / n) - 6))
+        ball = _ball(size)
+        for i in range(n):
+            y = body - round((i + 1) * body / n)
+            d.line([(0, y), (TOWER, y)], fill=so._mix((0, 0, 0), main, .28), width=2)
+            img.paste(ball, (16, y + (round(body / n) - size) // 2 + 1), ball)
+    d.rectangle([0, 0, TOWER, 13], fill=medal or trim)
+    img.info["ink"] = so.DARK if .3 * main[0] + .59 * main[1] + .11 * main[2] > 150 else so.WHITE
     return img
 
 
+def _ball(size: int) -> Image.Image:
+    """Sade futbol topu."""
+    n = size * 4
+    b = Image.new("RGBA", (n, n))
+    d = ImageDraw.Draw(b)
+    d.ellipse([0, 0, n - 1, n - 1], fill=(250, 250, 252), outline=(20, 22, 34), width=max(2, n // 16))
+    c = n / 2
+
+    def pent(cx, cy, rad, turn):
+        return [(cx + rad * np.sin(turn + i * 2 * np.pi / 5), cy - rad * np.cos(turn + i * 2 * np.pi / 5)) for i in range(5)]
+    d.polygon(pent(c, c, n * .19, 0), fill=(20, 22, 34))
+    for i in range(5):
+        a = i * 2 * np.pi / 5
+        d.line([(c + n * .19 * np.sin(a), c - n * .19 * np.cos(a)), (c + n * .36 * np.sin(a), c - n * .36 * np.cos(a))],
+               fill=(20, 22, 34), width=max(2, n // 18))
+        d.polygon(pent(c + n * .42 * np.sin(a), c - n * .42 * np.cos(a), n * .1, a + np.pi), fill=(20, 22, 34))
+    m = Image.new("L", (n, n))
+    ImageDraw.Draw(m).ellipse([0, 0, n - 1, n - 1], fill=255)
+    b.putalpha(m)
+    return b.resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _name_lines(name: str) -> list:
-    return name.split(" ") if len(name) > 11 and " " in name else [name]
+    """Uzun ad en çok iki satır: 'Borussia / Mönchengladbach', 'Baris Alper / Yılmaz'"""
+    if len(name) <= 11 or " " not in name:
+        return [name]
+    words = name.split(" ")
+    cut = min(range(1, len(words)), key=lambda i: max(len(" ".join(words[:i])), len(" ".join(words[i:]))))
+    return [" ".join(words[:cut]), " ".join(words[cut:])]
 
 
-def scene(d: dict, logos: list) -> tuple:
-    teams = d["takimlar"]
-    order = list(range(COUNT))[::-1]            # k. kule -> listedeki sıra
-    times, table_t, dur = clock()
+def _rgb(h: str) -> tuple:
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def value_spec(d: dict) -> dict:
+    """En değerli takımlar videosu. `items` 1. sıradan başlar; `parts(değer)` sayaçta gösterilecek (sayı, birim)."""
+    items = [{"ad": t["ad"], "deger": t["deger"], "renk": tuple(map(_rgb, t["renk"])), "sag": " ".join(value_parts(t["deger"]))}
+             for t in d["takimlar"]]
+    return {"items": items, "parts": value_parts, "tavan": 1500, "hook": ("DÜNYANIN EN DEĞERLİ", "20 TAKIMI"),
+            "hook_alt": "Kadro değerine göre sıralama", "baslik": "EN DEĞERLİ 20 TAKIM", "alt": "Kadro değerine göre",
+            "bilgi": facts(d["takimlar"]), "kaynak": f"Veri: {d['kaynak']}", "cizgi": (1000, "1 MİLYAR €")}
+
+
+def scene(spec: dict, logos: list) -> tuple:
+    """spec -> (kare fonksiyonu, ses). İsteğe bağlı: `kaide` (sıra numarasının kaidesi, px), `top` (her birim bir blok ve
+    top), `cizgi` (değer, yazı), maddelerde `sira` (eşitlikte ortak sıra), `ek` (listede adın yanında), `kirmizi` (düşme hattı)."""
+    items = spec["items"]
+    count = len(items)
+    plinth, line_at = spec.get("kaide", 0), spec.get("cizgi")
+    ranks = [it.get("sira", i) for i, it in enumerate(items, 1)]
+    medals = [MEDALS[i] if i < 3 else None for i in range(count)]
+    scale = (MAX_H - plinth) / (spec.get("tavan") or items[0]["deger"])
+    order = list(range(count))[::-1]            # k. kule -> listedeki sıra
+    times, table_t, dur = clock(count)
     cam = _camera(times, dur)
-    towers = [_tower(teams[i], i + 1) for i in order]
+    towers = [_tower(items[i], medals[i], scale, plinth, spec.get("top", False)) for i in order]
     big = [takim_logo.crest(logos[i], LOGO) for i in order]
-    grid = [takim_logo.crest(lg, 148) for lg in logos]
-    mini = [takim_logo.crest(lg, 48) for lg in logos]
-    fact = facts(teams)
+    cols = 4 if count > 12 else 3
+    gsize = 148 if count > 12 else 180
+    grid = [takim_logo.crest(lg, gsize) for lg in logos]
 
     glows = [(120, 420, 460, (40, 60, 170)), (980, 1250, 500, (16, 120, 110))]
     base = so._background((8, 12, 32), (16, 24, 58), glows)
-    source = f"Veri: {d['kaynak']}"
 
     city = base.copy()                          # kule sahnesinin değişmeyen katmanı
     cd = ImageDraw.Draw(city)
-    so._text(cd, 540, 190, "EN DEĞERLİ 20 TAKIM", 74)
-    so._text(cd, 540, 262, "Kadro değerine göre", 40, so.YELLOW, "Bold")
+    so._text(cd, 540, 190, spec["baslik"], 74, maxw=1000)
+    so._text(cd, 540, 262, spec["alt"], 40, so.YELLOW, "Bold")
     cd.rectangle([0, GROUND, so.W, so.H], fill=(9, 13, 32))
     cd.rectangle([0, GROUND, so.W, GROUND + 4], fill=(70, 86, 150))
-    so._text(cd, 540, 1545, source, 32, so.MUTED, "SemiBold")
+    so._text(cd, 540, 1545, spec["kaynak"], 32, so.MUTED, "SemiBold")
 
     # Kapanış listesi: sayfa düzeni sabit, satırlar kayarak gelir
-    y0, row_h, x0, x1 = 384, 56, 40, 925  # sağ alttaki beğeni/yorum düğmeleri değerleri kapatmasın
+    x0, x1 = 40, 925                            # sağ alttaki beğeni/yorum düğmeleri değerleri kapatmasın
+    row_h = min(88, 1124 // count)
+    y0 = 384 + min(60, (1124 - row_h * count) // 3)
+    cell = row_h - 6
+    fs = 34 if row_h < 66 else 40
+    ls = cell - 2
+    mini = [takim_logo.crest(lg, ls) for lg in logos]
     board = base.copy()
     bd = ImageDraw.Draw(board)
-    so._text(bd, 540, 178, "EN DEĞERLİ 20 TAKIM", 74)
-    for cx, txt in ((272, fact[0]), (808, fact[1])):
+    so._text(bd, 540, 178, spec["baslik"], 74, maxw=1000)
+    for cx, txt in ((272, spec["bilgi"][0]), (808, spec["bilgi"][1])):
         bd.rounded_rectangle([cx - 232, 250, cx + 232, 322], 24, fill=(28, 38, 84))
         so._text(bd, cx, 286, txt, 33, so.YELLOW, "Bold", maxw=430)
-    so._text(bd, 540, 1545, source, 32, so.MUTED, "SemiBold")
+    so._text(bd, 540, 1545, spec.get("liste_kaynak", spec["kaynak"]), 32, so.MUTED, "SemiBold")
     rows = []
-    for i, team in enumerate(teams):
-        r = Image.new("RGB", (x1 - x0, row_h - 6), (20, 28, 64) if i % 2 else (25, 34, 76))
+    for i, it in enumerate(items):
+        r = Image.new("RGB", (x1 - x0, cell), (20, 28, 64) if i % 2 else (25, 34, 76))
         rd = ImageDraw.Draw(r)
-        rd.rectangle([0, 0, int((x1 - x0) * team["deger"] / teams[0]["deger"]), row_h], fill=(38, 54, 120))
-        mid = (row_h - 6) // 2
-        hue = MEDALS[i] if i < 3 else so.WHITE
-        rd.rectangle([0, 0, 7, row_h], fill=MEDALS[i] if i < 3 else (90, 108, 180))
-        so._text(rd, 44, mid, str(i + 1), 32, hue, "ExtraBold")
-        r.paste(mini[i], (80, mid - 24), mini[i])
-        so._text(rd, 146, mid, team["ad"], 34, hue, "Bold", maxw=480, anchor="lm")
-        so._text(rd, x1 - x0 - 22, mid, " ".join(value_parts(team["deger"])), 34, hue, "ExtraBold", maxw=300, anchor="rm")
+        rd.rectangle([0, 0, int((x1 - x0) * it["deger"] / max(1, items[0]["deger"])), row_h], fill=(38, 54, 120))
+        mid = cell // 2
+        hue = medals[i] or so.WHITE
+        rd.rectangle([0, 0, 7, row_h], fill=(235, 60, 70) if it.get("kirmizi") else medals[i] or (90, 108, 180))
+        so._text(rd, 44, mid, str(ranks[i]), fs - 2, hue, "ExtraBold")
+        r.paste(mini[i], (80, mid - ls // 2), mini[i])
+        left = 80 + ls + 18
+        right_w = so._font(fs, "ExtraBold").getlength(it["sag"])
+        end = x1 - x0 - 22 - right_w
+        so._text(rd, x1 - x0 - 22, mid, it["sag"], fs, hue, "ExtraBold", maxw=320, anchor="rm")
+        if it.get("ek"):
+            so._text(rd, end - 26, mid, it["ek"], fs - 8, (176, 190, 226), "Bold", maxw=260, anchor="rm")
+            end -= 26 + so._font(fs - 8, "Bold").getlength(it["ek"])
+        so._text(rd, left, mid, it["ad"], fs, hue, "Bold", maxw=end - left - 20, anchor="lm")
         rows.append(r)
 
     rng = random.Random(7)
@@ -172,17 +241,19 @@ def scene(d: dict, logos: list) -> tuple:
         img = base.copy()
         dr = ImageDraw.Draw(img)
         out = so._ease((t - HOOK + .35) / .35)
-        for j, (txt, size, fill) in enumerate((("DÜNYANIN EN DEĞERLİ", 88, so.WHITE), ("20 TAKIMI", 168, so.YELLOW))):
+        for j, (txt, size, fill) in enumerate(((spec["hook"][0], 88, so.WHITE), (spec["hook"][1], 168, so.YELLOW))):
             so._text(dr, 540 - out * 1100 * (1 if j else -1), (330, 470)[j], txt, size, fill, maxw=940)
-        so._text(dr, 540, 600 - out * 900, "Kadro değerine göre sıralama", 42, so.MUTED, "Bold")
+        so._text(dr, 540, 600 - out * 900, spec["hook_alt"], 42, so.MUTED, "Bold")
         for i, g in enumerate(grid):
             z = so._back((t + .25 - i * .016) / .38) * (1 + .035 * np.sin(5 * t + i))
-            size = int(148 * z)
+            size = int(gsize * z)
             if size < 8:
                 continue
             g2 = g.resize((size, size), Image.Resampling.BILINEAR)
-            cx, cy = 540 + (i % 4 - 1.5) * 206, 750 + (i // 4) * 172
-            cy += so._ease((t - HOOK + .5 - (i % 4) * .03) / .5) * 1300
+            in_row = min(cols, count - i // cols * cols)  # eksik son sıra ortalanır
+            cx = 540 + (i % cols - (in_row - 1) / 2) * (206 if cols == 4 else 260)
+            cy = 750 + (i // cols) * (172 if cols == 4 else 206)
+            cy += so._ease((t - HOOK + .5 - (i % cols) * .03) / .5) * 1300
             img.paste(g2, (int(cx - size / 2), int(cy - size / 2)), g2)
         return img
 
@@ -190,12 +261,13 @@ def scene(d: dict, logos: list) -> tuple:
         img = city.copy()
         dr = ImageDraw.Draw(img)
         c = cam(t)
-        line = GROUND - round(1000 * SCALE)
-        first = COUNT - 1 - sum(x["deger"] >= 1000 for x in teams)  # barajın altındaki son kule
-        glow = so._ease((c - first + 1.2) / 1.2)
-        for x in range(-int(c * SLOT) % 44 - 44, so.W, 44):  # 1 milyar € çizgisi kameraya göre akar
-            dr.rectangle([x, line - 2, x + 24, line + 2], fill=so._mix(so.YELLOW, (60, 72, 130), glow))
-        so._text(dr, 1046, line - 28, "1 MİLYAR €", 34, so._mix(so.YELLOW, (110, 124, 180), glow), "Bold", anchor="rm")
+        if line_at:                             # eşik çizgisi kameraya göre akar, eşiği aşan ilk kulede yanar
+            line = GROUND - plinth - round(line_at[0] * scale)
+            first = count - 1 - sum(x["deger"] >= line_at[0] for x in items)
+            glow = so._ease((c - first + 1.2) / 1.2)
+            for x in range(-int(c * SLOT) % 44 - 44, so.W, 44):
+                dr.rectangle([x, line - 2, x + 24, line + 2], fill=so._mix(so.YELLOW, (60, 72, 130), glow))
+            so._text(dr, 1046, line - 28, line_at[1], 34, so._mix(so.YELLOW, (110, 124, 180), glow), "Bold", anchor="rm")
         champion = so._ease((t - times[-1] - .35) / .5)
         q = t - times[-1] - .3
         if q > 0:
@@ -204,35 +276,40 @@ def scene(d: dict, logos: list) -> tuple:
                 if 300 < yy < GROUND - 14:
                     xx, w = x + 26 * np.sin(ph + 3 * q), 4 + 7 * abs(np.cos(ph + 6 * q))
                     dr.rectangle([xx - w, yy - 6, xx + w, yy + 6], fill=col)
-        for k in range(COUNT):
+        for k in range(count):
             x = FOCUS_X + (k - c) * SLOT - TOWER / 2 - champion * (FOCUS_X - 540)
             if not -SLOT < x < so.W:
                 continue
-            g = (t - times[k] + .5) / (.55 if k < COUNT - 3 else .95)
+            g = (t - times[k] + .5) / (.55 if k < count - 3 else .95)
             if g <= 0:
                 continue
-            team, tw = teams[order[k]], towers[k]
+            it, tw = items[order[k]], towers[k]
             grow = so._ease(g)
             h = max(1, round(tw.height * grow))
             x = round(x)
             y = GROUND - h
             img.paste(tw.crop((0, 0, TOWER, h)) if h < tw.height else tw, (x, y))
             cx = x + TOWER // 2
-            if h > 130:
-                so._text(dr, cx, GROUND - 62, str(COUNT - k), 88, tw.info["ink"], maxw=TOWER - 30)
-            if h > 240:
-                num, unit = value_parts(team["deger"] * min(1, grow))
-                so._text(dr, cx, y + 62, num, 74, tw.info["ink"], maxw=TOWER - 24)
-                so._text(dr, cx, y + 118, unit, 36, tw.info["ink"], "Bold")
+            if plinth and h > plinth:           # kaide kulenin altında sabit durur, gövde üstünde yükselir
+                img.paste((30, 38, 78), (x, GROUND - plinth, x + TOWER, GROUND))
+            if h > max(130, plinth):
+                so._text(dr, cx, GROUND - 62, str(ranks[order[k]]), 88, so.WHITE if plinth else tw.info["ink"], maxw=TOWER - 30)
             z = so._back(g * 1.3)
             size = max(8, int(LOGO * z))
-            lg = big[k] if size == LOGO else big[k].resize((size, size), Image.Resampling.BILINEAR)
             ly = y - 16 - size
-            if k >= COUNT - 3:
-                col = MEDALS[COUNT - 1 - k]
+            num, unit = spec["parts"](it["deger"] * min(1, grow))
+            if h - plinth > 150 and h > 240:    # değer gövdeye sığıyorsa içinde, kısa kulede logonun üstünde
+                tx, room = (cx + 24, TOWER - 84) if spec.get("top") else (cx, TOWER - 24)
+                so._text(dr, tx, y + 62, num, 74, tw.info["ink"], maxw=room)
+                so._text(dr, tx, y + 118, unit, 36, tw.info["ink"], "Bold", maxw=room)
+            elif tw.height - plinth <= 150 or tw.height <= 240:
+                so._text(dr, cx, ly - 38, f"{num} {unit}", 50, so.WHITE, "ExtraBold", maxw=SLOT - 10)
+            lg = big[k] if size == LOGO else big[k].resize((size, size), Image.Resampling.BILINEAR)
+            if k >= count - 3:
+                col = MEDALS[count - 1 - k]
                 dr.ellipse([cx - size // 2 - 9, ly - 9, cx + size // 2 + 9, ly + size + 9], fill=col)
             img.paste(lg, (cx - size // 2, ly), lg)
-            for j, ln in enumerate(_name_lines(team["ad"])):
+            for j, ln in enumerate(_name_lines(it["ad"])):
                 so._text(dr, cx, GROUND + 42 + j * 42, ln, 38, so.WHITE, "ExtraBold", maxw=SLOT - 14)
         return img
 
@@ -262,7 +339,7 @@ def scene(d: dict, logos: list) -> tuple:
     a.whoosh(HOOK - .4, .6)
     for k, t in enumerate(times):
         a.tone(t - .1, 330 * 2 ** (k / 12), .3, .13, 9)
-        if k >= COUNT - 3:
+        if k >= count - 3:
             a.whoosh(t - .5, .6)
             a.kick(t + .3, .6)
     a.fanfare(times[-1] + .4, .2)
@@ -270,10 +347,14 @@ def scene(d: dict, logos: list) -> tuple:
     return frame, a
 
 
+def render(spec: dict, logos: list, out_path) -> str:
+    frame, audio = scene(spec, logos)
+    return so._encode(frame, audio, out_path)
+
+
 def build(d: dict, out_path) -> str:
     logos = [takim_logo.get(t["ad"]) for t in d["takimlar"]]
     missing = [t["ad"] for t, lg in zip(d["takimlar"], logos) if lg is None]
     if missing:
         raise RuntimeError(f"Logosu inmeyen takım: {', '.join(missing)}")
-    frame, audio = scene(d, logos)
-    return so._encode(frame, audio, out_path)
+    return render(value_spec(d), logos, out_path)

@@ -48,7 +48,7 @@ def test_bad_list_rejected():
 def test_frames():
     times, table, dur = ds.clock()
     assert len(times) == 20 and times == sorted(times) and dur < 40
-    frame, audio = ds.scene(D, [Image.new("RGBA", (200, 200), (200, 30, 30, 255))] * 20)
+    frame, audio = ds.scene(ds.value_spec(D), [Image.new("RGBA", (200, 200), (200, 30, 30, 255))] * 20)
     assert audio.dur == dur
     for t in (0, .5, 1.9, *times, table - .01, table + .1, dur):
         img = frame(t)

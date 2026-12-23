@@ -4014,27 +4014,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             write_step_summary("POST+STORY - HAFTA SONU REHBERİ", "Hafta Sonu Maç Rehberi", f"{len(rows)} maç")
             return True
 
-    # 2. PAZARTESİ AKŞAM SÜPER LİG PUAN DURUMU POST (20 TSİ) — Sıralama okları ▲/▼/— ile
-    # Pazar gecesi carousel'ı tabloyu zaten paylaştıysa pazartesi tekrar etme
-    if mode == "post" and day.weekday() == 0 and 18 <= h <= 23 and "standings" not in done_specials \
-            and "standings_daily" not in done_specials \
-            and "standings_daily" not in data.get("special_days", {}).get(yesterday_key, []):
-        st = build_superlig_standings_slide(data, date_str, "Haftanın kapanış tablosu", POST_IMAGE)
-        if st:
-            top = "\n".join(f"{r['pos']}. {r['team']} {r['pts']}P" for r in st[:6])
-            caption = sanitize_and_validate_caption(
-                "[SÜPER LİG] Haftanın kapanışında puan durumu\n\n" + top
-                + "\n\nSizce sezon sonunda şampiyon kim olur? Yorumlarda paylaşın.\n"
-                + random.choice(SHARE_CTAS)
-                + "\n@mansetotesispor\n#süperlig #puandurumu #futbol #galatasaray #fenerbahçe #beşiktaş #trabzonspor"
-            )
-            _arm_special(data, done_specials, "standings")
-            _special_post_done(data, done_specials, "standings", count_key, publish_feed_post(upload_to_imgbb(POST_IMAGE), caption))
-            if "standings" not in done_specials:
-                done_specials.append("standings")
-            save_posted(data)
-            write_step_summary("POST - PUAN DURUMU", "Süper Lig Puan Durumu", "Haftalık tam tablo")
-            return True
+    # 2. Pazartesi puan durumu kartı kaldırıldı (23.12.2026): tablo salı günü animasyonlu seri olarak çıkar (haftalik_siralama.py)
 
     # 3. PAZAR ÖĞLE EFSANELER SERİSİ POST (14 TSİ)
     if mode == "post" and day.weekday() == 6 and 12 <= h <= 17 and "legends" not in done_specials:
@@ -6859,6 +6839,7 @@ import gol_maket
 import gunluk_seri
 import oyun_reels
 import deger_siralamasi
+import haftalik_siralama
 from neutral_headline import apply_neutral_title
 import foto_uygunluk
 import cizim_denetcisi
@@ -7466,6 +7447,39 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def try_ranking_series_reel(now_tr: datetime, data: dict, kind: str) -> bool:
+    """Haftalık animasyonlu seri (haftalik_siralama.py). kind: 'puan' ya da 'gol'. Üretim ya da yayın başarısızsa False:
+    tur normal akışla sürer, aynı gün bir kez daha denenir."""
+    haftalik_siralama.note_try(data, now_tr, kind)
+    try:
+        ep = haftalik_siralama.pick(data, kind, now_tr)
+        if not ep:
+            print("[SIRALAMA] Yayınlanacak lig yok; tur normal akışla sürüyor.")
+            save_posted(data)
+            return False
+        ok, why = video_reels.verify_reel(OUTPUT_REEL, haftalik_siralama.render(ep, OUTPUT_REEL))
+        print(f"[SIRALAMA] {haftalik_siralama.title(ep)} ({why})")
+        if not ok:
+            save_posted(data)
+            return False
+    except Exception as exc:
+        print(f"::warning::[SIRALAMA] Video üretilemedi, normal akış sürüyor: {str(exc)[:200]}")
+        save_posted(data)
+        return False
+    follow_outro.set_next_reason(haftalik_siralama.OUTRO[kind])
+    cap = haftalik_siralama.caption(kind, ep["label"], ep["rows"], ep["when"])
+    before = json.loads(json.dumps(data[haftalik_siralama.STATE_KEY]))
+    haftalik_siralama.mark_done(data, now_tr, ep)  # önce işaretle: sonucu belirsiz yayın ikinci kez çıkmasın
+    save_posted(data)
+    if not _publish_video_special(data, now_tr, cap, {"credit": "", "records": []}, f"siralama {kind} {ep['league']}"):
+        data[haftalik_siralama.STATE_KEY] = before
+        save_posted(data)
+        return False
+    write_step_summary("REEL - HAFTALIK SIRALAMA", haftalik_siralama.title(ep), f"{len(ep['rows'])} satır")
+    shorts_telegram.send_reel_for_shorts(OUTPUT_REEL, haftalik_siralama.title(ep), "standings")
+    return True
+
+
 def run_value_ranking(now_tr: datetime, data: dict) -> bool:
     """Yalnız elle (mode=en_degerli): en değerli 20 takım animasyonu (deger_siralamasi.py). Aynı liste ikinci kez paylaşılmaz."""
     try:
@@ -7587,8 +7601,8 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
 
 
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
-    """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > Salı akşamı
-    Süper Lig puan durumu animasyonu > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
+    """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > haftalık
+    puan durumu / gol krallığı serisi > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
     day = now_tr.strftime("%Y-%m-%d")
     vs = data.setdefault("video_specials", {})
     for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
@@ -7647,32 +7661,12 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     if try_goal_model_reel(now_tr, data):
         return True
 
-    # 2. Süper Lig puan durumu (Salı 17-23, haftada bir)
-    week = now_tr.strftime("%G-%V")
-    if now_tr.weekday() == 1 and 17 <= h <= 23 and data.get("video_standings_week") != week:
-        rows = fetch_superlig_standings(limit=None)
-        data["video_standings_week"] = week
-        if len(rows) >= 10:
-            for r in rows:
-                r["team"] = normalize_tr_sports_name(r["team"])
-                gd = str(r.get("gd", "0"))
-                r["gd"] = gd if gd.startswith(("-", "+")) or gd == "0" else f"+{gd}"
-            res = video_reels.render_data_reel(
-                data_reels.render_standings_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-                duration=14.0, rows=rows, title="Süper Lig puan durumu", subtitle=f"{rows[0].get('p', '')}. hafta sonrası",
-                source_note="Veri: ESPN", brand=brand, highlight=("galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor"),
-                logo_fn=takim_logo.get)
-            done.append("standings")
-            if res:
-                top = "\n".join(f"{r['pos']}. {r['team']} {r['pts']} puan" for r in rows[:5])
-                cap = (f"[SÜPER LİG PUAN DURUMU]\n\n{top}\n\nŞampiyonluk yarışını kim kazanır? Yorumlara yaz.\n\n"
-                       "@mansetotesispor\n#süperlig #puandurumu #futbol #ManşetÖtesiSpor")
-                if _publish_video_special(data, now_tr, cap, res, "standings"):
-                    write_step_summary("REEL - PUAN DURUMU", "Süper Lig", f"{len(rows)} takım")
-                    shorts_telegram.send_reel_for_shorts(
-                        OUTPUT_REEL, f"Süper Lig Puan Durumu | {rows[0].get('p', '')}. Hafta Sonrası", "standings")
-                return True
+    # 2. Haftalık animasyonlu seri: salı puan durumu, perşembe gol krallığı (17-18, olmazsa 22)
+    kind = haftalik_siralama.due(data, now_tr)
+    if kind and try_ranking_series_reel(now_tr, data, kind):
+        done.append("siralama_" + kind)
         save_posted(data)
+        return True
 
     # 3. Derbi simülasyonu / kariyerden tahmin (19-21, iki günde bir)
     if try_game_reel(now_tr, data):
@@ -7994,6 +7988,10 @@ def main():
     if not guard_ok:
         return
 
+    if FORCE_MODE in ("puan_durumu", "gol_kralligi"):  # elle: haftalık serinin sıradaki bölümü
+        if not try_ranking_series_reel(now_tr, data, "puan" if FORCE_MODE == "puan_durumu" else "gol"):
+            print("::warning::Haftalık sıralama Reels'i paylaşılmadı.")
+        return
     if FORCE_MODE == "en_degerli":  # yalnız elle; canlıda da çalışır
         if not run_value_ranking(now_tr, data):
             print("::warning::En değerli takımlar Reels'i paylaşılmadı.")
