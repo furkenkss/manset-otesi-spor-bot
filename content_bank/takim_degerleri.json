@@ -1,0 +1,26 @@
+{
+  "key": "kadro-degeri-2026-12",
+  "kaynak": "Transfermarkt",
+  "takimlar": [
+    {"ad": "Manchester City", "deger": 1490, "lig": "Premier Lig", "renk": ["#6CABDD", "#FFFFFF"]},
+    {"ad": "Real Madrid", "deger": 1470, "lig": "La Liga", "renk": ["#F4F5FA", "#E3B341"]},
+    {"ad": "PSG", "deger": 1380, "lig": "Ligue 1", "renk": ["#0A4A8F", "#E30613"]},
+    {"ad": "Barcelona", "deger": 1350, "lig": "La Liga", "renk": ["#A50044", "#2A62C9"]},
+    {"ad": "Arsenal", "deger": 1330, "lig": "Premier Lig", "renk": ["#DB0007", "#FFFFFF"]},
+    {"ad": "Liverpool", "deger": 1150, "lig": "Premier Lig", "renk": ["#B5121B", "#F6D27A"]},
+    {"ad": "Chelsea", "deger": 1140, "lig": "Premier Lig", "renk": ["#1450B4", "#FFFFFF"]},
+    {"ad": "Bayern Münih", "deger": 1040, "lig": "Bundesliga", "renk": ["#DC052D", "#FFFFFF"]},
+    {"ad": "Tottenham", "deger": 842, "lig": "Premier Lig", "renk": ["#EDEFF5", "#2B4A9B"]},
+    {"ad": "Manchester United", "deger": 805, "lig": "Premier Lig", "renk": ["#C70101", "#FBE122"]},
+    {"ad": "Brighton", "deger": 754, "lig": "Premier Lig", "renk": ["#0057B8", "#FFFFFF"]},
+    {"ad": "Inter", "deger": 713, "lig": "Serie A", "renk": ["#1D6FD0", "#D9DDE6"]},
+    {"ad": "Bournemouth", "deger": 704, "lig": "Premier Lig", "renk": ["#C3000E", "#E8E8E8"]},
+    {"ad": "Atletico Madrid", "deger": 677, "lig": "La Liga", "renk": ["#CB3524", "#3E62C4"]},
+    {"ad": "Newcastle United", "deger": 673, "lig": "Premier Lig", "renk": ["#3A3D47", "#FFFFFF"]},
+    {"ad": "Aston Villa", "deger": 664, "lig": "Premier Lig", "renk": ["#7A1F45", "#95BFE5"]},
+    {"ad": "Brentford", "deger": 654, "lig": "Premier Lig", "renk": ["#D20000", "#FFFFFF"]},
+    {"ad": "Como", "deger": 623, "lig": "Serie A", "renk": ["#1F66B8", "#CFE3F7"]},
+    {"ad": "Borussia Dortmund", "deger": 620, "lig": "Bundesliga", "renk": ["#FDE100", "#1A1A1A"]},
+    {"ad": "Juventus", "deger": 563, "lig": "Serie A", "renk": ["#E9EAEE", "#23252C"]}
+  ]
+}
