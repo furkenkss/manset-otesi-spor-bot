@@ -325,14 +325,14 @@
       "originals": 2
     },
     "2026-12-23": {
-      "reels": 8,
+      "reels": 9,
       "posts": 6,
       "stories": 15,
       "breaking": 3,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-23T20:28:10.346078+03:00",
+  "last_post_iso": "2026-12-23T22:12:53.689712+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
   "last_source": "Fotospor",
   "last_category": "KADIN FUTBOLU",
@@ -616,7 +616,7 @@
     "1324": 1797946845.6029034,
     "breaking-14": 1798035854.2030566,
     "1427": 1798036063.8203325,
-    "1912": 1797966796.4396012,
+    "1912": 1798053173.6912158,
     "0542": 1798004573.1821144,
     "0612": 1798006371.3767338,
     "1242": 1798029767.7696877,
@@ -658,14 +658,6 @@
   "daily_report_sent": "2026-12-22",
   "account_guard": {
     "log": [
-      [
-        1797879400.3,
-        "feed"
-      ],
-      [
-        1797879523.7,
-        "story"
-      ],
       [
         1797880746.9,
         "feed"
@@ -941,6 +933,10 @@
       [
         1798050763.9,
         "story"
+      ],
+      [
+        1798053377.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -955,7 +951,7 @@
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "f08de2e626",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -965,14 +961,6 @@
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797961620.9,
-        "c57b24f33498af0e"
-      ],
-      [
-        1797964773.4,
-        "b84dbe73cfa00841"
-      ],
       [
         1797967240.0,
         "74c8c5e35df2b291"
@@ -1056,6 +1044,10 @@
       [
         1798047179.7,
         "f55199cc6658d8fd"
+      ],
+      [
+        1798053377.2,
+        "46ffd27057207893"
       ]
     ],
     "cooldown_warmup": true,
@@ -1433,8 +1425,8 @@
       "limit": 3
     },
     "2026-12-23": {
-      "publish": 137,
-      "other": 59
+      "publish": 142,
+      "other": 60
     }
   },
   "video_specials": {
@@ -1848,7 +1840,7 @@
         "engel": 1
       },
       "2026-12-23": {
-        "onay": 35,
+        "onay": 36,
         "duzeltme": 3,
         "engel": 5
       }
@@ -1859,10 +1851,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797961654.9,
-        "1325758383064143"
-      ],
       [
         1797967275.3,
         "2090879121629867"
@@ -1938,6 +1926,10 @@
       [
         1798047213.4,
         "2600989187032550"
+      ],
+      [
+        1798053412.9,
+        "975529765497079"
       ]
     ]
   },
@@ -1965,14 +1957,17 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-22": 1
+      "2026-12-23": 1
     },
-    "no": 1,
-    "last": "2026-12-22",
+    "no": 2,
+    "last": "2026-12-23",
     "recent": [
       "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
       "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
-      "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı"
+      "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
+      "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
+      "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
+      "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi"
     ]
   },
   "deger_siralamasi": {
