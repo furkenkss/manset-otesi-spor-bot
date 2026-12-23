@@ -276,13 +276,21 @@ def read_const(path: Path, name: str):
 def fetch_items(sources: list[dict], limit: int = 15) -> list[dict]:
     import calendar
     import html
+    import socket
     from concurrent.futures import ThreadPoolExecutor
 
     import feedparser
+    socket.setdefaulttimeout(12)  # feedparser'ın kendi zaman aşımı yok
 
     def one(src):
         try:
-            feed = feedparser.parse(requests.get(src["url"], timeout=10, headers={"User-Agent": "Mozilla/5.0"}).content)
+            try:
+                body = requests.get(src["url"], timeout=10, headers={"User-Agent": "Mozilla/5.0"}).content
+            except requests.ConnectionError:  # AA bu istemci adıyla bağlantıyı kesiyor; feedparser kendi adıyla okur (bot gibi)
+                body = src["url"]
+            feed = feedparser.parse(body)
+            if not feed.entries and feed.get("bozo"):
+                raise feed.bozo_exception
         except Exception as exc:  # noqa: BLE001
             print(f"RSS hatası ({src['source']}): {type(exc).__name__}")
             return []

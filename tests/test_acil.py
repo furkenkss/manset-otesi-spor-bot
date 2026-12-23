@@ -214,4 +214,9 @@ assert bot.pick_breaking_article([cand("Fenerbahçe kupada rakibini farklı yend
 os.environ["ACIL_HABER"] = json.dumps({"titles": [R1], "sources": ["AjansSpor"]})
 assert bot.pick_breaking_article([cand(R2)]) == (None, False)
 assert "ACIL_HABER: ${{ inputs.acil_haber }}" in text and "      acil_haber:" in text
+# 11) Yalnız genel sözcükler ortaksa ayrı haber sayılır; kişi adı ortaksa aynı haber
+import editorial_team as et  # noqa: E402
+G = "Barış Göktürk, Fenerbahçe'deki görevlerinden istifa etti! Sebeplerini tek tek açıkladı"
+assert not et.is_same_topic_within_24h(G, ["İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı"])[0]
+assert et.is_same_topic_within_24h(G, ["Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti"])[0]
 print("test_acil: TAMAM")
