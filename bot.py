@@ -6858,6 +6858,7 @@ import data_reels
 import gol_maket
 import gunluk_seri
 import oyun_reels
+import quiz_reels
 import deger_siralamasi
 from neutral_headline import apply_neutral_title
 import foto_uygunluk
@@ -7466,6 +7467,34 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def try_quiz_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """3 soruluk quiz (quiz_reels.py): oyun Reels'i çıkmayan akşamlarda, en az 3 günde bir, pazar hariç; bir Reels turunun yerine.
+    Üretim ya da yayın başarısızsa False: tur normal haber Reels'iyle sürer."""
+    if not demo and not quiz_reels.due(data, now_tr):
+        return False
+    quiz_reels.note_try(data, now_tr)
+    try:
+        item = quiz_reels.pick(data, now_tr)
+        if not item:
+            print("[QUIZ] Yeni soru kalmadı; tur normal akışla sürüyor.")
+            return False
+        quiz_reels.build(item, OUTPUT_REEL)
+        ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
+        print(f"[QUIZ] {item['key']} ({why})")
+        if not ok:
+            return False
+    except Exception as exc:
+        print(f"::warning::[QUIZ] Video üretilemedi, normal akış sürüyor: {str(exc)[:160]}")
+        return False
+    follow_outro.set_next_reason(quiz_reels.OUTRO)
+    if not _publish_video_special(data, now_tr, quiz_reels.caption(item), {"credit": "", "records": []}, item["key"]):
+        return False
+    quiz_reels.mark_done(data, now_tr, item)
+    save_posted(data)
+    write_step_summary("REEL - QUIZ", item["title"], item["key"])
+    return True
+
+
 def run_value_ranking(now_tr: datetime, data: dict) -> bool:
     """Yalnız elle (mode=en_degerli): en değerli 20 takım animasyonu (deger_siralamasi.py). Aynı liste ikinci kez paylaşılmaz."""
     try:
@@ -7676,6 +7705,10 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
 
     # 3. Derbi simülasyonu / kariyerden tahmin (19-21, iki günde bir)
     if try_game_reel(now_tr, data):
+        return True
+
+    # Quiz: oyun Reels'i çıkmayan akşamlarda (19-21, en az 3 günde bir, pazar hariç)
+    if try_quiz_reel(now_tr, data):
         return True
 
     # Günlük seri "Gecenin 3 olayı"
@@ -7919,6 +7952,12 @@ def main():
             print("::error::oyun modu yalnız deneme modunda (dry_run) çalışır.")
         elif not try_game_reel(now_tr, data, demo=True):
             print("::warning::Deneme: oyun Reels'i üretilemedi.")
+        return
+    if FORCE_MODE == "quiz":  # yalnız deneme modu
+        if not DRY_RUN:
+            print("::error::quiz modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not try_quiz_reel(now_tr, data, demo=True):
+            print("::warning::Deneme: quiz Reels'i üretilemedi.")
         return
     if FORCE_MODE == "gol_maket":  # yalnız deneme modu: son 8 günün maçlarından bir gol videosu
         if not DRY_RUN:  # canlıda yalnız kullanıcının istediği kupa maçı elle paylaşılabilir
