@@ -255,11 +255,9 @@ for uretec in (bozuk, patlayan):
     assert ya.build(art, foto, gecici / "k.jpg", data, NOW, generate=uretec) is None
     assert len(cagri) == 1 and art["_ayrilik"] == {} and data == {}
 
-# Ayrılık değilse ya da fotoğraf yoksa Gemini hiç çağrılmaz
+# Ayrılık değilse Gemini hiç çağrılmaz
 cagri.clear()
 assert ya.build({"title": "Trabzonspor antrenman yaptı", "summary": ""}, foto, gecici / "k.jpg", {}, NOW, generate=bozuk) is None
-assert ya.build({"title": BASLIK, "summary": METIN}, None, gecici / "k.jpg", {}, NOW, generate=bozuk) is None
-assert ya.build({"title": BASLIK, "summary": METIN}, gecici / "yok.jpg", gecici / "k.jpg", {}, NOW, generate=bozuk) is None
 assert cagri == []
 
 
@@ -288,7 +286,22 @@ ya.render = lambda *a: None
 data = {}
 assert ya.build({"title": BASLIK, "summary": METIN}, foto, gecici / "k.jpg", data, NOW, generate=calisan) is None
 assert not data["yollar_ayrildi"].get("son")
+# Fotoğraf yoksa ya da doğrulanamazsa kart yine çizilir, fotoğrafsız; photo_fn ada göre fotoğraf seçer
+gelen = []
+ya.render = lambda stil, info, photo, out, day, focus, rival, credit="": gelen.append((photo, credit)) or out
+for foto_ver, ek in ((None, {}), (gecici / "yok.jpg", {}), (None, {"photo_fn": lambda i: (foto, "Foto: X")}),
+                     (foto, {"photo_fn": lambda i: (None, "")})):
+    assert ya.build({"title": BASLIK, "summary": METIN}, foto_ver, gecici / "k.jpg", {}, NOW, generate=calisan, **ek)
+assert gelen == [(None, ""), (None, ""), (foto, "Foto: X"), (None, "")]
 ya.render = asil_render
+# Fotoğrafsız tasarımda <img foto> yok, kulüp logosu var
+for stil in ya.STYLES:
+    govde = ya.page(stil, tam, GUN, RENK, None, ODAK)
+    assert govde and "foto.jpg" not in govde and "logo.png" in govde, stil
+# Sportif A.Ş. üyeliği kulüp yönetim kurulu üyeliği diye yazılmaz
+imanov = {"kesin": True, "ad": "Emin İmanov", "kulup": "Galatasaray", "gorev": "Yönetim Kurulu Üyesi"}
+kap = "Bağımsız Yönetim Kurulu üyesi Emin İmanov, Sportif A.Ş Bağımsız Yönetim Kurulu üyeliğinden istifa etti."
+assert ya.validate(imanov, "Galatasaray'da istifa", kap)["gorev"] == "Sportif A.Ş. Yönetim Kurulu Üyesi"
 
 # ---------------------------------------------------------------- BİLİNEN HATALAR (doğru beklenti)
 
