@@ -125,14 +125,6 @@
   ],
   "today_items": [
     {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti",
-      "sum": "Chobani'nin kurucusu ve CEO'su Hamdi Ulukaya, Fenerbahçe'ye desteğinin koşulsuz şekilde süreceğini kaydetti. . turunda Fenerbahçe ile Erzincan Futbol Yatırımları'nın Chobani Stadı'nda oynadığı müsabaka öncesi AA muhabirinin sorularını yanıt",
-      "link": "https://www.aa.com.tr/tr/spor/chobani-yonetim-kurulu-baskani-hamdi-ulukaya-fenerbahceye-desteginin-surecegini-belirtti/4168201",
-      "d": "2026-12-23"
-    },
-    {
       "category": "KADIN BASKETBOLU",
       "source": "A Spor",
       "title": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
@@ -407,19 +399,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798028207.2970262,
-      "kw": [
-        "ayrıldı",
-        "dusart",
-        "faktoring",
-        "frederic",
-        "galatasaray",
-        "yollar",
-        "çağdaş"
-      ],
-      "title": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı!"
-    },
     {
       "ts": 1798032010.4648812,
       "kw": [
@@ -714,7 +693,7 @@
     "breaking-09": 1798105566.6683655,
     "breaking-10": 1798107831.0270371,
     "1139": 1798112416.2255852,
-    "breaking-12": 1798028631.9866784,
+    "breaking-12": 1798115047.9088774,
     "1732": 1798063322.46233,
     "breaking-18": 1798050225.0558555,
     "1834": 1798068279.752144,
@@ -1184,12 +1163,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Trabzonspor'dan Filistin'e destek mesajı \"1 Ocak'ta Filistin için Galata'dayız\"",
-      "s": "Trendyol Süper Lig'in 16. haftasında Trabzonspor ile Kocaelispor, Şenol Güneş Spor Kompleksi'nde karşılaştı. Trabzonsporlu oyuncular \"Herkes sussa biz susmayız, 1 Ocak'ta Filistin için Galata'dayız!\" yazılı pankartla sahaya çıktı.",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-21",
       "t": "Trabzonspor 0-1 Kocaelispor",
