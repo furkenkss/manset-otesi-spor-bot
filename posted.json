@@ -136,17 +136,10 @@
     "https://ajansspor.com/haber/kayserispor-yonetimi-devam-edecekti-atila-gerin-istifa-etti-741913",
     "https://www.ntvspor.net/futbol/galeri-besiktas-menajeriyle-gorusup-25-yillik-sozlesmeyi-masaya-koydu-italianodan-transfere-onay-435337",
     "https://www.fotomac.com.tr/video-haber/videoizle/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle",
-    "https://ajansspor.com/haber/goztepe-0-1-corum-fk-mac-sonucu-or-ztkda-son-dakika-golu-741923"
+    "https://ajansspor.com/haber/goztepe-0-1-corum-fk-mac-sonucu-or-ztkda-son-dakika-golu-741923",
+    "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Galatasaray, RAMS Park'ın zeminini yeniliyor",
-      "sum": "Sezon içinde yeni çim serilen RAMS Park'ın zemininde oluşan bozulma sebebiyle sarı-kırmızılı kulüp, bir kez daha yenileme çalışması başlattı. Ligin 16. haftasındaki Corendon Alanyaspor müsabakasının ardından RAMS Park'ın zeminini kaldıran k",
-      "link": "https://www.aa.com.tr/tr/spor/galatasaray-rams-parkin-zeminini-yeniliyor/4168825",
-      "d": "2026-12-23"
-    },
     {
       "category": "KADIN FUTBOLU",
       "source": "Fotospor",
@@ -320,6 +313,16 @@
       "link": "https://www.fotomac.com.tr/video-haber/videoizle/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle",
       "img": "https://iaftm.tmgrup.com.tr/df9592/1200/675/0/0/800/450?u=https://iftm.tmgrup.com.tr/2026/12/24/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle-1798120182650.jpeg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "NTV Spor",
+      "title": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı",
+      "title_orig": "En iyi ikinci teklif Beşiktaş'tan! 4 takımın hedefindeki Danilo kararını verdi",
+      "sum": "Botafogo forması giyen 25 yaşındaki orta saha oyuncusu Danilo için Beşiktaş 18.5 milyon euro teklif etti. Dinamo Moskova 19 milyon euro ile en yüksek teklifi verirken, Palmeiras 15 milyon euro ve bir İngiliz kulübü 17 milyon euro önerdi. Da",
+      "link": "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332",
+      "img": "https://images.ntvspor.net/images/danilo-775887.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -365,15 +368,15 @@
     "2026-12-24": {
       "reels": 9,
       "posts": 7,
-      "stories": 13,
+      "stories": 14,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T20:27:51.874410+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "Fotomaç",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -653,6 +656,20 @@
         "şeridi"
       ],
       "title": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı!"
+    },
+    {
+      "ts": 1798134478.6552742,
+      "kw": [
+        "beşiktaş",
+        "danilo",
+        "hedefindeki",
+        "ikinci",
+        "kararını",
+        "takımın",
+        "teklif",
+        "verdi"
+      ],
+      "title": "En iyi ikinci teklif Beşiktaş'tan! 4 takımın hedefindeki Danilo kararını verdi"
     }
   ],
   "posted_scores": [
@@ -697,7 +714,6 @@
     "1642": 1798130569.3006968,
     "0742": 1798098174.3221605,
     "1727": 1798133271.8758078,
-    "1739": 1797961227.2166715,
     "1827": 1798050579.1144748,
     "0912": 1798103669.6371534,
     "1942": 1798054977.3445067,
@@ -712,7 +728,7 @@
     "breaking-10": 1798107831.0270371,
     "1139": 1798112416.2255852,
     "breaking-12": 1798115047.9088774,
-    "1732": 1798063322.46233,
+    "1732": 1798134300.7346327,
     "breaking-18": 1798050225.0558555,
     "1834": 1798068279.752144,
     "2022": 1798057370.2203996,
@@ -729,14 +745,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797960928.6,
-        "story"
-      ],
-      [
-        1797961620.9,
-        "feed"
-      ],
       [
         1797964179.5,
         "story"
@@ -1044,6 +1052,10 @@
       [
         1798133594.8,
         "feed"
+      ],
+      [
+        1798134478.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1181,12 +1193,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek",
-      "s": "Dış Haber Haberleri FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Kayserispor TFF 1. Lig FIFA FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek! Editör: Orhan Gülek FIFA, Kayserispor'un eski futbolcuları João Mendes ve Majid Ho",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "Richarlison transferi Galatasaray'ın önünü açtı. Sane \"Tamam\" dediği an fitil ateşlenecek",
@@ -1485,6 +1491,12 @@
       "t": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı",
       "s": "Kerem Aktürkoğlu, Mısır'ın başkenti Kahire'de Gazze Şeridi'nden gelen yaklaşık 100 Filistinli çocukla bir araya geldi. Çocuklarla futbol oynayan Aktürkoğlu, onlara takımının formalarını ve imzalı futbol toplarını hediye etti. Aktürkoğlu, Ga",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı",
+      "s": "Botafogo forması giyen 25 yaşındaki orta saha oyuncusu Danilo için Beşiktaş 18.5 milyon euro teklif etti. Dinamo Moskova 19 milyon euro ile en yüksek teklifi verirken, Palmeiras 15 milyon euro ve bir İngiliz kulübü 17 milyon euro önerdi. Da",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1508,8 +1520,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 128,
-      "other": 53
+      "publish": 131,
+      "other": 54
     }
   },
   "video_specials": {
@@ -1650,9 +1662,7 @@
     "wikimedia:4560121",
     "pixabay:488718"
   ],
-  "match_previews": {
-    "401888220|2026-12-21|trabzonspor|kocaelispor": 1797866886.9173071
-  },
+  "match_previews": {},
   "insights_weekly": {
     "2026-W52": {
       "media_count_7d": 50,
@@ -1956,11 +1966,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 31,
+        "onay": 32,
         "engel": 3,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 4
+        "ikinci": 5
       }
     },
     "listeler": [],
@@ -1994,6 +2004,11 @@
         "gun": "2026-12-24",
         "grup": "akis",
         "baslik": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "story",
+        "baslik": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı"
       }
     ]
   },
