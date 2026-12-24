@@ -23,7 +23,8 @@ _TAIL_RE = re.compile(
 # Haber metninin içine karışan bülten / "tercih edilen kaynak" çağrısı cümlesi (23.12.2026: son denetim Reels'i engelledi)
 _PROMO_RE = re.compile(
     r"(?:Gelişmelerden anında haberdar olun|(?:Türkiye ve [Dd]ünyadaki )?[Ee]n güncel gelişmelerden haberdar olmak|"
-    r"Google['’]?\s?da tercih edilen kaynak)[^.!?…]*[.!?…]?")
+    r"Google['’]?\s?da tercih edilen kaynak|Bu bir sıcak gelişme haberidir|Kısa süre içinde güncellenecektir|"
+    r"Güncellemeler için (?:lütfen )?sayfayı)[^.!?…]*[.!?…]?")
 # Site telif notu: buradan sonrası haber değildir
 _COPYRIGHT_RE = re.compile(r"\s*(?:www\.)?[\w\-]+\.com(?:\.tr)?\s+internet sitesinde yayınlanan\b.*$", re.I | re.S)
 # Anadolu Ajansı dil menüsü: "... EDITION Türkçe English ... Bahasa Indonesia Español Spor Futbol <başlık> <haber>"

@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("IG_USER_ID", "123")
 os.environ.setdefault("IG_ACCESS_TOKEN", "tok")
-import bot  # noqa: E402
+import bot
+import site_artigi  # noqa: E402
 from site_artigi import strip_site_header as s  # noqa: E402
 
 BODY = "Trendyol Süper Lig'in 16. haftası bugün oynanan tek maçla tamamlandı. Trabzonspor, Kocaelispor'a 1-0 mağlup oldu."
@@ -86,4 +87,7 @@ for tail in (f"<span>SPONSORLU</span>{AD}", AD + AD, f"<h3>ÖNE ÇIKANLAR</h3>{A
     assert got == f"{RSS} Kararını kulüp yönetimine iletti.", got
 C.text = f"<title>Barış Göktürk istifa etti</title><article><h3>En Çok Okunanlar</h3>{BODY2}</article>"
 assert "Kararını" in bot.enrich_summary_from_url("https://x/5", RSS, title="Barış Göktürk istifa etti")
+# 24.12.2026: "sıcak gelişme" notu karta basıldı
+got = site_artigi.strip_site_header("Barış Göktürk görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin.")
+assert got.strip() == "Barış Göktürk görevinden istifa ettiğini açıkladı.", got
 print("TÜM TESTLER GEÇTİ")

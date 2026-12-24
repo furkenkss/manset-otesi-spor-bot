@@ -174,4 +174,54 @@ except RuntimeError:
 now = datetime.now(timezone(timedelta(hours=3)))
 line = sd.report_line({sd.STATE_KEY: {"gunler": {(now - timedelta(days=1)).strftime("%Y-%m-%d"): {"onay": 5, "engel": 1}}}}, now)
 check("5 onay" in line and "1 engel" in line, "günlük rapor satırı")
+# anlam denetimi (24.12.2026)
+sd.bind({})
+def meaning(extra, confirm=None, kind="post", article=None):
+    sd.begin()
+    sd.current_article = article
+    return sd.gate(kind, [img], CAP, "@x", requests_mod=G({**OK_, **extra}, confirm or {"dogrulanan": [1]}), sleep_fn=lambda s: None)
+NEWS = {"title": "Başlık", "summary": "Özet"}
+BLIND = {"okur": {"belli": False, "eksik": "yıldız kim", "guven": 95}}
+check(meaning(BLIND, article=NEWS) is None and sd.blocked()["hatalar"][0]["tur"] == "belirsiz_ozne", "kim olduğu belli olmayan haber engellenir")
+check(meaning(BLIND) == CAP, "haber olmayan kartta özne sorulmaz")
+check(meaning({"arka_plan": {"uyuyor": False, "neden": "borsa ekranı", "guven": 90}}, article=NEWS) is None, "ilgisiz arka plan engellenir")
+check(meaning({"arka_plan": {"uyuyor": False, "neden": "emin değil", "guven": 40}}, article=NEWS) == CAP, "emin olunmayan arka plan engellemez")
+today = datetime.now(timezone(timedelta(hours=3)))
+check(meaning({"tarihte_bugun": (today - timedelta(days=3)).strftime("%d.%m")}, kind="story") is None, "Tarihte Bugün'de başka günün olayı engellenir")
+check(meaning({"tarihte_bugun": today.strftime("%d.%m")}, kind="story") == CAP, "bugünün olayı geçer")
+LIST = {"maclar": ["Gaziantep - Balıkesirspor", "Göztepe - Çorum FK", "Trabzonspor - Sebat Spor"]}
+check(meaning(LIST, kind="story") == CAP and sd.consume_pass(), "maç listesi ilk Story'de geçer")
+check(meaning({"maclar": LIST["maclar"][:2]}, kind="story") is None, "aynı maçlar ikinci Story'de engellenir")
+check(meaning({"maclar": ["Beşiktaş - Eskişehirspor", "Keçiörengücü - Kocaelispor"]}, kind="story") == CAP, "yeni maçlar geçer")
+check(meaning(LIST) == CAP, "aynı liste gönderi olarak geçer")
+sd.begin()
+sd.current_article = NEWS
+check(sd.gate("post", [img], CAP, "@x", requests_mod=G(503), sleep_fn=lambda s: None) is None and sd.turn_skipped()
+      and not sd.turn_lost(), "denetlenemeyen haber yayınlanmaz, haber harcanmaz")
+
+# yayın sonrası ikinci okuma
+data = {}
+sd.bind(data)
+sd._queue.clear()
+alerts = []
+def publish(kind="post", title="Başlık bir"):
+    sd.begin()
+    sd.current_article = {"title": title, "summary": "Özet"}
+    assert sd.gate(kind, [img], CAP, "@x", requests_mod=G(OK_), sleep_fn=lambda s: None) == CAP
+    assert sd.consume_pass()
+    sd.published("123")
+publish()
+g = G({"sorun": True, "ne": "oyuncunun adı yok", "guven": 92})
+n = sd.review_published("@x", notify=lambda *a, **k: alerts.append(a), link_fn=lambda i: "https://ig/p/1", requests_mod=g)
+check(n == 1 and alerts and "https://ig/p/1" in alerts[0][1] and "oyuncunun adı yok" in alerts[0][1], "yayın sonrası sorun Telegram'a linkle gider")
+check(sd.review_published("@x", requests_mod=g) == 0 and g.calls == 1, "aynı yayın ikinci kez okunmaz")
+publish()
+check(sd.review_published("@x", notify=lambda *a, **k: None, requests_mod=G(503)) == 0, "yayın sonrası okuma ulaşılamazsa tur düşmez")
+publish()
+check(sd.review_published("@x", requests_mod=G({"sorun": True, "ne": "emin değil", "guven": 40})) == 0, "emin olunmayan bulgu uyarı olmaz")
+sd.begin()
+sd.current_article = {"title": "t", "summary": "s"}
+check(sd.gate("post", [img], CAP, "@x", requests_mod=G({**OK_, "hatalar": [ERR]}, 503), sleep_fn=lambda s: None) is None
+      and sd.turn_skipped() and not sd.turn_lost(), "ikinci okumaya ulaşılamayan haber harcanmaz")
+
 print("TÜM TESTLER GEÇTİ")

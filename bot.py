@@ -5906,6 +5906,7 @@ def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "fe
             _PUBLISHED_IDS.add(str(resp.json().get("id")))
             acil.note_published(_cap)
             account_guard.record_publish(kind)
+            son_denetim.published(resp.json().get("id"))
     except Exception:
         pass
     return resp
@@ -8153,6 +8154,9 @@ def _publish_spor_breaking(b_article: dict, is_major: bool, data: dict, now_tr: 
         print("Son dakika son denetime takıldı; haber işaretlenmedi, sıradaki turda yeniden denenecek.")
         save_posted(data)
         return False
+    if not b_ok and son_denetim.turn_skipped():  # denetlenemedi: haber işaretlenmez, sonraki turda yeniden denenir
+        save_posted(data)
+        return False
     data["urls"].append(b_article["link"])
     if not b_ok:
         print("Son dakika yayınlanamadı (kurul reddi); sayaçlar artırılmadı.")
@@ -8583,7 +8587,12 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
             data["urls"].append(article["link"])
         img_url = upload_to_imgbb(STORY_IMAGE)
         son_denetim.current_article = article
-        if publish_story(img_url):
+        if is_summary:  # özet kartı tek habere değil günün başlıklarına göre denetlenir
+            son_denetim.current_article = {"title": "Günün özeti", "summary": " | ".join(str(i.get("title", "")) for i in data["today_items"][-10:])}
+        story_ok = publish_story(img_url)
+        if not story_ok and son_denetim.turn_skipped():  # denetlenemedi: haber sonraki turda yeniden denenir
+            data["urls"] = [u for u in data["urls"] if u != article["link"]]
+        if story_ok:
             data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
             if is_summary:
                 data["daily_summary_posted_dates"] = (data.get("daily_summary_posted_dates", []) + [summary_day_key])[-14:]
@@ -8719,7 +8728,10 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
     print(f"Kontrol editörü onayı [REEL]: {ed_reason}")
 
     son_denetim.current_article = article
-    if not publish_reel(video_url, caption):
+    reel_ok = publish_reel(video_url, caption)
+    if not reel_ok and son_denetim.turn_skipped():
+        return  # denetlenemedi ya da akış duraklatılmış: haber işaretlenmez, sonra denenir
+    if not reel_ok:
         # Kurul reddi: link işaretlenir (her turda takılmasın) ama sayaç artmaz
         data["urls"].append(article["link"])
         print("Reels yayınlanamadı (kurul reddi); link işaretlendi, sayaç artırılmadı.")
@@ -9009,10 +9021,21 @@ def publishing_specialist_gate(
     return False, {}, "PAYLAŞIM UZMANI RED"
 
 
+def _post_publish_review() -> None:
+    """Tur sonunda yayınlananlar ikinci kez okunur (son_denetim.review_published). Sorun varsa yalnız Telegram."""
+    def link(media_id: str) -> str:
+        return carousel_link._permalink(media_id, IG_ACCESS_TOKEN) if account_guard.nonessential_api_allowed() else ""
+    try:
+        son_denetim.review_published("@mansetotesispor", notify=send_ops_notification, link_fn=link)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Yayın sonrası kontrol atlandı: {type(exc).__name__}")
+
+
 if __name__ == "__main__":
     try:
         main()
     finally:
+        _post_publish_review()
         # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook/YouTube hatası Instagram'ı etkileyemez
         try:
             facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
