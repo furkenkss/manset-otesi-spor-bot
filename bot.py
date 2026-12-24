@@ -4786,11 +4786,12 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
 def fetch_article_image_with_backup(article: dict, out_img: Path, backup_articles: list | None = None) -> bool:
     """Ana haber görseli indirilemez veya reddedilirse aynı konudaki yedek haberlerin fotoğrafını dener."""
     if fetch_article_image(article, out_img):
-        foto_buyut.prefer_large(out_img, foto_uygunluk.related_same_story(article, backup_articles or []), fetch_article_image)
+        foto_buyut.prefer_large(out_img, kisi_foto.borrowable(article, foto_uygunluk.related_same_story(article, backup_articles or [])),
+                                fetch_article_image)
         return True
     if not backup_articles:
         return _unsplash_fallback_image(article, out_img)
-    for b in foto_uygunluk.related_same_story(article, backup_articles):
+    for b in kisi_foto.borrowable(article, foto_uygunluk.related_same_story(article, backup_articles)):
         print(f"Yedek haber görseli deneniyor ({b.get('source', '')}): {b.get('title', '')[:60]}")
         if fetch_article_image(b, out_img):
             return True
@@ -5397,20 +5398,27 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     img.save(POST_IMAGE, format="JPEG", **kalite.JPEG)
 
 
-def departure_card(article: dict, photo: Path | None, data: dict, out: Path, style: str = "") -> bool:
+def departure_card(article: dict, candidates: list | None, data: dict, out: Path, style: str = "") -> bool:
     """Kesinleşmiş ayrılık haberinde "YOLLAR AYRILDI" kartını `out`'a çizer (yollar_ayrildi.py). False: normal kart kullanılır."""
+    def person_photo(info: dict) -> tuple:
+        if "_kisi_foto" not in article:  # Story + Post aynı fotoğrafı kullanır
+            article["_kisi_foto"] = kisi_foto.find(article, info["ad"], info["kulup"],
+                                                   foto_uygunluk.related_same_story(article, candidates or []),
+                                                   ARTICLE_BG_IMG.with_name("kisi_foto.jpg"), fetch_article_image, _page_photo_urls)
+        return article["_kisi_foto"]
+
     try:
-        return yollar_ayrildi.build(article, photo, out, data, datetime.now(TR_TZ), focus_fn=lambda p: video_reels.find_focus(p, default=(0.5, 0.3)),
-                                    rival_name=normalize_tr_sports_name, style=style) is not None
+        return yollar_ayrildi.build(article, None, out, data, datetime.now(TR_TZ), focus_fn=lambda p: video_reels.find_focus(p, default=(0.5, 0.3)),
+                                    rival_name=normalize_tr_sports_name, style=style, photo_fn=person_photo) is not None
     except Exception as exc:
         print(f"::warning::Yollar ayrıldı kartı atlandı: {type(exc).__name__}: {str(exc)[:160]}")
         return False
 
 
-def departure_story(article: dict, photo: Path | None, data: dict) -> bool:
+def departure_story(article: dict, candidates: list | None, data: dict) -> bool:
     """Ayrılık kartının Story hâli: kart kırpılmadan dikey zemine yerleşir."""
     card = ARTICLE_BG_IMG.with_name("ayrilik_kart.jpg")
-    if not departure_card(article, photo, data, card):
+    if not departure_card(article, candidates, data, card):
         return False
     tmp = post_reels.compose_frame(card, card.with_suffix(".png"))
     with Image.open(tmp) as im:
@@ -5424,7 +5432,7 @@ def departure_reel(article: dict, data: dict, candidates: list | None = None) ->
         return None
     card = ARTICLE_BG_IMG.with_name("ayrilik_kart.jpg")
     try:
-        if not fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) or not departure_card(article, ARTICLE_BG_IMG, data, card):
+        if not departure_card(article, candidates, data, card):
             return None
         return {"music": post_reels.render([card], OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav)}
     except Exception as exc:
@@ -6963,6 +6971,7 @@ import deger_siralamasi
 import haftalik_siralama
 from neutral_headline import apply_neutral_title
 import foto_uygunluk
+import kisi_foto
 import cizim_denetcisi
 
 SPORT_VIDEO_BRAND = {"label": "MANŞET ÖTESİ SPOR", "handle": "@mansetotesispor"}
@@ -7131,7 +7140,7 @@ def collect_article_photos(article: dict, candidates: list, work_dir: Path, max_
         if len(got) >= max_photos:
             break
         _take({"title": article.get("title", ""), "source": article.get("source", ""), "link": "", "image_url": u})
-    for b in foto_uygunluk.related_same_story(article, candidates):
+    for b in kisi_foto.borrowable(article, foto_uygunluk.related_same_story(article, candidates)):
         if len(got) >= max_photos:
             break
         print(f"Montaj: yedek haber fotoğrafı deneniyor ({b.get('source', '')}): {b.get('title', '')[:60]}")
@@ -8087,6 +8096,9 @@ DEPARTURE_DEMO = (  # gerçek haberler: maç karneli hoca, basketbol koçu (baş
      "", 1797420000),
     ("Galatasaray'da Frederic Dusart ile yollar ayrıldı", "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
      "https://iaaspr.tmgrup.com.tr/b6cb9c/1200/1200/273/0/948/675?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi-1798022981622.jpg", 0),
+    # 24.12.2026: aynı haberin Sözcü'deki fotoğrafı başka bir kişiydi ve karta girmişti
+    ("Galatasaray'da istifa kararı KAP'a bildirildi", "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
+     "https://images.ntvspor.net/images/galatasaray-logo-170912.jpg", 0),
 )
 
 
@@ -8103,25 +8115,24 @@ def run_departure_demo(now_tr: datetime, data: dict) -> None:
     found = [c for c in live if yollar_ayrildi.is_departure(c.get("title_orig") or c["title"], c.get("summary", ""))]
     print(f"Akışta {len(live)} haber, ayrılık sayılan: {[c['title'] for c in found]}")
     print(f"Ayrılık sözü geçip sayılmayan: {[c['title'] for c in live if c not in found and yollar_ayrildi._TITLE_RE.search(yollar_ayrildi._low(c['title']))]}")
-    for i, art in enumerate(arts + found[:3]):
+    for i, art in enumerate(arts + [f for f in found if f["link"] not in {a["link"] for a in arts}][:3]):
         title, link = art["title"], art["link"]
         art["summary"] = enrich_summary_from_url(link, art.get("summary", ""), title=title)
         print(f"--- {title}\nayrılık haberi: {yollar_ayrildi.is_departure(title, art['summary'])} | {art['summary'][:500]}")
-        photo = ARTICLE_BG_IMG if fetch_article_image(art, ARTICLE_BG_IMG) else None
         for style in yollar_ayrildi.STYLES:
             if style == "karne" and not (art.get("_ayrilik") or {}).get("maclar"):
                 continue
-            print(style, departure_card(art, photo, data, out / f"ayrilik_{i}_{style}.jpg", style=style))
+            print(style, departure_card(art, live, data, out / f"ayrilik_{i}_{style}.jpg", style=style))
         print(f"bilgi: {art.get('_ayrilik')}")
         if i == 0:
-            print("story", departure_story(art, photo, data), "reels", bool(departure_reel(art, data)))
+            print("story", departure_story(art, live, data), "reels", bool(departure_reel(art, data, live)))
 
 
 def _publish_spor_breaking(b_article: dict, is_major: bool, data: dict, now_tr: datetime, date_str: str, candidates: list) -> bool:
     """Seçilmiş son dakika haberini yayınlar: her zaman Story, çok büyükse ayrıca Post. Yayınlandıysa True."""
     today_key = now_tr.strftime("%Y-%m-%d")
     b_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(b_article, ARTICLE_BG_IMG, candidates) else None
-    if not departure_story(b_article, b_bg, data):
+    if not departure_story(b_article, candidates, data):
         build_single_story_image(b_article, date_str, is_breaking=True, bg_image=b_bg)
     s_url = upload_to_imgbb(STORY_IMAGE)
     son_denetim.current_article = b_article
@@ -8132,7 +8143,7 @@ def _publish_spor_breaking(b_article: dict, is_major: bool, data: dict, now_tr: 
             b_article["category"], b_article["title"], b_article["summary"], b_article["source"], date_str, is_breaking=True, bg_image=b_bg,
             standing=b_article.get("standing_line", "")
         )
-        departure_card(b_article, b_bg, data, POST_IMAGE)
+        departure_card(b_article, candidates, data, POST_IMAGE)
         p_url = upload_to_imgbb(POST_IMAGE)
         b_ok = publish_feed_post(p_url, build_caption(b_article, is_breaking=True)) or b_ok
 
@@ -8477,7 +8488,7 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         else:
             is_summary = False
             art_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) else None
-            if not departure_story(article, art_bg, data):
+            if not departure_story(article, candidates, data):
                 build_single_story_image(article, date_str, bg_image=art_bg)
             summary_title = article["title"]
             # Kurul reddetse de link işaretlenir (her turda takılmasın); "paylaşıldı" kaydı yalnız yayında tutulur
@@ -8528,7 +8539,7 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
             return
         art_bg = ARTICLE_BG_IMG if fetch_article_image_with_backup(article, ARTICLE_BG_IMG, candidates) else None
         build_feed_post_image(article["category"], article["title"], article["summary"], article["source"], date_str, bg_image=art_bg, standing=article.get("standing_line", ""))
-        departure_card(article, art_bg, data, POST_IMAGE)  # ayrılık haberiyse özel kart, değilse normal kart kalır
+        departure_card(article, candidates, data, POST_IMAGE)  # ayrılık haberiyse özel kart, değilse normal kart kalır
         img_url = upload_to_imgbb(POST_IMAGE)
         print(f"Kontrol editörü onayı [POST]: {ed_reason}")
         son_denetim.current_article = article
