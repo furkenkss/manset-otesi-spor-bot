@@ -16,6 +16,7 @@ Masalar:
 from __future__ import annotations
 
 import re
+from datetime import date, datetime, timedelta, timezone
 
 # ----------------------------------------------------------------------------
 # Görüntü vaadi (video yokken "o anlar kamerada" demek)
@@ -27,14 +28,19 @@ _VP_CORE = (
     r"görüntülendi|kayda\s+alındı|kayıt\s+altına\s+alındı|anbean\s+kaydedildi|saniye\s+saniye\s+kaydedildi|"
     r"ortaya\s+çıktı)"
 )
-# Başlığın ayrı bir parçası olarak gelen vaat: "...: O anlar kamerada", "- İşte o görüntüler"
+# Başlığın ayrı bir parçası olarak gelen vaat: "...: O anlar kamerada", "- İşte o görüntüler", "O anlar..."
+_VP_END = r"[\s!.…?]*"
 _VP_SEGMENT_RE = re.compile(
     r"^\s*(?:işte\s+)?(?:o\s+)?(?:an(?:ı|ları|lar)|görüntü(?:ler|leri)?|video(?:su)?|dehşet\s+anları|panik\s+anları)?"
-    r"\s*(?:saniye\s+saniye\s+|anbean\s+)?" + _VP_CORE + r"\s*[!.]*\s*$|"
-    r"^\s*(?:işte\s+)?o\s+(?:anlar|görüntüler)\s*[!.]*\s*$|"
-    r"^\s*(?:video|izle|görüntülü\s+haber|video\s+haber)\s*[!.]*\s*$",
+    r"\s*(?:saniye\s+saniye\s+|anbean\s+)?" + _VP_CORE + _VP_END + r"$|"
+    # "O anlar", "İşte o anlar", "O anlar böyle görüntülendi", "İşte o görüntüler", "O kareler ..." (en çok 4 ek sözcük)
+    r"^\s*(?:işte\s+)?(?:o|bu)\s+(?:anlar|anları|anı|görüntüler|görüntüleri|görüntü|kareler|kareleri|saniyeler)\b(?:\s+\S+){0,4}" + _VP_END + r"$|"
+    r"^\s*(?:anbean|saniye\s+saniye)\b(?:\s+\S+){0,4}" + _VP_END + r"$|"
+    r"^\s*(?:video|izle|görüntülü\s+haber|video\s+haber)" + _VP_END + r"$",
     re.IGNORECASE,
 )
+# Başlık parçalayıcı: iki nokta, dikey çizgi, tire ve cümle sonu (! ? ... …) ayracı
+_VP_SPLIT_RE = re.compile(r"(\s*[:|]\s*|\s+[-–—]\s+|(?<=[!?…])\s+|(?<=\.\.\.)\s+)")
 # Başlığın sonunda bitişik gelen vaat: "Van'da deprem anı kameraya yansıdı"
 _VP_TAIL_RE = re.compile(
     r"\s+(?:ve\s+)?(?:o\s+)?(?:an(?:ı|ları|lar)|görüntü(?:ler|leri)?)\s+(?:saniye\s+saniye\s+|anbean\s+)?" + _VP_CORE + r"\s*[!.]*\s*$",
@@ -45,13 +51,21 @@ _VP_TAIL_VERB_RE = re.compile(
     r"kameraya\s+takıldı|kameralara\s+takıldı|güvenlik\s+kamerasında|kayda\s+alındı)\s*[!.]*\s*$",
     re.IGNORECASE,
 )
+# Vaat silinince kalan başlık çekimli bir fiille bitiyorsa tam cümledir ("... döndü", "... kapattı")
+_FINITE_END_RE = re.compile(r"(?:dı|di|du|dü|tı|ti|tu|tü|yor|acak|ecek|mış|miş|muş|müş)(?:lar|ler)?[\s.!?,…]*$", re.IGNORECASE)
+# Abartı / görüntü vaadi taşıyan başlık: sade bir başlık yazılamadan paylaşılmaz (bkz. isimsiz.py)
+SENSATIONAL_RE = re.compile(r"savaş\s+alan|korku\s+dolu|dehşet|panik\s+an|şoke\s|yürek|film\s+gibi|nefes\s+kes|kamerada|kameraya|"
+                            r"kameralara|\bo\s+anlar", re.IGNORECASE)
 _VP_TAG_RE = re.compile(r"\s*[\(\[]\s*(?:video|görüntülü|izle|foto\s*galeri)\s*[\)\]]\s*", re.IGNORECASE)
 # Özetteki vaat cümleleri
 _VP_SENTENCE_RE = re.compile(
     r"(?:o\s+anlar|o\s+görüntüler|anları|anı|görüntüler)\s+(?:saniye\s+saniye\s+|anbean\s+)?" + _VP_CORE + r"|"
     r"kameraya\s+yansı|kameralara\s+yansı|güvenlik\s+kamera|cep\s+telefonu\s+kamera|"
     r"videoyu\s+izle|haberin\s+videosu|görüntüleri\s+izle|videoya\s+bakın|görüntülerde\s+(?:görül|yer\s+al)|"
-    r"kameralar\s+tarafından|kameraya\s+takıl",
+    r"kameralar\s+tarafından|kameraya\s+takıl|"
+    # Kısa, tek başına duran vaat cümleleri: "O anlar...", "İşte o anlar.", "Anbean kaydedildi.", "İşte o görüntüler."
+    r"^\s*(?:işte\s+)?(?:o|bu)\s+(?:anlar|anları|anı|görüntüler|görüntüleri|görüntü|kareler|kareleri)\b(?:\s+\S+){0,5}[\s.!?…]*$|"
+    r"^\s*(?:anbean|saniye\s+saniye)\b(?:\s+\S+){0,5}[\s.!?…]*$",
     re.IGNORECASE,
 )
 
@@ -60,20 +74,29 @@ def _tr_lower(s: str) -> str:
     return (s or "").replace("İ", "i").replace("I", "ı").lower()
 
 
+def _strip_tail(text: str) -> str:
+    out = _VP_TAIL_RE.sub("", text).strip()
+    out = _VP_TAIL_VERB_RE.sub("", out).strip()
+    return re.sub(r"\s*[:\-–—|,]\s*$", "", out).strip()
+
+
 def strip_video_promise_title(title: str) -> str:
-    """Video olmayan paylaşımda başlıktaki görüntü vaadini temizler."""
+    """Video olmayan paylaşımda başlıktaki görüntü vaadini temizler. Yarım başlık bırakmaz (24.12.2026:
+    "...savaş alanına döndü: Korku dolu anlar kamerada" -> "...: Korku dolu" diye yayınlandı)."""
     t = _VP_TAG_RE.sub(" ", title or "")
     t = re.sub(r"\s+", " ", t).strip()
-    parts = re.split(r"(\s*[:|]\s*|\s+[-–—]\s+)", t)
-    # parts: [seg, sep, seg, sep, seg...]
-    segs = parts[0::2]
+    segs = [s.strip() for s in _VP_SPLIT_RE.split(t)[0::2] if s.strip()]
     if len(segs) > 1:
-        kept = [s for s in segs if s.strip() and not _VP_SEGMENT_RE.match(s)]
-        if kept and len(kept) < len(segs):
-            t = ": ".join(s.strip() for s in kept)
-    t = _VP_TAIL_RE.sub("", t).strip()
-    t = _VP_TAIL_VERB_RE.sub("", t).strip()
-    t = re.sub(r"\s*[:\-–—|,]\s*$", "", t).strip()
+        # Vaat taşıyan parça BÜTÜNÜYLE atılır; sonundan sözcük koparılmaz
+        kept = [s for s in segs if not (_VP_SEGMENT_RE.match(s) or _VP_TAIL_RE.search(s) or _VP_TAIL_VERB_RE.search(s))]
+        if len(kept) == len(segs):
+            return t
+        if kept:
+            return re.sub(r"[\s!:…]+$", "", ": ".join(kept))
+    cut = _strip_tail(t)
+    if cut == t or not cut or _FINITE_END_RE.search(cut):
+        return cut
+    # Kalan yarım kalacaksa ("Feci kazada dehşet") başlık olduğu gibi bırakılır; anlaşılırlık denetimi yeniden yazar
     return t
 
 
@@ -91,7 +114,10 @@ def strip_video_promise_summary(summary: str) -> str:
 
 def has_video_promise(text: str) -> bool:
     t = text or ""
-    return bool(_VP_SENTENCE_RE.search(t) or _VP_TAG_RE.search(t) or _VP_TAIL_VERB_RE.search(t))
+    if _VP_SENTENCE_RE.search(t) or _VP_TAG_RE.search(t) or _VP_TAIL_VERB_RE.search(t):
+        return True
+    segs = _VP_SPLIT_RE.split(re.sub(r"\s+", " ", t).strip())[0::2]
+    return len(segs) > 1 and any(_VP_SEGMENT_RE.match(x) for x in segs)
 
 
 # ----------------------------------------------------------------------------
@@ -154,6 +180,23 @@ def is_real_earthquake_event(text: str) -> bool:
     return not any(x in tl for x in _QUAKE_NOT_EVENT)
 
 
+_MONTHS = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık")
+_DATE_RE = re.compile(r"(?<![\d.,])(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+(" + "|".join(_MONTHS) + r")\b")
+
+
+def only_old_dates(text: str, today: date | None = None) -> bool:
+    """Metinde anılan günlerin hepsi 2 gün ya da daha eskiyse True (4 gün önceki deprem yeni SON DAKİKA olmasın)."""
+    today = today or datetime.now(timezone(timedelta(hours=3))).date()
+    ages = []
+    for m in _DATE_RE.finditer(_tr_lower(text)):
+        try:
+            day = date(today.year, _MONTHS.index(m.group(3)) + 1, int(m.group(2) or m.group(1)))
+        except ValueError:
+            continue
+        ages.append((today - day).days % 365)  # gelecek tarih büyük çıkmasın: aşağıda ayrıca elenir
+    return bool(ages) and all(2 <= a <= 60 for a in ages)
+
+
 def _is_turkey_related(text: str) -> bool:
     tl = _tr_lower(text)
     return any(re.search(r"\b" + re.escape(p), tl) for p in _TR_PLACES)
@@ -191,6 +234,8 @@ def desk_review(article: dict, allow_video_promise: bool = False) -> list[str]:
     summary = article.get("summary", "") or ""
 
     if not allow_video_promise:
+        if has_video_promise(title) or has_video_promise(summary) or _VP_TAIL_RE.search(title):
+            article["video_haberi"] = True  # haberin görüntüsü bizde yok: yalnız görüntüden ibaretse paylaşılmaz
         new_title = strip_video_promise_title(title)
         if new_title != title:
             if len(new_title) >= 20:
@@ -211,7 +256,7 @@ def desk_review(article: dict, allow_video_promise: bool = False) -> list[str]:
 
     blob = f"{article.get('title', '')} {article.get('summary', '')}"
     reason = major_earthquake_reason(blob, title=article.get("title", ""))
-    if reason:
+    if reason and not only_old_dates(blob):
         article["desk_major_event"] = reason
         notes.append(f"Afet Masası: {reason} → SON DAKİKA adayı")
     return notes
