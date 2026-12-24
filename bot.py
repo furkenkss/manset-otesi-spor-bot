@@ -1922,6 +1922,9 @@ def verify_sports_relevance(article: dict) -> bool:
     """Paylaşımdan hemen önce haberin tam metniyle spor sayfasına uygunluğunu doğrular."""
     title_l = _sports_text(article["title"])
     full_l = _sports_text(f"{article['title']} {article.get('summary', '')}")
+    # Akış özeti kısaysa branş anlaşılamaz ("FUTBOL" varsayılanı basketbol haberini son denetime takıyordu): tam metinle yeniden bak
+    if article.get("category") == "FUTBOL":
+        article["category"] = classify_sport_category(article["title"], article.get("summary", ""))
     hit = _blocklist_hit_word(full_l, NON_SPORTS_BLOCKLIST)
     # Açık spor bağlamı: başlıkta bir ana akım spor anahtarı ya da metnin tamamında en az iki farklı anahtar
     sports_ctx = any(kw in title_l for kw in MAINSTREAM_SPORTS_KEYWORDS) or \
@@ -1940,7 +1943,8 @@ def verify_sports_relevance(article: dict) -> bool:
     if niche:
         print(f"Doğrulama reddi [Niş Branş: '{niche}']: {article['title']}")
         return False
-    if has_keyword(full_l, SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
+    # Yalnız BAŞLIK: haber metninde geçen "ilk 11'de başladı", "öne sürüldü" gibi sıradan ifadeler büyük haberi eliyordu
+    if has_keyword(title_l, SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
         print(f"Doğrulama reddi [Tıklama Tuzağı / Soru Başlık]: {article['title']}")
         return False
     if article.get("tier", 2) == 3 or article.get("lang", "tr") != "tr":
@@ -8485,16 +8489,29 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
         return
 
-    try:
-        departure = departure_reel(article, data, candidates)
-        stock_video = None if departure else build_reel_with_stock_video(article, date_str, candidates, data)
-    except ReelImageError as _rie:
-        # Görselsiz (üstü boş) Reels yayınlanmaz: haber işaretlenir (her turda takılmasın), sayaç artmaz
-        print(f"::warning::Reels atlandı, görselsiz paylaşılmayacak: {_rie} | {article['title'][:70]}")
-        data["urls"].append(article["link"])
-        save_posted(data)
-        write_step_summary("ATLANDI", "Görselsiz Reels engellendi", article["title"])
-        return
+    for img_try in range(3):
+        try:
+            departure = departure_reel(article, data, candidates)
+            stock_video = None if departure else build_reel_with_stock_video(article, date_str, candidates, data)
+            break
+        except ReelImageError as _rie:
+            # Görselsiz (üstü boş) Reels yayınlanmaz: haber işaretlenir (her turda takılmasın), sayaç artmaz
+            print(f"::warning::Reels atlandı, görselsiz paylaşılmayacak: {_rie} | {article['title'][:70]}")
+            data["urls"].append(article["link"])
+            save_posted(data)
+            write_step_summary("ATLANDI", "Görselsiz Reels engellendi", article["title"])
+            # Turu boşa harcama: sıradaki haber
+            tried_reel_links.add(article.get("link"))
+            next_pool = [c for c in candidates if c.get("link") not in tried_reel_links]
+            article = _pick_prepared(next_pool, data, now_tr, tried=tried_reel_links) if next_pool and img_try < 2 else None
+            if not article:
+                return
+            tried_reel_links.add(article.get("link"))
+            caption = build_caption(article, reel=True)
+            ok_ed, caption, ed_reason = editorial_review_before_publish(article, caption, is_breaking=False, content_kind="news")
+            if not ok_ed:
+                write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
+                return
     if departure:
         global _reel_has_publisher_video
         _reel_has_publisher_video = False

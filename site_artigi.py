@@ -24,6 +24,8 @@ _TAIL_RE = re.compile(
 _PROMO_RE = re.compile(
     r"(?:Gelişmelerden anında haberdar olun|(?:Türkiye ve [Dd]ünyadaki )?[Ee]n güncel gelişmelerden haberdar olmak|"
     r"Google['’]?\s?da tercih edilen kaynak)[^.!?…]*[.!?…]?")
+# Site telif notu: buradan sonrası haber değildir
+_COPYRIGHT_RE = re.compile(r"\s*(?:www\.)?[\w\-]+\.com(?:\.tr)?\s+internet sitesinde yayınlanan\b.*$", re.I | re.S)
 # Anadolu Ajansı dil menüsü: "... EDITION Türkçe English ... Bahasa Indonesia Español Spor Futbol <başlık> <haber>"
 _EDITION_RE = re.compile(r"\bEDITION\s+Türkçe\s+English\b.{0,160}?\bEspañol\b\s*", re.S)
 # Fotoğraf künyesi: "Reuters Son olarak ..." ("Reuters Haber Ajansı", "Reuters'a konuşan" dokunulmaz)
@@ -44,9 +46,22 @@ def _low(s: str) -> str:
     return (s or "").replace("İ", "i").replace("I", "ı").replace("’", "'").lower()
 
 
+def _cut_repeated_title(text: str, title: str) -> str:
+    """Haberin sonuna başlık bir daha yazılmışsa (yeni blok, çoğu kez yarım tırnakla biter) oradan sonrasını atar."""
+    t = _low(title).strip(" .!?…\"'”“")
+    low = _low(text)
+    if len(t) < 25 or len(low) != len(text):
+        return text
+    i = low.find(t, 200)
+    if i < 0 or not text[:i].rstrip().endswith((".", "!", "?", "…", '"', "”")):
+        return text
+    return text[:i].rstrip()
+
+
 def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
+    text = _cut_repeated_title(_COPYRIGHT_RE.sub("", text), title)
     out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", _PROMO_RE.sub(" ", text))).strip())
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
