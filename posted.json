@@ -366,14 +366,14 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 9,
+      "reels": 10,
       "posts": 7,
       "stories": 16,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T20:27:51.874410+03:00",
+  "last_post_iso": "2026-12-24T22:12:48.439475+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
   "last_source": "NTV Spor",
   "last_category": "TRANSFER",
@@ -694,7 +694,7 @@
     "1324": 1798118688.1291926,
     "breaking-14": 1798122261.2246976,
     "1427": 1798122475.3620944,
-    "1912": 1798053173.6912158,
+    "1912": 1798139568.4410627,
     "0542": 1798090965.1027305,
     "0612": 1798092770.6107996,
     "1242": 1798116193.6223311,
@@ -736,14 +736,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797964772.9,
-        "feed"
-      ],
-      [
-        1797967240.0,
-        "feed"
-      ],
       [
         1797968893.9,
         "feed"
@@ -1051,6 +1043,10 @@
       [
         1798135489.2,
         "story"
+      ],
+      [
+        1798140200.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1065,20 +1061,16 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "56d07ee019",
+    "last_tagset": "68c3fb3cc9",
     "recent_ctas": [
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798053377.2,
-        "46ffd27057207893"
-      ],
       [
         1798056549.1,
         "c6d5b787a605e9a7"
@@ -1154,6 +1146,10 @@
       [
         1798133594.9,
         "83ab975b0435fd61"
+      ],
+      [
+        1798140200.4,
+        "fd90f4302dd669af"
       ]
     ],
     "cooldown_warmup": true,
@@ -1515,8 +1511,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 137,
-      "other": 60
+      "publish": 142,
+      "other": 61
     }
   },
   "video_specials": {
@@ -1961,11 +1957,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 34,
+        "onay": 35,
         "engel": 5,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 9
+        "ikinci": 10
       }
     },
     "listeler": [
@@ -2016,6 +2012,11 @@
         "gun": "2026-12-24",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "OYUNCAK SAHADA GOL | Folcarelli, 76. dakika"
       }
     ]
   },
@@ -2024,14 +2025,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798047213.4,
-        "2600989187032550"
-      ],
-      [
-        1798053412.9,
-        "975529765497079"
-      ],
       [
         1798056581.9,
         "1706581177541240"
@@ -2103,6 +2096,10 @@
       [
         1798133613.4,
         "1701195774694576"
+      ],
+      [
+        1798140233.6,
+        "1176392675370744"
       ]
     ]
   },
@@ -2120,12 +2117,14 @@
   "gol_maket": {
     "tries": {
       "2026-12-21|Trabzonspor|Kocaelispor": 1,
-      "2026-12-22|Fenerbahçe|Erzincanspor": 2
+      "2026-12-22|Fenerbahçe|Erzincanspor": 2,
+      "2026-12-24|Trabzonspor|Sebat Spor": 1
     },
     "last": "2026-12-22",
     "done": [
       "2026-12-21|Trabzonspor|Kocaelispor",
-      "2026-12-22|Fenerbahçe|Erzincanspor"
+      "2026-12-22|Fenerbahçe|Erzincanspor",
+      "2026-12-24|Trabzonspor|Sebat Spor"
     ]
   },
   "youtube_mac_sonu": {
