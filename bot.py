@@ -254,6 +254,7 @@ MAINSTREAM_SPORTS_KEYWORDS = [
     "forvet", "stoper", "bonservis", "kiralık", "sözleşme imzaladı",
     "transfer dönemi", "transfer gelişmesi", "transfer teklifi", "kadrosuna kattı",
     "imza attı", "kap bildirimi", "maç sonucu", "puan durumu", "sakatlık",
+    "sayıyla mağlup", "sayıyla galip", "sayıyla kazandı", "sayıyla yendi",
 ]
 
 # Tıklama tuzağı, dedikodu, maç programı ve magazin ifadelerini ele
@@ -1891,7 +1892,7 @@ def fetch_candidate_news(posted_urls: set):
 # varsa haberi elemez. Örn. TFF olağanüstü genel kurul seçimi, kulüp başkanlık seçimi.
 SOFT_NON_SPORTS_WORDS = {
     "seçim", "oy oranı", "meclis", "tbmm", "diplomasi", "büyükelçi", "dışişleri",
-    "cumhurbaşkanlığı", "para transferi", "veri transferi", "gözaltı", "tutuklandı",
+    "cumhurbaşkanlığı", "para transferi", "veri transferi", "gözaltı", "tutuklandı", "enflasyon",
 }
 
 
@@ -6831,7 +6832,7 @@ def claim_run_slot(data: dict, mode: str) -> bool:
 
 
 # Hesap koruma: yığılmayı önlemek için bir turun en çok bekleyebileceği süre (workflow timeout'una göre)
-GUARD_MAX_WAIT_SEC = 4 * 60
+GUARD_MAX_WAIT_SEC = 10 * 60
 
 
 def account_guard_gate(mode: str, now_tr: datetime) -> tuple[bool, int]:
