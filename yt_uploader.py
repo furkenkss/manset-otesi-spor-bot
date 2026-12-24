@@ -31,6 +31,8 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
+import shorts_tespit
+
 # readonly: yüklemeden ÖNCE iznin hangi kanala ait olduğunu görmek için
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 # Kullanıcının kişisel kanalı: buraya hiçbir koşulda yükleme yapılmaz (kullanıcı isteği 22.12.2026)
@@ -147,7 +149,7 @@ def upload_short(
     raw_desc = (description or "").strip()
     if "#shorts" not in raw_desc.lower():
         raw_desc = (raw_desc + "\n\n#Shorts #Spor").strip()
-    final_desc = raw_desc[:DESC_MAX]
+    final_desc = shorts_tespit.with_footer(raw_desc, DESC_MAX)
 
     final_tags = list(dict.fromkeys((tags or []) + ["Shorts", "Spor"]))[:15]
 

@@ -194,6 +194,7 @@ def logoquiz_scene(item: dict) -> tuple:
                 if z > .9:
                     _paste(img, badge(name, 280), x, y - 16)
                     o._text(d, x, y + 172, name, 42, INK, "ExtraBold", maxw=380)
+            o._tespit(d, 1272, item, INK)
             if item.get("comment_cta", True):
                 o._text(d, 540, 1350, item["cta"], 60, INK)
                 o._text(d, 540, 1430, "Skorunu yoruma yaz", 46, _LEVELS[2][1], "Bold")

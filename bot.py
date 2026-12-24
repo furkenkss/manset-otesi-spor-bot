@@ -82,6 +82,7 @@ import caption_label
 import shorts_telegram
 import facebook_reels
 import youtube_mac_sonu
+import shorts_tespit
 import sports_history
 import match_day_card
 import gecenin_sonuclari
@@ -4602,10 +4603,13 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
         return False
 
 
-def _match_reel_to_shorts(title: str, kind: str, key: str, home_tr: str = "", away_tr: str = "") -> None:
+def _match_reel_to_shorts(title: str, kind: str, key: str, home_tr: str = "", away_tr: str = "",
+                          tespit: str = "") -> None:
     """Instagram'da yayınlanan maç sonu Reels'ini YouTube Shorts'a sıraya koyar (yükleme tur sonunda,
     youtube_mac_sonu.flush). YouTube kapalıysa ya da anahtar yoksa eski elle deneme: video Telegram'a gider."""
-    if youtube_mac_sonu.queue(OUTPUT_REEL, title, _last_reel_caption, key, kind, tags=[home_tr, away_tr]):
+    head, sep, rest = _last_reel_caption.partition("\n\n")  # tespit cümlesi yalnız YouTube açıklamasına girer
+    desc = f"{head}\n\n{tespit}{sep}{rest}" if tespit else _last_reel_caption
+    if youtube_mac_sonu.queue(OUTPUT_REEL, title, desc, key, kind, tags=[home_tr, away_tr]):
         return
     shorts_telegram.send_reel_for_shorts(OUTPUT_REEL, title, kind)
 
@@ -4617,6 +4621,7 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
     video üretilemediyse None (çağıran kart Post'una döner).
     Önce gerçek pozisyon çizimli Reels denenir (Çizim Denetçisi onaylı); olmazsa maç akışı animasyonu."""
     key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
+    tespit = shorts_tespit.match_end(home_tr, away_tr, ev.get("home_score"), ev.get("away_score"), goals)
     if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE,
                                 caps_override=caps_override):
         if key not in data.get("video_matches_done", []):
@@ -4625,7 +4630,7 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
         if ok:
             _match_reel_to_shorts(
                 f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
-                "match_end", key, home_tr, away_tr)
+                "match_end", key, home_tr, away_tr, tespit)
         return ok
     if not flow_fallback:  # Kupa: gol verisi yok, maç akışı animasyonu boş kalır; çağıran kart Post'una döner
         return None
@@ -4652,7 +4657,7 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
         video_reels.record_licenses(data, res.get("records", []), f"maç sonu {home_tr}-{away_tr}")
         _match_reel_to_shorts(
             f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_title})",
-            "match_end", key, home_tr, away_tr)
+            "match_end", key, home_tr, away_tr, tespit)
     return ok
 
 
@@ -7793,7 +7798,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                        f"@mansetotesispor\n#maçsonucu #{tag_lg} #futbol #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, f"match_flow {headline}"):
                     write_step_summary("REEL - MAÇ AKIŞI", headline, lg_label)
-                    _match_reel_to_shorts(f"{headline} | Maçın Akışı ({lg_title})", "match_flow", key, home_tr, away_tr)
+                    _match_reel_to_shorts(f"{headline} | Maçın Akışı ({lg_title})", "match_flow", key, home_tr, away_tr,
+                                         shorts_tespit.match_end(home_tr, away_tr, ev["home_score"], ev["away_score"], goals))
                 return True
             save_posted(data)
 
