@@ -1,11 +1,11 @@
-"""YouTube'a çıkan her Shorts'un TikTok hâlini (günde 5) üretir, TikTok ekranına sığdırır, Telegram'a yollar.
+"""YouTube'a çıkan her Shorts'un TikTok hâlini (günde 5) üretir, TikTok ekranına sığdırır, yayınlar ya da Telegram'a yollar.
 
 Asıl yol `--short shorts_meta.json`: youtube_shorts_bot.yml yüklemeden sonra çağırır. Aynı içerik logosuz çizilir. TikTok'a
 daha önce gitmiş içerik ve logo bilmecesi yerine başka bir oyun videosu gider; günlük sayı değişmez.
 `--gecmis ANAHTAR,...` YouTube'da yayınlanmış ama TikTok'a gitmemiş içeriği yollar.
 
-TikTok'a yüklemeyi furkan elle yapar (denetimsiz uygulamaların API yüklemesi herkese açık olmuyor); bu yüzden TikTok
-şifresi/anahtarı YOK. İki mesaj gider: video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
+`BUFFER_API_KEY` varsa Buffer yayınlar (`buffer_tiktok`, furkan 24.12.2026); TikTok şifresi/anahtarı yok. Anahtar yoksa
+ya da yayın kesin olarak olmadıysa furkan elle yükler: iki mesaj gider, video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
 tekrar kilidi Shorts'tan ayrıdır (`.tiktok_history.json`). Göndermeden önce son mp4 ve açıklama Shorts Denetçisi'nden
 (`shorts_denetim.audit`) geçer; hatalı video gitmez, başka içerikle yenisi üretilir.
 Özgünlük (furkan 22.12.2026, 0 izlenme sonrası): TikTok videosunda kulüp logosu yok (`shorts_oyun.logos_off`), logo
@@ -25,6 +25,7 @@ from pathlib import Path
 
 import requests
 
+import buffer_tiktok
 import shorts_content
 import shorts_denetim
 import shorts_oyun
@@ -109,6 +110,27 @@ def send(video, caption: str, note: str = VIDEO_NOTE) -> bool:
                    or _telegram("sendMessage", token, data={"chat_id": chat, "text": caption})):
         print("::warning::TikTok açıklaması gönderilemedi, video gitti.")
     return ok
+
+
+def deliver(video, caption: str) -> bool:
+    """Canlı gönderim: Buffer anahtarı varsa TikTok'a kendiliğinden yayınlar, video Telegram'a ayrıca GİTMEZ (iki kez
+    yüklenmesin). Kesin olarak yayınlanamadıysa eskisi gibi Telegram'a gider. False: hiçbir yere ulaşmadı."""
+    voiced = tiktok_ozgun.AI_VOICE_NOTE in caption
+    note = VIDEO_NOTE + ("" if voiced else NO_VOICE_NOTE)
+    if not buffer_tiktok.key():
+        return send(video, caption, note)
+    state, message = buffer_tiktok.publish(video, caption, ai=voiced)
+    print(f"TikTok Buffer: {state}: {message}")
+    title = caption.split("\n", 1)[0]
+    if state == "ok":
+        shorts_denetim.notify(f"{message}\n{title}")
+        return True
+    if state == "unknown":  # yayınlanmış olabilir: video gönderilmez, aynı içerik tekrar da seçilmez
+        print("::warning::TikTok yayınının sonucu belli değil.")
+        shorts_denetim.notify(f"⚠️ TikTok yayınının sonucu belli değil, profili kontrol et. {message}\n{title}")
+        return True
+    print(f"::warning::TikTok'a otomatik yayınlanamadı: {message}")
+    return send(video, caption, f"⚠️ Otomatik yayın olmadı, bu videoyu elle yükle. {message}"[:600] + "\n" + note)
 
 
 def slot_key(slot: str, now_utc: datetime) -> str:
@@ -246,7 +268,7 @@ def send_past(keys: list, history: list, now_tr: datetime, out: Path, dry: bool)
         if dry:
             (out / f"gecmis{n}.txt").write_text(caption + "\n", encoding="utf-8")
             continue
-        if not send(video, caption, VIDEO_NOTE + ("" if tiktok_ozgun.AI_VOICE_NOTE in caption else NO_VOICE_NOTE)):
+        if not deliver(video, caption):
             failed = 1
             continue
         history = shorts_content.mark_used(key, path=HISTORY_PATH)
@@ -303,8 +325,7 @@ def main(argv=None) -> int:
             if args.ornek and not send(video, caption, note):
                 return 1
             return 0
-        voiced = tiktok_ozgun.AI_VOICE_NOTE in caption
-        if not send(video, caption, VIDEO_NOTE + ("" if voiced else NO_VOICE_NOTE)):
+        if not deliver(video, caption):
             return 1
     shorts_content.mark_used(item["key"], key, path=HISTORY_PATH)
     return 0

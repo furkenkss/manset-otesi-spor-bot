@@ -160,7 +160,7 @@ jobs:
         run: python3 yt_uploader.py --video shorts.mp4 --meta shorts_meta.json --privacy "$YT_PRIVACY" --slot-key "$SLOT_KEY"
 
       # Yalnız gerçekten yayınlanan video; TikTok hatası YouTube turunu düşürmez
-      - name: TikTok hâlini Telegram'a yolla
+      - name: TikTok hâlini yayınla ya da Telegram'a yolla
         if: steps.meta.outputs.skip == '0' && !inputs.dry_run && (inputs.privacy || 'public') == 'public'
         continue-on-error: true
         env:
@@ -171,6 +171,8 @@ jobs:
           FREESOUND_API_KEY: ${{ secrets.FREESOUND_API_KEY }}
           SHORTS_VOICE_DIR: ${{ runner.temp }}/shorts_ses
           SLOT_KEY: ${{ steps.meta.outputs.slot_key }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}  # varsa TikTok'a kendiliğinden yayınlanır
+          BUFFER_TIKTOK_HANDLE: ${{ vars.BUFFER_TIKTOK_HANDLE }}
         run: python3 tiktok_telegram.py --short shorts_meta.json --slot-key "$SLOT_KEY"
 
       - name: Tekrar önleyici geçmişi kaydet
