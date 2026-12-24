@@ -13,11 +13,6 @@ on:
         required: false
         default: false
         type: boolean
-      eposta_denemesi:
-        description: 'Acil uyarı e-postasının gelip gelmediğini dene (deneme kaydı açıp kapatır)'
-        required: false
-        default: false
-        type: boolean
       dry_run:
         description: 'Deneme: bulduğunu yazar, ana botu BAŞLATMAZ'
         required: false
@@ -106,28 +101,3 @@ jobs:
       - name: Bildirim kaydını kaydet
         if: always()
         run: bash .github/scripts/kayit_gonder.sh
-
-  # Acil uyarılar e-postayla (acil_eposta.py): durum posted.json'dan okunur, 'acil' etiketli GitHub kaydı açılır
-  eposta:
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      contents: read
-      issues: write
-    concurrency:
-      group: acil-eposta
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && github.ref_name || github.event.repository.default_branch }}
-          sparse-checkout: |
-            acil_eposta.py
-            posted.json
-          sparse-checkout-cone-mode: false
-      - name: Acil durum var mı
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          DRY_RUN: ${{ (github.event_name == 'schedule' || !inputs.dry_run) && '0' || '1' }}
-        run: python acil_eposta.py ${{ inputs.eposta_denemesi && '--deneme' || '' }}

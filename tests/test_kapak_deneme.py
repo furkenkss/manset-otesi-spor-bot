@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Reels kapağı, deneme Reels'i ve e-posta uyarısı (24.12.2026). Çalıştırma: python tests/test_kapak_deneme.py"""
+"""Reels kapağı ve deneme Reels'i (24.12.2026). Çalıştırma: python tests/test_kapak_deneme.py"""
 import json
 import os
 import subprocess
@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from PIL import Image
 
-import acil_eposta
 import deneme_reels
 import kapak
 
@@ -66,39 +65,6 @@ def test_kapak():
                         str(video)], check=True)
         assert kapak.build(video, Path(d) / "s.jpg", "Galatasaray 2-1 Fenerbahçe", profile="sport",
                            chip="maç sonu", logos=[Image.new("RGBA", (50, 50), (255, 0, 0, 255))])
-
-
-def fake_api(issues, calls):
-    def api(method, path, body=None):
-        calls.append((method, path, body))
-        return issues if method == "GET" else {"number": 9}
-    return api
-
-
-def test_acil_eposta():
-    noon = at(25, 12).timestamp()
-    lost = {"account_guard": {"access_lost": {"active": True, "since": 100}, "log": [[noon - 60, "feed"]]}}
-    calls = []
-    assert acil_eposta.sync(lost, "sahip", noon, fake_api([], calls)) == ["aç: erisim"]
-    body = calls[-1][2]["body"]
-    assert body.startswith("@sahip ") and "<!-- acil:erisim:100 -->" in body
-    # Aynı olay için ikinci e-posta yok (kayıt kapatılmış olsa da)
-    old = [{"number": 1, "state": "closed", "body": body}]
-    assert acil_eposta.sync(lost, "sahip", noon, fake_api(old, [])) == []
-    # Erişim dönünce kayıt kapanır
-    ok = {"account_guard": {"access_lost": {"active": False}, "log": [[noon - 60, "feed"]]}}
-    assert acil_eposta.sync(ok, "sahip", noon, fake_api([{"number": 1, "state": "open", "body": body}], [])) == ["kapat: erisim"]
-    # Sessizlik: gündüz 6 saat paylaşım yoksa uyarır, gece ve soğumada uyarmaz
-    silent = {"account_guard": {"log": [[noon - 7 * 3600, "feed"]]}}
-    assert "durdu" in acil_eposta.conditions(silent, noon)
-    assert acil_eposta.conditions(silent, at(25, 3).timestamp()) == {}
-    assert acil_eposta.conditions({"account_guard": {"log": [], "cooldown_until": noon + 60}}, noon) == {}
-    calls = []
-    acil_eposta.sync(silent, "sahip", noon, fake_api([], calls))
-    durdu = [{"number": 2, "state": "open", "body": calls[-1][2]["body"]}]
-    assert acil_eposta.sync(silent, "sahip", at(26, 3).timestamp(), fake_api(durdu, [])) == [], "gece kapanmaz"
-    silent["account_guard"]["log"].append([noon + 600, "story"])
-    assert acil_eposta.sync(silent, "sahip", noon + 900, fake_api(durdu, [])) == ["kapat: durdu"]
 
 
 def test_liste_kapagi():
