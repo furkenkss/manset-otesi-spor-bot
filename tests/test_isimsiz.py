@@ -56,6 +56,12 @@ for g in (None, gen({}, code=429), gen({"bozuk": 1})):
     for t in ("Galatasaray 3-0 Kasımpaşa", "Trabzonspor, Richarlison ile 3 yıllık sözleşme imzaladı",
               "Merkez Bankası politika faizini yüzde 35'e indirdi"):
         assert run(t, g)[0], t
+# Başlıkta başka ad olsa da asıl kişi yoksa geçmez; Türkçesiz ya da konuyu değiştiren başlık reddedilir
+t3 = "Okan Buruk 'Onu transfer edin' dedi! Türkiye'ye dönüyor"
+assert not run(t3, gen({"anlasiliyor": True, "ana_kisi": "Alexander Sörloth", "baslik": ""}))[0]
+for bad in ("Galatasaray Alexander Sorloth icin devreye girmis durumda", "Alexander Sörloth için transfer görüşmeleri başladı"):
+    assert not run(T2, gen({"anlasiliyor": False, "baslik": bad}))[0], bad
+
 # Anlaşılır haber olduğu gibi kalır
 t = "Kenan Yıldız Juventus ile sözleşme uzattı"
 ok, art = run(t, gen({"anlasiliyor": True, "baslik": ""}))
