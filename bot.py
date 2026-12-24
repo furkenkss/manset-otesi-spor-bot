@@ -3726,6 +3726,41 @@ def plan_fixture_carousel(groups: dict, highlight_n: int = 8, per_slide: int = 8
     return highlight, pages
 
 
+_LIST_ROW_RE = re.compile(r"^\s*(\d{1,2}:\d{2})\s*\|\s*(.+?)(?:\s*\([^)]*\))*\s*$")
+_STORY_MARK = "story_mac|"  # special_days[gün] içinde: bugün maç listesi Story'sinde gösterilen maç
+
+
+def _list_match(row: str) -> tuple | None:
+    """"13:00 | Gaziantep-Balıkesirspor (Kupa)" -> (saat, ev, deplasman), karşılaştırma için sadeleştirilmiş adlar."""
+    m = _LIST_ROW_RE.match(str(row))
+    if not m:
+        return None
+    home, away = takim_logo.split_match(m.group(2))
+    fold = lambda t: re.sub(r"[^a-z0-9]", "", acil_tarama.fold(t or ""))
+    return (m.group(1), fold(home), fold(away)) if home and away else None
+
+
+def shown_in_list_story(done: list, row: str) -> bool:
+    """Bu maç bugün bir liste Story'sinde gösterildi mi? Kaynaklar adları farklı yazabildiği için aynı saatte
+    takımlardan birinin tutması yeterli (furkan 24.12.2026: Günün Fikstürü ile Maç Günü aynı listeyi iki kez gösterdi)."""
+    key = _list_match(row)
+    if not key:
+        return False
+    for mark in done:
+        if str(mark).startswith(_STORY_MARK):
+            t, home, away = str(mark)[len(_STORY_MARK):].split("|")
+            if t == key[0] and (home == key[1] or away == key[2]):
+                return True
+    return False
+
+
+def mark_list_story(done: list, rows: list) -> None:
+    for row in rows:
+        key = _list_match(row)
+        if key and _STORY_MARK + "|".join(key) not in done:
+            done.append(_STORY_MARK + "|".join(key))
+
+
 def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str: str) -> bool:
     """Maç Günü, Maç Sonuçları, Puan Durumu veya Efsaneler özel kartını üretip yayınlar. Başarılıysa True döner."""
     # GitHub zamanlanmış çalıştırmaları saatlerce gecikebiliyor; özel paylaşımlar tam saat yerine zaman
@@ -3886,7 +3921,14 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 "GÜNÜN FİKSTÜRÜ", "BUGÜN HANGİ MAÇLAR VAR?", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True, by_country=True
             )
-            _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), story_pages))
+            story_rows = rows + ([r for _t, _s, pg in league_pages for r in pg] if use_carousel else [])
+            _s_ok = False
+            if all(shown_in_list_story(done_specials, r) for r in story_rows):
+                print("Günün fikstürü Story'si atlandı: aynı maçlar bugün Maç Günü Story'sinde gösterildi.")
+            else:
+                _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), story_pages))
+                if _s_ok:
+                    mark_list_story(done_specials, story_rows)
             if "daily_fixture_noon" not in done_specials:
                 done_specials.append("daily_fixture_noon")
             if _s_ok:
@@ -3934,6 +3976,16 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 el_matches.append((0 if is_big else 1, ev["tr_time"], line))
         except Exception as exc:
             print(f"Maç Günü: EuroLeague alınamadı ({str(exc)[:120]})")
+        # Günün Fikstürü Story'sinde gösterilen maçlar tekrar listelenmez; hepsi gösterildiyse bu Story turu
+        # başka içerikle sürer (Story sayısı azalmaz)
+        found = len(matches) + len(el_matches)
+        matches = [m for m in matches if not shown_in_list_story(done_specials, m[2])]
+        el_matches = [m for m in el_matches if not shown_in_list_story(done_specials, m[2])]
+        repeated = found - len(matches) - len(el_matches)
+        if repeated and not (matches or el_matches):
+            print("Maç Günü Story'si atlandı: bugünkü maçların hepsi Günün Fikstürü Story'sinde gösterildi.")
+            done_specials.append("matchday")
+            save_posted(data)
         matches.sort(key=lambda x: (x[0], x[1]))
         el_matches.sort(key=lambda x: (x[0], x[1]))
         # EuroLeague futbolun arkasında kalıp listeden düşmesin: varsa en az bir (Türk takımı önce), en çok iki maç
@@ -3945,7 +3997,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         if selected_md:
             rows = add_exact_channels([m[2] for m in selected_md], now_tr)
             build_table_card_image(
-                "MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
+                "MAÇ GÜNÜ", "GÜNÜN DİĞER MAÇLARI" if repeated else "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Saatler TSİ • Skor tahminini paylaş!",
                 rows, "", date_str, STORY_IMAGE, is_story=True, by_country=True
             )
             # İlk sayfa öne çıkanlar; sığmayan maçlar videonun sonraki sayfalarında (kesilmez)
@@ -3959,6 +4011,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 )
                 pages.append(p)
             _s_ok = publish_story(with_video(upload_to_imgbb(STORY_IMAGE), pages))
+            if _s_ok:
+                mark_list_story(done_specials, [m[2] for m in selected_md + rest[:40]])
             done_specials.append("matchday")
             if _s_ok:
                 data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
