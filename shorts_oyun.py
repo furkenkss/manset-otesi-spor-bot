@@ -378,6 +378,15 @@ def _text(d, x, y, text, size, fill=WHITE, weight="Black", maxw=960, anchor="mm"
     d.text((x, y), text, font=_font(size, weight), fill=fill, anchor=anchor, **kw)
 
 
+def _tespit(d, y: int, item: dict, fill=MUTED) -> bool:
+    """Shorts/TikTok tespit cümlesi (item["tespit"]; Instagram'da boş). Okunur boyda tek satıra sığmazsa çizilmez."""
+    text = item.get("tespit") or ""
+    size = next((s for s in (36, 34, 32, 30, 28) if text and _font(s, "Bold").getlength(text) <= 940), 0)
+    if size:
+        d.text((540, y), text, font=_font(size, "Bold"), fill=fill, anchor="mm")
+    return bool(size)
+
+
 def _background(top, bottom, glows=()) -> Image.Image:
     y = np.linspace(0, 1, H)[:, None, None]
     img = Image.fromarray(((np.array(top) * (1 - y) + np.array(bottom) * y) * np.ones((1, W, 1))).astype("uint8"))
@@ -539,8 +548,12 @@ def career_scene(item: dict) -> tuple:
             _text(d, left, y + 44, club, 54, anchor="lm", maxw=430)
             _text(d, left, y + 96, country, 34, (180, 190, 230), "SemiBold", anchor="lm")
             _text(d, x + 936, y + 63, years, 40, YELLOW, "ExtraBold", anchor="rm")
-        if t > t2 + .8 and item.get("comment_cta", True):
-            _text(d, 540, y0 + len(stops) * 152 + 43, f"{item['cta']} Yoruma yaz", 50)
+        low = y0 + len(stops) * 152 + 43
+        both = low + 72 <= SAFE_BOTTOM - 35  # altı duraklı yolda ikisine birden yer yok: cümle geri sayımda görünür
+        cta_on = t > t2 + .8 and item.get("comment_cta", True)
+        drawn = t >= t1 and (both or not cta_on) and _tespit(d, low, item, YELLOW)
+        if cta_on:
+            _text(d, 540, low + 72 if drawn and both else low, f"{item['cta']} Yoruma yaz", 50)
         return img
 
     a = _Audio(t2 + 4.6)
@@ -719,6 +732,7 @@ def sim_scene(item: dict) -> tuple:
                 if item.get("comment_cta", True):
                     _text(d, 540, 1040, item["cta"], 56, DARK, maxw=800)
                     _text(d, 540, 1104, "Yoruma yaz, onu da yapalım", 38, (70, 55, 10), "Bold")
+                _tespit(d, 1488, item, WHITE)
         return img
 
     a = _Audio(SIM_SEC + 3.8)
@@ -810,6 +824,8 @@ def race_scene(item: dict) -> tuple:
                 _text(d, left, y + 38, name, 42, ink, "ExtraBold", maxw=min(width - 40 - left, 330), anchor="lm")
             if width > 400:  # puan çubuğun içinde: sollamada öndeki arkadakini temiz örter
                 _text(d, 42 + width, y + 38, str(int(pts + .5)), 50, ink, anchor="rm")
+        if t > done:  # sıralama durulunca, başlık ile maç sayacı arasında
+            _tespit(d, 318, item, WHITE)
         if t > done + .5 and item.get("comment_cta", True):
             z = _back((t - done - .5) / .4)
             h = max(1, int(74 * z))

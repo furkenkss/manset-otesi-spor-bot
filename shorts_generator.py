@@ -41,6 +41,7 @@ import shorts_denetim
 import shorts_logo
 import shorts_oyun
 import shorts_oyun_ek
+import shorts_tespit
 
 try:
     from shorts_telegram import send_reel_for_shorts
@@ -429,6 +430,26 @@ def _draw_cta(img: Image.Image, text: str, y: int, theme: dict, alpha_f: float =
     return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
 
+def _draw_tespit(draw: ImageDraw.ImageDraw, text: str, y: int, theme: dict) -> None:
+    """Tespit cümlesi (en çok 2 satır); güvenli alana sığmıyorsa çizilmez, yalnız açıklamada kalır."""
+    if not text:
+        return
+    for size in (36, 32, 28):
+        font = _load_font(size, bold=True)
+        lines = _wrap_px(text, font, WIDTH - 160)
+        line_h = int(size * 1.35)
+        if len(lines) <= 2 and y + len(lines) * line_h <= SAFE_BOTTOM:
+            for i, line in enumerate(lines):
+                draw.text((WIDTH // 2, y + i * line_h + line_h // 2), line, font=font, fill=theme["accent2"], anchor="mm")
+            return
+
+
+def _cta_bottom(text: str, y: int) -> int:
+    """_draw_cta kutusunun alt kenarı."""
+    h = len(_wrap_px(text, _load_font(44, bold=True), WIDTH - 230)) * 60 + 48
+    return min(y, SAFE_BOTTOM - h) + h
+
+
 def _synthesize_gemini_tts(text: str, out_wav: str) -> bool:
     """Gemini 3.8 TTS. Metin harfi harfine okunur; ton speech_metadata.style ile verilir, yanıt WAV'dır."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -718,6 +739,7 @@ def _render_quiz_frame(
     clubs: Sequence[str] = (),
     reading_phase: bool = False,
     option_logos: Sequence[str] = (),
+    tespit: str = "",
 ) -> Image.Image:
     theme = THEMES["quiz"]
     img = _make_background("quiz")
@@ -774,8 +796,11 @@ def _render_quiz_frame(
     elif reveal:
         f_font = _load_font(37, bold=False)
         next_y = _draw_centered_wrapped(draw, fact, opt_y + 16, f_font, (220, 235, 255), max_chars=42, line_gap=14)
-        img = _draw_cta(img, "Kaç saniyede bildin?", next_y + 24, theme)
+        cta_y, below = next_y + 24, _cta_bottom("Kaç saniyede bildin?", next_y + 24) + 14
+        img = _draw_cta(img, "Kaç saniyede bildin?", cta_y, theme)
         draw = ImageDraw.Draw(img)
+        if next_y + 24 + 108 <= SAFE_BOTTOM:  # kutu yukarı itilmediyse altında yer aranır
+            _draw_tespit(draw, tespit, below, theme)
 
     _render_brand(img, draw, theme)
     return img
@@ -789,6 +814,7 @@ def build_quiz_short(
     clubs: Sequence[str] = (),
     out_path: str = "shorts_quiz.mp4",
     option_logos: Sequence[str] = (),
+    tespit: str = "",
 ) -> str:
     """Reads question+options first, then full 8s countdown with ticks, then reveal."""
     tmp_dir = tempfile.mkdtemp(prefix="shorts_quiz_")
@@ -820,7 +846,7 @@ def build_quiz_short(
         # Phase 3: reveal
         p_rev = os.path.join(tmp_dir, "reveal.png")
         _render_quiz_frame(question, options, correct_index, None, True, fact, clubs=clubs,
-                           option_logos=option_logos).save(p_rev)
+                           option_logos=option_logos, tespit=tespit).save(p_rev)
         slides.append((p_rev, a_dur))
 
         audio_parts: List[str] = []
@@ -846,6 +872,7 @@ def _render_hook_slide(
     visible_bullets: Sequence[str] = (),
     all_bullets: Sequence[str] = (),
     anim_progress: float = 1.0,
+    tespit: str = "",
 ) -> Image.Image:
     """Renders cumulative stacked info cards (previous bullets stay visible, newest animates in below)."""
     theme = THEMES.get(theme_name, THEMES["record"])
@@ -934,6 +961,8 @@ def _render_hook_slide(
     if footer_hint:
         img = _draw_cta(img, footer_hint, card_y + 24, theme, anim_progress)
         draw = ImageDraw.Draw(img)
+        if _cta_bottom(footer_hint, card_y + 24) >= card_y + 24 + 108:  # kutu kartların üstüne itilmediyse
+            _draw_tespit(draw, tespit, _cta_bottom(footer_hint, card_y + 24) + 18, theme)
 
     _render_brand(img, draw, theme)
     return img
@@ -947,6 +976,7 @@ def build_hook_short(
     clubs: Sequence[str] = (),
     out_path: str = "shorts_hook.mp4",
     kind: str = "record",
+    tespit: str = "",
 ) -> str:
     """Cumulative animated stacking cards + per-slide synced TTS (1080x1920)."""
     theme_name = kind if kind in ("derby", "record") else "record"
@@ -976,6 +1006,7 @@ def build_hook_short(
                         badge, hook, "", s_cta, theme_name,
                         clubs=clubs,
                         highlight=is_hl, visible_bullets=vis_bullets, all_bullets=shown_bullets, anim_progress=prog,
+                        tespit=tespit,
                     ).save(pa)
                     slides.append((pa, anim_step_dur))
                 hold_dur = max(0.8, full_dur - (anim_steps - 1) * anim_step_dur)
@@ -987,6 +1018,7 @@ def build_hook_short(
                 badge, hook, "", s_cta, theme_name,
                 clubs=clubs,
                 highlight=is_hl, visible_bullets=vis_bullets, all_bullets=shown_bullets, anim_progress=1.0,
+                tespit=tespit,
             ).save(pf)
             slides.append((pf, hold_dur))
             audio_parts.append(_fit_audio(seg_audio, full_dur, os.path.join(tmp_dir, f"fit_{idx}.wav")))
@@ -1007,6 +1039,7 @@ def _render_comparison_frame(
     clubs: Sequence[str] = (),
     progress: float = 1.0,
     visible: int = 4,
+    tespit: str = "",
 ) -> Image.Image:
     """Animated side-by-side stat race ('Kim Daha İyi?') frame (1080x1920)."""
     theme = THEMES["derby"]
@@ -1069,6 +1102,8 @@ def _render_comparison_frame(
     if cta:
         img = _draw_cta(img, cta, y + 24, theme)
         draw = ImageDraw.Draw(img)
+        if _cta_bottom(cta, y + 24) >= y + 24 + 108:
+            _draw_tespit(draw, tespit, _cta_bottom(cta, y + 24) + 14, theme)
 
     _render_brand(img, draw, theme)
     return img
@@ -1082,6 +1117,7 @@ def build_comparison_short(
     cta: str = "Sence hangisi daha iyi?",
     clubs: Sequence[str] = (),
     out_path: str = "shorts_comparison.mp4",
+    tespit: str = "",
 ) -> str:
     """Satır satır açılan istatistik karşılaştırması; her satır okunurken ekrana gelir."""
     tmp_dir = tempfile.mkdtemp(prefix="shorts_cmp_")
@@ -1107,7 +1143,7 @@ def build_comparison_short(
                     slides.append((p, step_dur))
             p = os.path.join(tmp_dir, f"c_{idx}_full.png")
             _render_comparison_frame("KARŞILAŞTIRMA", heading, left_name, right_name, stats, cta if last else "",
-                                     clubs=clubs, visible=visible).save(p)
+                                     clubs=clubs, visible=visible, tespit=tespit).save(p)
             slides.append((p, dur if last else dur - (steps - 1) * step_dur))
             audio_parts.append(_fit_audio(voice, dur, os.path.join(tmp_dir, f"fit_{idx}.wav")))
         full_audio = _concat_audio(audio_parts, os.path.join(tmp_dir, "full_voice.wav"))
@@ -1194,31 +1230,34 @@ def quiz_option_logos(item: dict) -> list:
 
 
 def render(kind: str, item: dict, out_path: str) -> str:
+    tespit = item.get("tespit", "")
     if kind == "game":
         return shorts_oyun.build(item, out_path)
     if kind == "quiz":
         return build_quiz_short(item["question"], item["options"], item["correct_index"], item["fact"],
-                                clubs=item.get("clubs", ()), out_path=out_path, option_logos=quiz_option_logos(item))
+                                clubs=item.get("clubs", ()), out_path=out_path, option_logos=quiz_option_logos(item),
+                                tespit=tespit)
     if kind == "comparison":
         keys = [item["left"], item["right"]]
         return build_comparison_short(item["heading"], item["left"], item["right"], item["stats"],
-                                      cta=item["cta"], clubs=keys, out_path=out_path)
+                                      cta=item["cta"], clubs=keys, out_path=out_path, tespit=tespit)
     return build_hook_short(item["badge"], item["hook"], item["bullets"], cta=item["cta"],
                             clubs=item.get("teams") or item.get("clubs", ()),
-                            out_path=out_path, kind="derby" if kind == "match" else "record")
+                            out_path=out_path, kind="derby" if kind == "match" else "record", tespit=tespit)
 
 
 def build_meta(kind: str, item: dict) -> dict:
     """YouTube başlığı/açıklaması: her video kendi içeriğini anlatır."""
+    tespit = f"\n{item['tespit']}" if item.get("tespit") else ""
     if kind == "quiz":
-        title, desc = item["question"], f"{item['question']}\nCevabı kaç saniyede bildin? Yorumlara yaz!"
+        title, desc = item["question"], f"{item['question']}{tespit}\nCevabı kaç saniyede bildin? Yorumlara yaz!"
         tags = ["#SporQuiz", "#Spor"]
     else:
-        title, desc, tags = item["title"], f"{item['description']}\n{item['cta']}", list(item["hashtags"])
+        title, desc, tags = item["title"], f"{item['description']}{tespit}\n{item['cta']}", list(item["hashtags"])
     note = "" if kind == "game" else f"\n{AI_VOICE_NOTE}"  # oyunlarda seslendirme yok
     if "#Shorts" not in tags:
         tags.append("#Shorts")
-    desc = f"{desc}\n\nInstagram: @mansetotesispor{note}\n\n{' '.join(tags)}"
+    desc = shorts_tespit.with_footer(f"{desc}{note}\n\n{' '.join(tags)}")
     return {"kind": kind, "title": title, "description": desc, "tags": [t.lstrip("#") for t in tags], "key": item["key"]}
 
 
@@ -1230,6 +1269,7 @@ def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: 
     published, skip, reasons = list(history), [], []
     for _ in range(MAX_TRIES):
         kind, item = pick_content(mode, published + skip, now_tr)
+        item = {**item, "tespit": shorts_tespit.sentence(kind, item, now_tr)}
         meta = build_meta(kind, item)
         render(kind, item, out_path)
         meta["denetim"] = shorts_denetim.audit(out_path, meta, item, published)

@@ -28,6 +28,7 @@ import requests
 import shorts_content
 import shorts_denetim
 import shorts_oyun
+import shorts_tespit
 import tiktok_ozgun
 
 HISTORY_PATH = Path(__file__).with_name(".tiktok_history.json")
@@ -75,7 +76,7 @@ def build_caption(item: dict, voiced: bool = False) -> str:
             tags.append(tag)
     note = f"\n{tiktok_ozgun.AI_VOICE_NOTE}" if voiced else ""
     call = item["cta"] if "yorum" in item["cta"].lower() else f"{item['cta']} Yoruma yaz 👇"
-    body = "\n".join(x for x in (item["description"], call) if x)
+    body = "\n".join(x for x in (item["description"], item.get("tespit"), call) if x)
     return f"{item['title']}\n\n{body}{note}\n\n{' '.join(tags[:MAX_TAGS])}"
 
 
@@ -141,6 +142,7 @@ def short_caption_item(kind: str, item: dict) -> dict:
 
 def _produce(kind: str, item: dict, video, history) -> tuple:
     """(açıklama, denetim). Videoyu logosuz üretir, TikTok ekranına sığdırır ve denetler."""
+    item = {**item, "tespit": item.get("tespit") or shorts_tespit.sentence(kind, item, datetime.now(TR))}
     caption = build_caption(short_caption_item(kind, item))
     try:
         with tempfile.TemporaryDirectory(prefix="tiktok_") as tmp:

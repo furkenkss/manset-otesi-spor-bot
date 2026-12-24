@@ -604,7 +604,8 @@ def next_big_match(now_tr: datetime, history: set, get=requests.get) -> dict | N
             clubs = _club_keys(f"{home} {away}", ev["basket"])
             out = {"badge": "DERBİ" if ev["big"] == 2 else "MAÇ GÜNÜ", "hook": hook, "bullets": bullets,
                    "cta": "Sence kim kazanır?", "title": title, "description": desc,
-                   "hashtags": _tags(home, away, league), "clubs": clubs, "teams": teams, "key": key}
+                   "hashtags": _tags(home, away, league), "clubs": clubs, "teams": teams, "key": key,
+                   "form": [ev.get("home_form", ""), ev.get("away_form", "")]}
             if _script_ok(out):
                 return out
     except Exception as exc:
@@ -652,7 +653,7 @@ def _history_script(e: dict, badge: str) -> dict | None:
            "cta": "Saygıyla anıyoruz." if e.get("tag") == "ANMA" else "Bu anı hatırlıyor musun?",
            "title": title, "description": desc,
            "hashtags": _tags(*(CLUB_NAMES[c] for c in _clubs_in(text)[:2]), sport, "TarihteBugün"),
-           "clubs": clubs, "key": "hist:" + str(e["id"])}
+           "clubs": clubs, "key": "hist:" + str(e["id"]), "yil": int(e["year"])}
     teams = e.get("teams") or shorts_logo.match_teams(e.get("score"), e.get("sport") == "basketbol")
     if shorts_logo.all_found(teams):
         out["teams"] = teams
