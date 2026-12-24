@@ -360,14 +360,14 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 8,
+      "reels": 9,
       "posts": 6,
       "stories": 13,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T18:13:01.354983+03:00",
+  "last_post_iso": "2026-12-24T19:42:49.299240+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
   "last_source": "A Spor",
   "last_category": "SÜPER LİG",
@@ -412,20 +412,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798043291.4606879,
-      "kw": [
-        "arsenal",
-        "açıklama",
-        "cristhian",
-        "fenerbahçe",
-        "mosquera",
-        "resmi",
-        "transfer",
-        "yanıtı"
-      ],
-      "title": "Fenerbahçe'ye Arsenal'den transfer yanıtı! Cristhian Mosquera için resmi açıklama"
-    },
     {
       "ts": 1798047179.8315616,
       "kw": [
@@ -700,7 +686,7 @@
     "1512": 1798125181.3562853,
     "1524": 1798125901.7524002,
     "breaking-16": 1798129454.9490373,
-    "1642": 1798044170.554427,
+    "1642": 1798130569.3006968,
     "0742": 1798098174.3221605,
     "1727": 1798046890.9194732,
     "1739": 1797961227.2166715,
@@ -1045,6 +1031,10 @@
       [
         1798126122.7,
         "story"
+      ],
+      [
+        1798130821.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1059,32 +1049,16 @@
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "63c78952b6",
+    "last_tagset": "feb68f064d",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798039188.3,
-        "7e5631976bbbe674"
-      ],
-      [
-        1798042033.5,
-        "f463ebe52aafd69c"
-      ],
-      [
-        1798043291.3,
-        "72c7d85d6cb30b33"
-      ],
-      [
-        1798044370.6,
-        "7f8d4c7bf55a0aeb"
-      ],
       [
         1798047179.7,
         "f55199cc6658d8fd"
@@ -1160,6 +1134,10 @@
       [
         1798125450.0,
         "8730fa57128c88ce"
+      ],
+      [
+        1798130821.6,
+        "1b5032890a7b23fa"
       ]
     ],
     "cooldown_warmup": true,
@@ -1521,8 +1499,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 120,
-      "other": 50
+      "publish": 124,
+      "other": 51
     }
   },
   "video_specials": {
@@ -1969,11 +1947,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 29,
+        "onay": 30,
         "engel": 2,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 2
+        "ikinci": 3
       }
     },
     "listeler": [],
@@ -1997,6 +1975,11 @@
         "gun": "2026-12-24",
         "grup": "story",
         "baslik": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "Real Madrid, Leganés, Espanyol... Bu futbolcu kim?"
       }
     ]
   },
@@ -2005,18 +1988,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798039221.7,
-        "3398576040342327"
-      ],
-      [
-        1798042175.1,
-        "1003603175843727"
-      ],
-      [
-        1798043325.4,
-        "4762610130730794"
-      ],
       [
         1798044424.5,
         "1035454829623474"
@@ -2092,15 +2063,23 @@
       [
         1798125483.9,
         "1869283767609886"
+      ],
+      [
+        1798130854.0,
+        "1787403926164867"
       ]
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-22",
-    "last": "2026-12-22",
+    "tried": "2026-12-24",
+    "last": "2026-12-24",
     "history": [
-      "sim:2026-12-22:galatasaray-fenerbahce"
-    ]
+      "sim:2026-12-22:galatasaray-fenerbahce",
+      "career:etoo"
+    ],
+    "kinds": {
+      "career": "2026-12-24"
+    }
   },
   "gol_maket": {
     "tries": {
