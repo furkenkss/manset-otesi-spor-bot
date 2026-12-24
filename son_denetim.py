@@ -74,7 +74,8 @@ def published(media_id: str) -> None:
 _SECOND = """Aşağıdaki paylaşım {handle} Instagram sayfasında birazdan yayınlanacak. İlk denetçiden bağımsız, sıradan bir okur
 gibi bak. Yalnız sayfayı küçük düşürecek AÇIK bir sorun varsa bildir: kim ya da ne olduğu anlaşılmıyor; haberin kendisi yok
 (açıklama başlığın ötesinde somut bilgi vermiyor, yalnız tanıtım/sponsor/"sorularını yanıtladı" gibi dolgu, ya da başlığın
-merak ettirdiği şeyi söylemiyor); görsel/video konuyla ilgisiz ya da ne olduğu anlaşılmıyor; yazı bozuk, kesik ya da site
+merak ettirdiği şeyi söylemiyor); karttaki başlık yarım kalmış; günler önce olmuş bir olay yeni haber gibi veriliyor
+(kartta ya da açıklamada eski tarih yazıyor); görsel/video konuyla ilgisiz ya da ne olduğu anlaşılmıyor; yazı bozuk, kesik ya da site
 artığı; bilgiler birbiriyle çelişiyor; BUGÜN DAHA ÖNCE PAYLAŞILANLAR listesindekiyle aynı içerik ikinci kez çıkıyor.
 Sayfanın logosu, tasarım tercihi, temsili ve konuyla ilgili görüntü, transfer haberinde oyuncunun eski kulüp formasıyla arşiv
 fotoğrafı, maç listesi, puan durumu, bilgi kartı ve soru/tahmin oyununda gizlenen cevap sorun değildir. Story'de açıklama
@@ -204,6 +205,13 @@ def _meaning_issues(res: dict, kind: str, news: bool) -> tuple[list, list]:
     if why is not None:
         soft.append({"tur": "bos_icerik", "yer": "aciklama" if kind != "story" else "gorsel", "guven": 90.0, "alinti": "",
                      "aciklama": why or "haberin asıl bilgisi yok"})
+    why = flag("baslik_tam", "tam") if news else None
+    if why is not None:
+        soft.append({"tur": "kesik_metin", "yer": "gorsel", "guven": 90.0, "alinti": str(res["baslik_tam"].get("alinti") or "")[:160],
+                     "aciklama": "karttaki başlık yarım kalmış"})
+    if news and isimsiz.stale_event(res.get("olay_gunu")):
+        soft.append({"tur": "eski_tarih", "yer": "gorsel", "guven": 90.0, "alinti": str(res.get("olay_gunu"))[:5],
+                     "aciklama": "günler önceki olay yeni haber gibi paylaşılıyor"})
     why = flag("arka_plan", "uyuyor")
     if why is not None:
         soft.append({"tur": "alakasiz_gorsel", "yer": "gorsel", "guven": 90.0, "alinti": "", "aciklama": "arka plan haberle ilgisiz: " + why})
@@ -408,6 +416,10 @@ AYRICA paylaşımın BÜTÜNÜNÜ değerlendirip JSON'a şu alanları da ekle:
   sonucu) hiç söylenmiyorsa false. Haber olmayan liste, puan durumu, bilgi kartı ve oyunda true.
 "arka_plan": {{"uyuyor": true/false, "neden": "...", "guven": 0-100}} — fotoğraf ya da video arka planı haberin konusuyla
   izleyicinin hemen kuracağı bir bağ taşıyor mu? Kendi çizimimiz kart, harita, grafik, liste ya da düz zeminde true.
+"baslik_tam": {{"tam": true/false, "alinti": "karttaki başlık", "guven": 0-100}} — karttaki ana başlık bitmiş bir ifade mi?
+  Cümlesi yarım kalmış, sonu kopuk başlıkta ("... savaş alanına döndü: Korku dolu" gibi) false.
+"olay_gunu": HABER KAYNAĞI ya da görsel, haberin EN YENİ gelişmesinin gününü açıkça yazıyorsa "GG.AA"; yoksa "". Tahmin etme.
+  Veri, rapor ya da karar haberinde duyurulduğu gündür; verinin ait olduğu hafta ya da dönem sayılmaz.
 "tarihte_bugun": görselde "TARİHTE BUGÜN" yazıyorsa o karttaki olayın günü ve ayı "GG.AA"; yoksa "".
 "maclar": görsel bir maç listesiyse her satır "Ev - Deplasman" (skor yazıyorsa "Ev 2-1 Deplasman"), bütün sayfalar; yoksa [].
 "sil" yalnız açıklamadaki artık/yabancı dil parçaları içindir; haber cümlesi, veri satırı, takip çağrısı ve kaynak atfı silinmez.
@@ -447,7 +459,8 @@ def _source_text() -> str:
     a = current_article or {}
     if not a:
         return "(haber değil: veriden çizilen kart ya da özgün içerik; kaynakla karşılaştırma yapma)"
-    return (f"{a.get('title_orig') or a.get('title', '')}\n{str(a.get('summary', ''))[:1500]}\n"
+    card = f"KARTTAKİ BAŞLIK: {a.get('title', '')}\n" if a.get("title_orig") and a.get("title_orig") != a.get("title") else ""
+    return (f"{card}{a.get('title_orig') or a.get('title', '')}\n{str(a.get('summary', ''))[:1500]}\n"
             "(Kartta ya da açıklamada bir kişiye verilen görev, kulüp ya da iş bu kaynakta yoksa ya da farklıysa \"celiski\" bildir.)")
 
 
