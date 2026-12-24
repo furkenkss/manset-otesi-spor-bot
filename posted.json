@@ -367,8 +367,8 @@
     },
     "2026-12-24": {
       "reels": 10,
-      "posts": 7,
-      "stories": 16,
+      "posts": 8,
+      "stories": 17,
       "breaking": 1,
       "originals": 1
     }
@@ -670,7 +670,8 @@
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor",
     "2026-12-22|Türkiye Kupası|Fenerbahçe|Erzincanspor",
     "2026-12-23|Türkiye Kupası|Galatasaray|Muş Spor",
-    "2026-12-24|Türkiye Kupası|Trabzonspor|Sebat Spor"
+    "2026-12-24|Türkiye Kupası|Trabzonspor|Sebat Spor",
+    "2026-12-24|Türkiye Kupası|Beşiktaş|Eskişehirspor"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -1047,6 +1048,14 @@
       [
         1798140200.4,
         "feed"
+      ],
+      [
+        1798140356.5,
+        "feed"
+      ],
+      [
+        1798140499.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1061,7 +1070,7 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "68c3fb3cc9",
+    "last_tagset": "56d07ee019",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1150,6 +1159,10 @@
       [
         1798140200.4,
         "fd90f4302dd669af"
+      ],
+      [
+        1798140356.5,
+        "8380c0f94b015569"
       ]
     ],
     "cooldown_warmup": true,
@@ -1184,12 +1197,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Richarlison transferi Galatasaray'ın önünü açtı. Sane \"Tamam\" dediği an fitil ateşlenecek",
-      "s": "Trendyol Süper Lig'de devre arasına lider giren Galatasaray, kış transfer dönemi için çalışmalarına hız verdi. Victor Osimhen'in yokluğunda Deniz Gül'den istediği performansı alamayan sarı-kırmızılılar, golcü transferi yapmaya karar verdi.",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-22",
       "t": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak",
@@ -1488,6 +1495,17 @@
       "t": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı",
       "s": "Botafogo forması giyen 25 yaşındaki orta saha oyuncusu Danilo için Beşiktaş 18.5 milyon euro teklif etti. Dinamo Moskova 19 milyon euro ile en yüksek teklifi verirken, Palmeiras 15 milyon euro ve bir İngiliz kulübü 17 milyon euro önerdi. Da",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Beşiktaş 5-0 Eskişehirspor",
+      "s": "",
+      "c": "ZİRAAT TÜRKİYE KUPASI",
+      "k": "score",
+      "h": "Beşiktaş",
+      "a": "Eskişehirspor",
+      "hs": 5,
+      "as": 0
     }
   ],
   "meta_api_calls": {
@@ -1511,8 +1529,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 142,
-      "other": 61
+      "publish": 148,
+      "other": 65
     }
   },
   "video_specials": {
@@ -1957,11 +1975,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 35,
+        "onay": 37,
         "engel": 5,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 10
+        "ikinci": 12
       }
     },
     "listeler": [
@@ -1969,6 +1987,12 @@
         "gun": "2026-12-24",
         "maclar": [
           "trabzonspor41sebatsportrabzonspor41sebatspor"
+        ]
+      },
+      {
+        "gun": "2026-12-24",
+        "maclar": [
+          "beşiktaş50eskişehirsporbeşiktaş50eskişehirspor"
         ]
       }
     ],
@@ -2017,6 +2041,16 @@
         "gun": "2026-12-24",
         "grup": "akis",
         "baslik": "OYUNCAK SAHADA GOL | Folcarelli, 76. dakika"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "MS | Beşiktaş 5-0 Eskişehirspor (ZİRAAT TÜRKİYE KUPASI)"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "story",
+        "baslik": ""
       }
     ]
   },
@@ -2100,6 +2134,10 @@
       [
         1798140233.6,
         "1176392675370744"
+      ],
+      [
+        1798140532.4,
+        "1721455422707843"
       ]
     ]
   },
@@ -2197,5 +2235,12 @@
       "168385": "Amed SFK",
       "82009": "Çorum FK"
     }
-  }
+  },
+  "hikaye_ayna": [
+    [
+      "17960907411304503",
+      "17970745097979341",
+      1798140499.7
+    ]
+  ]
 }
