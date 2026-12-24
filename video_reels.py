@@ -437,7 +437,7 @@ def _clip_looks_blank(path: Path, duration: float) -> bool:
 def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 3, used: set | None = None,
                       forbidden_tags: tuple = DEFAULT_FORBIDDEN, prefer_tags: tuple = (), pixabay_category: str = "",
                       archive_queries: list[str] | None = None, min_seconds: float = 3.0,
-                      require_tags: tuple = ()) -> list[dict]:
+                      require_tags: tuple = (), article: dict | None = None) -> list[dict]:
     """Sorgulara uyan `need` adet klip indirir. Her klip ayrı sağlayıcı/çekimden gelir, son kullanılanlar tekrar
     edilmez. Dönen her sözlük: lisans bilgisi + `path` + `probe_duration`. Hiç anahtar yoksa ve arşiv de boşsa []."""
     used = set(used or ())
@@ -522,6 +522,13 @@ def fetch_stock_clips(queries: list[str], out_dir: Path = WORK_DIR, need: int = 
         clips.append(c)
         coverr_track_download(c)
         used_queries[c["query"]] = used_queries.get(c["query"], 0) + 1
+    if article and clips:  # habere uygunluk ve netlik: geçmeyen klip videoya girmez
+        import gorsel_secimi
+        verdicts = gorsel_secimi.check_videos([(c["path"], c["probe_duration"]) for c in clips], article)
+        for c, (ok, why) in zip(clips, verdicts):
+            if not ok:
+                print(f"Klip reddedildi ({_clip_key(c)}, {c.get('tags', '')[:60]}): {why}")
+        clips = [c for c, (ok, _why) in zip(clips, verdicts) if ok]
     print(f"Stok video: {len(clips)}/{need} klip hazır " + ", ".join(_clip_key(c) for c in clips))
     return clips
 
@@ -839,7 +846,7 @@ def build_stock_news_reel(article: dict, out_mp4: Path, *, text_overlay_fn, quer
     work = _ensure_dir(WORK_DIR)
     clips = fetch_stock_clips(queries, work, need=clips_needed, used=set(data.get("video_clips_used", [])),
                               forbidden_tags=forbidden_tags, prefer_tags=prefer_tags, pixabay_category=pixabay_category,
-                              archive_queries=archive_queries, require_tags=require_tags)
+                              archive_queries=archive_queries, require_tags=require_tags, article=article)
     if len(clips) < 2:
         print("Stok video: yeterli telifsiz klip yok, fotoğraflı Reels'e dönülüyor.")
         return None
@@ -1105,7 +1112,8 @@ def build_list_reel(items: list[dict], out_mp4: Path, *, header: str, brand: dic
                 continue
         try:
             got = fetch_stock_clips(queries_for(it), work, need=1, used=used, forbidden_tags=forbidden_tags,
-                                    pixabay_category=pixabay_category)
+                                    pixabay_category=pixabay_category,
+                                    article={"title": it.get("title", ""), "summary": it.get("sum", "")})
             if got:
                 clip = got[0]
                 used.add(_clip_key(clip))
