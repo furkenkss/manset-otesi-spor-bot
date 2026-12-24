@@ -530,9 +530,10 @@ def _unchecked(kind: str, handle: str, notify) -> None:
 
 
 def gate(kind: str, images: list | None, caption: str, handle: str, video=None, notify=None, requests_mod=None,
-         sleep_fn=time.sleep) -> str | None:
+         sleep_fn=time.sleep, cover=None) -> str | None:
     """Yayından hemen önce çağrılır. Dönen açıklama (düzeltilmiş olabilir; Story'de "") = onay ve tek yayınlık izin; None = ENGEL.
-    kind: post | carousel | story | reel. images: yerel görsel yolları (carousel'de bütün slaytlar). video: Reels dosyası."""
+    kind: post | carousel | story | reel. images: yerel görsel yolları (carousel'de bütün slaytlar). video: Reels dosyası.
+    cover: Reels kapağı (kapak.py); videonun kareleriyle birlikte aynı istekte okunur."""
     global _passes, _block
     _pending_list.clear()
     _review.clear()
@@ -553,6 +554,10 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
     else:
         what = {"post": "görsel", "story": "Story görseli", "carousel": f"{len(pics)} sayfalık kaydırmalı gönderi", "reel": "video"}[kind]
         frames = _FRAMES_NOTE if kind == "reel" else ""
+        cover_pic = _load(cover) if kind == "reel" and cover else None
+        if cover_pic is not None:  # kural denetiminden sonra eklenir: dolu kapak siyah videoyu gizlemesin
+            pics = [*pics, cover_pic]
+            frames += " Son görsel videonun kapağıdır: başlığı ve yazıları da aynı ölçütle oku."
         today = datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M TSİ")
         shown = caption or "(Story: açıklama yok)"
         news = bool(current_article)

@@ -161,7 +161,7 @@ def publish_outputs(repo: str, prefix: str = "dryrun") -> list[str]:
 
     urls = []
     files = sorted(OUT_DIR.glob("*")) if OUT_DIR.exists() else []
-    for extra in ("latest_post.jpg", "latest_story.jpg", "latest_reel.mp4", "reel_framed_bg.png"):
+    for extra in ("latest_post.jpg", "latest_story.jpg", "latest_reel.mp4", "latest_cover.jpg", "reel_framed_bg.png"):
         if Path(extra).exists():
             files.append(Path(extra))
     stamp = time.strftime("%H%M%S")

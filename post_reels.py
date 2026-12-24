@@ -59,6 +59,21 @@ def compose_frame(card_path: Path, out_png: Path) -> Path:
     return out_png
 
 
+def cover(card_path, out_jpg: Path) -> Path | None:
+    """Animasyonlu liste kartının kapağı: satırların hepsi yerindeki tam kare. Videonun 0,5. saniyesinde tablo
+    henüz boştur (profil ızgarasında boş görünüyordu). Animasyonsuz kartta ya da hatada None."""
+    try:
+        if not card_path or not kart_anim.boxes(card_path):
+            return None
+        with Image.open(card_path) as raw:
+            card = raw.convert("RGB")
+        _compose(card)[0].save(out_jpg, "JPEG", **kalite.JPEG)
+        return Path(out_jpg)
+    except Exception as exc:
+        print(f"Liste kapağı üretilemedi ({type(exc).__name__}); videodan kare kullanılacak.")
+        return None
+
+
 def _page(card_path: Path) -> tuple:
     """Animasyon sayfası: (tam kare, satırsız kare, karedeki satır kutuları)."""
     rects = kart_anim.boxes(card_path)
