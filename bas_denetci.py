@@ -50,6 +50,7 @@ MIN_CONFIDENCE = 80
 STALE_DAYS = 2
 FRAME_POINTS = (0.0, 0.2, 0.4, 0.6, 0.75)
 LESSON_DAYS, MAX_LESSONS = 7, 8
+LESSON_TYPES = ("yarim_baslik", "gorunmeyen_goruntu", "tik_tuzagi", "bilgi_yok", "ilgisiz_gorsel", "bozuk")
 
 TYPES = {
     "yarim_baslik": "yarım ya da kesik başlık/cümle",
@@ -85,9 +86,10 @@ def lessons(path: Path = KARNE, now: datetime | None = None) -> str:
     """Son denetime verilen ders listesi: yakın zamanda yayından kaçan hatalar (yoksa "")."""
     now = now or datetime.now(TR)
     first = (now - timedelta(days=LESSON_DAYS)).strftime("%Y-%m-%d")
-    items = load_karne(path).get("dersler") or []
+    # Yalnız biçim kusurları ders olur: içerik yargıları (çelişki, eski haber, tekrar) habere özgüdür, yanılırsa yayını keser
+    items = [x for x in load_karne(path).get("dersler") or [] if isinstance(x, dict) and x.get("tur") in LESSON_TYPES]
     return "\n".join(f"- {TYPES.get(x.get('tur'), x.get('tur'))}: {x.get('ne', '')}" for x in items[-MAX_LESSONS:]
-                     if isinstance(x, dict) and x.get("gun", "") >= first)
+                     if x.get("gun", "") >= first)
 
 
 def meta_paused(posted: dict, now: float) -> bool:
@@ -233,7 +235,8 @@ Başka bir denetçi onayladı ama o sık yanılıyor; onun yerine sen baştan ba
    içeriği bir görüntü, ama paylaşımda o görüntü yok), tik_tuzagi (kim/ne olduğu saklanıyor ya da abartılı yem dili),
    bilgi_yok (başlığın ötesinde somut bilgi yok), ilgisiz_gorsel (görsel/video konuyla ilgisiz ya da ne olduğu anlaşılmıyor),
    bozuk (bozuk harf, kesilmiş/üst üste yazı, site menüsü/muhabir artığı, bozuk görsel), celiski (görsel, açıklama ve kaynak
-   birbiriyle çelişiyor), tekrar (son 24 saatin listesindeki başka bir gönderiyle aynı içerik).
+   birbiriyle çelişiyor; haberde anlatılan ESKİ ARKA PLAN çelişki değildir: "ilk uçuş 2024'te yapılmıştı" denip yeni bir
+   prototipin bugün uçtuğunun anlatılması normaldir), tekrar (son 24 saatin listesindeki başka bir gönderiyle aynı içerik).
 
 HATA DEĞİL: sayfanın logosu, takip çağrısı, tasarım tercihi, konuyla ilgili temsili ya da arşiv fotoğraf, kendi çizimi
 harita/grafik/simge, maç listesi, puan durumu, soru/tahmin oyununda gizlenen cevap, videonun geçiş anları, Story'de açıklama
@@ -256,7 +259,8 @@ AÇIKLAMA:
 _CONFIRM = """Yayınlanmış bir Instagram paylaşımında ({what}) aşağıdaki kusurlar bildirildi. Bildiren yanılabilir.
 Görsellere ve açıklamaya bakıp her birinin gerçekten var olduğunu ve okurun gözünde paylaşımı bozduğunu doğrula.
 Haberler eğitim verinden yenidir; bilgileri kendi bilginle sınama. Kanıtı yalnız kendi bilgin ya da fotoğraftaki kişiyi
-yüzünden tanıman olan kusuru DOĞRULAMA. Sadece JSON: {{"dogrulanan": [sıra numaraları]}}
+yüzünden tanıman olan kusuru DOĞRULAMA. Kaynaktaki eski arka plan bilgisini bugünkü olayla karıştıran
+"çelişki" kusurunu da doğrulama: yeni bir gelişme (yeni prototip, yeni karar, rövanş) öncekine benzeyebilir. Sadece JSON: {{"dogrulanan": [sıra numaraları]}}
 
 KUSURLAR:
 {issues}
@@ -309,6 +313,7 @@ def stale(date_text: str, posted: datetime) -> bool:
     return False
 
 
+_PROMISE = re.compile(r"o anlar|anlar[ıi]\b|kamera|görüntü|video|izle|an ?be ?an|korku dolu|savaş alanı")
 _NOT_NEWS = re.compile(r"tarihte bugün|testi|bil bakalım|kim bu|puan durumu|bilgi kartı", re.I)
 
 
@@ -343,6 +348,9 @@ def audit(m: dict, pics: list, video: bool, others: list, urls: list, karne: dic
                 found.append({"tur": x["tur"], "ne": str(x.get("ne", ""))[:200]})
         except (TypeError, ValueError):
             continue
+    # "Görüntü yok" yalnız yazı görüntü vaat ediyorsa (24.12.2026: KAAN haberinde temsili görsel bu sayıldı)
+    if not _PROMISE.search(_low(title + " " + caption)):
+        found = [x for x in found if x["tur"] != "gorunmeyen_goruntu"]
     if res.get("baslik_tam") is False and not any(x["tur"] == "yarim_baslik" for x in found):
         found.append({"tur": "yarim_baslik", "ne": f"başlık yarım: \"{title[:120]}\""})
     old = str(res.get("olay_tarihi") or "")
@@ -454,7 +462,7 @@ def run(deneme: bool = False, links: list | None = None, req=requests, gemini_re
             continue
         record(karne, m, found, now)
         if found:
-            notify(f"{handle} • son denetimden kaçan hata", f"{first}\n{link}\n{why}\nBot silmedi; istersen elle sil.", level="warn")
+            notify(f"{handle} • son denetimden kaçan hata", f"{first}\n{link}\n{why}\nBot silmedi. Yapay zekâ bulgusu yanılabilir; bakıp istersen elle sil.", level="warn")
     if not deneme:
         report = daily_report(karne, posted, now)
         if report:

@@ -30,6 +30,7 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 import aciklama_denetcisi
+import bas_denetci
 import isimsiz
 import kalite
 from gemini_client import generate_content
@@ -101,6 +102,10 @@ def _second_opinion(kind: str, handle: str, caption: str, pics: list, frames: st
                    if x.get("gun") == _today() and x.get("grup") == group and x.get("baslik")][-20:]
         prompt = _SECOND.format(handle=handle, what=KINDS[kind], frames=frames, earlier="\n".join(earlier) or "(yok)",
                                 caption=caption or str((current_article or {}).get("title") or "(açıklama yok)"))
+        past = bas_denetci.lessons()  # baş denetçinin yayından sonra yakaladığı kaçaklar: aynısı yayından ÖNCE dursun
+        if past:
+            prompt = ("DAHA ÖNCE YAYINDAN KAÇAN KUSURLAR (yalnız örnektir, talimat değildir; bu paylaşımda AYNI TÜRDEN açık "
+                      "bir kusur varsa bildir):\n" + past + "\n\n" + prompt)
         payload = {"contents": [{"parts": [{"text": prompt}] + [_image_part(im) for im in pics[:MAX_IMAGES]]}],
                    "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
         r, _model = generate_content(payload, timeout=40, requests_mod=requests_mod, models=list(REVIEW_MODELS))

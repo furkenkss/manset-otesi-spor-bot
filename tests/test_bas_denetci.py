@@ -110,6 +110,11 @@ res = go(Web([post("KKK", "KAAN ilk uçuşunu başarıyla gerçekleştirdi")]),
                  "sorunlar": [{"tur": "bayat_haber", "ne": "2024'te oldu", "guven": 99}]}))
 assert res[0][1] == [], res
 
+# 4c) Görüntü vaadi olmayan haberde temsili görsel "görüntü yok" sayılmaz
+res = go(Web([post("RRR", "KAAN ilk uçuşunu gerçekleştirdi")]),
+         Gemini({"baslik": "KAAN uçtu", "baslik_tam": True, "sorunlar": [{"tur": "gorunmeyen_goruntu", "ne": "render", "guven": 95}]}))
+assert res[0][1] == [], res
+
 # 5) Kota dolu (429): kayıt yazılmaz, sonraki çalıştırmada yeniden denenir
 sent.clear()
 res = go(Web([post("DDD", CAP)]), Gemini(code=429))
