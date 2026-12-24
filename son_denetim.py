@@ -268,7 +268,7 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
   iddia, maç), ya da etiket başka bir spor dalı. "alinti" yalnız etiketin kendisi olsun. Genel ya da geniş etiket (SÜPER LİG, AVRUPA, GÜNDEM, SPOR) hata DEĞİL
 
 HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MANŞET ÖTESİ", "MANŞET ÖTESİ SPOR" doğru yazımdır), hesap adı, "TAKİP ET" düğmesi, tarih/saat damgası, haberle uyuşan kategori etiketi, tasarım zevki, boş alan;
-özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı ve takım kısaltmaları (SA, NY, GS gibi); genel (temsili) stok ya da arşiv görüntüsü,
+özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı ve takım kısaltmaları (SA, NY, GS gibi); genel (temsili) stok ya da arşiv görüntüsü, çizilmiş güzergâh haritası ve lejantı,
 fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması.
 Kaydırmalı maç listesinde maçların ülke ülke sayfalara bölünmesi (bir sayfadaki maç sayısının başlıktaki toplamdan az olması).
