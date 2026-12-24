@@ -342,8 +342,8 @@
     },
     "2026-12-24": {
       "reels": 3,
-      "posts": 2,
-      "stories": 4,
+      "posts": 3,
+      "stories": 5,
       "breaking": 0,
       "originals": 1
     }
@@ -385,7 +385,8 @@
       "daily_scores"
     ],
     "2026-12-24": [
-      "original_am"
+      "original_am",
+      "nba_results_morning"
     ]
   },
   "used_legends": [],
@@ -695,7 +696,7 @@
     "2022": 1798057370.2203996,
     "2137": 1798061885.4656515,
     "2223": 1798064636.9578774,
-    "0633": 1798007732.2066994,
+    "0633": 1798094042.83962,
     "0724": 1798010687.3461363,
     "1212": 1798027989.8051481,
     "1603": 1798041839.5162752,
@@ -992,6 +993,14 @@
       [
         1798093068.5,
         "story"
+      ],
+      [
+        1798094267.9,
+        "feed"
+      ],
+      [
+        1798094431.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1006,7 +1015,7 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "d160b54b72",
+    "last_tagset": "3c97797728",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
@@ -1016,10 +1025,6 @@
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798006674.9,
-        "23adf220aa42c2b1"
-      ],
       [
         1798007881.9,
         "b0d9e4e163fb6856"
@@ -1099,6 +1104,10 @@
       [
         1798092942.1,
         "1f4027c552a98240"
+      ],
+      [
+        1798094267.9,
+        "12ae0e9f30958b5e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1465,8 +1474,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 45,
-      "other": 18
+      "publish": 53,
+      "other": 20
     }
   },
   "video_specials": {
@@ -1898,7 +1907,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 9,
+        "onay": 11,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1909,14 +1918,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798005051.1,
-        "1529260862454132"
-      ],
-      [
-        1798008002.1,
-        "1536685124970806"
-      ],
       [
         1798008899.8,
         "1527861995904145"
@@ -1984,6 +1985,10 @@
       [
         1798091263.2,
         "2098792520695518"
+      ],
+      [
+        1798094447.6,
+        "1818126245915783"
       ]
     ]
   },
