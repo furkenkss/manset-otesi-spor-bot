@@ -194,3 +194,7 @@ jobs:
           done
           echo "::error::Shorts geçmişi kaydedilemedi, aynı içerik tekrar yayınlanabilir."
           exit 1
+
+      - name: Bildirim kaydını kaydet
+        if: always()
+        run: bash .github/scripts/kayit_gonder.sh

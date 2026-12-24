@@ -46,7 +46,7 @@ def is_shorts_worthy(title: str, kind: str) -> bool:
 
 def send_reel_for_shorts(video_path: str, title: str, kind: str, description: str = "") -> bool:
     """Uygun ve ilgi çekici Reels'i hazır YouTube Shorts başlık + açıklamasıyla Telegram'a yollar."""
-    if os.environ.get("SHORTS_TELEGRAM", "1").strip() == "0":
+    if os.environ.get("SHORTS_TELEGRAM", "0").strip() != "1":  # yalnız istenince (shorts_generator.yml)
         return False
 
     if not is_shorts_worthy(title, kind):

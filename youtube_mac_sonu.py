@@ -28,6 +28,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import kayit
 import silinen_esitle
 
 STATE_KEY = "youtube_mac_sonu"
@@ -115,7 +116,8 @@ def _save_state(posted_path: Path, state: dict) -> None:
 
 def _fallback(item: dict, why: str, telegram_fn) -> None:
     """Yüklenemeyen videoyu eski elle deneme yoluyla Telegram'a yollar (istenirse elle yüklenir)."""
-    print(f"Maç sonu Shorts YouTube'a yüklenmedi ({why}); video Telegram'a gidiyor.")
+    print(f"Maç sonu Shorts YouTube'a yüklenmedi ({why}).")
+    kayit.yaz(f"Maç sonu videosu YouTube'a yüklenmedi ({why}): {item['title']}", "youtube")
     if telegram_fn is None:
         return
     try:

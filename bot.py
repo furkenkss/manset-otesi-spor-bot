@@ -79,7 +79,6 @@ from category_desks import desk_review
 import isimsiz
 import spor_metin
 import account_guard
-import carousel_link
 import original_content
 import post_reels
 import caption_label
@@ -6619,7 +6618,6 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     p_pub = _post_media_publish(parent_id)
     pub_id = ig_check_response(p_pub, "carousel_publish").get("id", "")
     print(f"Carousel ({len(child_ids)} slayt) başarıyla yayınlandı.")
-    carousel_link.send(pub_id, IG_ACCESS_TOKEN, caption, "@mansetotesispor")
     account_guard.note_caption(caption)
     editor_audit_published_post(pub_id, "CAROUSEL_ALBUM", caption)
     return pub_id
@@ -6767,8 +6765,6 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
-    if kart and kart[0] == "carousel":  # carousel videoya çevrildiyse de link gider
-        carousel_link.send(pub_id, IG_ACCESS_TOKEN, caption, "@mansetotesispor")
     global _last_reel_caption
     _last_reel_caption = caption
     account_guard.note_caption(caption)

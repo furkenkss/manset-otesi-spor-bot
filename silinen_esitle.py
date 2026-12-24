@@ -31,6 +31,7 @@ import requests
 
 import account_guard
 import facebook_reels as fb
+import kayit
 from graph_config import GRAPH_BASE
 
 ROOT = Path(__file__).resolve().parent
@@ -99,16 +100,9 @@ def _load(path: Path) -> dict:
 
 
 def notify(text: str) -> None:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     print(text)
-    if _dry() or not (token and chat):
-        return
-    try:
-        requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                      json={"chat_id": chat, "text": text[:3900], "disable_web_page_preview": True}, timeout=15)
-    except requests.RequestException as exc:
-        print(f"Telegram bildirimi gitmedi: {type(exc).__name__}")
+    if not _dry():
+        kayit.yaz(text, "silinen")
 
 
 def list_media(ig_id: str, token: str, pages: int = 1) -> tuple[list, bool]:

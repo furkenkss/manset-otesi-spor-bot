@@ -74,3 +74,7 @@ jobs:
             sleep $((i * 5))
           done
           echo "::warning::Denetim karnesi gönderilemedi."
+
+      - name: Bildirim kaydını kaydet
+        if: always()
+        run: bash .github/scripts/kayit_gonder.sh
