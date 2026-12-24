@@ -117,17 +117,10 @@
     "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
     "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
     "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
-    "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430"
+    "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430",
+    "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Anadolu Ajansı",
-      "title": "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi",
-      "sum": "UEFA Başkanı Aleksander Ceferin, Rusya'nın futbol turnuvalarından men edilmesi sürecinde \"siyasi baskı\" altında kaldıklarını açıkladı. Slovenya televizyon kanalı Pop TV'ye konuşan Ceferin, Avrupa futbolunun yönetim organının, 2022'deki Ukra",
-      "link": "https://www.aa.com.tr/tr/spor/uefa-baskani-ceferin-rusyanin-men-edilmesi-icin-siyasi-baski-gorduklerini-soyledi/4168242",
-      "d": "2026-12-23"
-    },
     {
       "category": "BASKETBOL",
       "source": "Fotospor",
@@ -298,6 +291,16 @@
       "sum": "Haftanın açılış müsabakasında Bahçeşehir Koleji, Trabzonspor'u konuk edecek. Sinan Erdem Spor Salonu'ndaki mücadele, saat 19.00'da başlayacak. Türkiye Basketbol Federasyonunun açıklamasına göre, ligde 13. haftanın programı şöyle: 19.00 Bahç",
       "link": "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430",
       "d": "2026-12-24"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
+      "title_orig": "Galatasaray'dan transferde dev çalım! Fenerbahçe istiyordu Cimbom devreye girdi",
+      "sum": "Trendyol Süper Lig'e verilen arayı lider olarak tamamlayan Galatasaray'da önemli gelişmeler yaşanıyor. Sarı-kırmızılılarda ara transfer döneminin başlamasına kısa bir süre kala temaslar hız kazandı. Teknik Direktör Okan Buruk'un raporu doğr",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
+      "img": "https://iaaspr.tmgrup.com.tr/05faa6/1200/1200/153/0/707/554?u=https://iaspr.tmgrup.com.tr/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi-1798093084567.jpeg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -341,17 +344,17 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 4,
+      "reels": 5,
       "posts": 4,
       "stories": 9,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T12:25:11.967423+03:00",
+  "last_post_iso": "2026-12-24T14:27:53.893272+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -393,16 +396,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798025432.334331,
-      "kw": [
-        "ayrılık",
-        "flaş",
-        "galatasaray",
-        "resmen"
-      ],
-      "title": "Galatasaray'da flaş ayrılık: Resmen açıklandı"
-    },
     {
       "ts": 1798026193.0630343,
       "kw": [
@@ -617,6 +610,20 @@
         "yarın"
       ],
       "title": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak"
+    },
+    {
+      "ts": 1798111935.3853943,
+      "kw": [
+        "cimbom",
+        "devreye",
+        "fenerbahçe",
+        "galatasaray",
+        "girdi",
+        "istiyordu",
+        "transferde",
+        "çalım"
+      ],
+      "title": "Galatasaray'dan transferde dev çalım! Fenerbahçe istiyordu Cimbom devreye girdi"
     }
   ],
   "posted_scores": [
@@ -666,7 +673,7 @@
     "0912": 1798103669.6371534,
     "1942": 1798054977.3445067,
     "1039": 1798108785.509949,
-    "1127": 1798025269.5328658,
+    "1127": 1798111674.2624183,
     "2039": 1798058387.7953136,
     "2117": 1798060662.458984,
     "1313": 1798031625.2373374,
@@ -987,6 +994,10 @@
       [
         1798108971.7,
         "story"
+      ],
+      [
+        1798111935.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -997,28 +1008,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798107831.0,
+      "ts": 1798111674.3,
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "eb61395493",
+    "last_tagset": "218b0ee27d",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Bu haberi görmesi gereken arkadaşına gönder."
     ],
     "recent_captions": [
-      [
-        1798018448.3,
-        "81b7336c4b23a961"
-      ],
-      [
-        1798025432.2,
-        "3d7d9d09168002aa"
-      ],
       [
         1798028207.1,
         "0558f84ff5538b6a"
@@ -1094,6 +1097,10 @@
       [
         1798104525.4,
         "2837b16fc160c843"
+      ],
+      [
+        1798111935.1,
+        "e7ff7d789e192a7b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1126,14 +1133,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu",
-      "s": "Basketbol Haberleri Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Fenerbahçe Erkek Basketbol Takımı Beşiktaş Erkek Basketbol Takımı EuroLeague Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu Editör: Orhan Gülek Fener",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-21",
       "t": "TFF'den olağanüstü toplantı kararı",
@@ -1437,6 +1438,12 @@
       "t": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak",
       "s": "Haftanın açılış müsabakasında Bahçeşehir Koleji, Trabzonspor'u konuk edecek. Sinan Erdem Spor Salonu'ndaki mücadele, saat 19.00'da başlayacak. Türkiye Basketbol Federasyonunun açıklamasına göre, ligde 13. haftanın programı şöyle: 19.00 Bahç",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
+      "s": "Trendyol Süper Lig'e verilen arayı lider olarak tamamlayan Galatasaray'da önemli gelişmeler yaşanıyor. Sarı-kırmızılılarda ara transfer döneminin başlamasına kısa bir süre kala temaslar hız kazandı. Teknik Direktör Okan Buruk'un raporu doğr",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1460,8 +1467,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 75,
-      "other": 29
+      "publish": 80,
+      "other": 31
     }
   },
   "video_specials": {
@@ -1906,7 +1913,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 17,
+        "onay": 18,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1917,10 +1924,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798018480.0,
-        "1232236972797954"
-      ],
       [
         1798028224.8,
         "1177069571721552"
@@ -1992,6 +1995,10 @@
       [
         1798104560.7,
         "1756761519242054"
+      ],
+      [
+        1798111972.4,
+        "4631825357042147"
       ]
     ]
   },
