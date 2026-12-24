@@ -1,0 +1,54 @@
+name: Gönderi dökümü
+
+# Günlük denetim için yayınlanan gönderileri Instagram'dan okur (araclar/gonderi_dokum.py). Yalnız elle çalışır,
+# yayın yapmaz, silmez. Çıktı geçmişsiz tek commit olarak `denetim-dokum` dalına konur (içerik zaten herkese açık).
+on:
+  workflow_dispatch:
+    inputs:
+      saat:
+        description: 'Son kaç saatin gönderileri'
+        required: false
+        default: '30'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gonderi-dokum
+  cancel-in-progress: false
+
+jobs:
+  dokum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kurulum
+        run: bash .github/scripts/kurulum.sh
+
+      - name: Döküm al
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          SAAT: ${{ inputs.saat }}
+        run: python araclar/gonderi_dokum.py "$RUNNER_TEMP/dokum" --saat "$SAAT"
+
+      - name: Dala koy
+        run: |
+          cd "$RUNNER_TEMP/dokum"
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b denetim-dokum
+          git add .
+          git commit -qm "Gönderi dökümü"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" denetim-dokum
