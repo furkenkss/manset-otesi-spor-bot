@@ -80,4 +80,23 @@ for t in (T1, T2):
     assert any("adı yazmıyor" in i for i in son_denetim.rule_issues("post", [im], t + "\n\n" + SUM)), t
 assert not son_denetim.rule_issues("post", [im], GOOD + "\n\n" + SUM)
 assert "döneminin başlamasına" in aciklama_denetcisi.clean_text(SUM)
+# Açıklama haberin asıl bilgisinden yazılır; bilgi yoksa haber atlanır (24.12.2026)
+YOL = "Türkiye ile Irak arasında Kalkınma Yolu için mutabakat zaptı imzalandı"
+METIN = ("Türkiye ile Irak arasında inşaat ve finansman mutabakat zaptı imzalandı. Bakan Uraloğlu, 1200 kilometrelik "
+         "hattın Basra'daki Faw Limanı'ndan Türkiye sınırına uzanacağını ve finansmanın ortak sağlanacağını söyledi.")
+OZET = ("Türkiye ile Irak, Kalkınma Yolu için inşaat ve finansman mutabakat zaptı imzaladı. Bakan Uraloğlu'na göre 1200 "
+        "kilometrelik hat Basra'daki Faw Limanı'ndan Türkiye sınırına uzanacak.")
+BOS = "Mutabakat zaptı imzalandı. Bakan Uraloğlu NTV'nin sorularını yanıtladı."
+ok, art = run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": OZET}), summary=BOS, full=METIN)
+assert ok and art["summary"] == OZET, art
+for bad in (OZET.replace("1200", "3000"), OZET.replace("Faw", "Umm Kasr"), OZET + " Bakan sorularını yanıtladı.", "Kısa."):
+    ok, art = run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": bad}), summary=BOS, full=METIN)
+    assert ok and art["summary"] == BOS, bad
+assert not run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": False, "ozet": ""}), summary=BOS, full=BOS)[0]
+assert not isimsiz.temporary()
+# Bülten/video tanıtımı yapay zekâ ne derse desin geçmez
+for t in ("60 saniyede ekonomide bugün (24 Aralık 2026)", "24 Aralık 2026 tarihinde ekonomide öne çıkan gelişmeler"):
+    assert not run(t, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True}))[0], t
+assert not isimsiz.is_digest("Asgari ücret toplantısında öne çıkan rakam: 36 bin 521 lira")
+
 print("TÜM TESTLER GEÇTİ")

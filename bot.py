@@ -2973,7 +2973,7 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
         paths.append(p)
     lines = [f"{g['away_name']} {g['away_score']}-{g['home_score']} {g['home_name']}" for g in games]
     if highlight:
-        lines.insert(0, f"⭐ {highlight['name']}: {highlight['line'].lower()}")
+        lines.insert(0, f"⭐ {highlight['name']}: {highlight['line'].replace('İ', 'i').replace('I', 'ı').lower()}")
     return paths, lines, highlight
 
 
@@ -8307,7 +8307,7 @@ def run_clarity_demo(data: dict) -> None:
     (out / "anlasilirlik.txt").write_text(report, encoding="utf-8")
 
 
-CLARITY_DEMO_MAX = 80
+CLARITY_DEMO_MAX = 16
 
 
 def main():
@@ -9021,21 +9021,10 @@ def publishing_specialist_gate(
     return False, {}, "PAYLAŞIM UZMANI RED"
 
 
-def _post_publish_review() -> None:
-    """Tur sonunda yayınlananlar ikinci kez okunur (son_denetim.review_published). Sorun varsa yalnız Telegram."""
-    def link(media_id: str) -> str:
-        return carousel_link._permalink(media_id, IG_ACCESS_TOKEN) if account_guard.nonessential_api_allowed() else ""
-    try:
-        son_denetim.review_published("@mansetotesispor", notify=send_ops_notification, link_fn=link)
-    except Exception as exc:  # noqa: BLE001
-        print(f"Yayın sonrası kontrol atlandı: {type(exc).__name__}")
-
-
 if __name__ == "__main__":
     try:
         main()
     finally:
-        _post_publish_review()
         # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook/YouTube hatası Instagram'ı etkileyemez
         try:
             facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)

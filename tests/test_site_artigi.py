@@ -91,3 +91,8 @@ assert "Kararını" in bot.enrich_summary_from_url("https://x/5", RSS, title="Ba
 got = site_artigi.strip_site_header("Barış Göktürk görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin.")
 assert got.strip() == "Barış Göktürk görevinden istifa ettiğini açıkladı.", got
 print("TÜM TESTLER GEÇTİ")
+
+# 23.12.2026: AA bülten notunun son cümlesi açıklamada kalmıştı
+import site_artigi as _sa  # noqa: E402
+_t = "Göktürk istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. 'de @anadoluajansi ve X’te @AACanli hesaplarını takip edebilirsiniz."
+assert _sa.strip_site_header(_t).strip() == "Göktürk istifa ettiğini açıkladı.", repr(_sa.strip_site_header(_t))
