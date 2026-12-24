@@ -26,6 +26,7 @@ from pathlib import Path
 from PIL import Image, ImageStat
 
 import aciklama_denetcisi
+import isimsiz
 import kalite
 from gemini_client import generate_content
 
@@ -239,6 +240,8 @@ def rule_issues(kind: str, images: list, caption: str) -> list:
             issues.append(f"açıklamada yabancı alfabe (site menüsü artığı): {m.group(0)[:40]}")
         if _MOJIBAKE_RE.search(caption or ""):
             issues.append("açıklamada bozuk Türkçe karakter")
+        if isimsiz.find((caption or "").strip().split("\n")[0], caption or ""):
+            issues.append("başlıkta kişinin adı yazmıyor (tık tuzağı)")
     return issues
 
 
