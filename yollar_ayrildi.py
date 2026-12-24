@@ -131,6 +131,8 @@ def validate(raw: dict, title: str, text: str) -> dict | None:
     role = str(raw.get("gorev") or "").strip()
     if role not in ROLES or not all(any(w.startswith(p[:5]) for w in _words(src)) for p in _words(role)):
         role = ""
+    if role.startswith(("Yönetim", "Başkan")) and re.search(r"bağımsız yönetim kurulu|a\.\s?ş\b", low):
+        role = "Sportif A.Ş. Yönetim Kurulu Üyesi" if re.search(r"sportif a\.?\s?ş|sportif sınai", low) else ""
     info = re.sub(r"\s+", " ", str(raw.get("bilgi") or "")).strip()
     if not 15 <= len(info) <= 95 or not grounded(info, src) or _FIRST_RE.search(_low(info)):
         info = ""
@@ -313,6 +315,16 @@ def _photo(size: tuple, focus: tuple, box: tuple, style: str, face_y: float = 0.
             f'{iw:.0f}px {ih:.0f}px no-repeat;{style}"></div>')
 
 
+def _crest_panel(box: tuple, style: str, face_y: float, color: str) -> str:
+    """Doğrulanmış fotoğraf yoksa aynı kutuya kulüp renginde zemin ve büyük logo."""
+    x, y, w, h = box
+    d = int(min(w, h) * 0.52)
+    style = ";".join(p for p in style.split(";") if not p.startswith("filter:"))
+    return (f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;{style};background:radial-gradient(circle at '
+            f'50% {int(face_y * 100)}%,{color},#0a1224 82%)">' + _disc("logo.png", d, f"position:absolute;left:{(w - d) // 2}px;"
+            f"top:{max(20, int(h * face_y - d / 2))}px") + "</div>")
+
+
 def _disc(img: str, s: int, style: str = "") -> str:
     return f'<div class="disc" style="width:{s}px;height:{s}px;{style}"><img src="{img}"></div>'
 
@@ -324,7 +336,7 @@ def _stat_items(info: dict) -> list:
     return [(m, "Maç"), (g, "Galibiyet")] + ([(b, "Beraberlik")] if b else []) + [(l, "Mağlubiyet")]
 
 
-def page(style: str, info: dict, day: datetime, colors: tuple, size: tuple, focus: tuple) -> str | None:
+def page(style: str, info: dict, day: datetime, colors: tuple, size: tuple | None, focus: tuple, credit: str = "") -> str | None:
     """Kartın HTML'i; ad ya da kulüp sığmıyorsa None."""
     c, c2 = colors
     e = html.escape
@@ -332,6 +344,9 @@ def page(style: str, info: dict, day: datetime, colors: tuple, size: tuple, focu
     sub = " • ".join(x for x in (info["kulup"], info["gorev"]) if x)
     fact, stats = _fact(info), _stat_items(info)
     date = f"{day.day}<br>{AYLAR[day.month - 1]}"
+
+    def photo_box(box: tuple, css: str, face_y: float = 0.36) -> str:
+        return _photo(size, focus, box, css, face_y) if size else _crest_panel(box, css, face_y, c)
 
     def nm(max_w: int, start: int) -> str | None:
         f = _fit(name, max_w, start)
@@ -351,7 +366,7 @@ def page(style: str, info: dict, day: datetime, colors: tuple, size: tuple, focu
 <div class="a" style="left:-120px;top:330px;width:1400px;height:92px;background:{c};transform:rotate(-24deg);opacity:.75"></div>
 <div class="a" style="left:-120px;top:470px;width:1400px;height:30px;background:{c2};transform:rotate(-24deg);opacity:.85"></div>
 <div class="a c t" style="top:52px;width:1080px;font-size:132px;letter-spacing:-4px;text-shadow:0 6px 40px {c}">YOLLAR AYRILDI</div>
-{_photo(size, focus, (190, 222, 700, 680), "border-radius:26px;box-shadow:0 0 0 5px #fff,0 30px 80px #000a")}
+{photo_box((190, 222, 700, 680), "border-radius:26px;box-shadow:0 0 0 5px #fff,0 30px 80px #000a")}
 <div class="a" style="left:330px;top:828px;width:420px;height:136px;border-radius:68px;background:#0b1428;border:4px solid {c2};display:flex;
 align-items:center;justify-content:space-around;padding:0 24px">{_disc("logo.png", 104)}{_CHAIN.format(c=c2)}
 <div class="c" style="font-size:27px;line-height:1.1;font-weight:800">{date}</div></div>
@@ -361,7 +376,7 @@ padding-top:{pad}px">{n}<div style="font-size:30px;color:#dfe5ef;margin-top:6px"
     elif style == "kesim":
         n = nm(780, 66)
         body = f"""<body style="background:#0a1020">
-{_photo(size, focus, (0, 0, 1080, 860), "clip-path:polygon(0 0,100% 0,100% 62%,0 100%)", 0.3)}
+{photo_box((0, 0, 1080, 860), "clip-path:polygon(0 0,100% 0,100% 62%,0 100%)", 0.3)}
 <div class="a" style="inset:0 0 auto 0;height:170px;background:linear-gradient(#0009,transparent)"></div>
 <div class="a" style="inset:0;background:linear-gradient(150deg,{c},#0b0a10 85%);clip-path:polygon(0 880px,100% 553px,100% 100%,0 100%)"></div>
 <div class="a" style="inset:0;background:{c2};clip-path:polygon(0 862px,100% 535px,100% 553px,0 880px)"></div>
@@ -391,7 +406,7 @@ line-height:1.25;text-wrap:balance">{e(fact)}</div>"""
         span = span.replace("i̇", "i")
         head = f"Ligdeki {m} maçı" if m == len(rows) else f"Son {len(rows)} lig maçı"
         body = f"""<body style="background:linear-gradient(#0f1a30,#080d1a)">
-{_photo(size, focus, (440, 0, 640, 600), "-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in", 0.34)}
+{photo_box((440, 0, 640, 600), "-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in", 0.34)}
 <div class="a" style="left:0;top:0;width:14px;height:1350px;background:{c}"></div>
 <div class="a mo" style="left:60px;top:54px">{_MO}</div>
 <div class="a t" style="left:60px;top:150px;font-size:116px;letter-spacing:-4px;line-height:.98;text-shadow:0 4px 30px #0a1224">YOLLAR<br>AYRILDI</div>
@@ -408,7 +423,7 @@ line-height:1.25;text-wrap:balance">{e(fact)}</div>"""
         n = nm(560 if short else 968, 60)
         note = f'<div style="text-align:right;font-size:{34 if len(stats) < 4 else 25}px;line-height:1.25;font-weight:800">{short}</div>' if short else ""
         body = f"""<body style="background:#07090f">
-{_photo(size, focus, (0, 0, 1080, 1010), "filter:grayscale(1) contrast(1.12)", 0.3)}
+{photo_box((0, 0, 1080, 1010), "filter:grayscale(1) contrast(1.12)", 0.3)}
 <div class="a" style="inset:0;height:1010px;background:{c};mix-blend-mode:multiply;opacity:.55"></div>
 <div class="a" style="inset:0;background:linear-gradient(#0006,transparent 14%,transparent 42%,#07090f 73%)"></div>
 <div class="a" style="right:56px;top:52px">{_disc("logo.png", 150)}</div>
@@ -419,12 +434,15 @@ style="color:transparent;letter-spacing:4px;font-size:186px;-webkit-text-stroke:
 padding-top:26px"><div>{n}<div style="font-size:31px;color:#c8d0dd;margin-top:8px">{e(sub)}</div></div>{note}</div>"""
     if n is None:
         return None
+    if credit:
+        body += (f'<div class="a" style="right:14px;top:6px;font-size:17px;font-weight:600;color:#fff;text-shadow:0 1px 6px #000">'
+                 f'{e(credit)}</div>')
     fonts = "".join(f"@font-face{{font-family:I;font-weight:{w};src:url({f}.otf)}}" for w, f in (
         (600, "InterDisplay-SemiBold"), (700, "InterDisplay-Bold"), (800, "InterDisplay-ExtraBold"), (900, "InterDisplay-Black")))
     return f'<!doctype html><meta charset="utf-8"><style>{fonts}{_BASE}</style>{body}'
 
 
-def render(style: str, info: dict, photo: Path, out: Path, day: datetime, focus: tuple = (0.5, 0.3), rival_name=None) -> Path | None:
+def render(style: str, info: dict, photo: Path | None, out: Path, day: datetime, focus: tuple = (0.5, 0.3), rival_name=None, credit: str = "") -> Path | None:
     """Kartı JPEG olarak yazar. Kulüp logosu inmezse ya da çizim olmazsa None."""
     from gol_maket import chrome_bin
     exe, logo = chrome_bin(), takim_logo.get(info["kulup"], info["spor"])
@@ -433,15 +451,17 @@ def render(style: str, info: dict, photo: Path, out: Path, day: datetime, focus:
         return None
     work = Path(tempfile.mkdtemp(prefix="yollar_"))
     try:
-        with Image.open(photo) as im:
-            im = im.convert("RGB")
-            size = im.size
-            im.save(work / "foto.jpg", quality=95)
+        size = None
+        if photo:
+            with Image.open(photo) as im:
+                im = im.convert("RGB")
+                size = im.size
+                im.save(work / "foto.jpg", quality=95)
         logo.save(work / "logo.png")
         for i, (opp, *_r) in enumerate(info["maclar"][-9:]):
             nm = rival_name(opp) if rival_name else opp
             (takim_logo.get(opp) or takim_logo.get(nm) or takim_logo.initials_logo(nm)).save(work / f"r{i}.png")
-        doc = page(style, info, day, club_colors(info["kulup"], logo), size, focus)
+        doc = page(style, info, day, club_colors(info["kulup"], logo), size, focus, credit)
         if doc is None:
             print("[YOLLAR AYRILDI] ad karta sığmadı")
             return None
@@ -467,10 +487,10 @@ def render(style: str, info: dict, photo: Path, out: Path, day: datetime, focus:
 
 
 def build(article: dict, photo: Path | None, out: Path, data: dict, now_tr: datetime, focus_fn=None, rival_name=None,
-          style: str = "", generate=None) -> Path | None:
+          style: str = "", generate=None, photo_fn=None) -> Path | None:
     """Ayrılık haberiyse kartı `out`'a çizer ve kullanılan tasarımı işaretler; değilse ya da olmazsa None (eski kart kullanılır).
     Aynı turda ikinci kez istenirse (Story + Post) bilgi ve tasarım yeniden seçilmez."""
-    if not photo or not Path(photo).exists() or not is_departure(article.get("title_orig") or article.get("title", ""), article.get("summary", "")):
+    if not is_departure(article.get("title_orig") or article.get("title", ""), article.get("summary", "")):
         return None
     pub = article.get("pub_ts") or 0
     day = datetime.fromtimestamp(pub, TR_TZ) if pub else now_tr
@@ -486,8 +506,12 @@ def build(article: dict, photo: Path | None, out: Path, data: dict, now_tr: date
         return None
     state = data.setdefault("yollar_ayrildi", {})
     style = style or article.get("_ayrilik_stil") or pick_style(state, info)
-    focus = focus_fn(Path(photo)) if focus_fn else (0.5, 0.3)
-    if render(style, info, Path(photo), Path(out), day, focus, rival_name) is None:
+    credit = ""
+    if photo_fn:  # kişi adı yazılan kart: fotoğraf ancak ad doğrulanınca seçilir (kisi_foto.py)
+        photo, credit = photo_fn(info)
+    photo = Path(photo) if photo and Path(photo).exists() else None
+    focus = focus_fn(photo) if focus_fn and photo else (0.5, 0.3)
+    if render(style, info, photo, Path(out), day, focus, rival_name, credit) is None:
         return None
     article["_ayrilik_stil"] = style
     state.setdefault("son", {})[style] = now_tr.isoformat()
