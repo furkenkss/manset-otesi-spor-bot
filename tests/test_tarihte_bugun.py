@@ -35,7 +35,7 @@ check(True, "tüm tarihler geçerli")
 photo = Image.new("RGB", (1600, 1000), (40, 90, 60))
 for e in events:
     sh.render_story(e, "today", Path("t.jpg"), photo=photo, credit="Fotoğraf: Ad Soyad / Wikimedia Commons (CC BY 4.0)", index=3, total=3)
-    sh.render_story(e, "archive", Path("t.jpg"), photo=None)
+    sh.render_story(e, "today", Path("t.jpg"), photo=None)
 im = Image.open("t.jpg")
 check(im.size == (1080, 1920), "Story boyutu 1080x1920")
 long_ev = dict(by_id["tr-hirvatistan-2008"], detail="çok uzun " * 80)
@@ -49,11 +49,11 @@ except ValueError:
 plan = sh.plan_for_day(events, datetime(2027, 6, 18, 8), {})
 check([p["kind"] for p in plan] == ["today"] * len(plan) and len(plan) == 2, "18 Haziran: 2 olay, TARİHTE BUGÜN")
 check({p["id"] for p in plan} == {"tr-japonya-2002", "tr-gurcistan-2024"}, "18 Haziran olayları doğru")
-plan = sh.plan_for_day(events, datetime(2026, 12, 20, 8), {})
-check(plan and all(p["kind"] == "week" for p in plan), "20 Aralık: bugün olay yok, 'bu hafta' olarak işaretli")
-check({p["id"] for p in plan} == {"mu-cwc-2008", "wc-final-2022"}, "20 Aralık: en yakın olaylar (21 ve 18 Aralık)")
-plan = sh.plan_for_day(events, datetime(2027, 2, 14, 8), {})
-check(plan and all(p["kind"] == "archive" for p in plan) and by_id[plan[0]["id"]]["tr"], "yakında olay yoksa arşiv, Türk sporu önce")
+check(sh.plan_for_day(events, datetime(2026, 12, 20, 8), {}) == [], "20 Aralık: bugün olay yok, yakın günün olayı çıkmaz")
+check([p["id"] for p in sh.plan_for_day(events, datetime(2026, 12, 29, 8), {"pele-anma-2022": "2026-12-22"})] == ["pele-anma-2022"],
+      "yanlış günde gösterilmiş olay kendi gününde yine çıkar")
+old = {"sports_history": {"day": "2026-12-24", "plan": [{"id": "wc-final-2022", "kind": "week"}], "done": []}}
+check(sh.next_item(old, datetime(2026, 12, 24, 8), events) is None, "eski plandan başka günün olayı yayınlanmaz")
 
 # --- Durum: her turda bir olay, sonra biter; yeniden kullanım kilidi
 data = {}

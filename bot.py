@@ -78,6 +78,7 @@ from category_desks import desk_review
 import isimsiz
 import spor_metin
 import account_guard
+import carousel_link
 import original_content
 import post_reels
 import caption_label
@@ -285,51 +286,6 @@ TURKISH_BIG_CLUBS = (
     "trabzonspor", "başakşehir", "basaksehir", "samsunspor", "anadolu efes",
     "houston rockets", "rockets",
 )
-
-LEGENDS_DATA = [
-    {
-        "name": "Alex de Souza",
-        "era": "2004 – 2012 • Fenerbahçe",
-        "title": "Kadıköy'ün Heykeli Dikilen Efsanesi: Alex de Souza",
-        "summary": "Fenerbahçe formasıyla 344 resmi maçta 171 gol ve 146 asist üretti. 3 Süper Lig şampiyonluğu ve 2 gol krallığı yaşadı.",
-        "stats": ["344 Maç • 171 Gol • 146 Asist", "3 Süper Lig Şampiyonluğu", "2 Kez Süper Lig Gol Kralı (2007, 2011)"],
-    },
-    {
-        "name": "Gheorghe Hagi",
-        "era": "1996 – 2001 • Galatasaray",
-        "title": "Karpatların Maradonası: Gheorghe Hagi",
-        "summary": "Galatasaray ile üst üste 4 Süper Lig şampiyonluğu, UEFA Kupası ve UEFA Süper Kupa zaferleri yaşadı.",
-        "stats": ["192 Maç • 72 Gol • 64 Asist", "4 Üst Üste Süper Lig Şampiyonluğu", "UEFA Kupası & Süper Kupa (2000)"],
-    },
-    {
-        "name": "Metin Oktay",
-        "era": "1955 – 1969 • Galatasaray",
-        "title": "Taçsız Kral: Metin Oktay",
-        "summary": "Türk futbol tarihinin en büyük golcülerinden Metin Oktay, 6 kez lig gol kralı olarak kırılması zor bir rekora imza attı.",
-        "stats": ["6 Kez Lig Gol Kralı", "1962-63 Sezonunda 38 Gol", "A Milli Takım'da 36 Maçta 19 Gol"],
-    },
-    {
-        "name": "Lefter Küçükandonyadis",
-        "era": "1947 – 1964 • Fenerbahçe",
-        "title": "Ordinaryüs: Lefter Küçükandonyadis",
-        "summary": "Fenerbahçe formasıyla 615 maçta 423 gol atan Lefter, A Milli Takım'ın 50. maçında altın şeref madalyası alan ilk futbolcu oldu.",
-        "stats": ["615 Maçta 423 Gol (Fenerbahçe)", "50 Kez A Milli Forma", "3 Türkiye Ligi Şampiyonluğu"],
-    },
-    {
-        "name": "Sergen Yalçın",
-        "era": "1991 – 2006 • Beşiktaş & Süper Lig",
-        "title": "Türk Futbolunun En Büyük Sol Ayağı: Sergen Yalçın",
-        "summary": "Beşiktaş ile hem futbolcu hem teknik direktör olarak Süper Lig şampiyonluğu yaşayan özel isimlerden biri oldu.",
-        "stats": ["4 Büyüklerin Tamamında Oynadı", "Futbolcu & Teknik Direktör Şampiyonluğu", "100. Yıl Şampiyonluğunun Mimarı"],
-    },
-    {
-        "name": "Tugay Kerimoğlu",
-        "era": "1987 – 2009 • Galatasaray & Premier Lig",
-        "title": "Avrupa'nın Saygı Duyduğu Maestro: Tugay Kerimoğlu",
-        "summary": "Galatasaray'da UEFA Kupası'nı kazandıktan sonra Blackburn Rovers formasıyla Premier Lig'de 8 sezon efsaneleşti.",
-        "stats": ["94 Kez A Milli Takım Forması", "2002 Dünya Kupası 3.'lüğü", "Blackburn Rovers'da Yılın Oyuncusu"],
-    },
-]
 
 CATEGORY_PIXABAY_QUERIES = {
     "SÜPER LİG": ["soccer stadium", "football match", "soccer ball"],
@@ -3764,7 +3720,7 @@ def mark_list_story(done: list, rows: list) -> None:
 
 
 def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str: str) -> bool:
-    """Maç Günü, Maç Sonuçları, Puan Durumu veya Efsaneler özel kartını üretip yayınlar. Başarılıysa True döner."""
+    """Maç Günü, Maç Sonuçları, Puan Durumu özel kartını üretip yayınlar. Başarılıysa True döner."""
     # GitHub zamanlanmış çalıştırmaları saatlerce gecikebiliyor; özel paylaşımlar tam saat yerine zaman
     # penceresinde ve "yayın günü"ne göre (gün 04:00 TSİ'de başlar) bir kez yapılır. 00:30'daki tur dünün
     # maç sonuçlarını dünün kaydıyla paylaşır, aynı özel paylaşım iki kez yapılmaz.
@@ -4113,32 +4069,6 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
 
     # 2. Pazartesi puan durumu kartı kaldırıldı (23.12.2026): tablo salı günü animasyonlu seri olarak çıkar (haftalik_siralama.py)
 
-    # 3. PAZAR ÖĞLE EFSANELER SERİSİ POST (14 TSİ)
-    if mode == "post" and day.weekday() == 6 and 12 <= h <= 17 and "legends" not in done_specials:
-        used = set(data.get("used_legends", []))
-        avail = [lg for lg in LEGENDS_DATA if lg["name"] not in used] or LEGENDS_DATA
-        leg = avail[0]
-        rows = [leg["era"]] + leg["stats"]
-        build_table_card_image(
-            "EFSANELER", leg["name"].upper(), "Unutulmayan Kariyer & Resmi Rekorlar",
-            rows, "MÖ Spor Arşivi", date_str, POST_IMAGE, is_story=False, accent=ACCENT_GOLD
-        )
-        caption = (
-            f"[EFSANELER] {leg['title']}\n\n"
-            f"{leg['summary']}\n\n"
-            f"Sizin izlediğiniz en özel anısı hangisiydi? Yorumlarda buluşalım.\n"
-            + random.choice(SHARE_CTAS)
-            + "\n#efsaneler #futbol #süperlig #nostalji #spor"
-        )
-        _arm_special(data, done_specials, "legends")
-        _leg_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
-        done_specials.append("legends")
-        data["used_legends"] = (data.get("used_legends", []) + [leg["name"]])[-len(LEGENDS_DATA):]
-        if _leg_ok:
-            data["daily_counts"][count_key]["posts"] = data["daily_counts"][count_key].get("posts", 0) + 1
-        save_posted(data)
-        write_step_summary("POST - EFSANELER", leg["title"], leg["era"])
-        return True
 
     # 4. NBA GECENİN SONUÇLARI STORY (16 TSİ - Alperen Şengün öncelikli)
     if mode == "story" and 13 <= h <= 19 and "nba_results_morning" not in done_specials and "nba_results" not in done_specials:
@@ -6641,6 +6571,7 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     p_pub = _post_media_publish(parent_id)
     pub_id = ig_check_response(p_pub, "carousel_publish").get("id", "")
     print(f"Carousel ({len(child_ids)} slayt) başarıyla yayınlandı.")
+    carousel_link.send(pub_id, IG_ACCESS_TOKEN, caption, "@mansetotesispor")
     account_guard.note_caption(caption)
     editor_audit_published_post(pub_id, "CAROUSEL_ALBUM", caption)
     return pub_id
@@ -6788,6 +6719,8 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "reel_publish").get("id", "")
     print("Spor Reels başarıyla yayınlandı.")
+    if kart and kart[0] == "carousel":  # carousel videoya çevrildiyse de link gider
+        carousel_link.send(pub_id, IG_ACCESS_TOKEN, caption, "@mansetotesispor")
     global _last_reel_caption
     _last_reel_caption = caption
     account_guard.note_caption(caption)
@@ -8433,7 +8366,7 @@ def main():
     if mode == "story" and son_denetim.run_special(try_football_results, mode, now_tr, data):
         return
 
-    # Özel spor kartları (Tarihte Bugün, Hafta Sonu Rehberi, Maç Günü, Puan Durumu, Efsaneler, NBA)
+    # Özel spor kartları (Tarihte Bugün, Hafta Sonu Rehberi, Maç Günü, Puan Durumu, NBA)
     if mode in ("post", "story"):
         if son_denetim.run_special(try_special_post_or_story, mode, now_tr, data, date_str):
             return
