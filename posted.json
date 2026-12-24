@@ -368,7 +368,7 @@
     "2026-12-24": {
       "reels": 9,
       "posts": 7,
-      "stories": 14,
+      "stories": 16,
       "breaking": 1,
       "originals": 1
     }
@@ -680,7 +680,8 @@
     "2026-12-20|tur.1|Samsunspor|Gaziantep FK",
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor",
     "2026-12-22|Türkiye Kupası|Fenerbahçe|Erzincanspor",
-    "2026-12-23|Türkiye Kupası|Galatasaray|Muş Spor"
+    "2026-12-23|Türkiye Kupası|Galatasaray|Muş Spor",
+    "2026-12-24|Türkiye Kupası|Trabzonspor|Sebat Spor"
   ],
   "prev_standings": {},
   "posted_matchdays": [
@@ -740,7 +741,8 @@
     "1603": 1798128231.7484975,
     "1433": 1798122830.5734174,
     "breaking-20": 1798057504.5143168,
-    "breaking-17": 1798133669.8768315
+    "breaking-17": 1798133669.8768315,
+    "1739": 1798134533.258563
   },
   "daily_report_sent": "2026-12-23",
   "account_guard": {
@@ -1056,6 +1058,14 @@
       [
         1798134478.5,
         "story"
+      ],
+      [
+        1798134966.3,
+        "story"
+      ],
+      [
+        1798135489.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1070,7 +1080,7 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "56d07ee019",
     "recent_ctas": [
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -1520,8 +1530,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 131,
-      "other": 54
+      "publish": 137,
+      "other": 59
     }
   },
   "video_specials": {
@@ -1966,14 +1976,21 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 32,
-        "engel": 3,
+        "onay": 34,
+        "engel": 5,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 5
+        "ikinci": 9
       }
     },
-    "listeler": [],
+    "listeler": [
+      {
+        "gun": "2026-12-24",
+        "maclar": [
+          "trabzonspor41sebatsportrabzonspor41sebatspor"
+        ]
+      }
+    ],
     "yayinlar": [
       {
         "gun": "2026-12-24",
@@ -2009,6 +2026,11 @@
         "gun": "2026-12-24",
         "grup": "story",
         "baslik": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "story",
+        "baslik": ""
       }
     ]
   },
