@@ -181,7 +181,8 @@ def test_history():
     h = sc.history_story(day, set())
     check(h and h["badge"] == "TARİHTE BUGÜN" and "2022" in h["title"], "bugünün olayı")
     h2 = sc.history_story(day, {h["key"]})
-    check(h2 is None or (h2["badge"] == "TARİHTE BU HAFTA" and h2["key"] != h["key"]), "kullanılan olay tekrar çıkmaz")
+    check(h2 is None, "kullanılan olay tekrar çıkmaz, yakın günün olayı alınmaz")
+    check(sc.history_story(datetime(2026, 12, 20, 10, 0, tzinfo=TR), set()) is None, "o gün olay yoksa tarih videosu yok")
     check(sc.history_story(None, set()) is None, "hatalı girişte None")
 
 
