@@ -81,7 +81,7 @@ _MOJIBAKE_RE = re.compile(r"Ã.|Ä.|Å.|â€|\ufffd")
 _JUNK_RE = re.compile(r"devamını oku|sonraki haber|önceki haber|haberin devamı", re.IGNORECASE)
 
 MAX_DAILY_ORIGINALS = 2
-ORIGINAL_GAP_DAYS = 3  # furkan 24.12.2026: bu kartlar sık çıkıyordu; en fazla 3 günde bir, arada slot normal gönderi olur
+ORIGINAL_GAP_DAYS = 7  # furkan 24.12.2026: haftada bir; arada slot normal gönderi olur
 
 
 # ----------------------------------------------------------------------------
@@ -538,17 +538,21 @@ def original_slot_key(now_tr: datetime) -> str:
 
 
 def card_due(data: dict, now_tr: datetime) -> bool:
-    """Zamanlı turda özgün kart sırası mı? Son ORIGINAL_GAP_DAYS günde (bugün dahil) çıktıysa değil.
-    Pazar akşamının haftalık testi bu aralığa takılmaz."""
+    """Zamanlı turda özgün kart sırası mı? Son bilgi kartından ORIGINAL_GAP_DAYS gün geçmediyse değil.
+    Pazar akşamının haftalık testi bu aralığa takılmaz ve bilgi kartı sayılmaz."""
     try:
         import weekly_quiz
         if weekly_quiz.is_quiz_day(now_tr) and weekly_quiz.week_key(now_tr) not in data.get("weekly_quiz", {}):
             return True
     except Exception as exc:
         print(f"Haftalık test kontrolü atlandı: {exc}")
+    days = [now_tr - timedelta(days=i) for i in range(ORIGINAL_GAP_DAYS)]
+    last = data.get("original_content", {}).get("last_card")
+    if last:
+        return last < days[-1].strftime("%Y-%m-%d")
+    # last_card henüz yazılmamışsa günlük sayaca bak (pazar günleri haftalık test olabilir, sayılmaz)
     counts = data.get("daily_counts", {})
-    return not any(counts.get((now_tr - timedelta(days=i)).strftime("%Y-%m-%d"), {}).get("originals", 0)
-                   for i in range(ORIGINAL_GAP_DAYS))
+    return not any(counts.get(d.strftime("%Y-%m-%d"), {}).get("originals", 0) for d in days if d.weekday() != 6)
 
 
 def run_original_carousel(
@@ -615,6 +619,7 @@ def run_original_carousel(
     # Kart ve slot yayından ÖNCE kullanıldı sayılır ve kaydedilir: yayın fonksiyonu Meta hatasında süreci sonlandırsa
     # (sys.exit) bile durum kaybolmaz, aynı kart bir sonraki turda tekrar paylaşılmaz.
     mark_used(item, state)
+    state["last_card"] = today_key
     if slot not in done:
         done.append(slot)
     if save_fn:

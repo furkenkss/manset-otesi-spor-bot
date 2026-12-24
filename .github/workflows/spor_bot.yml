@@ -25,7 +25,7 @@ on:
     - cron: '3 16 * * *'   # 19:03 TSI NBA Bu Gecenin Fikstürü (+ Story ayna; gece değil gün içinde)
     - cron: '33 6 * * *'   # 09:33 TSI Sabah NBA Sonuçları (+ Story ayna)
     - cron: '24 7 * * *'   # 10:24 TSI Sabah Günün Fikstürü (+ Story ayna, tüm ligler)
-    - cron: '12 12 * * *'   # 15:12 TSI Haber Post (Pazar: Efsaneler)
+    - cron: '12 12 * * *'   # 15:12 TSI Haber Post
     - cron: '33 14 * * *'  # 17:33 TSI Haber Post
     - cron: '27 17 * * *'  # 20:27 TSI Post (Cuma: Hafta Sonu Rehberi)
     - cron: '22 20 * * *'  # 23:22 TSI Gecenin Sonuçları (maçlar bitmediyse gece/sabah sonraki turlar dener)
