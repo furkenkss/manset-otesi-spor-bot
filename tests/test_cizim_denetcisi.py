@@ -208,7 +208,7 @@ bot = importlib.import_module("bot")
 ev = {"tr_date": "2026-12-20", "home": "Besiktas", "away": "Rizespor", "home_score": "3", "away_score": "0",
       "start_ts": 1_000_000.0, "id": "1"}
 published = []
-bot.publish_reel = lambda url, cap: published.append(cap) or True
+bot.publish_reel = lambda url, cap, **kw: published.append(cap) or True
 bot.push_reel_to_github = lambda: "https://x/reel.mp4"
 bot.build_match_drawing_reel = lambda *a, **k: True
 data = {}
