@@ -118,18 +118,10 @@
     "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
     "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
     "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430",
-    "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
+    "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Fotospor",
-      "title": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber",
-      "title_orig": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber!",
-      "sum": "Temsilcimiz Anadolu Efes'e, EuroLeague'in 19. haftasında Belgrad'da oynanacak Maccabi Tel Aviv maçı öncesinde sakatlıkları bulunan PJ Dozier ile Bruno Fernando'dan iyi haber geldi.",
-      "link": "https://www.fotospor.com.tr/basketbol/anadolu-efese-maccabi-oncesi-dozier-ve-fernandodan-iyi-haber-719958",
-      "d": "2026-12-23"
-    },
     {
       "category": "KADIN BASKETBOLU",
       "source": "Sözcü Spor",
@@ -301,6 +293,14 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
       "img": "https://iaaspr.tmgrup.com.tr/05faa6/1200/1200/153/0/707/554?u=https://iaspr.tmgrup.com.tr/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi-1798093084567.jpeg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu",
+      "sum": "Sarı-lacivertli kulübün internet sitesinden yapılan açıklamada, Türk futbolunda son dönemde yaşanan yönetim krizlerine ve yapısal sorunlara dikkati çekilerek dört başlık altında çözüm önerileri kamuoyuyla paylaşıldı. Yasa dışı bahis, futbol",
+      "link": "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -346,15 +346,15 @@
     "2026-12-24": {
       "reels": 5,
       "posts": 4,
-      "stories": 9,
+      "stories": 10,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T14:27:53.893272+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -396,22 +396,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798026193.0630343,
-      "kw": [
-        "başkanı",
-        "belirtti",
-        "chobani",
-        "desteğinin",
-        "fenerbahçe",
-        "hamdi",
-        "kurulu",
-        "süreceğini",
-        "ulukaya",
-        "yönetim"
-      ],
-      "title": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti"
-    },
     {
       "ts": 1798028207.2970262,
       "kw": [
@@ -624,6 +608,21 @@
         "çalım"
       ],
       "title": "Galatasaray'dan transferde dev çalım! Fenerbahçe istiyordu Cimbom devreye girdi"
+    },
+    {
+      "ts": 1798112611.4078226,
+      "kw": [
+        "bulundu",
+        "fenerbahçe",
+        "futbolunda",
+        "kulübü",
+        "köklü",
+        "reform",
+        "türk",
+        "yapılması",
+        "çağrısında"
+      ],
+      "title": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu"
     }
   ],
   "posted_scores": [
@@ -681,7 +680,7 @@
     "0924": 1798104311.9684455,
     "breaking-09": 1798105566.6683655,
     "breaking-10": 1798107831.0270371,
-    "1139": 1798025988.6207542,
+    "1139": 1798112416.2255852,
     "breaking-12": 1798028631.9866784,
     "1732": 1798063322.46233,
     "breaking-18": 1798050225.0558555,
@@ -699,14 +698,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797939160.5,
-        "feed"
-      ],
-      [
-        1797939760.8,
-        "story"
-      ],
       [
         1797942266.0,
         "feed"
@@ -998,6 +989,10 @@
       [
         1798111935.1,
         "feed"
+      ],
+      [
+        1798112611.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1135,12 +1130,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "TFF'den olağanüstü toplantı kararı",
-      "s": "Türkiye Futbol Federasyonu (TFF) Yönetim Kurulu, 22 Aralık Salı günü saat 11.00'de olağanüstü gündemle toplanacak. Toplantının ardından saat 15.00'te Riva Hasan Doğan Millî Takımlar Kamp ve Eğitim Merkezi'nde basın toplantısı düzenlenecek.",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-21",
       "t": "Trabzonspor'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da",
@@ -1444,6 +1433,12 @@
       "t": "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
       "s": "Trendyol Süper Lig'e verilen arayı lider olarak tamamlayan Galatasaray'da önemli gelişmeler yaşanıyor. Sarı-kırmızılılarda ara transfer döneminin başlamasına kısa bir süre kala temaslar hız kazandı. Teknik Direktör Okan Buruk'un raporu doğr",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu",
+      "s": "Sarı-lacivertli kulübün internet sitesinden yapılan açıklamada, Türk futbolunda son dönemde yaşanan yönetim krizlerine ve yapısal sorunlara dikkati çekilerek dört başlık altında çözüm önerileri kamuoyuyla paylaşıldı. Yasa dışı bahis, futbol",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1467,8 +1462,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 80,
-      "other": 31
+      "publish": 83,
+      "other": 32
     }
   },
   "video_specials": {
@@ -1913,7 +1908,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 18,
+        "onay": 19,
         "engel": 2,
         "duzeltme": 1
       }
