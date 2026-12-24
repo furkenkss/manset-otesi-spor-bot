@@ -130,8 +130,27 @@ def has_name(title: str) -> bool:
     return False
 
 
+# has_name'in ad sandığı sözcükler: öteki kulüpler ve cümle başındaki genel sözcükler ("...flaş ayrılık: Resmen açıklandı").
+# Yalnız merak sözlü transfer/ayrılık başlığında ad sayılmaz; başka haberlerde kulüp adı haberin öznesi olabilir.
+_CLUB_OR_FILLER_RE = re.compile(
+    r"^(?:\w+spor\w*|Başakşehir|Göztepe|Kasımpaşa|Gençlerbirliği|Karagümrük|Tottenham|Atletico|Madrid|Roma|Ajax|Benfica|Porto|"
+    r"KAP|TFF|Resmen|İmza|İmzalar|Ayrılık|İstifa|Teklif|Hiçbiri|Kimse|Herkes|Sözleşme|Taraftarlar)$")
+_MOVE_NEWS_RE = re.compile(r"transfer|(?<!\w)imza|sözleşme|bonservis|teklif|ayrılık|ayrıldı|ayrılıyor|istifa", re.IGNORECASE)
+_MOVE_TEASE_RE = re.compile(r"çalım|bomba|flaş|sürpriz|müjde|\bo\s+isim|\bdev\s+(?:transfer|hamle|teklif|imza|ayrılık)", re.IGNORECASE)
+
+
+def _nameless_move(title: str) -> bool:
+    """Transfer/ayrılık haberi merak sözüyle veriliyor, kulüpten başka ad yok: "Göztepe'den transferde dev çalım"."""
+    if not (_MOVE_NEWS_RE.search(title) and _MOVE_TEASE_RE.search(title)) or re.search(r"transfer\s+yasağ", title, re.IGNORECASE):
+        return False
+    words = (w for w in title.split() if not _CLUB_OR_FILLER_RE.match(_strip_suffix(w.strip("'‘’\""))))
+    return not has_name(" ".join(words))
+
+
 def _hides(title: str) -> bool:
     """Kuralla kesin saklama: adsız kişi ifadesi ya da merak sözü + hiçbir özel ad yok."""
+    if _nameless_move(title):
+        return True
     if has_name(title):
         return False
     return bool(_raw_matches(title) or _TEASER_RE.search(title))

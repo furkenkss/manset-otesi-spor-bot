@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 from PIL import ImageDraw
 
 import data_reels as dr
+import isimsiz
 
 ITEMS = 3
 INTRO_SEC = 2.6
@@ -373,7 +374,8 @@ def _prompt(items: list, kind: str) -> str:
         "- YALNIZCA verilen başlık ve metindeki bilgiyi kullan. Tahmin, yorum, dış bilgi, tavsiye YOK.\n"
         f"- baslik: en çok {MAX_HEAD - 20} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
         "Oran, tutar, kadro sayısı varsa başlıkta da yaz ('oranlar belli oldu' DEĞİL, 'ilk oran yüzde 9,49 oldu'). "
-        "Soru, ünlem, merak uyandırıp bilgi saklama yok.\n"
+        "Soru, ünlem, merak uyandırıp bilgi saklama yok. Haber bir kişiyle ilgiliyse (transfer, ayrılık, sakatlık) adını yaz; "
+        "adı metinde yoksa o haberi atla.\n"
         "- vurgu: haberdeki en önemli veri, en çok 12 karakter, metindeki rakamla birebir (örnek: %9,49 ya da 8.939 ya da 2-1). "
         "Başlıkta ya da metinde oran, tutar veya skor varsa mutlaka yaz; rakam yoksa boş bırak.\n"
         f"- detay: başlıkta OLMAYAN ek bilgiyi veren tek tam cümle, en çok {MAX_DETAIL - 15} karakter. Ek bilgi yoksa boş bırak.\n"
@@ -421,6 +423,12 @@ def _text_ok(text: str, source: str, limit: int) -> bool:
         and _claims_ok(text, source)
 
 
+def hides_name(head: str, it: dict) -> bool:
+    """Okur kim olduğunu öğrenemiyor (isimsiz.py). Haberin kendi başlığı adı saklıyorsa yazılan başlıkta ad şart:
+    "Fenerbahçe'nin istediği oyuncu için devreye girdi" kalıba uymaz ama yine isimsizdir."""
+    return bool(isimsiz.find(head)) or (bool(isimsiz.find(it["t"])) and not isimsiz.has_name(head))
+
+
 def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     source = f"{it['t']} {it.get('s', '')}"
     try:
@@ -436,6 +444,9 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
         print(f"[SERİ] Gemini başlığı reddedildi ({len(head)} krk{', bilgi saklıyor' if vague else ''}, sayı farkı {sorted(_numbers(head) - _numbers(source))}, "
               f"iddia {'uygun' if _claims_ok(head, source) else 'kaynakta yok'}, "
               f"ad {'uygun' if _names_ok(head, source) else 'kaynakta yok'}): {head[:90]}")
+        return None
+    if hides_name(head, it):
+        print(f"[SERİ] Gemini başlığı reddedildi (kim olduğu yazmıyor): {head[:90]}")
         return None
     detail = " ".join(str(obj.get("detay") or "").split())
     if detail and (not _text_ok(detail, source, MAX_DETAIL) or not re.search(r"[.!][\"”']?$", detail)):
@@ -462,7 +473,7 @@ def _match_id(obj: dict, todo: list, used) -> int:
 def _rule_text(it: dict, kind: str) -> dict | None:
     """Gemini yoksa: başlık olduğu gibi + özetin ilk temiz cümlesi. Bilgi saklayan ya da uzun başlık elenir."""
     head = " ".join(it["t"].split()).rstrip(".!")
-    if len(head) > 105 or _TEASE_RE.search(head):
+    if len(head) > 105 or _TEASE_RE.search(head) or hides_name(head, it):
         return None
     detail = ""
     for s in re.split(r"(?<=[.!?])\s+", it.get("s") or ""):
@@ -538,6 +549,19 @@ def published_items(data: dict, now_tr: datetime) -> list:
     return out
 
 
+def _open_name(it: dict, generate) -> bool:
+    """Paylaştığımız haber isimsiz süzgecinden önce ya da onsuz çıkmış olabilir (24.12.2026: "transferde dev çalım" 3. madde oldu).
+    Başlığı adı saklıyorsa haber sayfasından ad yazılır; yazılamıyorsa madde seriye girmez."""
+    if not isimsiz.find(it["t"]):
+        return True
+    art = {"title": it["t"], "summary": it.get("s", ""), "link": it.get("link", "")}
+    if not isimsiz.apply(art, generate):
+        return False
+    it["t_orig"] = it.get("t_orig") or it["t"]
+    it["t"], it["s"] = art["title"], clean_text(art.get("summary", ""), art["title"])[:700]
+    return True
+
+
 def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_fresh=None, prepare=None, enrich=None, is_world=None,
                  generate=None, filler=None, kickoff=None, stale=None) -> list:
     """Bölümün 3 maddesi ya da boş liste. Önce yeni RSS adayları ve paylaştıklarımız birlikte puanlanır;
@@ -596,6 +620,9 @@ def pick_episode(kind: str, data: dict, now_tr: datetime, *, matches=(), fetch_f
             add_kickoff(it)
             if score_item(it, kind, now_tr) <= 0:
                 continue  # tam metin gelince seri dışı kaldı (dava, siyaset, yatırım...)
+        elif not it.get("ready") and not _open_name(it, generate):
+            print(f"[SERİ] Atlandı (kim olduğu yazmıyor): {it['t'][:90]}")
+            continue
         elif it.get("link") and enrich and not it.get("ready"):
             try:
                 full = clean_text(enrich(it["link"], it.get("s", ""), it["t"]), it["t"])[:700]
