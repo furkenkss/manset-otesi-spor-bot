@@ -102,6 +102,22 @@ assert acil.before_publish("X", sleep=fake_sleep) and not slept
 acil._gh_get = lambda p, q=None: {"workflow_runs": [run("ACİL • reel", "in_progress")]}
 assert acil.before_publish("X", sleep=fake_sleep) and sum(slept) == acil.MAX_WAIT_SEC
 
+# 5b) Açıklamasız Story: diğer şerit bu tur sürerken aynı maçı kaydettiyse durur (24.12.2026: Trabzonspor iki kez)
+M = "2026-12-24|Türkiye Kupası|Trabzonspor|Sebat Spor"
+data = copy.deepcopy(BASE)
+setup(data)
+remote = copy.deepcopy(BASE)
+remote["posted_scores"].append(M)
+acil._gh_get, acil.fetch_remote = (lambda p, q=None: {"workflow_runs": [run("ACİL • breaking", "completed")]}), lambda: remote
+acil.claim("posted_scores", M, str.lower)
+assert not acil.before_publish("", sleep=fake_sleep) and acil.duplicate() and M in data["posted_scores"]
+acil.claim()
+assert acil.before_publish("", sleep=fake_sleep) and not acil.duplicate(), "bırakılan kayıt başka yayını durdurmaz"
+data = copy.deepcopy(remote)  # tur başında zaten kayıtlıysa karar çağıranındır (yeniden deneme), kapı karışmaz
+setup(data)
+acil.claim("posted_scores", M, str.lower)
+assert acil.before_publish("", sleep=fake_sleep)
+
 # 6) Workflow: iki şerit, bekleyen iptal edilmez, ad eşleşir
 wf = next(p for p in (ROOT / ".github/workflows/spor_bot.yml", ROOT / ".github/workflows/instagram_news_bot.yml") if p.exists())
 text = wf.read_text(encoding="utf-8")
@@ -164,7 +180,7 @@ import bot  # noqa: E402
 
 posts = []
 bot.requests.post = lambda *a, **k: posts.append(a)
-bot.acil.before_publish = lambda *a, **k: False
+real_gate, bot.acil.before_publish = acil.before_publish, lambda *a, **k: False
 bot.son_denetim.begin()
 assert bot._final_gate("reel", "Başlık") is None and bot.son_denetim.turn_lost() and not bot.son_denetim.repair_article({"title": "x"})
 saved = []
@@ -178,6 +194,50 @@ try:
 except SystemExit as exc:
     assert exc.code == 0 and saved
 assert not posts
+# 9b) Maç sonucu kartı: acil tur Story'yi çıkarmışsa normal tur ikinci kez çıkarmaz (uçtan uca)
+if hasattr(bot, "try_instant_big_club_score_card"):
+    from types import SimpleNamespace
+    now_tr = datetime(2026, 12, 24, 20, 48, tzinfo=at.TR_TZ)
+    ev = {"state": "post", "tr_date": "2026-12-24", "home": "Trabzonspor", "away": "Sebat Spor", "home_score": 4,
+          "away_score": 1, "id": "1", "note": "", "goals": []}
+    other = {"posted_scores": ["2026-12-24|Türkiye Kupası|Trabzonspor|Sebat Spor"]}
+    keep = {n: getattr(bot, n) for n in ("_cup_score_events", "fetch_espn_scoreboard", "_result_window_ok", "bein_enrich_cup_event",
+                                        "fetch_match_stats", "mackolik_details", "takim_logo", "mackolik_drawing_caps",
+                                        "_publish_match_end_reel", "publish_feed_post", "upload_to_imgbb", "story_from_post",
+                                        "publish_story", "write_step_summary", "get_dynamic_accent")}
+    import sports_cards  # noqa: E402
+    card, sports_cards.build_match_result_card = sports_cards.build_match_result_card, lambda *a, **k: None
+    bot.acil.before_publish = real_gate
+    bot._cup_score_events = lambda n: {"Türkiye Kupası": [dict(ev)]}
+    bot.fetch_espn_scoreboard = lambda *a: []
+    bot._result_window_ok = lambda *a: True
+    bot.bein_enrich_cup_event = lambda e: e
+    bot.fetch_match_stats = bot.mackolik_details = lambda *a: []
+    bot.takim_logo = SimpleNamespace(pair=lambda *a: None)
+    bot.mackolik_drawing_caps = lambda *a: []
+    bot._publish_match_end_reel = lambda *a, **k: None
+    bot.upload_to_imgbb = lambda *a: "u"
+    bot.story_from_post = bot.write_step_summary = lambda *a, **k: None
+    bot.get_dynamic_accent = lambda *a: (0, 0, 0)
+    stories = []
+    bot.publish_feed_post = lambda u, c: bot._acil_gate(c) and False  # akış kartı son denetimde engellendi
+    bot.publish_story = lambda u: bot._acil_gate("") and not stories.append(u)
+    for urgent_published, expected in ((True, 0), (False, 1)):
+        data = {"posted_scores": [], "daily_counts": {"2026-12-24": {}}}
+        setup(data)
+        del stories[:]
+        CLOCK[0] += 3600
+        remote = other if urgent_published else {"posted_scores": []}
+        acil._gh_get = lambda p, q=None: {"workflow_runs": [run("ACİL • breaking", "completed")]}
+        acil.fetch_remote = lambda: copy.deepcopy(remote)
+        bot._latest_media = lambda: []
+        bot.try_instant_big_club_score_card(now_tr, data, "24.12.2026 • 20:48 TSİ")
+        assert len(stories) == expected and len(data["posted_scores"]) == 1, (stories, data["posted_scores"])
+        assert acil._claim is None
+    for n, v in keep.items():
+        setattr(bot, n, v)
+    sports_cards.build_match_result_card = card
+    bot.acil.before_publish = lambda *a, **k: False
 # 10) Richarlison (23.12.2026): CNN Türk saati 3 saat ileri olduğu için bot tek kaynak görmüştü; tarayıcının bulgusu bota geçer
 f = at.fix_clock([now + 175 * 60, now + 100 * 60, now - 5 * 60, 0.0], now)
 assert [round((now - x) / 60) for x in f[:3]] == [5, 80, 185] and f[3] == 0.0

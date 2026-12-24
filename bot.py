@@ -4736,6 +4736,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             # Sayaç "posts" (yerini aldığı paylaşım; tempo değişmez). Aynı maçın ayrı "maç akışı" videosu çıkmaz.
             # Kupa maçında gol verisi yok: akış videosu anlamsız kalır. Maç haberlerinin fotoğraflarından çizim Reels'i
             # (skor başlıklarıyla, Defne denetimli) denenir, olmazsa sonuç kartı Post'u çıkar
+            # Acil ve normal tur aynı maçı aynı anda işleyebilir: kapı, diğer şeridin kaydını görünce durdurur
+            acil.claim("posted_scores", score_key, _norm_key)
             if sport == "mackolik":
                 post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
                                                   caption, data,
@@ -4749,9 +4751,15 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                 if not post_ok and _feed_paused() and not acil.duplicate():
                     # Akış duraklatılmış ve kart yayınlanamadı: 'paylaşıldı' sayılmaz, sonra yeniden denenir
                     print(f"Akış duraklatıldı: maç sonucu bekletiliyor ({headline}).")
+                    acil.claim()
                     continue
-            if not post_ok and acil.duplicate():  # aynı sonucu diğer şerit az önce paylaştı: Story'si de çıkmasın
-                data.setdefault("posted_scores", []).append(score_key)
+            # Kayıt diğer şeritten geldiyse Story de çıkmaz; bizim kartımız çıktıysa Story kendi eşidir
+            taken = acil.duplicate()
+            if post_ok or taken:
+                acil.claim()
+            if not post_ok and taken:  # aynı sonucu diğer şerit az önce paylaştı: Story'si de çıkmasın
+                if score_key not in data.setdefault("posted_scores", []):
+                    data["posted_scores"].append(score_key)
                 save_posted(data)
                 continue
             if post_ok:
@@ -4764,8 +4772,14 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             story_from_post(POST_IMAGE, STORY_IMAGE, post_live=bool(post_ok),
                             note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
             story_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            acil.claim()
             if story_ok:
                 data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
+            if not (post_ok or story_ok) and acil.duplicate():  # kart engellendi, sonucu diğer şerit Story'de gösterdi
+                if score_key not in data.setdefault("posted_scores", []):
+                    data["posted_scores"].append(score_key)
+                save_posted(data)
+                continue
             if not (post_ok or story_ok):
                 # Kurul reddetti / yayınlanamadı: "paylaşıldı" sayma, sonraki turlarda en fazla 3 kez yeniden dene
                 retries = data.setdefault("score_retries", {})

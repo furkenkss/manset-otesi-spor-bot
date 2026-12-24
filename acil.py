@@ -42,6 +42,7 @@ _merged_at = 0.0
 _waited = 0.0
 _duplicate = False
 _own: list = []  # bu turun kendi yayınladığı açıklamalar (kendi kendinin tekrarı sayılmasın)
+_claim: tuple | None = None  # (posted.json listesi, anahtar, normalleştirici): yayınlanmak üzere olan kayıt
 
 
 def is_urgent() -> bool:
@@ -50,7 +51,8 @@ def is_urgent() -> bool:
 
 def bind(data: dict) -> None:
     """main() posted.json'u yükleyince çağrılır. `_base`: tur başındaki hâl (hangi değeri kimin değiştirdiğini ayırmak için)."""
-    global _data, _base, _remote, _started, _merged_at, _waited, _duplicate
+    global _data, _base, _remote, _started, _merged_at, _waited, _duplicate, _claim
+    _claim = None
     _data, _base, _remote = data, copy.deepcopy(data), {}
     _started, _merged_at, _waited, _duplicate = time.time(), 0.0, 0.0, False
     _own.clear()
@@ -193,6 +195,22 @@ def _is_duplicate(caption: str, article: dict | None, captions: list[str], same_
     return bool(new) and same_event(article.get("title_orig") or article.get("title", ""), article.get("summary", ""), new)
 
 
+def claim(field: str | None = None, key: str = "", norm=str) -> None:
+    """Sıradaki yayın posted.json[field] içine `key` olarak yazılacak. Diğer şerit bu tur sürerken aynı kaydı
+    yazmışsa `before_publish` durdurur: Story'nin açıklaması yoktur, açıklama karşılaştırması onu göremez.
+    Yayından sonra claim() ile bırakılır."""
+    global _claim
+    _claim = (field, key, norm) if field else None
+
+
+def _claimed() -> bool:
+    if not _claim:
+        return False
+    field, key, norm = _claim
+    before = {norm(x) for x in _base.get(field, [])}
+    return norm(key) not in before and norm(key) in {norm(x) for x in _remote.get(field, [])}
+
+
 # ---------------------------------------------------------------- yayın öncesi kapı
 def before_publish(caption: str = "", article: dict | None = None, captions_fn=None, same_event=None, sleep=time.sleep) -> bool:
     """Her canlı yayından hemen önce. True: yayınla. False: aynı içerik diğer şeritten az önce çıktı, yayınlama."""
@@ -214,7 +232,7 @@ def before_publish(caption: str = "", article: dict | None = None, captions_fn=N
             return True
         recent = recent_captions(captions_fn) if captions_fn and (caption or article) else []
     captions = [c for _t, c in recent]
-    if _is_duplicate(caption, article, captions, same_event):
+    if _claimed() or _is_duplicate(caption, article, captions, same_event):
         _duplicate = True
         print("::warning::Aynı içerik diğer şeritten az önce yayınlandı; bu paylaşım atlandı (çift paylaşım önlemi).")
         return False
