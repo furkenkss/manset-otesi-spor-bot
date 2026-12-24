@@ -127,17 +127,10 @@
     "https://www.sozcu.com.tr/besiktas-in-eski-yildizi-galatasaray-a-onerildi-yonetim-yesil-isik-yakti-p393379",
     "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
     "https://www.cnnturk.com/spor/futbol/son-dakika-richarlison-de-andrade-resmen-trabzonsporda-3511840",
-    "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738"
+    "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738",
+    "https://www.ntvspor.net/futbol/galeri-real-madrid-michael-oliseyi-dunya-futbol-tarihine-gececek-parayla-transfer-ediyor-435326"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "Samsunspor, Kupa’da Sivasspor’u geçti",
-      "sum": "Ziraat Türkiye Kupası 5. turunda Ekenler Beton Sivasspor ile Samsunspor, BG Grup 4 Eylül Stadyumu'nda karşı karşıya geldi. Konuk Samsunspor, müsabakayı 2-0’lık skorla kazanarak adını son 16 turuna yazdıran taraf oldu. Karadeniz temsilcisini",
-      "link": "https://www.cnnturk.com/spor/futbol/samsunspor-kupada-sivassporu-gecti-3511366",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -311,6 +304,15 @@
       "sum": "Başkent kulübünün başkanı Avşar, AA muhabirine yaptığı açıklamada, ara transfer dönemini 3 takviyeyle tamamlayacaklarını belirterek bunun haricinde kamuoyunda yer alan söylentilere itibar edilmemesi gerektiğini vurguladı. Daha önce Beşiktaş",
       "link": "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738",
       "d": "2026-12-24"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "NTV Spor",
+      "title": "Olise futbol tarihine geçecek bonservisle R. Madrid'e",
+      "sum": "Bayern Münih forması giyen Michael Olise'nin Real Madrid'e transferinin tarihi şimdiden belirlenmiş durumda. Fransız kanat oyuncusu, 2027'de Real Madrid'e imza atacak. \"OLISE EN GEÇ 2028'DE REAL MADRID'E İMZA ATACAK\" Plettenberg söz konusu ",
+      "link": "https://www.ntvspor.net/futbol/galeri-real-madrid-michael-oliseyi-dunya-futbol-tarihine-gececek-parayla-transfer-ediyor-435326",
+      "img": "https://images.ntvspor.net/images/olise-396581.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -355,16 +357,16 @@
     },
     "2026-12-24": {
       "reels": 7,
-      "posts": 5,
+      "posts": 6,
       "stories": 12,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T16:24:48.128153+03:00",
+  "last_post_iso": "2026-12-24T17:33:50.571770+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -648,6 +650,18 @@
         "umut"
       ],
       "title": "Gençlerbirliği, Umut Nayir ile anlaştı"
+    },
+    {
+      "ts": 1798123261.6315503,
+      "kw": [
+        "bonservisle",
+        "futbol",
+        "geçecek",
+        "madrid",
+        "olise",
+        "tarihine"
+      ],
+      "title": "Olise futbol tarihine geçecek bonservisle R. Madrid'e"
     }
   ],
   "posted_scores": [
@@ -717,7 +731,7 @@
     "0724": 1798097123.3428912,
     "1212": 1798114372.371296,
     "1603": 1798041839.5162752,
-    "1433": 1798056254.9371517,
+    "1433": 1798122830.5734174,
     "breaking-20": 1798057504.5143168
   },
   "daily_report_sent": "2026-12-23",
@@ -1030,6 +1044,10 @@
       [
         1798122635.1,
         "story"
+      ],
+      [
+        1798123261.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1040,24 +1058,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798120209.6,
+      "ts": 1798124171.9,
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "e895b8d589",
+    "last_tagset": "567409b209",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798035203.9,
-        "1a83c3d1a75c546c"
-      ],
       [
         1798039188.3,
         "7e5631976bbbe674"
@@ -1141,6 +1155,10 @@
       [
         1798119016.5,
         "9d51db502d486a9e"
+      ],
+      [
+        1798123261.4,
+        "caf80c83a01042fd"
       ]
     ],
     "cooldown_warmup": true,
@@ -1175,12 +1193,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Thomas Reis: 5 puan fazla gibi gözüküyor ama...",
-      "s": "Süper Lig'in 16. haftasında Trabzonspor zirve yarışında Kocaelispor'a 1-0'lık skorla mağlup oldu. Karşılaşmanın ardından bordo-mavililerde teknik direktör Thomas Reis açıklamalarda bulundu.",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-21",
       "t": "Trabzonspor 0-1 Kocaelispor maç sonucu",
@@ -1479,6 +1491,12 @@
       "t": "Gençlerbirliği, Umut Nayir ile anlaştı",
       "s": "Başkent kulübünün başkanı Avşar, AA muhabirine yaptığı açıklamada, ara transfer dönemini 3 takviyeyle tamamlayacaklarını belirterek bunun haricinde kamuoyunda yer alan söylentilere itibar edilmemesi gerektiğini vurguladı. Daha önce Beşiktaş",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Olise futbol tarihine geçecek bonservisle R. Madrid'e",
+      "s": "Bayern Münih forması giyen Michael Olise'nin Real Madrid'e transferinin tarihi şimdiden belirlenmiş durumda. Fransız kanat oyuncusu, 2027'de Real Madrid'e imza atacak. \"OLISE EN GEÇ 2028'DE REAL MADRID'E İMZA ATACAK\" Plettenberg söz konusu",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1502,8 +1520,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 108,
-      "other": 45
+      "publish": 112,
+      "other": 47
     }
   },
   "video_specials": {
@@ -1948,10 +1966,10 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 26,
+        "onay": 27,
         "engel": 2,
         "duzeltme": 1,
-        "sonrasi": 1
+        "sonrasi": 2
       }
     },
     "listeler": [],
@@ -1960,6 +1978,11 @@
         "gun": "2026-12-24",
         "grup": "story",
         "baslik": "Gençlerbirliği, Umut Nayir ile anlaştı"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "Olise futbol tarihine geçecek bonservisle R. Madrid'e"
       }
     ]
   },
@@ -1968,10 +1991,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798035236.7,
-        "1636542607788338"
-      ],
       [
         1798039221.7,
         "3398576040342327"
@@ -2051,6 +2070,10 @@
       [
         1798119050.3,
         "1481918004103117"
+      ],
+      [
+        1798123338.8,
+        "29265775963122967"
       ]
     ]
   },
