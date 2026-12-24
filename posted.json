@@ -120,7 +120,8 @@
     "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430",
     "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
     "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
-    "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322"
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
+    "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128"
   ],
   "today_items": [
     {
@@ -302,6 +303,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
       "img": "https://images.ntvspor.net/images/galatasaray-logo-170912.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "NBA",
+      "source": "Hürriyet Spor",
+      "title": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!",
+      "sum": "NBA'de normal sezon heyecanı 15 maçla devam etti. Houston Rockets, Xfinity Mobile Arena'da karşılaştığı Philadelphia 76ers'ı 124-97 mağlup ederek 22. galibiyetini elde etti. Houston'da milli basketbolcu Alperen Şengün, 27 sayı, 11 ribaund v",
+      "link": "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128",
+      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b2cd6589a7be0d9c9fae3aa.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -346,16 +356,16 @@
     },
     "2026-12-24": {
       "reels": 5,
-      "posts": 4,
+      "posts": 5,
       "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T14:27:53.893272+03:00",
+  "last_post_iso": "2026-12-24T15:12:52.370263+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Hürriyet Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -634,6 +644,18 @@
         "istifa"
       ],
       "title": "Galatasaray'da flaş istifa: KAP'a bildirildi"
+    },
+    {
+      "ts": 1798114976.3520007,
+      "kw": [
+        "76ers",
+        "alperen",
+        "double",
+        "karşı",
+        "philadelphia",
+        "şengün"
+      ],
+      "title": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!"
     }
   ],
   "posted_scores": [
@@ -701,7 +723,7 @@
     "2223": 1798064636.9578774,
     "0633": 1798094042.83962,
     "0724": 1798097123.3428912,
-    "1212": 1798027989.8051481,
+    "1212": 1798114372.371296,
     "1603": 1798041839.5162752,
     "1433": 1798056254.9371517,
     "breaking-20": 1798057504.5143168
@@ -1012,6 +1034,10 @@
       [
         1798114448.0,
         "feed"
+      ],
+      [
+        1798114976.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1026,14 +1052,15 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "4bd399ae5a",
+    "last_tagset": "fbb781a1ac",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1119,6 +1146,10 @@
       [
         1798114448.0,
         "4e9843a96cc40cb8"
+      ],
+      [
+        1798114976.2,
+        "503ca9810336a658"
       ]
     ],
     "cooldown_warmup": true,
@@ -1462,6 +1493,12 @@
       "t": "Galatasaray'da istifa kararı KAP'a bildirildi",
       "s": "Galatasaray'da bir süredir gerçekleşeceği konuşulan istifa resmiyet kazandı. Bağımsız Yönetim Kurulu üyesi Emin İmanov, Sportif A.Ş Bağımsız Yönetim Kurulu üyeliğinden istifa etti. Galatasaray'dan KAP'a yapılan açıklamada, “Şirketimizin Bağ",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!",
+      "s": "NBA'de normal sezon heyecanı 15 maçla devam etti. Houston Rockets, Xfinity Mobile Arena'da karşılaştığı Philadelphia 76ers'ı 124-97 mağlup ederek 22. galibiyetini elde etti. Houston'da milli basketbolcu Alperen Şengün, 27 sayı, 11 ribaund v",
+      "c": "NBA"
     }
   ],
   "meta_api_calls": {
@@ -1485,8 +1522,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 90,
-      "other": 36
+      "publish": 94,
+      "other": 39
     }
   },
   "video_specials": {
@@ -1931,7 +1968,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 21,
+        "onay": 22,
         "engel": 2,
         "duzeltme": 1
       }
@@ -2021,6 +2058,10 @@
       [
         1798114480.5,
         "1932113834621897"
+      ],
+      [
+        1798115009.8,
+        "1191208176701404"
       ]
     ]
   },
