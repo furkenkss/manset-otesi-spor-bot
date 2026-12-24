@@ -44,7 +44,7 @@ PAGES = {
         "follow_lines": [
             "Her gün bir konuyu 1 dakikada anlatıyoruz. Seriyi kaçırmamak için @manset.otesi'yi takip et.",
             "Lazım olduğunda bulmak için kaydet; yeni açıklayıcı kartlar için @manset.otesi'yi takip et.",
-            "Bunu bilmesi gereken birine gönder. Gündemi anlaşılır takip etmek için @manset.otesi.",
+            "Gündemi anlaşılır takip etmek için @manset.otesi.",
         ],
     },
     "sport": {
@@ -58,7 +58,7 @@ PAGES = {
         "follow_lines": [
             "Her gün bir kuralı ya da taktiği 1 dakikada anlatıyoruz. Seriyi kaçırmamak için @mansetotesispor'u takip et.",
             "Maç izlerken lazım olacak; kaydet. Yeni kartlar için @mansetotesispor'u takip et.",
-            "Bunu tartıştığın arkadaşına gönder. Skorlar ve spor bilgisi için @mansetotesispor.",
+            "Skorlar ve spor bilgisi için @mansetotesispor.",
         ],
     },
 }
@@ -420,7 +420,7 @@ def render_outro(item: dict, page: dict, accent: tuple, out: Path, total: int) -
     y += 52
     fq, lq, lhq = _fit_block(d, item["question"], W - 2 * MARGIN, 190, (42, 38, 35, 32), False, 1.3)
     y = _draw_lines(d, (MARGIN, y), lq, fq, lhq, (226, 232, 240))
-    d.text((MARGIN, y + 8), "Cevabını yorumlara yaz.", font=_font(28, False), fill=MUTED)
+    d.text((MARGIN, y + 8), "Sen ne derdin?", font=_font(28, False), fill=MUTED)
     # Takip et / kaydet bloğu
     cy = H - 470
     d.rounded_rectangle([(MARGIN, cy), (W - MARGIN, cy + 250)], radius=30, fill=(*accent, 255))
@@ -514,12 +514,12 @@ FOLLOW_CTAS = {
     "news": (
         "Gündemi sade ve hızlı takip etmek için @manset.otesi'yi takip et.",
         "Önemli gelişmeleri kaçırmamak için @manset.otesi'yi takip et, gönderiyi kaydet.",
-        "Bu haberi bilmesi gereken birine gönder; günün özeti için @manset.otesi'yi takip et.",
+        "Günün özeti için @manset.otesi'yi takip et.",
     ),
     "sport": (
         "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
         "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-        "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
+        "Spor gündemi için @mansetotesispor'u takip et.",
     ),
 }
 

@@ -83,6 +83,7 @@ import deneme_reels
 import kapak
 import original_content
 import post_reels
+import dikey_kart
 import caption_label
 import shorts_telegram
 import facebook_reels
@@ -381,7 +382,6 @@ TOPIC_HASHTAGS = {
 }
 
 SHARE_CTAS = [
-    "Bu haberi görmesi gereken arkadaşına gönder.",
     "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
     "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
     # Takip içeren seçenek 2/3 ağırlıkta çıksın (büyüme: izleyiciyi takipçiye çevirmek)
@@ -2997,6 +2997,16 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
     return paths, lines, highlight
 
 
+def hat_trick_line(goals: list) -> str:
+    """Aynı oyuncu 3+ gol attıysa açıklamada öne çıkar (kendi kalesine goller sayılmaz)."""
+    counts: dict = {}
+    for g in goals or []:
+        name = str(g.get("player") or "").strip()
+        if name and "k.k" not in str(g.get("tag") or "") and not g.get("own_goal"):
+            counts[name] = counts.get(name, 0) + 1
+    return "".join(f"⭐ {name} {'hat-trick yaptı' if n == 3 else f'{n} gol attı'}!\n\n" for name, n in counts.items() if n >= 3)
+
+
 def _espn_goals_for_card(ev: dict) -> list:
     """ESPN scoreboard gollerini kart biçimine çevirir: [{minute, player, side, tag}]."""
     goals = []
@@ -3625,7 +3635,7 @@ def superlig_fixture_caption(rows: list, now_tr: datetime) -> str:
     lines = "\n".join(append_tv_channel_to_row(r).replace(" (Süper Lig)", "")
                       for r in sorted(rows, key=lambda r: r.split("|")[0].strip()))
     return (f"[SÜPER LİG] Bugünün maç programı ({now_tr.strftime('%d.%m.%Y')})\n\n" + lines
-            + "\n\nBugün hangi maçın sonucunu merak ediyorsun? Skor tahminini yorumlara yaz.\n\n"
+            + "\n\nBugün hangi maçın sonucunu merak ediyorsun?\n\n"
             "@mansetotesispor\n#süperlig #fikstür #futbol #maçgünü #ManşetÖtesiSpor")
 
 
@@ -4755,6 +4765,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
                 + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+                + hat_trick_line(goals)
                 + (detail_txt + "\n" if detail_txt else "")
                 + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
                 f"@mansetotesispor\n#maçsonucu #{hashtag_lg} #futbol #ManşetÖtesiSpor"
@@ -5381,7 +5392,7 @@ def compose_photo_background(W: int, H: int, bg_image: Path | None, photo_window
     return img
 
 
-def build_feed_post_image(category: str, title: str, summary: str, source: str, date_str: str, is_breaking: bool = False, bg_image: Path | None = None, standing: str = ""):
+def build_feed_post_image(category: str, title: str, summary: str, source: str, date_str: str, is_breaking: bool = False, bg_image: Path | None = None, standing: str = "", article: dict | None = None):
     W, H = 1080, 1350
     img = compose_photo_background(W, H, bg_image, photo_window_end=0.28)
     draw = ImageDraw.Draw(img)
@@ -5443,6 +5454,10 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     draw.text((80, 1245), _ft, font=font_credit, fill=TEXT_WHITE)
     draw_follow_pill(draw, W - 80, 1262, 80 + int(draw.textlength(_ft, font=font_credit)))
     img.save(POST_IMAGE, format="JPEG", **kalite.JPEG)
+    # Kart Reels'e çevrilirse küçülüp okunmuyordu: aynı haberin tam ekran dikey eşi (post_reels.py kullanır)
+    dikey = _build_dikey_haber({**(article or {}), "category": category, "title": title, "summary": summary, "source": source},
+                               date_str, is_breaking, bg_image, POST_IMAGE.with_name("latest_post_dikey.jpg"))
+    post_reels.dikey_kaydet(POST_IMAGE, dikey)
 
 
 def departure_card(article: dict, candidates: list | None, data: dict, out: Path, style: str = "") -> bool:
@@ -5487,54 +5502,21 @@ def departure_reel(article: dict, data: dict, candidates: list | None = None) ->
         return None
 
 
-def build_single_story_image(article: dict, date_str: str, is_breaking: bool = False, bg_image: Path | None = None):
-    W, H = 1080, 1920
-    img = compose_photo_background(W, H, bg_image, photo_window_end=0.35)
-    draw = ImageDraw.Draw(img)
-
-    font_brand = load_font(34, bold=True)
-    font_meta = load_font(28, bold=False)
-    font_cat = load_font(34, bold=True)
-    font_title = load_font(62, bold=True)
-    font_sum = load_font(36, bold=False)
-    font_credit = load_font(28, bold=True)
-
+def _build_dikey_haber(article: dict, date_str: str, is_breaking: bool, bg_image: Path | None, out: Path) -> Path:
+    """Haberin 9:16 kartı (Story ve karttan Reels; dikey_kart.py)."""
     accent = get_dynamic_accent(article["category"], article["title"], is_breaking=is_breaking)
-    badge_text = "SON DAKİKA" if is_breaking else "MÖ SPOR"
-    badge_fg = text_on(accent)
-    draw.rounded_rectangle([(80, 140), (360, 212)], radius=10, fill=accent)
-    draw.text((220, 176), badge_text, font=font_brand, fill=badge_fg, anchor="mm")
-    draw_date_pill(img, (96, 266), date_str, font_meta)
-    draw = ImageDraw.Draw(img)
+    logos = takim_logo.news_logos(article["title"], article.get("summary", ""))
+    return dikey_kart.draw_card(
+        out, photo=bg_image, badge="SON DAKİKA" if is_breaking else "MÖ SPOR", badge_fill=accent,
+        badge_text=text_on(accent), label_color=readable_on_dark(accent), category=article["category"], title=article["title"],
+        summary=build_direct_card_summary(article["title"], article.get("summary", ""), max_chars=210, wrap_width=38, max_lines=5),
+        date_str=date_str, date_pill=draw_date_pill, save_opts=kalite.JPEG,
+        logos=lambda img, right, cy, size: takim_logo.paste_row(img, logos, right, cy, size),
+        handle=f"Kaynak: {article['source']}  •  @mansetotesispor" if should_show_source("news", article) else "@mansetotesispor")
 
-    y = 740 if (bg_image and bg_image.exists()) else 480
-    draw.rectangle([(80, y), (94, y + 48)], fill=accent)
-    takim_logo.paste_row(img, takim_logo.news_logos(article["title"], article["summary"]), W - 80, y + 14, 112)
-    draw.text((116, y + 4), article["category"], font=font_cat, fill=readable_on_dark(accent))
-    y += 80
 
-    title_lines, title_sz, title_lh = fit_title_lines(article["title"], 23, 6, size=62, line_h=78)
-    for line in title_lines:
-        draw.text((80, y), line, font=load_font(title_sz, bold=True), fill=TEXT_WHITE)
-        y += title_lh
-
-    clean_sum = build_direct_card_summary(article["title"], article["summary"], max_chars=210, wrap_width=38, max_lines=5)
-    if clean_sum:
-        lines = pixel_wrap(draw, clean_sum, font_sum, W - 80 - 116 - 32)
-        box_h = max(240, 68 + len(lines) * 52)
-        y += 32
-        draw.rounded_rectangle([(80, y), (W - 80, y + box_h)], radius=16, fill=CARD_DARK)
-        sy = y + 34
-        for line in lines:
-            draw.text((116, sy), line, font=font_sum, fill=TEXT_MUTED)
-            sy += 52
-
-    draw.line([(80, 1700), (W - 80, 1700)], fill=(51, 65, 85), width=2)
-    st_footer = f"Kaynak: {article['source']}  •  @mansetotesispor" if should_show_source("news", article) else "@mansetotesispor"
-    _ft = st_footer
-    draw.text((80, 1740), _ft, font=font_credit, fill=TEXT_WHITE)
-    draw_follow_pill(draw, W - 80, 1757, 80 + int(draw.textlength(_ft, font=font_credit)))
-    img.save(STORY_IMAGE, format="JPEG", **kalite.JPEG)
+def build_single_story_image(article: dict, date_str: str, is_breaking: bool = False, bg_image: Path | None = None):
+    _build_dikey_haber(article, date_str, is_breaking, bg_image, STORY_IMAGE)
 
 
 def build_story_image(today_items: list, fallback_article: dict, date_str: str):
@@ -6451,6 +6433,10 @@ def _kart_reels(kind: str, image_urls: list, caption: str, default: Path | None 
     images = [_HOSTED_LOCAL_PATHS.get(u) or default for u in image_urls]
     if not GITHUB_REPOSITORY or not images or not all(p and Path(p).exists() for p in images):
         return None
+    reel_kart = (kind, image_urls, default)
+    esi = post_reels.dikey(images[0]) if len(images) == 1 else None
+    if esi:
+        images, reel_kart = [esi], (kind, [str(esi)], esi)
     data = account_guard._bound["data"]
     data = {} if data is None else data
     try:
@@ -6465,7 +6451,7 @@ def _kart_reels(kind: str, image_urls: list, caption: str, default: Path | None 
         caption = video_reels.append_credit(caption, video_reels.credit_line([music]))
     global _reel_has_publisher_video
     _reel_has_publisher_video = False
-    ok = publish_reel(video_url, caption, kart=(kind, image_urls, default))
+    ok = publish_reel(video_url, caption, kart=reel_kart)
     if ok and music:
         video_reels.record_licenses(data, [music], "kart Reels")
     return bool(ok)
@@ -8082,7 +8068,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 logos_for=lambda it: takim_logo.news_logos(it.get("title", ""), it.get("sum", "")))
             if res:
                 cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
-                       + "\n\nBugünün en büyük spor haberi hangisiydi? Numarasını yaz.\n\n"
+                       + "\n\nBugünün en büyük spor haberi hangisiydi?\n\n"
                        "@mansetotesispor\n#spor #futbol #günözeti #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, "day_list"):
                     write_step_summary("REEL - GÜNÜN LİSTESİ", f"{len(items)} manşet", "Telifsiz stok video")
@@ -8183,6 +8169,7 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
                 + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+                + hat_trick_line(goals)
                 + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
                 "@mansetotesispor\n#maçsonucu #futbol #ManşetÖtesiSpor")
             publish_reel(push_reel_to_github(), caption)

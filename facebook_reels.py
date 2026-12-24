@@ -42,6 +42,14 @@ STATUS_POLLS = (10, 15, 20)    # yayından sonra işleme hatası var mı (sn)
 AUTH_CODES = {10, 190, 200, 102, 100033}
 LIMIT_CODES = {4, 17, 32, 368, 613, 80001}
 
+# Instagram'a özgü takip/kaydet çağrıları Facebook'ta anlamsız kalır; yalnız Facebook kopyasında değiştirilir
+FB_FOLLOW_LINE = "Daha fazlası için sayfayı takip et."
+_OWN_HANDLE_RE = re.compile(r"@manset(?:\.otesi|otesispor)", re.I)
+_SAVE_RE = re.compile(r"gönderiyi kaydet|[Kk]aydetmeyi unutma(?:yın)?\b|^Kaydet[,.]|[;,] kaydet\.|için kaydet\b")
+# "@hesap" (tek başına) ve "Spor tarafı için: @hesap" (kardeş sayfa) satırları tümüyle silinir
+_HANDLE_ONLY_RE = re.compile(r"(?:^|.*:\s*)@manset(?:\.otesi|otesispor)\W*$", re.I)
+_TAGS_RE = re.compile(r"(?:(?:^|\s+)#\w+)+\s*$")
+
 _queue: list[dict] = []
 _started = time.monotonic()
 
@@ -78,6 +86,33 @@ def enabled() -> bool:
     return _dry() or bool(_token())
 
 
+def facebook_caption(caption: str) -> str:
+    """Instagram açıklamasının Facebook kopyası: takip/kaydet çağrısı tek bir sade cümle olur, kendi @hesap
+    satırları silinir. Haber cümleleri, atıflar ve hashtagler aynen kalır."""
+    out, added = [], False
+    for line in (caption or "").split("\n"):
+        tags = _TAGS_RE.search(line)
+        body, tail = (line[:tags.start()], line[tags.start():].strip()) if tags else (line, "")
+        parts = re.split(r"(?<=[.!?…])\s+", body.strip())
+        if not any(_OWN_HANDLE_RE.search(x) or _SAVE_RE.search(x) for x in parts):
+            out.append(line)
+            continue
+        kept = []
+        for part in parts:
+            if _HANDLE_ONLY_RE.match(part):
+                continue
+            if _OWN_HANDLE_RE.search(part) or _SAVE_RE.search(part):
+                if not added:
+                    kept.append(FB_FOLLOW_LINE)
+                    added = True
+                continue
+            kept.append(part)
+        new = " ".join(x for x in (" ".join(kept), tail) if x)
+        if new:
+            out.append(new)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
 def queue_reel(video_path, caption: str, publisher_video: bool = False) -> bool:
     """Instagram yayını başarılı olunca çağrılır; ağ isteği yapmaz. Dosya tur içinde değişebileceği için kopyalanır."""
     try:
@@ -88,7 +123,7 @@ def queue_reel(video_path, caption: str, publisher_video: bool = False) -> bool:
             return False
         copy = Path(tempfile.mkdtemp(prefix="fbreel_")) / "reel.mp4"
         shutil.copyfile(video_path, copy)
-        _queue.append({"path": copy, "caption": caption})
+        _queue.append({"path": copy, "caption": facebook_caption(caption)})
         return True
     except Exception as exc:
         print(f"::warning::Facebook Reels sıraya alınamadı: {type(exc).__name__}")

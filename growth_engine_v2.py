@@ -33,7 +33,7 @@ def build_saveable_five_point_card(title: str, points: list[str]) -> dict[str, A
         "title": (title or "").strip(),
         "badge": "KAYDETMELİK ÖZET",
         "points": clean_pts,
-        "footer": "Kaydet ve arkadaşına gönder",
+        "footer": "Sonra bakmak için kaydet",
     }
 
 

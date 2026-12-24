@@ -578,7 +578,7 @@ def render_quiz_outro(n: int, page_kind: str, accent: tuple, out: Path, total: i
     y = _draw_lines(d, (MARGIN, y), lines, f, lh, WHITE) + 24
     d.rectangle([(MARGIN, y), (MARGIN + 140, y + 8)], fill=(*accent, 255))
     y += 56
-    fb, lb, lhb = _fit_block(d, f"Yorumlara 0-{n} yaz. Kaydet, arkadaşını etiketle; o kaç yapacak?", W - 2 * MARGIN, 230,
+    fb, lb, lhb = _fit_block(d, f"Sen kaç doğru yaptın? Sonra tekrar bakmak için kaydet.", W - 2 * MARGIN, 230,
                              (44, 40, 36, 32), False, 1.36)
     _draw_lines(d, (MARGIN, y), lb, fb, lhb, (226, 232, 240))
     cy = H - 470
@@ -620,7 +620,7 @@ def build_quiz_caption(n: int, page_kind: str, variant: int = 0) -> str:
         "",
         txt["intro"].format(n=n) + " Cevaplar son slaytta.",
         "",
-        f"Kaç doğru? 0-{n} yaz, arkadaşını etiketle.",
+        f"Kaç doğru yaptın?",
         "",
         page["follow_lines"][variant % len(page["follow_lines"])],
         page["sister_line"],

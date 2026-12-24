@@ -4,6 +4,7 @@ __pycache__/
 
 # Botun her turda yerelde urettigi gecici medya (Instagram icin 'media' dalina yuklenir, main'e commit edilmez)
 latest_post.jpg
+latest_post_dikey.jpg
 latest_story.jpg
 latest_reel.mp4
 latest_cover.jpg
