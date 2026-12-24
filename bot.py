@@ -7009,6 +7009,9 @@ import gol_maket
 import gunluk_seri
 import oyun_reels
 import quiz_reels
+import sahne_reels
+import yarin
+import yil_ozeti
 import shorts_oyun_ek
 import deger_siralamasi
 import haftalik_siralama
@@ -7868,6 +7871,76 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
     return shown > 0
 
 
+def _publish_scene_reel(content: dict, now_tr: datetime, data: dict, context: str) -> bool:
+    """Sahne sahne bilgi Reels'i (sahne_reels.py): üret, kapıdan geçir, yayınla. Yalnız yayın başarılıysa True."""
+    res = video_reels.render_data_reel(
+        sahne_reels.render_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+        duration=sahne_reels.duration_of(content), content=content, brand=dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
+    if not res:
+        save_posted(data)
+        return False
+    follow_outro.set_next_reason(content["outro"])
+    return _publish_video_special(data, now_tr, content["caption"], res, context)
+
+
+def try_year_summary_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """"2026'da takımın" (yil_ozeti.py): yıl bitmeden bir gündüz Reels turunun yerine, bir kez."""
+    if not demo and not yil_ozeti.due(data, now_tr):
+        return False
+    content = yil_ozeti.content(lambda team, size: takim_logo.ready(takim_logo.get(team), size))
+    if not content:
+        print("[YIL ÖZETİ] Takım logosu alınamadı; sonraki turda denenecek.")
+        return False
+    yil_ozeti.note_try(data)
+    if not _publish_scene_reel(content, now_tr, data, "yil_ozeti 2026"):
+        save_posted(data)
+        return False
+    yil_ozeti.mark_done(data, now_tr)
+    save_posted(data)
+    write_step_summary("REEL - 2026'DA TAKIMIN", "Dört büyüklerin yıl özeti", "yil_ozeti")
+    return True
+
+
+def _tomorrow_channels(matches: list, now_tr: datetime) -> dict:
+    """{(ev, dep): kanal}: lig yayıncısı, bulunursa maçın tam kanalı (yarının yayın akışından)."""
+    out = {(m["home"], m["away"]): get_league_tv_channel(m["label"]) for m in matches}
+    rows = [f"{m['tr_time']} | {m['home']}-{m['away']} ({m['label']})" for m in matches]
+    try:
+        for m, row in zip(matches, add_exact_channels(rows, now_tr + timedelta(days=1))):
+            exact = re.search(r"•\s*([^()]+)\)\s*$", row)
+            if exact:
+                out[(m["home"], m["away"])] = exact.group(1).strip()
+    except Exception as exc:
+        print(f"[YARIN] Tam kanal bulunamadı: {str(exc)[:80]}")
+    return out
+
+
+def try_tomorrow_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """"Yarın ne var?" (yarin.py): akşam bir Reels turunun yerine. Kayda değer maç yoksa False."""
+    if not demo and not yarin.due(data, now_tr):
+        return False
+    for _ahead in range(14 if demo else 1):  # deneme modunda maçsız günlerde sıradaki maç gününe bakılır
+        events = fetch_mackolik_fixtures(yarin.tomorrow(now_tr))
+        matches = yarin.pick(events or [], yarin.tomorrow(now_tr))
+        if matches or not demo:
+            break
+        now_tr += timedelta(days=1)
+    if not matches:
+        print("[YARIN] Yarın için yeterli maç yok; video yapılmıyor.")
+        return False
+    yarin.note_try(data, now_tr)
+    channels = _tomorrow_channels(matches, now_tr)
+    content = yarin.content(now_tr, events, lambda m: channels.get((m["home"], m["away"]), ""),
+                            lambda h, a: takim_logo.match_crests(h, a, 58))
+    if not _publish_scene_reel(content, now_tr, data, "yarın"):
+        save_posted(data)
+        return False
+    yarin.mark_done(data, now_tr)
+    save_posted(data)
+    write_step_summary("REEL - YARIN NE VAR", f"{len(matches)} maç", "yarin")
+    return True
+
+
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > haftalık
     puan durumu / gol krallığı serisi > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
@@ -7876,11 +7949,14 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
         vs.pop(k, None)
     done = vs.setdefault(day, [])
+    if try_year_summary_reel(now_tr, data):
+        return True
     # Deneme haftası: akşam oyun videosu maç akışından, maket golden ve günlük özel video sınırından önce gelir
     if try_trial_game_reel(now_tr, data):
         return True
     if len(done) >= MAX_DAILY_VIDEO_SPECIALS:
-        return try_daily_series_reel(now_tr, data)  # seri günlük özel video sınırına takılmaz
+        # seri ve "yarın ne var" günlük özel video sınırına takılmaz
+        return try_tomorrow_reel(now_tr, data) or try_daily_series_reel(now_tr, data)
     h = now_tr.hour
     brand = dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD)
 
@@ -7947,6 +8023,10 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
 
     # Quiz: oyun Reels'i çıkmayan akşamlarda (19-21, en az 3 günde bir, pazar hariç)
     if old_games and try_quiz_reel(now_tr, data):
+        return True
+
+    # "Yarın ne var?" (20-23, günde bir)
+    if try_tomorrow_reel(now_tr, data):
         return True
 
     # Günlük seri "Gecenin 3 olayı"
@@ -8405,6 +8485,12 @@ def main():
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
         elif not try_daily_series_reel(now_tr, data, demo=True):
             print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
+    if FORCE_MODE in ("yil_ozeti", "yarin"):  # yalnız deneme modu
+        if not DRY_RUN:
+            print(f"::error::{FORCE_MODE} modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not (try_year_summary_reel if FORCE_MODE == "yil_ozeti" else try_tomorrow_reel)(now_tr, data, demo=True):
+            print(f"::warning::Deneme: {FORCE_MODE} videosu üretilemedi.")
         return
     if FORCE_MODE == "kulup_duyuru":  # yalnız deneme modu
         if not DRY_RUN:

@@ -1,0 +1,114 @@
+{
+ "yil": 2026,
+ "kaynak": "ESPN",
+ "takimlar": {
+  "Galatasaray": {
+   "lig": {
+    "O": 33,
+    "G": 23,
+    "B": 5,
+    "M": 5,
+    "A": 76,
+    "Y": 38
+   },
+   "avrupa": {
+    "O": 12,
+    "G": 5,
+    "B": 2,
+    "M": 5,
+    "A": 21,
+    "Y": 24
+   },
+   "golcu": {
+    "ad": "Victor Osimhen",
+    "gol": 18
+   },
+   "farkli": {
+    "skor": "5-1",
+    "rakip": "Eyüpspor"
+   },
+   "sampiyon_2025_26": true
+  },
+  "Fenerbahçe": {
+   "lig": {
+    "O": 33,
+    "G": 18,
+    "B": 9,
+    "M": 6,
+    "A": 77,
+    "Y": 38
+   },
+   "avrupa": {
+    "O": 16,
+    "G": 7,
+    "B": 6,
+    "M": 3,
+    "A": 20,
+    "Y": 22
+   },
+   "golcu": {
+    "ad": "Talisca",
+    "gol": 11
+   },
+   "farkli": {
+    "skor": "8-0",
+    "rakip": "Eyüpspor"
+   },
+   "sampiyon_2025_26": false
+  },
+  "Beşiktaş": {
+   "lig": {
+    "O": 33,
+    "G": 20,
+    "B": 6,
+    "M": 7,
+    "A": 69,
+    "Y": 36
+   },
+   "avrupa": {
+    "O": 12,
+    "G": 8,
+    "B": 1,
+    "M": 3,
+    "A": 21,
+    "Y": 14
+   },
+   "golcu": {
+    "ad": "Dusan Vlahovic",
+    "gol": 15
+   },
+   "farkli": {
+    "skor": "6-2",
+    "rakip": "Samsunspor"
+   },
+   "sampiyon_2025_26": false
+  },
+  "Trabzonspor": {
+   "lig": {
+    "O": 33,
+    "G": 21,
+    "B": 5,
+    "M": 7,
+    "A": 60,
+    "Y": 31
+   },
+   "avrupa": {
+    "O": 8,
+    "G": 4,
+    "B": 0,
+    "M": 4,
+    "A": 11,
+    "Y": 11
+   },
+   "golcu": {
+    "ad": "Paul Onuachu",
+    "gol": 14
+   },
+   "farkli": {
+    "skor": "5-0",
+    "rakip": "Gençlerbirliği"
+   },
+   "sampiyon_2025_26": false
+  }
+ }
+}
