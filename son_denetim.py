@@ -268,6 +268,7 @@ HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MA
 özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı ve takım kısaltmaları (SA, NY, GS gibi); genel (temsili) stok ya da arşiv görüntüsü,
 fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması.
+Kaydırmalı maç listesinde maçların ülke ülke sayfalara bölünmesi (bir sayfadaki maç sayısının başlıktaki toplamdan az olması).
 Soru, tahmin ve simülasyon oyunlarında gizlenen cevap, soru işareti ya da silüet; oyunun kendi (kurgu) skoru.
 Fotoğraf yerine sayfanın kendi konu simgesi tasarımı (terazi, grafik, meclis binası, küre vb.) konuyla uyuşuyorsa; olay haberinde
 il adı yazılı işaretli harita. Oyuncak maket gol canlandırmasında oyuncuların oyuncak görünmesi, birbirine benzemesi ve forma/saha ayrıntılarının sade olması. {frames}
@@ -323,11 +324,20 @@ def _ask(prompt: str, images: list, requests_mod=None, sleep_fn=time.sleep) -> d
 _BRAND_RE = re.compile(r"\W*(?:mö|manşet ötesi)(?:\W*spor)?\W*|\W*@manset[\w.]*\W*")
 
 
+_SAME_FIX_RE = re.compile(r"['\"‘“]([^'\"’”]{2,})['\"’”]\s*yerine\s*['\"‘“]([^'\"’”]{2,})['\"’”]")
+
+
+def _pointless(h: dict) -> bool:
+    """"'X' yerine 'X' olmalı" gibi aynı metni öneren bulgu hata değildir (23.12.2026: özgün carousel engellendi)."""
+    m = _SAME_FIX_RE.search(str(h.get("aciklama", "")))
+    return bool(m) and aciklama_denetcisi._low(m.group(1)) == aciklama_denetcisi._low(m.group(2))
+
+
 def _errors(res: dict) -> list:
     out = []
     for h in res.get("hatalar") or []:
         try:
-            if isinstance(h, dict) and h.get("tur") in _TYPES and float(h.get("guven", 0)) >= MIN_CONFIDENCE \
+            if isinstance(h, dict) and h.get("tur") in _TYPES and float(h.get("guven", 0)) >= MIN_CONFIDENCE and not _pointless(h) \
                     and not _BRAND_RE.fullmatch(aciklama_denetcisi._low(str(h.get("alinti", ""))).split("\n")[0]):
                 out.append({"tur": h["tur"], "yer": str(h.get("yer", "")), "guven": float(h["guven"]), "alinti": str(h.get("alinti", ""))[:200], "aciklama": str(h.get("aciklama", ""))[:160]})
         except (TypeError, ValueError):
