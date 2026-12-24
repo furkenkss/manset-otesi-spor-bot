@@ -1,0 +1,55 @@
+{
+ "gemini": {
+  "gun": "2026-12-24",
+  "toplam": 9,
+  "guclu": 7
+ },
+ "bakilan": {
+  "18040845290893934": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18199515370398497": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18119682452188614": {
+   "gun": "2026-12-24",
+   "sorun": [
+    "bozuk"
+   ]
+  },
+  "17959567986343272": {
+   "gun": "2026-12-24",
+   "sorun": [
+    "yarim_baslik"
+   ]
+  },
+  "18041659901855948": {
+   "gun": "2026-12-24",
+   "sorun": []
+  }
+ },
+ "gunler": {
+  "2026-12-24": {
+   "denetlenen": 5,
+   "kacan": 2,
+   "turler": {
+    "bozuk": 1,
+    "yarim_baslik": 1
+   }
+  }
+ },
+ "dersler": [
+  {
+   "gun": "2026-12-24",
+   "tur": "bozuk",
+   "ne": "Grafiklerdeki sıralama ve sayısal veriler birbiriyle çelişiyor; örneğin 16 gol atan Gift Orban'ın 1. sırada olduğu belirtilirken, grafik sütunlarında 16 golün 1. sırada, 15 golün 2. sırada olduğu anca"
+  },
+  {
+   "gun": "2026-12-24",
+   "tur": "yarim_baslik",
+   "ne": "Başlık 'istediğini...' şeklinde eksik bir ifadeyle bitiyor."
+  }
+ ]
+}
