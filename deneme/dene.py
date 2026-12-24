@@ -43,9 +43,14 @@ for label, sd in (("YENİ", yeni_sd),):
         why = "; ".join(f"{e['tur']}: {e['aciklama']}" for e in sd.blocked().get("hatalar", []))
         if out is not None:
             sd.consume_pass()
+            sd.published(name)
         elif hasattr(sd, "turn_skipped") and sd.turn_skipped():
             why = "DENETLENEMEDİ"
         score.append((name, want, got))
         print(f"SONUÇ {label} {name}: {'ENGEL' if got else 'ONAY'} (beklenen {'ENGEL' if want else 'ONAY'}) {why}", flush=True)
-        time.sleep(7)
+        time.sleep(5)
+        if out is not None:
+            sd.MAX_REVIEWS_PER_DAY = 999
+            sd.review_published(handle, notify=lambda title, msg, **k: print(f"SONUÇ SONRASI {name}: {msg.splitlines()[1]}", flush=True))
+            time.sleep(5)
     print(f"ÖZET {label}: yakalanan {sum(w and g for _, w, g in score)}/{sum(w for _, w, _ in score)}, yanlış alarm {sum(g and not w for _, w, g in score)}/{sum(not w for _, w, _ in score)}")
