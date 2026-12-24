@@ -419,6 +419,7 @@ AYRICA paylaşımın BÜTÜNÜNÜ değerlendirip JSON'a şu alanları da ekle:
 "baslik_tam": {{"tam": true/false, "alinti": "karttaki başlık", "guven": 0-100}} — karttaki ana başlık bitmiş bir ifade mi?
   Cümlesi yarım kalmış, sonu kopuk başlıkta ("... savaş alanına döndü: Korku dolu" gibi) false.
 "olay_gunu": HABER KAYNAĞI ya da görsel, haberin EN YENİ gelişmesinin gününü açıkça yazıyorsa "GG.AA"; yoksa "". Tahmin etme.
+  Veri, rapor ya da karar haberinde duyurulduğu gündür; verinin ait olduğu hafta ya da dönem sayılmaz.
 "tarihte_bugun": görselde "TARİHTE BUGÜN" yazıyorsa o karttaki olayın günü ve ayı "GG.AA"; yoksa "".
 "maclar": görsel bir maç listesiyse her satır "Ev - Deplasman" (skor yazıyorsa "Ev 2-1 Deplasman"), bütün sayfalar; yoksa [].
 "sil" yalnız açıklamadaki artık/yabancı dil parçaları içindir; haber cümlesi, veri satırı, takip çağrısı ve kaynak atfı silinmez.
