@@ -40,6 +40,7 @@ import shorts_content
 import shorts_denetim
 import shorts_logo
 import shorts_oyun
+import shorts_siralama
 import shorts_oyun_ek
 import shorts_tespit
 
@@ -1166,12 +1167,16 @@ CHAIN = {
     "quiz": ("quiz", "comparison"),
     # 17:37 turu: yalnız büyük maç varsa maç günü, yoksa oyun > tarihte bugün > quiz
     "gunun_ozel": ("match", "game", "history", "quiz"),
+    # 25-31.12.2026 karışım denemesi (shorts_siralama.SLOT_MODES)
+    "siralama": ("ranking", "game", "quiz"),
+    "oyun_turu": ("game", "quiz"),
+    "yildiz": ("big_news", "game", "quiz"),
 }
 # Bu turlar kariyer futbolcularını harcamaz; futbolcu tekrar çıkmadığı için hepsi 19:23 turuna kalır
-NO_CAREER = ("donusum", "gunun_ozel")
+NO_CAREER = ("donusum", "gunun_ozel", "siralama", "oyun_turu", "yildiz")
 # shorts_telegram.py'nin tanıdığı tür adları
 _TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz",
-                  "game": "quiz"}
+                  "game": "quiz", "ranking": "standings"}
 
 
 def _load_posted() -> dict:
@@ -1202,6 +1207,8 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
                 if item:
                     break
                 tried.append(news["key"])
+        elif kind == "ranking":
+            item = shorts_siralama.pick(history, now_tr, _load_posted())
         elif kind == "game":
             kinds = [k for k in shorts_oyun.GAMES if k != "career"] if mode in NO_CAREER else None
             item = shorts_oyun.pick_game(history, now_tr, kinds=kinds)
@@ -1233,6 +1240,8 @@ def render(kind: str, item: dict, out_path: str) -> str:
     tespit = item.get("tespit", "")
     if kind == "game":
         return shorts_oyun.build(item, out_path)
+    if kind == "ranking":
+        return shorts_siralama.render(item, out_path)
     if kind == "quiz":
         return build_quiz_short(item["question"], item["options"], item["correct_index"], item["fact"],
                                 clubs=item.get("clubs", ()), out_path=out_path, option_logos=quiz_option_logos(item),
@@ -1254,7 +1263,7 @@ def build_meta(kind: str, item: dict) -> dict:
         tags = ["#SporQuiz", "#Spor"]
     else:
         title, desc, tags = item["title"], f"{item['description']}{tespit}\n{item['cta']}", list(item["hashtags"])
-    note = "" if kind == "game" else f"\n{AI_VOICE_NOTE}"  # oyunlarda seslendirme yok
+    note = "" if kind in ("game", "ranking") else f"\n{AI_VOICE_NOTE}"  # oyun ve sıralamada seslendirme yok
     if "#Shorts" not in tags:
         tags.append("#Shorts")
     desc = shorts_tespit.with_footer(f"{desc}{note}\n\n{' '.join(tags)}")
@@ -1294,10 +1303,13 @@ def main() -> None:
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
 
     now_tr = datetime.datetime.now(shorts_content.TR_TZ)
+    mode = shorts_siralama.trial_mode(args.mode, os.environ.get("SLOT_KEY", ""), now_tr)
+    if mode != args.mode:
+        print(f"Karışım denemesi: '{args.mode}' turu '{mode}' olarak üretiliyor.")
     try:
-        kind, item, meta = make_checked(args.mode, shorts_content.load_history(), now_tr, args.out)
+        kind, item, meta = make_checked(mode, shorts_content.load_history(), now_tr, args.out)
     except RuntimeError as exc:
-        shorts_denetim.notify(f"⚠️ YouTube Shorts bu tur çıkmadı ({args.mode}):\n{exc}")
+        shorts_denetim.notify(f"⚠️ YouTube Shorts bu tur çıkmadı ({mode}):\n{exc}")
         raise
     out = args.out
     print(f"Shorts üretildi: {out} ({os.path.getsize(out) / (1024 * 1024):.2f} MB, {_probe_duration(out):.1f} sn)")

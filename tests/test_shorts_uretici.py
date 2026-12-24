@@ -30,6 +30,7 @@ def test_chain():
     sc.history_story = lambda *a, **k: None
     sc.live_comparison = lambda *a, **k: None
     real_game, g.shorts_oyun.pick_game = g.shorts_oyun.pick_game, lambda *a, **k: None
+    g.shorts_siralama.pick = lambda *a, **k: None
     # Doğrulamadan geçmeyen ilk haber atlanır, ikincisi kullanılır
     sc.pick_news = lambda p, h, n: next(({"key": k} for k in ("news:a", "news:b") if k not in h), None)
     sc.build_news_script = lambda n: SCRIPT if n["key"] == "news:b" else None

@@ -226,7 +226,7 @@ def from_short(meta_path, history: list, now_tr: datetime) -> tuple:
     """Shorts meta dosyasından (tür, içerik); TikTok'a uygun değilse () döner ve yedek oyun seçilir."""
     meta = json.loads(Path(meta_path).read_text(encoding="utf-8"))
     kind, item = meta["kind"], meta["item"]
-    if kind == "game" and item.get("type") not in KINDS:
+    if kind == "ranking" or (kind == "game" and item.get("type") not in KINDS):  # sıralama logolu: TikTok'a gitmez
         print(f"TikTok: {item.get('type')} TikTok'a uygun değil, yerine başka oyun gidiyor.")
         return ()
     if already_sent(item, history, now_tr):
