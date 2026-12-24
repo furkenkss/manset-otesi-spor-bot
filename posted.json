@@ -113,18 +113,11 @@
     "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday",
     "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
     "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
-    "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu"
+    "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu",
+    "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
+    "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı",
-      "sum": "Türkiye Futbol Federasyonu (TFF) Tahkim Kurulu, bahis eylemi sebebiyle PFDK'ye sevk edilen 448 kişiden 447'sini cezalandırdı. TFF'nin sitesinde yer alan açıklamaya göre, TFF Hukuk Müşavirliği'nin yaptığı itiraz üzerine toplanan kurul, daha ",
-      "link": "https://www.ntvspor.net/futbol/galeri-tff-bahisten-pfdklik-olan-448-kisiden-sadece-birine-ceza-vermedi-ertugrul-dogan-detayi-435255",
-      "img": "https://images.ntvspor.net/images/ertugruldogan-486939.jpg",
-      "d": "2026-12-22"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -296,6 +289,15 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu",
       "img": "https://iaaspr.tmgrup.com.tr/58e259/1200/1200/97/0/630/533?u=https://iaspr.tmgrup.com.tr/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu-1798054202330.jpeg",
       "d": "2026-12-23"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "Sözcü Spor",
+      "title": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak",
+      "sum": "Gazeteci Doğan Gündoğdu, Arda Turan'ı yakından takip eden bir Premier Lig kulübünün, nisan ayında teklif hazırlığında olduğunu yazdı. Turan, anlaşma sağlaması halinde dünyanın 12 numaralı ligi olan Ukrayna Premier Ligi'nden, 1 numaralı ligi",
+      "link": "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ardatjpg-QnSz8Ch8XkuzGrqOJZ2zOg.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -339,16 +341,16 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 2,
+      "reels": 3,
       "posts": 1,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-24T01:23:56.956520+03:00",
+  "last_post_iso": "2026-12-24T08:42:44.582560+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "A Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -620,6 +622,20 @@
         "türk"
       ],
       "title": "Türk Telekom 3 sayıyla mağlup oldu!"
+    },
+    {
+      "ts": 1798091229.62007,
+      "kw": [
+        "arda",
+        "derse",
+        "dünya",
+        "evet",
+        "futbolunun",
+        "olacak",
+        "turan",
+        "zirvesinde"
+      ],
+      "title": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak"
     }
   ],
   "posted_scores": [
@@ -655,7 +671,7 @@
     "breaking-14": 1798035854.2030566,
     "1427": 1798036063.8203325,
     "1912": 1798053173.6912158,
-    "0542": 1798004573.1821144,
+    "0542": 1798090965.1027305,
     "0612": 1798006371.3767338,
     "1242": 1798029767.7696877,
     "1512": 1798038821.4198306,
@@ -980,6 +996,10 @@
       [
         1798088833.2,
         "story"
+      ],
+      [
+        1798091229.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -990,18 +1010,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798086239.2,
-      "usage": 38,
+      "ts": 1798090965.1,
+      "usage": 39,
       "total": 100
     },
-    "last_tagset": "facfe71f0c",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1083,6 +1103,10 @@
       [
         1798086329.7,
         "eedd2f76dadcd4ab"
+      ],
+      [
+        1798091229.5,
+        "192120b59bc9041a"
       ]
     ],
     "cooldown_warmup": true,
@@ -1117,12 +1141,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Arda Güler yüzyılın en yüksek rakamına ulaştı: Ronaldo'nun rekorunu kırdı",
-      "s": "La Liga'da 21 net gol fırsatına ulaşan Arda Güler, Cristiano Ronaldo'nun rekorunu kırarak Real Madrid'de 2000'li yılların en yüksek rakamına ulaştı. Real Madrid 'deki en etkileyici sezonunu geçiren Arda Güler, İspanya'da tarih yazmaya devam",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-21",
       "t": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı",
@@ -1426,6 +1444,12 @@
       "t": "Türk Telekom 3 sayıyla mağlup oldu",
       "s": "Siauliai Arena'da oynanan karşılaşmada ilk çeyreği ev sahibi takım 19-14 önde geçerken, ikinci çeyrekte daha etkili oynayan Türk Telekom farkı eritti ve devreye 38-36 üstün girmeyi başardı. Karşılaşmanın üçüncü periyodunda da iyi oynayan An",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak",
+      "s": "Gazeteci Doğan Gündoğdu, Arda Turan'ı yakından takip eden bir Premier Lig kulübünün, nisan ayında teklif hazırlığında olduğunu yazdı. Turan, anlaşma sağlaması halinde dünyanın 12 numaralı ligi olan Ukrayna Premier Ligi'nden, 1 numaralı ligi",
+      "c": "FUTBOL"
     }
   ],
   "meta_api_calls": {
@@ -1449,8 +1473,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 22,
-      "other": 13
+      "publish": 27,
+      "other": 15
     }
   },
   "video_specials": {
@@ -1881,8 +1905,8 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 6,
-        "engel": 1
+        "onay": 7,
+        "engel": 2
       }
     }
   },
@@ -1962,6 +1986,10 @@
       [
         1798086363.3,
         "1123358344079799"
+      ],
+      [
+        1798091263.2,
+        "2098792520695518"
       ]
     ]
   },
