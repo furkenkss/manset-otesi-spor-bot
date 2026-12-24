@@ -119,19 +119,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
     "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430",
     "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
-    "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865"
+    "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322"
   ],
   "today_items": [
-    {
-      "category": "KADIN BASKETBOLU",
-      "source": "Sözcü Spor",
-      "title": "Galatasaray'da ayrılık: Resmen açıklandı",
-      "title_orig": "Galatasaray'da flaş ayrılık: Resmen açıklandı",
-      "sum": "Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederic Dusart ile yollarımızı ayırma kararı alınmıştır.\" denildi. www.sozcu.com.tr internet sitesinde yayınlanan yazı, haber ve ",
-      "link": "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-resmen-aciklandi-p393025",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20261223-135654png-Fbn4HYRF1kKaO2_uJllXhg.png",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -301,6 +292,16 @@
       "sum": "Sarı-lacivertli kulübün internet sitesinden yapılan açıklamada, Türk futbolunda son dönemde yaşanan yönetim krizlerine ve yapısal sorunlara dikkati çekilerek dört başlık altında çözüm önerileri kamuoyuyla paylaşıldı. Yasa dışı bahis, futbol",
       "link": "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Galatasaray'da istifa kararı KAP'a bildirildi",
+      "title_orig": "Galatasaray'da flaş istifa: KAP'a bildirildi",
+      "sum": "Galatasaray'da bir süredir gerçekleşeceği konuşulan istifa resmiyet kazandı. Bağımsız Yönetim Kurulu üyesi Emin İmanov, Sportif A.Ş Bağımsız Yönetim Kurulu üyeliğinden istifa etti. Galatasaray'dan KAP'a yapılan açıklamada, “Şirketimizin Bağ",
+      "link": "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
+      "img": "https://images.ntvspor.net/images/galatasaray-logo-170912.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -347,13 +348,13 @@
       "reels": 5,
       "posts": 4,
       "stories": 10,
-      "breaking": 0,
+      "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T14:27:53.893272+03:00",
-  "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Anadolu Ajansı",
+  "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
+  "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -623,6 +624,16 @@
         "çağrısında"
       ],
       "title": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu"
+    },
+    {
+      "ts": 1798114448.1627307,
+      "kw": [
+        "bildirildi",
+        "flaş",
+        "galatasaray",
+        "istifa"
+      ],
+      "title": "Galatasaray'da flaş istifa: KAP'a bildirildi"
     }
   ],
   "posted_scores": [
@@ -993,6 +1004,14 @@
       [
         1798112611.3,
         "story"
+      ],
+      [
+        1798114258.5,
+        "story"
+      ],
+      [
+        1798114448.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1007,14 +1026,14 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "218b0ee27d",
+    "last_tagset": "4bd399ae5a",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Bu haberi görmesi gereken arkadaşına gönder."
+      "Bu haberi görmesi gereken arkadaşına gönder.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -1096,6 +1115,10 @@
       [
         1798111935.1,
         "e7ff7d789e192a7b"
+      ],
+      [
+        1798114448.0,
+        "4e9843a96cc40cb8"
       ]
     ],
     "cooldown_warmup": true,
@@ -1130,12 +1153,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Trabzonspor'UN MUHTEMEL RAKİPLERİ: UEFA Konferans Ligi'nde Trabzonspor'un Muhtemel Rakipleri Kimler? Temsilcimiz Son 16'da",
-      "s": "KONFERANS LİGİ'NDE Trabzonspor'UN MUHTEMEL RAKİPLERİ KİMLER? UEFA Konferans Ligi'nde lig aşamasını 7. sırada tamamlayarak ilk 8 takım arasına giren Trabzonspor, doğrudan son 16 turuna yükselme avantajını elde etti. Bordo-mavililer, şubat ay",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-21",
       "t": "Trabzonspor'dan Filistin'e destek mesajı \"1 Ocak'ta Filistin için Galata'dayız\"",
@@ -1439,6 +1456,12 @@
       "t": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu",
       "s": "Sarı-lacivertli kulübün internet sitesinden yapılan açıklamada, Türk futbolunda son dönemde yaşanan yönetim krizlerine ve yapısal sorunlara dikkati çekilerek dört başlık altında çözüm önerileri kamuoyuyla paylaşıldı. Yasa dışı bahis, futbol",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Galatasaray'da istifa kararı KAP'a bildirildi",
+      "s": "Galatasaray'da bir süredir gerçekleşeceği konuşulan istifa resmiyet kazandı. Bağımsız Yönetim Kurulu üyesi Emin İmanov, Sportif A.Ş Bağımsız Yönetim Kurulu üyeliğinden istifa etti. Galatasaray'dan KAP'a yapılan açıklamada, “Şirketimizin Bağ",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1462,8 +1485,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 83,
-      "other": 32
+      "publish": 90,
+      "other": 36
     }
   },
   "video_specials": {
@@ -1908,7 +1931,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 19,
+        "onay": 21,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1994,6 +2017,10 @@
       [
         1798111972.4,
         "4631825357042147"
+      ],
+      [
+        1798114480.5,
+        "1932113834621897"
       ]
     ]
   },
@@ -2048,5 +2075,10 @@
       "gs-1989-yari-final",
       "cl2025-psg"
     ]
+  },
+  "yollar_ayrildi": {
+    "son": {
+      "cerceve": "2026-12-24T15:10:59.426581+03:00"
+    }
   }
 }
