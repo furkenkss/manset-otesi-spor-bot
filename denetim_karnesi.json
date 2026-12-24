@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2026-12-25",
-  "toplam": 12,
+  "toplam": 23,
   "guclu": 8
  },
  "bakilan": {
@@ -90,11 +90,19 @@
    "sorun": [
     "bilgi_yok"
    ]
+  },
+  "18123458656951803": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18064042757563982": {
+   "gun": "2026-12-24",
+   "sorun": []
   }
  },
  "gunler": {
   "2026-12-24": {
-   "denetlenen": 16,
+   "denetlenen": 18,
    "kacan": 4,
    "turler": {
     "bozuk": 1,
