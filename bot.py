@@ -85,6 +85,7 @@ import post_reels
 import caption_label
 import shorts_telegram
 import facebook_reels
+import silinen_esitle
 import youtube_mac_sonu
 import shorts_tespit
 import sports_history
@@ -1633,6 +1634,7 @@ def save_posted(data: dict):
     data["score_retries"] = dict(list((data.get("score_retries") or {}).items())[-40:])
     data["posted_matchdays"] = data.get("posted_matchdays", [])[-120:]
     account_guard.flush_api_calls(data)
+    silinen_esitle.add_pairs(data)
     POSTED_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -5906,6 +5908,7 @@ def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "fe
             _PUBLISHED_IDS.add(str(resp.json().get("id")))
             acil.note_published(_cap)
             account_guard.record_publish(kind)
+            silinen_esitle.note_publish(kind, resp.json().get("id"))
             son_denetim.published(resp.json().get("id"))
     except Exception:
         pass
