@@ -128,19 +128,10 @@
     "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
     "https://www.cnnturk.com/spor/futbol/son-dakika-richarlison-de-andrade-resmen-trabzonsporda-3511840",
     "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738",
-    "https://www.ntvspor.net/futbol/galeri-real-madrid-michael-oliseyi-dunya-futbol-tarihine-gececek-parayla-transfer-ediyor-435326"
+    "https://www.ntvspor.net/futbol/galeri-real-madrid-michael-oliseyi-dunya-futbol-tarihine-gececek-parayla-transfer-ediyor-435326",
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret",
-      "title_orig": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret!",
-      "sum": "Fenerbahçeli milli futbolcu Kerem Aktürkoğlu, soykırımcı İsrail'in Filistin'de sürdürdüğü zulme sessiz kalmayarak anlamlı bir harekete imza attı. Sadece sahadaki performansıyla değil, toplumsal duyarlılığıyla da sık sık gündeme gelen başarı",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret",
-      "img": "https://iaaspr.tmgrup.com.tr/613b80/1200/1200/0/0/715/715?u=https://iaspr.tmgrup.com.tr/2026/12/23/kerem-akturkoglundan-gazzeli-cocuklara-ziyaret-1798039075020.jpeg",
-      "d": "2026-12-23"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -313,6 +304,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-real-madrid-michael-oliseyi-dunya-futbol-tarihine-gececek-parayla-transfer-ediyor-435326",
       "img": "https://images.ntvspor.net/images/olise-396581.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı",
+      "sum": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor'da teknik direktör Atila Gerin, yönetimle karşılıklı anlaşarak görevinden ayrıldı. Gerin yönetimindeki takım, ligin ilk yarısını 38 puanla ikinci sırada tamamladı. Teknik direktör, veda",
+      "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi",
+      "img": "https://iaaspr.tmgrup.com.tr/1a4cb1/1200/1200/54/0/785/731?u=https://iaspr.tmgrup.com.tr/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi-1798125414521.jpeg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -358,15 +358,15 @@
     "2026-12-24": {
       "reels": 8,
       "posts": 6,
-      "stories": 12,
+      "stories": 13,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T18:13:01.354983+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -408,16 +408,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798039188.6056492,
-      "kw": [
-        "geçti",
-        "kupa",
-        "samsunspor",
-        "sivasspor"
-      ],
-      "title": "Samsunspor, Kupa’da Sivasspor’u geçti"
-    },
     {
       "ts": 1798039740.3136032,
       "kw": [
@@ -662,6 +652,21 @@
         "tarihine"
       ],
       "title": "Olise futbol tarihine geçecek bonservisle R. Madrid'e"
+    },
+    {
+      "ts": 1798126122.8546212,
+      "kw": [
+        "atila",
+        "ayrıldı",
+        "direktör",
+        "gerin",
+        "holding",
+        "kayserispor",
+        "metro",
+        "teknik",
+        "yollar"
+      ],
+      "title": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı"
     }
   ],
   "posted_scores": [
@@ -701,7 +706,7 @@
     "0612": 1798092770.6107996,
     "1242": 1798116193.6223311,
     "1512": 1798125181.3562853,
-    "1524": 1798039492.9350543,
+    "1524": 1798125901.7524002,
     "breaking-16": 1798043054.5608916,
     "1642": 1798044170.554427,
     "0742": 1798098174.3221605,
@@ -737,10 +742,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797953225.6,
-        "story"
-      ],
       [
         1797958097.3,
         "feed"
@@ -1048,6 +1049,10 @@
       [
         1798125450.0,
         "feed"
+      ],
+      [
+        1798126122.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1197,12 +1202,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Trabzonspor 0-1 Kocaelispor maç sonucu",
-      "s": "Futbol Haberleri Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Trabzonspor Kocaelispor Süper Lig Trabzonspor 0-1 Kocaelispor maç sonucu | Gulliksen'den 3 puan Editör: Orhan Gülek Trabzonspor, Süper Lig'in 16. haftasında saha",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "Manchester United efsanelerinden Osimhen sözleri",
@@ -1501,6 +1500,12 @@
       "t": "Olise futbol tarihine geçecek bonservisle R. Madrid'e",
       "s": "Bayern Münih forması giyen Michael Olise'nin Real Madrid'e transferinin tarihi şimdiden belirlenmiş durumda. Fransız kanat oyuncusu, 2027'de Real Madrid'e imza atacak. \"OLISE EN GEÇ 2028'DE REAL MADRID'E İMZA ATACAK\" Plettenberg söz konusu",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı",
+      "s": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor'da teknik direktör Atila Gerin, yönetimle karşılıklı anlaşarak görevinden ayrıldı. Gerin yönetimindeki takım, ligin ilk yarısını 38 puanla ikinci sırada tamamladı. Teknik direktör, veda",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1524,8 +1529,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 117,
-      "other": 48
+      "publish": 120,
+      "other": 49
     }
   },
   "video_specials": {
@@ -1972,11 +1977,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 28,
+        "onay": 29,
         "engel": 2,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [],
@@ -1995,6 +2000,11 @@
         "gun": "2026-12-24",
         "grup": "akis",
         "baslik": "Süper Lig gol krallığı (16. hafta sonrası): Gift Orban 16 golle zirvede."
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "story",
+        "baslik": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı"
       }
     ]
   },
@@ -2147,7 +2157,8 @@
   },
   "yollar_ayrildi": {
     "son": {
-      "cerceve": "2026-12-24T15:10:59.426581+03:00"
+      "cerceve": "2026-12-24T15:10:59.426581+03:00",
+      "kesim": "2026-12-24T18:27:11.754996+03:00"
     }
   },
   "kulup_duyuru": {
