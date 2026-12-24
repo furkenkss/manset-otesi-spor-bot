@@ -75,7 +75,7 @@ def gate(kind="post", images=None, caption=CAP, gem=None, **k):
 data = {}
 sd.bind(data)
 g = G(OK_)
-check(gate(gem=g) == CAP and g.calls == 1, "temiz paylaşım tek istekle onaylanır")
+check(gate(gem=g) == CAP and g.calls == 2, "temiz paylaşım iki ayrı okumayla onaylanır")
 check(sd.consume_pass() and not sd.consume_pass(), "onay tek yayınlık izin verir")
 check(gate(gem=G({**OK_, "hatalar": [ERR]}, {"dogrulanan": [1]})) is None and not sd.consume_pass(), "doğrulanan hata engeller, izin yok")
 check(sd.turn_lost() and notes, "engel bildirilir")
@@ -113,14 +113,14 @@ check(gate(caption=CAP.replace("sahasında", MENU + " sahasında"), gem=G({**OK_
 
 # bütün slaytlar ve video kareleri okunur
 g = G(OK_)
-check(gate("carousel", [card(f"s{i}.jpg") for i in range(6)], gem=g) and g.images == [6], "carousel'in bütün sayfaları okunur")
+check(gate("carousel", [card(f"s{i}.jpg") for i in range(6)], gem=g) and g.images == [6, 6], "carousel'in bütün sayfaları okunur")
 check(gate("carousel", [img, card("s9.jpg", blank=True)]) is None, "tek boş sayfa carousel'i durdurur")
 check(gate("story", caption="") == "", "Story açıklamasız onaylanır")
 vid, black = TMP / "v.mp4", TMP / "b.mp4"
 for out, src in ((vid, "testsrc=s=720x1280:d=6:r=10"), (black, "color=black:s=720x1280:d=6:r=10")):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", src, "-pix_fmt", "yuv420p", str(out)], check=True)
 g = G(OK_)
-check(gate("reel", [], gem=g, video=vid) == CAP and g.images == [4], "Reels'in 4 karesi okunur")
+check(gate("reel", [], gem=g, video=vid) == CAP and g.images == [4, 4], "Reels'in 4 karesi okunur")
 check(gate("reel", [], video=black) is None, "siyah video engellenir")
 check(gate("reel", [], video=TMP / "yok.mp4") is None, "video yoksa engellenir")
 
@@ -199,26 +199,33 @@ sd.current_article = NEWS
 check(sd.gate("post", [img], CAP, "@x", requests_mod=G(503), sleep_fn=lambda s: None) is None and sd.turn_skipped()
       and not sd.turn_lost(), "denetlenemeyen haber yayınlanmaz, haber harcanmaz")
 
-# yayın sonrası ikinci okuma
+# ikinci okuma: yayından ÖNCE, engeller
 data = {}
 sd.bind(data)
-sd._queue.clear()
-alerts = []
-def publish(kind="post", title="Başlık bir"):
+BAD = {"sorun": True, "ne": "haberin kendisi yok", "guven": 92}
+def publish(second=OK_, kind="post", title="Başlık bir", first=OK_):
     sd.begin()
+    notes.clear()
     sd.current_article = {"title": title, "summary": "Özet"}
-    assert sd.gate(kind, [img], CAP, "@x", requests_mod=G(OK_), sleep_fn=lambda s: None) == CAP
-    assert sd.consume_pass()
-    sd.published("123")
-publish()
-g = G({"sorun": True, "ne": "oyuncunun adı yok", "guven": 92})
-n = sd.review_published("@x", notify=lambda *a, **k: alerts.append(a), link_fn=lambda i: "https://ig/p/1", requests_mod=g)
-check(n == 1 and alerts and "https://ig/p/1" in alerts[0][1] and "oyuncunun adı yok" in alerts[0][1], "yayın sonrası sorun Telegram'a linkle gider")
-check(sd.review_published("@x", requests_mod=g) == 0 and g.calls == 1, "aynı yayın ikinci kez okunmaz")
-publish()
-check(sd.review_published("@x", notify=lambda *a, **k: None, requests_mod=G(503)) == 0, "yayın sonrası okuma ulaşılamazsa tur düşmez")
-publish()
-check(sd.review_published("@x", requests_mod=G({"sorun": True, "ne": "emin değil", "guven": 40})) == 0, "emin olunmayan bulgu uyarı olmaz")
+    return sd.gate(kind, [img], CAP, "@x", requests_mod=G(first, second), sleep_fn=lambda s: None, notify=lambda *a, **k: notes.append(a))
+check(publish(BAD) is None and not sd.consume_pass() and sd.turn_lost() and "haberin kendisi yok" in notes[0][1],
+      "ikinci okuyucunun bulduğu sorun paylaşımı yayından önce engeller")
+check(publish({"sorun": True, "ne": "emin değil", "guven": 40}) == CAP, "emin olunmayan bulgu engellemez")
+check(publish(503) == CAP, "ikinci okuyucuya ulaşılamazsa ilk denetim geçerli")
+check(publish(title="Yayınlanan haber") == CAP and sd.consume_pass(), "temiz paylaşım geçer")
+sd.published("123")
+g = G(OK_, OK_)
+seen = []
+post = g.post
+g.post = lambda url, json=None, **k: (seen.append(json["contents"][0]["parts"][0]["text"]), post(url, json=json, **k))[1]
+sd.begin()
+sd.current_article = {"title": "Sonraki", "summary": "Özet"}
+sd.gate("post", [img], CAP, "@x", requests_mod=g, sleep_fn=lambda s: None)
+check("Yayınlanan haber" in seen[1], "ikinci okuyucu bugün paylaşılanları görür")
+sd.begin()
+sd.current_article = {"title": "t", "summary": "s"}
+check(sd.gate("post", [img], CAP, "@x", requests_mod=G({**OK_, "haber": {"var": False, "eksik": "ne kararlaştırıldı", "guven": 95}}, {"dogrulanan": [1]}),
+              sleep_fn=lambda s: None) is None and sd.blocked()["hatalar"][0]["tur"] == "bos_icerik", "boş açıklamalı haber engellenir")
 sd.begin()
 sd.current_article = {"title": "t", "summary": "s"}
 check(sd.gate("post", [img], CAP, "@x", requests_mod=G({**OK_, "hatalar": [ERR]}, 503), sleep_fn=lambda s: None) is None
