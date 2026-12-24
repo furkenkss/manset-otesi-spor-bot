@@ -122,17 +122,10 @@
     "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
     "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128",
-    "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323"
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
-      "sum": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin. 'de @anadoluajansi ve X’te @AACanli hesap",
-      "link": "https://www.aa.com.tr/tr/spor/fenerbahce-baskan-vekili-gokturk-gorevinden-istifa-etti/4168655",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -304,6 +297,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323",
       "img": "https://images.ntvspor.net/images/nm235nn5325-554128.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Trabzonspor'a Paul Onuachu piyangosu. Yeni adresi ve bonservis ücreti...",
+      "title_orig": "Trabzonspor'a Paul Onuachu piyangosu! Yeni adresi ve bonservis ücreti...",
+      "sum": "Trabzonspor'da ara transfer dönemi yaklaşırken dikkat çeken gelişmeler yaşanıyor. Bordo-mavililer geçen sezon gösterdiği performanstan uzak kalan Paul Onuachu ile vedalaşmaya hazırlanıyor. Son dönemde gözden düşen 32 yaşındaki Nijeryalı gol",
+      "link": "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti",
+      "img": "https://iaaspr.tmgrup.com.tr/643b04/1200/1200/131/0/664/533?u=https://iaspr.tmgrup.com.tr/2026/12/24/paul-onuachu-suudi-arabistan-yolcusu-trabzonsporun-kasasina-girecek-rakam-1798100756187.jpeg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -349,15 +352,15 @@
     "2026-12-24": {
       "reels": 6,
       "posts": 5,
-      "stories": 10,
+      "stories": 11,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T15:43:12.899585+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -646,6 +649,19 @@
         "trabzonspor"
       ],
       "title": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu"
+    },
+    {
+      "ts": 1798118184.0915196,
+      "kw": [
+        "adresi",
+        "bonservis",
+        "onuachu",
+        "paul",
+        "piyangosu",
+        "trabzonspor",
+        "ücreti"
+      ],
+      "title": "Trabzonspor'a Paul Onuachu piyangosu! Yeni adresi ve bonservis ücreti..."
     }
   ],
   "posted_scores": [
@@ -698,7 +714,7 @@
     "1127": 1798111674.2624183,
     "2039": 1798058387.7953136,
     "2117": 1798060662.458984,
-    "1313": 1798031625.2373374,
+    "1313": 1798118033.2285268,
     "breaking-08": 1798100654.5546665,
     "0924": 1798104311.9684455,
     "breaking-09": 1798105566.6683655,
@@ -721,10 +737,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797945378.7,
-        "story"
-      ],
       [
         1797949486.8,
         "story"
@@ -1024,6 +1036,10 @@
       [
         1798116495.4,
         "feed"
+      ],
+      [
+        1798118183.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1169,12 +1185,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak",
-      "s": "Brezilya'nın Sao Paulo kentinde düzenlenen FIVB Kadınlar Kulüpler Dünya Şampiyonası'nda sarı-siyahlı takımla şampiyonluk yaşayan Aylin, VakıfBank Spor Sarayı'nda AA muhabirinin sorularını yanıtladı. 2026 yılının kendisi için ayrı bir yere s",
-      "c": "VOLEYBOL"
-    },
     {
       "d": "2026-12-21",
       "t": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama",
@@ -1473,6 +1483,12 @@
       "t": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu",
       "s": "Trabzonspor, Tottenham'dan Richarlison'u 8 milyon euro bonservis bedeli karşılığında kadrosuna kattı. Bordo-mavililer, Kamuyu Aydınlatma Platformu'na (KAP) yaptığı açıklamada bu rakamın 6 yıla yayılmış 12 taksit halinde ödeneceği belirtildi",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Trabzonspor'a Paul Onuachu piyangosu. Yeni adresi ve bonservis ücreti...",
+      "s": "Trabzonspor'da ara transfer dönemi yaklaşırken dikkat çeken gelişmeler yaşanıyor. Bordo-mavililer geçen sezon gösterdiği performanstan uzak kalan Paul Onuachu ile vedalaşmaya hazırlanıyor. Son dönemde gözden düşen 32 yaşındaki Nijeryalı gol",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1496,8 +1512,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 98,
-      "other": 41
+      "publish": 101,
+      "other": 42
     }
   },
   "video_specials": {
@@ -1942,7 +1958,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 23,
+        "onay": 24,
         "engel": 2,
         "duzeltme": 1
       }
