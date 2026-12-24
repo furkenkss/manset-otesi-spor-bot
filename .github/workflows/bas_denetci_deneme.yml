@@ -1,0 +1,20 @@
+name: Baş Denetçi denemesi (geçici)
+on:
+  push:
+    branches: [claude/project-thread-fotnfu]
+    paths: ['.github/workflows/bas_denetci_deneme.yml']
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: bash .github/scripts/kurulum.sh
+      - env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bas_denetci.py --deneme --link DhUfAGegfAv DhSuCu1hdnB
