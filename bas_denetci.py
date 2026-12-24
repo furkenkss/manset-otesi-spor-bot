@@ -42,7 +42,7 @@ POSTED = Path(__file__).with_name("posted.json")
 STRONG = "gemini-3.8-flash"
 LITE = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")
 STRONG_PER_DAY = 8
-MAX_REQUESTS_PER_DAY = 70
+MAX_REQUESTS_PER_DAY = 40  # yayın öncesi denetimin kotasını yemesin (kota bitince haber bekler)
 MAX_PER_RUN = 6
 MAX_AGE_H = 24
 FIRST_RUN_H = 6
@@ -346,11 +346,11 @@ def audit(m: dict, pics: list, video: bool, others: list, urls: list, karne: dic
         found.append({"tur": "bayat_haber", "ne": f"olay {old} tarihli, {when:%d.%m} günü yeni haber gibi paylaşılmış"})
     if found:  # başka bir modelle doğrula: yanlış alarm ne bildirilir ne ders olur
         listing = "\n".join(f"{i}. [{x['tur']}] {x['ne']}" for i, x in enumerate(found, 1))
-        other = [x for x in (*LITE, STRONG) if x != model]
-        if quota["guclu"] >= STRONG_PER_DAY:
-            other = [x for x in other if x != STRONG] or list(LITE)
+        # Önce bulandan başka modeller; hepsinin kotası dolduysa aynı model başka soruyla
+        other = [x for x in (*LITE, STRONG) if x != model and (x != STRONG or quota["guclu"] < STRONG_PER_DAY)] + [model]
         again, _ = ask(_CONFIRM.format(what=what, issues=listing, source=source, caption=shown), pics, other, quota, gemini_req, sleep_fn)
         if again is None:
+            print("Doğrulanamayan bulgu: " + listing)
             return None
         ok = {str(x) for x in again.get("dogrulanan") or []}
         found = [x for i, x in enumerate(found, 1) if str(i) in ok]
@@ -419,6 +419,8 @@ def run(deneme: bool = False, links: list | None = None, req=requests, gemini_re
         todo = [p for p in posts if any(c == p.get("id") or c in (p.get("permalink") or "") or _low(c) in _low(p.get("caption") or "") for c in codes)]
     else:
         todo = pick(posts, karne, now)
+    if links:
+        print(f"Baş denetçi: {len(todo)} gönderi seçildi ({len(links)} istek)")
     results = []
     for m in todo:
         try:
