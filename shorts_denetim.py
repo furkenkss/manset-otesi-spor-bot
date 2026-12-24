@@ -20,6 +20,7 @@ from PIL import Image, ImageChops, ImageStat
 
 import kayit
 import shorts_oyun
+import shorts_siralama
 from cizim_denetcisi import _ask, _img_part
 
 FRAMES = 6
@@ -120,6 +121,8 @@ def check_visual(frames: list, meta: dict, item: dict, requests_mod=None) -> tup
     facts = {k: v for k, v in item.items() if k not in ("teams", "source", "seed", "key", "hashtags")}
     if isinstance(item.get("teams"), list):
         facts["teams"] = item["teams"]
+    if item.get("type") == "ranking":  # ham satırlar (renk, kimlik) 1800 karakteri aşıp tabloyu yarıda kesiyordu
+        facts = {"başlık": item.get("title"), "tablo": shorts_siralama.facts(item)}
     prompt = (
         "Sen Türkçe bir spor kanalının yayın öncesi video denetçisisin. Sıralı kareler, yayınlanmak üzere olan TEK dikey videodan.\n"
         "Yalnız izleyicinin telefonda açıkça fark edeceği KESİN hataları bildir:\n"

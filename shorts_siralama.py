@@ -104,6 +104,15 @@ def pick(history, now_tr: datetime, posted: dict | None = None, get=requests.get
     return None
 
 
+def facts(item: dict) -> list:
+    """Denetçiye verilecek kısa tablo: videodaki her satır tek dize."""
+    if item["board"] == "deger":
+        return [f"{i}. {r['ad']} ({r['lig']}) {r['deger']} milyon €" for i, r in enumerate(item["rows"], 1)]
+    if item["board"] == "puan":
+        return [f"{r['sira']}. {r['ad']} {r['puan']} puan, {r['mac']} maç, averaj {r['av']}, attığı gol {r['attigi']}" for r in item["rows"]]
+    return [f"{r['sira']}. {r['ad']} ({r['takim']}) {r['gol']} gol, {r['mac']} maç" for r in item["rows"]]
+
+
 def render(item: dict, out_path) -> str:
     logos = [takim_logo.get(n) for n in item["teams"]]
     if item["board"] == "deger":

@@ -766,7 +766,10 @@ def race_clock(rounds: int) -> tuple:
 
 
 def audit_times(item: dict, count: int, duration: float) -> list | None:
-    """Denetçinin bakacağı anlar: puan yarışında sollamanın ortası değil, sıralamanın durulduğu anlar (diğer türlerde None)."""
+    """Denetçinin bakacağı anlar: puan yarışında sollamanın ortası değil, sıralamanın durulduğu anlar (diğer türlerde None).
+    Sıralama kulelerinde sayılar büyürken ara değer görünür: açılış karesi ve tam liste denetlenir."""
+    if item.get("type") == "ranking":
+        return [1.2] + [duration - 2.6 + .48 * i for i in range(count - 1)]
     if item.get("type") != "race":
         return None
     rounds = item["rounds"]
