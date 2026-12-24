@@ -86,7 +86,7 @@ def _league_item(board: str, league: str, history, now_tr: datetime, posted: dic
     name = "Puan Durumu" if board == "puan" else "Gol Krallığı"
     head = hs.caption(board, label, rows, when).split("\n\n@")[0]
     return _item(board, league, label, total, when, rows, names, now_tr,
-                 f"{label} {name} | {when[:1].upper()}{when[1:]}", head,
+                 f"{label} {name.lower()}: {'zirvede kim var?' if board == 'puan' else 'en golcü kim?'}", head,
                  "Sezonu kim zirvede bitirir?" if board == "puan" else "Gol kralı kim olur?",
                  ["#" + label.replace(" ", ""), "#PuanDurumu" if board == "puan" else "#GolKrallığı", "#Futbol"])
 

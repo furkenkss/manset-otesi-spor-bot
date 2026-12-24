@@ -1271,6 +1271,33 @@ def build_meta(kind: str, item: dict) -> dict:
 
 
 MAX_TRIES = 3
+SUBSCRIBE_SEC = 2.6
+
+
+def add_subscribe_band(video: str) -> None:
+    """Son saniyelerde üstte "ABONE OL" şeridi (furkan 24.12.2026: öncelik YouTube'u büyütmek). Ayrı kapanış karesi
+    eklenmez: video uzamaz, baştan dönüşü bozulmaz. Yalnız YouTube videosunda (TikTok sahneyi yeniden çizer).
+    Eklenemezse video olduğu gibi kalır."""
+    try:
+        dur = _probe_duration(video)
+        if dur <= SUBSCRIBE_SEC * 2:
+            return
+        with tempfile.TemporaryDirectory(prefix="abone_") as tmp:
+            band, out = os.path.join(tmp, "band.png"), os.path.join(tmp, "out.mp4")
+            img = Image.new("RGBA", (WIDTH, 100), (0, 0, 0, 0))
+            d = ImageDraw.Draw(img)
+            font, text = _load_font(46, bold=True), "ABONE OL  •  her gün yeni video"
+            w = d.textlength(text, font=font)
+            d.rounded_rectangle([(WIDTH - w) / 2 - 40, 4, (WIDTH + w) / 2 + 40, 96], radius=46, fill=(204, 0, 0, 255))
+            d.text(((WIDTH - w) / 2, 50), text, font=font, fill=(255, 255, 255, 255), anchor="lm")
+            img.save(band)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", band, "-filter_complex",
+                            f"[0:v][1:v]overlay=0:32:enable='gte(t,{dur - SUBSCRIBE_SEC:.2f})',format=yuv420p[v]",
+                            "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                            "-c:a", "copy", "-movflags", "+faststart", out], check=True, timeout=240, capture_output=True)
+            shutil.move(out, video)
+    except Exception as exc:
+        print(f"Abone şeridi eklenemedi: {type(exc).__name__} {str(exc)[:100]}")
 
 
 def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: str) -> Tuple[str, dict, dict]:
@@ -1281,6 +1308,7 @@ def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: 
         item = {**item, "tespit": shorts_tespit.sentence(kind, item, now_tr)}
         meta = build_meta(kind, item)
         render(kind, item, out_path)
+        add_subscribe_band(out_path)
         meta["denetim"] = shorts_denetim.audit(out_path, meta, item, published)
         if meta["denetim"]["ok"]:
             return kind, item, meta

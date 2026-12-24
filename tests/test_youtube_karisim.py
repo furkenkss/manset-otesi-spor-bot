@@ -54,3 +54,15 @@ def test_goal_model_video_can_be_queued(tmp_path, monkeypatch):
         assert youtube_mac_sonu.queue(video, "Gol", "Açıklama", "maket|2026-12-26|A|B", "goal_model")
     finally:
         youtube_mac_sonu._queue.clear()
+
+
+def test_subscribe_band_keeps_length_and_audio(tmp_path):
+    import subprocess
+    video = str(tmp_path / "v.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=navy:s=1080x1920:d=9:r=10", "-f", "lavfi",
+                    "-i", "sine=d=9", "-shortest", "-pix_fmt", "yuv420p", video], check=True)
+    before = shorts_generator._probe_duration(video)
+    shorts_generator.add_subscribe_band(video)
+    assert abs(shorts_generator._probe_duration(video) - before) < .3
+    probe = shorts_generator.shorts_denetim._probe(video)
+    assert {s["codec_type"] for s in probe["streams"]} == {"video", "audio"}
