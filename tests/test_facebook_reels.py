@@ -513,7 +513,37 @@ def test_hata_mesajinda_token():
     check(PAGE_TOKEN not in str(notes), "Graph hata mesajındaki token bildirime yazılmıyor")
 
 
+def test_facebook_aciklamasi():
+    line = fr.FB_FOLLOW_LINE
+    atif = "🎞️ Videos by Coverr (coverr.co)\nFoto: A / Wikimedia Commons (CC BY 4.0) • Unsplash"
+    src = ("Başlık\n\nGündemi kaçırmamak için @manset.otesi'ni takip et.\n\nGol kaydetti, kaydetmeyi unutmadı. "
+           "Resmi açıklamalar için AFAD'ı takip edin.\n\nBu haberi görmesi gereken arkadaşına gönder.\n\n"
+           f"{atif}\n\n@manset.otesi\n#gündem #haber")
+    check(fr.facebook_caption(src) == (
+        f"Başlık\n\n{line}\n\nGol kaydetti, kaydetmeyi unutmadı. Resmi açıklamalar için AFAD'ı takip edin.\n\n"
+        f"Bu haberi görmesi gereken arkadaşına gönder.\n\n{atif}\n\n#gündem #haber"),
+        "takip satırı sadeleşir, @hesap satırı silinir; haber, atıf ve etiketler kalır")
+    ornekler = [
+        "Önemli gelişmeleri kaçırmamak için @manset.otesi'yi takip et, gönderiyi kaydet.",
+        "Bu haberi bilmesi gereken birine gönder; günün özeti için @manset.otesi'yi takip et.",
+        "Günün önemli haberleri her gün 1 dakikada @manset.otesi'nde: takip et.",
+        "Bunu bilmesi gereken birine gönder. Gündemi anlaşılır takip etmek için @manset.otesi.\nSpor tarafı için: @mansetotesispor",
+        "Kaydet, hafta boyunca lazım olacak.\nTakvim için @manset.otesi'yi takip et.",
+        "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.\n@mansetotesispor",
+        "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+    ]
+    for o in ornekler:
+        out = fr.facebook_caption(f"Başlık\n\n{o}\n\n#spor")
+        check("@manset" not in out and "aydet" not in out and out.count(line) == 1, f"çağrı tek sade cümle: {o[:40]}")
+    check(fr.facebook_caption("A\n\n@manset.otesi #gündem") == "A\n\n#gündem", "satır içi etiket korunur")
+    fresh()
+    fr.queue_reel(video(), "Haber.\n\n@manset.otesi")
+    check(fr._queue[0]["caption"] == "Haber.", "kuyruğa Facebook kopyası girer")
+    fr._queue.clear()
+
+
 def main():
+    test_facebook_aciklamasi()
     test_kapali()
     test_basarili_akis()
     test_kullanici_tokeni()
