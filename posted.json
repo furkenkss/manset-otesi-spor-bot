@@ -356,14 +356,14 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 7,
+      "reels": 8,
       "posts": 6,
       "stories": 12,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T17:33:50.571770+03:00",
+  "last_post_iso": "2026-12-24T18:13:01.354983+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
   "last_source": "NTV Spor",
   "last_category": "TRANSFER",
@@ -700,7 +700,7 @@
     "0542": 1798090965.1027305,
     "0612": 1798092770.6107996,
     "1242": 1798116193.6223311,
-    "1512": 1798038821.4198306,
+    "1512": 1798125181.3562853,
     "1524": 1798039492.9350543,
     "breaking-16": 1798043054.5608916,
     "1642": 1798044170.554427,
@@ -737,10 +737,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797952517.8,
-        "feed"
-      ],
       [
         1797953225.6,
         "story"
@@ -1048,6 +1044,10 @@
       [
         1798123261.4,
         "feed"
+      ],
+      [
+        1798125450.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1062,14 +1062,14 @@
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "567409b209",
+    "last_tagset": "63c78952b6",
     "recent_ctas": [
-      "Bu haberi görmesi gereken arkadaşına gönder.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1159,6 +1159,10 @@
       [
         1798123261.4,
         "caf80c83a01042fd"
+      ],
+      [
+        1798125450.0,
+        "8730fa57128c88ce"
       ]
     ],
     "cooldown_warmup": true,
@@ -1520,8 +1524,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 112,
-      "other": 47
+      "publish": 117,
+      "other": 48
     }
   },
   "video_specials": {
@@ -1533,7 +1537,9 @@
       "standings"
     ],
     "2026-12-23": [],
-    "2026-12-24": []
+    "2026-12-24": [
+      "siralama_gol"
+    ]
   },
   "media_licenses": [
     {
@@ -1966,10 +1972,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 27,
+        "onay": 28,
         "engel": 2,
         "duzeltme": 1,
-        "sonrasi": 2
+        "sonrasi": 2,
+        "ikinci": 1
       }
     },
     "listeler": [],
@@ -1983,6 +1990,11 @@
         "gun": "2026-12-24",
         "grup": "akis",
         "baslik": "Olise futbol tarihine geçecek bonservisle R. Madrid'e"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "Süper Lig gol krallığı (16. hafta sonrası): Gift Orban 16 golle zirvede."
       }
     ]
   },
@@ -2074,6 +2086,10 @@
       [
         1798123338.8,
         "29265775963122967"
+      ],
+      [
+        1798125483.9,
+        "1869283767609886"
       ]
     ]
   },
@@ -2137,5 +2153,32 @@
   "kulup_duyuru": {
     "seen": [],
     "log": []
+  },
+  "haftalik_siralama": {
+    "gol": {
+      "tries": {
+        "2026-12-24": 1
+      },
+      "last": "2026-12-24",
+      "ligler": {
+        "tur.1": {
+          "mac": 288,
+          "gun": "2026-12-24"
+        }
+      }
+    },
+    "kulup": {
+      "356402": "Amed SFK",
+      "235677": "Beşiktaş",
+      "173896": "Trabzonspor",
+      "276221": "Fenerbahçe",
+      "228296": "Galatasaray",
+      "288482": "Kasımpaşa",
+      "216937": "Başakşehir",
+      "297074": "Göztepe",
+      "240209": "Fenerbahçe",
+      "168385": "Amed SFK",
+      "82009": "Çorum FK"
+    }
   }
 }
