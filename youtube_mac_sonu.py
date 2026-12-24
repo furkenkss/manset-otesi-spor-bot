@@ -1,7 +1,7 @@
 """Instagram'da yayınlanan maç sonu Reels'ini YouTube Shorts'a da yükler (kullanıcı isteği 22.12.2026).
 
-Kapsam: büyük kulüp maç sonu Reels'i (çizim ya da maç akışı videosu, Türkiye Kupası dahil) ve ayrı "maçın akışı"
-videosu. Bunlar kendi çizdiğimiz grafik/çizimdir; yayıncı videosu, foto kurgu, stok klip YouTube'a gitmez.
+Kapsam: büyük kulüp maç sonu Reels'i (çizim ya da maç akışı videosu, Türkiye Kupası dahil), ayrı "maçın akışı"
+videosu ve karışım denemesi haftasında (25-31.12.2026) oyuncak maket gol videosu. Bunlar kendi çizdiğimiz grafik/çizimdir; yayıncı videosu, foto kurgu, stok klip YouTube'a gitmez.
 
 İlke (facebook_reels.py gibi): YouTube tarafındaki HİÇBİR hata Instagram akışını etkilemez.
 - `queue` yalnızca videoyu sıraya koyar (ağ isteği yok); yükleme tur bittikten sonra yapılır (`flush`, bot.py en altı).
@@ -32,7 +32,7 @@ import kayit
 import silinen_esitle
 
 STATE_KEY = "youtube_mac_sonu"
-KINDS = {"match_end", "match_flow"}
+KINDS = {"match_end", "match_flow", "goal_model"}  # goal_model: yalnız karışım denemesi haftasında sıraya girer
 DEFAULT_DAILY_MAX = 4
 AUTH_PAUSE_H = 24
 MAX_RUN_AGE_SEC = 14 * 60      # spor_bot.yml süresi dolmadan bitsin

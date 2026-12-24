@@ -89,6 +89,7 @@ import facebook_reels
 import silinen_esitle
 import youtube_mac_sonu
 import shorts_tespit
+import shorts_siralama
 import sports_history
 import match_day_card
 import gecenin_sonuclari
@@ -204,6 +205,18 @@ def clean_seo_title(title: str) -> str:
     if t.count("?") >= 2:
         return ""
     return t
+
+
+def fit_title_lines(title: str, width: int, max_lines: int, size: int = 56, line_h: int = 68) -> tuple[list[str], int, int]:
+    """Başlık kartta "…" ile kesilmesin (24.12.2026): sığmazsa yazı küçültülür, ayrılan yükseklik aynı kalır.
+    Dönüş: (satırlar, punto, satır yüksekliği)."""
+    for sz in (size, size - 6, size - 12):
+        lh, w = round(line_h * sz / size), int(width * size / sz)
+        n = max_lines * line_h // lh
+        lines = textwrap.wrap(title or "", width=w)
+        if len(lines) <= n:
+            return lines, sz, lh
+    return wrap_title_lines(title, w, n), sz, lh
 
 
 def wrap_title_lines(title: str, width: int, max_lines: int) -> list[str]:
@@ -1909,6 +1922,9 @@ def verify_sports_relevance(article: dict) -> bool:
         print(f"Doğrulama reddi [Niş Branş: '{niche}']: {article['title']}")
         return False
     # Yalnız BAŞLIK: haber metninde geçen "ilk 11'de başladı", "öne sürüldü" gibi sıradan ifadeler büyük haberi eliyordu
+    if isimsiz.is_sponsored(article.get("title", ""), article.get("summary", "")) or isimsiz.is_digest(article.get("title", "")):
+        print(f"Doğrulama reddi [Sponsorlu/Bülten]: {article['title']}")
+        return False
     if has_keyword(title_l, SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
         print(f"Doğrulama reddi [Tıklama Tuzağı / Soru Başlık]: {article['title']}")
         return False
@@ -3792,7 +3808,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             night_label = f"{(day - timedelta(days=1)).day} {TR_MONTHS[(day - timedelta(days=1)).month - 1]} gecesi" if "TR_MONTHS" in globals() else "Dün gece"
             slides, lines, hl = build_nba_night_slides(nba_yest, date_str, night_label)
             caption = sanitize_and_validate_caption(
-                "[NBA] Gecenin sonuçları\n\n" + "\n".join(lines[:12])
+                "[NBA] Gecenin sonuçları\n\n" + "\n".join(lines)  # karttaki bütün maçlar (24.12: 15 maç, açıklamada 11)
                 + "\n\nGecenin en iyi performansı sence hangisiydi? Yorumlarda yaz.\n\n"
                 "@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
             )
@@ -4606,6 +4622,14 @@ def _match_reel_to_shorts(title: str, kind: str, key: str, home_tr: str = "", aw
     shorts_telegram.send_reel_for_shorts(OUTPUT_REEL, title, kind)
 
 
+def _goal_model_to_shorts(now_tr: datetime, res: dict, ev: dict) -> None:
+    """Karışım denemesi haftasında (shorts_siralama) maket gol Reels'i YouTube Shorts'a da sıraya girer."""
+    if not shorts_siralama.trial_active(now_tr):
+        return
+    youtube_mac_sonu.queue(OUTPUT_REEL, res["title"], _last_reel_caption,
+                           f"maket|{ev.get('tr_date', '')}|{ev['home']}|{ev['away']}", "goal_model")
+
+
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
                             accent, date_str: str, caption: str, data: dict, caps_override: list | None = None,
                             flow_fallback: bool = True):
@@ -5166,9 +5190,10 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*readable_on_dark(accent), 255))
     y_cursor += 68
 
-    for line in wrap_title_lines(title, 25, 5):
-        draw.text((70, y_cursor), line, font=font_title, fill=(*TEXT_WHITE, 255))
-        y_cursor += 68
+    title_lines, title_sz, title_lh = fit_title_lines(title, 25, 5)
+    for line in title_lines:
+        draw.text((70, y_cursor), line, font=load_font(title_sz, bold=True), fill=(*TEXT_WHITE, 255))
+        y_cursor += title_lh
 
     clean_sum = build_direct_card_summary(title, summary, max_chars=210, wrap_width=42, max_lines=5)
     if clean_sum:
@@ -5383,9 +5408,10 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     draw.text((110, y + 4), category, font=font_cat, fill=readable_on_dark(accent))
     y += 68
 
-    for line in wrap_title_lines(title, 25, 5):
-        draw.text((80, y), line, font=font_title, fill=TEXT_WHITE)
-        y += 68
+    title_lines, title_sz, title_lh = fit_title_lines(title, 25, 5)
+    for line in title_lines:
+        draw.text((80, y), line, font=load_font(title_sz, bold=True), fill=TEXT_WHITE)
+        y += title_lh
 
     clean_sum = build_direct_card_summary(title, summary, max_chars=210, wrap_width=42, max_lines=5)
     if clean_sum:
@@ -5487,9 +5513,10 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
     draw.text((116, y + 4), article["category"], font=font_cat, fill=readable_on_dark(accent))
     y += 80
 
-    for line in textwrap.wrap(article["title"], width=23)[:6]:
-        draw.text((80, y), line, font=font_title, fill=TEXT_WHITE)
-        y += 78
+    title_lines, title_sz, title_lh = fit_title_lines(article["title"], 23, 6, size=62, line_h=78)
+    for line in title_lines:
+        draw.text((80, y), line, font=load_font(title_sz, bold=True), fill=TEXT_WHITE)
+        y += title_lh
 
     clean_sum = build_direct_card_summary(article["title"], article["summary"], max_chars=210, wrap_width=38, max_lines=5)
     if clean_sum:
@@ -5532,9 +5559,10 @@ def build_story_image(today_items: list, fallback_article: dict, date_str: str):
         draw.text((115, y + 28), f"{idx}. {item['category']}", font=font_src, fill=ACCENT_EMERALD)
         takim_logo.paste_row(img, takim_logo.news_logos(item["title"], item.get("sum", "")), 975, y + 42, 64)
         line_y = y + 82
-        for line in textwrap.wrap(item["title"], width=34)[:3]:
-            draw.text((115, line_y), line, font=font_item, fill=TEXT_WHITE)
-            line_y += 50
+        item_lines, item_sz, item_lh = fit_title_lines(item["title"], 34, 3, size=38, line_h=50)
+        for line in item_lines:
+            draw.text((115, line_y), line, font=load_font(item_sz, bold=True), fill=TEXT_WHITE)
+            line_y += item_lh
         y += 295
 
     draw.text((80, 1760), "@mansetotesispor  •  Manşet Ötesi Spor Ağı", font=font_src, fill=TEXT_MUTED)
@@ -7011,6 +7039,9 @@ import gol_maket
 import gunluk_seri
 import oyun_reels
 import quiz_reels
+import sahne_reels
+import yarin
+import yil_ozeti
 import shorts_oyun_ek
 import deger_siralamasi
 import haftalik_siralama
@@ -7815,6 +7846,7 @@ def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
             if _publish_video_special(data, now_tr, res["caption"], {"credit": "", "records": []}, f"gol_maket {res['title']}"):
                 gol_maket.mark_done(data, now_tr, ev)
                 save_posted(data)
+                _goal_model_to_shorts(now_tr, res, ev)
                 write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], label)
                 return True
     return False
@@ -7861,11 +7893,82 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
                     return False
                 gol_maket.mark_done(data, now_tr, ev)
                 save_posted(data)
+                _goal_model_to_shorts(now_tr, res, ev)
                 write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], lg_title)
                 shown += 1
                 if not demo or shown >= 1:
                     return True
     return shown > 0
+
+
+def _publish_scene_reel(content: dict, now_tr: datetime, data: dict, context: str) -> bool:
+    """Sahne sahne bilgi Reels'i (sahne_reels.py): üret, kapıdan geçir, yayınla. Yalnız yayın başarılıysa True."""
+    res = video_reels.render_data_reel(
+        sahne_reels.render_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+        duration=sahne_reels.duration_of(content), content=content, brand=dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD))
+    if not res:
+        save_posted(data)
+        return False
+    follow_outro.set_next_reason(content["outro"])
+    return _publish_video_special(data, now_tr, content["caption"], res, context)
+
+
+def try_year_summary_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """"2026'da takımın" (yil_ozeti.py): yıl bitmeden bir gündüz Reels turunun yerine, bir kez."""
+    if not demo and not yil_ozeti.due(data, now_tr):
+        return False
+    content = yil_ozeti.content(lambda team, size: takim_logo.ready(takim_logo.get(team), size))
+    if not content:
+        print("[YIL ÖZETİ] Takım logosu alınamadı; sonraki turda denenecek.")
+        return False
+    yil_ozeti.note_try(data)
+    if not _publish_scene_reel(content, now_tr, data, "yil_ozeti 2026"):
+        save_posted(data)
+        return False
+    yil_ozeti.mark_done(data, now_tr)
+    save_posted(data)
+    write_step_summary("REEL - 2026'DA TAKIMIN", "Dört büyüklerin yıl özeti", "yil_ozeti")
+    return True
+
+
+def _tomorrow_channels(matches: list, now_tr: datetime) -> dict:
+    """{(ev, dep): kanal}: lig yayıncısı, bulunursa maçın tam kanalı (yarının yayın akışından)."""
+    out = {(m["home"], m["away"]): get_league_tv_channel(m["label"]) for m in matches}
+    rows = [f"{m['tr_time']} | {m['home']}-{m['away']} ({m['label']})" for m in matches]
+    try:
+        for m, row in zip(matches, add_exact_channels(rows, now_tr + timedelta(days=1))):
+            exact = re.search(r"•\s*([^()]+)\)\s*$", row)
+            if exact:
+                out[(m["home"], m["away"])] = exact.group(1).strip()
+    except Exception as exc:
+        print(f"[YARIN] Tam kanal bulunamadı: {str(exc)[:80]}")
+    return out
+
+
+def try_tomorrow_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """"Yarın ne var?" (yarin.py): akşam bir Reels turunun yerine. Kayda değer maç yoksa False."""
+    if not demo and not yarin.due(data, now_tr):
+        return False
+    for _ahead in range(14 if demo else 1):  # deneme modunda maçsız günlerde sıradaki maç gününe bakılır
+        events = fetch_mackolik_fixtures(yarin.tomorrow(now_tr))
+        matches = yarin.pick(events or [], yarin.tomorrow(now_tr))
+        if matches or not demo:
+            break
+        now_tr += timedelta(days=1)
+    if not matches:
+        print("[YARIN] Yarın için yeterli maç yok; video yapılmıyor.")
+        return False
+    yarin.note_try(data, now_tr)
+    channels = _tomorrow_channels(matches, now_tr)
+    content = yarin.content(now_tr, events, lambda m: channels.get((m["home"], m["away"]), ""),
+                            lambda h, a: takim_logo.match_crests(h, a, 58))
+    if not _publish_scene_reel(content, now_tr, data, "yarın"):
+        save_posted(data)
+        return False
+    yarin.mark_done(data, now_tr)
+    save_posted(data)
+    write_step_summary("REEL - YARIN NE VAR", f"{len(matches)} maç", "yarin")
+    return True
 
 
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
@@ -7876,11 +7979,14 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
         vs.pop(k, None)
     done = vs.setdefault(day, [])
+    if try_year_summary_reel(now_tr, data):
+        return True
     # Deneme haftası: akşam oyun videosu maç akışından, maket golden ve günlük özel video sınırından önce gelir
     if try_trial_game_reel(now_tr, data):
         return True
     if len(done) >= MAX_DAILY_VIDEO_SPECIALS:
-        return try_daily_series_reel(now_tr, data)  # seri günlük özel video sınırına takılmaz
+        # seri ve "yarın ne var" günlük özel video sınırına takılmaz
+        return try_tomorrow_reel(now_tr, data) or try_daily_series_reel(now_tr, data)
     h = now_tr.hour
     brand = dict(SPORT_VIDEO_BRAND, accent=ACCENT_EMERALD)
 
@@ -7947,6 +8053,10 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
 
     # Quiz: oyun Reels'i çıkmayan akşamlarda (19-21, en az 3 günde bir, pazar hariç)
     if old_games and try_quiz_reel(now_tr, data):
+        return True
+
+    # "Yarın ne var?" (20-23, günde bir)
+    if try_tomorrow_reel(now_tr, data):
         return True
 
     # Günlük seri "Gecenin 3 olayı"
@@ -8405,6 +8515,12 @@ def main():
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
         elif not try_daily_series_reel(now_tr, data, demo=True):
             print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
+    if FORCE_MODE in ("yil_ozeti", "yarin"):  # yalnız deneme modu
+        if not DRY_RUN:
+            print(f"::error::{FORCE_MODE} modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not (try_year_summary_reel if FORCE_MODE == "yil_ozeti" else try_tomorrow_reel)(now_tr, data, demo=True):
+            print(f"::warning::Deneme: {FORCE_MODE} videosu üretilemedi.")
         return
     if FORCE_MODE == "kulup_duyuru":  # yalnız deneme modu
         if not DRY_RUN:

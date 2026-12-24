@@ -366,14 +366,14 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 10,
+      "reels": 11,
       "posts": 9,
       "stories": 17,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T22:12:48.439475+03:00",
+  "last_post_iso": "2026-12-24T23:39:46.449698+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
   "last_source": "NTV Spor",
   "last_category": "TRANSFER",
@@ -419,19 +419,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798058579.0106926,
-      "kw": [
-        "aday",
-        "arda",
-        "ayın",
-        "güler",
-        "laliga",
-        "oyuncusu",
-        "ödülüne"
-      ],
-      "title": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday!"
-    },
     {
       "ts": 1798062333.9808133,
       "kw": [
@@ -701,7 +688,7 @@
     "1942": 1798141378.101199,
     "1039": 1798108785.509949,
     "1127": 1798111674.2624183,
-    "2039": 1798058387.7953136,
+    "2039": 1798144786.451275,
     "2117": 1798060662.458984,
     "1313": 1798118033.2285268,
     "breaking-08": 1798100654.5546665,
@@ -1035,6 +1022,10 @@
       [
         1798144096.0,
         "feed"
+      ],
+      [
+        1798145025.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1045,11 +1036,11 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798140653.9,
+      "ts": 1798144707.7,
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "e1f6c9fe7c",
+    "last_tagset": "e76d54b316",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
@@ -1059,10 +1050,6 @@
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798058578.9,
-        "f2839c0faf5560ae"
-      ],
       [
         1798062333.8,
         "0e145e3b68aa13c7"
@@ -1142,6 +1129,10 @@
       [
         1798144096.0,
         "43305f6f1261593d"
+      ],
+      [
+        1798145025.8,
+        "6ce97f5d57b0e03e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1508,8 +1499,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 152,
-      "other": 67
+      "publish": 156,
+      "other": 69
     }
   },
   "video_specials": {
@@ -1954,12 +1945,12 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 38,
+        "onay": 39,
         "engel": 6,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 13,
-        "okunamadi": 1
+        "ikinci": 14,
+        "okunamadi": 2
       }
     },
     "listeler": [
@@ -2036,6 +2027,11 @@
         "gun": "2026-12-24",
         "grup": "akis",
         "baslik": "Gecenin sonuçları: 24 Aralık Perşembe"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "1. Trabzonspor 4-1 Sebat Spor. Goller: 16' Ruslan Malinovskyi (pen.), 19' Franculino Dju, 76' Tim Jabol-Folcarelli, 88' Harun Özcan, 90+5' U"
       }
     ]
   },
@@ -2044,10 +2040,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798058610.6,
-        "2430404024446747"
-      ],
       [
         1798062353.2,
         "2136796490305733"
@@ -2123,6 +2115,10 @@
       [
         1798144116.5,
         "1461040896109188"
+      ],
+      [
+        1798145065.2,
+        "1124690703954620"
       ]
     ]
   },
@@ -2156,17 +2152,20 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-23": 1
+      "2026-12-24": 1
     },
-    "no": 2,
-    "last": "2026-12-23",
+    "no": 3,
+    "last": "2026-12-24",
     "recent": [
       "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
       "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
       "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
       "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
       "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
-      "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi"
+      "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi",
+      "Trabzonspor 4-1 Sebat Spor",
+      "Beşiktaş 5-0 Eskişehirspor",
+      "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi"
     ]
   },
   "deger_siralamasi": {

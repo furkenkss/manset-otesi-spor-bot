@@ -179,6 +179,7 @@ def verify_score_diff_consistency(title: str, summary: str = "") -> tuple[bool, 
 # 3. ECE — DİL VE AÇIKLAMA
 # ==========================================================
 ENTITY_NORMALIZE_MAP = {
+    r"\bRal (?=Betis\b|Madrid\b)": "Real ",
     r"\bİnter\b": "Inter",
     r"\bEuroleague\b": "EuroLeague",
     r"\beuroleague\b": "EuroLeague",

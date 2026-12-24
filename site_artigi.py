@@ -40,6 +40,24 @@ _BYLINE_RE = re.compile(rf"(?:(?<=[.!?…]\s)(?:{_W}[\s,]+){{1,6}})?{_DAY}\s*•
 _HEAD_LIMIT = 900   # menü/başlık bloğu bundan uzun olmaz; haberin içindeki tarihler kesilmesin
 _MIN_REST = 45
 
+# Metne karışan BÜYÜK HARFLİ ara başlık (24.12.2026: "JAMES HARDEN ... İLK 10'A GİRDİ", "KOBİ'LER ... OLUŞTURDU").
+# Yalnız cümle arasında, fiille biten ve ardından yeni cümle başlayan uzun dizi: kurum/kısaltma dizilerine dokunulmaz.
+_CAPS_WORD = r"[\"“'‘(]*[A-ZÇĞİÖŞÜÂÎÛ0-9][A-ZÇĞİÖŞÜÂÎÛ0-9'’.,%:\-]*[\"”'’)?]*"
+_SUBHEAD_RE = re.compile(rf"(?:^|(?<=[.!?…]\s)|(?<=[.!?…][\"”]\s))(?:{_CAPS_WORD}\s+){{4,}}{_CAPS_WORD}"
+                         r"(?=\s+[\"“]?(?:[A-ZÇĞİÖŞÜ][a-zçğıöşü'’]|\d))")
+_CAPS_VERB_RE = re.compile(r"(?:D[IİUÜ]|T[IİUÜ]|[AE]C[AE]K|YOR|M[IİUÜ]Ş)[\"”'’)?]*$")
+# Basın toplantısı dolgusu: "Bakan Uraloğlu NTV'nin sorularını yanıtladı."
+_INTERVIEW_RE = re.compile(
+    r"(?:^|(?<=[.!?…]\s))[^.!?…]{0,80}?\b(?:NTV|CNN ?Türk|TRT Haber|A Haber|Habertürk|AA|Anadolu Ajansı)"
+    r"(?:['’](?:n?[ıiuü]n|y?[ae]))?\s+sorularını\s+(?:yanıtladı|cevapladı|cevaplandırdı)\.\s*")
+
+
+def _drop_subhead(m: "re.Match") -> str:
+    block = m.group(0)
+    long_words = [w for w in block.split() if sum(c.isalpha() for c in w) >= 4]
+    return "" if len(long_words) >= 3 and _CAPS_VERB_RE.search(block) else block
+
+
 # Fotoğraf alt yazısından kalan sözcük: "Resmi Beşiktaş'ın sezon başında..." ("Resmi Gazete'de" kalır)
 _IMG_ALT_RE = re.compile(r"^\s*Resmi\s+(?!Gazete|Site|Kurum)(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü]+['’])")
 
@@ -64,6 +82,7 @@ def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
     text = _cut_repeated_title(_COPYRIGHT_RE.sub("", text), title)
+    text = re.sub(r" {2,}", " ", _SUBHEAD_RE.sub(_drop_subhead, _INTERVIEW_RE.sub("", text))).strip()
     out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", _PROMO_RE.sub(" ", text))).strip())
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
