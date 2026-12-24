@@ -340,7 +340,7 @@
     },
     "2026-12-24": {
       "reels": 2,
-      "posts": 0,
+      "posts": 1,
       "stories": 2,
       "breaking": 0
     }
@@ -378,7 +378,8 @@
       "daily_fixture_noon",
       "matchday",
       "nba_fixture_night",
-      "daily_scores_story"
+      "daily_scores_story",
+      "daily_scores"
     ]
   },
   "used_legends": [],
@@ -646,7 +647,7 @@
   ],
   "score_retries": {},
   "run_slots": {
-    "breaking-04": 1797999834.3581698,
+    "breaking-04": 1798086239.252009,
     "0504": 1798002301.7212098,
     "breaking-06": 1798008673.2046802,
     "1324": 1798054726.5769556,
@@ -692,7 +693,7 @@
     "1433": 1798056254.9371517,
     "breaking-20": 1798057504.5143168
   },
-  "daily_report_sent": "2026-12-22",
+  "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
       [
@@ -974,6 +975,10 @@
       [
         1798064822.6,
         "feed"
+      ],
+      [
+        1798086329.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -984,24 +989,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798080377.2,
+      "ts": 1798086239.2,
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "545e56d6a0",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1797978612.6,
-        "e39a85a9008043fe"
-      ],
       [
         1798005033.3,
         "594e7ef625f136e9"
@@ -1077,6 +1078,10 @@
       [
         1798064822.6,
         "a0f99446a346716b"
+      ],
+      [
+        1798086329.7,
+        "eedd2f76dadcd4ab"
       ]
     ],
     "cooldown_warmup": true,
@@ -1443,8 +1448,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 15,
-      "other": 10
+      "publish": 19,
+      "other": 12
     }
   },
   "video_specials": {
@@ -1864,7 +1869,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 4,
+        "onay": 5,
         "engel": 1
       }
     }
@@ -1874,10 +1879,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1797978630.3,
-        "2301197170452627"
-      ],
       [
         1798005051.1,
         "1529260862454132"
@@ -1945,6 +1946,10 @@
       [
         1798064844.2,
         "1846782523298553"
+      ],
+      [
+        1798086363.3,
+        "1123358344079799"
       ]
     ]
   },
