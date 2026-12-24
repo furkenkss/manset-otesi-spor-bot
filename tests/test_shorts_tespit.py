@@ -30,13 +30,9 @@ def test_kariyer():
         assert s and c["name"] not in s and o._font(28, "Bold").getlength(s) <= 940, s
 
 
-def test_quiz_cevabi_vermez():
-    q = {"question": "2000 finalinde kim kazandı?", "options": ["Arsenal", "B", "C", "D"], "correct_index": 0}
-    s = t.sentence("quiz", q, NOW)
-    assert s == "Sorudaki 2000 yılından bu yana 26 yıl geçti." and "Arsenal" not in s
-    assert not t.sentence("quiz", {**q, "options": ["2002", "B", "C", "D"]}, NOW)  # cevap sayı
-    assert not t.sentence("quiz", {**q, "question": "1999-2000 sezonunda kim?"}, NOW)
-    assert not t.sentence("quiz", {**q, "question": "Kim kazandı?"}, NOW)
+def test_quizde_cumle_yok():
+    q = {"question": "2023 finalinde kim kazandı?", "options": ["Arsenal", "B", "C", "D"], "correct_index": 0}
+    assert t.sentence("quiz", q, NOW) == ""
 
 
 def test_diger_turler():

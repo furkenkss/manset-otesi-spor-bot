@@ -1,7 +1,7 @@
 """YouTube Shorts / TikTok videolarına eklenen TEK tespit cümlesi ve YouTube açıklama son satırı.
 
 Cümle yalnız videoyu üreten verideki alanlardan kurallarla hesaplanır (Gemini yok, seslendirme yok); veri yetmiyorsa
-boş döner. Cevabı gizli videolarda (quiz, kariyer, logo bilmece) cevabı ele vermez. Instagram Reels bu modülü
+boş döner. Quizde cümle yoktur; kariyer ve logo bilmecesinde cevabı ele vermez. Instagram Reels bu modülü
 kullanmaz: sahneler cümleyi yalnız item["tespit"] doluysa çizer, onu da sadece Shorts/TikTok yolu doldurur.
 """
 from __future__ import annotations
@@ -60,17 +60,6 @@ def _logoquiz(item: dict) -> str:
     return f"Bu dört armanın {n} tanesi Türk kulübüne ait." if 0 < n < 4 else ""
 
 
-def _quiz(item: dict, now: datetime) -> str:
-    """Soruda tek bir yıl geçiyorsa aradan geçen süre. Cevap sayı içeriyorsa ipucu olmasın diye cümle yok."""
-    years = set(re.findall(r"(?<![\d/\-–])(?:19|20)\d\d(?![\d/\-–])", item["question"]))
-    if len(years) != 1 or re.search(r"\d", item["options"][item["correct_index"]]):
-        return ""
-    year = int(years.pop())
-    if now.year - year < 2:
-        return ""
-    return f"Sorudaki {year} yılından bu yana {now.year - year} yıl geçti."
-
-
 def _comparison(item: dict) -> str:
     stats = {label: (a, b) for label, a, b in item["stats"]}
     (fa, fb), (aa, ab) = stats["Atılan gol"], stats["Yenilen gol"]
@@ -105,7 +94,6 @@ def sentence(kind: str, item: dict, now: datetime) -> str:
     """kind: shorts_generator türü. Haberde (news) kurallarla hesaplanacak alan yok, cümle eklenmez."""
     rules = {
         "game": lambda: {"career": _career, "sim": _sim, "race": _race, "logoquiz": _logoquiz}[item["type"]](item),
-        "quiz": lambda: _quiz(item, now),
         "comparison": lambda: _comparison(item),
         "match": lambda: _match(item),
         "history": lambda: _history(item, now),
