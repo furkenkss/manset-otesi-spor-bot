@@ -31,6 +31,7 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
+import kayit
 import shorts_tespit
 
 # readonly: yüklemeden ÖNCE iznin hangi kanala ait olduğunu görmek için
@@ -53,19 +54,8 @@ def _ensure_shorts_tag(text: str, max_len: int) -> str:
     return clean
 
 
-def _notify_telegram(message: str) -> None:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id or requests is None:
-        return
-    try:
-        requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": message[:4000], "disable_web_page_preview": False},
-            timeout=15,
-        )
-    except Exception:
-        pass
+def _note(message: str) -> None:
+    kayit.yaz(message, "youtube")
 
 
 def _handle(value: str) -> str:
@@ -168,7 +158,7 @@ def upload_short(
         if problem:
             last_error = problem
             print(f"HATA: {problem} Yükleme yapılmadı.")
-            _notify_telegram(f"⚠️ YouTube Shorts yüklenmedi: {problem}")
+            _note(f"⚠️ YouTube Shorts yüklenmedi: {problem}")
             return None
         print(f"Kanal doğrulandı: @{_handle(os.environ['YT_CHANNEL_HANDLE'])}")
         body = {
@@ -199,7 +189,6 @@ def upload_short(
 
         url = f"https://youtube.com/shorts/{vid_id}"
         print(f"YOUTUBE YÜKLENDİ ({yt_privacy}): {url}")
-        _notify_telegram(f"✅ YouTube Shorts yayınlandı ({yt_privacy})\n\n{final_title}\n{url}")
         return url
     except HttpError as exc:
         msg = str(exc)
@@ -208,7 +197,7 @@ def upload_short(
                 msg = msg.replace(s, "***")
         last_error = msg[:500]
         print(f"YouTube API hatası: {msg[:240]}")
-        _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
+        _note(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
         return None
     except Exception as exc:
         msg = str(exc)
@@ -219,7 +208,7 @@ def upload_short(
         print(f"YouTube yükleme hatası: {msg[:240]}")
         if "invalid_client" in msg or "unauthorized_client" in msg or "invalid_grant" in msg:
             print(f"Anahtar biçimi: {key_format_report(client_id, client_secret, refresh_token)}")
-        _notify_telegram(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
+        _note(f"⚠️ YouTube Shorts yüklenemedi:\n{msg[:200]}")
         return None
 
 
@@ -269,7 +258,7 @@ def main() -> int:
     import shorts_denetim
     if not shorts_denetim.approved(args.video, meta):
         print("HATA: video yayın öncesi denetimden geçmemiş ya da sonradan değişmiş, yüklenmedi.")
-        _notify_telegram("⚠️ YouTube Shorts yüklenmedi: video denetim onayı taşımıyor.")
+        _note("⚠️ YouTube Shorts yüklenmedi: video denetim onayı taşımıyor.")
         return 1
     url = upload_short(args.video, title, args.description or meta.get("description", ""), tags=meta.get("tags"),
                        privacy=args.privacy)

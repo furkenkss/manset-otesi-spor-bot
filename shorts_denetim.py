@@ -18,6 +18,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageChops, ImageStat
 
+import kayit
 import shorts_oyun
 from cizim_denetcisi import _ask, _img_part
 
@@ -170,10 +171,4 @@ def approved(video, meta: dict) -> bool:
 
 
 def notify(message: str) -> None:
-    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(), os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat:
-        return
-    try:
-        requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json={"chat_id": chat, "text": message[:3500]}, timeout=15)
-    except Exception:
-        print("Telegram bildirimi gönderilemedi.")  # adres token içerdiği için ayrıntı yazılmaz
+    kayit.yaz(message, "shorts")

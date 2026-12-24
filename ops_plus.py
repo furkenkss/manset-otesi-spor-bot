@@ -20,6 +20,7 @@ import re
 from pathlib import Path
 from typing import Optional
 
+import kayit
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from graph_config import GRAPH_BASE
 from contrast import readable_on_dark, text_on
@@ -99,25 +100,14 @@ def send_ops_notification(
     text = f"{emoji} **{title}**\n{body}".strip()
     plain_text = f"{emoji} {title}\n{body}".strip()
 
-    tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    tg_chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     discord_url = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 
     results: dict = {"sent": False, "channels": []}
 
-    if tg_token and tg_chat:
-        try:
-            r = req.post(
-                f"https://api.telegram.org/bot{tg_token}/sendMessage",
-                json={"chat_id": tg_chat, "text": plain_text, "disable_web_page_preview": True},
-                timeout=12,
-            )
-            ok = getattr(r, "status_code", 0) in (200, 201, 204)
-            results["channels"].append({"channel": "telegram", "ok": ok})
-            if ok:
-                results["sent"] = True
-        except Exception as e:
-            results["channels"].append({"channel": "telegram", "ok": False, "error": str(e)[:120]})
+    # Telegram'a gönderilmez (furkan 24.12.2026); not repodaki kayda düşer
+    if kayit.yaz(plain_text, level):
+        results["channels"].append({"channel": "kayit", "ok": True})
+        results["sent"] = True
 
     if discord_url:
         try:

@@ -90,6 +90,9 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - `facebook_kontrol.yml`: yalnız elle. `araclar/facebook_kontrol.py` `FB_PAGE_TOKEN` ve `IG_ACCESS_TOKEN` için sayfa bağı, izin ve bitiş tarihini kontrol eder; yalnız okur, token yazdırmaz.
 - `bot_durum.yml`: yalnız elle (workflow_dispatch). `araclar/bot_durum.py --actions --telegram` iki botun durumunu (kısıt/ısınma/gece/API engeli, son ve sıradaki paylaşım, son 24 saatin hatalı turları: canlı mı deneme mi) Telegram'a yollar. Yalnız okur; kurallar `account_guard.py`'den okunur, orada sabit adı değişirse rapor bilinen değere düşer.
 
+## Telegram'a kendiliğinden bildirim yok (furkan 24.12.2026)
+furkan Telegram'a bakmıyor, bildirimleri kapalı. Yukarıda "Telegram" diye geçen kendiliğinden bildirimlerin hepsi artık `kayit.yaz()` ile repodaki `bildirim_kaydi.jsonl`'a düşer (`send_ops_notification` dahil; iş akışının son adımı `.github/scripts/kayit_gonder.sh` main'e ekler, son 500 satır). Sabah denetimi bu dosyayı okur; kullanıcıdan bir şey gerekiyorsa proje sohbetinde söylenir. Carousel linki gönderilmez. Telegram'a yalnız istenen şey gider: komut köprüsü, elle çalıştırılan gönderimler, Buffer yayını olmazsa TikTok yedek videosu (spor). Yeni bildirim eklerken Telegram'a istek atma. Test: `tests/test_kayit.py`
+
 ## Deneme modu (DRY_RUN) ve zamanlama
 - Actions > workflow > Run workflow > `dry_run` kutusu: bot gerçek RSS/ESPN/Gemini ile her şeyi üretir ama hiçbir şey yayınlamaz,
   `posted.json` commit edilmez; görseller ve açıklamalar (`log.jsonl`) `media` dalına `dryrun-*` adıyla konur (2 saat kalır).

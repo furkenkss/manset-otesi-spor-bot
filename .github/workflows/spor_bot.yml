@@ -288,3 +288,7 @@ jobs:
           done
           echo "::error::posted.json 5 denemede de GitHub'a gonderilemedi. Tekrar paylasim riski var."
           exit 1
+
+      - name: Bildirim kaydını kaydet
+        if: always()
+        run: bash .github/scripts/kayit_gonder.sh
