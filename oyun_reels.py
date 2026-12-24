@@ -10,7 +10,7 @@ geçerli (furkan 22.12.2026: TikTok'a derbi yokken derbi videosu geldi): `shorts
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 
@@ -27,6 +27,11 @@ DERBY_LEAGUES = ("tur.1", "esp.1", "ita.1", "eng.1", "ger.1", "fra.1", "arg.1", 
                  "ger.dfb_pokal", "fra.coupe_de_france", "uefa.champions", "uefa.europa")
 OUTRO = "Maç sonuçları, transferler ve futbol oyunları burada"
 
+# 1 haftalık deneme (kullanıcı onayı 24.12.2026): bu TSİ tarihleri arasında HER akşam bir oyun videosu, türler dönüşümlü.
+# Tarih dışında aşağıdaki deneme kuralları hiç işlemez, eski kurallar (due, quiz_reels.due) kendiliğinden döner.
+TRIAL_FIRST, TRIAL_LAST = date(2026, 12, 24), date(2026, 12, 31)
+TRIAL_KINDS = ("career", "logoquiz", "quiz", "race")  # hiç çıkmamış türler arasında bu sıra
+
 
 def due(data: dict, now_tr: datetime) -> bool:
     st = data.get(STATE_KEY) or {}
@@ -37,6 +42,59 @@ def due(data: dict, now_tr: datetime) -> bool:
         return (now_tr.date() - datetime.strptime(st["last"], "%Y-%m-%d").date()).days >= GAP_DAYS
     except (KeyError, TypeError, ValueError):
         return True
+
+
+# ---------------------------------------------------------------- deneme haftası
+def trial_active(now_tr: datetime) -> bool:
+    return TRIAL_FIRST <= now_tr.date() <= TRIAL_LAST
+
+
+def _last_days(data: dict) -> dict:
+    """Tür -> Instagram'da en son çıktığı gün (YYYY-MM-DD)."""
+    st = data.get(STATE_KEY) or {}
+    days = dict(st.get("kinds") or {})
+    seen = [(st.get("last"), str((st.get("history") or [""])[-1]).split(":")[0]),  # deneme öncesi kayıtlar
+            ((data.get("quiz_reels") or {}).get("last"), "quiz")]
+    for day, kind in seen:
+        if day and kind:
+            days[kind] = max(day, days.get(kind, ""))
+    return days
+
+
+def trial_due(data: dict, now_tr: datetime) -> bool:
+    """Deneme haftasının akşamı ve bugün henüz oyun videosu çıkmadı, yayını da denenmedi."""
+    today = now_tr.strftime("%Y-%m-%d")
+    if not trial_active(now_tr) or now_tr.hour not in HOURS or (data.get(STATE_KEY) or {}).get("tried") == today:
+        return False
+    return today not in _last_days(data).values()
+
+
+def trial_order(data: dict, now_tr: datetime) -> list:
+    """Bu akşam denenecek türler: önce derbi simülasyonu (yalnız derbi haftasında içerik verir), sonra en uzun
+    süredir çıkmayan. Dün çıkan tür yok; pazar quiz yok (haftalık test günü)."""
+    days = _last_days(data)
+    yesterday = (now_tr - timedelta(days=1)).strftime("%Y-%m-%d")
+    order = ["sim"] + sorted(TRIAL_KINDS, key=lambda k: days.get(k, ""))
+    return [k for k in order if days.get(k) != yesterday and not (k == "quiz" and now_tr.weekday() == 6)]
+
+
+def logos_ok(item: dict) -> bool:
+    """Takım logoları zorunlu: videoda görünecek armalardan biri inmiyorsa o tür bu akşam atlanır.
+    Logo bilmecesi armasız zaten üretilmez; quiz'in logo kuralı quiz_reels'tedir."""
+    if item["type"] == "career":
+        clubs = [(club, None) for _, club, _ in item["stops"]]
+    elif item["type"] == "sim":
+        clubs = [(item["home"], None), (item["away"], None)]
+    elif item["type"] == "race":
+        clubs = [(name, t.get("id")) for name, t in item["teams"].items()]
+    else:
+        return True
+    return all(shorts_oyun.crest(name, 98, team_id=tid) is not None for name, tid in clubs)
+
+
+def mark_kind(data: dict, now_tr: datetime, kind: str) -> None:
+    """Yalnız yayın başarılıysa."""
+    data.setdefault(STATE_KEY, {}).setdefault("kinds", {})[kind] = now_tr.strftime("%Y-%m-%d")
 
 
 def upcoming_derbies(now_tr: datetime, fetch_espn, fetch_mackolik=None) -> list:
