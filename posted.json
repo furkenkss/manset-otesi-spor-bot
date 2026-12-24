@@ -371,6 +371,12 @@
       "stories": 17,
       "breaking": 1,
       "originals": 1
+    },
+    "2026-12-25": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-24T23:39:46.449698+03:00",
@@ -414,7 +420,8 @@
       "nba_results_morning",
       "daily_fixture_noon",
       "matchday",
-      "daily_scores"
+      "daily_scores",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
@@ -689,7 +696,7 @@
     "1039": 1798108785.509949,
     "1127": 1798111674.2624183,
     "2039": 1798144786.451275,
-    "2117": 1798060662.458984,
+    "2117": 1798147089.7070022,
     "1313": 1798118033.2285268,
     "breaking-08": 1798100654.5546665,
     "0924": 1798104311.9684455,
@@ -715,10 +722,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797974466.1,
-        "story"
-      ],
       [
         1797975667.7,
         "feed"
@@ -1026,6 +1029,10 @@
       [
         1798145025.8,
         "feed"
+      ],
+      [
+        1798147292.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1503,8 +1510,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 0,
-      "other": 1
+      "publish": 6,
+      "other": 2
     }
   },
   "video_specials": {
@@ -1955,6 +1962,11 @@
         "sonrasi": 2,
         "ikinci": 14,
         "okunamadi": 2
+      },
+      "2026-12-25": {
+        "okunamadi": 1,
+        "ikinci": 1,
+        "onay": 1
       }
     },
     "listeler": [
@@ -1973,69 +1985,9 @@
     ],
     "yayinlar": [
       {
-        "gun": "2026-12-24",
-        "grup": "story",
-        "baslik": "Gençlerbirliği, Umut Nayir ile anlaştı"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "Olise futbol tarihine geçecek bonservisle R. Madrid'e"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "Süper Lig gol krallığı (16. hafta sonrası): Gift Orban 16 golle zirvede."
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "story",
-        "baslik": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "Real Madrid, Leganés, Espanyol... Bu futbolcu kim?"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "story",
-        "baslik": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı"
-      },
-      {
-        "gun": "2026-12-24",
+        "gun": "2026-12-25",
         "grup": "story",
         "baslik": ""
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "OYUNCAK SAHADA GOL | Folcarelli, 76. dakika"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "MS | Beşiktaş 5-0 Eskişehirspor (ZİRAAT TÜRKİYE KUPASI)"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "Gecenin sonuçları: 24 Aralık Perşembe"
-      },
-      {
-        "gun": "2026-12-24",
-        "grup": "akis",
-        "baslik": "1. Trabzonspor 4-1 Sebat Spor. Goller: 16' Ruslan Malinovskyi (pen.), 19' Franculino Dju, 76' Tim Jabol-Folcarelli, 88' Harun Özcan, 90+5' U"
       }
     ]
   },
