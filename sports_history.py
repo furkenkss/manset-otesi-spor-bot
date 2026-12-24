@@ -418,8 +418,8 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     canvas = Image.composite(_backdrop(accent), canvas, shade)
     top_mask = Image.new("L", (W, H), 0)
     tm = ImageDraw.Draw(top_mask)
-    for y in range(0, 280):
-        tm.line([(0, y), (W, y)], fill=int(170 * (1 - y / 280)))
+    for y in range(0, 420):
+        tm.line([(0, y), (W, y)], fill=int(170 * (1 - y / 420)))
     canvas = Image.composite(Image.new("RGB", (W, H), (5, 8, 16)), canvas, top_mask)
     d = ImageDraw.Draw(canvas, "RGBA")
 
@@ -429,14 +429,14 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     badge = BADGE
     bf = _font(30, True)
     bw = int(d.textlength(badge, font=bf)) + 56
-    d.rounded_rectangle([(margin, 96), (margin + bw, 156)], radius=30, fill=(*accent, 255))
-    d.text((margin + bw // 2, 126), badge, font=bf, fill=text_on(accent), anchor="mm")
+    d.rounded_rectangle([(margin, 260), (margin + bw, 320)], radius=30, fill=(*accent, 255))
+    d.text((margin + bw // 2, 290), badge, font=bf, fill=text_on(accent), anchor="mm")
     if total > 1:
         ct = f"{index}/{total}"
         cf = _font(28, True)
         cw = int(d.textlength(ct, font=cf)) + 40
-        d.rounded_rectangle([(W - margin - cw, 98), (W - margin, 154)], radius=28, fill=(10, 15, 28, 190), outline=(255, 255, 255, 90), width=2)
-        d.text((W - margin - cw // 2, 126), ct, font=cf, fill=WHITE, anchor="mm")
+        d.rounded_rectangle([(W - margin - cw, 262), (W - margin, 318)], radius=28, fill=(10, 15, 28, 190), outline=(255, 255, 255, 90), width=2)
+        d.text((W - margin - cw // 2, 290), ct, font=cf, fill=WHITE, anchor="mm")
 
     # --- fotoğraf atfı (alt kenar, yalnız şart olan kaynaklarda: Wikimedia CC BY, Unsplash)
     if photo is not None and credit:

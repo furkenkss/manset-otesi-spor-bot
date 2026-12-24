@@ -5,10 +5,12 @@ Tek görselli akış gönderilerinin erişimi Reels'in çok altında; bu yüzden
 kısa bir Reels olarak yayınlanır. Akış duraklatılmışken (code 4 + 2207051) carousel'lar da slayt gösterisi Reels'i olur.
 Satır kutusu taşıyan liste kartlarında (kart_anim.py) satırlar sırayla kayarak gelir; 2+ kart sayfa sayfa gösterilir.
 Kart hiçbir zaman kırpılmaz: bulanık dikey zeminin ortasına yerleştirilir, yakınlaştırma payı kenar boşluğundan küçüktür.
+Haber kartının 9:16 eşi varsa (dikey_kart.py, dikey_kaydet) tek görselli Reels onu tam ekran gösterir.
 Burada yalnız video üretilir; yayın, son denetim ve sayaçlar bot.py tarafındadır. Müzik: video_reels.prepare_music.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import subprocess
 import tempfile
@@ -30,6 +32,28 @@ ZOOM = 0.065            # toplam yakınlaşma: kenardan en çok ~33 px (yan) / ~
 MARGIN_X, MARGIN_Y = 40, 72
 
 
+_DIKEY: tuple | None = None   # (4:5 kartın özeti, 9:16 eşinin yolu): yalnız son çizilen haber kartı
+
+
+def _ozet(path) -> str:
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()
+
+
+def dikey_kaydet(kart: Path, dikey_yol: Path) -> None:
+    global _DIKEY
+    _DIKEY = (_ozet(kart), Path(dikey_yol))
+
+
+def dikey(kart) -> Path | None:
+    """Bu kartın 9:16 eşi. Kart sonradan başka tasarımla yeniden yazıldıysa (özet tutmaz) None."""
+    try:
+        if _DIKEY and _DIKEY[1].exists() and _ozet(kart) == _DIKEY[0]:
+            return _DIKEY[1]
+    except OSError:
+        pass
+    return None
+
+
 def slayt_modu() -> bool:
     """Carousel'lar şu an slayt gösterisi Reels'i olarak mı çıkacak (akış duraklatması sürüyor mu)?"""
     return os.environ.get("DRY_RUN", "0").strip() != "1" and account_guard.feed_paused()
@@ -45,7 +69,8 @@ def _compose(card: Image.Image, bg_from: Image.Image | None = None) -> tuple[Ima
     bg = ImageOps.fit(bg_from or card, (W // 4, H // 4), method=Image.Resampling.BILINEAR)
     bg = bg.filter(ImageFilter.GaussianBlur(8)).resize((W, H), Image.Resampling.BICUBIC)
     bg = ImageEnhance.Brightness(bg).enhance(0.35)
-    fg = ImageOps.contain(card, (W - 2 * MARGIN_X, H - 2 * MARGIN_Y), method=Image.Resampling.LANCZOS)
+    tam = abs(card.width * H - card.height * W) <= card.height   # zaten 9:16: tam ekran, kenar boşluğu yok
+    fg = ImageOps.contain(card, (W, H) if tam else (W - 2 * MARGIN_X, H - 2 * MARGIN_Y), method=Image.Resampling.LANCZOS)
     pos = ((W - fg.width) // 2, (H - fg.height) // 2)
     bg.paste(fg, pos)
     return bg, (*pos, fg.width / card.width)
