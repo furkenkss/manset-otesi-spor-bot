@@ -367,7 +367,7 @@
     },
     "2026-12-24": {
       "reels": 10,
-      "posts": 8,
+      "posts": 9,
       "stories": 17,
       "breaking": 1,
       "originals": 1
@@ -413,7 +413,8 @@
       "original_am",
       "nba_results_morning",
       "daily_fixture_noon",
-      "matchday"
+      "matchday",
+      "daily_scores"
     ]
   },
   "used_legends": [],
@@ -720,17 +721,13 @@
     "1212": 1798114372.371296,
     "1603": 1798128231.7484975,
     "1433": 1798122830.5734174,
-    "breaking-20": 1798057504.5143168,
+    "breaking-20": 1798144000.9030292,
     "breaking-17": 1798133669.8768315,
     "1739": 1798134533.258563
   },
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797971218.2,
-        "feed"
-      ],
       [
         1797974466.1,
         "story"
@@ -1034,6 +1031,10 @@
       [
         1798140499.7,
         "story"
+      ],
+      [
+        1798144096.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1048,20 +1049,16 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "facfe71f0c",
+    "last_tagset": "e1f6c9fe7c",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798056549.1,
-        "c6d5b787a605e9a7"
-      ],
       [
         1798058578.9,
         "f2839c0faf5560ae"
@@ -1141,6 +1138,10 @@
       [
         1798140356.5,
         "8380c0f94b015569"
+      ],
+      [
+        1798144096.0,
+        "43305f6f1261593d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1507,8 +1508,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 148,
-      "other": 66
+      "publish": 152,
+      "other": 67
     }
   },
   "video_specials": {
@@ -1953,11 +1954,12 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 37,
+        "onay": 38,
         "engel": 6,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 12
+        "ikinci": 13,
+        "okunamadi": 1
       }
     },
     "listeler": [
@@ -2029,6 +2031,11 @@
         "gun": "2026-12-24",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları: 24 Aralık Perşembe"
       }
     ]
   },
@@ -2037,10 +2044,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798056581.9,
-        "1706581177541240"
-      ],
       [
         1798058610.6,
         "2430404024446747"
@@ -2116,6 +2119,10 @@
       [
         1798140532.4,
         "1721455422707843"
+      ],
+      [
+        1798144116.5,
+        "1461040896109188"
       ]
     ]
   },
