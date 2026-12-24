@@ -190,7 +190,7 @@ def build_preview_story(ev: dict, out_path: Path, date_str: str, pos: dict | Non
     def team_block(y: int, name: str, form: str, rank: str, color: tuple, logo=None):
         d.rounded_rectangle([(70, y), (W - 70, y + 250)], radius=30, fill=(14, 20, 36))
         d.rounded_rectangle([(70, y), (88, y + 250)], radius=9, fill=tuple(color))
-        txt, f = sc._fit(d, name.replace("i", "İ").replace("ı", "I").upper(), 78, W - (450 if has_logo else 260))
+        txt, f = sc._fit(d, tr_names.tr_upper(name), 78, W - (450 if has_logo else 260))
         has_extra = bool(form or rank)
         if has_logo:
             takim_logo.paste(img, logo, 210, y + 125, 180)

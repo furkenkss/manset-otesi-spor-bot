@@ -23,6 +23,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import takim_logo
+import tr_names
 from contrast import readable_on_dark, text_on
 import kalite
 
@@ -69,8 +70,7 @@ def _font(size: int, bold: bool = True):
     return ImageFont.load_default()
 
 
-def tr_upper(s: str) -> str:
-    return (s or "").replace("i", "İ").replace("ı", "I").upper()
+tr_upper = tr_names.tr_upper  # yabancı kulüp adları noktasız ("UNITED")
 
 
 def _ascii(s: str) -> str:
