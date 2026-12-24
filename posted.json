@@ -342,9 +342,10 @@
     },
     "2026-12-24": {
       "reels": 3,
-      "posts": 1,
-      "stories": 3,
-      "breaking": 0
+      "posts": 2,
+      "stories": 4,
+      "breaking": 0,
+      "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T08:42:44.582560+03:00",
@@ -383,21 +384,12 @@
       "daily_scores_story",
       "daily_scores"
     ],
-    "2026-12-24": []
+    "2026-12-24": [
+      "original_am"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798005033.3635454,
-      "kw": [
-        "boteli",
-        "formülü",
-        "galatasaray",
-        "gelişmesi",
-        "transfer"
-      ],
-      "title": "Galatasaray'da Boteli gelişmesi! İşte yeni transfer formülü"
-    },
     {
       "ts": 1798008866.3023574,
       "kw": [
@@ -672,7 +664,7 @@
     "1427": 1798036063.8203325,
     "1912": 1798053173.6912158,
     "0542": 1798090965.1027305,
-    "0612": 1798006371.3767338,
+    "0612": 1798092770.6107996,
     "1242": 1798029767.7696877,
     "1512": 1798038821.4198306,
     "1524": 1798039492.9350543,
@@ -713,14 +705,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797918444.6,
-        "feed"
-      ],
-      [
-        1797920134.9,
-        "feed"
-      ],
       [
         1797924043.1,
         "feed"
@@ -1000,6 +984,14 @@
       [
         1798091229.5,
         "feed"
+      ],
+      [
+        1798092942.1,
+        "feed"
+      ],
+      [
+        1798093068.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1014,7 +1006,7 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "d160b54b72",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
@@ -1024,10 +1016,6 @@
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798005033.3,
-        "594e7ef625f136e9"
-      ],
       [
         1798006674.9,
         "23adf220aa42c2b1"
@@ -1107,6 +1095,10 @@
       [
         1798091229.5,
         "192120b59bc9041a"
+      ],
+      [
+        1798092942.1,
+        "1f4027c552a98240"
       ]
     ],
     "cooldown_warmup": true,
@@ -1473,8 +1465,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 27,
-      "other": 15
+      "publish": 45,
+      "other": 18
     }
   },
   "video_specials": {
@@ -1767,10 +1759,11 @@
       "basket-24-saniye",
       "taktik-gegenpress",
       "antrenman-toparlanma",
-      "nasil-transfer-donemleri"
+      "nasil-transfer-donemleri",
+      "sdy-basket-cemberden-sayi"
     ],
-    "last_series": "NASIL İŞLER?",
-    "last_category": "FUTBOL"
+    "last_series": "DOĞRU MU YANLIŞ MI?",
+    "last_category": "BASKETBOL"
   },
   "ai_illustrations": {
     "2026-12-21": 16,
@@ -1905,8 +1898,9 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 7,
-        "engel": 2
+        "onay": 9,
+        "engel": 2,
+        "duzeltme": 1
       }
     }
   },
