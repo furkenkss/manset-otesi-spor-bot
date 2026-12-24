@@ -331,6 +331,13 @@ def run(now: float | None = None, sleep_fn=time.sleep) -> int:
     elif not gone:
         state.pop("sigorta", None)
 
+    # Listeden kalkmış ama silindiği doğrulanamamış gönderi (Meta beklenmedik yanıt verdi): bir kez haber ver
+    doubtful = [m for m in candidates if m not in gone and m in known and m not in state.get("suphe", [])]
+    if doubtful and len(candidates) <= MAX_AT_ONCE:
+        titles = "\n".join(f"• {known[m].get('b', m)}" for m in doubtful)
+        notify(f"ℹ️ Şu gönderi Instagram listesinde yok ama silindiğini doğrulayamadım, kopyalarına dokunmadım:\n{titles}")
+        state["suphe"] = (state.get("suphe", []) + doubtful)[-50:]
+
     queue = state.setdefault("bekleyen", [])
     for mid in gone:
         entry = known.pop(mid)

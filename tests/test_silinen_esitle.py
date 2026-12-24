@@ -124,6 +124,15 @@ class Silme(Base):
                 self.assertEqual(fresh.deleted, [])
                 self.assertIn("m2", self.state()["bilinen"])
 
+    def test_dogrulanamayan_silinme_bir_kez_bildirilir(self):
+        del self.meta.media["m2"]
+        self.meta.media_error = err(100, 0)
+        self.run_once(NOW + 600)
+        self.run_once(NOW + 1200)
+        self.assertEqual(self.meta.deleted, [])
+        self.assertEqual(len(self.meta.sent), 1)
+        self.assertIn("doğrulayamadım", self.meta.sent[0])
+
     def test_soguma_sirasinda_calismaz(self):
         se.POSTED_FILE.write_text(json.dumps({"account_guard": {"access_lost": {"active": True}, "policy_v2": True}}))
         del self.meta.media["m2"]
