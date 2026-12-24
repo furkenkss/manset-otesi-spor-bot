@@ -64,6 +64,8 @@ on:
           - anlasilirlik  # yalnız dry_run ile: gerçek başlıklar "kim ve ne" ölçütünden geçirilir
           - seri  # yalnız dry_run ile: günlük seri Reels bölümü denemesi
           - oyun  # yalnız dry_run ile: derbi simülasyonu / kariyerden tahmin Reels denemesi
+          - yil_ozeti  # yalnız dry_run ile: "2026'da takımın" Reels denemesi
+          - yarin  # yalnız dry_run ile: "Yarın ne var?" Reels denemesi
           - quiz  # yalnız dry_run ile: 3 soruluk quiz Reels denemesi
           - gol_maket  # dry_run ile deneme; canlıda yalnız gol_maket.CUP_MATCHES içindeki kupa maçını paylaşır
           - puan_durumu  # haftalık animasyonlu puan durumu (kendiliğinden salı çıkar; elle canlıda da paylaşır)
