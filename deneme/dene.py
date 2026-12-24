@@ -5,7 +5,7 @@ D = Path(__file__).resolve().parent
 sys.path.insert(0, str(D)); sys.path.insert(0, str(D.parent))
 import eski_sd, son_denetim as yeni_sd
 
-def cap(t, s): return f"{t}\n\n{s}\n\n@mansetotesispor\n#spor #futbol"
+def cap(t, s, h="@mansetotesispor", e="#spor #futbol"): return f"{t}\n\n{s}\n\n{h}\n{e}"
 def art(t, s): return {"title": t, "summary": s}
 MEN = art('Galatasaraylı yıldızın menajerinden transfer itirafı. "Türkiye\'den isteyenler var"', "Galatasaray'da ara transfer döneminin başlamasına az bir süre kala çalışmalar sürüyor. Cimbom'un yıldız futbolcusu hakkında dikkat çeken bir açıklama geldi.")
 CAL = art("Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi", "Trendyol Süper Lig'e verilen arayı lider olarak tamamlayan Galatasaray'da önemli gelişmeler yaşanıyor. Teknik Direktör Okan Buruk'un raporu doğrultusunda yönetim görüşmelerine devam ediyor.")
@@ -18,22 +18,27 @@ CASES = [
     ("tarihte", "story", None, "", True),
     ("menajer", "post", MEN, cap(MEN["title"], MEN["summary"]), True),
     ("calim", "post", CAL, cap(CAL["title"], CAL["summary"]), True),
-    ("otoyol", "post", OTO, cap(OTO["title"], OTO["summary"]), True),
+    ("otoyol", "post", OTO, cap(OTO["title"], OTO["summary"], "@manset.otesi", "#gündem"), True),
     ("yollar", "post", YOL, cap(YOL["title"], YOL["summary"]), True),
     ("deprem_cantasi", "story", None, "", False),
 ]
-for i in range(1, 10):
+for i in range(1, len(list(D.glob("kontrol*.json"))) + 1):
     j = json.loads((D / f"kontrol{i}.json").read_text())
     bad = "sayfayı" in j["summary"]
-    CASES.append((f"kontrol{i}", "post", j, cap(j["title"], j["summary"]), bad))
+    c = cap(j["title"], j["summary"], "@manset.otesi", "#gündem") if j["repo"] == "haber" else cap(j["title"], j["summary"], e="#spor")
+    CASES.append((f"kontrol{i}", "post", j, c, bad))
+# Maç listesi: ekran görüntüsü 1 animasyonun ortasında (3 satır), tam liste 2'de; canlıdaki gibi iki tam listeyi
+# temsil etmesi için önce tam liste gösterilir, ikinci Story'de aynı maçlar gelir
+CASES[0], CASES[1] = ("liste2", "story", None, "", False), ("liste1", "story", None, "", True)
 
-for label, sd in (("YENİ", yeni_sd), ("ESKİ", eski_sd)):
+for label, sd in (("YENİ", yeni_sd),):
     data = {}; sd.bind(data); score = []
     for name, kind, article, caption, want in CASES:
         if label == "ESKİ" and not want and not name.startswith("liste"):
             continue
         sd.begin(); sd.current_article = article
-        out = sd.gate(kind, [D / f"{name}.jpg"], caption, "@mansetotesispor")
+        handle = "@manset.otesi" if name == "otoyol" or (article or {}).get("repo") == "haber" else "@mansetotesispor"
+        out = sd.gate(kind, [D / f"{name}.jpg"], caption, handle)
         got = out is None
         why = "; ".join(f"{e['tur']}: {e['aciklama']}" for e in sd.blocked().get("hatalar", []))
         if out is not None:
