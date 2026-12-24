@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2026-12-24",
-  "toplam": 25,
+  "toplam": 39,
   "guclu": 8
  },
  "bakilan": {
@@ -80,16 +80,27 @@
   "18142187788746872": {
    "gun": "2026-12-23",
    "sorun": []
+  },
+  "18080097689774093": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18666441940056618": {
+   "gun": "2026-12-24",
+   "sorun": [
+    "bilgi_yok"
+   ]
   }
  },
  "gunler": {
   "2026-12-24": {
-   "denetlenen": 14,
-   "kacan": 3,
+   "denetlenen": 16,
+   "kacan": 4,
    "turler": {
     "bozuk": 1,
     "yarim_baslik": 1,
-    "tik_tuzagi": 1
+    "tik_tuzagi": 1,
+    "bilgi_yok": 1
    }
   },
   "2026-12-23": {
@@ -120,6 +131,11 @@
    "gun": "2026-12-23",
    "tur": "celiski",
    "ne": "Görselde 'SÜPER LİG' etiketi yer almasına rağmen haber Ziraat Türkiye Kupası maçını konu alıyor."
+  },
+  {
+   "gun": "2026-12-24",
+   "tur": "bilgi_yok",
+   "ne": "Paylaşımda ayrılığın gerçekleştiği tarihe dair hiçbir bilgi bulunmuyor."
   }
  ],
  "rapor_gunu": "2026-12-24"
