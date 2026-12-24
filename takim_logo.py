@@ -117,7 +117,14 @@ def fetch(link: str) -> Image.Image | None:
 
 
 def get(name: str, sport: str = "futbol") -> Image.Image | None:
-    return fetch(url(name, sport))
+    first = url(name, sport)
+    logo = fetch(first)
+    if logo is None:
+        # Listedeki adres inmiyor (ESPN'de Eskişehirspor 404): maç verisiyle gelen adres denenir
+        other = _extra[sport].get(key(name), "")
+        if other != first:
+            logo = fetch(other)
+    return logo
 
 
 def get_nba(name: str) -> Image.Image | None:
@@ -125,9 +132,12 @@ def get_nba(name: str) -> Image.Image | None:
 
 
 def pair(home: str, away: str, sport: str = "futbol") -> tuple | None:
-    """Maçın iki logosu; biri bile yoksa None (tek taraflı logo satırı bozar)."""
+    """Maçın iki logosu. Biri yoksa ona baş harf rozeti (24.12.2026: Eskişehirspor logosu inmeyince Beşiktaş'ınki de
+    çıkmamıştı); ikisi de yoksa None."""
     h, a = get(home, sport), get(away, sport)
-    return (h, a) if h is not None and a is not None else None
+    if h is None and a is None:
+        return None
+    return (h if h is not None else initials_logo(home), a if a is not None else initials_logo(away))
 
 
 def crest(logo: Image.Image, size: int, plate: bool = True) -> Image.Image:

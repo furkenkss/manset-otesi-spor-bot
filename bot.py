@@ -204,6 +204,18 @@ def clean_seo_title(title: str) -> str:
     return t
 
 
+def fit_title_lines(title: str, width: int, max_lines: int, size: int = 56, line_h: int = 68) -> tuple[list[str], int, int]:
+    """Başlık kartta "…" ile kesilmesin (24.12.2026): sığmazsa yazı küçültülür, ayrılan yükseklik aynı kalır.
+    Dönüş: (satırlar, punto, satır yüksekliği)."""
+    for sz in (size, size - 6, size - 12):
+        lh, w = round(line_h * sz / size), int(width * size / sz)
+        n = max_lines * line_h // lh
+        lines = textwrap.wrap(title or "", width=w)
+        if len(lines) <= n:
+            return lines, sz, lh
+    return wrap_title_lines(title, w, n), sz, lh
+
+
 def wrap_title_lines(title: str, width: int, max_lines: int) -> list[str]:
     """Başlığı satırlara böler; sığmazsa son satırı kelime sınırında '…' ile bitirir (yarım kelime kalmaz)."""
     lines = textwrap.wrap(title or "", width=width)
@@ -1906,6 +1918,9 @@ def verify_sports_relevance(article: dict) -> bool:
         print(f"Doğrulama reddi [Niş Branş: '{niche}']: {article['title']}")
         return False
     # Yalnız BAŞLIK: haber metninde geçen "ilk 11'de başladı", "öne sürüldü" gibi sıradan ifadeler büyük haberi eliyordu
+    if isimsiz.is_sponsored(article.get("title", ""), article.get("summary", "")) or isimsiz.is_digest(article.get("title", "")):
+        print(f"Doğrulama reddi [Sponsorlu/Bülten]: {article['title']}")
+        return False
     if has_keyword(title_l, SKIP_KEYWORDS) or QUESTION_CLICKBAIT_RE.search(article["title"]):
         print(f"Doğrulama reddi [Tıklama Tuzağı / Soru Başlık]: {article['title']}")
         return False
@@ -3789,7 +3804,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             night_label = f"{(day - timedelta(days=1)).day} {TR_MONTHS[(day - timedelta(days=1)).month - 1]} gecesi" if "TR_MONTHS" in globals() else "Dün gece"
             slides, lines, hl = build_nba_night_slides(nba_yest, date_str, night_label)
             caption = sanitize_and_validate_caption(
-                "[NBA] Gecenin sonuçları\n\n" + "\n".join(lines[:12])
+                "[NBA] Gecenin sonuçları\n\n" + "\n".join(lines)  # karttaki bütün maçlar (24.12: 15 maç, açıklamada 11)
                 + "\n\nGecenin en iyi performansı sence hangisiydi? Yorumlarda yaz.\n\n"
                 "@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
             )
@@ -5161,9 +5176,10 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     draw.text((100, y_cursor + 4), category, font=font_cat, fill=(*readable_on_dark(accent), 255))
     y_cursor += 68
 
-    for line in wrap_title_lines(title, 25, 5):
-        draw.text((70, y_cursor), line, font=font_title, fill=(*TEXT_WHITE, 255))
-        y_cursor += 68
+    title_lines, title_sz, title_lh = fit_title_lines(title, 25, 5)
+    for line in title_lines:
+        draw.text((70, y_cursor), line, font=load_font(title_sz, bold=True), fill=(*TEXT_WHITE, 255))
+        y_cursor += title_lh
 
     clean_sum = build_direct_card_summary(title, summary, max_chars=210, wrap_width=42, max_lines=5)
     if clean_sum:
@@ -5378,9 +5394,10 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     draw.text((110, y + 4), category, font=font_cat, fill=readable_on_dark(accent))
     y += 68
 
-    for line in wrap_title_lines(title, 25, 5):
-        draw.text((80, y), line, font=font_title, fill=TEXT_WHITE)
-        y += 68
+    title_lines, title_sz, title_lh = fit_title_lines(title, 25, 5)
+    for line in title_lines:
+        draw.text((80, y), line, font=load_font(title_sz, bold=True), fill=TEXT_WHITE)
+        y += title_lh
 
     clean_sum = build_direct_card_summary(title, summary, max_chars=210, wrap_width=42, max_lines=5)
     if clean_sum:
@@ -5482,9 +5499,10 @@ def build_single_story_image(article: dict, date_str: str, is_breaking: bool = F
     draw.text((116, y + 4), article["category"], font=font_cat, fill=readable_on_dark(accent))
     y += 80
 
-    for line in textwrap.wrap(article["title"], width=23)[:6]:
-        draw.text((80, y), line, font=font_title, fill=TEXT_WHITE)
-        y += 78
+    title_lines, title_sz, title_lh = fit_title_lines(article["title"], 23, 6, size=62, line_h=78)
+    for line in title_lines:
+        draw.text((80, y), line, font=load_font(title_sz, bold=True), fill=TEXT_WHITE)
+        y += title_lh
 
     clean_sum = build_direct_card_summary(article["title"], article["summary"], max_chars=210, wrap_width=38, max_lines=5)
     if clean_sum:
@@ -5527,9 +5545,10 @@ def build_story_image(today_items: list, fallback_article: dict, date_str: str):
         draw.text((115, y + 28), f"{idx}. {item['category']}", font=font_src, fill=ACCENT_EMERALD)
         takim_logo.paste_row(img, takim_logo.news_logos(item["title"], item.get("sum", "")), 975, y + 42, 64)
         line_y = y + 82
-        for line in textwrap.wrap(item["title"], width=34)[:3]:
-            draw.text((115, line_y), line, font=font_item, fill=TEXT_WHITE)
-            line_y += 50
+        item_lines, item_sz, item_lh = fit_title_lines(item["title"], 34, 3, size=38, line_h=50)
+        for line in item_lines:
+            draw.text((115, line_y), line, font=load_font(item_sz, bold=True), fill=TEXT_WHITE)
+            line_y += item_lh
         y += 295
 
     draw.text((80, 1760), "@mansetotesispor  •  Manşet Ötesi Spor Ağı", font=font_src, fill=TEXT_MUTED)

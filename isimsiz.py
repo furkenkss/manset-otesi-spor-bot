@@ -140,6 +140,8 @@ def _hides(title: str) -> bool:
 def clearly_ok(title: str) -> bool:
     """Gemini yokken: yalnız ne olduğunu açıkça söyleyen başlık."""
     t = (title or "").strip()
+    if incomplete(t):
+        return False
     score = bool(re.search(r"\b\d{1,2}\s*-\s*\d{1,2}\b", t))
     if score:
         return True
@@ -335,6 +337,28 @@ def is_digest(title: str) -> bool:
     return bool(_DIGEST_RE.search(title or ""))
 
 
+# Sponsorlu bülten: "... gelişmeler Halkbank'ın katkılarıyla yayınlandı" (24.12.2026 Story). Yayın fiili şart:
+# "Bakanlığın katkılarıyla restore edildi" gibi düz haber elenmez.
+_SPONSOR_RE = re.compile(r"(?:katkılarıyla|sponsorluğunda)\s+(?:yayınlan|yayımlan|yayında\b)", re.IGNORECASE)
+
+
+def is_sponsored(title: str, summary: str = "") -> bool:
+    return bool(_SPONSOR_RE.search(f"{title or ''} {summary or ''}"))
+
+
+# Sonu üç noktayla kopuk kaynak başlığı ("Yeni adresi ve bonservis ücreti...")
+_CUT_RE = re.compile(r"(?:\.{3}|…)\s*$")
+# Asıl bilgiyi saklayan kalıp: "İşte güncel benzin fiyatları" (rakam yok), "Bu meslek yüzde 94 yok oldu" (meslek yok)
+_WITHHOLD_RE = re.compile(r"\bişte\b[^.!?]*\b(?:fiyat|rakam|liste|oran|tablo)|\bbu\s+(?:\d+\s+)?(?:meslek|mesleğ)", re.IGNORECASE)
+_VALUE_RE = re.compile(r"\d[\d.,]*\s*(?:TL|lira|dolar|euro|kuruş|puan)\b|\d\s*%|[₺$€]\s*\d", re.IGNORECASE)
+
+
+def incomplete(title: str) -> bool:
+    """Başlık yarım ya da asıl bilgiyi saklıyor: yalnız yeniden yazılabilirse paylaşılır."""
+    t = title or ""
+    return bool(_CUT_RE.search(t) or (_WITHHOLD_RE.search(t) and not _VALUE_RE.search(t)))
+
+
 def valid_summary(new: str, text: str) -> str:
     """Gemini'nin açıklamasından yayınlanabilecek kısım: metinde olmayan sayı/özel ad taşıyan ve dolgu cümleler atılır.
     Kalan çok kısaysa ""."""
@@ -361,6 +385,9 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
     summary = str(article.get("summary", ""))
     if not title:
         return True
+    if is_sponsored(title, summary):
+        print(f"[ANLAŞILIRLIK] atlandı (sponsorlu bülten): {title[:90]}")
+        return False
     if is_digest(title):
         print(f"[ANLAŞILIRLIK] atlandı (bülten/video tanıtımı, haber yok): {title[:90]}")
         return False
@@ -383,7 +410,7 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
     if stale_event(res.get("olay_gunu")):
         print(f"[ANLAŞILIRLIK] atlandı (eski olay, {res.get('olay_gunu')}): {title[:90]}")
         return False
-    if _desks.SENSATIONAL_RE.search(title):
+    if _desks.SENSATIONAL_RE.search(title) or incomplete(title):
         if not _sober_title(article, res, title, summary, text):
             return False
     elif not _fix_title(article, res, title, summary, text):
@@ -399,6 +426,8 @@ def _sober_title(article: dict, res: dict, title: str, summary: str, text: str) 
     """Abartılı / görüntü vaadi taşıyan başlık yalnız sade bir yenisiyle paylaşılır."""
     new = str(res.get("baslik") or "").strip().strip('"“”').rstrip(".")
     ok, why = valid_title(new, title, text)
+    if ok and (incomplete(new) or new.rstrip(".… ").lower() == title.rstrip(".… ").lower()):
+        ok, why = False, "hâlâ yarım ya da bilgi saklıyor"
     if ok and (_desks.SENSATIONAL_RE.search(new) or _missing_person(res, new, text)):
         ok, why = False, "hâlâ abartılı ya da kişi adı yok"
     if not ok:

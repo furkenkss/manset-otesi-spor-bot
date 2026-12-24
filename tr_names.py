@@ -43,9 +43,20 @@ _TEAM_RE = re.compile(
 )
 
 
+# Yabancı kulüp/stat sözcükleri noktasız I ile yazılır (24.12.2026: "MANCHESTER UNİTED")
+_FOREIGN_UPPER = {
+    "united", "city", "inter", "milan", "liverpool", "madrid", "atletico", "athletic", "bilbao", "olympique", "sporting",
+    "benfica", "fiorentina", "panathinaikos", "olympiacos", "zalgiris", "olimpia", "virtus", "saint", "germain",
+}
+_WORD_RE = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşüâîû]+")
+
+
 def tr_upper(s: str) -> str:
-    """Türkçe büyük harf: i -> İ, ı -> I (str.upper() 'istanbul' -> 'ISTANBUL' yapar)."""
-    return (s or "").replace("i", "İ").replace("ı", "I").upper()
+    """Türkçe büyük harf: i -> İ, ı -> I (str.upper() 'istanbul' -> 'ISTANBUL' yapar). Yabancı kulüp adları hariç."""
+    def up(m):
+        w = m.group(0)
+        return w.upper() if w.lower() in _FOREIGN_UPPER else w.replace("i", "İ").replace("ı", "I").upper()
+    return _WORD_RE.sub(up, s or "").upper()
 
 
 def tr_lower(s: str) -> str:
