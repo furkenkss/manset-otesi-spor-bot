@@ -504,7 +504,7 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
 
     d = ImageDraw.Draw(img)
     fy = 1735 if is_story else 1312
-    d.text((X0, fy), "Skor tahminini yorumlara yaz!" if not is_story else "Skor tahminini DM'den yaz!", font=sc._font(27, True), fill=AMBER, anchor="lm")
+    d.text((X0, fy), "Senin skor tahminin ne?", font=sc._font(27, True), fill=AMBER, anchor="lm")
     d.text((X1, fy), sc.HANDLE, font=sc._font(27, True), fill=sc.WHITE, anchor="rm")
     img.save(out_path, format="JPEG", **kalite.JPEG)
     return True

@@ -381,7 +381,6 @@ TOPIC_HASHTAGS = {
 }
 
 SHARE_CTAS = [
-    "Bu haberi görmesi gereken arkadaşına gönder.",
     "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
     "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
     # Takip içeren seçenek 2/3 ağırlıkta çıksın (büyüme: izleyiciyi takipçiye çevirmek)
@@ -2997,6 +2996,16 @@ def build_nba_night_slides(events: list, date_str: str, night_label: str, prefix
     return paths, lines, highlight
 
 
+def hat_trick_line(goals: list) -> str:
+    """Aynı oyuncu 3+ gol attıysa açıklamada öne çıkar (kendi kalesine goller sayılmaz)."""
+    counts: dict = {}
+    for g in goals or []:
+        name = str(g.get("player") or "").strip()
+        if name and "k.k" not in str(g.get("tag") or "") and not g.get("own_goal"):
+            counts[name] = counts.get(name, 0) + 1
+    return "".join(f"⭐ {name} {'hat-trick yaptı' if n == 3 else f'{n} gol attı'}!\n\n" for name, n in counts.items() if n >= 3)
+
+
 def _espn_goals_for_card(ev: dict) -> list:
     """ESPN scoreboard gollerini kart biçimine çevirir: [{minute, player, side, tag}]."""
     goals = []
@@ -3625,7 +3634,7 @@ def superlig_fixture_caption(rows: list, now_tr: datetime) -> str:
     lines = "\n".join(append_tv_channel_to_row(r).replace(" (Süper Lig)", "")
                       for r in sorted(rows, key=lambda r: r.split("|")[0].strip()))
     return (f"[SÜPER LİG] Bugünün maç programı ({now_tr.strftime('%d.%m.%Y')})\n\n" + lines
-            + "\n\nBugün hangi maçın sonucunu merak ediyorsun? Skor tahminini yorumlara yaz.\n\n"
+            + "\n\nBugün hangi maçın sonucunu merak ediyorsun?\n\n"
             "@mansetotesispor\n#süperlig #fikstür #futbol #maçgünü #ManşetÖtesiSpor")
 
 
@@ -4755,6 +4764,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
                 + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+                + hat_trick_line(goals)
                 + (detail_txt + "\n" if detail_txt else "")
                 + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
                 f"@mansetotesispor\n#maçsonucu #{hashtag_lg} #futbol #ManşetÖtesiSpor"
@@ -8082,7 +8092,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 logos_for=lambda it: takim_logo.news_logos(it.get("title", ""), it.get("sum", "")))
             if res:
                 cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
-                       + "\n\nBugünün en büyük spor haberi hangisiydi? Numarasını yaz.\n\n"
+                       + "\n\nBugünün en büyük spor haberi hangisiydi?\n\n"
                        "@mansetotesispor\n#spor #futbol #günözeti #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, "day_list"):
                     write_step_summary("REEL - GÜNÜN LİSTESİ", f"{len(items)} manşet", "Telifsiz stok video")
@@ -8183,6 +8193,7 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
             caption = sanitize_and_validate_caption(
                 f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
                 + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+                + hat_trick_line(goals)
                 + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
                 "@mansetotesispor\n#maçsonucu #futbol #ManşetÖtesiSpor")
             publish_reel(push_reel_to_github(), caption)
