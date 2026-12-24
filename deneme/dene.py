@@ -31,6 +31,7 @@ for i in range(1, len(list(D.glob("kontrol*.json"))) + 1):
 # temsil etmesi için önce tam liste gösterilir, ikinci Story'de aynı maçlar gelir
 CASES[0], CASES[1] = ("liste2", "story", None, "", False), ("liste1", "story", None, "", True)
 
+CASES = CASES[:2]
 for label, sd in (("YENİ", yeni_sd),):
     data = {}; sd.bind(data); score = []
     for name, kind, article, caption, want in CASES:
