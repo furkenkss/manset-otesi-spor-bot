@@ -187,7 +187,7 @@ _PROMPT = (
     "içeriği saklayan başlık (\"rakamlar belli oldu\", \"flaş açıklama\").\n"
     "Kim ve ne belliyse dil abartılı olsa da \"anlasiliyor\": true.\n"
     "\"ana_kisi\": olayın başına geldiği TEK kişinin (transfer olan, ayrılan, sakatlanan, tutuklanan vb.) METİN'de geçen adı; "
-    "olay bir kişiyle ilgili değilse ya da birden çok kişi eşit ağırlıktaysa boş.\n"
+    "olay tanınmış bir kişiyle ilgili değilse (kaza kurbanı gibi sıradan kişiler için de) ya da birden çok kişi eşit ağırlıktaysa boş.\n"
     "Öğrenmiyorsa \"baslik\" alanına METİN'deki gerçek adlarla, ne olduğunu açıkça söyleyen, en çok 120 karakterlik, ünlemsiz, "
     "doğru Türkçe karakterli (ç ğ ı ö ş ü) tek bir cümle başlık yaz. Haberin konusunu ve eski başlıktaki kulüp/kurum adını koru. "
     "Yalnız METİN'de geçen ad ve sayıları kullan, tahmin etme. Metin kim/ne olduğunu söylemiyorsa \"baslik\" boş kalsın. "
@@ -221,11 +221,18 @@ def _added_words(new: str, orig: str) -> list[str]:
 def _missing_person(res: dict, title: str, text: str) -> bool:
     """Gemini'nin "olayın kişisi" dediği ad metinde var ama başlıkta yok."""
     words = str(res.get("ana_kisi") or "").split()
+    if not _MOVE_RE.search(title):
+        return False
     if not words or len(words) > 4 or not all(w[0].isupper() or w in ("de", "da", "van", "von", "di") for w in words):
         return False
     low = _nh._tr_lower(title)
     in_text = _nh._tr_lower(words[-1]) in _nh._tr_lower(text)
     return in_text and not any(_nh._stem_in(w, low, w.isupper()) for w in words if len(w) >= 3)
+
+
+# Kişi adının şart olduğu haber: transfer/ayrılık/sözleşme (kaza kurbanı gibi sıradan kişiler şart değil)
+_CLUB_RE = re.compile(r"Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Başakşehir|Göztepe|Samsunspor|Kasımpaşa|Gençlerbirliği|Konyaspor|Rizespor")
+_MOVE_RE = re.compile(r"transfer|menajer|imza|sözleşme|teklif|ayrıl|istifa|sakat|dönüyor|kalıyor|gidiyor|geliyor|kadro|alın", re.IGNORECASE)
 
 
 def valid_title(new: str, orig: str, text: str) -> tuple[bool, str]:
@@ -238,9 +245,9 @@ def valid_title(new: str, orig: str, text: str) -> tuple[bool, str]:
         return False, "metinde olmayan sayı"
     if not re.search("[çğıöşü]", _nh._tr_lower(new)):
         return False, "Türkçe karakter yok"
-    old_names = [w for w in (_strip_suffix(x.strip("'‘’\"")) for x in orig.split()) if len(w) >= 4 and w[0].isupper() and w.lower() not in _COMMON]
-    if old_names and not any(_nh._stem_in(w, _nh._tr_lower(new), w.isupper()) for w in old_names):
-        return False, "eski başlıktaki adların hiçbiri kalmadı"
+    clubs = _CLUB_RE.findall(orig)
+    if clubs and not any(_nh._tr_lower(c) in _nh._tr_lower(new) for c in clubs):
+        return False, "başlıktaki kulüp kayboldu"
     low = _nh._tr_lower(text)
     for word in _added_words(new, orig):
         if not _nh._stem_in(word, low, word.isupper()):
@@ -290,6 +297,10 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
         _CLEARED.add(title)
         return True
     new = str(res.get("baslik") or "").strip().strip('"“”').rstrip(".")
+    if (not new or _nh._tr_lower(new) == _nh._tr_lower(title)) and not _hides(title) and not _missing_person(res, title, text) \
+            and (res["anlasiliyor"] or new):  # "anlaşılmıyor" deyip aynı başlığı veren yanıt çelişkilidir
+        _CLEARED.add(title)
+        return True
     ok, why = valid_title(new, title, text)
     if ok and _missing_person(res, new, text):
         ok, why = False, "asıl kişinin adı yok"

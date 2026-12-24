@@ -62,6 +62,12 @@ assert not run(t3, gen({"anlasiliyor": True, "ana_kisi": "Alexander Sörloth", "
 for bad in ("Galatasaray Alexander Sorloth icin devreye girmis durumda", "Alexander Sörloth için transfer görüşmeleri başladı"):
     assert not run(T2, gen({"anlasiliyor": False, "baslik": bad}))[0], bad
 
+# Sıradan kişinin adı şart değil; "anlaşılmıyor" deyip aynı başlığı vermek haberi eletmez
+t4 = "Tekirdağ'da kamyon ile otomobil kafa kafaya çarpıştı: 1 ölü"
+assert run(t4, gen({"anlasiliyor": True, "ana_kisi": "Ali Veli", "baslik": ""}), full="Kazada Ali Veli öldü.")[0]
+t5 = "Akkuyu NGS'de tarihi adım: Fiziksel başlatma başlıyor"
+assert run(t5, gen({"anlasiliyor": False, "baslik": t5}))[0]
+
 # Anlaşılır haber olduğu gibi kalır
 t = "Kenan Yıldız Juventus ile sözleşme uzattı"
 ok, art = run(t, gen({"anlasiliyor": True, "baslik": ""}))
