@@ -115,19 +115,10 @@
     "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
     "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu",
     "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
-    "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174"
+    "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
+    "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
-      "title_orig": "Galatasaray'da Boteli gelişmesi! İşte yeni transfer formülü",
-      "sum": "Galatasaray'da ara transfer dönemi için çalışmalar hız kazandı. Sarı-kırmızılılarda takımdan ayrılacak isimler kadar yapılacak transferlerde netleşmeye başladı. Hücum hattını genç ve potansiyelli bir golcüyle güçlendirmek isteyen sarı-kırmı",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu",
-      "img": "https://iaaspr.tmgrup.com.tr/46955d/1200/1200/0/0/1170/1170?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasarayda-boteli-gelismesi-iste-yeni-transfer-formulu-1797977003286.jpg",
-      "d": "2026-12-23"
-    },
     {
       "category": "RESMİ TRANSFER",
       "source": "AjansSpor",
@@ -298,6 +289,16 @@
       "link": "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ardatjpg-QnSz8Ch8XkuzGrqOJZ2zOg.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Galatasaraylı yıldızın menajerinden transfer itirafı. \"Türkiye'den isteyenler var\"",
+      "title_orig": "Galatasaraylı yıldızın menajerinden olay transfer itirafı! \"Türkiye'den isteyenler var\"",
+      "sum": "Galatasaray'da ara transfer döneminim başlamasına az bir süre kala çalışmalar tüm hızıyla devam ediyor. Sarı-kırmızılılarda gelecek ve gidecek oyuncularla ilgili planlamalar sürüyor. Öte yandan Cimbom'un yıldız futbolcusu hakkında dikkat çe",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
+      "img": "https://iaaspr.tmgrup.com.tr/589149/1200/1200/131/0/664/533?u=https://iaspr.tmgrup.com.tr/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var-1798102602971.jpeg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -341,17 +342,17 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 3,
+      "reels": 4,
       "posts": 4,
       "stories": 8,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T08:42:44.582560+03:00",
+  "last_post_iso": "2026-12-24T12:25:11.967423+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "FUTBOL",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -617,6 +618,20 @@
         "zirvesinde"
       ],
       "title": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak"
+    },
+    {
+      "ts": 1798104525.5402102,
+      "kw": [
+        "galatasaraylı",
+        "isteyenler",
+        "itirafı",
+        "menajerinden",
+        "olay",
+        "transfer",
+        "türkiye",
+        "yıldızın"
+      ],
+      "title": "Galatasaraylı yıldızın menajerinden olay transfer itirafı! \"Türkiye'den isteyenler var\""
     }
   ],
   "posted_scores": [
@@ -671,7 +686,7 @@
     "2117": 1798060662.458984,
     "1313": 1798031625.2373374,
     "breaking-08": 1798100654.5546665,
-    "0924": 1798017899.008754,
+    "0924": 1798104311.9684455,
     "breaking-09": 1797932816.0500948,
     "breaking-10": 1798021433.6363041,
     "1139": 1798025988.6207542,
@@ -987,6 +1002,10 @@
       [
         1798103829.3,
         "story"
+      ],
+      [
+        1798104525.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1001,14 +1020,14 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "3c5d931237",
+    "last_tagset": "eb61395493",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1090,6 +1109,10 @@
       [
         1798097338.6,
         "67922a9e0b8df632"
+      ],
+      [
+        1798104525.4,
+        "2837b16fc160c843"
       ]
     ],
     "cooldown_warmup": true,
@@ -1122,14 +1145,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "TBF Başkanı Türkoğlu, Dünya Basketbol Günü'nü kutladı",
-      "s": "Türkiye Basketbol Federasyonu (TBF) Başkanı Hidayet Türkoğlu, 21 Aralık Dünya Basketbol Günü için kutlama mesajı yayımladı. | Anadolu Ajansı",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-21",
       "t": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor",
@@ -1433,6 +1450,12 @@
       "t": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak",
       "s": "Gazeteci Doğan Gündoğdu, Arda Turan'ı yakından takip eden bir Premier Lig kulübünün, nisan ayında teklif hazırlığında olduğunu yazdı. Turan, anlaşma sağlaması halinde dünyanın 12 numaralı ligi olan Ukrayna Premier Ligi'nden, 1 numaralı ligi",
       "c": "FUTBOL"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Galatasaraylı yıldızın menajerinden transfer itirafı. \"Türkiye'den isteyenler var\"",
+      "s": "Galatasaray'da ara transfer döneminim başlamasına az bir süre kala çalışmalar tüm hızıyla devam ediyor. Sarı-kırmızılılarda gelecek ve gidecek oyuncularla ilgili planlamalar sürüyor. Öte yandan Cimbom'un yıldız futbolcusu hakkında dikkat çe",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1456,8 +1479,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 68,
-      "other": 26
+      "publish": 72,
+      "other": 27
     }
   },
   "video_specials": {
@@ -1902,7 +1925,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 15,
+        "onay": 16,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1984,6 +2007,10 @@
       [
         1798097507.0,
         "1195813192788918"
+      ],
+      [
+        1798104560.7,
+        "1756761519242054"
       ]
     ]
   },
