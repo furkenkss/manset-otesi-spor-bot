@@ -4797,6 +4797,17 @@ def fetch_article_image_with_backup(article: dict, out_img: Path, backup_article
     return _unsplash_fallback_image(article, out_img)
 
 
+def _stock_photo_fits(article: dict, out_img: Path, rec: dict) -> bool:
+    """Temsili stok fotoğraf da habere uymalı; uymazsa atfı silinir ve sıradaki yedeğe (tasarım) geçilir."""
+    import video_reels as _vr
+    ok, why = gorsel_secimi.check_photo(out_img, article, requests)
+    if not ok:
+        print(f"Temsili fotoğraf kullanılmadı ({why})")
+        if rec in _vr.PENDING_LICENSES:
+            _vr.PENDING_LICENSES.remove(rec)
+    return ok
+
+
 def _unsplash_fallback_image(article: dict, out_img: Path) -> bool:
     """Haberin ve yedek haberlerin fotoğrafı yoksa/kalitesizse Unsplash'ten konuya uygun yüksek çözünürlüklü
     temsili fotoğraf (UNSPLASH_ACCESS_KEY varsa). Ölüm/afet/suç gibi hassas haberde temsili fotoğraf yanıltıcı
@@ -4806,7 +4817,8 @@ def _unsplash_fallback_image(article: dict, out_img: Path) -> bool:
         text = f"{article.get('title', '')} {article.get('summary', '')}".lower()
         if _SPORT_STOCK_SENSITIVE_RE.search(text) or names_specific_subject(article):
             return False  # temsili foto belirli kişi/kulüp haberinde yanıltıcı
-        return _vr.fetch_unsplash_photo(pick_pixabay_queries(article), out_img) is not None
+        rec = _vr.fetch_unsplash_photo(pick_pixabay_queries(article), out_img)
+        return rec is not None and _stock_photo_fits(article, out_img, rec)
     except Exception as exc:
         print(f"Unsplash yedeği atlandı: {exc}")
         return False
@@ -7135,6 +7147,16 @@ def _publisher_video_blocked(*texts: str) -> bool:
     return any(b in low for b in PUBLISHER_VIDEO_BLOCK)
 
 
+def _publisher_video_fits(article: dict, path: Path, portrait_crop: bool) -> bool:
+    """Yayıncı videosu da net ve habere uygun olmalı (gorsel_secimi.check_videos); değilse fotoğraflı Reels."""
+    import video_reels as _vr
+    duration = (_vr.probe_media(path) or {}).get("duration", 0)
+    ok, why = gorsel_secimi.check_videos([(path, duration)], article, portrait_crop=portrait_crop)[0]
+    if not ok:
+        print(f"Yayıncı videosu kullanılmadı: {why}")
+    return ok
+
+
 def fetch_publisher_video(article: dict, out_mp4: Path) -> bool:
     """Haber sayfasında yayıncının doğrudan verdiği .mp4 videoyu indirir (m3u8/canlı yayın atlanır).
     beIN (ve Digiturk/DAZN) görüntüsü kullanılmaz: kaynak, link, video adresi ya da sayfada videonun çevresinde
@@ -7177,7 +7199,7 @@ def fetch_publisher_video(article: dict, out_mp4: Path) -> bool:
             out_mp4.write_bytes(bytes(buf))
             info = video_reels.probe_media(out_mp4)
             v = info.get("video") or {}
-            if info.get("duration", 0) >= 4.0 and v.get("w", 0) >= 480:
+            if info.get("duration", 0) >= 4.0 and v.get("w", 0) >= 480 and _publisher_video_fits(article, out_mp4, portrait_crop=False):
                 print(f"Haberin yayıncı videosu bulundu ({len(buf)//1024} KB, {info['duration']:.1f} sn): {v_url[:90]}")
                 return True
     except Exception as exc:
