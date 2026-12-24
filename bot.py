@@ -72,6 +72,7 @@ import takim_logo
 import kart_anim
 import tr_names
 import yollar_ayrildi
+import kulup_duyuru
 from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
@@ -8179,6 +8180,58 @@ def _publish_spor_breaking(b_article: dict, is_major: bool, data: dict, now_tr: 
 BREAKING_MAX_TRIES = 6
 
 
+def try_club_announcement(mode: str, now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """Kulübün resmi sitesindeki açıklamayı bu haber turunun YERİNE paylaşır (kulup_duyuru.py). demo: yalnız deneme modu,
+    yaş ve sıklık sınırı olmadan en yeni 3 açıklama."""
+    if not demo and (os.getenv("ACIL_HABER") or not kulup_duyuru.quota_ok(data, now_tr)):
+        return False
+    items = kulup_duyuru.fetch_items(data, None if demo else now_tr)
+    items = sorted(items, key=lambda x: x["published"], reverse=True)
+    if demo:
+        items = [i for i in items if kulup_duyuru.wanted(i["title"], i["body"])][:3]
+    else:
+        items = kulup_duyuru.pick(items, data, now_tr)
+    done = False
+    for item in items:
+        print(f"[KULÜP DUYURUSU] {item['club']}: {item['title']} ({item['published']:%d.%m %H:%M})")
+        if not demo and _is_duplicate_event_24h(item["title"], item["body"], data.get("today_items", [])):
+            print("[KULÜP DUYURUSU] aynı olay haber olarak paylaşılmış, atlanıyor.")
+            kulup_duyuru.mark(data, item)
+            save_posted(data)
+            continue
+        if not kulup_duyuru.build_card(item, POST_IMAGE):
+            print("[KULÜP DUYURUSU] kart kurulamadı (logo yok ya da metin sığmıyor).")
+            continue
+        caption = kulup_duyuru.caption(item)
+        if demo:
+            print(caption)
+        son_denetim.current_article = {"title": item["title"], "summary": item["body"], "link": item["url"],
+                                       "source": item["club"], "category": kulup_duyuru.branch(item)}
+        ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), caption)
+        if demo:
+            done = done or bool(ok)
+            continue
+        if not ok:
+            if not son_denetim.turn_skipped():
+                kulup_duyuru.mark(data, item)  # reddedilen duyuru her turda yeniden denenmesin
+                save_posted(data)
+            return False
+        kulup_duyuru.mark(data, item, now_tr)
+        title = f"{item['club']}: {item['title']}"
+        data["urls"].append(item["url"])
+        record_recent_topic(data, title)
+        data["today_items"].append({"category": kulup_duyuru.branch(item), "source": item["club"], "title": title,
+                                    "sum": item["body"][:240], "link": item["url"]})
+        counts = data["daily_counts"].setdefault(now_tr.strftime("%Y-%m-%d"), {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
+        key = "breaking" if mode == "breaking" else "posts"
+        counts[key] = counts.get(key, 0) + 1
+        data["last_post_iso"] = now_tr.isoformat()
+        save_posted(data)
+        write_step_summary("KULÜP DUYURUSU", item["title"], item["club"])
+        return True
+    return done
+
+
 def _run_breaking(candidates: list, data: dict, now_tr: datetime, date_str: str) -> bool:
     """Son dakika turu. Seçilen aday elenirse (tekrar, metin/uygunluk denetimi, son denetim) tur boşa gitmez: sıradaki aday
     denenir; tarayıcının bulduğu haberde bu, aynı olayın başka kaynaktaki hâlidir. Yayınlandıysa True."""
@@ -8305,6 +8358,12 @@ def main():
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
         elif not try_daily_series_reel(now_tr, data, demo=True):
             print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
+    if FORCE_MODE == "kulup_duyuru":  # yalnız deneme modu
+        if not DRY_RUN:
+            print("::error::kulup_duyuru modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not try_club_announcement("post", now_tr, data, demo=True):
+            print("::warning::Deneme: kulüp duyurusu paylaşılabilir bulunamadı.")
         return
     if FORCE_MODE == "yollar_ayrildi":
         run_departure_demo(now_tr, data)
@@ -8436,6 +8495,8 @@ def main():
         if mode in ("post", "breaking") and son_denetim.run_special(try_football_results, mode, now_tr, data):
             return
         if son_denetim.run_special(try_big_club_matchday_card, now_tr, data, date_str):
+            return
+        if mode in ("post", "breaking") and son_denetim.run_special(try_club_announcement, mode, now_tr, data):
             return
     elif mode == "reel":
         # Gecenin son Reels turunda seri önce gelir (biten maçın skoru zaten ilk maddesi); skor kartı sonraki turda çıkar
