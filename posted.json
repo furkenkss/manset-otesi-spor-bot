@@ -116,19 +116,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu",
     "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
     "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
-    "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var"
+    "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
+    "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430"
   ],
   "today_items": [
-    {
-      "category": "RESMİ TRANSFER",
-      "source": "AjansSpor",
-      "title": "Richarlison imzayı attı: İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
-      "title_orig": "Richarlison imzayı attı! İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
-      "sum": "Trabzonspor,Tottenham'ın Brezilyalı yıldızı Richarlison'un transferini bitirdi. 29 yaşındaki yıldızın dün akşam kendisini bordo mavilil renklere bağlayan sözleşmeye imza attığı kaydedildi. Google'da tercih edilen kaynak olarak ekleyin Trabz",
-      "link": "https://ajansspor.com/haber/richarlison-imzayi-atti-iste-trabzonsporun-yeni-transferinin-sozlesme-suresi-ve-maliyeti-741710",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/595696f2-e3c2-4d62-bf09-e320b2d2d3da.jpeg",
-      "d": "2026-12-23"
-    },
     {
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
@@ -299,6 +290,14 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
       "img": "https://iaaspr.tmgrup.com.tr/589149/1200/1200/131/0/664/533?u=https://iaspr.tmgrup.com.tr/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var-1798102602971.jpeg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak",
+      "sum": "Haftanın açılış müsabakasında Bahçeşehir Koleji, Trabzonspor'u konuk edecek. Sinan Erdem Spor Salonu'ndaki mücadele, saat 19.00'da başlayacak. Türkiye Basketbol Federasyonunun açıklamasına göre, ligde 13. haftanın programı şöyle: 19.00 Bahç",
+      "link": "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-13-haftanin-perdesi-yarin-acilacak/4169430",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -344,15 +343,15 @@
     "2026-12-24": {
       "reels": 4,
       "posts": 4,
-      "stories": 8,
+      "stories": 9,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T12:25:11.967423+03:00",
   "last_breaking_iso": "2026-12-23T19:24:14.559381+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -394,18 +393,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798022487.5699546,
-      "kw": [
-        "anadolu",
-        "dozier",
-        "efes",
-        "fernando",
-        "maccabi",
-        "öncesi"
-      ],
-      "title": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber!"
-    },
     {
       "ts": 1798025432.334331,
       "kw": [
@@ -617,6 +604,19 @@
         "yıldızın"
       ],
       "title": "Galatasaraylı yıldızın menajerinden olay transfer itirafı! \"Türkiye'den isteyenler var\""
+    },
+    {
+      "ts": 1798108971.9200678,
+      "kw": [
+        "açılacak",
+        "basketbol",
+        "haftanın",
+        "ligi",
+        "perdesi",
+        "süper",
+        "yarın"
+      ],
+      "title": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak"
     }
   ],
   "posted_scores": [
@@ -665,7 +665,7 @@
     "1827": 1798050579.1144748,
     "0912": 1798103669.6371534,
     "1942": 1798054977.3445067,
-    "1039": 1798022384.1591,
+    "1039": 1798108785.509949,
     "1127": 1798025269.5328658,
     "2039": 1798058387.7953136,
     "2117": 1798060662.458984,
@@ -692,10 +692,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797936128.4,
-        "story"
-      ],
       [
         1797939160.5,
         "feed"
@@ -987,6 +983,10 @@
       [
         1798104525.4,
         "feed"
+      ],
+      [
+        1798108971.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1128,12 +1128,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "RAMS Park'taki zemin yenileme çalışmaları devam ediyor",
-      "s": "Trendyol Süper Lig'in 16. haftasında Galatasaray, sahasında karşılaştığı Corendon Alanyaspor ile 1-1 berabere kaldı. Mücadelenin hemen ardından RAMS Park'ta zemin yenileme çalışmaları için harekete geçildi. Mücadelenin bitiş düdüğüyle birli",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-21",
       "t": "Beşiktaş derbisi öncesi Fenerbahçe'de iki eksik belli oldu",
@@ -1437,6 +1431,12 @@
       "t": "Galatasaraylı yıldızın menajerinden transfer itirafı. \"Türkiye'den isteyenler var\"",
       "s": "Galatasaray'da ara transfer döneminim başlamasına az bir süre kala çalışmalar tüm hızıyla devam ediyor. Sarı-kırmızılılarda gelecek ve gidecek oyuncularla ilgili planlamalar sürüyor. Öte yandan Cimbom'un yıldız futbolcusu hakkında dikkat çe",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak",
+      "s": "Haftanın açılış müsabakasında Bahçeşehir Koleji, Trabzonspor'u konuk edecek. Sinan Erdem Spor Salonu'ndaki mücadele, saat 19.00'da başlayacak. Türkiye Basketbol Federasyonunun açıklamasına göre, ligde 13. haftanın programı şöyle: 19.00 Bahç",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1460,8 +1460,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 72,
-      "other": 28
+      "publish": 75,
+      "other": 29
     }
   },
   "video_specials": {
@@ -1906,7 +1906,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 16,
+        "onay": 17,
         "engel": 2,
         "duzeltme": 1
       }
