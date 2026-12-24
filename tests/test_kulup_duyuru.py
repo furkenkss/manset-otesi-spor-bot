@@ -61,6 +61,14 @@ def test_metin_cumle_ortasindan_kesilmez():
     assert k.excerpt("Noktasız metin " * 40, 100) == ""
 
 
+def test_aciklama_ilk_satiri_son_denetimden_gecer():
+    for title in ("Kamuoyuna duyuru", "Yuvana hoş geldin Ekrem Memnun!"):
+        item = {"club": "Galatasaray", "title": title, "url": "https://www.galatasaray.org/haber/basketbol/a/1",
+                "body": "Başantrenörü Frédéric Dusart ile yollarımızı ayırma kararı alınmıştır."}
+        first = k.caption(item).split("\n")[0]
+        assert not k.isimsiz.find(first) and ("Dusart" in first or "Ekrem" in first)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

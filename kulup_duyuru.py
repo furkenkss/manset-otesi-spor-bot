@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 import kalite
 import requests
 
+import isimsiz
 import takim_logo
 import yollar_ayrildi
 
@@ -60,6 +61,9 @@ IMPORTANT_RE = re.compile(
     r"sakatlı|sağlık durumu|ameliyat|tedavi|teknik direktör|başantrenör|görevine|atama|disiplin|pfdk|tahkim|tff|uefa|mhk|"
     r"hakem|\bdava|\bceza(?!yir)|kongre|seçim|\bkap\b|bildirim|yalanla|asılsız|hoş ?geldin|sağlık raporu")
 SKIP_RE = re.compile(r"antrenman|idman|bayram|kutlu olsun|yıl ?dönümü|anıyoruz|anma|başsağlığı|vefat|geçmiş olsun ziyaret|basın toplantısı saati|akreditasyon|:\s*[\"“]")  # sondaki: röportaj başlığı (Okan Buruk: "...")
+
+
+GENERIC_RE = re.compile(r"^(?:(?:kamuoyuna|kamuya|basına|ve|önemli|resmi)\s+)*(?:duyuru\w*|açıklama\w*|saygıyla duyurulur)\W*$")
 
 
 def _low(s: str) -> str:
@@ -205,8 +209,11 @@ def mark(data: dict, item: dict, now: datetime | None = None) -> None:
 
 def caption(item: dict) -> str:
     c = CLUBS[item["club"]]
-    title = item["title"].strip()
-    return (f"{c['iyelik']} resmi açıklaması\n\n{title}\n\n“{excerpt(item['body'], 900)}”\n\n"
+    title, text = item["title"].strip(), excerpt(item["body"], 900)
+    # İlk satır kim/ne olduğunu söylemeli (isimsiz.py): "Kamuoyuna duyuru" gibi genel başlıkta kulübün ilk cümlesi yazılır
+    if GENERIC_RE.search(_low(title)) or not isimsiz.has_name(title):
+        title = _SENT_RE.split(text)[0]
+    return (f"{c['iyelik']} açıklaması: {title}\n\n“{text}”\n\n"
             f"Kaynak: {c['site']}\n\n{c['etiket']}{TAGS.get(branch(item), '')} #SporHaberleri")
 
 
