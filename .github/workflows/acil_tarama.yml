@@ -8,6 +8,11 @@ on:
     - cron: '4-59/5 4-22 * * *'
   workflow_dispatch:
     inputs:
+      silinen_onay:
+        description: 'Silinen gönderi sigortası: çok sayıda silmeyi onaylıyorum'
+        required: false
+        default: false
+        type: boolean
       dry_run:
         description: 'Deneme: bulduğunu yazar, ana botu BAŞLATMAZ'
         required: false
@@ -18,12 +23,11 @@ permissions:
   contents: read
   actions: write   # ana botu workflow_dispatch ile başlatmak için
 
-concurrency:
-  group: acil-spor-tarama
-  cancel-in-progress: true
-
 jobs:
   tara:
+    concurrency:
+      group: acil-spor-tarama
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -46,3 +50,50 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ (github.event_name == 'schedule' || !inputs.dry_run) && '0' || '1' }}
         run: python acil_tarama.py
+
+  # Instagram'dan elle silinen gönderinin Facebook/Story/YouTube kopyalarını siler (silinen_esitle.py)
+  silinen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    concurrency:
+      group: silinen-esitle
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run && !inputs.silinen_onay) && github.ref_name || github.event.repository.default_branch }}
+      - name: Paketler
+        run: timeout 120 pip install -q --timeout 15 requests
+      - name: Silinenleri eşitle
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SILINEN_ONAY: ${{ inputs.silinen_onay && '1' || '0' }}
+          SILINEN_THROTTLE: ${{ (!inputs.silinen_onay && (github.event_name == 'schedule' || !inputs.dry_run)) && '1' || '0' }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || !inputs.dry_run || inputs.silinen_onay) && '0' || '1' }}
+        run: python silinen_esitle.py
+      - name: Durumu kaydet
+        if: always() && (github.event_name == 'schedule' || !inputs.dry_run || inputs.silinen_onay)
+        run: |
+          [ -f silinen.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add silinen.json
+          git diff --staged --quiet && exit 0
+          git commit -qm "chore: update silinen.json"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "::error::silinen.json gonderilemedi"
+          exit 1

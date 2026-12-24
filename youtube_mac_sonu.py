@@ -28,6 +28,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import silinen_esitle
+
 STATE_KEY = "youtube_mac_sonu"
 KINDS = {"match_end", "match_flow"}
 DEFAULT_DAILY_MAX = 4
@@ -181,7 +183,7 @@ def _process(posted_path: Path, telegram_fn, uploader) -> None:
                 uploader.last_error, url = type(exc).__name__, None
             if url:
                 ts = round(time.time(), 1)
-                uploaded[item["key"]] = [ts, url]
+                uploaded[item["key"]] = [ts, url, silinen_esitle.caption_key(item["description"])]
                 state["log"].append([ts, day, item["key"]])
                 print(f"Maç sonu Shorts YouTube'da: {url}")
                 continue
