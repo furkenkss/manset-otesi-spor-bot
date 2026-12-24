@@ -342,8 +342,8 @@
     },
     "2026-12-24": {
       "reels": 3,
-      "posts": 3,
-      "stories": 5,
+      "posts": 4,
+      "stories": 6,
       "breaking": 0,
       "originals": 1
     }
@@ -386,25 +386,12 @@
     ],
     "2026-12-24": [
       "original_am",
-      "nba_results_morning"
+      "nba_results_morning",
+      "daily_fixture_noon"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798008866.3023574,
-      "kw": [
-        "attı",
-        "imzayı",
-        "maliyeti",
-        "richarlison",
-        "sözleşme",
-        "süresi",
-        "trabzonspor",
-        "transferinin"
-      ],
-      "title": "Richarlison imzayı attı! İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti..."
-    },
     {
       "ts": 1798018448.4830792,
       "kw": [
@@ -683,7 +670,6 @@
     "2039": 1798058387.7953136,
     "2117": 1798060662.458984,
     "1313": 1798031625.2373374,
-    "0712": 1797923571.753854,
     "breaking-08": 1798014241.8406,
     "0924": 1798017899.008754,
     "breaking-09": 1797932816.0500948,
@@ -697,7 +683,7 @@
     "2137": 1798061885.4656515,
     "2223": 1798064636.9578774,
     "0633": 1798094042.83962,
-    "0724": 1798010687.3461363,
+    "0724": 1798097123.3428912,
     "1212": 1798027989.8051481,
     "1603": 1798041839.5162752,
     "1433": 1798056254.9371517,
@@ -706,10 +692,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797924043.1,
-        "feed"
-      ],
       [
         1797925538.8,
         "story"
@@ -1001,6 +983,14 @@
       [
         1798094431.4,
         "story"
+      ],
+      [
+        1798097338.6,
+        "feed"
+      ],
+      [
+        1798097474.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1011,11 +1001,11 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798090965.1,
-      "usage": 39,
+      "ts": 1798097123.3,
+      "usage": 37,
       "total": 100
     },
-    "last_tagset": "3c97797728",
+    "last_tagset": "3c5d931237",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
@@ -1025,14 +1015,6 @@
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798007881.9,
-        "b0d9e4e163fb6856"
-      ],
-      [
-        1798008866.1,
-        "a6d73b1e10ea02f1"
-      ],
       [
         1798018448.3,
         "81b7336c4b23a961"
@@ -1108,6 +1090,10 @@
       [
         1798094267.9,
         "12ae0e9f30958b5e"
+      ],
+      [
+        1798097338.6,
+        "67922a9e0b8df632"
       ]
     ],
     "cooldown_warmup": true,
@@ -1474,8 +1460,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 53,
-      "other": 20
+      "publish": 61,
+      "other": 23
     }
   },
   "video_specials": {
@@ -1907,7 +1893,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 11,
+        "onay": 13,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1918,10 +1904,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798008899.8,
-        "1527861995904145"
-      ],
       [
         1798018480.0,
         "1232236972797954"
@@ -1989,6 +1971,10 @@
       [
         1798094447.6,
         "1818126245915783"
+      ],
+      [
+        1798097507.0,
+        "1195813192788918"
       ]
     ]
   },
