@@ -103,4 +103,16 @@ for t in ("60 saniyede ekonomide bugün (24 Aralık 2026)", "24 Aralık 2026 tar
     assert not run(t, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True}))[0], t
 assert not isimsiz.is_digest("Asgari ücret toplantısında öne çıkan rakam: 36 bin 521 lira")
 
+# Merak sözlü transfer/ayrılık başlığında başka kulüp adı ya da cümle başı sözcüğü kişi adı yerine geçmez (24.12.2026)
+OK = gen({"anlasiliyor": True, "ana_kisi": "", "baslik": ""})
+for t in ("Göztepe'den transferde dev çalım. Samsunspor istiyordu", "Galatasaray'da flaş ayrılık: Resmen açıklandı",
+          "Galatasaray'da flaş istifa: KAP'a bildirildi", "Kasımpaşa'dan bomba transfer"):
+    assert isimsiz.find(t) and not run(t, OK)[0], t
+# Adı ya da öznesi belli gerçek başlıklar elenmez
+for t in ("Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gelişmesi", "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
+          "Nübel'den flaş Süper Lig itirafı", "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
+          "Samsunspor'un transfer yasağında flaş gelişme", "Göztepe sürpriz yaptı: Kasımpaşa'yı deplasmanda yendi",
+          "Paribu'dan sürpriz teklif: Borsa devri için imza atıldı", "Galatasaray'a Osimhen müjdesi! Almanya'daki doktoru konuştu"):
+    assert not isimsiz.find(t) and run(t, OK)[0], t
+
 print("TÜM TESTLER GEÇTİ")
