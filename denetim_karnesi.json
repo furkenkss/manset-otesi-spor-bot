@@ -1,8 +1,8 @@
 {
  "gemini": {
   "gun": "2026-12-24",
-  "toplam": 9,
-  "guclu": 7
+  "toplam": 18,
+  "guclu": 8
  },
  "bakilan": {
   "18040845290893934": {
@@ -28,15 +28,42 @@
   "18041659901855948": {
    "gun": "2026-12-24",
    "sorun": []
+  },
+  "18116796800147145": {
+   "gun": "2026-12-24",
+   "sorun": [
+    "tik_tuzagi"
+   ]
+  },
+  "18165027946503447": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18152181853603792": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18040794080855230": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18135143807495073": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18043442648894622": {
+   "gun": "2026-12-24",
+   "sorun": []
   }
  },
  "gunler": {
   "2026-12-24": {
-   "denetlenen": 5,
-   "kacan": 2,
+   "denetlenen": 11,
+   "kacan": 3,
    "turler": {
     "bozuk": 1,
-    "yarim_baslik": 1
+    "yarim_baslik": 1,
+    "tik_tuzagi": 1
    }
   }
  },
@@ -50,6 +77,11 @@
    "gun": "2026-12-24",
    "tur": "yarim_baslik",
    "ne": "Başlık 'istediğini...' şeklinde eksik bir ifadeyle bitiyor."
+  },
+  {
+   "gun": "2026-12-24",
+   "tur": "tik_tuzagi",
+   "ne": "Haberin içeriği 2027 veya 2028'de gerçekleşecek bir transferi anlatırken başlıkta 'geçecek' ifadesiyle acil ve kesin bir transfer gerçekleşmiş algısı yaratılıyor."
   }
  ]
 }
