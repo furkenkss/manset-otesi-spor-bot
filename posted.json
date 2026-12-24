@@ -419,18 +419,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798056549.2897282,
-      "kw": [
-        "galatasaray",
-        "kaldı",
-        "kupası",
-        "turuna",
-        "türkiye",
-        "ziraat"
-      ],
-      "title": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı"
-    },
-    {
       "ts": 1798058579.0106926,
       "kw": [
         "aday",
@@ -687,7 +675,9 @@
     "2026-12-22",
     "2026-12-23"
   ],
-  "score_retries": {},
+  "score_retries": {
+    "2026-12-24|gecenin_sonuclari": 1
+  },
   "run_slots": {
     "breaking-04": 1798086239.252009,
     "0504": 1798088732.5553463,
@@ -722,7 +712,7 @@
     "1732": 1798134300.7346327,
     "breaking-18": 1798136632.1306517,
     "1834": 1798137330.4566529,
-    "2022": 1798057370.2203996,
+    "2022": 1798143778.3281353,
     "2137": 1798061885.4656515,
     "2223": 1798064636.9578774,
     "0633": 1798094042.83962,
@@ -737,18 +727,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797968893.9,
-        "feed"
-      ],
-      [
-        1797968993.2,
-        "story"
-      ],
-      [
-        1797970088.0,
-        "feed"
-      ],
       [
         1797971218.2,
         "feed"
@@ -1070,14 +1048,14 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "56d07ee019",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
       [
@@ -1976,7 +1954,7 @@
       },
       "2026-12-24": {
         "onay": 37,
-        "engel": 5,
+        "engel": 6,
         "duzeltme": 1,
         "sonrasi": 2,
         "ikinci": 12
