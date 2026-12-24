@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from datetime import datetime
 
-FOOTER = "Daha fazlası Instagram'da: @mansetotesispor"
+FOOTER = "Her gün yeni video: kanala abone ol.\nDaha fazlası Instagram'da: @mansetotesispor"
 # Süper Lig kulüpleri (logo bilmecesindeki adlarla)
 _TURKISH = {"Galatasaray", "Fenerbahçe", "Beşiktaş", "Trabzonspor", "Başakşehir", "Samsunspor", "Göztepe", "Konyaspor",
             "Kasımpaşa", "Kocaelispor", "Çaykur Rizespor", "Gençlerbirliği", "Alanyaspor", "Gaziantep FK", "Eyüpspor"}
