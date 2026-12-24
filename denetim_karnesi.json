@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2026-12-24",
-  "toplam": 18,
+  "toplam": 25,
   "guclu": 8
  },
  "bakilan": {
@@ -54,16 +54,49 @@
   "18043442648894622": {
    "gun": "2026-12-24",
    "sorun": []
+  },
+  "17905952094386975": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18688284106032741": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "17908607244674588": {
+   "gun": "2026-12-24",
+   "sorun": []
+  },
+  "18112509365195037": {
+   "gun": "2026-12-23",
+   "sorun": []
+  },
+  "18363624625175117": {
+   "gun": "2026-12-23",
+   "sorun": [
+    "celiski"
+   ]
+  },
+  "18142187788746872": {
+   "gun": "2026-12-23",
+   "sorun": []
   }
  },
  "gunler": {
   "2026-12-24": {
-   "denetlenen": 11,
+   "denetlenen": 14,
    "kacan": 3,
    "turler": {
     "bozuk": 1,
     "yarim_baslik": 1,
     "tik_tuzagi": 1
+   }
+  },
+  "2026-12-23": {
+   "denetlenen": 3,
+   "kacan": 1,
+   "turler": {
+    "celiski": 1
    }
   }
  },
@@ -82,6 +115,12 @@
    "gun": "2026-12-24",
    "tur": "tik_tuzagi",
    "ne": "Haberin içeriği 2027 veya 2028'de gerçekleşecek bir transferi anlatırken başlıkta 'geçecek' ifadesiyle acil ve kesin bir transfer gerçekleşmiş algısı yaratılıyor."
+  },
+  {
+   "gun": "2026-12-23",
+   "tur": "celiski",
+   "ne": "Görselde 'SÜPER LİG' etiketi yer almasına rağmen haber Ziraat Türkiye Kupası maçını konu alıyor."
   }
- ]
+ ],
+ "rapor_gunu": "2026-12-24"
 }
