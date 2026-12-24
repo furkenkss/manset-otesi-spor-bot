@@ -343,7 +343,7 @@
     "2026-12-24": {
       "reels": 3,
       "posts": 4,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0,
       "originals": 1
     }
@@ -662,9 +662,8 @@
     "0742": 1798098174.3221605,
     "1727": 1798046890.9194732,
     "1739": 1797961227.2166715,
-    "0842": 1797928975.326414,
     "1827": 1798050579.1144748,
-    "0912": 1798017182.7320657,
+    "0912": 1798103669.6371534,
     "1942": 1798054977.3445067,
     "1039": 1798022384.1591,
     "1127": 1798025269.5328658,
@@ -693,14 +692,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797929144.4,
-        "feed"
-      ],
-      [
-        1797930961.8,
-        "story"
-      ],
       [
         1797932150.2,
         "feed"
@@ -992,6 +983,10 @@
       [
         1798098330.7,
         "story"
+      ],
+      [
+        1798103829.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1002,7 +997,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798097123.3,
+      "ts": 1798103669.6,
       "usage": 37,
       "total": 100
     },
@@ -1461,8 +1456,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 65,
-      "other": 24
+      "publish": 68,
+      "other": 26
     }
   },
   "video_specials": {
@@ -1576,6 +1571,16 @@
       "author": "Qwl",
       "license": "Public domain",
       "license_url": ""
+    },
+    {
+      "at": "2026-12-24T09:17:09Z",
+      "context": "Tarihte bugün: Old Trafford'da Icardi'nin galibiyet golü",
+      "provider": "pixabay",
+      "id": "488718",
+      "page_url": "https://pixabay.com/photos/ball-soccer-ball-soccer-football-488718/",
+      "author": "jarmoluk",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/"
     }
   ],
   "video_clips_used": [
@@ -1588,7 +1593,8 @@
     "wikimedia:126571138",
     "pixabay:488714",
     "pixabay:488700",
-    "wikimedia:4560121"
+    "wikimedia:4560121",
+    "pixabay:488718"
   ],
   "match_previews": {
     "401888220|2026-12-21|trabzonspor|kocaelispor": 1797866886.9173071
@@ -1738,7 +1744,8 @@
       }
     ],
     "done": [
-      "gs-mu-1993"
+      "gs-mu-1993",
+      "gs-mu-2023"
     ],
     "used": {
       "mu-cwc-2008": "2026-12-21",
@@ -1746,7 +1753,8 @@
       "pele-anma-2022": "2026-12-22",
       "gs-juve-2013": "2026-12-23",
       "fb-gs-6-0-2002": "2026-12-23",
-      "gs-mu-1993": "2026-12-24"
+      "gs-mu-1993": "2026-12-24",
+      "gs-mu-2023": "2026-12-24"
     }
   },
   "original_content": {
@@ -1894,7 +1902,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 14,
+        "onay": 15,
         "engel": 2,
         "duzeltme": 1
       }
