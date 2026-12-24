@@ -26,6 +26,7 @@ from pathlib import Path
 import requests
 
 import buffer_tiktok
+import kayit
 import shorts_content
 import shorts_denetim
 import shorts_oyun
@@ -130,6 +131,7 @@ def deliver(video, caption: str) -> bool:
         shorts_denetim.notify(f"⚠️ TikTok yayınının sonucu belli değil, profili kontrol et. {message}\n{title}")
         return True
     print(f"::warning::TikTok'a otomatik yayınlanamadı: {message}")
+    kayit.yaz(f"TikTok otomatik yayını olmadı, video elle yüklenmek üzere Telegram'a gönderildi. {message}\n{title}", "tiktok")
     return send(video, caption, f"⚠️ Otomatik yayın olmadı, bu videoyu elle yükle. {message}"[:600] + "\n" + note)
 
 

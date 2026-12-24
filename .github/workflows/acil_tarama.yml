@@ -97,3 +97,7 @@ jobs:
           done
           echo "::error::silinen.json gonderilemedi"
           exit 1
+
+      - name: Bildirim kaydını kaydet
+        if: always()
+        run: bash .github/scripts/kayit_gonder.sh

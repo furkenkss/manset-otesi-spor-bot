@@ -43,17 +43,6 @@ def _permalink(media_id: str, access_token: str) -> str:
         return ""
 
 
-def send(media_id: str, access_token: str, caption: str, handle: str) -> bool:
-    """Yayınlanan carousel'in linkini yollar. Link okunamazsa profil linki gider."""
-    try:
-        link = _permalink(media_id, access_token) if media_id and account_guard.nonessential_api_allowed() else ""
-        ok = _telegram(message(handle, caption, link))
-        if ok:
-            print("Carousel linki Telegram'a gönderildi.")
-        return ok
-    except Exception as exc:  # noqa: BLE001
-        print(f"Carousel linki atlandı: {type(exc).__name__}")
-        return False
 
 
 def _tr_lower(text: str) -> str:

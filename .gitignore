@@ -10,6 +10,10 @@ story_video.mp4
 matchday_page_*.jpg
 gecenin_sonuclari_*.jpg
 
+# Telegram yerine kayıt (kayit.py): henüz gönderilmemiş notlar
+.bildirim_bekleyen.jsonl
+.bildirim_yeni
+
 # Deneme modu ve ara çıktılar
 dryrun_out/
 dryrun_publish/

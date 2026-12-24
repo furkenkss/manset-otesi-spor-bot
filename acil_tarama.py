@@ -242,13 +242,6 @@ def start_bot(kind: str, reason: str, gap_min: int, dry: bool, now_ts: float, fo
     if found and tries:
         reason += f" • {tries + 1}. deneme"
     print(f"Acil tur başlatıldı: {reason}")
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if tok and chat:
-        try:
-            requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", timeout=15,
-                          json={"chat_id": chat, "text": f"Acil paylaşım başlatıldı: {reason}"})
-        except Exception as exc:  # noqa: BLE001
-            print(f"Telegram bildirimi gönderilemedi: {type(exc).__name__}")
     return True
 
 

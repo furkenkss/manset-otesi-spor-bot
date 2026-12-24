@@ -27,6 +27,9 @@ def main():
     st.requests.post = fake_post
     os.environ["TELEGRAM_BOT_TOKEN"] = "SECRET123"
     os.environ["TELEGRAM_CHAT_ID"] = "42"
+    os.environ.pop("SHORTS_TELEGRAM", None)
+    assert st.send_reel_for_shorts(__file__, "Derbi", "derby") is False  # varsayılan kapalı
+    os.environ["SHORTS_TELEGRAM"] = "1"
     tmp = Path(tempfile.mkdtemp()) / "latest_reel.mp4"
     tmp.write_bytes(b"\x00" * 1000)
 
@@ -44,7 +47,7 @@ def main():
     # Kapatma bayrağı ve eksik anahtar
     os.environ["SHORTS_TELEGRAM"] = "0"
     assert st.send_reel_for_shorts(tmp, "Derbi", "derby") is False
-    os.environ.pop("SHORTS_TELEGRAM")
+    os.environ["SHORTS_TELEGRAM"] = "1"
     os.environ["TELEGRAM_CHAT_ID"] = ""
     assert st.send_reel_for_shorts(tmp, "Derbi", "derby") is False
     os.environ["TELEGRAM_CHAT_ID"] = "42"

@@ -32,7 +32,7 @@ def err(code, sub=0, status=400):
 
 
 class Meta:
-    """Sahte Graph + Telegram."""
+    """Sahte Graph + bildirim kaydı."""
 
     def __init__(self, n=8):
         self.media = {f"m{i}": {"id": f"m{i}", "caption": f"Haber {i} başlığı\n\n#spor", "timestamp": iso(NOW - 3600 * (i + 1)),
@@ -64,9 +64,9 @@ class Meta:
             return self.media_error
         return Resp({"id": path}) if path in self.media else err(100, 33)
 
-    def post(self, url, json=None, **kw):
-        self.sent.append(json["text"])
-        return Resp({"ok": True})
+    def note(self, text, tur="info"):
+        self.sent.append(text)
+        return True
 
 
 class Base(unittest.TestCase):
@@ -78,7 +78,7 @@ class Base(unittest.TestCase):
         for p in (mock.patch.dict(os.environ, env), mock.patch.object(se, "STATE_FILE", d / "silinen.json"),
                   mock.patch.object(se, "POSTED_FILE", d / "posted.json"),
                   mock.patch.object(se.requests, "request", self.meta.request),
-                  mock.patch.object(se.requests, "post", self.meta.post)):
+                  mock.patch.object(se.kayit, "yaz", self.meta.note)):
             p.start()
             self.addCleanup(p.stop)
         self.addCleanup(account_guard.bind, {}, None)
