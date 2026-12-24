@@ -309,7 +309,7 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
 - kesik_metin: yazı kutudan/kenardan taşmış, sözcük ya da cümle ortasında kesilmiş
 - ust_uste: yazılar üst üste binmiş ya da okunmuyor
 - bozuk_karakter: Ã¼, &#039;, boş kutu gibi bozuk harf
-- artik: site menüsü, gömülü tweet, "devamı için tıklayın", muhabir/editör satırı, bağlantı
+- artik: site menüsü, gömülü tweet, "devamı için tıklayın", muhabir/editör satırı, bağlantı, "güncellenecektir / sayfayı tekrar ziyaret edin" notu
 - yabanci_dil: Türkçe olmayan cümle (özel ad, marka, lig, film adı ve fotoğraftaki forma/tabela/pankart yazısı hata DEĞİL)
 - yer_tutucu: None, nan, {{isim}}, boş kalmış satır ya da başlığı olup verisi olmayan bölüm
 - bozuk_gorsel: boş, yırtık, mor/yeşil piksel bozulmalı görsel
@@ -333,6 +333,8 @@ AYRICA paylaşımın BÜTÜNÜNÜ değerlendirip JSON'a şu alanları da ekle:
 "okur": {{"belli": true/false, "eksik": "neyi öğrenemiyor", "guven": 0-100}} — yalnız başlığı ve görseli gören biri haberin
   KİMİ (kişi, kurum, takım, yer) ve NE olduğunu öğreniyor mu? "yıldız futbolcu", "o isim", "transferde dev çalım",
   "bomba gelişme" gibi adı ya da olayı saklayan başlıkta, ad görselde ve açıklamada hiç geçmiyorsa false.
+  Transfer, ayrılık ya da açıklama haberinde HANGİ kişiden söz edildiği hiçbir yerde yazmıyorsa takım adları yazsa da false
+  ("transferde dev çalım" deyip oyuncuyu söylememek gibi).
   Soru/tahmin oyunları, maç listeleri, puan durumu ve bilgi kartlarında true.
 "arka_plan": {{"uyuyor": true/false, "neden": "...", "guven": 0-100}} — fotoğraf ya da video arka planı haberin konusuyla
   izleyicinin hemen kuracağı bir bağ taşıyor mu? Kendi çizimimiz kart, harita, grafik, liste ya da düz zeminde true.
