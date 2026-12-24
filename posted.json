@@ -395,21 +395,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798018448.4830792,
-      "kw": [
-        "baskı",
-        "başkanı",
-        "ceferin",
-        "edilmesi",
-        "gördüklerini",
-        "rusya",
-        "siyasi",
-        "söyledi",
-        "uefa"
-      ],
-      "title": "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi"
-    },
-    {
       "ts": 1798022487.5699546,
       "kw": [
         "anadolu",
@@ -687,7 +672,7 @@
     "1313": 1798031625.2373374,
     "breaking-08": 1798100654.5546665,
     "0924": 1798104311.9684455,
-    "breaking-09": 1797932816.0500948,
+    "breaking-09": 1798105566.6683655,
     "breaking-10": 1798021433.6363041,
     "1139": 1798025988.6207542,
     "breaking-12": 1798028631.9866784,
@@ -707,10 +692,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797932150.2,
-        "feed"
-      ],
       [
         1797936128.4,
         "story"
