@@ -11,6 +11,7 @@ Workflow, deneme bitince bu klasörü `media` dalına koyar; böylece çıktıla
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import time
 from pathlib import Path
@@ -132,6 +133,28 @@ def install(requests_mod) -> None:
     requests_mod._dryrun_installed = True
 
 
+# media dalı herkese açık: metin çıktısındaki anahtar/token biçimindeki her şey maskelenir. 22.12.2026'da bir teşhis
+# denemesi yabancı sitenin ham HTML'ini (içinde o sitenin Google anahtarları) dala koydu, GitHub sızıntı uyarısı açtı.
+_TEXT_SUFFIXES = {".html", ".htm", ".txt", ".json", ".jsonl", ".log", ".xml", ".js", ".csv", ".md"}
+_SECRET_RE = re.compile(
+    rb"AIza[0-9A-Za-z_\-]{30,}"  # Google
+    rb"|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}"
+    rb"|EAA[A-Za-z0-9]{40,}|IG(?:AA|Q)[A-Za-z0-9_\-]{40,}"  # Meta / Instagram
+    rb"|\d{8,10}:AA[A-Za-z0-9_\-]{30,}"  # Telegram
+    rb"|(?<=api/webhooks/)\d+/[A-Za-z0-9_\-]+"  # Discord
+    rb"|GOCSPX-[A-Za-z0-9_\-]{10,}|ya29\.[A-Za-z0-9_\-]{30,}|1//0[A-Za-z0-9_\-]{30,}"  # Google OAuth
+    rb"|-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)"
+    rb"|(?:(?<=access_token=)|(?<=client_secret=)|(?<=[?&]key=))[A-Za-z0-9_\-.]{16,}"
+)
+
+
+def _copy_redacted(src: Path, dest: Path) -> None:
+    if src.suffix.lower() in _TEXT_SUFFIXES:
+        dest.write_bytes(_SECRET_RE.sub(b"<gizli>", src.read_bytes()))
+    else:
+        shutil.copyfile(src, dest)
+
+
 def publish_outputs(repo: str, prefix: str = "dryrun") -> list[str]:
     """dryrun_out/ içeriğini (ve üretilen son Reels/Post/Story dosyalarını) media dalına koyar; URL listesini döner."""
     from media_host import publish_media
@@ -148,7 +171,7 @@ def publish_outputs(repo: str, prefix: str = "dryrun") -> list[str]:
         if not f.is_file():
             continue
         dest = staging / f"{prefix}-{stamp}-{f.name}"
-        shutil.copyfile(f, dest)
+        _copy_redacted(f, dest)
         try:
             urls.append(publish_media(dest, repo))
         except Exception as exc:  # deneme çıktısı yüklenemezse bot başarısız sayılmasın

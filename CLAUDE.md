@@ -93,6 +93,8 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 ## Deneme modu (DRY_RUN) ve zamanlama
 - Actions > workflow > Run workflow > `dry_run` kutusu: bot gerçek RSS/ESPN/Gemini ile her şeyi üretir ama hiçbir şey yayınlamaz,
   `posted.json` commit edilmez; görseller ve açıklamalar (`log.jsonl`) `media` dalına `dryrun-*` adıyla konur (2 saat kalır).
+  `media` dalı herkese açıktır ve eski commit'ler silinse de GitHub'da okunabilir: başka sitenin ham sayfasını ya da sır içerebilecek çıktıyı oraya koyma.
+  `dry_run.publish_outputs` metin dosyalarındaki anahtar/token biçimlerini maskeler; bu yolu atlayıp `publish_media` ile metin yükleme. Test: `tests/test_deneme_sir.py`
   Her değişiklikten sonra önce deneme modunda çalıştırıp çıktıları gözle kontrol et.
 - Yayın fonksiyonları (`publish_feed_post`, `publish_story`, `publish_reel`, carousel) yayınlarsa doğru (truthy), kurul reddederse False döner.
   Durum ("paylaşıldı") yalnızca yayın başarılıysa işaretlenmeli.
