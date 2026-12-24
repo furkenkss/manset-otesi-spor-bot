@@ -10,6 +10,9 @@ on:
         default: 'news'
         options:
           - donusum  # büyük olay varsa haber, yoksa sıradaki oyun
+          - siralama  # puan durumu / gol krallığı / en değerli takımlar
+          - oyun_turu  # sıradaki oyun (kariyer hariç)
+          - yildiz  # büyük kulüp/milli takım haberi, yoksa oyun
           - game  # sıradaki oyun videosu
           - kariyer  # Kim bu futbolcu?
           - news
@@ -123,6 +126,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ !inputs.dry_run && secrets.TELEGRAM_BOT_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MODE: ${{ steps.meta.outputs.mode }}
+          SLOT_KEY: ${{ steps.meta.outputs.slot_key }}  # karışım denemesinde tur türü slota göre (shorts_siralama.py)
           SHORTS_VOICE_DIR: ${{ runner.temp }}/shorts_ses  # TikTok hâli aynı sesi kullanır, TTS kotası iki kez harcanmaz
         run: python3 shorts_generator.py --mode "$MODE" --out shorts.mp4 --meta-out shorts_meta.json
 

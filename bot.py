@@ -87,6 +87,7 @@ import facebook_reels
 import silinen_esitle
 import youtube_mac_sonu
 import shorts_tespit
+import shorts_siralama
 import sports_history
 import match_day_card
 import gecenin_sonuclari
@@ -4618,6 +4619,14 @@ def _match_reel_to_shorts(title: str, kind: str, key: str, home_tr: str = "", aw
     shorts_telegram.send_reel_for_shorts(OUTPUT_REEL, title, kind)
 
 
+def _goal_model_to_shorts(now_tr: datetime, res: dict, ev: dict) -> None:
+    """Karışım denemesi haftasında (shorts_siralama) maket gol Reels'i YouTube Shorts'a da sıraya girer."""
+    if not shorts_siralama.trial_active(now_tr):
+        return
+    youtube_mac_sonu.queue(OUTPUT_REEL, res["title"], _last_reel_caption,
+                           f"maket|{ev.get('tr_date', '')}|{ev['home']}|{ev['away']}", "goal_model")
+
+
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
                             accent, date_str: str, caption: str, data: dict, caps_override: list | None = None,
                             flow_fallback: bool = True):
@@ -7804,6 +7813,7 @@ def try_goal_model_cup(now_tr: datetime, data: dict) -> bool:
             if _publish_video_special(data, now_tr, res["caption"], {"credit": "", "records": []}, f"gol_maket {res['title']}"):
                 gol_maket.mark_done(data, now_tr, ev)
                 save_posted(data)
+                _goal_model_to_shorts(now_tr, res, ev)
                 write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], label)
                 return True
     return False
@@ -7850,6 +7860,7 @@ def try_goal_model_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
                     return False
                 gol_maket.mark_done(data, now_tr, ev)
                 save_posted(data)
+                _goal_model_to_shorts(now_tr, res, ev)
                 write_step_summary("REEL - OYUNCAK MAKET GOL", res["title"], lg_title)
                 shown += 1
                 if not demo or shown >= 1:
