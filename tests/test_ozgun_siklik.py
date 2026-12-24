@@ -9,10 +9,15 @@ import original_content as oc  # noqa: E402
 TR = timezone(timedelta(hours=3))
 
 
-def test_three_day_gap():
-    d = {"daily_counts": {"2026-12-24": {"originals": 1}}}
-    for day, ok in ((24, False), (25, False), (26, False), (28, True)):
-        assert oc.card_due(d, datetime(2026, 12, day, 9, 20, tzinfo=TR)) is ok, day
+def test_weekly_gap():
+    for d in ({"original_content": {"last_card": "2026-12-24"}}, {"daily_counts": {"2026-12-24": {"originals": 1}}}):
+        for day, ok in ((24, False), (27, False), (30, False), (31, True)):
+            assert oc.card_due(d, datetime(2026, 12, day, 9, 20, tzinfo=TR)) is ok, day
+
+
+def test_sunday_quiz_is_not_a_card():
+    d = {"daily_counts": {"2026-12-27": {"originals": 1}}}
+    assert oc.card_due(d, datetime(2026, 12, 29, 9, 20, tzinfo=TR))
 
 
 def test_sunday_quiz_ignores_gap():

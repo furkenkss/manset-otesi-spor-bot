@@ -1,8 +1,7 @@
 """Sporda Tarihte Bugün: her olay ayrı, fotoğraflı bir Story (1080x1920).
 
 - Olaylar `assets/spor_tarihte_bugun.json` arşivinden gelir (tarih/skor/golcü elle doğrulanmış kayıtlar).
-- Seçim: önce bugünün tarihi (TARİHTE BUGÜN). Yoksa ±7 gün içindeki en yakın olaylar (TARİHTE BU HAFTA),
-  o da yoksa arşivden (SPOR ARŞİVİ). Kart her zaman olayın gerçek tarihini yazar; başka günün olayı "bugün" diye sunulmaz.
+- Seçim: yalnız tarihi bugüne denk olaylar (TARİHTE BUGÜN); o gün olay yoksa hiçbir şey paylaşılmaz.
 - Görsel: Wikimedia Commons (yalnız CC0 / kamu malı / CC BY, dosya adında olayla ilgili kelime şartı) →
   Pexels / Pixabay stok fotoğraf → çizilmiş yedek zemin. Görsele not yazılmaz; atfı şart olan kaynakta (Wikimedia CC BY, Unsplash)
   sahibine kart üzerinde küçük atıf yapılır.
@@ -38,11 +37,9 @@ HANDLE = "@mansetotesispor"
 UA = "MansetOtesiBot/1.0 (GitHub Actions; telifsiz gorsel arayici)"
 TR_MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 MAX_PER_DAY = 3          # bugünün tarihiyle eşleşen olay sayısı üst sınırı
-MAX_FALLBACK = 2         # bugüne denk olay yoksa (yakın tarih / arşiv)
 REUSE_AFTER_DAYS = 300   # aynı olay yaklaşık yılda bir kez
-WEEK_WINDOW = 7
 
-KIND_BADGE = {"today": "TARİHTE BUGÜN", "week": "TARİHTE BU HAFTA", "archive": "SPOR ARŞİVİ"}
+BADGE = "TARİHTE BUGÜN"
 SPORT_LABEL = {"futbol": "FUTBOL", "basketbol": "BASKETBOL", "voleybol": "VOLEYBOL", "okculuk": "OKÇULUK",
                "atletizm": "ATLETİZM", "f1": "FORMULA 1", "tenis": "TENİS", "boks": "BOKS"}
 STOCK_QUERIES = {
@@ -125,22 +122,16 @@ def _md_distance(md: str, today: datetime) -> int:
 
 
 def plan_for_day(events: list[dict], today: datetime, used: dict) -> list[dict]:
-    """Bugünün Story planı: [{'id', 'kind'}]. Türk sporu önce gelir."""
+    """Bugünün Story planı: [{'id', 'kind'}]. Yalnız tarihi bugüne denk olaylar, Türk sporu önce; yoksa boş
+    (kullanıcı isteği 24.12.2026: yakın tarih ya da arşiv olayı paylaşılmaz)."""
     cutoff = (today - timedelta(days=REUSE_AFTER_DAYS)).strftime("%Y-%m-%d")
-    fresh = [e for e in events if used.get(e["id"], "0000") < cutoff]
-    # Aynı gün kartında aynı olay iki kez çıkmasın; aynı md+yıl+skor kopyalarını ele
-    exact = [e for e in fresh if _md_distance(e["md"], today) == 0]
+    def shown(e):  # başka bir günde (eski yakın tarih/arşiv kuralıyla) çıkmış olay kendi gününde yine çıkabilir
+        when = used.get(e["id"], "0000")
+        return when >= cutoff and _md_distance(e["md"], datetime.strptime(when, "%Y-%m-%d")) == 0
+
+    exact = [e for e in events if _md_distance(e["md"], today) == 0 and not shown(e)]
     exact.sort(key=lambda e: (not e.get("tr"), -int(e["year"])))
-    if exact:
-        return [{"id": e["id"], "kind": "today"} for e in exact[:MAX_PER_DAY]]
-    week = [e for e in fresh if _md_distance(e["md"], today) <= WEEK_WINDOW]
-    week.sort(key=lambda e: (_md_distance(e["md"], today), not e.get("tr")))
-    if week:
-        return [{"id": e["id"], "kind": "week"} for e in week[:MAX_FALLBACK]]
-    pool = fresh or list(events)
-    # Arşiv: en uzun süredir kullanılmayan, Türk sporu önce; tarih sırası güne göre döner
-    pool.sort(key=lambda e: (used.get(e["id"], "0000"), not e.get("tr"), _md_distance(e["md"], today)))
-    return [{"id": e["id"], "kind": "archive"} for e in pool[:MAX_FALLBACK]]
+    return [{"id": e["id"], "kind": "today"} for e in exact[:MAX_PER_DAY]]
 
 
 def next_item(data: dict, now_tr: datetime, events: list[dict] | None = None) -> tuple[dict, str, int, int] | None:
@@ -153,10 +144,10 @@ def next_item(data: dict, now_tr: datetime, events: list[dict] | None = None) ->
     if st.get("day") != day:
         st.update({"day": day, "plan": plan_for_day(events, now_tr, st.get("used", {})), "done": []})
     by_id = {e["id"]: e for e in events}
-    plan = [p for p in st.get("plan", []) if p.get("id") in by_id]
+    plan = [p for p in st.get("plan", []) if p.get("id") in by_id and _md_distance(by_id[p["id"]]["md"], now_tr) == 0]
     for i, p in enumerate(plan):
         if p["id"] not in st.get("done", []):
-            return by_id[p["id"]], p.get("kind", "archive"), i + 1, len(plan)
+            return by_id[p["id"]], p.get("kind", "today"), i + 1, len(plan)
     return None
 
 
@@ -435,7 +426,7 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     d.rectangle([(0, 0), (W, 10)], fill=(*accent, 255))
 
     # --- üst rozet + sayaç
-    badge = KIND_BADGE.get(kind, "SPOR ARŞİVİ")
+    badge = BADGE
     bf = _font(30, True)
     bw = int(d.textlength(badge, font=bf)) + 56
     d.rounded_rectangle([(margin, 96), (margin + bw, 156)], radius=30, fill=(*accent, 255))

@@ -664,20 +664,20 @@ def _history_script(e: dict, badge: str) -> dict | None:
 
 
 def history_story(now_tr: datetime, history: set) -> dict | None:
-    """Bugüne (yoksa ±3 gün) denk, kullanılmamış arşiv olayı."""
+    """Tarihi bugüne denk, kullanılmamış arşiv olayı; yoksa None (yakın günün olayı paylaşılmaz, 24.12.2026)."""
     try:
         used = set(history or ())
         near = []
         for e in sports_history.load_events():
             try:
                 dist = sports_history._md_distance(e["md"], now_tr)
-                if dist <= 3 and "hist:" + str(e["id"]) not in used:
+                if dist == 0 and "hist:" + str(e["id"]) not in used:
                     near.append((dist, not e.get("tr"), -int(e["year"]), str(e["id"]), e))
             except Exception:
                 continue
         for dist, *_, e in sorted(near, key=lambda x: x[:4]):
             try:
-                out = _history_script(e, "TARİHTE BUGÜN" if dist == 0 else "TARİHTE BU HAFTA")
+                out = _history_script(e, "TARİHTE BUGÜN")
             except Exception:
                 out = None
             if out:
