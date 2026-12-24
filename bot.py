@@ -6956,6 +6956,7 @@ import gol_maket
 import gunluk_seri
 import oyun_reels
 import quiz_reels
+import shorts_oyun_ek
 import deger_siralamasi
 import haftalik_siralama
 from neutral_headline import apply_neutral_title
@@ -7565,6 +7566,62 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def _trial_item(kind: str, data: dict, now_tr: datetime) -> dict | None:
+    """Deneme haftası: istenen türün hiç kullanılmamış içeriği; yoksa None."""
+    if kind == "quiz":
+        return quiz_reels.pick(data, now_tr)
+    hist = (data.get(oyun_reels.STATE_KEY) or {}).get("history") or []
+    games = oyun_reels.shorts_oyun
+    if kind == "sim":
+        return games.pick_derby_sim(hist, now_tr, oyun_reels.upcoming_derbies(now_tr, fetch_espn_scoreboard, fetch_mackolik_fixtures))
+    if kind == "career":
+        return games.pick_career(hist)
+    if kind == "race":
+        return games.pick_race(hist, now_tr)
+    return shorts_oyun_ek.pick_logoquiz(hist, now_tr)
+
+
+def try_trial_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """Deneme haftası (oyun_reels.TRIAL_FIRST-TRIAL_LAST): her akşam bir oyun videosu, bir Reels turunun yerine.
+    İçeriği olmayan ya da üretilemeyen tür atlanıp sıradakine geçilir. Hiçbiri olmazsa ya da yayın başarısızsa False:
+    tur normal akışla sürer (yayın denendiyse aynı akşam ikinci kez denenmez)."""
+    if not demo and not oyun_reels.trial_due(data, now_tr):
+        return False
+    for kind in oyun_reels.trial_order(data, now_tr):
+        try:
+            item = _trial_item(kind, data, now_tr)
+            if not item:
+                print(f"[OYUN] {kind}: içerik yok, sıradaki tür.")
+                continue
+            if kind == "quiz":
+                quiz_reels.build(item, OUTPUT_REEL)
+            elif oyun_reels.logos_ok(item):
+                oyun_reels.shorts_oyun.build(item, OUTPUT_REEL, comment_cta=False)
+            else:
+                print(f"[OYUN] {kind}: takım logosu inmedi, sıradaki tür.")
+                continue
+            ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
+            print(f"[OYUN] {kind}: {item['title']} ({why})")
+        except Exception as exc:
+            print(f"::warning::[OYUN] {kind} üretilemedi, sıradaki tür: {str(exc)[:160]}")
+            continue
+        if ok:
+            break
+    else:
+        print("[OYUN] Hiçbir oyun türü üretilemedi; tur normal akışla sürüyor.")
+        return False
+    mod = quiz_reels if kind == "quiz" else oyun_reels
+    oyun_reels.note_try(data, now_tr)
+    follow_outro.set_next_reason(mod.OUTRO)
+    if not _publish_video_special(data, now_tr, mod.caption(item), {"credit": "", "records": []}, item["key"]):
+        return False
+    mod.mark_done(data, now_tr, item)
+    oyun_reels.mark_kind(data, now_tr, kind)
+    save_posted(data)
+    write_step_summary("REEL - OYUN", item["title"], kind)
+    return True
+
+
 def try_ranking_series_reel(now_tr: datetime, data: dict, kind: str) -> bool:
     """Haftalık animasyonlu seri (haftalik_siralama.py). kind: 'puan' ya da 'gol'. Üretim ya da yayın başarısızsa False:
     tur normal akışla sürer, aynı gün bir kez daha denenir."""
@@ -7753,6 +7810,9 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
         vs.pop(k, None)
     done = vs.setdefault(day, [])
+    # Deneme haftası: akşam oyun videosu maç akışından, maket golden ve günlük özel video sınırından önce gelir
+    if try_trial_game_reel(now_tr, data):
+        return True
     if len(done) >= MAX_DAILY_VIDEO_SPECIALS:
         return try_daily_series_reel(now_tr, data)  # seri günlük özel video sınırına takılmaz
     h = now_tr.hour
@@ -7814,12 +7874,13 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
         save_posted(data)
         return True
 
-    # 3. Derbi simülasyonu / kariyerden tahmin (19-21, iki günde bir)
-    if try_game_reel(now_tr, data):
+    # 3. Derbi simülasyonu / kariyerden tahmin (19-21, iki günde bir). Deneme haftasında yerine try_trial_game_reel (üstte)
+    old_games = not oyun_reels.trial_active(now_tr)
+    if old_games and try_game_reel(now_tr, data):
         return True
 
     # Quiz: oyun Reels'i çıkmayan akşamlarda (19-21, en az 3 günde bir, pazar hariç)
-    if try_quiz_reel(now_tr, data):
+    if old_games and try_quiz_reel(now_tr, data):
         return True
 
     # Günlük seri "Gecenin 3 olayı"
@@ -8165,7 +8226,7 @@ def main():
     if FORCE_MODE == "oyun":  # yalnız deneme modu
         if not DRY_RUN:
             print("::error::oyun modu yalnız deneme modunda (dry_run) çalışır.")
-        elif not try_game_reel(now_tr, data, demo=True):
+        elif not (try_trial_game_reel if oyun_reels.trial_active(now_tr) else try_game_reel)(now_tr, data, demo=True):
             print("::warning::Deneme: oyun Reels'i üretilemedi.")
         return
     if FORCE_MODE == "quiz":  # yalnız deneme modu
@@ -8318,6 +8379,10 @@ def main():
     elif mode == "reel":
         # Gecenin son Reels turunda seri önce gelir (biten maçın skoru zaten ilk maddesi); skor kartı sonraki turda çıkar
         if (now_tr.hour == 23 or now_tr.hour <= 2) and try_daily_series_reel(now_tr, data):
+            return
+        # Deneme haftası: akşamın son Reels turunda (20:39) oyun videosu hâlâ çıkmadıysa skor kartından önce gelir
+        # (skor kartı 21:27 Story turunda da denenir)
+        if now_tr.hour >= 20 and son_denetim.run_special(try_trial_game_reel, now_tr, data):
             return
         # Akşam en sık Reels turları var: dört büyüklerden birinin maçı yeni bittiyse sonucu bekletme
         if son_denetim.run_special(try_instant_big_club_score_card, now_tr, data, date_str):
