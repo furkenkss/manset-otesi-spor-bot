@@ -427,16 +427,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798064822.7528794,
-      "kw": [
-        "mağlup",
-        "sayıyla",
-        "telekom",
-        "türk"
-      ],
-      "title": "Türk Telekom 3 sayıyla mağlup oldu!"
-    },
-    {
       "ts": 1798091229.62007,
       "kw": [
         "arda",
@@ -706,15 +696,12 @@
     "1433": 1798122830.5734174,
     "breaking-20": 1798144000.9030292,
     "breaking-17": 1798133669.8768315,
-    "1739": 1798134533.258563
+    "1739": 1798134533.258563,
+    "breaking-22": 1798151558.4650867
   },
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797978612.6,
-        "feed"
-      ],
       [
         1798002471.4,
         "story"
@@ -1024,7 +1011,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "e76d54b316",
+    "last_tagset": "ca7a6aca47",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
@@ -1941,7 +1928,7 @@
         "okunamadi": 2
       },
       "2026-12-25": {
-        "okunamadi": 1,
+        "okunamadi": 2,
         "ikinci": 1,
         "onay": 1
       }
@@ -1966,7 +1953,8 @@
         "grup": "story",
         "baslik": ""
       }
-    ]
+    ],
+    "ulasilamadi_uyari": 1798151638.1265376
   },
   "video_standings_week": "2026-52",
   "facebook_reels": {
