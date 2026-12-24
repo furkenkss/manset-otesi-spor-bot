@@ -5897,6 +5897,7 @@ def _post_media_publish(creation_id: str, max_attempts: int = 6, kind: str = "fe
             _PUBLISHED_IDS.add(str(resp.json().get("id")))
             acil.note_published(_cap)
             account_guard.record_publish(kind)
+            son_denetim.published(resp.json().get("id"))
     except Exception:
         pass
     return resp
@@ -8487,6 +8488,8 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
             data["urls"].append(article["link"])
         img_url = upload_to_imgbb(STORY_IMAGE)
         son_denetim.current_article = article
+        if is_summary:  # özet kartı tek habere değil günün başlıklarına göre denetlenir
+            son_denetim.current_article = {"title": "Günün özeti", "summary": " | ".join(str(i.get("title", "")) for i in data["today_items"][-10:])}
         story_ok = publish_story(img_url)
         if not story_ok and son_denetim.turn_skipped():  # denetlenemedi: haber sonraki turda yeniden denenir
             data["urls"] = [u for u in data["urls"] if u != article["link"]]
@@ -8919,10 +8922,21 @@ def publishing_specialist_gate(
     return False, {}, "PAYLAŞIM UZMANI RED"
 
 
+def _post_publish_review() -> None:
+    """Tur sonunda yayınlananlar ikinci kez okunur (son_denetim.review_published). Sorun varsa yalnız Telegram."""
+    def link(media_id: str) -> str:
+        return carousel_link._permalink(media_id, IG_ACCESS_TOKEN) if account_guard.nonessential_api_allowed() else ""
+    try:
+        son_denetim.review_published("@mansetotesispor", notify=send_ops_notification, link_fn=link)
+    except Exception as exc:  # noqa: BLE001
+        print(f"Yayın sonrası kontrol atlandı: {type(exc).__name__}")
+
+
 if __name__ == "__main__":
     try:
         main()
     finally:
+        _post_publish_review()
         # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook/YouTube hatası Instagram'ı etkileyemez
         try:
             facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)

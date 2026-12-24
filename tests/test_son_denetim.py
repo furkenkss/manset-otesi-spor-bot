@@ -199,4 +199,29 @@ sd.current_article = NEWS
 check(sd.gate("post", [img], CAP, "@x", requests_mod=G(503), sleep_fn=lambda s: None) is None and sd.turn_skipped()
       and not sd.turn_lost(), "denetlenemeyen haber yayınlanmaz, haber harcanmaz")
 
+# yayın sonrası ikinci okuma
+data = {}
+sd.bind(data)
+sd._queue.clear()
+alerts = []
+def publish(kind="post", title="Başlık bir"):
+    sd.begin()
+    sd.current_article = {"title": title, "summary": "Özet"}
+    assert sd.gate(kind, [img], CAP, "@x", requests_mod=G(OK_), sleep_fn=lambda s: None) == CAP
+    assert sd.consume_pass()
+    sd.published("123")
+publish()
+g = G({"sorun": True, "ne": "oyuncunun adı yok", "guven": 92})
+n = sd.review_published("@x", notify=lambda *a, **k: alerts.append(a), link_fn=lambda i: "https://ig/p/1", requests_mod=g)
+check(n == 1 and alerts and "https://ig/p/1" in alerts[0][1] and "oyuncunun adı yok" in alerts[0][1], "yayın sonrası sorun Telegram'a linkle gider")
+check(sd.review_published("@x", requests_mod=g) == 0 and g.calls == 1, "aynı yayın ikinci kez okunmaz")
+publish()
+check(sd.review_published("@x", notify=lambda *a, **k: None, requests_mod=G(503)) == 0, "yayın sonrası okuma ulaşılamazsa tur düşmez")
+publish()
+check(sd.review_published("@x", requests_mod=G({"sorun": True, "ne": "emin değil", "guven": 40})) == 0, "emin olunmayan bulgu uyarı olmaz")
+sd.begin()
+sd.current_article = {"title": "t", "summary": "s"}
+check(sd.gate("post", [img], CAP, "@x", requests_mod=G({**OK_, "hatalar": [ERR]}, 503), sleep_fn=lambda s: None) is None
+      and sd.turn_skipped() and not sd.turn_lost(), "ikinci okumaya ulaşılamayan haber harcanmaz")
+
 print("TÜM TESTLER GEÇTİ")
