@@ -123,19 +123,11 @@
     "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
     "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323",
-    "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti"
+    "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti",
+    "https://www.sozcu.com.tr/besiktas-in-eski-yildizi-galatasaray-a-onerildi-yonetim-yesil-isik-yakti-p393379",
+    "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Italiano'nun raporuyla her şey tersine döndü. Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
-      "title_orig": "Italiano'nun raporuyla her şey tersine döndü! Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
-      "sum": "Trendyol Süper Lig'de ara transferde yapacağı hamleler için çalışmalarını sürdüren Beşiktaş yol haritasını belirledi. Yapılacak takviyelerin yanı sıra yolları ayrılması planlanan isimler de belirlendi. Beşiktaş'ın önceliğinin stoper ve sağ ",
-      "link": "https://www.ntvspor.net/futbol/galeri-italianonun-raporuyla-her-sey-tersine-dondu-besiktastan-gitti-derken-takimda-kaliyor-435271",
-      "img": "https://images.ntvspor.net/images/vincenzo-italiano-2-966866.jpg",
-      "d": "2026-12-23"
-    },
     {
       "category": "AVRUPA",
       "source": "Anadolu Ajansı",
@@ -307,6 +299,16 @@
       "link": "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti",
       "img": "https://iaaspr.tmgrup.com.tr/643b04/1200/1200/131/0/664/533?u=https://iaspr.tmgrup.com.tr/2026/12/24/paul-onuachu-suudi-arabistan-yolcusu-trabzonsporun-kasasina-girecek-rakam-1798100756187.jpeg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Emre Belözoğlu, Aziz Yıldırım ile yaptığı transfer zirvesinde Ademola Lookman'ı takımda görmek istediğini belirtti",
+      "title_orig": "Belözoğlu zirvede tek bir isim söyleyip \"Takımda görmek isterim\" dedi",
+      "sum": "Fenerbahçe'de gözler ara transfer dönemine çevrildi. Teknik direktör Emre Belözoğlu, salı günü Erzincanspor ile oynanan karşılaşma sonrası yaptığı açıklamada yarın Başkan Aziz Yıldırım ile görüşeceklerini ifade etmişti. Emre Belözoğlu'nun i",
+      "link": "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
+      "img": "https://images.ntvspor.net/images/emre-belozoglu-aziz-yildirim-23m-833522.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -350,17 +352,17 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 6,
+      "reels": 7,
       "posts": 5,
       "stories": 11,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T15:43:12.899585+03:00",
+  "last_post_iso": "2026-12-24T16:24:48.128153+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -402,34 +404,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798032010.4648812,
-      "kw": [
-        "başkan",
-        "etti",
-        "fenerbahçe",
-        "göktürk",
-        "görevinden",
-        "istifa",
-        "vekili"
-      ],
-      "title": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti"
-    },
-    {
-      "ts": 1798032511.9565492,
-      "kw": [
-        "beşiktaş",
-        "derken",
-        "döndü",
-        "gitti",
-        "italiano",
-        "kalıyor",
-        "raporuyla",
-        "takımda",
-        "tersine"
-      ],
-      "title": "Italiano'nun raporuyla her şey tersine döndü! Beşiktaş'tan \"Gitti\" derken takımda kalıyor"
-    },
     {
       "ts": 1798036226.2369497,
       "kw": [
@@ -662,6 +636,19 @@
         "ücreti"
       ],
       "title": "Trabzonspor'a Paul Onuachu piyangosu! Yeni adresi ve bonservis ücreti..."
+    },
+    {
+      "ts": 1798119016.635319,
+      "kw": [
+        "belözoğlu",
+        "görmek",
+        "isim",
+        "isterim",
+        "söyleyip",
+        "takımda",
+        "zirvede"
+      ],
+      "title": "Belözoğlu zirvede tek bir isim söyleyip \"Takımda görmek isterim\" dedi"
     }
   ],
   "posted_scores": [
@@ -693,7 +680,7 @@
     "breaking-04": 1798086239.252009,
     "0504": 1798088732.5553463,
     "breaking-06": 1798093429.768354,
-    "1324": 1798054726.5769556,
+    "1324": 1798118688.1291926,
     "breaking-14": 1798035854.2030566,
     "1427": 1798036063.8203325,
     "1912": 1798053173.6912158,
@@ -1040,6 +1027,10 @@
       [
         1798118183.8,
         "story"
+      ],
+      [
+        1798119016.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1054,20 +1045,16 @@
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "df772c82a2",
+    "last_tagset": "e895b8d589",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798032010.3,
-        "231526242098c161"
-      ],
       [
         1798035203.9,
         "1a83c3d1a75c546c"
@@ -1151,6 +1138,10 @@
       [
         1798116495.4,
         "fe4499fc406679c7"
+      ],
+      [
+        1798119016.5,
+        "9d51db502d486a9e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1183,14 +1174,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Beşiktaş'tan Hapoel Beer Sheva maçı için açıklama",
-      "s": "Beşiktaş Kulübü, Hapoel Beer-Sheva maçı ile ilgili UEFA nezdinde yürütülen soruşturmayla ilgili açıklama yayınladı. Yapılan açıklamada, \"26 Kasım 2026 tarihinde Batum'da oynanan Beşiktaş –Hapoel Beer-Sheva karşılaşması sırasında tribünlerde",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-21",
       "t": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
@@ -1489,6 +1474,12 @@
       "t": "Trabzonspor'a Paul Onuachu piyangosu. Yeni adresi ve bonservis ücreti...",
       "s": "Trabzonspor'da ara transfer dönemi yaklaşırken dikkat çeken gelişmeler yaşanıyor. Bordo-mavililer geçen sezon gösterdiği performanstan uzak kalan Paul Onuachu ile vedalaşmaya hazırlanıyor. Son dönemde gözden düşen 32 yaşındaki Nijeryalı gol",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Emre Belözoğlu, Aziz Yıldırım ile yaptığı transfer zirvesinde Ademola Lookman'ı takımda görmek istediğini belirtti",
+      "s": "Fenerbahçe'de gözler ara transfer dönemine çevrildi. Teknik direktör Emre Belözoğlu, salı günü Erzincanspor ile oynanan karşılaşma sonrası yaptığı açıklamada yarın Başkan Aziz Yıldırım ile görüşeceklerini ifade etmişti. Emre Belözoğlu'nun i",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1512,8 +1503,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 101,
-      "other": 42
+      "publish": 105,
+      "other": 43
     }
   },
   "video_specials": {
@@ -1958,7 +1949,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 24,
+        "onay": 25,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1969,10 +1960,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798032044.5,
-        "2292984478768412"
-      ],
       [
         1798035236.7,
         "1636542607788338"
@@ -2052,6 +2039,10 @@
       [
         1798116530.2,
         "1602945994973217"
+      ],
+      [
+        1798119050.3,
+        "1481918004103117"
       ]
     ]
   },
