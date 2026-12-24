@@ -7893,8 +7893,12 @@ def try_tomorrow_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     """"Yarın ne var?" (yarin.py): akşam bir Reels turunun yerine. Kayda değer maç yoksa False."""
     if not demo and not yarin.due(data, now_tr):
         return False
-    events = fetch_mackolik_fixtures(yarin.tomorrow(now_tr))
-    matches = yarin.pick(events or [], yarin.tomorrow(now_tr))
+    for _ahead in range(14 if demo else 1):  # deneme modunda maçsız günlerde sıradaki maç gününe bakılır
+        events = fetch_mackolik_fixtures(yarin.tomorrow(now_tr))
+        matches = yarin.pick(events or [], yarin.tomorrow(now_tr))
+        if matches or not demo:
+            break
+        now_tr += timedelta(days=1)
     if not matches:
         print("[YARIN] Yarın için yeterli maç yok; video yapılmıyor.")
         return False
