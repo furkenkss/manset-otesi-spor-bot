@@ -75,6 +75,7 @@ import yollar_ayrildi
 from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
+import isimsiz
 import spor_metin
 import account_guard
 import carousel_link
@@ -7514,7 +7515,7 @@ def try_daily_series_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
         if _is_duplicate_event_24h(art["title"], art.get("summary", ""), data.get("today_items", [])):
             return False  # aynı olay zaten paylaşıldı; paylaşılan sürümü havuzda var
         art["summary"] = enrich_summary_from_url(art["link"], art["summary"], title=art.get("title", ""))
-        if not verify_sports_relevance(art):
+        if not verify_sports_relevance(art) or not isimsiz.apply(art, generate_content):
             return False
         apply_neutral_title(art)
         return True
@@ -7908,6 +7909,8 @@ def _spor_metin_hazirla(article: dict, data: dict, now_tr: datetime) -> bool:
     """Tarafsız başlık + kapalı ifade açıcı + skorsuz maç başlığı + puan durumu satırı (spor_metin.py).
     False: haber bu tur basılmaz; link işaretlenir (her turda takılmasın), sayaç artmaz. Hata olursa yayını bozmaz (True)."""
     try:
+        if not isimsiz.apply(article, generate_content):
+            return _haber_atla(article, data, f"başlıkta isim yok, metinden de çıkarılamadı: {article.get('title', '')[:80]}")
         res = spor_metin.prepare_article(
             article, data=data, now=now_tr, fetch_scoreboard=fetch_espn_scoreboard,
             fetch_standings=fetch_superlig_standings, generate=generate_content)
@@ -7918,11 +7921,15 @@ def _spor_metin_hazirla(article: dict, data: dict, now_tr: datetime) -> bool:
         print(f"[SPOR-METIN] {_n}")
     if res.ok:
         return True
-    print(f"[SPOR-METIN] Haber atlandı: {res.reason}")
+    return _haber_atla(article, data, res.reason)
+
+
+def _haber_atla(article: dict, data: dict, reason: str) -> bool:
+    print(f"[SPOR-METIN] Haber atlandı: {reason}")
     if article.get("link"):
         data["urls"].append(article["link"])
     save_posted(data)
-    write_step_summary("ATLANDI", "Kapalı/eksik başlık", res.reason[:120])
+    write_step_summary("ATLANDI", "Kapalı/eksik başlık", reason[:120])
     return False
 
 

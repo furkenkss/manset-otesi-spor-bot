@@ -64,10 +64,15 @@ def _drop_english(text: str, before_embed: bool = False) -> str:
     return text if len(kept) == len(parts) else " ".join(p for p in kept if re.search(r"\w", p))
 
 
+# Kaynak siteden gelen, anlamı kesin yazım hatası: "ara transfer döneminim başlamasına" (A Spor, 24.12.2026)
+_TYPO_RE = re.compile(r"\b((?:dönemini|sezonunu|devresini))m\b(?=\s+(?:başla|açıl|bitme|sona))")
+
+
 def clean_text(text: str) -> str:
     """Haber metninden gömülü paylaşım, bağlantı ve İngilizce cümleleri siler. Temiz metin birebir aynı döner."""
     if not text:
         return text or ""
+    text = _TYPO_RE.sub(r"\1n", text)
     out_lines = []
     for line in text.split("\n"):
         t = _EMBED_TEXT_RE.sub(" ", _TWEET_SIGN_RE.sub(" \u0001 ", line))
