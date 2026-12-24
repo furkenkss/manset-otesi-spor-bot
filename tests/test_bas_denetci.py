@@ -78,7 +78,7 @@ def go(web, gemini, **kw):
 
 
 CAP = "Van'da deprem anında nalbur savaş alanına döndü: Korku dolu\n\nAyrıntılar."
-bad = {"baslik": CAP.split("\n")[0], "baslik_tam": False, "olay_tarihi": "20.12.2026", "sorunlar": []}
+bad = {"baslik": CAP.split("\n")[0], "baslik_tam": False, "olay_tarihi": "20.12.2026", "tarih_kaniti": "Van'da deprem", "sorunlar": []}
 
 # 1) Yarım başlık + bayat olay: doğrulanır, bildirilir, karneye ve derse yazılır
 g = Gemini(bad, {"dogrulanan": [1, 2]})
@@ -103,6 +103,12 @@ assert res[0][1] == [] and not sent
 # 4) Kaynak sayfanın tarihi eskiyse model görmese de yakalanır
 res = go(Web([post("CCC", CAP)], pub="2026-12-20"), Gemini({"baslik": "Van'da deprem", "baslik_tam": True, "sorunlar": []}))
 assert [x["tur"] for x in res[0][1]] == ["bayat_haber"], res
+
+# 4b) Yazılı kanıtı olmayan "eski haber" iddiası (modelin kendi bilgisi) sayılmaz
+res = go(Web([post("KKK", "KAAN ilk uçuşunu başarıyla gerçekleştirdi")]),
+         Gemini({"baslik": "KAAN uçtu", "baslik_tam": True, "olay_tarihi": "21.02.2024", "tarih_kaniti": "Şubat 2024'te uçmuştu",
+                 "sorunlar": [{"tur": "bayat_haber", "ne": "2024'te oldu", "guven": 99}]}))
+assert res[0][1] == [], res
 
 # 5) Kota dolu (429): kayıt yazılmaz, sonraki çalıştırmada yeniden denenir
 sent.clear()
