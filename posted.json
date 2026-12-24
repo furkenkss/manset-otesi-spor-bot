@@ -133,19 +133,11 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/24/fenerbahceden-resmi-istifa-aciklamasi-kapa-bildirildi",
     "https://www.sozcu.com.tr/fenerbahce-de-istifa-kap-a-bildirildi-p393419",
     "https://www.cnnturk.com/spor/futbol/kayserisporda-atila-gerin-istifa-etti-3511937",
-    "https://ajansspor.com/haber/kayserispor-yonetimi-devam-edecekti-atila-gerin-istifa-etti-741913"
+    "https://ajansspor.com/haber/kayserispor-yonetimi-devam-edecekti-atila-gerin-istifa-etti-741913",
+    "https://www.ntvspor.net/futbol/galeri-besiktas-menajeriyle-gorusup-25-yillik-sozlesmeyi-masaya-koydu-italianodan-transfere-onay-435337",
+    "https://www.fotomac.com.tr/video-haber/videoizle/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
-      "title_orig": "Fenerbahçe'ye Arsenal'den transfer yanıtı! Cristhian Mosquera için resmi açıklama",
-      "sum": "Arsenal Teknik Direktörü Mikel Arteta, Fenerbahçe'nin transfer gündeminde yer alan Cristhian Mosquera'nın geleceği hakkında açıklamalarda bulundu. İspanyol teknik adam, genç savunmacıyı kadroda tutmak istediklerini belirterek ayrılığa kapıy",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama",
-      "img": "https://iaaspr.tmgrup.com.tr/fa99ad/0/0/0/0/2048/1366?u=https://iaspr.tmgrup.com.tr/2026/12/23/fenerbahceye-arsenalden-transfer-yaniti-cristhian-mosquera-icin-resmi-aciklama-1798039987747.jpeg",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -317,6 +309,16 @@
       "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi",
       "img": "https://iaaspr.tmgrup.com.tr/1a4cb1/1200/1200/54/0/785/731?u=https://iaspr.tmgrup.com.tr/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi-1798125414521.jpeg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Fotomaç",
+      "title": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı",
+      "title_orig": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı!",
+      "sum": "Kerem Aktürkoğlu, Mısır'ın başkenti Kahire'de Gazze Şeridi'nden gelen yaklaşık 100 Filistinli çocukla bir araya geldi. Çocuklarla futbol oynayan Aktürkoğlu, onlara takımının formalarını ve imzalı futbol toplarını hediye etti. Aktürkoğlu, Ga",
+      "link": "https://www.fotomac.com.tr/video-haber/videoizle/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle",
+      "img": "https://iaftm.tmgrup.com.tr/df9592/1200/675/0/0/800/450?u=https://iftm.tmgrup.com.tr/2026/12/24/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle-1798120182650.jpeg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -361,15 +363,15 @@
     },
     "2026-12-24": {
       "reels": 9,
-      "posts": 6,
+      "posts": 7,
       "stories": 13,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T19:42:49.299240+03:00",
+  "last_post_iso": "2026-12-24T20:27:51.874410+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "A Spor",
+  "last_source": "Fotomaç",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -412,17 +414,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798047179.8315616,
-      "kw": [
-        "galatasaray",
-        "park",
-        "rams",
-        "yeniliyor",
-        "zeminini"
-      ],
-      "title": "Galatasaray, RAMS Park'ın zeminini yeniliyor"
-    },
     {
       "ts": 1798050764.1850717,
       "kw": [
@@ -645,6 +636,22 @@
         "yollar"
       ],
       "title": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı"
+    },
+    {
+      "ts": 1798133595.045485,
+      "kw": [
+        "aktürkoğlu",
+        "filistinli",
+        "futbol",
+        "gazze",
+        "gelen",
+        "kerem",
+        "nden",
+        "oynadı",
+        "çocuklarla",
+        "şeridi"
+      ],
+      "title": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı!"
     }
   ],
   "posted_scores": [
@@ -688,7 +695,7 @@
     "breaking-16": 1798129454.9490373,
     "1642": 1798130569.3006968,
     "0742": 1798098174.3221605,
-    "1727": 1798046890.9194732,
+    "1727": 1798133271.8758078,
     "1739": 1797961227.2166715,
     "1827": 1798050579.1144748,
     "0912": 1798103669.6371534,
@@ -720,10 +727,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797958097.3,
-        "feed"
-      ],
       [
         1797960928.6,
         "story"
@@ -1035,6 +1038,10 @@
       [
         1798130821.6,
         "feed"
+      ],
+      [
+        1798133594.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1049,7 +1056,7 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "feb68f064d",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
       "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -1059,10 +1066,6 @@
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798047179.7,
-        "f55199cc6658d8fd"
-      ],
       [
         1798053377.2,
         "46ffd27057207893"
@@ -1138,6 +1141,10 @@
       [
         1798130821.6,
         "1b5032890a7b23fa"
+      ],
+      [
+        1798133594.9,
+        "83ab975b0435fd61"
       ]
     ],
     "cooldown_warmup": true,
@@ -1172,12 +1179,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Manchester United efsanelerinden Osimhen sözleri",
-      "s": "Manchester United'lı eski futbolcular Rio Ferdinand, Ryan Giggs ve Patrice Evra, Carlos Tevez'in veda maçı için Arjantin'de buluştu. Üç efsane, kaldıkları otelin odasında bir araya gelerek Kırmızı Şeytanlar'ın gündemine dair değerlendirmele",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-22",
       "t": "FIFA'dan Kayserispor'a ağır fatura: Faiz de işleyecek",
@@ -1476,6 +1477,12 @@
       "t": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı",
       "s": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor'da teknik direktör Atila Gerin, yönetimle karşılıklı anlaşarak görevinden ayrıldı. Gerin yönetimindeki takım, ligin ilk yarısını 38 puanla ikinci sırada tamamladı. Teknik direktör, veda",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı",
+      "s": "Kerem Aktürkoğlu, Mısır'ın başkenti Kahire'de Gazze Şeridi'nden gelen yaklaşık 100 Filistinli çocukla bir araya geldi. Çocuklarla futbol oynayan Aktürkoğlu, onlara takımının formalarını ve imzalı futbol toplarını hediye etti. Aktürkoğlu, Ga",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1499,8 +1506,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 124,
-      "other": 52
+      "publish": 128,
+      "other": 53
     }
   },
   "video_specials": {
@@ -1947,11 +1954,11 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 30,
-        "engel": 2,
+        "onay": 31,
+        "engel": 3,
         "duzeltme": 1,
         "sonrasi": 2,
-        "ikinci": 3
+        "ikinci": 4
       }
     },
     "listeler": [],
@@ -1980,6 +1987,11 @@
         "gun": "2026-12-24",
         "grup": "akis",
         "baslik": "Real Madrid, Leganés, Espanyol... Bu futbolcu kim?"
+      },
+      {
+        "gun": "2026-12-24",
+        "grup": "akis",
+        "baslik": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı"
       }
     ]
   },
@@ -1988,10 +2000,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798044424.5,
-        "1035454829623474"
-      ],
       [
         1798047213.4,
         "2600989187032550"
@@ -2067,6 +2075,10 @@
       [
         1798130854.0,
         "1787403926164867"
+      ],
+      [
+        1798133613.4,
+        "1701195774694576"
       ]
     ]
   },
