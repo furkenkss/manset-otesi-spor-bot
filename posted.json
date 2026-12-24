@@ -121,19 +121,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
     "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
-    "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128"
+    "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128",
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323"
   ],
   "today_items": [
-    {
-      "category": "KADIN BASKETBOLU",
-      "source": "A Spor",
-      "title": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
-      "title_orig": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı!",
-      "sum": "Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı, Fransız başantrenör Frederic Dusart ile yollarını ayırma kararı aldı. Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederi",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi",
-      "img": "https://iaaspr.tmgrup.com.tr/b6cb9c/1200/1200/273/0/948/675?u=https://iaspr.tmgrup.com.tr/2026/12/23/galatasaray-cagdas-faktoringde-frederic-dusart-ile-yollar-ayrildi-1798022981622.jpg",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -304,6 +295,15 @@
       "link": "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128",
       "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b2cd6589a7be0d9c9fae3aa.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu",
+      "sum": "Trabzonspor, Tottenham'dan Richarlison'u 8 milyon euro bonservis bedeli karşılığında kadrosuna kattı. Bordo-mavililer, Kamuyu Aydınlatma Platformu'na (KAP) yaptığı açıklamada bu rakamın 6 yıla yayılmış 12 taksit halinde ödeneceği belirtildi",
+      "link": "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323",
+      "img": "https://images.ntvspor.net/images/nm235nn5325-554128.jpg",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -347,17 +347,17 @@
       "originals": 1
     },
     "2026-12-24": {
-      "reels": 5,
+      "reels": 6,
       "posts": 5,
       "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-24T15:12:52.370263+03:00",
+  "last_post_iso": "2026-12-24T15:43:12.899585+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "Hürriyet Spor",
-  "last_category": "NBA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -635,6 +635,17 @@
         "şengün"
       ],
       "title": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!"
+    },
+    {
+      "ts": 1798116495.7474406,
+      "kw": [
+        "belli",
+        "maliyeti",
+        "resmen",
+        "richarlison",
+        "trabzonspor"
+      ],
+      "title": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu"
     }
   ],
   "posted_scores": [
@@ -672,7 +683,7 @@
     "1912": 1798053173.6912158,
     "0542": 1798090965.1027305,
     "0612": 1798092770.6107996,
-    "1242": 1798029767.7696877,
+    "1242": 1798116193.6223311,
     "1512": 1798038821.4198306,
     "1524": 1798039492.9350543,
     "breaking-16": 1798043054.5608916,
@@ -710,14 +721,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797942266.0,
-        "feed"
-      ],
-      [
-        1797943619.9,
-        "feed"
-      ],
       [
         1797945378.7,
         "story"
@@ -1017,6 +1020,10 @@
       [
         1798114976.2,
         "feed"
+      ],
+      [
+        1798116495.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1027,25 +1034,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798111674.3,
-      "usage": 38,
+      "ts": 1798116193.6,
+      "usage": 40,
       "total": 100
     },
-    "last_tagset": "fbb781a1ac",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Bu haberi görmesi gereken arkadaşına gönder.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et."
+      "Bunu takımını tutan arkadaşına gönder; spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798028207.1,
-        "0558f84ff5538b6a"
-      ],
       [
         1798032010.3,
         "231526242098c161"
@@ -1129,6 +1131,10 @@
       [
         1798114976.2,
         "503ca9810336a658"
+      ],
+      [
+        1798116495.4,
+        "fe4499fc406679c7"
       ]
     ],
     "cooldown_warmup": true,
@@ -1161,19 +1167,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Trabzonspor 0-1 Kocaelispor",
-      "s": "",
-      "c": "SÜPER LİG",
-      "k": "score",
-      "h": "Trabzonspor",
-      "a": "Kocaelispor",
-      "hs": 0,
-      "as": 1
-    },
     {
       "d": "2026-12-21",
       "t": "VakıfBank'ın genç pasör çaprazı Aylin Uysalcan'ın hayali genç voleybolculara ilham olmak",
@@ -1472,6 +1467,12 @@
       "t": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!",
       "s": "NBA'de normal sezon heyecanı 15 maçla devam etti. Houston Rockets, Xfinity Mobile Arena'da karşılaştığı Philadelphia 76ers'ı 124-97 mağlup ederek 22. galibiyetini elde etti. Houston'da milli basketbolcu Alperen Şengün, 27 sayı, 11 ribaund v",
       "c": "NBA"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu",
+      "s": "Trabzonspor, Tottenham'dan Richarlison'u 8 milyon euro bonservis bedeli karşılığında kadrosuna kattı. Bordo-mavililer, Kamuyu Aydınlatma Platformu'na (KAP) yaptığı açıklamada bu rakamın 6 yıla yayılmış 12 taksit halinde ödeneceği belirtildi",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1495,8 +1496,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 94,
-      "other": 39
+      "publish": 98,
+      "other": 41
     }
   },
   "video_specials": {
@@ -1941,7 +1942,7 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 22,
+        "onay": 23,
         "engel": 2,
         "duzeltme": 1
       }
@@ -1952,10 +1953,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798028224.8,
-        "1177069571721552"
-      ],
       [
         1798032044.5,
         "2292984478768412"
@@ -2035,6 +2032,10 @@
       [
         1798115009.8,
         "1191208176701404"
+      ],
+      [
+        1798116530.2,
+        "1602945994973217"
       ]
     ]
   },
