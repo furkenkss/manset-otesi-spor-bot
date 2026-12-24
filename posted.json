@@ -126,17 +126,10 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti",
     "https://www.sozcu.com.tr/besiktas-in-eski-yildizi-galatasaray-a-onerildi-yonetim-yesil-isik-yakti-p393379",
     "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
-    "https://www.cnnturk.com/spor/futbol/son-dakika-richarlison-de-andrade-resmen-trabzonsporda-3511840"
+    "https://www.cnnturk.com/spor/futbol/son-dakika-richarlison-de-andrade-resmen-trabzonsporda-3511840",
+    "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Anadolu Ajansı",
-      "title": "Manchester United ligde kümeye, borsada tepeye oynuyor",
-      "sum": "İngiltere Premier Ligi'nde peş peşe aldığı kötü sonuçlarla ligin dibine demir atan Manchester United, yeşil sahalardaki kötü performansının aksine borsada doludizgin ilerliyor. Borsada işlem gören kulüpler arasında piyasa değeri en yüksek o",
-      "link": "https://www.aa.com.tr/tr/spor/manchester-united-ligde-kumeye-borsada-tepeye-oynuyor/4168119",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -310,6 +303,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
       "img": "https://images.ntvspor.net/images/emre-belozoglu-aziz-yildirim-23m-833522.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Gençlerbirliği, Umut Nayir ile anlaştı",
+      "sum": "Başkent kulübünün başkanı Avşar, AA muhabirine yaptığı açıklamada, ara transfer dönemini 3 takviyeyle tamamlayacaklarını belirterek bunun haricinde kamuoyunda yer alan söylentilere itibar edilmemesi gerektiğini vurguladı. Daha önce Beşiktaş",
+      "link": "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738",
+      "d": "2026-12-24"
     }
   ],
   "daily_counts": {
@@ -355,15 +356,15 @@
     "2026-12-24": {
       "reels": 7,
       "posts": 5,
-      "stories": 11,
+      "stories": 12,
       "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-24T16:24:48.128153+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -405,19 +406,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798036226.2369497,
-      "kw": [
-        "borsada",
-        "kümeye",
-        "ligde",
-        "manchester",
-        "oynuyor",
-        "tepeye",
-        "united"
-      ],
-      "title": "Manchester United ligde kümeye, borsada tepeye oynuyor"
-    },
     {
       "ts": 1798039188.6056492,
       "kw": [
@@ -650,6 +638,16 @@
         "zirvede"
       ],
       "title": "Belözoğlu zirvede tek bir isim söyleyip \"Takımda görmek isterim\" dedi"
+    },
+    {
+      "ts": 1798122635.5948484,
+      "kw": [
+        "anlaştı",
+        "gençlerbirliği",
+        "nayir",
+        "umut"
+      ],
+      "title": "Gençlerbirliği, Umut Nayir ile anlaştı"
     }
   ],
   "posted_scores": [
@@ -683,7 +681,7 @@
     "breaking-06": 1798093429.768354,
     "1324": 1798118688.1291926,
     "breaking-14": 1798122261.2246976,
-    "1427": 1798036063.8203325,
+    "1427": 1798122475.3620944,
     "1912": 1798053173.6912158,
     "0542": 1798090965.1027305,
     "0612": 1798092770.6107996,
@@ -725,10 +723,6 @@
   "daily_report_sent": "2026-12-23",
   "account_guard": {
     "log": [
-      [
-        1797949486.8,
-        "story"
-      ],
       [
         1797952517.8,
         "feed"
@@ -1032,6 +1026,10 @@
       [
         1798119016.5,
         "feed"
+      ],
+      [
+        1798122635.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1177,12 +1175,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-21",
-      "t": "Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı",
-      "s": "Futbol Haberleri Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Trabzonspor Kocaelispor Süper Lig Berkan Kutlu'dan Trabzonspor maçı sonrası transfer itirafı Editör: Orhan Gülek Berkan Kutlu, Trabzonspor-Kocaelispor maçının ardın",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-21",
       "t": "Thomas Reis: 5 puan fazla gibi gözüküyor ama...",
@@ -1481,6 +1473,12 @@
       "t": "Emre Belözoğlu, Aziz Yıldırım ile yaptığı transfer zirvesinde Ademola Lookman'ı takımda görmek istediğini belirtti",
       "s": "Fenerbahçe'de gözler ara transfer dönemine çevrildi. Teknik direktör Emre Belözoğlu, salı günü Erzincanspor ile oynanan karşılaşma sonrası yaptığı açıklamada yarın Başkan Aziz Yıldırım ile görüşeceklerini ifade etmişti. Emre Belözoğlu'nun i",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-24",
+      "t": "Gençlerbirliği, Umut Nayir ile anlaştı",
+      "s": "Başkent kulübünün başkanı Avşar, AA muhabirine yaptığı açıklamada, ara transfer dönemini 3 takviyeyle tamamlayacaklarını belirterek bunun haricinde kamuoyunda yer alan söylentilere itibar edilmemesi gerektiğini vurguladı. Daha önce Beşiktaş",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1504,8 +1502,8 @@
       "other": 67
     },
     "2026-12-24": {
-      "publish": 105,
-      "other": 44
+      "publish": 108,
+      "other": 45
     }
   },
   "video_specials": {
@@ -1950,11 +1948,20 @@
         "engel": 6
       },
       "2026-12-24": {
-        "onay": 25,
+        "onay": 26,
         "engel": 2,
-        "duzeltme": 1
+        "duzeltme": 1,
+        "sonrasi": 1
       }
-    }
+    },
+    "listeler": [],
+    "yayinlar": [
+      {
+        "gun": "2026-12-24",
+        "grup": "story",
+        "baslik": "Gençlerbirliği, Umut Nayir ile anlaştı"
+      }
+    ]
   },
   "video_standings_week": "2026-52",
   "facebook_reels": {
