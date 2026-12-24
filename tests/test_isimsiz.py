@@ -89,7 +89,11 @@ OZET = ("Türkiye ile Irak, Kalkınma Yolu için inşaat ve finansman mutabakat 
 BOS = "Mutabakat zaptı imzalandı. Bakan Uraloğlu NTV'nin sorularını yanıtladı."
 ok, art = run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": OZET}), summary=BOS, full=METIN)
 assert ok and art["summary"] == OZET, art
-for bad in (OZET.replace("1200", "3000"), OZET.replace("Faw", "Umm Kasr"), OZET + " Bakan sorularını yanıtladı.", "Kısa."):
+for extra in (" Hattın maliyeti 3000 dolar olacak.", " Hat ayrıca Umm Kasr limanına uzanacak.", " Bakan sorularını yanıtladı."):
+    ok, art = run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": OZET + extra}), summary=BOS, full=METIN)
+    assert ok and art["summary"] == OZET, (extra, art["summary"])
+assert not run("Meğer Amedspor'a gelmeden her şeyi açıklamış", None)[0]
+for bad in (OZET.replace("1200", "3000").split(". ")[1], "Kısa."):
     ok, art = run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": bad}), summary=BOS, full=METIN)
     assert ok and art["summary"] == BOS, bad
 assert not run(YOL, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": False, "ozet": ""}), summary=BOS, full=BOS)[0]

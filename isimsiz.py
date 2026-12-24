@@ -107,7 +107,7 @@ def find(title: str, body: str = "") -> list[dict]:
 # ---------------------------------------------------------------- ölçüt
 # Gemini'ye ulaşılamazsa (ya da açık bir saklamayı "anlaşılıyor" derse) kullanılan işaretler
 _TEASER_RE = re.compile(
-    r"çalım|bomba|flaş|sürpriz|\bo\s+isim|\bişte\b|belli oldu|ortaya çıktı|dikkat çek|\bşok|müjde|\bolay\b|merak|gözler|bakın|"
+    r"\bmeğer\b|her\s+şeyi|çalım|bomba|flaş|sürpriz|\bo\s+isim|\bişte\b|belli oldu|ortaya çıktı|dikkat çek|\bşok|müjde|\bolay\b|merak|gözler|bakın|"
     r"\bdev\s+(?:transfer|hamle|teklif|operasyon|gelişme|karar)|transfer(?:de)?\s+(?:hamle|gelişme|harekat|atak|açıklama|itiraf|karar)|"
     r"(?:resmi|sert|kritik|flaş)\s+açıklama|açıklama\s+geldi|karar\s+(?:verildi|çıktı)", re.IGNORECASE)
 # Rakam/alıntı olmadan "açıkladı/duyurdu" ile biten başlık neyin açıklandığını saklar
@@ -207,16 +207,22 @@ def judge(title: str, body: str, generate) -> dict | None:
     if generate is None or STATE["calls"] >= MAX_GEMINI_CALLS:
         return None
     STATE["calls"] += 1
-    try:
-        resp, _model = generate({"contents": [{"parts": [{"text": _PROMPT.format(title=title, body=body[:FULL_TEXT_MAX])}]}],
-                                 "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}, timeout=20)
-        if resp is None or getattr(resp, "status_code", 0) != 200:
-            return None
-        parts = (resp.json()["candidates"][0].get("content") or {}).get("parts") or []
-        out = json.loads("".join(p.get("text", "") for p in parts))
-        return out if isinstance(out, dict) and isinstance(out.get("anlasiliyor"), bool) else None
-    except Exception:
-        return None
+    payload = {"contents": [{"parts": [{"text": _PROMPT.format(title=title, body=body[:FULL_TEXT_MAX])}]}],
+               "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+    for _attempt in range(2):  # geçici hata (yoğunluk, zaman aşımı) bir kez daha denenir
+        try:
+            resp, _model = generate(payload, timeout=30)
+            if resp is None:
+                return None  # anahtar yok
+            if getattr(resp, "status_code", 0) != 200:
+                continue
+            parts = (resp.json()["candidates"][0].get("content") or {}).get("parts") or []
+            out = json.loads("".join(p.get("text", "") for p in parts))
+            if isinstance(out, dict) and isinstance(out.get("anlasiliyor"), bool):
+                return out
+        except Exception:
+            continue
+    return None
 
 
 def _added_words(new: str, orig: str) -> list[str]:
@@ -299,19 +305,22 @@ def is_digest(title: str) -> bool:
     return bool(_DIGEST_RE.search(title or ""))
 
 
-def valid_summary(new: str, text: str) -> bool:
-    """Gemini'nin açıklaması: metinde olmayan sayı/özel ad yok, dolgu cümlesi yok."""
-    if not 80 <= len(new) <= 900 or _nh._MOJIBAKE_RE.search(new) or _FILLER_RE.search(new):
-        return False
-    if not _nh._numbers(new) <= _nh._numbers(text):
-        return False
+def valid_summary(new: str, text: str) -> str:
+    """Gemini'nin açıklamasından yayınlanabilecek kısım: metinde olmayan sayı/özel ad taşıyan ve dolgu cümleler atılır.
+    Kalan çok kısaysa ""."""
+    if _nh._MOJIBAKE_RE.search(new):
+        return ""
     low = _nh._tr_lower(text)
-    for sentence in re.split(r"(?<=[.!?])\s+", new):
-        for raw in sentence.split()[1:]:  # cümle başındaki büyük harf özel ad sayılmaz
-            word = _strip_suffix(raw.strip("'‘’\"“”()"))
-            if len(word) >= 3 and word[0].isupper() and not _nh._stem_in(word, low, word.isupper()):
-                return False
-    return True
+    kept = []
+    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ\"“])", new):
+        unknown = [w for w in (_strip_suffix(raw.strip("'‘’\"“”()")) for raw in sentence.split()[1:])  # ilk sözcük ad sayılmaz
+                   if len(w) >= 3 and w[0].isupper() and not _nh._stem_in(w, low, w.isupper())]
+        if unknown or _FILLER_RE.search(sentence) or not _nh._numbers(sentence) <= _nh._numbers(text):
+            print(f"[ANLAŞILIRLIK] açıklama cümlesi atıldı ({', '.join(unknown) or 'sayı/dolgu'}): {sentence[:90]}")
+            continue
+        kept.append(sentence)
+    out = " ".join(kept).strip()
+    return out if 80 <= len(out) <= 900 else ""
 
 
 def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
@@ -340,7 +349,8 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
     if not _fix_title(article, res, title, summary, text):
         return False
     new = re.sub(r"\s+", " ", str(res.get("ozet") or "")).strip()
-    if valid_summary(new, text):
+    new = valid_summary(new, text)
+    if new:
         article["summary"] = new
     return True
 
