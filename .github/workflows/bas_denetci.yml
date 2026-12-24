@@ -1,0 +1,76 @@
+name: Baş Denetçi
+
+# Son denetimin denetçisi (bas_denetci.py): yayınlanan gönderileri Instagram'dan okur, kaçan hatayı Telegram'a bildirir.
+# Yayın yapmaz, silmez. Bot turu bitince çalışır; 2 saatlik cron kaçan tetiklemeler içindir.
+on:
+  workflow_run:
+    workflows: ["Manşet Ötesi Spor Bot"]
+    types: [completed]
+  schedule:
+    - cron: '41 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Yalnız göster: yazma ve Telegram yok'
+        required: false
+        default: false
+        type: boolean
+      link:
+        description: 'Yalnız bu gönderiler (adres ya da kısa kod, boşlukla); deneme sayılır'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bas-denetci
+  cancel-in-progress: false
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kurulum
+        run: bash .github/scripts/kurulum.sh
+
+      - name: Denetle
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          DENEME: ${{ inputs.deneme && '--deneme' || '' }}
+          LINKLER: ${{ inputs.link }}
+        run: |
+          set -f
+          python bas_denetci.py $DENEME ${LINKLER:+--link $LINKLER}
+
+      - name: Karneyi kaydet
+        if: always() && inputs.deneme != true && inputs.link == ''
+        run: |
+          [ -f denetim_karnesi.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add denetim_karnesi.json
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: denetim karnesi"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${{ github.event.repository.default_branch }}" && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::warning::Denetim karnesi gönderilemedi."
