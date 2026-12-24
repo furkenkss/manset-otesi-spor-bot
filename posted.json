@@ -125,7 +125,8 @@
     "https://www.ntvspor.net/futbol/galeri-son-dakika-ve-trabzonspor-richarlisonu-resmen-acikladi-maliyeti-belli-oldu-435323",
     "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti",
     "https://www.sozcu.com.tr/besiktas-in-eski-yildizi-galatasaray-a-onerildi-yonetim-yesil-isik-yakti-p393379",
-    "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305"
+    "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
+    "https://www.cnnturk.com/spor/futbol/son-dakika-richarlison-de-andrade-resmen-trabzonsporda-3511840"
   ],
   "today_items": [
     {
@@ -681,7 +682,7 @@
     "0504": 1798088732.5553463,
     "breaking-06": 1798093429.768354,
     "1324": 1798118688.1291926,
-    "breaking-14": 1798035854.2030566,
+    "breaking-14": 1798122261.2246976,
     "1427": 1798036063.8203325,
     "1912": 1798053173.6912158,
     "0542": 1798090965.1027305,
@@ -2102,5 +2103,9 @@
     "son": {
       "cerceve": "2026-12-24T15:10:59.426581+03:00"
     }
+  },
+  "kulup_duyuru": {
+    "seen": [],
+    "log": []
   }
 }
