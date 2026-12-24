@@ -1,13 +1,17 @@
 """Haftalık etkileşim raporu (G1) ve yayın kanalı hazır metni (G3).
 
-Gemini harcamaz. Graph API'ye haftada EN FAZLA 3 çağrı yapar (uygulama istek limiti için):
-  1) GET /{IG_USER_ID}?fields=followers_count,media_count
-  2) GET /{IG_USER_ID}/media?fields=...,insights.metric(reach,saved,shares)&limit=50
-  3) (yalnız 2. çağrı metrik hatası verirse) aynı çağrı insights'sız.
+Gemini harcamaz. Graph API'ye haftada EN FAZLA 3 çağrı yapar (uygulama istek limiti için), normalde 2:
+  1) GET /{IG_USER_ID}/media?fields=...,insights.metric(reach,saved,shares,views,ig_reels_avg_watch_time,reels_skip_rate)&limit=50
+  2) GET /{IG_USER_ID}?fields=followers_count,media_count
+  Geri düşme yalnız hata halinde: hata iletisi yeni ölçümlerden birini anıyorsa o ölçüm çıkarılıp, anmıyorsa insights'sız
+  yeniden istenir. Medya çağrıları üç hakkı da kullanırsa o hafta takipçi yazılmaz.
 Rate limit hatasında (4/17/32/613) yeniden denenmez; hafta kilidi konmaz, sonraki turda tekrar dener.
 Metrikler (Instagram Graph API media insights): reach, saved, shares (beğeni/yorum like_count, comments_count alanlarından).
 'impressions' 2 Temmuz 2024 sonrası medyalarda kaldırıldı, bu yüzden kullanılmaz. Albüm (carousel) medyalarında insights
 dönmeyebilir; bu durumda o gönderi erişim/kaydetme ortalamasına katılmaz.
+'ig_reels_avg_watch_time' (milisaniye; kayıtta saniye) ve 'reels_skip_rate' (ilk 3 sn'de geçme yüzdesi, Meta'ya göre
+tahmini ve geliştirme aşamasında) yalnız Reels'e aittir. Meta karışık medya listesinde bunları reddederse bütün istek
+düşmesin diye çıkarılıp yeniden istenir; o hafta Reels izlenme süresi boş kalır ve rapora not düşülür.
 Hata hiçbir koşulda botu çökertmez.
 """
 from __future__ import annotations
@@ -27,7 +31,8 @@ DAY_SHIFT_HOURS = 4
 SUMMARY_HOURS = (0, 1, 2, 3)
 KEEP_WEEKS = 12
 RATE_LIMIT_CODES = {4, 17, 32, 613}
-FULL_METRICS = "reach,saved,shares"
+FULL_METRICS = ("reach", "saved", "shares", "views", "ig_reels_avg_watch_time", "reels_skip_rate")
+REEL_METRICS = ("ig_reels_avg_watch_time", "reels_skip_rate")
 GENERIC_TAGS = {"#sondakika", "#haber", "#haberler", "#gündem", "#günözeti", "#türkiye", "#spor", "#sporhaberleri",
                 "#manşetötesi", "#mansetotesi", "#keşfet", "#instagram"}
 TYPE_LABELS = {"REELS": "Reels", "FEED": "Tekli post", "CAROUSEL_ALBUM": "Carousel"}
@@ -85,13 +90,20 @@ def _get(req, url: str, params: dict):
         return None
 
 
+def _fewer_metrics(metrics: tuple, message: str) -> tuple:
+    """Hatadan sonra denenecek ölçümler. İletide yeni ölçümlerden biri yoksa boş (insights'sız istek)."""
+    drop = {m for m in ("views",) + REEL_METRICS if re.search(rf"\b{m}\b", message)}
+    if "ig_reels_avg_watch_time" in drop:  # medya türü reddi: öteki Reels ölçümü de aynı nedenle düşer
+        drop.update(REEL_METRICS)
+    return tuple(m for m in metrics if m not in drop) if drop & set(metrics) else ()
+
+
 def fetch_media(req, graph_base: str, ig_user_id: str, token: str, budget: list) -> list | None:
-    """Son 50 medya (en fazla 2 çağrı). budget=[kalan_çağrı]. Başarısızsa None."""
+    """Son 50 medya (en fazla 3 çağrı, normalde 1). budget=[kalan_çağrı]. Başarısızsa None."""
     base_fields = "id,media_type,media_product_type,timestamp,caption,like_count,comments_count"
-    attempts = [base_fields + f",insights.metric({FULL_METRICS})", base_fields]
-    for fields in attempts:
-        if budget[0] <= 0:
-            return None
+    metrics = FULL_METRICS
+    while budget[0] > 0:
+        fields = base_fields + (f",insights.metric({','.join(metrics)})" if metrics else "")
         budget[0] -= 1
         r = _get(req, f"{graph_base}/{ig_user_id}/media", {"fields": fields, "limit": 50, "access_token": token})
         if r is None:
@@ -102,9 +114,14 @@ def fetch_media(req, graph_base: str, ig_user_id: str, token: str, budget: list)
             except Exception:
                 return None
         code = _err_code(r)
+        try:
+            message = str(((r.json() or {}).get("error") or {}).get("message") or "")
+        except Exception:
+            message = ""
         _log(f"media çağrısı hata (HTTP {getattr(r, 'status_code', '?')}, kod {code})")
-        if code in RATE_LIMIT_CODES:
+        if code in RATE_LIMIT_CODES or not metrics:
             return None
+        metrics = _fewer_metrics(metrics, message)
     return None
 
 
@@ -177,6 +194,9 @@ def summarize(media: list, now_utc: datetime) -> dict:
             "reach": _insight_val(m, "reach"),
             "saved": _insight_val(m, "saved"),
             "shares": _insight_val(m, "shares"),
+            "views": _insight_val(m, "views"),
+            "watch_ms": _insight_val(m, "ig_reels_avg_watch_time"),
+            "skip_rate": _insight_val(m, "reels_skip_rate"),
             "likes": m.get("like_count"),
             "comments": m.get("comments_count"),
             "caption": m.get("caption") or "",
@@ -193,6 +213,12 @@ def summarize(media: list, now_utc: datetime) -> dict:
                 "likes": _avg([r["likes"] for r in rs]),
                 "comments": _avg([r["comments"] for r in rs]),
             }
+            # Veri gelmeyen ölçüm 0 diye yazılmaz: anahtar hiç eklenmez
+            for key, field, scale in (("views", "views", 1), ("avg_watch_sec", "watch_ms", 1000),
+                                      ("skip_rate", "skip_rate", 1)):
+                vals = [r[field] / scale for r in rs if r[field] is not None]
+                if vals:
+                    by_type[kind][key] = _avg(vals)
     by_slot = {}
     for r in rows:
         if r["reach"] is None:
@@ -224,7 +250,10 @@ def format_report(week: str, rec: dict) -> str:
     L.append(f"Son 7 gün: {rec.get('media_count_7d', 0)} gönderi")
     for kind, v in (rec.get("by_type") or {}).items():
         L.append(f"- {TYPE_LABELS.get(kind, kind)}: {v['count']} adet • erişim {v['reach']:g} • kayıt {v['saved']:g} • "
-                 f"paylaşım {v['shares']:g} • beğeni {v['likes']:g} • yorum {v['comments']:g}")
+                 f"paylaşım {v['shares']:g} • beğeni {v['likes']:g} • yorum {v['comments']:g}"
+                 + "".join(f" • {label.format(v[key])}" for key, label in
+                           (("views", "izlenme {:g}"), ("avg_watch_sec", "ort. izleme {:g} sn"),
+                            ("skip_rate", "ilk 3 sn'de geçen %{:g}")) if key in v))
     slots = rec.get("by_slot") or {}
     if slots:
         best = max(slots.items(), key=lambda kv: kv[1]["reach"])
@@ -259,21 +288,23 @@ def maybe_run_weekly(data: dict, now_tr: datetime, req, ig_user_id: str, token: 
             return False
         budget = [3]
         followers = media_count = None
-        budget[0] -= 1
-        r = _get(req, f"{graph_base}/{ig_user_id}", {"fields": "followers_count,media_count", "access_token": token})
-        if r is not None and getattr(r, "status_code", 0) == 200:
-            try:
-                j = r.json() or {}
-                followers, media_count = j.get("followers_count"), j.get("media_count")
-            except Exception:
-                pass
-        elif r is not None and _err_code(r) in RATE_LIMIT_CODES:
-            _log("uygulama limiti; sonraki tura bırakıldı")
-            return False
+        # Önce medya: geri düşme gerekirse kalan hakları o kullanır, takipçi bilgisi artan hakla alınır
         media = fetch_media(req, graph_base, ig_user_id, token, budget)
         if media is None:
             _log("medya verisi alınamadı; sonraki tura bırakıldı")
             return False
+        if budget[0] > 0:
+            budget[0] -= 1
+            r = _get(req, f"{graph_base}/{ig_user_id}", {"fields": "followers_count,media_count", "access_token": token})
+            if r is not None and getattr(r, "status_code", 0) == 200:
+                try:
+                    j = r.json() or {}
+                    followers, media_count = j.get("followers_count"), j.get("media_count")
+                except Exception:
+                    pass
+            elif r is not None and _err_code(r) in RATE_LIMIT_CODES:
+                _log("uygulama limiti; sonraki tura bırakıldı")
+                return False
         rec = summarize(media, datetime.now(timezone.utc))
         rec["followers"], rec["media_count"] = followers, media_count
         prev = [store[k] for k in sorted(store) if k < week and isinstance(store[k], dict)]
@@ -281,6 +312,9 @@ def maybe_run_weekly(data: dict, now_tr: datetime, req, ig_user_id: str, token: 
             rec["followers_delta"] = int(followers) - int(prev[-1]["followers"])
         if not any(v for v in (rec["by_type"] or {}).values() if v["reach"]):
             rec["note"] = "Not: erişim/kayıt verisi alınamadı (insights desteklenmedi ya da gecikmeli); yalnız beğeni/yorum var."
+        reels = rec["by_type"].get("REELS") or {}
+        if reels.get("reach") and "avg_watch_sec" not in reels:
+            rec["note"] = "Not: Reels izlenme süresi alınamadı (Meta ölçümü vermedi ya da karışık listede reddetti)."
         store[week] = rec
         for k in sorted(store)[:-KEEP_WEEKS]:
             store.pop(k, None)
