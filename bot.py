@@ -77,6 +77,7 @@ from media_host import publish_media
 from category_desks import desk_review
 import spor_metin
 import account_guard
+import original_content
 import post_reels
 import caption_label
 import shorts_telegram
@@ -8318,6 +8319,11 @@ def main():
         if not run_value_ranking(now_tr, data):
             print("::warning::En değerli takımlar Reels'i paylaşılmadı.")
         return
+
+    # Özgün kart en fazla 3 günde bir; sırası değilse slot boş kalmasın, normal gönderi turu olsun
+    if mode == "original" and not SKIP_JITTER and not original_content.card_due(data, now_tr):
+        print("Özgün kart son günlerde çıktı; bu tur normal gönderi olarak sürüyor.")
+        mode = "post"
 
     # Zamanlı tur kilidi: aynı slot hem cron-job.org hem GitHub cron'u ile tetiklenirse ikinci tur hiçbir şey yapmaz
     if not claim_run_slot(data, mode):

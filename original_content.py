@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
@@ -81,6 +81,7 @@ _MOJIBAKE_RE = re.compile(r"Ã.|Ä.|Å.|â€|\ufffd")
 _JUNK_RE = re.compile(r"devamını oku|sonraki haber|önceki haber|haberin devamı", re.IGNORECASE)
 
 MAX_DAILY_ORIGINALS = 2
+ORIGINAL_GAP_DAYS = 3  # furkan 24.12.2026: bu kartlar sık çıkıyordu; en fazla 3 günde bir, arada slot normal gönderi olur
 
 
 # ----------------------------------------------------------------------------
@@ -534,6 +535,20 @@ def follow_cta_line(page_kind: str, seed: str = "") -> str:
 # ----------------------------------------------------------------------------
 def original_slot_key(now_tr: datetime) -> str:
     return "original_am" if now_tr.hour < 16 else "original_pm"
+
+
+def card_due(data: dict, now_tr: datetime) -> bool:
+    """Zamanlı turda özgün kart sırası mı? Son ORIGINAL_GAP_DAYS günde (bugün dahil) çıktıysa değil.
+    Pazar akşamının haftalık testi bu aralığa takılmaz."""
+    try:
+        import weekly_quiz
+        if weekly_quiz.is_quiz_day(now_tr) and weekly_quiz.week_key(now_tr) not in data.get("weekly_quiz", {}):
+            return True
+    except Exception as exc:
+        print(f"Haftalık test kontrolü atlandı: {exc}")
+    counts = data.get("daily_counts", {})
+    return not any(counts.get((now_tr - timedelta(days=i)).strftime("%Y-%m-%d"), {}).get("originals", 0)
+                   for i in range(ORIGINAL_GAP_DAYS))
 
 
 def run_original_carousel(
