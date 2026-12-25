@@ -143,19 +143,11 @@
     "https://www.aa.com.tr/tr/spor/galatasarayda-super-ligin-ilk-16-haftasinda-en-istikrarli-isim-ugurcan-cakir-oldu/4170663",
     "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy",
     "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824",
-    "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950"
+    "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950",
+    "https://www.ntvspor.net/futbol/galeri-abdulkerim-bardakcinin-yerine-bomba-okan-buruk-bana-once-onu-alin-dedi-sporun-mansetleri-435352",
+    "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "A Spor",
-      "title": "Türk Telekom 3 sayıyla mağlup oldu",
-      "title_orig": "Türk Telekom 3 sayıyla mağlup oldu!",
-      "sum": "Siauliai Arena'da oynanan karşılaşmada ilk çeyreği ev sahibi takım 19-14 önde geçerken, ikinci çeyrekte daha etkili oynayan Türk Telekom farkı eritti ve devreye 38-36 üstün girmeyi başardı. Karşılaşmanın üçüncü periyodunda da iyi oynayan An",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu",
-      "img": "https://iaaspr.tmgrup.com.tr/58e259/1200/1200/97/0/630/533?u=https://iaspr.tmgrup.com.tr/2026/12/23/turk-telekom-3-sayiyla-maglup-oldu-1798054202330.jpeg",
-      "d": "2026-12-23"
-    },
     {
       "category": "FUTBOL",
       "source": "Sözcü Spor",
@@ -329,6 +321,16 @@
       "sum": "İngiliz gazetesi The Guardian'ın hazırladığı 2026 yılının en iyi 100 futbolcusu listesinde Real Madrid forması giyen Arda Güler 38. sırada yer alarak listeye giren tek Türk oyuncu oldu. Arda Güler; Muhammed Salah'ın 64., Victor Osimhen'in 6",
       "link": "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950",
       "d": "2026-12-25"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
+      "title_orig": "Ve Galatasaray'ın ilk transferi belli oldu! Beşiktaş'ın eski yıldızı geliyor",
+      "sum": "Galatasaray, Aston Villa'da yeterince forma şansı bulamayan ve kiralık olarak önerilen Tammy Abraham'ı kadrosuna katmak için temaslara başladı. Sarı-kırmızılı yönetim, bonservis bedeli ödenmeyecek olması sebebiyle bu transfere sıcak bakıyor",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor",
+      "img": "https://iaaspr.tmgrup.com.tr/6aab01/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor-1798179105854.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -379,16 +381,16 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 3,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-25T09:28:29.269473+03:00",
+  "last_post_iso": "2026-12-25T14:27:49.772963+03:00",
   "last_breaking_iso": "2026-12-25T13:23:54.170087+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -433,33 +435,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798108971.9200678,
-      "kw": [
-        "açılacak",
-        "basketbol",
-        "haftanın",
-        "ligi",
-        "perdesi",
-        "süper",
-        "yarın"
-      ],
-      "title": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak"
-    },
-    {
-      "ts": 1798111935.3853943,
-      "kw": [
-        "cimbom",
-        "devreye",
-        "fenerbahçe",
-        "galatasaray",
-        "girdi",
-        "istiyordu",
-        "transferde",
-        "çalım"
-      ],
-      "title": "Galatasaray'dan transferde dev çalım! Fenerbahçe istiyordu Cimbom devreye girdi"
-    },
     {
       "ts": 1798112611.4078226,
       "kw": [
@@ -645,6 +620,19 @@
         "salah"
       ],
       "title": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı!"
+    },
+    {
+      "ts": 1798198555.3526888,
+      "kw": [
+        "belli",
+        "beşiktaş",
+        "eski",
+        "galatasaray",
+        "geliyor",
+        "transferi",
+        "yıldızı"
+      ],
+      "title": "Ve Galatasaray'ın ilk transferi belli oldu! Beşiktaş'ın eski yıldızı geliyor"
     }
   ],
   "posted_scores": [
@@ -697,7 +685,7 @@
     "0912": 1798189998.9282,
     "1942": 1798141378.101199,
     "1039": 1798195184.273086,
-    "1127": 1798111674.2624183,
+    "1127": 1798198069.7746952,
     "2039": 1798144786.451275,
     "2117": 1798147089.7070022,
     "1313": 1798118033.2285268,
@@ -728,10 +716,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798025432.2,
-        "feed"
-      ],
       [
         1798026192.7,
         "story"
@@ -987,6 +971,10 @@
       [
         1798195364.9,
         "story"
+      ],
+      [
+        1798198555.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1001,32 +989,16 @@
       "usage": 27,
       "total": 100
     },
-    "last_tagset": "ca7a6aca47",
+    "last_tagset": "eb61395493",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798094267.9,
-        "12ae0e9f30958b5e"
-      ],
-      [
-        1798097338.6,
-        "67922a9e0b8df632"
-      ],
-      [
-        1798104525.4,
-        "2837b16fc160c843"
-      ],
-      [
-        1798111935.1,
-        "e7ff7d789e192a7b"
-      ],
       [
         1798114448.0,
         "4e9843a96cc40cb8"
@@ -1078,6 +1050,10 @@
       [
         1798180205.2,
         "8f8978f617376084"
+      ],
+      [
+        1798198555.0,
+        "aa747de2549380e6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1110,14 +1086,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için karar. Hiçbiri oynayamayacak",
-      "s": "Resmi Türkiye Kupası 5. Tur maçında Fenerbahçe, bu akşam saat 20.30'da Erzincanspor'u ağırlayacak. Sarı-lacivertlilerde 8 yabancı futbolcu bu karşılaşmada forma giyemeyecek. Fenerbahçe'de Ederson, Milan Skriniar, Archie Brown, Nelson Semedo",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti",
@@ -1421,6 +1391,12 @@
       "t": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı",
       "s": "İngiliz gazetesi The Guardian'ın hazırladığı 2026 yılının en iyi 100 futbolcusu listesinde Real Madrid forması giyen Arda Güler 38. sırada yer alarak listeye giren tek Türk oyuncu oldu. Arda Güler; Muhammed Salah'ın 64., Victor Osimhen'in 6",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
+      "s": "Galatasaray, Aston Villa'da yeterince forma şansı bulamayan ve kiralık olarak önerilen Tammy Abraham'ı kadrosuna katmak için temaslara başladı. Sarı-kırmızılı yönetim, bonservis bedeli ödenmeyecek olması sebebiyle bu transfere sıcak bakıyor",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1448,8 +1424,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 20,
-      "other": 20
+      "publish": 24,
+      "other": 21
     }
   },
   "video_specials": {
@@ -1892,9 +1868,9 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 7,
-        "onay": 5,
-        "engel": 2,
+        "ikinci": 9,
+        "onay": 6,
+        "engel": 3,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
         }
@@ -1926,6 +1902,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1935,22 +1916,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798094447.6,
-        "1818126245915783"
-      ],
-      [
-        1798097507.0,
-        "1195813192788918"
-      ],
-      [
-        1798104560.7,
-        "1756761519242054"
-      ],
-      [
-        1798111972.4,
-        "4631825357042147"
-      ],
       [
         1798114480.5,
         "1932113834621897"
@@ -2002,6 +1967,10 @@
       [
         1798180239.8,
         "1848997526311091"
+      ],
+      [
+        1798198592.1,
+        "29548083068133996"
       ]
     ]
   },
