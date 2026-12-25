@@ -159,17 +159,10 @@
     "https://www.sozcu.com.tr/300-milyon-lirayi-turkiye-de-aklayacaklardi-interpol-un-aradigi-cete-lideri-istanbul-da-yakalandi-p393702",
     "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic",
     "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041",
-    "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725"
+    "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725",
+    "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Gençlerbirliği, Umut Nayir ile anlaştı",
-      "sum": "Başkent kulübünün başkanı Avşar, AA muhabirine yaptığı açıklamada, ara transfer dönemini 3 takviyeyle tamamlayacaklarını belirterek bunun haricinde kamuoyunda yer alan söylentilere itibar edilmemesi gerektiğini vurguladı. Daha önce Beşiktaş",
-      "link": "https://www.aa.com.tr/tr/spor/genclerbirligi-umut-nayir-ile-anlasti/4169738",
-      "d": "2026-12-24"
-    },
     {
       "category": "TRANSFER",
       "source": "NTV Spor",
@@ -348,6 +341,14 @@
       "link": "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19122826jpg-vij07S2UeU6qr-uRv_Tq5g.jpg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti",
+      "sum": "Bahçeşehir Koleji, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında konuk ettiği Trabzonspor'u 101-79 yendi. Ligin zirvesindeki ev sahibi ekip bu sonuçla 11. galibiyetini alırken, Trabzonspor ise 8. yenilgisini yaşadı.",
+      "link": "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -399,15 +400,15 @@
     },
     "2026-12-25": {
       "reels": 5,
-      "posts": 4,
+      "posts": 5,
       "stories": 10,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T20:43:42.303470+03:00",
+  "last_post_iso": "2026-12-25T21:34:42.672528+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "MİLLİ TAKIM",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -645,6 +646,17 @@
         "stadında"
       ],
       "title": "‘Fenerbahçe stadında oynamayı hayal ederdim’"
+    },
+    {
+      "ts": 1798224019.1074505,
+      "kw": [
+        "bahçeşehir",
+        "etti",
+        "koleji",
+        "mağlup",
+        "trabzonspor"
+      ],
+      "title": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti"
     }
   ],
   "posted_scores": [
@@ -709,7 +721,7 @@
     "breaking-12": 1798201435.0657508,
     "1732": 1798220085.8677063,
     "breaking-18": 1798223031.9851377,
-    "1834": 1798137330.4566529,
+    "1834": 1798223682.6788762,
     "2022": 1798143778.3281353,
     "2137": 1798148291.9738073,
     "2223": 1798151027.6363225,
@@ -728,10 +740,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798050763.9,
-        "story"
-      ],
       [
         1798053377.2,
         "feed"
@@ -991,6 +999,10 @@
       [
         1798223372.4,
         "story"
+      ],
+      [
+        1798224019.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1005,14 +1017,14 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "faee23c1c0",
+    "last_tagset": "55ceafc62a",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1074,6 +1086,10 @@
       [
         1798221173.3,
         "0321918c960c5c09"
+      ],
+      [
+        1798224019.0,
+        "82ac7ae25ee6ca72"
       ]
     ],
     "cooldown_warmup": true,
@@ -1108,12 +1124,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
-      "s": "Galatasaray'da ara transfer dönemi için çalışmalar hız kazandı. Sarı-kırmızılılarda takımdan ayrılacak isimler kadar yapılacak transferlerde netleşmeye başladı. Hücum hattını genç ve potansiyelli bir golcüyle güçlendirmek isteyen sarı-kırmı",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-23",
       "t": "Richarlison imzayı attı: İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
@@ -1412,6 +1422,12 @@
       "t": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı",
       "s": "Suudi Arabistan ekiplerinden Al-Ahli'de forma giyen milli futbolcu Merih Demiral, çocukken Fenerbahçe stadında top toplayıcılık yaptığını ve Şükrü Saraçoğlu'nda oynamayı hayal ettiğini söyledi. Fenerbahçe'den teklif gelmesi durumunda Al-Ahl",
       "c": "MİLLİ TAKIM"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti",
+      "s": "Bahçeşehir Koleji, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında konuk ettiği Trabzonspor'u 101-79 yendi. Ligin zirvesindeki ev sahibi ekip bu sonuçla 11. galibiyetini alırken, Trabzonspor ise 8. yenilgisini yaşadı.",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1439,8 +1455,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 87,
-      "other": 44
+      "publish": 91,
+      "other": 45
     }
   },
   "video_specials": {
@@ -1883,8 +1899,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 27,
-        "onay": 22,
+        "ikinci": 28,
+        "onay": 23,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2027,6 +2043,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2095,6 +2116,10 @@
       [
         1798221207.0,
         "3009609119401550"
+      ],
+      [
+        1798224051.8,
+        "2107498993243358"
       ]
     ]
   },
