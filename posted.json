@@ -407,6 +407,12 @@
       "posts": 6,
       "stories": 11,
       "breaking": 3
+    },
+    "2026-12-26": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-25T23:39:48.393325+03:00",
@@ -725,7 +731,8 @@
     "2026-12-20",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-25"
   ],
   "score_retries": {
     "2026-12-24|gecenin_sonuclari": 1
@@ -753,7 +760,7 @@
     "1039": 1798195184.273086,
     "1127": 1798198069.7746952,
     "2039": 1798231188.3948178,
-    "2117": 1798147089.7070022,
+    "2117": 1798233461.6118815,
     "1313": 1798204427.7746646,
     "breaking-08": 1798187031.187617,
     "0924": 1798190707.7503743,
@@ -782,10 +789,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798060745.4,
-        "story"
-      ],
       [
         1798062333.8,
         "feed"
@@ -1045,6 +1048,10 @@
       [
         1798231443.3,
         "feed"
+      ],
+      [
+        1798233614.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1497,8 +1504,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 0,
-      "other": 1
+      "publish": 3,
+      "other": 2
     }
   },
   "video_specials": {
@@ -1948,168 +1955,17 @@
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
         },
         "duzeltme": 1
+      },
+      "2026-12-26": {
+        "onay": 1
       }
     },
-    "listeler": [
-      {
-        "gun": "2026-12-25",
-        "maclar": [
-          "denvernuggetsgoldenstatewarriorsdenvernuggetsgoldenstatewarriors",
-          "miamiheatbostoncelticsmiamiheatbostonceltics",
-          "oklahomacitythunderminnesotatimberwolvesoklahomacitythunderminnesotatimberwolves",
-          "philadelphia76erslosangeleslakersphiladelphia76erslosangeleslakers",
-          "sanantoniospursnewyorkknickssanantoniospursnewyorkknicks"
-        ]
-      },
-      {
-        "gun": "2026-12-25",
-        "maclar": [
-          "astonvillaleedsunitedastonvillaleedsunited",
-          "coventrycitychelseacoventrycitychelsea",
-          "evertonsunderlandevertonsunderland",
-          "fulhambrightonhovefulhambrightonhove",
-          "hullcityliverpoolhullcityliverpool",
-          "newcastleunitedmanchestercitynewcastleunitedmanchestercity",
-          "tottenhamafcbournemouthtottenhamafcbournemouth",
-          "ıpswichtownbrentfordipswichtownbrentford"
-        ]
-      }
-    ],
+    "listeler": [],
     "yayinlar": [
       {
-        "gun": "2026-12-25",
+        "gun": "2026-12-26",
         "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Acıbadem Sağlık Raporu"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "PFDK'den 4 Süper Lig kulübüne para cezası"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Ertuğrul Doğan'dan transfer müjdesi. \"Richarlison sadece başlangıç\""
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Bu Geceki NBA Maç Programı (25.12.2026 • 19:04 TSİ)"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Mozaik armalar: Son soruyu bilen az!"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "26.12 - 27.12 Maç Programı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\""
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Yarın ne var? 26 Aralık Cumartesi maç programı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "1. Aston Villa, Emiliano Buendia ile sözleşmeyi 2029 yılına kadar uzattı."
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "story",
-        "baslik": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı"
-      },
-      {
-        "gun": "2026-12-25",
-        "grup": "akis",
-        "baslik": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı"
+        "baslik": "Günün özeti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
