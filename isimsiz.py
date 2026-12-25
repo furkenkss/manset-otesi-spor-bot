@@ -398,6 +398,14 @@ def fetch_rates(requests_mod=None) -> tuple[float, float] | None:
     try:
         if requests_mod is None:
             import requests as requests_mod  # noqa: PLC0415
+        try:  # dakikalık güncellenen kaynak; olmazsa günlük kur
+            live = requests_mod.get("https://finans.truncgil.com/v4/today.json", timeout=8,
+                                    headers={"User-Agent": "Mozilla/5.0"}).json()
+            usd, eur = float(live["USD"]["Selling"]), float(live["EUR"]["Selling"])
+            if usd > 1 and eur > 1 and str(live.get("Update_Date", "")).startswith(_today().isoformat()):
+                return usd, eur
+        except Exception:
+            pass
         rates = requests_mod.get("https://open.er-api.com/v6/latest/USD", timeout=8).json()["rates"]
         usd, eur = float(rates["TRY"]), float(rates["TRY"]) / float(rates["EUR"])
         return (usd, eur) if usd > 1 and eur > 1 else None
