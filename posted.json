@@ -447,19 +447,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798119016.635319,
-      "kw": [
-        "belözoğlu",
-        "görmek",
-        "isim",
-        "isterim",
-        "söyleyip",
-        "takımda",
-        "zirvede"
-      ],
-      "title": "Belözoğlu zirvede tek bir isim söyleyip \"Takımda görmek isterim\" dedi"
-    },
-    {
       "ts": 1798122635.5948484,
       "kw": [
         "anlaştı",
@@ -702,7 +689,7 @@
     "0504": 1798175115.9890804,
     "breaking-06": 1798180109.27081,
     "1324": 1798205090.0993433,
-    "breaking-14": 1798122261.2246976,
+    "breaking-14": 1798208626.256677,
     "1427": 1798122475.3620944,
     "1912": 1798139568.4410627,
     "0542": 1798177375.772758,
@@ -749,14 +736,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798032511.7,
-        "story"
-      ],
-      [
-        1798035203.9,
-        "feed"
-      ],
       [
         1798036226.0,
         "story"
