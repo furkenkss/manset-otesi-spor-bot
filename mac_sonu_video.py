@@ -2,7 +2,7 @@
 """Animasyonlu maç sonu videosu (furkan 25.12.2026: "dümdüz paylaşım, logo yok animasyon yok, sayfayı ucuz gösteriyor").
 
 Dört büyüklerin maç sonucu (gönderi = Reels ve Story) bu sahneyle çıkar: takım renklerinde zemin, iki taraftan gelen
-büyük kulüp logoları, gol dakikasında artan skor ve "GOL!" bandı, golcü listesi, sonda kazanan yazısı ve konfeti,
+büyük kulüp logoları, gol satırları beklemeden birer birer kayarak gelir ve skor onlarla artar (furkan 25.12), sonda kazanan yazısı ve konfeti,
 veri varsa maç istatistikleri. Yalnız kendi çizimimiz; ağ çağrısı yok (logolar çağırandan gelir).
 Skor, golcü ve dakikalar verilen veriden yazılır, hiçbiri uydurulmaz. Gol listesi yoksa skor doğrudan sayılır.
 """
@@ -24,23 +24,24 @@ W, H, FPS = dr.W, dr.H, dr.FPS
 GOLD = (250, 204, 21)
 INK = (7, 11, 22)
 
-T_GOALS = 1.5          # ilk golün anı
-GOAL_GAP = 1.15        # goller arası (çok gollü maçta kısalır)
-GOAL_SPAN = 7.5        # gollerin toplam süresi en çok
-HOLD = 4.0             # maç sonu ekranı
+T_GOALS = 1.1          # ilk gol satırının geldiği an
+STAG = 0.3             # goller beklemeden, seri halde gelir (kart_anim.py'deki liste gibi)
+STAG_TOTAL = 2.7       # çok gollü maçta da hepsi en geç bu sürede başlar
+SLIDE = 0.45
+HOLD = 5.5             # maç sonu ekranı
 STATS_HOLD = 3.6       # istatistik ekranı
 
-LOGO_D = 340           # logo diski
-LOGO_Y = 560
-SCORE_Y = 935
-PANEL_Y = 1190
-PANEL_END = 1478       # Reels arayüzü altı kapatır
+LOGO_D = 270           # logo diski
+LOGO_Y = 505
+SCORE_Y = 830
+PANEL_Y = 1085
+PANEL_END = 1484       # Reels arayüzü altı kapatır
 
 
 def _timing(n_goals: int) -> tuple[float, float]:
     """(goller arası süre, maç sonu anı)."""
-    gap = min(GOAL_GAP, GOAL_SPAN / max(1, n_goals))
-    return gap, T_GOALS + (gap * n_goals if n_goals else 0.6) + 0.35
+    stag = min(STAG, STAG_TOTAL / max(1, n_goals - 1))
+    return stag, T_GOALS + (stag * (n_goals - 1) if n_goals else 0.5) + SLIDE + 0.15
 
 
 def duration_for(goals: list, stats: list | None = None, details: list | None = None) -> float:
@@ -153,7 +154,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
         g["name"] = str(g.get("player", "") or "").strip()
     # İstatistik golcülerin yerine sonradan açılır; ilk yarı/penaltı golcü varsa sonuç yazısının altında tek satır
     detail_line = "   •   ".join(f"{tr_names.tr_upper(k)} {v}" for k, v in details) if gl else ""
-    panel_y = PANEL_Y + (44 if detail_line else 0)
+    panel_y = PANEL_Y + (10 if detail_line else 0)
     t_extra = t_final + HOLD if (stat_rows or (details and not gl)) else None
 
     hc, ac = _colors(logos, home_color, away_color, accent)
@@ -165,7 +166,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
     for side, team, i in (("home", home, 0), ("away", away, 1)):
         logo = logos[i] if logos and logos[i] is not None else takim_logo.initials_logo(team)
         crests[side] = takim_logo.crest(logo, LOGO_D)
-    halo = {s: dr._glow_mask(300) for s in crests}
+    halo = {s: dr._glow_mask(240) for s in crests}
 
     # sabit üst yazılar
     d0 = ImageDraw.Draw(base)
@@ -182,18 +183,15 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
         f, lines, size = dr._fit_text(tr_names.tr_upper(team), 440, 52, 30, True, 2)
         names[side] = (f, lines, size)
 
-    # golcü satırları: her takımda oyuncu başına bir satır, dakikalar geldikçe eklenir
-    rows: dict = {"home": [], "away": []}
+    # her gol ayrı satır: dakika, arma, golcü, o anki skor
+    tally, counts = {"home": 0, "away": 0}, {}
     for g in gl:
-        name = g["name"] or "Gol"
-        row = next((r for r in rows[g["side"]] if r["name"] == name), None)
-        if row is None:
-            row = {"name": name, "goals": []}
-            rows[g["side"]].append(row)
-        row["goals"].append(g)
-    n_rows = max(len(rows["home"]), len(rows["away"]), 1)
-    row_h = min(92.0, (PANEL_END - panel_y - 24) / n_rows)
-    name_sz = min(34, int(row_h * 0.42))
+        tally[g["side"]] += 1
+        key = (g["side"], g["name"])
+        counts[key] = counts.get(key, 0) + 1
+        g["score"], g["nth"] = (tally["home"], tally["away"]), counts[key]
+    row_h = min(100.0, (PANEL_END - panel_y) / max(1, len(gl)))
+    minis = {s: c.resize((int(row_h * 0.72),) * 2, Image.Resampling.LANCZOS) for s, c in crests.items()}
 
     rnd = random.Random(f"{home}{away}{hs}{as_}")
     winner = "home" if hs > as_ else ("away" if as_ > hs else "")
@@ -212,8 +210,8 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
             cx = xs[side] + (-off if side == "home" else off)
             scale = 1.0
             for g in gl:  # gol atan takımın arması büyür
-                if g["side"] == side and 0 <= t - g["t"] < 0.6:
-                    scale = 1 + 0.14 * math.sin(math.pi * (t - g["t"]) / 0.6)
+                if g["side"] == side and 0 <= t - g["t"] < 0.3:
+                    scale = 1 + 0.08 * math.sin(math.pi * (t - g["t"]) / 0.3)
             if side == winner and t >= t_final:
                 scale = 1.06 + 0.035 * math.sin((t - t_final) * 4)
             strength = 0.75 if (side == winner and t >= t_final) else 0.4
@@ -227,7 +225,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
         a = dr._ease(dr._seg(t, 0.45, 0.5))
         for side in ("home", "away"):
             f, lines, size = names[side]
-            y = 778 - (len(lines) - 1) * size * 0.55
+            y = 692 - (len(lines) - 1) * size * 0.55
             for ln in lines:
                 dr._text(d, (xs[side], y + (1 - a) * 24), ln, f, (255, 255, 255), a, anchor="mm")
                 y += size * 1.12
@@ -250,75 +248,78 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
             if t >= t_final and winner and side != winner:
                 col = (148, 163, 184)
             x = W // 2 + (-170 if side == "home" else 170)
-            f = dr._font(int(240 * pop), True)
+            f = dr._font(int(190 * pop), True)
             d.text((x + 6, SCORE_Y + 8), str(val), font=f, fill=INK, anchor="mm")
             d.text((x, SCORE_Y), str(val), font=f, fill=col, anchor="mm")
         dr._rr(im, W // 2 - 34, SCORE_Y - 9, W // 2 + 34, SCORE_Y + 9, 9, (148, 163, 184), a)
 
     def status_layer(im, d, t):
-        current = next((g for g in reversed(gl) if 0 <= t - g["t"] < gap and t < t_final), None)
-        if current:
-            p = dr._bounce(dr._seg(t, current["t"], 0.35))
-            tag = str(current.get("tag", "") or "").strip()
-            txt = " ".join(x for x in ("GOL!", str(current.get("minute", "")), current["name"], tag) if x)
-            f, lines, _ = dr._fit_text(txt, W - 200, 40, 26, True, 1)
-            half = (d.textlength(lines[0], font=f) / 2 + 40) * max(0.2, p)
-            col = colors[current["side"]]
-            dr._rr(im, W / 2 - half, 1090, W / 2 + half, 1166, 38, col)
-            if p > 0.8:
-                d.text((W // 2, 1128), lines[0], font=f, fill=dr._text_on(col), anchor="mm")
-        elif t >= t_final:
-            p = dr._bounce(dr._seg(t, t_final, 0.45))
-            f = dr._font(int(38 * max(0.3, p)), True)
-            head = "MAÇ SONU"
-            half = d.textlength(head, font=f) / 2 + 34
-            dr._rr(im, W / 2 - half, 1060, W / 2 + half, 1122, 31, accent)
-            d.text((W // 2, 1091), head, font=f, fill=dr._text_on(accent), anchor="mm")
-            if verdict:
-                a = dr._ease(dr._seg(t, t_final + 0.25, 0.4))
-                vf, vl, _ = dr._fit_text(verdict, W - 160, 46, 28, True, 1)
-                dr._text(d, (W // 2, 1155 + (1 - a) * 20), vl[0], vf, GOLD, a, anchor="mm")
-            if detail_line:
-                lf, ll, _ = dr._fit_text(detail_line, W - 160, 30, 20, True, 1)
-                dr._text(d, (W // 2, 1208), ll[0], lf, (226, 232, 240), dr._ease(dr._seg(t, t_final + 0.4, 0.4)),
-                         anchor="mm")
+        if t < t_final:
+            return
+        p = dr._bounce(dr._seg(t, t_final, 0.45))
+        f = dr._font(int(32 * max(0.3, p)), True)
+        head = "MAÇ SONU"
+        half = d.textlength(head, font=f) / 2 + 30
+        dr._rr(im, W / 2 - half, 927, W / 2 + half, 977, 25, accent)
+        d.text((W // 2, 952), head, font=f, fill=dr._text_on(accent), anchor="mm")
+        if verdict:
+            a = dr._ease(dr._seg(t, t_final + 0.2, 0.4))
+            vf, vl, _ = dr._fit_text(verdict, W - 160, 44, 28, True, 1)
+            dr._text(d, (W // 2, 1014 + (1 - a) * 20), vl[0], vf, GOLD, a, anchor="mm")
+        if detail_line:
+            lf, ll, _ = dr._fit_text(detail_line, W - 160, 28, 20, True, 1)
+            dr._text(d, (W // 2, 1060), ll[0], lf, (226, 232, 240), dr._ease(dr._seg(t, t_final + 0.35, 0.4)),
+                     anchor="mm")
 
-    def goals_panel(im, d, t, alpha):
-        for side in ("home", "away"):
-            x0, x1 = (60, W // 2 - 14) if side == "home" else (W // 2 + 14, W - 60)
-            if not rows["away" if side == "home" else "home"]:  # tek takım attıysa liste ortada ve geniş
-                x0, x1 = 190, W - 190
-            y = panel_y + 12
-            for r in rows[side]:
-                seen = [g for g in r["goals"] if t >= g["t"]]
-                if not seen:
-                    continue
-                a = dr._ease(dr._seg(t, seen[0]["t"], 0.35)) * alpha
-                off = (1 - dr._ease(dr._seg(t, seen[0]["t"], 0.35))) * (-80 if side == "home" else 80)
-                h = row_h - 8
-                dr._rr(im, x0 + off, y, x1 + off, y + h, 16, (15, 23, 42), 0.86 * a)
-                dr._rr(im, x0 + off if side == "home" else x1 + off - 10, y,
-                       x0 + off + 10 if side == "home" else x1 + off, y + h, 5, colors[side], a)
-                mins = ", ".join(str(g.get("minute", "")) + (" P" if "pen" in str(g.get("tag", "")) else "")
-                                 + (" KK" if "k.k" in str(g.get("tag", "")) else "") for g in seen)
-                nf, nl, _ = dr._fit_text(r["name"], x1 - x0 - 44, name_sz, 18, True, 1)
-                mf, ml, _ = dr._fit_text(("HAT-TRICK • " if len(seen) >= 3 else "") + mins, x1 - x0 - 44,
-                                         int(name_sz * 0.82), 15, True, 1)
-                tx = x0 + off + 28
-                dr._text(d, (tx, y + h * 0.32), nl[0], nf, (255, 255, 255), a, anchor="lm")
-                dr._text(d, (tx, y + h * 0.72), ml[0], mf, GOLD if len(seen) >= 3 else (148, 163, 184), a, anchor="lm")
-                y += row_h
+    def goals_panel(im, d, t):
+        h = int(row_h - 8)
+        for i, g in enumerate(gl):
+            e = dr._ease(dr._seg(t, g["t"], SLIDE))
+            if t < g["t"]:
+                continue
+            x0, y = 60 + int((1 - e) * 220), int(panel_y + i * row_h)  # sağdan kayarak
+            x1 = x0 + W - 120
+            side = g["side"]
+            dr._rr(im, x0, y, x1, y + h, 18, (20, 30, 52), e)
+            dr._rr(im, x0, y, x0 + 10, y + h, 5, colors[side], e)
+            cy = y + h / 2
+            dr._text(d, (x0 + 122, cy), str(g.get("minute", "")), dr._font(min(36, int(h * 0.46)), True), GOLD, e,
+                     anchor="rm")
+            c = minis[side]
+            im.paste(c, (x0 + 142, int(cy - c.height / 2)), c.getchannel("A").point(lambda v: int(v * e)))
+            tag = str(g.get("tag", "") or "")
+            name = (g["name"] or "Gol") + (" (P)" if "pen" in tag else "") + (" (KK)" if "k.k" in tag else "")
+            sub = []
+            if g.get("assist") and g["assist"] != g["name"] and "k.k" not in tag:
+                sub.append(f"Asist: {g['assist']}")
+            if g["nth"] >= 3 and "k.k" not in tag:
+                sub.insert(0, "HAT-TRICK" if g["nth"] == 3 else f"{g['nth']}. GOLÜ")
+            tx = x0 + 160 + c.width
+            width = x1 - 180 - tx
+            nf, nl, _ = dr._fit_text(name, width, min(38, int(h * 0.48)), 18, True, 1)
+            two = bool(sub) and h >= 58
+            dr._text(d, (tx, y + h * (0.34 if two else 0.5)), nl[0], nf, (255, 255, 255), e, anchor="lm")
+            if two:
+                sf, sl, _ = dr._fit_text("  •  ".join(sub), width, min(24, int(h * 0.28)), 15, True, 1)
+                dr._text(d, (tx, y + h * 0.74), sl[0], sf, GOLD if g["nth"] >= 3 else (148, 163, 184), e,
+                         anchor="lm")
+            sf2 = dr._font(min(46, int(h * 0.56)), True)
+            for k, sx, anchor in ((0, x1 - 100, "rm"), (1, x1 - 60, "lm")):
+                mine = (side == "home") == (k == 0)
+                dr._text(d, (sx, cy), str(g["score"][k]), sf2, (255, 255, 255) if mine else (100, 116, 139), e,
+                         anchor=anchor)
+            dr._text(d, (x1 - 80, cy), "-", sf2, (100, 116, 139), e, anchor="mm")
 
     def extra_panel(im, d, t):
         a0 = dr._ease(dr._seg(t, t_extra, 0.5))
-        dr._rr(im, 60, PANEL_Y, W - 60, PANEL_END, 24, (15, 23, 42), 0.9 * a0)
+        dr._rr(im, 60, panel_y, W - 60, PANEL_END, 24, (15, 23, 42), 0.9 * a0)
         items = stat_rows or details
-        pitch = (PANEL_END - PANEL_Y - 16) / len(items)
+        pitch = (PANEL_END - panel_y - 16) / len(items)
         for i, item in enumerate(items):
             a = dr._ease(dr._seg(t, t_extra + 0.15 * i, 0.45))
             if a <= 0:
                 continue
-            cy = PANEL_Y + 8 + pitch * i + pitch / 2
+            cy = panel_y + 8 + pitch * i + pitch / 2
             vf = dr._font(34, True)
             lf = dr._font(24, True)
             if stat_rows:
@@ -344,8 +345,8 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
         im = base.copy()
         d = ImageDraw.Draw(im)
         for g in gl:  # gol anında takım renginde kısa parlama
-            if 0 <= t - g["t"] < 0.35:
-                im = Image.blend(im, Image.new("RGB", (W, H), colors[g["side"]]), 0.28 * (1 - (t - g["t"]) / 0.35))
+            if 0 <= t - g["t"] < 0.2:
+                im = Image.blend(im, Image.new("RGB", (W, H), colors[g["side"]]), 0.12 * (1 - (t - g["t"]) / 0.2))
                 d = ImageDraw.Draw(im)
         if confetti and t >= t_final:
             el = t - t_final
@@ -362,7 +363,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
         if t_extra is not None and t >= t_extra:
             extra_panel(im, d, t)
         else:
-            goals_panel(im, d, t, 1.0)
+            goals_panel(im, d, t)
         d.rectangle([0, H - 10, int(W * min(1.0, (t + 1 / FPS) / duration)), H - 1], fill=accent)
         return im
 

@@ -30,7 +30,7 @@ logo = Image.new("RGBA", (200, 200), (200, 16, 46, 255))
 goals = [{"minute": "25'", "player": "A", "side": "home"}, {"minute": "90+4'", "player": "B", "side": "away", "tag": " (pen.)"},
          {"minute": "72'", "player": "A", "side": "home"}]
 dur = m.duration_for(goals)
-check(8 <= dur <= 20, f"süre makul ({dur})")
+check(7 <= dur <= 15, f"süre makul ({dur})")
 check(m.duration_for(goals, [("Şut", "9", "3")]) > dur, "istatistik varsa süre uzar")
 check(m.duration_for(goals, None, [("İlk yarı", "1-0")]) == dur, "golcü varken ilk yarı ayrı ekran açmaz")
 m.render("a.mp4", "Beşiktaş", "Eskişehirspor", 2, 1, "Ziraat Türkiye Kupası", goals, BRAND, logos=(logo, None),
@@ -40,5 +40,5 @@ check(Image.open("a.jpg").size == (1080, 1920), "son kare 1080x1920")
 # Golcü verisi yoksa / skoru tutmuyorsa yine üretilir (skor doğrudan sayılır)
 m.render("b.mp4", "Trabzonspor", "Samsunspor", 1, 1, "Süper Kupa", goals, BRAND, details=[("Penaltılar", "4-3")],
          verdict="TRABZONSPOR PENALTILARLA KAZANDI")
-check(seconds("b.mp4") > 8, "golsüz veriyle video üretildi")
+check(seconds("b.mp4") > 7, "golsüz veriyle video üretildi")
 print("Tüm maç sonu videosu testleri geçti.")
