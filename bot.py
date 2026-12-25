@@ -8195,6 +8195,9 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
                 if ev.get("state") == "post" and any(b in txt for b in _VIDEO_BIG_FOOTBALL):
                     if all(e["id"] != ev["id"] for e, _l, _ll in evs):
                         evs.append((ev, lg, lg_label))
+    for ev in _cup_score_events(now_tr).get("Türkiye Kupası", []):  # devre arasında ESPN'de büyük kulüp maçı yok
+        if ev.get("state") == "post" and gecenin_sonuclari.is_big4(f"{ev['home']} {ev['away']}"):
+            evs.append((bein_enrich_cup_event(ev), "Türkiye Kupası", "ZİRAAT TÜRKİYE KUPASI"))
     evs.sort(key=lambda x: -float(x[0].get("start_ts") or 0))
     print(f"Deneme: {len(evs)} biten büyük kulüp maçı bulundu.")
     for ev, lg, lg_label in evs[:3]:
@@ -8206,7 +8209,7 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
                   "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
                   "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
                  for g in (ev.get("goals") or []) if g.get("player")]
-        stats = fetch_match_stats("soccer", lg, ev.get("id", ""), ev.get("home_id", ""))
+        stats = fetch_match_stats("soccer", lg, ev.get("id", ""), ev.get("home_id", "")) if ev.get("id") else []
         import sports_cards
         _d = datetime.strptime(ev["tr_date"], "%Y-%m-%d")
         sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
