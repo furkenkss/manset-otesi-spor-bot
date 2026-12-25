@@ -139,17 +139,11 @@
     "https://ajansspor.com/haber/goztepe-0-1-corum-fk-mac-sonucu-or-ztkda-son-dakika-golu-741923",
     "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332",
     "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721",
-    "https://www.aspor.com.tr/turkiye-kupasi/2026/12/24/eskisehirspor-galibiyetinin-ardindan-dogan-alemdar-besiktasin-basarisi-bizim-mutlulugumuzdur"
+    "https://www.aspor.com.tr/turkiye-kupasi/2026/12/24/eskisehirspor-galibiyetinin-ardindan-dogan-alemdar-besiktasin-basarisi-bizim-mutlulugumuzdur",
+    "https://www.aa.com.tr/tr/spor/galatasarayda-super-ligin-ilk-16-haftasinda-en-istikrarli-isim-ugurcan-cakir-oldu/4170663",
+    "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı",
-      "sum": "Türkiye Kupası'nı 19 kezle en çok kazanan takım ünvanına sahip Galatasaray, bu sezon 5. turdan dahil olduğu organizasyonda Nesine 2. Lig ekibi Muşspor'u konuk etti. Maçın 12. dakikasında Galatasaray öne geçti. Orta alanda topu alan Nhaga'nı",
-      "link": "https://www.aa.com.tr/tr/spor/galatasaray-ziraat-turkiye-kupasinda-son-16-turuna-kaldi/4169158",
-      "d": "2026-12-23"
-    },
     {
       "category": "AVRUPA",
       "source": "A Spor",
@@ -325,6 +319,16 @@
       "sum": "Victor Osimhen, bugün Kemerburgaz Metin Oktay Tesisleri’nde tedavisinin ardından salonda ve sahada fizyoterapistler eşliğinde kendisi için hazırlanan özel program dahilinde çalıştı. Rafael Leão, Noel tatili çerçevesinde izinli bulunduğu Por",
       "link": "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721",
       "d": "2026-12-25"
+    },
+    {
+      "category": "NBA",
+      "source": "A Spor",
+      "title": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak",
+      "title_orig": "NBA All-Star oylamasında kritik gün! Kullanılan her oy...",
+      "sum": "NBA All-Star 2027 oylamasında bugün kullanılacak her oy 3 katı değerinde hesaplanacak. 19 Ocak 2027 tarihine kadar devam edecek oylamada milli basketbolcularımız Alperen Şengün, Tarık Biberovic ve Adem Bona taraftar desteği bekliyor. Housto",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy",
+      "img": "https://iaaspr.tmgrup.com.tr/0b435f/1200/1200/0/0/534/534?u=https://iaspr.tmgrup.com.tr/2026/12/25/nba-all-star-2027-oylamasinda-kritik-gun-1798189173506.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -377,14 +381,14 @@
     "2026-12-25": {
       "reels": 0,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-25T09:28:29.269473+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -620,6 +624,16 @@
         "sağlık"
       ],
       "title": "Galatasaray: Acıbadem Sağlık Raporu"
+    },
+    {
+      "ts": 1798190146.2367396,
+      "kw": [
+        "kritik",
+        "kullanılan",
+        "oylamasında",
+        "star"
+      ],
+      "title": "NBA All-Star oylamasında kritik gün! Kullanılan her oy..."
     }
   ],
   "posted_scores": [
@@ -669,7 +683,7 @@
     "0742": 1798184568.4322371,
     "1727": 1798133271.8758078,
     "1827": 1798136873.6274598,
-    "0912": 1798103669.6371534,
+    "0912": 1798189998.9282,
     "1942": 1798141378.101199,
     "1039": 1798108785.509949,
     "1127": 1798111674.2624183,
@@ -703,10 +717,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798017257.8,
-        "story"
-      ],
       [
         1798018448.3,
         "feed"
@@ -962,6 +972,10 @@
       [
         1798180205.2,
         "feed"
+      ],
+      [
+        1798190146.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1087,12 +1101,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Anadolu kulübünden Montella'ya tarihi teklif. İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi",
-      "s": "Reuters Son olarak A Milli Takım'ı çalıştıran Vincenzo Montella, an itibarıyla boşta. Dönem dönem birçok takımla adı anılan İtalyan çalıştırıcı için son olarak Çorum FK iddiaları gündeme gelmiş, Anadolu kulübünün Montella'ya 5 milyon eurola",
-      "c": "MİLLİ TAKIM"
-    },
     {
       "d": "2026-12-22",
       "t": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
@@ -1396,6 +1404,12 @@
       "t": "Galatasaray: Acıbadem Sağlık Raporu",
       "s": "Victor Osimhen, bugün Kemerburgaz Metin Oktay Tesisleri’nde tedavisinin ardından salonda ve sahada fizyoterapistler eşliğinde kendisi için hazırlanan özel program dahilinde çalıştı. Rafael Leão, Noel tatili çerçevesinde izinli bulunduğu Por",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak",
+      "s": "NBA All-Star 2027 oylamasında bugün kullanılacak her oy 3 katı değerinde hesaplanacak. 19 Ocak 2027 tarihine kadar devam edecek oylamada milli basketbolcularımız Alperen Şengün, Tarık Biberovic ve Adem Bona taraftar desteği bekliyor. Housto",
+      "c": "NBA"
     }
   ],
   "meta_api_calls": {
@@ -1423,8 +1437,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 10,
-      "other": 15
+      "publish": 13,
+      "other": 16
     }
   },
   "video_specials": {
@@ -1867,24 +1881,12 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 2,
-        "onay": 2
+        "ikinci": 4,
+        "onay": 3,
+        "engel": 1
       }
     },
-    "listeler": [
-      {
-        "gun": "2026-12-24",
-        "maclar": [
-          "trabzonspor41sebatsportrabzonspor41sebatspor"
-        ]
-      },
-      {
-        "gun": "2026-12-24",
-        "maclar": [
-          "beşiktaş50eskişehirsporbeşiktaş50eskişehirspor"
-        ]
-      }
-    ],
+    "listeler": [],
     "yayinlar": [
       {
         "gun": "2026-12-25",
@@ -1895,6 +1897,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Acıbadem Sağlık Raporu"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
