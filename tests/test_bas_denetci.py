@@ -137,7 +137,7 @@ text = bd.daily_report(k, {"son_denetim": {"gunler": {"2026-12-24": {"onay": 30,
 assert "kusur" in text and "30 onay" in text and bd.daily_report(k, {}, morning) == ""
 
 # 9) Kota sıfırlanmadan (11:00 TSİ) önce gönderi denetlenmez: sabah haberleri aç kalmasın
-early = G()
+early = Gemini()
 assert bd.run(req=Web([post("sabah", "Sabah haberi")]), gemini_req=early, notify=notify,
               now=now.replace(hour=7), sleep_fn=lambda s: None) == []
 
