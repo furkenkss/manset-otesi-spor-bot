@@ -82,6 +82,25 @@ def _logo_color(logo: Image.Image | None, fallback: tuple) -> tuple:
     return (rs // n, gs // n, bs // n) if n >= 30 else fallback
 
 
+# Konfeti kazananın forma renklerinde (furkan 25.12). Arma rengi yanıltabiliyor (siyah beyaz armada kırmızı çıkar).
+CLUB_CONFETTI = {
+    "galatasaray": [(253, 185, 19), (200, 16, 46)],
+    "fenerbahce": [(255, 221, 0), (31, 58, 147)],
+    "besiktas": [(255, 255, 255), (12, 12, 12)],
+    "trabzonspor": [(132, 24, 54), (80, 180, 230)],
+}
+
+
+def confetti_colors(team: str, logo: Image.Image | None, fallback: tuple) -> list:
+    """Kazanan takımın renkleri: dört büyükler sabit listeden; diğerleri armasındaki en çok iki canlı renkten."""
+    key = takim_logo.key(team)
+    for club, cols in CLUB_CONFETTI.items():
+        if key.startswith(club):
+            return cols
+    first = _logo_color(logo, fallback)
+    return [first, (255, 255, 255)]
+
+
 def _colors(logos, home_color, away_color, accent) -> tuple[tuple, tuple]:
     silver = (203, 213, 225)
     hl, al = logos or (None, None)
@@ -196,7 +215,8 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
     winner = "home" if hs > as_ else ("away" if as_ > hs else "")
     if not winner and verdict.endswith("PENALTILARLA KAZANDI"):
         winner = "home" if verdict.startswith(tr_names.tr_upper(home)) else "away"
-    conf_cols = [colors[winner], (255, 255, 255), GOLD] if winner else []
+    conf_cols = confetti_colors(home if winner == "home" else away, logos[0 if winner == "home" else 1] if logos else None,
+                               colors[winner]) if winner else []   # beraberlikte konfeti yok
     confetti = [(rnd.uniform(0, W), rnd.uniform(-900, -20), rnd.uniform(420, 820), rnd.uniform(8, 20),
                  rnd.uniform(0, 6.28), rnd.choice(conf_cols)) for _ in range(130)] if conf_cols else []
 
@@ -331,7 +351,8 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
                 if -20 < py < H and not 190 < py < 360:  # üstteki turnuva adı kapanmasın
                     px = x + 34 * math.sin(ph + el * 3)
                     sw = s * abs(math.cos(ph + el * 6)) + 3
-                    d.rectangle([px, py, px + sw, py + s * 1.5], fill=col)
+                    d.rectangle([px, py, px + sw, py + s * 1.5], fill=col,
+                                outline=(226, 232, 240) if max(col) < 60 else None, width=2)  # siyah zeminde seçilsin
         logo_layer(im, t)
         name_layer(d)
         score_layer(im, d)
