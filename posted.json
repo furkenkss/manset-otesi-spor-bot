@@ -146,19 +146,11 @@
     "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950",
     "https://www.ntvspor.net/futbol/galeri-abdulkerim-bardakcinin-yerine-bomba-okan-buruk-bana-once-onu-alin-dedi-sporun-mansetleri-435352",
     "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor",
-    "https://www.aa.com.tr/tr/spor/trabzonsporda-super-ligin-ilk-bolumunde-en-fazla-sureyi-andre-onana-aldi/4170678"
+    "https://www.aa.com.tr/tr/spor/trabzonsporda-super-ligin-ilk-bolumunde-en-fazla-sureyi-andre-onana-aldi/4170678",
+    "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/25/milan-skriniar-ve-roland-sallainin-pozisyonlari-penalti-mi-anthony-taylor-degerlendirdi",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/25/transferin-gozdesi-fenerbahce-yolunda-resmi-gorusmeler-basladi"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Galatasaraylı yıldızın menajerinden transfer itirafı. \"Türkiye'den isteyenler var\"",
-      "title_orig": "Galatasaraylı yıldızın menajerinden olay transfer itirafı! \"Türkiye'den isteyenler var\"",
-      "sum": "Galatasaray'da ara transfer döneminim başlamasına az bir süre kala çalışmalar tüm hızıyla devam ediyor. Sarı-kırmızılılarda gelecek ve gidecek oyuncularla ilgili planlamalar sürüyor. Öte yandan Cimbom'un yıldız futbolcusu hakkında dikkat çe",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var",
-      "img": "https://iaaspr.tmgrup.com.tr/589149/1200/1200/131/0/664/533?u=https://iaspr.tmgrup.com.tr/2026/12/24/galatasarayli-yildizin-menajerinden-olay-transfer-itirafi-turkiyeden-isteyenler-var-1798102602971.jpeg",
-      "d": "2026-12-24"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -331,6 +323,16 @@
       "sum": "Süper Lig'in 16 haftalık ilk bölümünde Trabzonspor'da 23 farklı oyuncu görev yaptı. Kaleci Andre Onana, 16 maçın tamamında sahada kalarak 1440 dakikayla takımda en fazla süre alan isim oldu. Onana'yı Stefan Savic 1349 dakika ve Chibuke Nwai",
       "link": "https://www.aa.com.tr/tr/spor/trabzonsporda-super-ligin-ilk-bolumunde-en-fazla-sureyi-andre-onana-aldi/4170678",
       "d": "2026-12-25"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı",
+      "title_orig": "Transferin gözdesi Fenerbahçe yolunda! Resmi görüşmeler başladı",
+      "sum": "Fenerbahçe, sağ bek pozisyonu için Çaykur Rizespor'da forma giyen Mithat Pala'yı transfer listesinin ilk sırasına yazdı. Sarı-lacivertli kulüp, 26 yaşındaki oyuncu için Karadeniz ekibiyle görüşmelere başladı. Taraflar arasında hafta içinde ",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/25/transferin-gozdesi-fenerbahce-yolunda-resmi-gorusmeler-basladi",
+      "img": "https://iaaspr.tmgrup.com.tr/14c3a6/1200/1200/241/0/649/407?u=https://iaspr.tmgrup.com.tr/2026/12/25/transferin-gozdesi-fenerbahce-yolunda-resmi-gorusmeler-basladi-1798181929950.jpg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -382,15 +384,15 @@
     },
     "2026-12-25": {
       "reels": 1,
-      "posts": 0,
+      "posts": 1,
       "stories": 4,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-25T14:27:49.772963+03:00",
+  "last_post_iso": "2026-12-25T15:12:48.639115+03:00",
   "last_breaking_iso": "2026-12-25T13:23:54.170087+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -435,16 +437,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798114448.1627307,
-      "kw": [
-        "bildirildi",
-        "flaş",
-        "galatasaray",
-        "istifa"
-      ],
-      "title": "Galatasaray'da flaş istifa: KAP'a bildirildi"
-    },
     {
       "ts": 1798114976.3520007,
       "kw": [
@@ -632,6 +624,19 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı"
+    },
+    {
+      "ts": 1798201081.042293,
+      "kw": [
+        "başladı",
+        "fenerbahçe",
+        "görüşmeler",
+        "gözdesi",
+        "resmi",
+        "transferin",
+        "yolunda"
+      ],
+      "title": "Transferin gözdesi Fenerbahçe yolunda! Resmi görüşmeler başladı"
     }
   ],
   "posted_scores": [
@@ -702,7 +707,7 @@
     "2223": 1798151027.6363225,
     "0633": 1798180426.630181,
     "0724": 1798183493.7289815,
-    "1212": 1798114372.371296,
+    "1212": 1798200768.640487,
     "1603": 1798128231.7484975,
     "1433": 1798122830.5734174,
     "breaking-20": 1798144000.9030292,
@@ -715,10 +720,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798028207.1,
-        "feed"
-      ],
       [
         1798031811.7,
         "story"
@@ -974,6 +975,10 @@
       [
         1798199165.8,
         "story"
+      ],
+      [
+        1798201080.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -988,20 +993,16 @@
       "usage": 27,
       "total": 100
     },
-    "last_tagset": "eb61395493",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798114448.0,
-        "4e9843a96cc40cb8"
-      ],
       [
         1798114976.2,
         "503ca9810336a658"
@@ -1053,6 +1054,10 @@
       [
         1798198555.0,
         "aa747de2549380e6"
+      ],
+      [
+        1798201080.7,
+        "8670fa0acad62a9e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1087,12 +1092,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri Beşiktaşlılar mest oldu",
-      "s": "Beşiktaş'ın yıldız golcüsü Dusan Vlahovic, performansıyla Avrupa'da da gözleri üzerine çevirdi. Son olarak İtalyan basını, Sırp futbolcu için 2 Premier Lig takımının teklif yapmaya hazır olduğunu belirtti. Nicolo Schira'nın haberine göre, D",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "İbrahim Hacıosmanoğlu, istifa etmek için tek şartını açıkladı",
@@ -1396,6 +1395,12 @@
       "t": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı",
       "s": "Süper Lig'in 16 haftalık ilk bölümünde Trabzonspor'da 23 farklı oyuncu görev yaptı. Kaleci Andre Onana, 16 maçın tamamında sahada kalarak 1440 dakikayla takımda en fazla süre alan isim oldu. Onana'yı Stefan Savic 1349 dakika ve Chibuke Nwai",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı",
+      "s": "Fenerbahçe, sağ bek pozisyonu için Çaykur Rizespor'da forma giyen Mithat Pala'yı transfer listesinin ilk sırasına yazdı. Sarı-lacivertli kulüp, 26 yaşındaki oyuncu için Karadeniz ekibiyle görüşmelere başladı. Taraflar arasında hafta içinde",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1423,8 +1428,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 27,
-      "other": 23
+      "publish": 31,
+      "other": 24
     }
   },
   "video_specials": {
@@ -1867,9 +1872,9 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 10,
-        "onay": 7,
-        "engel": 3,
+        "ikinci": 12,
+        "onay": 8,
+        "engel": 4,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
         }
@@ -1911,6 +1916,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1920,10 +1930,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798114480.5,
-        "1932113834621897"
-      ],
       [
         1798115009.8,
         "1191208176701404"
@@ -1975,6 +1981,10 @@
       [
         1798198592.1,
         "29548083068133996"
+      ],
+      [
+        1798201113.8,
+        "1911570556499351"
       ]
     ]
   },
