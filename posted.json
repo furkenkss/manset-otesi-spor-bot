@@ -398,8 +398,8 @@
     },
     "2026-12-25": {
       "reels": 3,
-      "posts": 2,
-      "stories": 6,
+      "posts": 3,
+      "stories": 7,
       "breaking": 3
     }
   },
@@ -447,25 +447,12 @@
       "daily_scores",
       "daily_scores_story"
     ],
-    "2026-12-25": []
+    "2026-12-25": [
+      "nba_fixture_night"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798126122.8546212,
-      "kw": [
-        "atila",
-        "ayrıldı",
-        "direktör",
-        "gerin",
-        "holding",
-        "kayserispor",
-        "metro",
-        "teknik",
-        "yollar"
-      ],
-      "title": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı"
-    },
     {
       "ts": 1798133595.045485,
       "kw": [
@@ -735,7 +722,7 @@
     "0633": 1798180426.630181,
     "0724": 1798183493.7289815,
     "1212": 1798200768.640487,
-    "1603": 1798128231.7484975,
+    "1603": 1798214648.2473037,
     "1433": 1798209230.169205,
     "breaking-20": 1798144000.9030292,
     "breaking-17": 1798133669.8768315,
@@ -747,18 +734,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798039739.8,
-        "story"
-      ],
-      [
-        1798042033.5,
-        "feed"
-      ],
-      [
-        1798042141.6,
-        "story"
-      ],
       [
         1798043112.5,
         "story"
@@ -1006,6 +981,14 @@
       [
         1798209746.4,
         "feed"
+      ],
+      [
+        1798214897.6,
+        "feed"
+      ],
+      [
+        1798215066.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1020,7 +1003,7 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "91f23b84a6",
+    "last_tagset": "940d340031",
     "recent_ctas": [
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -1030,10 +1013,6 @@
       "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798125450.0,
-        "8730fa57128c88ce"
-      ],
       [
         1798130821.6,
         "1b5032890a7b23fa"
@@ -1085,6 +1064,10 @@
       [
         1798209746.4,
         "956cc08fed4f02ca"
+      ],
+      [
+        1798214897.6,
+        "e8b7737fa8e50862"
       ]
     ],
     "cooldown_warmup": true,
@@ -1450,8 +1433,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 55,
-      "other": 33
+      "publish": 65,
+      "other": 35
     }
   },
   "video_specials": {
@@ -1894,15 +1877,26 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 19,
-        "onay": 14,
+        "ikinci": 21,
+        "onay": 16,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
         }
       }
     },
-    "listeler": [],
+    "listeler": [
+      {
+        "gun": "2026-12-25",
+        "maclar": [
+          "denvernuggetsgoldenstatewarriorsdenvernuggetsgoldenstatewarriors",
+          "miamiheatbostoncelticsmiamiheatbostonceltics",
+          "oklahomacitythunderminnesotatimberwolvesoklahomacitythunderminnesotatimberwolves",
+          "philadelphia76erslosangeleslakersphiladelphia76erslosangeleslakers",
+          "sanantoniospursnewyorkknickssanantoniospursnewyorkknicks"
+        ]
+      }
+    ],
     "yayinlar": [
       {
         "gun": "2026-12-25",
@@ -1973,6 +1967,16 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Ertuğrul Doğan'dan transfer müjdesi. \"Richarlison sadece başlangıç\""
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Bu Geceki NBA Maç Programı (25.12.2026 • 19:04 TSİ)"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1982,10 +1986,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798125483.9,
-        "1869283767609886"
-      ],
       [
         1798130854.0,
         "1787403926164867"
@@ -2037,6 +2037,10 @@
       [
         1798209782.8,
         "2396164364473497"
+      ],
+      [
+        1798215103.2,
+        "1844626063505034"
       ]
     ]
   },
@@ -2151,6 +2155,11 @@
       "17960907411304503",
       "17970745097979341",
       1798140499.7
+    ],
+    [
+      "17982071451176673",
+      "18022703849968578",
+      1798215066.4
     ]
   ]
 }
