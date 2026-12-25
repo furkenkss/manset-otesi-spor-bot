@@ -286,6 +286,8 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
     def goals_panel(im, d, t, alpha):
         for side in ("home", "away"):
             x0, x1 = (60, W // 2 - 14) if side == "home" else (W // 2 + 14, W - 60)
+            if not rows["away" if side == "home" else "home"]:  # tek takım attıysa liste ortada ve geniş
+                x0, x1 = 190, W - 190
             y = panel_y + 12
             for r in rows[side]:
                 seen = [g for g in r["goals"] if t >= g["t"]]
@@ -349,7 +351,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
             el = t - t_final
             for x, y, v, s, ph, col in confetti:
                 py = y + v * el
-                if -20 < py < H:
+                if -20 < py < H and not 190 < py < 360:  # üstteki turnuva adı kapanmasın
                     px = x + 34 * math.sin(ph + el * 3)
                     sw = s * abs(math.cos(ph + el * 6)) + 3
                     d.rectangle([px, py, px + sw, py + s * 1.5], fill=col)

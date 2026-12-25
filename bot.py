@@ -8222,7 +8222,8 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
             + hat_trick_line(goals)
             + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
             "@mansetotesispor\n#maçsonucu #futbol #ManşetÖtesiSpor")
-        if _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str, caption, data):
+        day = f"{_d:%d.%m.%Y}" + date_str[10:]  # kartta ve videoda maçın günü
+        if _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, day, caption, data):
             if _match_story_ready:
                 shutil.copyfile(MATCH_STORY_FRAME, STORY_IMAGE)
                 story_url = upload_to_imgbb(STORY_IMAGE)
