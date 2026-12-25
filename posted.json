@@ -160,27 +160,11 @@
     "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic",
     "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041",
     "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725",
-    "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291"
+    "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291",
+    "https://www.fotospor.com.tr/basketbol/galatasaray-cagdas-faktoring-botas-77-56-mac-sonucu-720159",
+    "https://www.ntvspor.net/futbol/galeri-ertugrul-dogan-toplanti-biter-bitmez-itiraz-var-deyip-tarihi-duyurdu-dosya-tffye-gidiyor-435373"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "NTV Spor",
-      "title": "Olise futbol tarihine geçecek bonservisle R. Madrid'e",
-      "sum": "Bayern Münih forması giyen Michael Olise'nin Real Madrid'e transferinin tarihi şimdiden belirlenmiş durumda. Fransız kanat oyuncusu, 2027'de Real Madrid'e imza atacak. \"OLISE EN GEÇ 2028'DE REAL MADRID'E İMZA ATACAK\" Plettenberg söz konusu ",
-      "link": "https://www.ntvspor.net/futbol/galeri-real-madrid-michael-oliseyi-dunya-futbol-tarihine-gececek-parayla-transfer-ediyor-435326",
-      "img": "https://images.ntvspor.net/images/olise-396581.jpg",
-      "d": "2026-12-24"
-    },
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı",
-      "sum": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor'da teknik direktör Atila Gerin, yönetimle karşılıklı anlaşarak görevinden ayrıldı. Gerin yönetimindeki takım, ligin ilk yarısını 38 puanla ikinci sırada tamamladı. Teknik direktör, veda",
-      "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi",
-      "img": "https://iaaspr.tmgrup.com.tr/1a4cb1/1200/1200/54/0/785/731?u=https://iaspr.tmgrup.com.tr/2026/12/24/metro-holding-kayserisporda-teknik-direktor-atila-gerin-ile-yollar-ayrildi-1798125414521.jpeg",
-      "d": "2026-12-24"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Fotomaç",
@@ -349,6 +333,22 @@
       "sum": "Bahçeşehir Koleji, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında konuk ettiği Trabzonspor'u 101-79 yendi. Ligin zirvesindeki ev sahibi ekip bu sonuçla 11. galibiyetini alırken, Trabzonspor ise 8. yenilgisini yaşadı.",
       "link": "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291",
       "d": "2026-12-25"
+    },
+    {
+      "category": "KADIN BASKETBOLU",
+      "source": "Fotospor",
+      "title": "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
+      "sum": "Halkbank Kadınlar Basketbol Türkiye Kupası yarı finalinde Galatasaray Çağdaş Faktoring, BOTAŞ'ı 77-56 mağlup etti. Bu sonuçla sarı-kırmızılı ekip adını finale yazdırdı.",
+      "d": "2026-12-25",
+      "seri": true
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
+      "sum": "Kulüpler Birliği Başkanı Ertuğrul Doğan, Süper Lig kulüpleriyle yapılan toplantı sonrasında yabancı kuralı konusunda henüz ortak bir karar olmadığını belirtti. TFF'nin kuralına karşı kulüplerin itirazı bulunduğunu söyleyen Doğan, kulüplerin",
+      "d": "2026-12-25",
+      "seri": true
     }
   ],
   "daily_counts": {
@@ -399,13 +399,13 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 5,
+      "reels": 6,
       "posts": 5,
       "stories": 10,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T21:34:42.672528+03:00",
+  "last_post_iso": "2026-12-25T22:13:11.124989+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
   "last_source": "Anadolu Ajansı",
   "last_category": "BASKETBOL",
@@ -695,7 +695,7 @@
     "1324": 1798205090.0993433,
     "breaking-14": 1798208626.256677,
     "1427": 1798208858.0666623,
-    "1912": 1798139568.4410627,
+    "1912": 1798225991.126265,
     "0542": 1798177375.772758,
     "0612": 1798179172.8872368,
     "1242": 1798202569.6461985,
@@ -740,10 +740,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798053377.2,
-        "feed"
-      ],
       [
         1798053993.8,
         "story"
@@ -1003,6 +999,10 @@
       [
         1798224019.0,
         "feed"
+      ],
+      [
+        1798226197.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1017,7 +1017,7 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "55ceafc62a",
+    "last_tagset": "cc9936e91d",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
@@ -1090,6 +1090,10 @@
       [
         1798224019.0,
         "82ac7ae25ee6ca72"
+      ],
+      [
+        1798226197.5,
+        "ea3447dad3ff3e23"
       ]
     ],
     "cooldown_warmup": true,
@@ -1124,18 +1128,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Richarlison imzayı attı: İşte Trabzonspor'un yeni transferinin sözleşme süresi ve maliyeti...",
-      "s": "Trabzonspor,Tottenham'ın Brezilyalı yıldızı Richarlison'un transferini bitirdi. 29 yaşındaki yıldızın dün akşam kendisini bordo mavilil renklere bağlayan sözleşmeye imza attığı kaydedildi. Google'da tercih edilen kaynak olarak ekleyin Trabz",
-      "c": "RESMİ TRANSFER"
-    },
-    {
-      "d": "2026-12-23",
-      "t": "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi",
-      "s": "UEFA Başkanı Aleksander Ceferin, Rusya'nın futbol turnuvalarından men edilmesi sürecinde \"siyasi baskı\" altında kaldıklarını açıkladı. Slovenya televizyon kanalı Pop TV'ye konuşan Ceferin, Avrupa futbolunun yönetim organının, 2022'deki Ukra",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-23",
       "t": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber",
@@ -1428,6 +1420,18 @@
       "t": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti",
       "s": "Bahçeşehir Koleji, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında konuk ettiği Trabzonspor'u 101-79 yendi. Ligin zirvesindeki ev sahibi ekip bu sonuçla 11. galibiyetini alırken, Trabzonspor ise 8. yenilgisini yaşadı.",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
+      "s": "Halkbank Kadınlar Basketbol Türkiye Kupası yarı finalinde Galatasaray Çağdaş Faktoring, BOTAŞ'ı 77-56 mağlup etti. Bu sonuçla sarı-kırmızılı ekip adını finale yazdırdı.",
+      "c": "KADIN BASKETBOLU"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
+      "s": "Kulüpler Birliği Başkanı Ertuğrul Doğan, Süper Lig kulüpleriyle yapılan toplantı sonrasında yabancı kuralı konusunda henüz ortak bir karar olmadığını belirtti. TFF'nin kuralına karşı kulüplerin itirazı bulunduğunu söyleyen Doğan, kulüplerin",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1455,8 +1459,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 91,
-      "other": 45
+      "publish": 95,
+      "other": 46
     }
   },
   "video_specials": {
@@ -1899,8 +1903,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 28,
-        "onay": 23,
+        "ikinci": 29,
+        "onay": 24,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2048,6 +2052,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "1. Aston Villa, Emiliano Buendia ile sözleşmeyi 2029 yılına kadar uzattı."
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2120,6 +2129,10 @@
       [
         1798224051.8,
         "2107498993243358"
+      ],
+      [
+        1798226233.0,
+        "1141624878935170"
       ]
     ]
   },
@@ -2156,10 +2169,10 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-24": 1
+      "2026-12-25": 1
     },
-    "no": 3,
-    "last": "2026-12-24",
+    "no": 4,
+    "last": "2026-12-25",
     "recent": [
       "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
       "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
@@ -2169,7 +2182,10 @@
       "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi",
       "Trabzonspor 4-1 Sebat Spor",
       "Beşiktaş 5-0 Eskişehirspor",
-      "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi"
+      "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
+      "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
+      "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
+      "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı"
     ]
   },
   "deger_siralamasi": {
