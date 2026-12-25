@@ -142,18 +142,10 @@
     "https://www.aspor.com.tr/turkiye-kupasi/2026/12/24/eskisehirspor-galibiyetinin-ardindan-dogan-alemdar-besiktasin-basarisi-bizim-mutlulugumuzdur",
     "https://www.aa.com.tr/tr/spor/galatasarayda-super-ligin-ilk-16-haftasinda-en-istikrarli-isim-ugurcan-cakir-oldu/4170663",
     "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy",
-    "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824"
+    "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824",
+    "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "Sabah Spor",
-      "title": "Jankat Yılmaz: \"Bütün kupalara talibiz\"",
-      "sum": "Galatasaray'da Jankat Yılmaz, 7-0 galibyetle tamamlanan Muş Spor maçını değerlendirdi. \"Hem rakip takımı hem de kendi takım arkadaşlarımı tebrik ederim. Bizim için güzel bir maç oldu, bol gollü oldu. Tüm kupalara talibiz, Galatasaray'a bu y",
-      "link": "https://www.sabah.com.tr/spor/futbol/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz",
-      "img": "https://iasbh.tmgrup.com.tr/fcee4b/1200/675/68/0/553/273?u=https://isbh.tmgrup.com.tr/sbh/2026/12/23/jankat-yilmaz-butun-kupalara-talibiz-1798057293435.jpeg",
-      "d": "2026-12-23"
-    },
     {
       "category": "BASKETBOL",
       "source": "A Spor",
@@ -328,6 +320,15 @@
       "sum": "Profesyonel Futbol Disiplin Kurulu, Trabzonspor, İstanbul Başakşehir ve Göztepe'ye 280'er bin, Arca Çorum FK'ye ise 275 bin lira para cezası verdi. Galatasaray ve Beşiktaş taraftarlarının bazı kartları sonraki iç saha maçı için bloke edildi",
       "link": "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824",
       "d": "2026-12-25"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "CNN Türk Spor",
+      "title": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı",
+      "title_orig": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı!",
+      "sum": "İngiliz gazetesi The Guardian'ın hazırladığı 2026 yılının en iyi 100 futbolcusu listesinde Real Madrid forması giyen Arda Güler 38. sırada yer alarak listeye giren tek Türk oyuncu oldu. Arda Güler; Muhammed Salah'ın 64., Victor Osimhen'in 6",
+      "link": "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -380,14 +381,14 @@
     "2026-12-25": {
       "reels": 0,
       "posts": 0,
-      "stories": 2,
+      "stories": 3,
       "breaking": 2
     }
   },
   "last_post_iso": "2026-12-25T09:28:29.269473+03:00",
   "last_breaking_iso": "2026-12-25T13:23:54.170087+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -630,6 +631,20 @@
         "süper"
       ],
       "title": "PFDK'den 4 Süper Lig kulübüne para cezası"
+    },
+    {
+      "ts": 1798195365.1029646,
+      "kw": [
+        "arda",
+        "başarı",
+        "büyük",
+        "bıraktı",
+        "geride",
+        "güler",
+        "osimhen",
+        "salah"
+      ],
+      "title": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı!"
     }
   ],
   "posted_scores": [
@@ -681,7 +696,7 @@
     "1827": 1798136873.6274598,
     "0912": 1798189998.9282,
     "1942": 1798141378.101199,
-    "1039": 1798108785.509949,
+    "1039": 1798195184.273086,
     "1127": 1798111674.2624183,
     "2039": 1798144786.451275,
     "2117": 1798147089.7070022,
@@ -713,10 +728,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798022487.4,
-        "story"
-      ],
       [
         1798025432.2,
         "feed"
@@ -972,6 +983,10 @@
       [
         1798194366.1,
         "story"
+      ],
+      [
+        1798195364.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -982,7 +997,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798190707.7,
+      "ts": 1798195184.3,
       "usage": 27,
       "total": 100
     },
@@ -1097,12 +1112,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
-      "s": "Sezonun 20. galibiyetini elde eden Miami'de Giannis Antetokounmpo ve Bam Adebayo 24'er sayıyla takımın en skorer isimleri oldu. Pelle Larsson 20, Klay Thompson ise 18 sayılık katkı verdi. ONE OF THE ONLY 3 IN NBA HISTORY WITH 3,000 3-POINTE",
-      "c": "NBA"
-    },
     {
       "d": "2026-12-22",
       "t": "Fenerbahçe'de Erzincanspor maçına saatler kala 8 futbolcu için karar. Hiçbiri oynayamayacak",
@@ -1406,6 +1415,12 @@
       "t": "PFDK'den 4 Süper Lig kulübüne para cezası",
       "s": "Profesyonel Futbol Disiplin Kurulu, Trabzonspor, İstanbul Başakşehir ve Göztepe'ye 280'er bin, Arca Çorum FK'ye ise 275 bin lira para cezası verdi. Galatasaray ve Beşiktaş taraftarlarının bazı kartları sonraki iç saha maçı için bloke edildi",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı",
+      "s": "İngiliz gazetesi The Guardian'ın hazırladığı 2026 yılının en iyi 100 futbolcusu listesinde Real Madrid forması giyen Arda Güler 38. sırada yer alarak listeye giren tek Türk oyuncu oldu. Arda Güler; Muhammed Salah'ın 64., Victor Osimhen'in 6",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1433,8 +1448,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 17,
-      "other": 18
+      "publish": 20,
+      "other": 20
     }
   },
   "video_specials": {
@@ -1877,8 +1892,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 6,
-        "onay": 4,
+        "ikinci": 7,
+        "onay": 5,
         "engel": 2,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1906,6 +1921,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "PFDK'den 4 Süper Lig kulübüne para cezası"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
