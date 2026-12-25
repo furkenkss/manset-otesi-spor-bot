@@ -165,19 +165,10 @@
     "https://www.ntvspor.net/futbol/galeri-ertugrul-dogan-toplanti-biter-bitmez-itiraz-var-deyip-tarihi-duyurdu-dosya-tffye-gidiyor-435373",
     "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi",
-    "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi"
+    "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
+    "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "A Spor",
-      "title": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak",
-      "title_orig": "NBA All-Star oylamasında kritik gün! Kullanılan her oy...",
-      "sum": "NBA All-Star 2027 oylamasında bugün kullanılacak her oy 3 katı değerinde hesaplanacak. 19 Ocak 2027 tarihine kadar devam edecek oylamada milli basketbolcularımız Alperen Şengün, Tarık Biberovic ve Adem Bona taraftar desteği bekliyor. Housto",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy",
-      "img": "https://iaaspr.tmgrup.com.tr/0b435f/1200/1200/0/0/534/534?u=https://iaspr.tmgrup.com.tr/2026/12/25/nba-all-star-2027-oylamasinda-kritik-gun-1798189173506.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -353,6 +344,16 @@
       "link": "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
       "img": "https://iaftm.tmgrup.com.tr/268447/1200/675/0/33/800/483?u=https://iftm.tmgrup.com.tr/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi-1798213118991.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
+      "title_orig": "Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
+      "sum": "Monaco forması giyen Folarin Balogun, sosyal medya hesabından Galatasaray formasıyla antrenman yaptığı fotoğrafları paylaştı. Ismail Jakobs'un 4 numaralı formasıyla görünen 25 yaşındaki futbolcunun bu paylaşımı Galatasaray taraftarları aras",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
+      "img": "https://iaaspr.tmgrup.com.tr/8e6de2/1200/1200/0/14/960/974?u=https://iaspr.tmgrup.com.tr/2026/12/26/1798232597255.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -409,16 +410,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-25T23:39:48.393325+03:00",
+  "last_post_iso": "2026-12-26T00:37:47.060838+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Fotomaç",
-  "last_category": "TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -705,6 +706,17 @@
         "transfer"
       ],
       "title": "Aleksey Batrakov'a transfer engeli! Menajeri resmen açıkladı"
+    },
+    {
+      "ts": 1798234939.2588458,
+      "kw": [
+        "balogun",
+        "galatasaray",
+        "heyecanlandıran",
+        "paylaşım",
+        "taraftarlarını"
+      ],
+      "title": "Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım"
     }
   ],
   "posted_scores": [
@@ -772,7 +784,7 @@
     "breaking-18": 1798223031.9851377,
     "1834": 1798223682.6788762,
     "2022": 1798230175.7707644,
-    "2137": 1798148291.9738073,
+    "2137": 1798234667.062571,
     "2223": 1798151027.6363225,
     "0633": 1798180426.630181,
     "0724": 1798183493.7289815,
@@ -1052,6 +1064,10 @@
       [
         1798233614.3,
         "story"
+      ],
+      [
+        1798234939.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1066,14 +1082,14 @@
       "usage": 27,
       "total": 100
     },
-    "last_tagset": "567409b209",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1135,6 +1151,10 @@
       [
         1798231443.3,
         "9e0ec62f250d1805"
+      ],
+      [
+        1798234939.0,
+        "3381748f0a54a166"
       ]
     ],
     "cooldown_warmup": true,
@@ -1167,14 +1187,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
-      "s": "Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı, Fransız başantrenör Frederic Dusart ile yollarını ayırma kararı aldı. Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederi",
-      "c": "KADIN BASKETBOLU"
-    },
     {
       "d": "2026-12-23",
       "t": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
@@ -1473,6 +1487,12 @@
       "t": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı",
       "s": "Galatasaray'ın orta saha oyuncusu Aleksey Batrakov'un menajeri Vladimir Kuzmichev, Rus pasaportuna sahip olmasının İngiltere ve Almanya başta olmak üzere Avrupa'nın önde gelen kulüplerine transferinde engel teşkil edebileceğini belirtti. Ku",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
+      "s": "Monaco forması giyen Folarin Balogun, sosyal medya hesabından Galatasaray formasıyla antrenman yaptığı fotoğrafları paylaştı. Ismail Jakobs'un 4 numaralı formasıyla görünen 25 yaşındaki futbolcunun bu paylaşımı Galatasaray taraftarları aras",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1504,8 +1524,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 3,
-      "other": 2
+      "publish": 7,
+      "other": 3
     }
   },
   "video_specials": {
@@ -1520,7 +1540,8 @@
     "2026-12-24": [
       "siralama_gol"
     ],
-    "2026-12-25": []
+    "2026-12-25": [],
+    "2026-12-26": []
   },
   "media_licenses": [
     {
@@ -1957,7 +1978,7 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 1
+        "onay": 2
       }
     },
     "listeler": [],
@@ -1966,6 +1987,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Günün özeti"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1975,10 +2001,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798145065.2,
-        "1124690703954620"
-      ],
       [
         1798180239.8,
         "1848997526311091"
@@ -2038,6 +2060,10 @@
       [
         1798231476.1,
         "1193088690090257"
+      ],
+      [
+        1798234960.3,
+        "1158322120441871"
       ]
     ]
   },
