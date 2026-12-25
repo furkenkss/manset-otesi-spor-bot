@@ -163,19 +163,10 @@
     "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291",
     "https://www.fotospor.com.tr/basketbol/galatasaray-cagdas-faktoring-botas-77-56-mac-sonucu-720159",
     "https://www.ntvspor.net/futbol/galeri-ertugrul-dogan-toplanti-biter-bitmez-itiraz-var-deyip-tarihi-duyurdu-dosya-tffye-gidiyor-435373",
-    "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382"
+    "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "NTV Spor",
-      "title": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı",
-      "title_orig": "En iyi ikinci teklif Beşiktaş'tan! 4 takımın hedefindeki Danilo kararını verdi",
-      "sum": "Botafogo forması giyen 25 yaşındaki orta saha oyuncusu Danilo için Beşiktaş 18.5 milyon euro teklif etti. Dinamo Moskova 19 milyon euro ile en yüksek teklifi verirken, Palmeiras 15 milyon euro ve bir İngiliz kulübü 17 milyon euro önerdi. Da",
-      "link": "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332",
-      "img": "https://images.ntvspor.net/images/danilo-775887.jpg",
-      "d": "2026-12-24"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Galatasaray",
@@ -350,6 +341,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
       "img": "https://images.ntvspor.net/images/45566-134883.jpg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "1. LİG",
+      "source": "A Spor",
+      "title": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı",
+      "sum": "Trendyol 1. Lig ekiplerinden İstanbulspor, orta saha oyuncusu Aytaç Kara ile yollarını ayırdı. Kulüpten yapılan açıklamada oyuncuya emekleri için teşekkür edildi. 33 yaşındaki futbolcu bu sezon lig ve kupada 8 maçta görev alıp 1 gol kaydett",
+      "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi",
+      "img": "https://iaaspr.tmgrup.com.tr/3976d0/1200/1200/0/0/900/900?u=https://iaspr.tmgrup.com.tr/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi-1798210549631.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -401,15 +401,15 @@
     },
     "2026-12-25": {
       "reels": 6,
-      "posts": 5,
+      "posts": 6,
       "stories": 11,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T22:13:11.124989+03:00",
+  "last_post_iso": "2026-12-25T23:22:55.768983+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "1. LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -673,6 +673,17 @@
         "özbek"
       ],
       "title": "Dursun Özbek'ten Okan Buruk kararı: Yıllar önceki o sözü hatırlattı"
+    },
+    {
+      "ts": 1798230360.1682844,
+      "kw": [
+        "ayrıldı",
+        "aytaç",
+        "kara",
+        "stanbulspor",
+        "yollar"
+      ],
+      "title": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı"
     }
   ],
   "posted_scores": [
@@ -738,7 +749,7 @@
     "1732": 1798220085.8677063,
     "breaking-18": 1798223031.9851377,
     "1834": 1798223682.6788762,
-    "2022": 1798143778.3281353,
+    "2022": 1798230175.7707644,
     "2137": 1798148291.9738073,
     "2223": 1798151027.6363225,
     "0633": 1798180426.630181,
@@ -756,10 +767,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798056549.1,
-        "feed"
-      ],
       [
         1798058578.9,
         "feed"
@@ -1019,6 +1026,10 @@
       [
         1798227942.4,
         "story"
+      ],
+      [
+        1798230360.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1033,24 +1044,16 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "cc9936e91d",
+    "last_tagset": "425a506b3e",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798140200.4,
-        "fd90f4302dd669af"
-      ],
-      [
-        1798140356.5,
-        "8380c0f94b015569"
-      ],
       [
         1798144096.0,
         "43305f6f1261593d"
@@ -1110,6 +1113,10 @@
       [
         1798226197.5,
         "ea3447dad3ff3e23"
+      ],
+      [
+        1798230360.0,
+        "fa3e809087189703"
       ]
     ],
     "cooldown_warmup": true,
@@ -1144,12 +1151,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Galatasaray'da ayrılık: Resmen açıklandı",
-      "s": "Sarı-kırmızılı kulüpten yapılan açıklamada, \"Galatasaray Çağdaş Faktoring Kadın Basketbol Takımı Başantrenörü Frederic Dusart ile yollarımızı ayırma kararı alınmıştır.\" denildi. www.sozcu.com.tr internet sitesinde yayınlanan yazı, haber ve",
-      "c": "KADIN BASKETBOLU"
-    },
     {
       "d": "2026-12-23",
       "t": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti",
@@ -1448,6 +1449,12 @@
       "t": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı",
       "s": "Galatasaray Başkanı Dursun Özbek, Ekol TV'de yaptığı açıklamalarda takımın teknik direktörü Okan Buruk'un geleceği hakkında da konuştu. 2022'de Okan Hoca ile konuşurken, başkan olduktan sonra buluştuk, 'Bak Okan Hoca, benim için en önemli ş",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı",
+      "s": "Trendyol 1. Lig ekiplerinden İstanbulspor, orta saha oyuncusu Aytaç Kara ile yollarını ayırdı. Kulüpten yapılan açıklamada oyuncuya emekleri için teşekkür edildi. 33 yaşındaki futbolcu bu sezon lig ve kupada 8 maçta görev alıp 1 gol kaydett",
+      "c": "1. LİG"
     }
   ],
   "meta_api_calls": {
@@ -1475,8 +1482,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 98,
-      "other": 48
+      "publish": 102,
+      "other": 49
     }
   },
   "video_specials": {
@@ -1920,7 +1927,7 @@
       "2026-12-25": {
         "okunamadi": 6,
         "ikinci": 30,
-        "onay": 25,
+        "onay": 26,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2078,6 +2085,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2087,14 +2099,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798140233.6,
-        "1176392675370744"
-      ],
-      [
-        1798140532.4,
-        "1721455422707843"
-      ],
       [
         1798144116.5,
         "1461040896109188"
@@ -2154,6 +2158,10 @@
       [
         1798226233.0,
         "1141624878935170"
+      ],
+      [
+        1798230376.4,
+        "1681959896999865"
       ]
     ]
   },
@@ -2227,7 +2235,8 @@
   "yollar_ayrildi": {
     "son": {
       "cerceve": "2026-12-24T15:10:59.426581+03:00",
-      "kesim": "2026-12-24T18:27:11.754996+03:00"
+      "kesim": "2026-12-24T18:27:11.754996+03:00",
+      "poster": "2026-12-25T23:24:22.802254+03:00"
     }
   },
   "kulup_duyuru": {
