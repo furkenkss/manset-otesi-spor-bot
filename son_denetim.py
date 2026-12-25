@@ -21,6 +21,7 @@ import base64
 import copy
 import io
 import json
+import os
 import re
 import subprocess
 import time
@@ -60,7 +61,10 @@ _pending_list: list = []  # onay verilen Story'deki maç listesi: yayınlanınca
 # yeniden okunur, aynı gün paylaşılanlarla karşılaştırılır. Önceden yayından sonraydı ve yalnız uyarıyordu; hatalı
 # paylaşım yine çıktığı için artık yayından ÖNCE çalışır ve engeller.
 REVIEW_MODELS = ("gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash-lite")
-MAX_REVIEWS_PER_DAY = 80
+MAX_REVIEWS_PER_DAY = 30
+# İkinci okuma ek güvencedir: kota sıfırlanmadan (11:00 TSİ) önceki saatlerde ve deneme turlarında yapılmaz, kota ilk
+# denetime kalır. İlk denetim olmadan haber yayınlanmıyor (25.12.2026: sabah kotası bitti, haber videoları çıkmadı).
+NO_SECOND_HOURS = range(0, 11)
 _review: dict = {}  # onay verilen paylaşımın başlığı (yayınlanınca bugünkü listeye girer)
 
 
@@ -96,7 +100,8 @@ BU PAYLAŞIM ({what}):
 def _second_opinion(kind: str, handle: str, caption: str, pics: list, frames: str, requests_mod=None) -> str:
     """İkinci okuyucunun engel gerekçesi; sorun yoksa ya da ulaşılamazsa "" (ilk denetim geçerli)."""
     try:
-        if _day().get("ikinci", 0) >= MAX_REVIEWS_PER_DAY:
+        if (datetime.now(timezone(timedelta(hours=3))).hour in NO_SECOND_HOURS or os.getenv("DRY_RUN") == "1"
+                or _day().get("ikinci", 0) >= MAX_REVIEWS_PER_DAY):
             return ""
         _count("ikinci")
         group = "story" if kind == "story" else "akis"  # Post ile onu duyuran Story tekrar sayılmaz

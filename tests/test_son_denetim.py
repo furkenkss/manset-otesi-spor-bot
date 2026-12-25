@@ -203,6 +203,7 @@ check(sd.gate("post", [img], CAP, "@x", requests_mod=G(503), sleep_fn=lambda s: 
       and not sd.turn_lost(), "denetlenemeyen haber yayınlanmaz, haber harcanmaz")
 
 # ikinci okuma: yayından ÖNCE, engeller
+sd.NO_SECOND_HOURS = range(0)  # saat testten testa değişmesin
 data = {}
 sd.bind(data)
 BAD = {"sorun": True, "ne": "haberin kendisi yok", "guven": 92}
@@ -233,5 +234,17 @@ sd.begin()
 sd.current_article = {"title": "t", "summary": "s"}
 check(sd.gate("post", [img], CAP, "@x", requests_mod=G({**OK_, "hatalar": [ERR]}, 503), sleep_fn=lambda s: None) is None
       and sd.turn_skipped() and not sd.turn_lost(), "ikinci okumaya ulaşılamayan haber harcanmaz")
+
+# kota: sabah saatlerinde ve deneme turunda ikinci okuma istek harcamaz
+for hours, env in ((range(0, 24), ""), (range(0), "1")):
+    sd.NO_SECOND_HOURS, os.environ["DRY_RUN"] = hours, env
+    data = {}
+    sd.bind(data)
+    sd.begin()
+    sd.current_article = {"title": "t", "summary": "s"}
+    g = G(OK_, BAD)
+    check(sd.gate("post", [img], CAP, "@x", requests_mod=g, sleep_fn=lambda s: None) == CAP
+          and not data[sd.STATE_KEY]["gunler"][sd._today()].get("ikinci"), "kota darken ikinci okuma yapılmaz")
+os.environ.pop("DRY_RUN")
 
 print("TÜM TESTLER GEÇTİ")

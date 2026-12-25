@@ -41,9 +41,12 @@ POSTED = Path(__file__).with_name("posted.json")
 # kullanıyor): günde en çok STRONG_PER_DAY kez önce o denenir, gerisi lite modellerle.
 STRONG = "gemini-3.8-flash"
 LITE = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")
-STRONG_PER_DAY = 8
-MAX_REQUESTS_PER_DAY = 40  # yayın öncesi denetimin kotasını yemesin (kota bitince haber bekler)
-MAX_PER_RUN = 6
+STRONG_PER_DAY = 2
+MAX_REQUESTS_PER_DAY = 10  # yayın öncesi denetimin kotasını yemesin (kota bitince haber bekler)
+MAX_PER_RUN = 4
+# Gemini ücretsiz kotası 11:00 TSİ'de sıfırlanır: yalnız kotanın bol olduğu saatlerde denetlenir. Gece harcanan istek
+# sabah haberlerini denetimsiz (dolayısıyla yayınsız) bırakıyordu (25.12.2026). Geceki gönderiler MAX_AGE_H içinde sırada.
+AUDIT_HOURS = range(11, 22)
 MAX_AGE_H = 24
 FIRST_RUN_H = 6
 MIN_CONFIDENCE = 80
@@ -434,7 +437,7 @@ def run(deneme: bool = False, links: list | None = None, req=requests, gemini_re
         codes = [x.rstrip("/").rsplit("/", 1)[-1] for x in links]
         todo = [p for p in posts if any(c == p.get("id") or c in (p.get("permalink") or "") or _low(c) in _low(p.get("caption") or "") for c in codes)]
     else:
-        todo = pick(posts, karne, now)
+        todo = pick(posts, karne, now) if now.astimezone(TR).hour in AUDIT_HOURS else []
     if links:
         print(f"Baş denetçi: {len(todo)} gönderi seçildi ({len(links)} istek)")
     results = []
