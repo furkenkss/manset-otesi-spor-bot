@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """Animasyonlu maç sonu videosu (furkan 25.12.2026: "dümdüz paylaşım, logo yok animasyon yok, sayfayı ucuz gösteriyor").
 
-Dört büyüklerin maç sonucu (gönderi = Reels ve Story) bu sahneyle çıkar: takım renklerinde zemin, iki taraftan gelen
-büyük kulüp logoları, gol satırları beklemeden birer birer kayarak gelir ve skor onlarla artar (furkan 25.12), sonda kazanan yazısı ve konfeti,
+Dört büyüklerin maç sonucu (gönderi = Reels ve Story) bu sahneyle çıkar: takım renklerinde zemin, büyük kulüp logoları, gol satırları beklemeden birer birer kayarak gelir; maç sonucu ilk kareden sabit durur (furkan 25.12), sonda kazanan yazısı ve konfeti,
 veri varsa maç istatistikleri. Yalnız kendi çizimimiz; ağ çağrısı yok (logolar çağırandan gelir).
 Skor, golcü ve dakikalar verilen veriden yazılır, hiçbiri uydurulmaz. Gol listesi yoksa skor doğrudan sayılır.
 """
@@ -203,11 +202,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
 
     def logo_layer(im, t):
         for side in ("home", "away"):
-            a = dr._ease(dr._seg(t, 0.05 if side == "home" else 0.2, 0.55))
-            if a <= 0:
-                continue
-            off = (1 - dr._bounce(dr._seg(t, 0.05 if side == "home" else 0.2, 0.7))) * 560
-            cx = xs[side] + (-off if side == "home" else off)
+            a, cx = 1.0, xs[side]   # armalar da ilk kareden yerinde: kapak ve ilk bakış sonucu gösterir
             scale = 1.0
             for g in gl:  # gol atan takımın arması büyür
                 if g["side"] == side and 0 <= t - g["t"] < 0.3:
@@ -221,55 +216,36 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
             dr._disc(im, cx, LOGO_Y, size / 2 + 9, colors[side], a)
             im.paste(c, (int(cx - size / 2), int(LOGO_Y - size / 2)), c)
 
-    def name_layer(d, t):
-        a = dr._ease(dr._seg(t, 0.45, 0.5))
+    # Sonuç ilk kareden sabit durur (furkan 25.12: "video sonunda öğrenmeyelim"); yalnız golcü satırları akar
+    def name_layer(d):
         for side in ("home", "away"):
             f, lines, size = names[side]
             y = 692 - (len(lines) - 1) * size * 0.55
             for ln in lines:
-                dr._text(d, (xs[side], y + (1 - a) * 24), ln, f, (255, 255, 255), a, anchor="mm")
+                d.text((xs[side], y), ln, font=f, fill=(255, 255, 255), anchor="mm")
                 y += size * 1.12
 
-    def score_layer(im, d, t):
-        a = dr._ease(dr._seg(t, 0.55, 0.45))
-        if a <= 0:
-            return
-        for side, final in (("home", hs), ("away", as_)):
-            if gl:
-                done = [g for g in gl if g["side"] == side and t >= g["t"]]
-                val, last = len(done), (done[-1]["t"] if done else None)
-            else:
-                val = int(round(final * dr._ease(dr._seg(t, T_GOALS - 0.4, 0.8))))
-                last = T_GOALS + 0.4 if final and t >= T_GOALS + 0.4 else None
-            pop = 1.0
-            if last is not None and 0 <= t - last < 0.45:
-                pop = 1 + 0.35 * (1 - (t - last) / 0.45)
-            col = (255, 255, 255)
-            if t >= t_final and winner and side != winner:
-                col = (148, 163, 184)
+    def score_layer(im, d):
+        f = dr._font(190, True)
+        for side, val in (("home", hs), ("away", as_)):
+            col = (148, 163, 184) if winner and side != winner else (255, 255, 255)
             x = W // 2 + (-170 if side == "home" else 170)
-            f = dr._font(int(190 * pop), True)
             d.text((x + 6, SCORE_Y + 8), str(val), font=f, fill=INK, anchor="mm")
             d.text((x, SCORE_Y), str(val), font=f, fill=col, anchor="mm")
-        dr._rr(im, W // 2 - 34, SCORE_Y - 9, W // 2 + 34, SCORE_Y + 9, 9, (148, 163, 184), a)
+        dr._rr(im, W // 2 - 34, SCORE_Y - 9, W // 2 + 34, SCORE_Y + 9, 9, (148, 163, 184))
 
-    def status_layer(im, d, t):
-        if t < t_final:
-            return
-        p = dr._bounce(dr._seg(t, t_final, 0.45))
-        f = dr._font(int(32 * max(0.3, p)), True)
+    def status_layer(im, d):
+        f = dr._font(32, True)
         head = "MAÇ SONU"
         half = d.textlength(head, font=f) / 2 + 30
         dr._rr(im, W / 2 - half, 927, W / 2 + half, 977, 25, accent)
         d.text((W // 2, 952), head, font=f, fill=dr._text_on(accent), anchor="mm")
         if verdict:
-            a = dr._ease(dr._seg(t, t_final + 0.2, 0.4))
             vf, vl, _ = dr._fit_text(verdict, W - 160, 44, 28, True, 1)
-            dr._text(d, (W // 2, 1014 + (1 - a) * 20), vl[0], vf, GOLD, a, anchor="mm")
+            d.text((W // 2, 1014), vl[0], font=vf, fill=GOLD, anchor="mm")
         if detail_line:
             lf, ll, _ = dr._fit_text(detail_line, W - 160, 28, 20, True, 1)
-            dr._text(d, (W // 2, 1060), ll[0], lf, (226, 232, 240), dr._ease(dr._seg(t, t_final + 0.35, 0.4)),
-                     anchor="mm")
+            d.text((W // 2, 1060), ll[0], font=lf, fill=(226, 232, 240), anchor="mm")
 
     def goals_panel(im, d, t):
         h = int(row_h - 8)
@@ -357,9 +333,9 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
                     sw = s * abs(math.cos(ph + el * 6)) + 3
                     d.rectangle([px, py, px + sw, py + s * 1.5], fill=col)
         logo_layer(im, t)
-        name_layer(d, t)
-        score_layer(im, d, t)
-        status_layer(im, d, t)
+        name_layer(d)
+        score_layer(im, d)
+        status_layer(im, d)
         if t_extra is not None and t >= t_extra:
             extra_panel(im, d, t)
         else:
