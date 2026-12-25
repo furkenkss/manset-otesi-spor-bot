@@ -41,4 +41,7 @@ check(Image.open("a.jpg").size == (1080, 1920), "son kare 1080x1920")
 m.render("b.mp4", "Trabzonspor", "Samsunspor", 1, 1, "Süper Kupa", goals, BRAND, details=[("Penaltılar", "4-3")],
          verdict="TRABZONSPOR PENALTILARLA KAZANDI")
 check(seconds("b.mp4") > 7, "golsüz veriyle video üretildi")
+check(m.confetti_colors("Beşiktaş", logo, (1, 2, 3)) == [(255, 255, 255), (12, 12, 12)], "Beşiktaş konfetisi siyah beyaz")
+check(m.confetti_colors("Fenerbahçe", None, (1, 2, 3))[0] == (255, 221, 0), "Fenerbahçe sarı lacivert")
+check(m.confetti_colors("Göztepe", None, (1, 2, 3)) == [(1, 2, 3), (255, 255, 255)], "diğer takım kendi rengi")
 print("Tüm maç sonu videosu testleri geçti.")
