@@ -3016,7 +3016,8 @@ def _espn_goals_for_card(ev: dict) -> list:
             continue
         goals.append({"minute": g.get("minute", ""), "player": g["player"],
                       "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
-                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")})
+                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else ""),
+                              "assist": g.get("assist", "")})
     return goals
 
 
@@ -4779,7 +4780,8 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                     continue
                 goals.append({"minute": g.get("minute", ""), "player": g["player"],
                               "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
-                              "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")})
+                              "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else ""),
+                              "assist": g.get("assist", "")})
             stats = fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", ""))
             details = mackolik_details(ev) if sport == "mackolik" else []
             import sports_cards
@@ -8048,7 +8050,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
             home_tr, away_tr = normalize_tr_sports_name(ev["home"]), normalize_tr_sports_name(ev["away"])
             goals = [{"minute": g.get("minute", ""), "player": g["player"],
                       "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
-                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
+                      "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else ""),
+                      "assist": g.get("assist", "")}
                      for g in (ev.get("goals") or []) if g.get("player")]
             res = _render_match_video(ev, lg_title, home_tr, away_tr, goals,
                                       fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
@@ -8207,7 +8210,8 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
         accent = get_dynamic_accent(lg_label, headline)
         goals = [{"minute": g.get("minute", ""), "player": g["player"],
                   "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
-                  "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
+                  "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else ""),
+                      "assist": g.get("assist", "")}
                  for g in (ev.get("goals") or []) if g.get("player")]
         stats = fetch_match_stats("soccer", lg, ev.get("id", ""), ev.get("home_id", "")) if ev.get("id") else []
         import sports_cards

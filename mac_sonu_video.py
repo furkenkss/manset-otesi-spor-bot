@@ -2,8 +2,8 @@
 """Animasyonlu maç sonu videosu (furkan 25.12.2026: "dümdüz paylaşım, logo yok animasyon yok, sayfayı ucuz gösteriyor").
 
 Dört büyüklerin maç sonucu (gönderi = Reels ve Story) bu sahneyle çıkar: takım renklerinde zemin, iki taraftan gelen
-büyük kulüp logoları, gol dakikasında artan skor ve "GOL!" bandı, golcü listesi, sonda kazanan yazısı ve konfeti,
-veri varsa maç istatistikleri. Yalnız kendi çizimimiz; ağ çağrısı yok (logolar çağırandan gelir).
+büyük kulüp logoları, her gole ayrı animasyonlu sahne (gol_sahnesi.py), sonda skor, golcü listesi, kazanan yazısı ve
+konfeti, veri varsa maç istatistikleri. Yalnız kendi çizimimiz; ağ çağrısı yok (logolar çağırandan gelir).
 Skor, golcü ve dakikalar verilen veriden yazılır, hiçbiri uydurulmaz. Gol listesi yoksa skor doğrudan sayılır.
 """
 from __future__ import annotations
@@ -16,6 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 import data_reels as dr
+import gol_sahnesi
 import kalite
 import takim_logo
 import tr_names
@@ -24,9 +25,11 @@ W, H, FPS = dr.W, dr.H, dr.FPS
 GOLD = (250, 204, 21)
 INK = (7, 11, 22)
 
-T_GOALS = 1.5          # ilk golün anı
-GOAL_GAP = 1.15        # goller arası (çok gollü maçta kısalır)
-GOAL_SPAN = 7.5        # gollerin toplam süresi en çok
+INTRO = 1.8            # logoların geldiği açılış
+GOAL_SEC = 3.3         # gol sahnesi (çok gollü maçta kısalır)
+GOAL_MIN = 2.3
+GOAL_SPAN = 26.0       # gol sahnelerinin toplamı bu süreyi aşınca kısalır
+WIPE = 0.22            # sahne geçişi
 HOLD = 4.0             # maç sonu ekranı
 STATS_HOLD = 3.6       # istatistik ekranı
 
@@ -38,9 +41,9 @@ PANEL_END = 1478       # Reels arayüzü altı kapatır
 
 
 def _timing(n_goals: int) -> tuple[float, float]:
-    """(goller arası süre, maç sonu anı)."""
-    gap = min(GOAL_GAP, GOAL_SPAN / max(1, n_goals))
-    return gap, T_GOALS + (gap * n_goals if n_goals else 0.6) + 0.35
+    """(gol sahnesi süresi, maç sonu ekranının başladığı an)."""
+    gap = max(GOAL_MIN, min(GOAL_SEC, GOAL_SPAN / max(1, n_goals)))
+    return gap, INTRO + gap * n_goals if n_goals else 2.4
 
 
 def duration_for(goals: list, stats: list | None = None, details: list | None = None) -> float:
@@ -149,7 +152,8 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
     duration = float(duration or duration_for(gl, stats, details))
     gap, t_final = _timing(len(gl))
     for i, g in enumerate(gl):
-        g["t"] = T_GOALS + i * gap
+        g["t"] = INTRO + i * gap      # sahnenin başı
+        g["rt"] = t_final + 0.12 * i  # maç sonu ekranındaki golcü satırı
         g["name"] = str(g.get("player", "") or "").strip()
     # İstatistik golcülerin yerine sonradan açılır; ilk yarı/penaltı golcü varsa sonuç yazısının altında tek satır
     detail_line = "   •   ".join(f"{tr_names.tr_upper(k)} {v}" for k, v in details) if gl else ""
@@ -205,15 +209,13 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
 
     def logo_layer(im, t):
         for side in ("home", "away"):
-            a = dr._ease(dr._seg(t, 0.05 if side == "home" else 0.2, 0.55))
+            start = 0.05 if side == "home" else 0.2
+            a = dr._ease(dr._seg(t, start, 0.55))
             if a <= 0:
                 continue
-            off = (1 - dr._bounce(dr._seg(t, 0.05 if side == "home" else 0.2, 0.7))) * 560
+            off = (1 - dr._bounce(dr._seg(t, start, 0.7))) * 560
             cx = xs[side] + (-off if side == "home" else off)
             scale = 1.0
-            for g in gl:  # gol atan takımın arması büyür
-                if g["side"] == side and 0 <= t - g["t"] < 0.6:
-                    scale = 1 + 0.14 * math.sin(math.pi * (t - g["t"]) / 0.6)
             if side == winner and t >= t_final:
                 scale = 1.06 + 0.035 * math.sin((t - t_final) * 4)
             strength = 0.75 if (side == winner and t >= t_final) else 0.4
@@ -238,11 +240,11 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
             return
         for side, final in (("home", hs), ("away", as_)):
             if gl:
-                done = [g for g in gl if g["side"] == side and t >= g["t"]]
-                val, last = len(done), (done[-1]["t"] if done else None)
+                val = final if t >= t_final else 0
+                last = t_final if final else None
             else:
-                val = int(round(final * dr._ease(dr._seg(t, T_GOALS - 0.4, 0.8))))
-                last = T_GOALS + 0.4 if final and t >= T_GOALS + 0.4 else None
+                val = int(round(final * dr._ease(dr._seg(t, 1.1, 0.8))))
+                last = 1.9 if final and t >= 1.9 else None
             pop = 1.0
             if last is not None and 0 <= t - last < 0.45:
                 pop = 1 + 0.35 * (1 - (t - last) / 0.45)
@@ -256,18 +258,12 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
         dr._rr(im, W // 2 - 34, SCORE_Y - 9, W // 2 + 34, SCORE_Y + 9, 9, (148, 163, 184), a)
 
     def status_layer(im, d, t):
-        current = next((g for g in reversed(gl) if 0 <= t - g["t"] < gap and t < t_final), None)
-        if current:
-            p = dr._bounce(dr._seg(t, current["t"], 0.35))
-            tag = str(current.get("tag", "") or "").strip()
-            txt = " ".join(x for x in ("GOL!", str(current.get("minute", "")), current["name"], tag) if x)
-            f, lines, _ = dr._fit_text(txt, W - 200, 40, 26, True, 1)
-            half = (d.textlength(lines[0], font=f) / 2 + 40) * max(0.2, p)
-            col = colors[current["side"]]
-            dr._rr(im, W / 2 - half, 1090, W / 2 + half, 1166, 38, col)
-            if p > 0.8:
-                d.text((W // 2, 1128), lines[0], font=f, fill=dr._text_on(col), anchor="mm")
-        elif t >= t_final:
+        if t < t_final:
+            f = dr._font(40, True)
+            a = dr._ease(dr._seg(t, 0.8, 0.4))
+            dr._text(d, (W // 2, 1128), "GOLLER GELİYOR" if gl else "", f, GOLD, a, anchor="mm")
+            return
+        if t >= t_final:
             p = dr._bounce(dr._seg(t, t_final, 0.45))
             f = dr._font(int(38 * max(0.3, p)), True)
             head = "MAÇ SONU"
@@ -290,11 +286,11 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
                 x0, x1 = 190, W - 190
             y = panel_y + 12
             for r in rows[side]:
-                seen = [g for g in r["goals"] if t >= g["t"]]
+                seen = [g for g in r["goals"] if t >= g["rt"]]
                 if not seen:
                     continue
-                a = dr._ease(dr._seg(t, seen[0]["t"], 0.35)) * alpha
-                off = (1 - dr._ease(dr._seg(t, seen[0]["t"], 0.35))) * (-80 if side == "home" else 80)
+                a = dr._ease(dr._seg(t, seen[0]["rt"], 0.35)) * alpha
+                off = (1 - dr._ease(dr._seg(t, seen[0]["rt"], 0.35))) * (-80 if side == "home" else 80)
                 h = row_h - 8
                 dr._rr(im, x0 + off, y, x1 + off, y + h, 16, (15, 23, 42), 0.86 * a)
                 dr._rr(im, x0 + off if side == "home" else x1 + off - 10, y,
@@ -340,21 +336,40 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
                 dr._text(d, (100, cy), tr_names.tr_upper(label), dr._font(32, True), (203, 213, 225), a, anchor="lm")
                 dr._text(d, (W - 100, cy), str(val), dr._font(46, True), (255, 255, 255), a, anchor="rm")
 
+    scenes = []
+    tally, counts = {"home": 0, "away": 0}, {}
+    for i, g in enumerate(gl):
+        tally[g["side"]] += 1
+        key = (g["side"], g["name"])
+        counts[key] = counts.get(key, 0) + 1
+        scenes.append(gol_sahnesi.Scene(g, (tally["home"], tally["away"]), home, away, colors[g["side"]], crests,
+                                        counts[key], i + 1, len(gl), gap, brand["handle"], str(competition or "")))
+
+    def screen(t: float) -> Image.Image:
+        if scenes and INTRO <= t < t_final:
+            i = min(len(scenes) - 1, int((t - INTRO) / gap))
+            return scenes[i].frame(t - gl[i]["t"])
+        return board(t)
+
     def frame(t: float) -> Image.Image:
+        im = screen(t)
+        # sahne geçişi: gol atacak (ya da son golü atan) takımın renginde eğik perde
+        if scenes:
+            for k, edge in enumerate([g["t"] for g in gl] + [t_final]):
+                u = (t - edge) / WIPE
+                if -1 < u < 1:
+                    col = colors[gl[min(k, len(gl) - 1)]["side"]]
+                    x = -W - 400 + (u + 1) / 2 * (2 * W + 800)
+                    d = ImageDraw.Draw(im)
+                    d.polygon([(x, 0), (x + W + 400, 0), (x + W, H), (x - 400, H)], fill=col)
+                    break
+        ImageDraw.Draw(im).rectangle([0, H - 10, int(W * min(1.0, (t + 1 / FPS) / duration)), H - 1], fill=accent)
+        return im
+
+    def board(t: float) -> Image.Image:
+        """Açılış ve maç sonu ekranı."""
         im = base.copy()
         d = ImageDraw.Draw(im)
-        for g in gl:  # gol anında takım renginde kısa parlama
-            if 0 <= t - g["t"] < 0.35:
-                im = Image.blend(im, Image.new("RGB", (W, H), colors[g["side"]]), 0.28 * (1 - (t - g["t"]) / 0.35))
-                d = ImageDraw.Draw(im)
-        if confetti and t >= t_final:
-            el = t - t_final
-            for x, y, v, s, ph, col in confetti:
-                py = y + v * el
-                if -20 < py < H and not 190 < py < 360:  # üstteki turnuva adı kapanmasın
-                    px = x + 34 * math.sin(ph + el * 3)
-                    sw = s * abs(math.cos(ph + el * 6)) + 3
-                    d.rectangle([px, py, px + sw, py + s * 1.5], fill=col)
         logo_layer(im, t)
         name_layer(d, t)
         score_layer(im, d, t)
@@ -363,7 +378,6 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
             extra_panel(im, d, t)
         else:
             goals_panel(im, d, t, 1.0)
-        d.rectangle([0, H - 10, int(W * min(1.0, (t + 1 / FPS) / duration)), H - 1], fill=accent)
         return im
 
     n = int(round(duration * FPS))
