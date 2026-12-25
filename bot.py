@@ -82,6 +82,7 @@ import account_guard
 import deneme_reels
 import kapak
 import original_content
+import mac_sonu_video
 import post_reels
 import dikey_kart
 import caption_label
@@ -4640,12 +4641,52 @@ def _goal_model_to_shorts(now_tr: datetime, res: dict, ev: dict) -> None:
                            f"maket|{ev.get('tr_date', '')}|{ev['home']}|{ev['away']}", "goal_model")
 
 
+MATCH_STORY_VIDEO = Path("mac_sonu_story.mp4")
+MATCH_STORY_FRAME = Path("mac_sonu_story.jpg")
+_match_story_ready = False   # bu maçın videosu Story için de hazır
+
+
+def _render_match_video(ev: dict, competition: str, home_tr: str, away_tr: str, goals: list, stats: list, accent,
+                        day: str, data: dict) -> dict | None:
+    """Animasyonlu maç sonu videosu (mac_sonu_video.py): gönderi için OUTPUT_REEL, aynı görüntüden açıklamasız
+    Story için sentez müzikli eşi (atıf gerektiren müzik Story'ye konmaz). Üretilemezse None."""
+    global _match_story_ready
+    _match_story_ready = False
+    try:
+        import sports_cards
+        cup = not ev.get("id")
+        details = mackolik_details(ev) if cup else []
+        duration = mac_sonu_video.duration_for(goals, stats, details)
+        res = video_reels.render_data_reel(
+            mac_sonu_video.render, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+            duration=duration, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
+            competition=competition, goals=goals, brand=dict(SPORT_VIDEO_BRAND, accent=accent),
+            home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None, date_str=day,
+            source_note="Veri: Maçkolik, beIN" if cup else "Veri: ESPN", stats=stats,
+            logos=takim_logo.pair(ev["home"], ev["away"]), details=details,
+            verdict=sports_cards.result_verdict(home_tr, away_tr, int(ev["home_score"]), int(ev["away_score"]),
+                                                ev.get("pen")),
+            final_frame=MATCH_STORY_FRAME)
+    except Exception as exc:
+        print(f"::warning::Maç sonu videosu üretilemedi: {exc}")
+        return None
+    if res:
+        try:
+            wav = video_reels.WORK_DIR / "mac_sonu_sentez.wav"
+            _video_synth_wav(wav, duration)
+            video_reels.mux_music(video_reels.WORK_DIR / "data_silent.mp4", wav, MATCH_STORY_VIDEO, duration)
+            _match_story_ready = True
+        except Exception as exc:
+            print(f"::warning::Maç sonu Story videosu hazırlanamadı, sabit görselle devam: {exc}")
+    return res
+
+
 def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away_tr: str, goals: list, stats: list,
-                            accent, date_str: str, caption: str, data: dict, caps_override: list | None = None,
-                            flow_fallback: bool = True):
+                            accent, date_str: str, caption: str, data: dict, caps_override: list | None = None):
     """Büyük kulüp maç sonucunu maç akışı videosu (Reels) olarak yayınlar. Dönen: yayın sonucu (truthy/False) ya da
     video üretilemediyse None (çağıran kart Post'una döner).
-    Önce gerçek pozisyon çizimli Reels denenir (Çizim Denetçisi onaylı); olmazsa maç akışı animasyonu."""
+    Önce gerçek pozisyon çizimli Reels denenir (Çizim Denetçisi onaylı; kapalı), olmazsa animasyonlu maç sonu videosu
+    (mac_sonu_video.py)."""
     key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
     tespit = shorts_tespit.match_end(home_tr, away_tr, ev.get("home_score"), ev.get("away_score"), goals)
     cover = {"title": f"{home_tr} {ev.get('home_score')}-{ev.get('away_score')} {away_tr}", "chip": "MAÇ SONU",
@@ -4660,21 +4701,10 @@ def _publish_match_end_reel(ev: dict, lg: str, lg_label: str, home_tr: str, away
                 f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} | Maç Sonu ({lg_label.title()})",
                 "match_end", key, home_tr, away_tr, tespit)
         return ok
-    if not flow_fallback:  # Kupa: gol verisi yok, maç akışı animasyonu boş kalır; çağıran kart Post'una döner
-        return None
-    try:
-        lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label.title())
-        res = video_reels.render_data_reel(
-            data_reels.render_match_flow_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-            duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
-            competition=lg_title, goals=goals, brand=dict(SPORT_VIDEO_BRAND, accent=accent),
-            home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
-            date_str=date_str[:10], source_note="Veri: ESPN", stats=stats, logos=takim_logo.pair(ev["home"], ev["away"]))
-    except Exception as exc:
-        print(f"::warning::Maç sonu videosu üretilemedi, kart Post'una dönülüyor: {exc}")
-        return None
+    lg_title = next((t for _s, l, _lab, t in VIDEO_MATCH_LEAGUES if l == lg), lg_label)
+    res = _render_match_video(ev, lg_title, home_tr, away_tr, goals, stats, accent, date_str[:10], data)
     if not res:
-        print("Maç sonu videosu doğrulanamadı, kart Post'una dönülüyor.")
+        print("Maç sonu videosu üretilemedi, kart Post'una dönülüyor.")
         return None
     key = f"{ev['tr_date']}|{lg}|{ev['home']}|{ev['away']}"
     # Ayrı "maç akışı" özel videosu aynı maçı ikinci kez paylaşmasın
@@ -4780,8 +4810,7 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
             if sport == "mackolik":
                 post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
                                                   caption, data,
-                                                  caps_override=None if goals else mackolik_drawing_caps(ev, lg_base),
-                                                  flow_fallback=False)
+                                                  caps_override=None if goals else mackolik_drawing_caps(ev, lg_base))
             else:
                 post_ok = _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, date_str,
                                                   caption, data)
@@ -4808,9 +4837,15 @@ def try_instant_big_club_score_card(now_tr: datetime, data: dict, date_str: str)
                 _quiz_score(data, home_tr, away_tr, ev, lg_label)
                 data["daily_counts"][today_key]["posts"] = data["daily_counts"][today_key].get("posts", 0) + 1
                 save_posted(data)
-            story_from_post(POST_IMAGE, STORY_IMAGE, post_live=bool(post_ok),
-                            note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
-            story_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
+            if _match_story_ready:  # Story de aynı animasyonlu video; sabit yedeği videonun son karesi
+                shutil.copyfile(MATCH_STORY_FRAME, STORY_IMAGE)
+                story_url = upload_to_imgbb(STORY_IMAGE)
+                _STORY_CLIPS[story_url] = (MATCH_STORY_VIDEO, STORY_IMAGE)
+            else:
+                story_from_post(POST_IMAGE, STORY_IMAGE, post_live=bool(post_ok),
+                                note="MAÇ SONUCU • YENİ PAYLAŞIM" if post_ok else "MAÇ SONUCU")
+                story_url = upload_to_imgbb(STORY_IMAGE)
+            story_ok = publish_story(story_url)
             acil.claim()
             if story_ok:
                 data["daily_counts"][today_key]["stories"] = data["daily_counts"][today_key].get("stories", 0) + 1
@@ -6637,6 +6672,7 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
 STORY_VIDEO = Path("story_video.mp4")
 STORY_VIDEO_MAX_SEC = 58.0   # Instagram Story videosu en çok 60 sn
 _STORY_PAGES: dict = {}      # Story görselinin adresi -> animasyonlu videonun sayfaları
+_STORY_CLIPS: dict = {}      # Story görselinin adresi -> (hazır video, denetlenecek son kare)
 
 
 def with_video(image_url: str, cards: list) -> str:
@@ -6661,8 +6697,22 @@ def _story_video(cards: list | None) -> str:
         return ""
 
 
+def _story_clip(clip: Path) -> str:
+    """Hazır Story videosunu barındırır; "" = sabit görselle devam."""
+    if not GITHUB_REPOSITORY or not Path(clip).exists():
+        return ""
+    try:
+        url = publish_media(Path(clip), GITHUB_REPOSITORY)
+        time.sleep(15)
+        return url
+    except Exception as exc:
+        print(f"::warning::Story videosu barındırılamadı, sabit görselle devam: {str(exc)[:200]}")
+        return ""
+
+
 def publish_story(image_url: str):
     cards = _STORY_PAGES.pop(image_url, None)
+    clip = _STORY_CLIPS.pop(image_url, None)
     # --- 7 AJANLI YÖNETİM KURULU (STORY: DENİZ, KEREM, ECE, KAAN) ---
     try:
         _sboard = run_management_board_review(
@@ -6682,7 +6732,9 @@ def publish_story(image_url: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Story).")
         return False
-    video_url = _story_video(cards)
+    video_url = _story_clip(clip[0]) if clip else _story_video(cards)
+    if video_url and clip:
+        cards = [clip[1]]
     if video_url:  # videodaki bütün sayfalar denetlenir
         _HOSTED_LOCAL_PATHS.update({str(c): Path(c) for c in cards})
         gate_urls = [str(c) for c in cards]
@@ -7998,14 +8050,9 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                       "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
                       "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
                      for g in (ev.get("goals") or []) if g.get("player")]
-            res = video_reels.render_data_reel(
-                data_reels.render_match_flow_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-                duration=14.0, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
-                competition=lg_title, goals=goals, brand=dict(brand, accent=get_dynamic_accent(lg_label, "")),
-                home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None,
-                date_str=now_tr.strftime("%d.%m.%Y"), source_note="Veri: ESPN",
-                stats=fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
-                logos=takim_logo.pair(ev["home"], ev["away"]))
+            res = _render_match_video(ev, lg_title, home_tr, away_tr, goals,
+                                      fetch_match_stats(sport, lg, ev.get("id", ""), ev.get("home_id", "")),
+                                      get_dynamic_accent(lg_label, ""), now_tr.strftime("%d.%m.%Y"), data)
             done.append("match_flow")
             if res:
                 headline = f"{home_tr} {ev['home_score']}-{ev['away_score']} {away_tr}"
@@ -8133,7 +8180,8 @@ def _pick_prepared(pool: list, data: dict, now_tr: datetime, tried: set | None =
 
 
 def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
-    """Yalnız deneme modu (workflow: mode=mac_sonu_cizim + dry_run): son 3 günün biten büyük kulüp maçlarından
+    """Yalnız deneme modu (workflow: mode=mac_sonu_cizim + dry_run): son 3 günün biten büyük kulüp maçının maç sonu
+    videosunu (gönderi + Story) üretir.
     yeniden eskiye, maç sonu çizim Reels'ini üretir ve sahte yayına verir. posted.json'a hiçbir şey yazılmaz."""
     if not DRY_RUN:
         print("::error::mac_sonu_cizim modu yalnız deneme modunda (dry_run) çalışır.")
@@ -8147,6 +8195,9 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
                 if ev.get("state") == "post" and any(b in txt for b in _VIDEO_BIG_FOOTBALL):
                     if all(e["id"] != ev["id"] for e, _l, _ll in evs):
                         evs.append((ev, lg, lg_label))
+    for ev in _cup_score_events(now_tr).get("Türkiye Kupası", []):  # devre arasında ESPN'de büyük kulüp maçı yok
+        if ev.get("state") == "post" and gecenin_sonuclari.is_big4(f"{ev['home']} {ev['away']}"):
+            evs.append((bein_enrich_cup_event(ev), "Türkiye Kupası", "ZİRAAT TÜRKİYE KUPASI"))
     evs.sort(key=lambda x: -float(x[0].get("start_ts") or 0))
     print(f"Deneme: {len(evs)} biten büyük kulüp maçı bulundu.")
     for ev, lg, lg_label in evs[:3]:
@@ -8158,25 +8209,30 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
                   "side": "home" if g.get("team_id") == ev.get("home_id") else "away",
                   "tag": " (k.k.)" if g.get("own_goal") else (" (pen.)" if g.get("penalty") else "")}
                  for g in (ev.get("goals") or []) if g.get("player")]
-        stats = fetch_match_stats("soccer", lg, ev.get("id", ""), ev.get("home_id", ""))
+        stats = fetch_match_stats("soccer", lg, ev.get("id", ""), ev.get("home_id", "")) if ev.get("id") else []
         import sports_cards
         _d = datetime.strptime(ev["tr_date"], "%Y-%m-%d")
         sports_cards.build_match_result_card(home_tr, away_tr, ev["home_score"], ev["away_score"], lg_label,
                                              f"{_d:%d.%m.%Y}" + date_str[10:], POST_IMAGE, goals=goals, stats=stats,
                                              accent=accent, logos=takim_logo.pair(ev["home"], ev["away"]))
-        if build_match_drawing_reel(ev, home_tr, away_tr, goals, accent, data, final_card=POST_IMAGE):
-            goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals)
-            caption = sanitize_and_validate_caption(
-                f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
-                + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
-                + hat_trick_line(goals)
-                + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
-                "@mansetotesispor\n#maçsonucu #futbol #ManşetÖtesiSpor")
-            publish_reel(push_reel_to_github(), caption)
-            write_step_summary("DENEME - MAÇ SONU ÇİZİM REELS", headline, lg_label)
+        goal_txt = ", ".join(f"{g['minute']} {g['player']}" for g in goals)
+        caption = sanitize_and_validate_caption(
+            f"MS | {home_tr} {ev['home_score']}-{ev['away_score']} {away_tr} ({lg_label})\n\n"
+            + (f"Goller: {goal_txt}\n\n" if goal_txt else "")
+            + hat_trick_line(goals)
+            + "Maçın öne çıkan ismi ve kırılma anı sence neydi? Yorumlarda paylaş.\n\n"
+            "@mansetotesispor\n#maçsonucu #futbol #ManşetÖtesiSpor")
+        day = f"{_d:%d.%m.%Y}" + date_str[10:]  # kartta ve videoda maçın günü
+        if _publish_match_end_reel(ev, lg, lg_label, home_tr, away_tr, goals, stats, accent, day, caption, data):
+            if _match_story_ready:
+                shutil.copyfile(MATCH_STORY_FRAME, STORY_IMAGE)
+                story_url = upload_to_imgbb(STORY_IMAGE)
+                _STORY_CLIPS[story_url] = (MATCH_STORY_VIDEO, STORY_IMAGE)
+                publish_story(story_url)
+            write_step_summary("DENEME - MAÇ SONU VİDEOSU", headline, lg_label)
             return True
-    print("Deneme: hiçbir maç için onaylı çizim Reels'i üretilemedi (ayrıntı yukarıda).")
-    write_step_summary("DENEME - MAÇ SONU ÇİZİM REELS", "Üretilemedi", "Ayrıntı logda")
+    print("Deneme: hiçbir maç için maç sonu videosu üretilemedi (ayrıntı yukarıda).")
+    write_step_summary("DENEME - MAÇ SONU VİDEOSU", "Üretilemedi", "Ayrıntı logda")
     return False
 
 
