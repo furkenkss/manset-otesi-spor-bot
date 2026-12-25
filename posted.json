@@ -164,17 +164,10 @@
     "https://www.fotospor.com.tr/basketbol/galatasaray-cagdas-faktoring-botas-77-56-mac-sonucu-720159",
     "https://www.ntvspor.net/futbol/galeri-ertugrul-dogan-toplanti-biter-bitmez-itiraz-var-deyip-tarihi-duyurdu-dosya-tffye-gidiyor-435373",
     "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
-    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi"
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi",
+    "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Galatasaray",
-      "title": "Galatasaray: Acıbadem Sağlık Raporu",
-      "sum": "Victor Osimhen, bugün Kemerburgaz Metin Oktay Tesisleri’nde tedavisinin ardından salonda ve sahada fizyoterapistler eşliğinde kendisi için hazırlanan özel program dahilinde çalıştı. Rafael Leão, Noel tatili çerçevesinde izinli bulunduğu Por",
-      "link": "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721",
-      "d": "2026-12-25"
-    },
     {
       "category": "NBA",
       "source": "A Spor",
@@ -350,6 +343,16 @@
       "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi",
       "img": "https://iaaspr.tmgrup.com.tr/3976d0/1200/1200/0/0/900/900?u=https://iaspr.tmgrup.com.tr/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi-1798210549631.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Fotomaç",
+      "title": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı",
+      "title_orig": "Aleksey Batrakov'a transfer engeli! Menajeri resmen açıkladı",
+      "sum": "Galatasaray'ın orta saha oyuncusu Aleksey Batrakov'un menajeri Vladimir Kuzmichev, Rus pasaportuna sahip olmasının İngiltere ve Almanya başta olmak üzere Avrupa'nın önde gelen kulüplerine transferinde engel teşkil edebileceğini belirtti. Ku",
+      "link": "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
+      "img": "https://iaftm.tmgrup.com.tr/268447/1200/675/0/33/800/483?u=https://iftm.tmgrup.com.tr/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi-1798213118991.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -400,16 +403,16 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 6,
+      "reels": 7,
       "posts": 6,
       "stories": 11,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T23:22:55.768983+03:00",
+  "last_post_iso": "2026-12-25T23:39:48.393325+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "1. LİG",
+  "last_source": "Fotomaç",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -684,6 +687,18 @@
         "yollar"
       ],
       "title": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı"
+    },
+    {
+      "ts": 1798231443.4302263,
+      "kw": [
+        "aleksey",
+        "batrakov",
+        "engeli",
+        "menajeri",
+        "resmen",
+        "transfer"
+      ],
+      "title": "Aleksey Batrakov'a transfer engeli! Menajeri resmen açıkladı"
     }
   ],
   "posted_scores": [
@@ -737,7 +752,7 @@
     "1942": 1798227772.6935816,
     "1039": 1798195184.273086,
     "1127": 1798198069.7746952,
-    "2039": 1798144786.451275,
+    "2039": 1798231188.3948178,
     "2117": 1798147089.7070022,
     "1313": 1798204427.7746646,
     "breaking-08": 1798187031.187617,
@@ -767,10 +782,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798058578.9,
-        "feed"
-      ],
       [
         1798060745.4,
         "story"
@@ -1030,6 +1041,10 @@
       [
         1798230360.0,
         "feed"
+      ],
+      [
+        1798231443.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1044,24 +1059,16 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "425a506b3e",
+    "last_tagset": "567409b209",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798144096.0,
-        "43305f6f1261593d"
-      ],
-      [
-        1798145025.8,
-        "6ce97f5d57b0e03e"
-      ],
       [
         1798180205.2,
         "8f8978f617376084"
@@ -1117,6 +1124,10 @@
       [
         1798230360.0,
         "fa3e809087189703"
+      ],
+      [
+        1798231443.3,
+        "9e0ec62f250d1805"
       ]
     ],
     "cooldown_warmup": true,
@@ -1149,14 +1160,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Chobani Yönetim Kurulu Başkanı Hamdi Ulukaya, Fenerbahçe'ye desteğinin süreceğini belirtti",
-      "s": "Chobani'nin kurucusu ve CEO'su Hamdi Ulukaya, Fenerbahçe'ye desteğinin koşulsuz şekilde süreceğini kaydetti. . turunda Fenerbahçe ile Erzincan Futbol Yatırımları'nın Chobani Stadı'nda oynadığı müsabaka öncesi AA muhabirinin sorularını yanıt",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Galatasaray Çağdaş Faktoring'de Frederic Dusart ile yollar ayrıldı",
@@ -1455,6 +1460,12 @@
       "t": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı",
       "s": "Trendyol 1. Lig ekiplerinden İstanbulspor, orta saha oyuncusu Aytaç Kara ile yollarını ayırdı. Kulüpten yapılan açıklamada oyuncuya emekleri için teşekkür edildi. 33 yaşındaki futbolcu bu sezon lig ve kupada 8 maçta görev alıp 1 gol kaydett",
       "c": "1. LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı",
+      "s": "Galatasaray'ın orta saha oyuncusu Aleksey Batrakov'un menajeri Vladimir Kuzmichev, Rus pasaportuna sahip olmasının İngiltere ve Almanya başta olmak üzere Avrupa'nın önde gelen kulüplerine transferinde engel teşkil edebileceğini belirtti. Ku",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1482,8 +1493,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 102,
-      "other": 49
+      "publish": 107,
+      "other": 50
     }
   },
   "video_specials": {
@@ -1927,7 +1938,7 @@
       "2026-12-25": {
         "okunamadi": 6,
         "ikinci": 30,
-        "onay": 26,
+        "onay": 27,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2090,6 +2101,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2099,10 +2115,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798144116.5,
-        "1461040896109188"
-      ],
       [
         1798145065.2,
         "1124690703954620"
@@ -2162,6 +2174,10 @@
       [
         1798230376.4,
         "1681959896999865"
+      ],
+      [
+        1798231476.1,
+        "1193088690090257"
       ]
     ]
   },
