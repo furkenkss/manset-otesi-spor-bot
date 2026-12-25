@@ -1,6 +1,7 @@
 """silinen_esitle: Instagram'da silinen gönderinin kopyaları (sahte requests; ağ yok)."""
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -196,6 +197,15 @@ class Eslestirme(unittest.TestCase):
             se.note_publish("feed", "3")
             se.add_pairs(data)
             self.assertEqual(data[se.PAIR_KEY], [])
+
+
+class Kapali(unittest.TestCase):
+    def test_izin_olmadan_calismaz(self):
+        env = {k: v for k, v in os.environ.items() if k != "SILINEN_SIL"}
+        env.update({"IG_USER_ID": "1", "IG_ACCESS_TOKEN": "x", "SILINEN_ONAY": "1"})
+        out = subprocess.run([sys.executable, se.__file__], env=env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0)
+        self.assertIn("kapalı", out.stdout)
 
 
 if __name__ == "__main__":

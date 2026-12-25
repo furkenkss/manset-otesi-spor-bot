@@ -391,6 +391,11 @@ def run(now: float | None = None, sleep_fn=time.sleep) -> int:
 
 if __name__ == "__main__":
     # Zamanlı tarama 5 dakikada bir tetiklenir; silinme kontrolü 10 dakikada bir yeter (Meta çağrısı az olsun)
+    # KAPALI (furkan 25.12.2026): arşivlenen gönderi de silinmiş görünüyor (ayırt edilemiyor) ve Facebook'ta silinen
+    # geri gelmiyor. Kullanıcı istemeden açma; açmak için SILINEN_SIL=1.
+    if os.environ.get("SILINEN_SIL") != "1":
+        print("Silinen gönderi eşitlemesi kapalı: hiçbir kopya silinmez.")
+        sys.exit(0)
     if os.environ.get("SILINEN_THROTTLE") == "1" and (datetime.now(TR_TZ).minute % 10) >= 5:
         sys.exit(0)
     sys.exit(run())

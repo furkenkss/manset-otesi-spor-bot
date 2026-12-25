@@ -17,6 +17,7 @@ import bas_denetci as bd  # noqa: E402
 tmp = Path(tempfile.mkdtemp())
 bd.KARNE, bd.POSTED = tmp / "karne.json", tmp / "posted.json"
 now = datetime(2026, 12, 24, 20, 0, tzinfo=bd.TR)
+bd.MAX_REQUESTS_PER_DAY = 40  # test tek günde çok istek yapar; canlı sınır daha dar
 URL = "https://ornek.com/gundem/vanda-deprem-aninda-nalbur-dukkani-sallandi-123"
 bd.POSTED.write_text(json.dumps({"urls": [URL]}), encoding="utf-8")
 
@@ -134,5 +135,10 @@ k = json.loads(bd.KARNE.read_text(encoding="utf-8"))
 morning = now + timedelta(hours=12)
 text = bd.daily_report(k, {"son_denetim": {"gunler": {"2026-12-24": {"onay": 30, "engel": 3}}}}, morning)
 assert "kusur" in text and "30 onay" in text and bd.daily_report(k, {}, morning) == ""
+
+# 9) Kota sıfırlanmadan (11:00 TSİ) önce gönderi denetlenmez: sabah haberleri aç kalmasın
+early = G()
+assert bd.run(req=Web([post("sabah", "Sabah haberi")]), gemini_req=early, notify=notify,
+              now=now.replace(hour=7), sleep_fn=lambda s: None) == []
 
 print("TAMAM")
