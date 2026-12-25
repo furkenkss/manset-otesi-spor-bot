@@ -653,7 +653,7 @@
     "2026-12-24|gecenin_sonuclari": 1
   },
   "run_slots": {
-    "breaking-04": 1798086239.252009,
+    "breaking-04": 1798172628.9349408,
     "0504": 1798088732.5553463,
     "breaking-06": 1798093429.768354,
     "1324": 1798118688.1291926,
@@ -700,7 +700,7 @@
     "breaking-22": 1798151558.4650867,
     "breaking-23": 1798154447.546848
   },
-  "daily_report_sent": "2026-12-23",
+  "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
       [
@@ -1008,7 +1008,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798162911.3,
+      "ts": 1798172628.9,
       "usage": 36,
       "total": 100
     },
@@ -1476,7 +1476,7 @@
     },
     "2026-12-25": {
       "publish": 6,
-      "other": 6
+      "other": 7
     }
   },
   "video_specials": {
@@ -1929,7 +1929,7 @@
         "okunamadi": 2
       },
       "2026-12-25": {
-        "okunamadi": 3,
+        "okunamadi": 4,
         "ikinci": 1,
         "onay": 1
       }
