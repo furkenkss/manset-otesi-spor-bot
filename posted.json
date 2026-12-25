@@ -162,19 +162,10 @@
     "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725",
     "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291",
     "https://www.fotospor.com.tr/basketbol/galatasaray-cagdas-faktoring-botas-77-56-mac-sonucu-720159",
-    "https://www.ntvspor.net/futbol/galeri-ertugrul-dogan-toplanti-biter-bitmez-itiraz-var-deyip-tarihi-duyurdu-dosya-tffye-gidiyor-435373"
+    "https://www.ntvspor.net/futbol/galeri-ertugrul-dogan-toplanti-biter-bitmez-itiraz-var-deyip-tarihi-duyurdu-dosya-tffye-gidiyor-435373",
+    "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Fotomaç",
-      "title": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı",
-      "title_orig": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı!",
-      "sum": "Kerem Aktürkoğlu, Mısır'ın başkenti Kahire'de Gazze Şeridi'nden gelen yaklaşık 100 Filistinli çocukla bir araya geldi. Çocuklarla futbol oynayan Aktürkoğlu, onlara takımının formalarını ve imzalı futbol toplarını hediye etti. Aktürkoğlu, Ga",
-      "link": "https://www.fotomac.com.tr/video-haber/videoizle/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle",
-      "img": "https://iaftm.tmgrup.com.tr/df9592/1200/675/0/0/800/450?u=https://iftm.tmgrup.com.tr/2026/12/24/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle-1798120182650.jpeg",
-      "d": "2026-12-24"
-    },
     {
       "category": "TRANSFER",
       "source": "NTV Spor",
@@ -349,6 +340,16 @@
       "sum": "Kulüpler Birliği Başkanı Ertuğrul Doğan, Süper Lig kulüpleriyle yapılan toplantı sonrasında yabancı kuralı konusunda henüz ortak bir karar olmadığını belirtti. TFF'nin kuralına karşı kulüplerin itirazı bulunduğunu söyleyen Doğan, kulüplerin",
       "d": "2026-12-25",
       "seri": true
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı",
+      "title_orig": "Dursun Özbek'ten Okan Buruk kararı: Yıllar önceki o sözü hatırlattı",
+      "sum": "Galatasaray Başkanı Dursun Özbek, Ekol TV'de yaptığı açıklamalarda takımın teknik direktörü Okan Buruk'un geleceği hakkında da konuştu. 2022'de Okan Hoca ile konuşurken, başkan olduktan sonra buluştuk, 'Bak Okan Hoca, benim için en önemli ş",
+      "link": "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
+      "img": "https://images.ntvspor.net/images/45566-134883.jpg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -401,14 +402,14 @@
     "2026-12-25": {
       "reels": 6,
       "posts": 5,
-      "stories": 10,
+      "stories": 11,
       "breaking": 3
     }
   },
   "last_post_iso": "2026-12-25T22:13:11.124989+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -657,6 +658,21 @@
         "trabzonspor"
       ],
       "title": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti"
+    },
+    {
+      "ts": 1798227942.5571554,
+      "kw": [
+        "buruk",
+        "dursun",
+        "hatırlattı",
+        "kararı",
+        "okan",
+        "sözü",
+        "yıllar",
+        "önceki",
+        "özbek"
+      ],
+      "title": "Dursun Özbek'ten Okan Buruk kararı: Yıllar önceki o sözü hatırlattı"
     }
   ],
   "posted_scores": [
@@ -707,7 +723,7 @@
     "1727": 1798219700.3187242,
     "1827": 1798223263.8306658,
     "0912": 1798189998.9282,
-    "1942": 1798141378.101199,
+    "1942": 1798227772.6935816,
     "1039": 1798195184.273086,
     "1127": 1798198069.7746952,
     "2039": 1798144786.451275,
@@ -740,10 +756,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798053993.8,
-        "story"
-      ],
       [
         1798056549.1,
         "feed"
@@ -1003,6 +1015,10 @@
       [
         1798226197.5,
         "feed"
+      ],
+      [
+        1798227942.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1013,7 +1029,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798223263.8,
+      "ts": 1798227772.7,
       "usage": 26,
       "total": 100
     },
@@ -1128,12 +1144,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Anadolu Efes'e Maccabi öncesi Dozier ve Fernando'dan iyi haber",
-      "s": "Temsilcimiz Anadolu Efes'e, EuroLeague'in 19. haftasında Belgrad'da oynanacak Maccabi Tel Aviv maçı öncesinde sakatlıkları bulunan PJ Dozier ile Bruno Fernando'dan iyi haber geldi.",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-23",
       "t": "Galatasaray'da ayrılık: Resmen açıklandı",
@@ -1432,6 +1442,12 @@
       "t": "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
       "s": "Kulüpler Birliği Başkanı Ertuğrul Doğan, Süper Lig kulüpleriyle yapılan toplantı sonrasında yabancı kuralı konusunda henüz ortak bir karar olmadığını belirtti. TFF'nin kuralına karşı kulüplerin itirazı bulunduğunu söyleyen Doğan, kulüplerin",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı",
+      "s": "Galatasaray Başkanı Dursun Özbek, Ekol TV'de yaptığı açıklamalarda takımın teknik direktörü Okan Buruk'un geleceği hakkında da konuştu. 2022'de Okan Hoca ile konuşurken, başkan olduktan sonra buluştuk, 'Bak Okan Hoca, benim için en önemli ş",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1459,8 +1475,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 95,
-      "other": 46
+      "publish": 98,
+      "other": 48
     }
   },
   "video_specials": {
@@ -1903,8 +1919,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 29,
-        "onay": 24,
+        "ikinci": 30,
+        "onay": 25,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2057,6 +2073,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "1. Aston Villa, Emiliano Buendia ile sözleşmeyi 2029 yılına kadar uzattı."
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
