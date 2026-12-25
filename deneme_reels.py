@@ -4,6 +4,8 @@
 Instagram deneme Reels'ini önce takipçi olmayanlara gösterir; iyi izlenirse (SS_PERFORMANCE) profile ve takipçilere de
 açar. Günde en çok 2 sıradan haber Reels'i (biri 11:00, biri 17:00 TSİ sonrası) böyle çıkar; son dakika ve maç sonucu
 asla. Hesap desteklemiyorsa (Meta reddederse) aynı video normal Reels olarak paylaşılır: yayın sayısı değişmez.
+KAPALI (25.12.2026): Instagram deneme Reels'i için takipçi şartı arıyor (code 10 / 2207081), iki hesap da karşılamıyor;
+her deneme turu paylaşımsız bitti. Takipçi artınca repoda TRIAL_REELS=1 ile ve tarihleri güncelleyerek açılır.
 Kayıt: posted.json > deneme_reels = {"ids": {gün: [medya kimliği]}, "refused_at": zaman, "refused": sebep}.
 """
 from __future__ import annotations
@@ -23,7 +25,7 @@ TSI = timezone(timedelta(hours=3))
 def params(data: dict, now: datetime | None = None) -> dict:
     """Bu Reels deneme olarak çıkacaksa konteynere eklenecek alanlar, yoksa {}."""
     now = (now or datetime.now(TSI)).astimezone(TSI)
-    if os.environ.get("TRIAL_REELS", "1").strip() == "0" or not FIRST <= now.date() <= LAST:
+    if os.environ.get("TRIAL_REELS", "0").strip() != "1" or not FIRST <= now.date() <= LAST:
         return {}
     st = data.get("deneme_reels") or {}
     if now.timestamp() - float(st.get("refused_at", 0) or 0) < REFUSED_WAIT_H * 3600:
@@ -57,7 +59,9 @@ def refused(resp) -> bool:
         return False
     code = re.search(r'"code"\s*:\s*(\d+)', body)
     sub = re.search(r'"error_subcode"\s*:\s*(\d+)', body)
-    if not code or (sub and sub.group(1).startswith("2207")):
+    if not code:
         return False
     n = int(code.group(1))
-    return n in (10, 100) or 200 <= n <= 299
+    if n == 10 or 200 <= n <= 299:  # izin reddi: alt kod ne olursa olsun (deneme Reels'inde 2207081, takipçi şartı)
+        return True
+    return n == 100 and not (sub and sub.group(1).startswith("2207"))  # 2207xxx + 100: medya sorunu, eski yoldan
