@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """Animasyonlu maç sonu videosu (furkan 25.12.2026: "dümdüz paylaşım, logo yok animasyon yok, sayfayı ucuz gösteriyor").
 
-Dört büyüklerin maç sonucu (gönderi = Reels ve Story) bu sahneyle çıkar: takım renklerinde zemin, iki taraftan gelen
-büyük kulüp logoları, gol satırları beklemeden birer birer kayarak gelir; maç sonucu ilk kareden sabit durur (furkan 25.12), sonda kazanan yazısı ve konfeti,
+Dört büyüklerin maç sonucu (gönderi = Reels ve Story) bu sahneyle çıkar: takım renklerinde zemin, büyük kulüp logoları, gol satırları beklemeden birer birer kayarak gelir; maç sonucu ilk kareden sabit durur (furkan 25.12), sonda kazanan yazısı ve konfeti,
 veri varsa maç istatistikleri. Yalnız kendi çizimimiz; ağ çağrısı yok (logolar çağırandan gelir).
 Skor, golcü ve dakikalar verilen veriden yazılır, hiçbiri uydurulmaz. Gol listesi yoksa skor doğrudan sayılır.
 """
@@ -203,11 +202,7 @@ def render(out_path, home, away, home_score, away_score, competition, goals, bra
 
     def logo_layer(im, t):
         for side in ("home", "away"):
-            a = dr._ease(dr._seg(t, 0.05 if side == "home" else 0.2, 0.55))
-            if a <= 0:
-                continue
-            off = (1 - dr._bounce(dr._seg(t, 0.05 if side == "home" else 0.2, 0.7))) * 560
-            cx = xs[side] + (-off if side == "home" else off)
+            a, cx = 1.0, xs[side]   # armalar da ilk kareden yerinde: kapak ve ilk bakış sonucu gösterir
             scale = 1.0
             for g in gl:  # gol atan takımın arması büyür
                 if g["side"] == side and 0 <= t - g["t"] < 0.3:
