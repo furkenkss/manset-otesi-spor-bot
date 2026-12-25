@@ -166,17 +166,10 @@
     "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi",
     "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
-    "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim"
+    "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
+    "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "PFDK'den 4 Süper Lig kulübüne para cezası",
-      "sum": "Profesyonel Futbol Disiplin Kurulu, Trabzonspor, İstanbul Başakşehir ve Göztepe'ye 280'er bin, Arca Çorum FK'ye ise 275 bin lira para cezası verdi. Galatasaray ve Beşiktaş taraftarlarının bazı kartları sonraki iç saha maçı için bloke edildi",
-      "link": "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824",
-      "d": "2026-12-25"
-    },
     {
       "category": "AVRUPA",
       "source": "CNN Türk Spor",
@@ -354,6 +347,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
       "img": "https://iaaspr.tmgrup.com.tr/8e6de2/1200/1200/0/14/960/974?u=https://iaspr.tmgrup.com.tr/2026/12/26/1798232597255.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "FORMULA 1",
+      "source": "AjansSpor",
+      "title": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
+      "title_orig": "736 puan topladı, 7 milyon dolar ödeyecek! F1'de ilginç tablo",
+      "sum": "Mercedes, 2026 sezonunda topladığı 736 puan sonucunda 2027 Formula 1 katılım ücreti olarak 7 milyon 177 bin 420 dolar ödeyecek. FIA'nın sistemine göre takımların ödeyeceği ücret, temel katılım bedeline kazanılan her puan için eklenen tutarl",
+      "link": "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/9beebd67-0b68-4a1e-878d-e961b28bf46f.png",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -410,16 +413,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 1,
+      "reels": 2,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T00:37:47.060838+03:00",
+  "last_post_iso": "2026-12-26T01:23:53.264181+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "AjansSpor",
+  "last_category": "FORMULA 1",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -717,6 +720,19 @@
         "taraftarlarını"
       ],
       "title": "Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım"
+    },
+    {
+      "ts": 1798237630.1080308,
+      "kw": [
+        "dolar",
+        "ilginç",
+        "milyon",
+        "puan",
+        "tablo",
+        "topladı",
+        "ödeyecek"
+      ],
+      "title": "736 puan topladı, 7 milyon dolar ödeyecek! F1'de ilginç tablo"
     }
   ],
   "posted_scores": [
@@ -785,7 +801,7 @@
     "1834": 1798223682.6788762,
     "2022": 1798230175.7707644,
     "2137": 1798234667.062571,
-    "2223": 1798151027.6363225,
+    "2223": 1798237433.2655523,
     "0633": 1798180426.630181,
     "0724": 1798183493.7289815,
     "1212": 1798200768.640487,
@@ -802,14 +818,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798063490.7,
-        "story"
-      ],
-      [
-        1798064822.6,
-        "feed"
-      ],
       [
         1798086329.7,
         "feed"
@@ -1065,6 +1073,10 @@
       [
         1798234939.0,
         "feed"
+      ],
+      [
+        1798237630.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1079,14 +1091,14 @@
       "usage": 28,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "7172ae07f2",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -1152,6 +1164,10 @@
       [
         1798234939.0,
         "3381748f0a54a166"
+      ],
+      [
+        1798237630.0,
+        "667da150847ff532"
       ]
     ],
     "cooldown_warmup": true,
@@ -1184,14 +1200,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
-      "s": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı. Bu bir sıcak gelişme haberidir. Kısa süre içinde güncellenecektir. Güncellemeler için sayfayı lütfen tekrar ziyaret edin. 'de @anadoluajansi ve X’te @AACanli hesap",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Italiano'nun raporuyla her şey tersine döndü. Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
@@ -1490,6 +1500,12 @@
       "t": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
       "s": "Monaco forması giyen Folarin Balogun, sosyal medya hesabından Galatasaray formasıyla antrenman yaptığı fotoğrafları paylaştı. Ismail Jakobs'un 4 numaralı formasıyla görünen 25 yaşındaki futbolcunun bu paylaşımı Galatasaray taraftarları aras",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
+      "s": "Mercedes, 2026 sezonunda topladığı 736 puan sonucunda 2027 Formula 1 katılım ücreti olarak 7 milyon 177 bin 420 dolar ödeyecek. FIA'nın sistemine göre takımların ödeyeceği ücret, temel katılım bedeline kazanılan her puan için eklenen tutarl",
+      "c": "FORMULA 1"
     }
   ],
   "meta_api_calls": {
@@ -1521,8 +1537,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 7,
-      "other": 4
+      "publish": 11,
+      "other": 5
     }
   },
   "video_specials": {
@@ -1975,7 +1991,7 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 2
+        "onay": 3
       }
     },
     "listeler": [],
@@ -1989,6 +2005,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2061,6 +2082,10 @@
       [
         1798234960.3,
         "1158322120441871"
+      ],
+      [
+        1798237668.6,
+        "1861963871623382"
       ]
     ]
   },
