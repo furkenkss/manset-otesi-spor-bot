@@ -158,19 +158,10 @@
     "https://www.ntvspor.net/futbol/galeri-ve-endrick-galatasaraydan-gelen-teklifi-gorunce-dusunmek-icin-sure-dahi-istemedi-435355",
     "https://www.sozcu.com.tr/300-milyon-lirayi-turkiye-de-aklayacaklardi-interpol-un-aradigi-cete-lideri-istanbul-da-yakalandi-p393702",
     "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic",
-    "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041"
+    "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041",
+    "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Emre Belözoğlu, Aziz Yıldırım ile yaptığı transfer zirvesinde Ademola Lookman'ı takımda görmek istediğini belirtti",
-      "title_orig": "Belözoğlu zirvede tek bir isim söyleyip \"Takımda görmek isterim\" dedi",
-      "sum": "Fenerbahçe'de gözler ara transfer dönemine çevrildi. Teknik direktör Emre Belözoğlu, salı günü Erzincanspor ile oynanan karşılaşma sonrası yaptığı açıklamada yarın Başkan Aziz Yıldırım ile görüşeceklerini ifade etmişti. Emre Belözoğlu'nun i",
-      "link": "https://www.ntvspor.net/futbol/galeri-emre-belozoglu-aziz-yildirimla-yapilan-zirvede-tek-bir-isim-soyleyip-takimda-gormek-isterim-dedi-435305",
-      "img": "https://images.ntvspor.net/images/emre-belozoglu-aziz-yildirim-23m-833522.jpg",
-      "d": "2026-12-24"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -347,6 +338,16 @@
       "link": "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/84685f6d-da8d-4fa4-855e-3ed196e8b2fc.jpg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "MİLLİ TAKIM",
+      "source": "Sözcü Spor",
+      "title": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı",
+      "title_orig": "‘Fenerbahçe stadında oynamayı hayal ederdim’",
+      "sum": "Suudi Arabistan ekiplerinden Al-Ahli'de forma giyen milli futbolcu Merih Demiral, çocukken Fenerbahçe stadında top toplayıcılık yaptığını ve Şükrü Saraçoğlu'nda oynamayı hayal ettiğini söyledi. Fenerbahçe'den teklif gelmesi durumunda Al-Ahl",
+      "link": "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19122826jpg-vij07S2UeU6qr-uRv_Tq5g.jpg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -399,14 +400,14 @@
     "2026-12-25": {
       "reels": 5,
       "posts": 4,
-      "stories": 9,
+      "stories": 10,
       "breaking": 3
     }
   },
   "last_post_iso": "2026-12-25T20:43:42.303470+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "BASKETBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "MİLLİ TAKIM",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -633,6 +634,17 @@
         "olabilir"
       ],
       "title": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\""
+    },
+    {
+      "ts": 1798223372.579894,
+      "kw": [
+        "ederdim",
+        "fenerbahçe",
+        "hayal",
+        "oynamayı",
+        "stadında"
+      ],
+      "title": "‘Fenerbahçe stadında oynamayı hayal ederdim’"
     }
   ],
   "posted_scores": [
@@ -681,7 +693,7 @@
     "1642": 1798216967.1766243,
     "0742": 1798184568.4322371,
     "1727": 1798219700.3187242,
-    "1827": 1798136873.6274598,
+    "1827": 1798223263.8306658,
     "0912": 1798189998.9282,
     "1942": 1798141378.101199,
     "1039": 1798195184.273086,
@@ -975,6 +987,10 @@
       [
         1798221173.2,
         "feed"
+      ],
+      [
+        1798223372.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -985,7 +1001,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798219456.4,
+      "ts": 1798223263.8,
       "usage": 26,
       "total": 100
     },
@@ -1092,12 +1108,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı",
-      "s": "Türkiye Futbol Federasyonu (TFF) Tahkim Kurulu, bahis eylemi sebebiyle PFDK'ye sevk edilen 448 kişiden 447'sini cezalandırdı. TFF'nin sitesinde yer alan açıklamaya göre, TFF Hukuk Müşavirliği'nin yaptığı itiraz üzerine toplanan kurul, daha",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Galatasaray'da Boteli gelişmesi: İşte yeni transfer formülü",
@@ -1396,6 +1406,12 @@
       "t": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\"",
       "s": "Galatasaray Çağdaş Faktoring, Basketbol Kadınlar Türkiye Kupası yarı finalinde BOTAŞ'ı 77-56 yenerek adını finale yazdırdı. Başantrenör Ekrem Memnun maçın ardından yaptığı açıklamada kupayı almak için ellerinden geleni yapacaklarını söyledi",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı",
+      "s": "Suudi Arabistan ekiplerinden Al-Ahli'de forma giyen milli futbolcu Merih Demiral, çocukken Fenerbahçe stadında top toplayıcılık yaptığını ve Şükrü Saraçoğlu'nda oynamayı hayal ettiğini söyledi. Fenerbahçe'den teklif gelmesi durumunda Al-Ahl",
+      "c": "MİLLİ TAKIM"
     }
   ],
   "meta_api_calls": {
@@ -1423,8 +1439,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 84,
-      "other": 42
+      "publish": 87,
+      "other": 44
     }
   },
   "video_specials": {
@@ -1867,8 +1883,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 26,
-        "onay": 21,
+        "ikinci": 27,
+        "onay": 22,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2006,6 +2022,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Yarın ne var? 26 Aralık Cumartesi maç programı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
