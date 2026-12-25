@@ -428,20 +428,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798091229.62007,
-      "kw": [
-        "arda",
-        "derse",
-        "dünya",
-        "evet",
-        "futbolunun",
-        "olacak",
-        "turan",
-        "zirvesinde"
-      ],
-      "title": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak"
-    },
-    {
       "ts": 1798104525.5402102,
       "kw": [
         "galatasaraylı",
@@ -1473,7 +1459,7 @@
     },
     "2026-12-25": {
       "publish": 6,
-      "other": 8
+      "other": 9
     }
   },
   "video_specials": {
@@ -1487,7 +1473,8 @@
     "2026-12-23": [],
     "2026-12-24": [
       "siralama_gol"
-    ]
+    ],
+    "2026-12-25": []
   },
   "media_licenses": [
     {
@@ -2044,7 +2031,8 @@
     "tries": {
       "2026-12-21|Trabzonspor|Kocaelispor": 1,
       "2026-12-22|Fenerbahçe|Erzincanspor": 2,
-      "2026-12-24|Trabzonspor|Sebat Spor": 1
+      "2026-12-24|Trabzonspor|Sebat Spor": 1,
+      "2026-12-24|Beşiktaş|Eskişehirspor": 1
     },
     "last": "2026-12-22",
     "done": [
