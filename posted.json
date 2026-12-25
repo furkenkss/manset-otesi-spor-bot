@@ -397,13 +397,13 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 3,
+      "reels": 4,
       "posts": 3,
       "stories": 7,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T17:33:50.167528+03:00",
+  "last_post_iso": "2026-12-25T19:42:47.175334+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
   "last_source": "Sabah Spor",
   "last_category": "TRANSFER",
@@ -696,7 +696,7 @@
     "1512": 1798211567.0334556,
     "1524": 1798212289.9378762,
     "breaking-16": 1798215161.5046346,
-    "1642": 1798130569.3006968,
+    "1642": 1798216967.1766243,
     "0742": 1798184568.4322371,
     "1727": 1798133271.8758078,
     "1827": 1798136873.6274598,
@@ -734,18 +734,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798043112.5,
-        "story"
-      ],
-      [
-        1798043291.3,
-        "feed"
-      ],
-      [
-        1798044370.6,
-        "feed"
-      ],
       [
         1798047179.7,
         "feed"
@@ -989,6 +977,10 @@
       [
         1798215066.4,
         "story"
+      ],
+      [
+        1798217202.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1003,14 +995,14 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "940d340031",
+    "last_tagset": "93ba6184a0",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1068,6 +1060,10 @@
       [
         1798214897.6,
         "e8b7737fa8e50862"
+      ],
+      [
+        1798217202.6,
+        "fa1c09345cdab207"
       ]
     ],
     "cooldown_warmup": true,
@@ -1433,8 +1429,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 65,
-      "other": 36
+      "publish": 69,
+      "other": 37
     }
   },
   "video_specials": {
@@ -1877,8 +1873,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 21,
-        "onay": 16,
+        "ikinci": 22,
+        "onay": 17,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1977,6 +1973,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Mozaik armalar: Son soruyu bilen az!"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2041,18 +2042,24 @@
       [
         1798215103.2,
         "1844626063505034"
+      ],
+      [
+        1798217235.3,
+        "30077784298520355"
       ]
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-24",
-    "last": "2026-12-24",
+    "tried": "2026-12-25",
+    "last": "2026-12-25",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
-      "career:etoo"
+      "career:etoo",
+      "logoquiz:2026-12-25:barcelona+marsilya+milan+tottenham"
     ],
     "kinds": {
-      "career": "2026-12-24"
+      "career": "2026-12-24",
+      "logoquiz": "2026-12-25"
     }
   },
   "gol_maket": {
