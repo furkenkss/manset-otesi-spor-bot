@@ -153,19 +153,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti",
     "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
     "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
-    "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685"
+    "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685",
+    "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Galatasaray'da istifa kararı KAP'a bildirildi",
-      "title_orig": "Galatasaray'da flaş istifa: KAP'a bildirildi",
-      "sum": "Galatasaray'da bir süredir gerçekleşeceği konuşulan istifa resmiyet kazandı. Bağımsız Yönetim Kurulu üyesi Emin İmanov, Sportif A.Ş Bağımsız Yönetim Kurulu üyeliğinden istifa etti. Galatasaray'dan KAP'a yapılan açıklamada, “Şirketimizin Bağ",
-      "link": "https://www.ntvspor.net/futbol/galeri-son-dakika-galatasarayda-flas-istifa-kapa-bildirildi-435322",
-      "img": "https://images.ntvspor.net/images/galatasaray-logo-170912.jpg",
-      "d": "2026-12-24"
-    },
     {
       "category": "NBA",
       "source": "Hürriyet Spor",
@@ -341,6 +332,16 @@
       "link": "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/124jpg-mkvnR1LUiESeEwWngj-SVw.jpg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek",
+      "title_orig": "TRANSFER HABERİ: Galatasaray'da o ayrılık rafa kalkabilir! Performansı kafaları karıştırdı",
+      "sum": "Ziraat Türkiye Kupası 5. eleme turunda Muşspor'u 7-0 yenen Galatasaray'da, ilk kez 11'de sahaya çıkan Renato Nhaga 2 gol ve 1 asistle oynadı. Kiralık olarak gönderilmesi beklenen 19 yaşındaki futbolcunun performansı sonrası kulüp, oyuncuyu ",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi",
+      "img": "https://iaaspr.tmgrup.com.tr/9134e8/1200/1200/92/0/625/533?u=https://iaspr.tmgrup.com.tr/2026/12/25/transer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi-1798180863861.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -391,16 +392,16 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 2,
+      "reels": 3,
       "posts": 1,
       "stories": 5,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T15:42:49.191268+03:00",
+  "last_post_iso": "2026-12-25T16:24:50.098247+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -650,6 +651,21 @@
         "çalhanoğlu"
       ],
       "title": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması"
+    },
+    {
+      "ts": 1798205272.571233,
+      "kw": [
+        "ayrılık",
+        "galatasaray",
+        "haberi",
+        "kafaları",
+        "kalkabilir",
+        "karıştırdı",
+        "performansı",
+        "rafa",
+        "transfer"
+      ],
+      "title": "TRANSFER HABERİ: Galatasaray'da o ayrılık rafa kalkabilir! Performansı kafaları karıştırdı"
     }
   ],
   "posted_scores": [
@@ -685,7 +701,7 @@
     "breaking-04": 1798172628.9349408,
     "0504": 1798175115.9890804,
     "breaking-06": 1798180109.27081,
-    "1324": 1798118688.1291926,
+    "1324": 1798205090.0993433,
     "breaking-14": 1798122261.2246976,
     "1427": 1798122475.3620944,
     "1912": 1798139568.4410627,
@@ -733,14 +749,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798031811.7,
-        "story"
-      ],
-      [
-        1798032010.3,
-        "feed"
-      ],
       [
         1798032511.7,
         "story"
@@ -1004,6 +1012,10 @@
       [
         1798204599.4,
         "story"
+      ],
+      [
+        1798205272.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1018,14 +1030,14 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "eb61395493",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1083,6 +1095,10 @@
       [
         1798202996.8,
         "13b7a4d4d26a18ad"
+      ],
+      [
+        1798205272.4,
+        "dd73dde75a00263f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1115,14 +1131,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Nübel'den flaş Süper Lig itirafı \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
-      "s": "Resmi Beşiktaş'ın sezon başında kadrosuna kattığı Alman kaleci Alexander Nübel, RTL Sport'a çok özel açıklamalarda bulundu. Soru: “Mario Basler Süper Lig için ‘emekli ligi’ diyor, Didi Hamann ise Leroy Sane'nin kariyerini bitirdiğini söylüy",
-      "c": "RESMİ TRANSFER"
-    },
     {
       "d": "2026-12-22",
       "t": "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
@@ -1426,6 +1436,12 @@
       "t": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması",
       "s": "Inter Başkanı Giuseppe Marotta, sözleşmesi sezon sonunda bitecek olan milli futbolcu Hakan Çalhanoğlu ile yola devam etmeye kararlı olduklarını açıkladı. Marotta, Hakan Çalhanoğlu'nun çok ciddi bir profesyonel olduğunu ve onunla devam etmek",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek",
+      "s": "Ziraat Türkiye Kupası 5. eleme turunda Muşspor'u 7-0 yenen Galatasaray'da, ilk kez 11'de sahaya çıkan Renato Nhaga 2 gol ve 1 asistle oynadı. Kiralık olarak gönderilmesi beklenen 19 yaşındaki futbolcunun performansı sonrası kulüp, oyuncuyu",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1453,8 +1469,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 44,
-      "other": 28
+      "publish": 48,
+      "other": 29
     }
   },
   "video_specials": {
@@ -1897,8 +1913,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 16,
-        "onay": 11,
+        "ikinci": 17,
+        "onay": 12,
         "engel": 6,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1961,6 +1977,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2025,6 +2046,10 @@
       [
         1798203029.6,
         "2275257370095794"
+      ],
+      [
+        1798205291.4,
+        "3478574508997771"
       ]
     ]
   },
