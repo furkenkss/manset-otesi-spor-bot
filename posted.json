@@ -154,18 +154,10 @@
     "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
     "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
     "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685",
-    "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi",
+    "https://www.ntvspor.net/futbol/galeri-ve-endrick-galatasaraydan-gelen-teklifi-gorunce-dusunmek-icin-sure-dahi-istemedi-435355"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "Hürriyet Spor",
-      "title": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!",
-      "sum": "NBA'de normal sezon heyecanı 15 maçla devam etti. Houston Rockets, Xfinity Mobile Arena'da karşılaştığı Philadelphia 76ers'ı 124-97 mağlup ederek 22. galibiyetini elde etti. Houston'da milli basketbolcu Alperen Şengün, 27 sayı, 11 ribaund v",
-      "link": "https://www.hurriyet.com.tr/sporarena/alperen-sengunden-philadelphia-76ersa-karsi-double-double-43425128",
-      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b2cd6589a7be0d9c9fae3aa.jpg",
-      "d": "2026-12-24"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -342,6 +334,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi",
       "img": "https://iaaspr.tmgrup.com.tr/9134e8/1200/1200/92/0/625/533?u=https://iaspr.tmgrup.com.tr/2026/12/25/transer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi-1798180863861.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti",
+      "title_orig": "Ve Endrick, Galatasaray'dan gelen teklifi görünce düşünmek için süre dahi istemedi",
+      "sum": "Real Madrid forması giyen 20 yaşındaki Brezilyalı golcü Endrick, Galatasaray'dan gelen kiralama teklifini değerlendirmeye almayarak reddetti. Oyuncuyu bonservisiyle kadrosuna katmak isteyen Milan'ın transferde daha avantajlı olduğu ve İtaly",
+      "link": "https://www.ntvspor.net/futbol/galeri-ve-endrick-galatasaraydan-gelen-teklifi-gorunce-dusunmek-icin-sure-dahi-istemedi-435355",
+      "img": "https://images.ntvspor.net/images/m23n5n235-966796.jpg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -394,14 +396,14 @@
     "2026-12-25": {
       "reels": 3,
       "posts": 1,
-      "stories": 5,
+      "stories": 6,
       "breaking": 3
     }
   },
   "last_post_iso": "2026-12-25T16:24:50.098247+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -653,6 +655,21 @@
         "transfer"
       ],
       "title": "TRANSFER HABERİ: Galatasaray'da o ayrılık rafa kalkabilir! Performansı kafaları karıştırdı"
+    },
+    {
+      "ts": 1798208996.4141676,
+      "kw": [
+        "dahi",
+        "düşünmek",
+        "endrick",
+        "galatasaray",
+        "gelen",
+        "görünce",
+        "istemedi",
+        "süre",
+        "teklifi"
+      ],
+      "title": "Ve Endrick, Galatasaray'dan gelen teklifi görünce düşünmek için süre dahi istemedi"
     }
   ],
   "posted_scores": [
@@ -690,7 +707,7 @@
     "breaking-06": 1798180109.27081,
     "1324": 1798205090.0993433,
     "breaking-14": 1798208626.256677,
-    "1427": 1798122475.3620944,
+    "1427": 1798208858.0666623,
     "1912": 1798139568.4410627,
     "0542": 1798177375.772758,
     "0612": 1798179172.8872368,
@@ -995,6 +1012,10 @@
       [
         1798205272.4,
         "feed"
+      ],
+      [
+        1798208996.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1112,12 +1133,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
-      "s": "Fenerbahçe, Erzincanspor maçında sakatlanan Oppong ile ilgili açıklama yaptı. Fenerbahçe'nin açıklaması şu şekilde: \"Futbolcumuz Kojo Peprah Oppong, karşılaşma sırasında boyun bölgesine aldığı darbe nedeniyle kontrol amaçlı hastaneye götürü",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "Fenerbahçe 6-1 Erzincanspor",
@@ -1421,6 +1436,12 @@
       "t": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek",
       "s": "Ziraat Türkiye Kupası 5. eleme turunda Muşspor'u 7-0 yenen Galatasaray'da, ilk kez 11'de sahaya çıkan Renato Nhaga 2 gol ve 1 asistle oynadı. Kiralık olarak gönderilmesi beklenen 19 yaşındaki futbolcunun performansı sonrası kulüp, oyuncuyu",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti",
+      "s": "Real Madrid forması giyen 20 yaşındaki Brezilyalı golcü Endrick, Galatasaray'dan gelen kiralama teklifini değerlendirmeye almayarak reddetti. Oyuncuyu bonservisiyle kadrosuna katmak isteyen Milan'ın transferde daha avantajlı olduğu ve İtaly",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1448,8 +1469,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 48,
-      "other": 30
+      "publish": 51,
+      "other": 31
     }
   },
   "video_specials": {
@@ -1892,8 +1913,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 17,
-        "onay": 12,
+        "ikinci": 18,
+        "onay": 13,
         "engel": 6,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1961,6 +1982,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
