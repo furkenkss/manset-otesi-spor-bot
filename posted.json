@@ -145,18 +145,10 @@
     "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824",
     "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950",
     "https://www.ntvspor.net/futbol/galeri-abdulkerim-bardakcinin-yerine-bomba-okan-buruk-bana-once-onu-alin-dedi-sporun-mansetleri-435352",
-    "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor"
+    "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor",
+    "https://www.aa.com.tr/tr/spor/trabzonsporda-super-ligin-ilk-bolumunde-en-fazla-sureyi-andre-onana-aldi/4170678"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "Sözcü Spor",
-      "title": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak",
-      "sum": "Gazeteci Doğan Gündoğdu, Arda Turan'ı yakından takip eden bir Premier Lig kulübünün, nisan ayında teklif hazırlığında olduğunu yazdı. Turan, anlaşma sağlaması halinde dünyanın 12 numaralı ligi olan Ukrayna Premier Ligi'nden, 1 numaralı ligi",
-      "link": "https://www.sozcu.com.tr/arda-turan-evet-derse-dunya-futbolunun-zirvesinde-olacak-p393174",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ardatjpg-QnSz8Ch8XkuzGrqOJZ2zOg.jpg",
-      "d": "2026-12-24"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -331,6 +323,14 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor",
       "img": "https://iaaspr.tmgrup.com.tr/6aab01/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor-1798179105854.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı",
+      "sum": "Süper Lig'in 16 haftalık ilk bölümünde Trabzonspor'da 23 farklı oyuncu görev yaptı. Kaleci Andre Onana, 16 maçın tamamında sahada kalarak 1440 dakikayla takımda en fazla süre alan isim oldu. Onana'yı Stefan Savic 1349 dakika ve Chibuke Nwai",
+      "link": "https://www.aa.com.tr/tr/spor/trabzonsporda-super-ligin-ilk-bolumunde-en-fazla-sureyi-andre-onana-aldi/4170678",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -383,14 +383,14 @@
     "2026-12-25": {
       "reels": 1,
       "posts": 0,
-      "stories": 3,
+      "stories": 4,
       "breaking": 2
     }
   },
   "last_post_iso": "2026-12-25T14:27:49.772963+03:00",
   "last_breaking_iso": "2026-12-25T13:23:54.170087+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -435,21 +435,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798112611.4078226,
-      "kw": [
-        "bulundu",
-        "fenerbahçe",
-        "futbolunda",
-        "kulübü",
-        "köklü",
-        "reform",
-        "türk",
-        "yapılması",
-        "çağrısında"
-      ],
-      "title": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu"
-    },
     {
       "ts": 1798114448.1627307,
       "kw": [
@@ -633,6 +618,20 @@
         "yıldızı"
       ],
       "title": "Ve Galatasaray'ın ilk transferi belli oldu! Beşiktaş'ın eski yıldızı geliyor"
+    },
+    {
+      "ts": 1798199166.124962,
+      "kw": [
+        "aldı",
+        "andre",
+        "bölümünde",
+        "fazla",
+        "onana",
+        "süper",
+        "süreyi",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı"
     }
   ],
   "posted_scores": [
@@ -693,7 +692,7 @@
     "0924": 1798190707.7503743,
     "breaking-09": 1798105566.6683655,
     "breaking-10": 1798194234.1717207,
-    "1139": 1798112416.2255852,
+    "1139": 1798198791.0434566,
     "breaking-12": 1798115047.9088774,
     "1732": 1798134300.7346327,
     "breaking-18": 1798136632.1306517,
@@ -716,10 +715,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798026192.7,
-        "story"
-      ],
       [
         1798028207.1,
         "feed"
@@ -975,6 +970,10 @@
       [
         1798198555.0,
         "feed"
+      ],
+      [
+        1798199165.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -985,7 +984,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798195184.3,
+      "ts": 1798198791.0,
       "usage": 27,
       "total": 100
     },
@@ -1088,12 +1087,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Fenerbahçe Medicana deplasmanda Aras Kargo'yu mağlup etti",
-      "s": "Voleybol Vodafone Sultanlar Ligi'nin 10. haftasından ertelenen maçta Fenerbahçe Medicana, deplasmanda Aras Kargo'yu 3-0 yendi. Aras Kargo: İrem Çor, Ceren Nur Domaç, May, Bengisu Aygün, Kalandadze, Anthouli (Dilek Kınık Ekşi, Lila Şengün, S",
-      "c": "KADIN VOLEYBOLU"
-    },
     {
       "d": "2026-12-22",
       "t": "Vlahovic'in niyetini öğrenen Premier Lig kulüpleri Beşiktaşlılar mest oldu",
@@ -1397,6 +1390,12 @@
       "t": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
       "s": "Galatasaray, Aston Villa'da yeterince forma şansı bulamayan ve kiralık olarak önerilen Tammy Abraham'ı kadrosuna katmak için temaslara başladı. Sarı-kırmızılı yönetim, bonservis bedeli ödenmeyecek olması sebebiyle bu transfere sıcak bakıyor",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı",
+      "s": "Süper Lig'in 16 haftalık ilk bölümünde Trabzonspor'da 23 farklı oyuncu görev yaptı. Kaleci Andre Onana, 16 maçın tamamında sahada kalarak 1440 dakikayla takımda en fazla süre alan isim oldu. Onana'yı Stefan Savic 1349 dakika ve Chibuke Nwai",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1424,8 +1423,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 24,
-      "other": 21
+      "publish": 27,
+      "other": 23
     }
   },
   "video_specials": {
@@ -1868,8 +1867,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 9,
-        "onay": 6,
+        "ikinci": 10,
+        "onay": 7,
         "engel": 3,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1907,6 +1906,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
