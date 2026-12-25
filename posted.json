@@ -150,19 +150,11 @@
     "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/25/milan-skriniar-ve-roland-sallainin-pozisyonlari-penalti-mi-anthony-taylor-degerlendirdi",
     "https://www.aspor.com.tr/fenerbahce/2026/12/25/transferin-gozdesi-fenerbahce-yolunda-resmi-gorusmeler-basladi",
     "https://www.sozcu.com.tr/son-dakika-turkiye-kupasi-nda-kura-cekimi-fenerbahce-galatasaray-besiktas-ve-trabzonspor-un-p393670",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti",
+    "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
+    "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
-      "title_orig": "Galatasaray'dan transferde dev çalım! Fenerbahçe istiyordu Cimbom devreye girdi",
-      "sum": "Trendyol Süper Lig'e verilen arayı lider olarak tamamlayan Galatasaray'da önemli gelişmeler yaşanıyor. Sarı-kırmızılılarda ara transfer döneminin başlamasına kısa bir süre kala temaslar hız kazandı. Teknik Direktör Okan Buruk'un raporu doğr",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi",
-      "img": "https://iaaspr.tmgrup.com.tr/05faa6/1200/1200/153/0/707/554?u=https://iaspr.tmgrup.com.tr/2026/12/24/galatasaraydan-transferde-dev-calim-fenerbahce-istiyordu-cimbom-devreye-girdi-1798093084567.jpeg",
-      "d": "2026-12-24"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -337,6 +329,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti",
       "img": "https://iaaspr.tmgrup.com.tr/84a95a/1200/1200/0/0/628/629?u=https://iaspr.tmgrup.com.tr/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti-1798196518934.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "Fotomaç",
+      "title": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri",
+      "title_orig": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu! İşte 4 büyüklerin rakipleri",
+      "sum": "Yapılan kura çekimine göre son 16 turu eşleşmeleri Amed Sportif Faaliyetler-Samsunspor, Fenerbahçe-Kocaelispor, Gaziantep-Galatasaray, Kasımpaşa-Beşiktaş, Çaykur Rizespor-Corendon Alanyaspor, TÜMOSAN Konyaspor-Erzurumspor FK, Arca Çorum FK-",
+      "link": "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
+      "img": "https://iaftm.tmgrup.com.tr/6f7829/1200/675/0/0/596/335?u=https://iftm.tmgrup.com.tr/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekiminde-eslesmeler-belli-oldu-iste-4-buyuklerin-rakipleri-1798201241818.jpeg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -387,16 +389,16 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 4,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T15:12:48.639115+03:00",
+  "last_post_iso": "2026-12-25T15:42:49.191268+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "RESMİ TRANSFER",
+  "last_source": "Fotomaç",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -441,17 +443,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798116495.7474406,
-      "kw": [
-        "belli",
-        "maliyeti",
-        "resmen",
-        "richarlison",
-        "trabzonspor"
-      ],
-      "title": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu"
-    },
     {
       "ts": 1798118184.0915196,
       "kw": [
@@ -641,6 +632,22 @@
         "transferde"
       ],
       "title": "Fenerbahçe'ye transferde kötü haber! Resmi imzayı attı"
+    },
+    {
+      "ts": 1798202996.9021838,
+      "kw": [
+        "belli",
+        "büyüklerin",
+        "eşleşmeler",
+        "kupası",
+        "kura",
+        "rakipleri",
+        "turu",
+        "türkiye",
+        "ziraat",
+        "çekiminde"
+      ],
+      "title": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu! İşte 4 büyüklerin rakipleri"
     }
   ],
   "posted_scores": [
@@ -682,7 +689,7 @@
     "1912": 1798139568.4410627,
     "0542": 1798177375.772758,
     "0612": 1798179172.8872368,
-    "1242": 1798116193.6223311,
+    "1242": 1798202569.6461985,
     "1512": 1798125181.3562853,
     "1524": 1798125901.7524002,
     "breaking-16": 1798129454.9490373,
@@ -987,6 +994,10 @@
       [
         1798201883.4,
         "feed"
+      ],
+      [
+        1798202996.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -997,24 +1008,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798198791.0,
-      "usage": 27,
+      "ts": 1798202569.6,
+      "usage": 26,
       "total": 100
     },
-    "last_tagset": "60d531e20c",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798116495.4,
-        "fe4499fc406679c7"
-      ],
       [
         1798119016.5,
         "9d51db502d486a9e"
@@ -1066,6 +1073,10 @@
       [
         1798201883.4,
         "43721113ac665f60"
+      ],
+      [
+        1798202996.8,
+        "13b7a4d4d26a18ad"
       ]
     ],
     "cooldown_warmup": true,
@@ -1100,12 +1111,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Haaland için 310 milyon Euro",
-      "s": "Reuters Mali usulsüzlük sebebiyle ağır cezalarla karşı karşıya kalması beklenen Manchester City'de Erling Haaland'ın geleceği şekillenmeye başladı. İspanyol basınından Sport'un haberine göre; Barcelona Teknik Direktörü Hansi Flick, imkan ol",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-22",
       "t": "Beşiktaş Fuzul-Fenerbahçe Tarfin",
@@ -1409,6 +1414,12 @@
       "t": "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
       "s": "Aston Villa, Fenerbahçe'nin transfer etmek istediği Emiliano Buendia ile 2029 yılına kadar sözleşme uzattığını duyurdu. Arjantinli futbolcu, 30'uncu yaş gününde İngiliz ekibi ile olan sözleşmesini 2 sezon daha uzattı. Öte yandan Ziraat Türk",
       "c": "RESMİ TRANSFER"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri",
+      "s": "Yapılan kura çekimine göre son 16 turu eşleşmeleri Amed Sportif Faaliyetler-Samsunspor, Fenerbahçe-Kocaelispor, Gaziantep-Galatasaray, Kasımpaşa-Beşiktaş, Çaykur Rizespor-Corendon Alanyaspor, TÜMOSAN Konyaspor-Erzurumspor FK, Arca Çorum FK-",
+      "c": "FUTBOL"
     }
   ],
   "meta_api_calls": {
@@ -1436,8 +1447,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 37,
-      "other": 25
+      "publish": 41,
+      "other": 27
     }
   },
   "video_specials": {
@@ -1880,9 +1891,9 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 14,
-        "onay": 9,
-        "engel": 5,
+        "ikinci": 15,
+        "onay": 10,
+        "engel": 6,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
         }
@@ -1934,6 +1945,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1943,10 +1959,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798116530.2,
-        "1602945994973217"
-      ],
       [
         1798119050.3,
         "1481918004103117"
@@ -1998,6 +2010,10 @@
       [
         1798201916.2,
         "4674170869532509"
+      ],
+      [
+        1798203029.6,
+        "2275257370095794"
       ]
     ]
   },
