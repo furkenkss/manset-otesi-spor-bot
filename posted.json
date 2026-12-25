@@ -141,19 +141,10 @@
     "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721",
     "https://www.aspor.com.tr/turkiye-kupasi/2026/12/24/eskisehirspor-galibiyetinin-ardindan-dogan-alemdar-besiktasin-basarisi-bizim-mutlulugumuzdur",
     "https://www.aa.com.tr/tr/spor/galatasarayda-super-ligin-ilk-16-haftasinda-en-istikrarli-isim-ugurcan-cakir-oldu/4170663",
-    "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy"
+    "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy",
+    "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday",
-      "title_orig": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday!",
-      "sum": "Real Madrid'de forma giyen milli futbolcu Arda Güler, LaLiga'da aralık ayının oyuncusu ödülüne aday gösterildi. Ödülün diğer adayları Barcelona'dan Raphinha, Ral Betis'ten Isco, Athletic Bilbao'dan Aymeric Laporte ve Alaves'ten Toni Martine",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday",
-      "img": "https://iaaspr.tmgrup.com.tr/9d53b4/1200/1200/20/0/553/533?u=https://iaspr.tmgrup.com.tr/2026/12/23/arda-guler-laligada-ayin-oyuncusu-odulune-aday-1798051589501.jpeg",
-      "d": "2026-12-23"
-    },
     {
       "category": "FUTBOL",
       "source": "Sabah Spor",
@@ -329,6 +320,14 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/25/nba-all-star-oylamasinda-kritik-gun-kullanilan-her-oy",
       "img": "https://iaaspr.tmgrup.com.tr/0b435f/1200/1200/0/0/534/534?u=https://iaspr.tmgrup.com.tr/2026/12/25/nba-all-star-2027-oylamasinda-kritik-gun-1798189173506.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "PFDK'den 4 Süper Lig kulübüne para cezası",
+      "sum": "Profesyonel Futbol Disiplin Kurulu, Trabzonspor, İstanbul Başakşehir ve Göztepe'ye 280'er bin, Arca Çorum FK'ye ise 275 bin lira para cezası verdi. Galatasaray ve Beşiktaş taraftarlarının bazı kartları sonraki iç saha maçı için bloke edildi",
+      "link": "https://www.aa.com.tr/tr/spor/pfdkden-4-super-lig-kulubune-para-cezasi/4170824",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -382,13 +381,13 @@
       "reels": 0,
       "posts": 0,
       "stories": 2,
-      "breaking": 1
+      "breaking": 2
     }
   },
   "last_post_iso": "2026-12-25T09:28:29.269473+03:00",
-  "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
-  "last_source": "A Spor",
-  "last_category": "NBA",
+  "last_breaking_iso": "2026-12-25T13:23:54.170087+03:00",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -433,20 +432,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798104525.5402102,
-      "kw": [
-        "galatasaraylı",
-        "isteyenler",
-        "itirafı",
-        "menajerinden",
-        "olay",
-        "transfer",
-        "türkiye",
-        "yıldızın"
-      ],
-      "title": "Galatasaraylı yıldızın menajerinden olay transfer itirafı! \"Türkiye'den isteyenler var\""
-    },
     {
       "ts": 1798108971.9200678,
       "kw": [
@@ -634,6 +619,17 @@
         "star"
       ],
       "title": "NBA All-Star oylamasında kritik gün! Kullanılan her oy..."
+    },
+    {
+      "ts": 1798194366.3638196,
+      "kw": [
+        "cezası",
+        "kulübüne",
+        "para",
+        "pfdk",
+        "süper"
+      ],
+      "title": "PFDK'den 4 Süper Lig kulübüne para cezası"
     }
   ],
   "posted_scores": [
@@ -693,7 +689,7 @@
     "breaking-08": 1798187031.187617,
     "0924": 1798190707.7503743,
     "breaking-09": 1798105566.6683655,
-    "breaking-10": 1798107831.0270371,
+    "breaking-10": 1798194234.1717207,
     "1139": 1798112416.2255852,
     "breaking-12": 1798115047.9088774,
     "1732": 1798134300.7346327,
@@ -717,10 +713,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798018448.3,
-        "feed"
-      ],
       [
         1798022487.4,
         "story"
@@ -976,6 +968,10 @@
       [
         1798190146.0,
         "story"
+      ],
+      [
+        1798194366.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1101,12 +1097,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
-      "s": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti Trendyol Süper Lig'in 16. haftasında Kocaelispor'a 1-0 m",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
@@ -1410,6 +1400,12 @@
       "t": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak",
       "s": "NBA All-Star 2027 oylamasında bugün kullanılacak her oy 3 katı değerinde hesaplanacak. 19 Ocak 2027 tarihine kadar devam edecek oylamada milli basketbolcularımız Alperen Şengün, Tarık Biberovic ve Adem Bona taraftar desteği bekliyor. Housto",
       "c": "NBA"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "PFDK'den 4 Süper Lig kulübüne para cezası",
+      "s": "Profesyonel Futbol Disiplin Kurulu, Trabzonspor, İstanbul Başakşehir ve Göztepe'ye 280'er bin, Arca Çorum FK'ye ise 275 bin lira para cezası verdi. Galatasaray ve Beşiktaş taraftarlarının bazı kartları sonraki iç saha maçı için bloke edildi",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1437,8 +1433,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 14,
-      "other": 17
+      "publish": 17,
+      "other": 18
     }
   },
   "video_specials": {
@@ -1881,9 +1877,12 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 4,
-        "onay": 3,
-        "engel": 1
+        "ikinci": 6,
+        "onay": 4,
+        "engel": 2,
+        "yeniden": {
+          "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
+        }
       }
     },
     "listeler": [],
@@ -1902,6 +1901,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "PFDK'den 4 Süper Lig kulübüne para cezası"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
