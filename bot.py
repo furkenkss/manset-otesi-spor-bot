@@ -2669,6 +2669,9 @@ COUNTRY_LEAGUES = [
     ("İtalya", ("Serie A", "İtalya Kupası", "İtalya Süper Kupası")),
     ("Almanya", ("Bundesliga", "Almanya Kupası")),
     ("Fransa", ("Ligue 1", "Fransa Kupası")),
+    ("İskoçya", ("İskoçya Ligi",)),
+    ("Hollanda", ("Eredivisie",)),
+    ("Portekiz", ("Portekiz Ligi",)),
     ("Basketbol EuroLeague", ("EuroLeague",)),
 ]
 OTHER_COUNTRY = "Diğer Maçlar"
@@ -3751,6 +3754,18 @@ def mark_list_story(done: list, rows: list) -> None:
             done.append(_STORY_MARK + "|".join(key))
 
 
+# Hafta sonu rehberinde yalnız derbisi listelenen Avrupa ligleri (furkan 25.12.2026: derbi yalnız Süper Lig değil)
+WEEKEND_DERBY_ONLY_LEAGUES = (("ita.1", "Serie A"), ("ger.1", "Bundesliga"), ("fra.1", "Ligue 1"),
+                              ("sco.1", "İskoçya Ligi"), ("ned.1", "Eredivisie"), ("por.1", "Portekiz Ligi"))
+
+
+def is_weekend_derby(ev: dict) -> bool:
+    """Derbi: shorts_oyun.PAIRS listesindeki eşleşme (ESPN takım kimlikleriyle)."""
+    pair = frozenset((str(ev.get("home_id")), str(ev.get("away_id"))))
+    ids = oyun_reels.shorts_oyun.ESPN_IDS
+    return any(pair == frozenset((str(ids[a]), str(ids[b]))) for a, b in oyun_reels.shorts_oyun.PAIRS)
+
+
 def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str: str) -> bool:
     """Maç Günü, Maç Sonuçları, Puan Durumu özel kartını üretip yayınlar. Başarılıysa True döner."""
     # GitHub zamanlanmış çalıştırmaları saatlerce gecikebiliyor; özel paylaşımlar tam saat yerine zaman
@@ -4039,30 +4054,41 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             return True
 
     # 2A. CUMA AKŞAMI HAFTA SONU MAÇ REHBERİ POST + STORY AYNA (20 TSİ)
+    # Yalnız o hafta sonu derbi varsa (furkan 25.12.2026: aynı maçlar çok kez paylaşılıyordu)
     if mode == "post" and day.weekday() == 4 and 18 <= h <= 23 and "weekend_guide" not in done_specials:
         sat_dt = now_tr + timedelta(days=1)
         sun_dt = now_tr + timedelta(days=2)
         sat_espn, sun_espn = sat_dt.strftime("%Y%m%d"), sun_dt.strftime("%Y%m%d")
         sat_key, sun_key = sat_dt.strftime("%Y-%m-%d"), sun_dt.strftime("%Y-%m-%d")
         wk_matches = []
+        has_derby = False
         for d_espn, d_key, d_lbl in ((sat_espn, sat_key, "Cmt"), (sun_espn, sun_key, "Paz")):
             for sport, lg, l_lbl in [
                 ("soccer", "tur.1", "Süper Lig"),
                 ("soccer", "eng.1", "PL"),
                 ("soccer", "esp.1", "La Liga"),
+                *(("soccer", code, name) for code, name in WEEKEND_DERBY_ONLY_LEAGUES),
             ]:
+                derby_only = (lg, l_lbl) in WEEKEND_DERBY_ONLY_LEAGUES
                 for ev in fetch_espn_scoreboard(sport, lg, d_espn):
+                    if derby_only and not is_weekend_derby(ev):
+                        continue
                     if ev["tr_date"] == d_key or ev["state"] == "pre":
                         h_tr = _card_team(ev["home"])
                         a_tr = _card_team(ev["away"])
                         line = f"{d_lbl} {ev['tr_time']} | {h_tr}-{a_tr} ({l_lbl})"
                         is_big = any(b in line.lower() for b in TURKISH_BIG_CLUBS)
-                        wk_matches.append((0 if is_big else 1, d_key, ev["tr_time"], line))
+                        derby = is_weekend_derby(ev)
+                        has_derby = has_derby or derby
+                        # Derbi ilk 8'den düşmesin
+                        wk_matches.append((0 if derby else 1 if is_big else 2, d_key, ev["tr_time"], line))
         # Önce öne çıkan 8 maçı seç, SONRA kesinlikle gün+saat (Cmt→Paz) sırasına diz
         wk_matches.sort(key=lambda x: (x[0], x[1], x[2]))
         selected_wk = wk_matches[:8]
         selected_wk.sort(key=lambda x: (x[1], x[2]))
-        if selected_wk:
+        if selected_wk and not has_derby:
+            print("Hafta sonu rehberi atlandı: bu hafta sonu derbi yok.")
+        if selected_wk and has_derby:
             rows = [m[3] for m in selected_wk]
             caption = (
                 f"[HAFTA SONU REHBERİ] {sat_dt.strftime('%d.%m')} - {sun_dt.strftime('%d.%m')} Maç Programı\n\n"
