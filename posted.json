@@ -157,19 +157,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi",
     "https://www.ntvspor.net/futbol/galeri-ve-endrick-galatasaraydan-gelen-teklifi-gorunce-dusunmek-icin-sure-dahi-istemedi-435355",
     "https://www.sozcu.com.tr/300-milyon-lirayi-turkiye-de-aklayacaklardi-interpol-un-aradigi-cete-lideri-istanbul-da-yakalandi-p393702",
-    "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic"
+    "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic",
+    "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Trabzonspor'a Paul Onuachu piyangosu. Yeni adresi ve bonservis ücreti...",
-      "title_orig": "Trabzonspor'a Paul Onuachu piyangosu! Yeni adresi ve bonservis ücreti...",
-      "sum": "Trabzonspor'da ara transfer dönemi yaklaşırken dikkat çeken gelişmeler yaşanıyor. Bordo-mavililer geçen sezon gösterdiği performanstan uzak kalan Paul Onuachu ile vedalaşmaya hazırlanıyor. Son dönemde gözden düşen 32 yaşındaki Nijeryalı gol",
-      "link": "https://www.aspor.com.tr/trabzonspor/2026/12/24/trabzonspora-paul-onuachu-piyangosu-yeni-adresi-ve-bonservis-ucreti",
-      "img": "https://iaaspr.tmgrup.com.tr/643b04/1200/1200/131/0/664/533?u=https://iaspr.tmgrup.com.tr/2026/12/24/paul-onuachu-suudi-arabistan-yolcusu-trabzonsporun-kasasina-girecek-rakam-1798100756187.jpeg",
-      "d": "2026-12-24"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -347,6 +338,15 @@
       "link": "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic",
       "img": "https://iasbh.tmgrup.com.tr/81e4e5/1200/675/0/0/1600/899?u=https://isbh.tmgrup.com.tr/sbh/2026/12/25/1798193015877.jpg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "AjansSpor",
+      "title": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\"",
+      "sum": "Galatasaray Çağdaş Faktoring, Basketbol Kadınlar Türkiye Kupası yarı finalinde BOTAŞ'ı 77-56 yenerek adını finale yazdırdı. Başantrenör Ekrem Memnun maçın ardından yaptığı açıklamada kupayı almak için ellerinden geleni yapacaklarını söyledi",
+      "link": "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/84685f6d-da8d-4fa4-855e-3ed196e8b2fc.jpg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -399,14 +399,14 @@
     "2026-12-25": {
       "reels": 4,
       "posts": 4,
-      "stories": 8,
+      "stories": 9,
       "breaking": 3
     }
   },
   "last_post_iso": "2026-12-25T19:42:47.175334+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Sabah Spor",
-  "last_category": "TRANSFER",
+  "last_source": "AjansSpor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -636,6 +636,17 @@
         "transfer"
       ],
       "title": "Ertuğrul Doğan'dan transfer müjdesi! \"Richarlison sadece başlangıç\""
+    },
+    {
+      "ts": 1798220586.9524183,
+      "kw": [
+        "ekrem",
+        "kupa",
+        "maçları",
+        "memnun",
+        "olabilir"
+      ],
+      "title": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\""
     }
   ],
   "posted_scores": [
@@ -698,7 +709,7 @@
     "breaking-10": 1798194234.1717207,
     "1139": 1798198791.0434566,
     "breaking-12": 1798201435.0657508,
-    "1732": 1798134300.7346327,
+    "1732": 1798220085.8677063,
     "breaking-18": 1798136632.1306517,
     "1834": 1798137330.4566529,
     "2022": 1798143778.3281353,
@@ -970,6 +981,10 @@
       [
         1798220026.8,
         "story"
+      ],
+      [
+        1798220586.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1087,12 +1102,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Diego Maradona'nın ölümüyle ilgili davada karar çıktı",
-      "s": "Arjantin'de 2020 yılında hayatını kaybeden Diego Maradona'nın ölümüyle ilgili davada karar çıktı. Maradona'nın sağlık ekibinden altı kişinin, eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildiği belirtildi. Olası kastl",
-      "c": "FUTBOL"
-    },
     {
       "d": "2026-12-23",
       "t": "TFF, 448 kişiden sadece birine ceza vermedi: Ertuğrul Doğan detayı",
@@ -1391,6 +1400,12 @@
       "t": "Ertuğrul Doğan'dan transfer müjdesi. \"Richarlison sadece başlangıç\"",
       "s": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan, Mısır basınına yaptığı açıklamada Richarlison transferinin bir başlangıç olduğunu belirtti. Doğan, taraftarlara yeni transferlerin yolda olduğunu ve transferle yetinmeyeceklerini söyledi.",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\"",
+      "s": "Galatasaray Çağdaş Faktoring, Basketbol Kadınlar Türkiye Kupası yarı finalinde BOTAŞ'ı 77-56 yenerek adını finale yazdırdı. Başantrenör Ekrem Memnun maçın ardından yaptığı açıklamada kupayı almak için ellerinden geleni yapacaklarını söyledi",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1418,8 +1433,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 77,
-      "other": 40
+      "publish": 80,
+      "other": 41
     }
   },
   "video_specials": {
@@ -1862,8 +1877,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 24,
-        "onay": 19,
+        "ikinci": 25,
+        "onay": 20,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1991,6 +2006,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
