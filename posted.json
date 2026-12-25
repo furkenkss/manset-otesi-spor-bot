@@ -137,17 +137,10 @@
     "https://www.ntvspor.net/futbol/galeri-besiktas-menajeriyle-gorusup-25-yillik-sozlesmeyi-masaya-koydu-italianodan-transfere-onay-435337",
     "https://www.fotomac.com.tr/video-haber/videoizle/kerem-akturkoglu-gazze-seridinden-gelen-filistinli-cocuklarla-futbol-oynadi-izle",
     "https://ajansspor.com/haber/goztepe-0-1-corum-fk-mac-sonucu-or-ztkda-son-dakika-golu-741923",
-    "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332"
+    "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332",
+    "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721"
   ],
   "today_items": [
-    {
-      "category": "KADIN FUTBOLU",
-      "source": "Fotospor",
-      "title": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı",
-      "sum": "Suwen Kadın Futbol Süper Ligi'nde ilk yarı 15. hafta maçlarıyla tamamlandı.",
-      "link": "https://www.fotospor.com.tr/futbol/fenerbahce-arsavev-ilk-yariyi-zirvede-tamamladi-719993",
-      "d": "2026-12-23"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -323,6 +316,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-en-iyi-ikinci-teklif-besiktastan-4-takimin-hedefindeki-danilo-kararini-verdi-435332",
       "img": "https://images.ntvspor.net/images/danilo-775887.jpg",
       "d": "2026-12-24"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Galatasaray",
+      "title": "Galatasaray: Acıbadem Sağlık Raporu",
+      "sum": "Victor Osimhen, bugün Kemerburgaz Metin Oktay Tesisleri’nde tedavisinin ardından salonda ve sahada fizyoterapistler eşliğinde kendisi için hazırlanan özel program dahilinde çalıştı. Rafael Leão, Noel tatili çerçevesinde izinli bulunduğu Por",
+      "link": "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -376,10 +377,10 @@
       "reels": 0,
       "posts": 0,
       "stories": 1,
-      "breaking": 0
+      "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-24T23:39:46.449698+03:00",
+  "last_post_iso": "2026-12-25T09:28:29.269473+03:00",
   "last_breaking_iso": "2026-12-24T15:10:02.553740+03:00",
   "last_source": "NTV Spor",
   "last_category": "TRANSFER",
@@ -608,6 +609,16 @@
         "verdi"
       ],
       "title": "En iyi ikinci teklif Beşiktaş'tan! 4 takımın hedefindeki Danilo kararını verdi"
+    },
+    {
+      "ts": 1798180205.3048005,
+      "kw": [
+        "acıbadem",
+        "galatasaray",
+        "raporu",
+        "sağlık"
+      ],
+      "title": "Galatasaray: Acıbadem Sağlık Raporu"
     }
   ],
   "posted_scores": [
@@ -642,7 +653,7 @@
   "run_slots": {
     "breaking-04": 1798172628.9349408,
     "0504": 1798175115.9890804,
-    "breaking-06": 1798093429.768354,
+    "breaking-06": 1798180109.27081,
     "1324": 1798118688.1291926,
     "breaking-14": 1798122261.2246976,
     "1427": 1798122475.3620944,
@@ -690,18 +701,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798005033.3,
-        "feed"
-      ],
-      [
-        1798006674.9,
-        "feed"
-      ],
-      [
-        1798006822.7,
-        "story"
-      ],
       [
         1798007881.9,
         "feed"
@@ -981,6 +980,10 @@
       [
         1798147292.6,
         "story"
+      ],
+      [
+        1798180205.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1005,26 +1008,6 @@
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798062333.8,
-        "0e145e3b68aa13c7"
-      ],
-      [
-        1798064822.6,
-        "a0f99446a346716b"
-      ],
-      [
-        1798086329.7,
-        "eedd2f76dadcd4ab"
-      ],
-      [
-        1798091229.5,
-        "192120b59bc9041a"
-      ],
-      [
-        1798092942.1,
-        "1f4027c552a98240"
-      ],
       [
         1798094267.9,
         "12ae0e9f30958b5e"
@@ -1088,6 +1071,10 @@
       [
         1798145025.8,
         "6ce97f5d57b0e03e"
+      ],
+      [
+        1798180205.2,
+        "8f8978f617376084"
       ]
     ],
     "cooldown_warmup": true,
@@ -1122,12 +1109,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak",
-      "s": "EDITION Türkçe English BHSC Pусский Français العربية Kurdî کوردی Shqip فارسی македонски Bahasa Indonesia Español Spor Futbol Gençlerbirliği, Ziraat Türkiye Kupası'nda yarın Bandırmaspor'a konuk olacak Gençlerbirliği, Ziraat Türkiye Kupası 5",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-22",
       "t": "Anadolu kulübünden Montella'ya tarihi teklif. İtalyanlar bir anda ortaya çıkıp \"Bize gelsin\" dedi",
@@ -1431,6 +1412,12 @@
       "a": "Eskişehirspor",
       "hs": 5,
       "as": 0
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Galatasaray: Acıbadem Sağlık Raporu",
+      "s": "Victor Osimhen, bugün Kemerburgaz Metin Oktay Tesisleri’nde tedavisinin ardından salonda ve sahada fizyoterapistler eşliğinde kendisi için hazırlanan özel program dahilinde çalıştı. Rafael Leão, Noel tatili çerçevesinde izinli bulunduğu Por",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1458,8 +1445,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 6,
-      "other": 10
+      "publish": 10,
+      "other": 13
     }
   },
   "video_specials": {
@@ -1902,8 +1889,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 1,
-        "onay": 1
+        "ikinci": 2,
+        "onay": 2
       }
     },
     "listeler": [
@@ -1925,6 +1912,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Acıbadem Sağlık Raporu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1934,22 +1926,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798062353.2,
-        "2136796490305733"
-      ],
-      [
-        1798064844.2,
-        "1846782523298553"
-      ],
-      [
-        1798086363.3,
-        "1123358344079799"
-      ],
-      [
-        1798091263.2,
-        "2098792520695518"
-      ],
       [
         1798094447.6,
         "1818126245915783"
@@ -2013,6 +1989,10 @@
       [
         1798145065.2,
         "1124690703954620"
+      ],
+      [
+        1798180239.8,
+        "1848997526311091"
       ]
     ]
   },
@@ -2085,8 +2065,15 @@
     }
   },
   "kulup_duyuru": {
-    "seen": [],
-    "log": []
+    "seen": [
+      "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721"
+    ],
+    "log": [
+      {
+        "t": "2026-12-25T09:28:29.269473+03:00",
+        "club": "Galatasaray"
+      }
+    ]
   },
   "haftalik_siralama": {
     "gol": {
