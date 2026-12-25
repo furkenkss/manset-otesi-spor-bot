@@ -25,7 +25,13 @@ def at(day, hour):
     return datetime(2026, 12, day, hour, 0, tzinfo=deneme_reels.TSI)
 
 
+def test_deneme_varsayilan_kapali():
+    os.environ.pop("TRIAL_REELS", None)
+    assert deneme_reels.params({}, at(25, 12)) == {}
+
+
 def test_deneme_takvimi_ve_siniri():
+    os.environ["TRIAL_REELS"] = "1"
     data = {}
     assert deneme_reels.params(data, at(24, 20)) == {}, "deneme 25'inde başlar"
     assert deneme_reels.params(data, at(25, 10)) == {}
@@ -45,6 +51,8 @@ def test_ret_ayrimi():
     err = lambda code, sub=0: json.dumps({"error": {"code": code, "error_subcode": sub, "message": "x"}})
     assert deneme_reels.refused(Resp(400, err(100)))
     assert deneme_reels.refused(Resp(403, err(10)))
+    # 25.12.2026 canlı hata: takipçi şartı reddi turu düşürmüştü
+    assert deneme_reels.refused(Resp(400, err(10, 2207081)))
     for bad in (Resp(400, err(4, 2207051)), Resp(400, err(200, 5258005)), Resp(400, err(9004, 2207052)),
                 Resp(400, err(100, 33)), Resp(400, err(100, 2207052)), Resp(400, err(190)), Resp(500, err(100)),
                 Resp(200, '{"id":"1"}')):
