@@ -397,13 +397,13 @@
       "originals": 1
     },
     "2026-12-25": {
-      "reels": 4,
+      "reels": 5,
       "posts": 4,
       "stories": 9,
       "breaking": 3
     }
   },
-  "last_post_iso": "2026-12-25T19:42:47.175334+03:00",
+  "last_post_iso": "2026-12-25T20:43:42.303470+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
   "last_source": "AjansSpor",
   "last_category": "BASKETBOL",
@@ -454,20 +454,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798134478.6552742,
-      "kw": [
-        "beşiktaş",
-        "danilo",
-        "hedefindeki",
-        "ikinci",
-        "kararını",
-        "takımın",
-        "teklif",
-        "verdi"
-      ],
-      "title": "En iyi ikinci teklif Beşiktaş'tan! 4 takımın hedefindeki Danilo kararını verdi"
-    },
     {
       "ts": 1798180205.3048005,
       "kw": [
@@ -722,7 +708,7 @@
     "1433": 1798209230.169205,
     "breaking-20": 1798144000.9030292,
     "breaking-17": 1798133669.8768315,
-    "1739": 1798134533.258563,
+    "1739": 1798220622.3045352,
     "breaking-22": 1798151558.4650867,
     "breaking-23": 1798154447.546848,
     "breaking-07": 1798183222.3790753
@@ -985,6 +971,10 @@
       [
         1798220586.4,
         "story"
+      ],
+      [
+        1798221173.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -999,20 +989,16 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "e51d90495a",
+    "last_tagset": "faee23c1c0",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798133594.9,
-        "83ab975b0435fd61"
-      ],
       [
         1798140200.4,
         "fd90f4302dd669af"
@@ -1068,6 +1054,10 @@
       [
         1798219895.5,
         "53a247e69c47568d"
+      ],
+      [
+        1798221173.3,
+        "0321918c960c5c09"
       ]
     ],
     "cooldown_warmup": true,
@@ -1433,8 +1423,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 80,
-      "other": 41
+      "publish": 84,
+      "other": 42
     }
   },
   "video_specials": {
@@ -1877,8 +1867,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 25,
-        "onay": 20,
+        "ikinci": 26,
+        "onay": 21,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -2011,6 +2001,11 @@
         "gun": "2026-12-25",
         "grup": "story",
         "baslik": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\""
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "Yarın ne var? 26 Aralık Cumartesi maç programı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2075,6 +2070,10 @@
       [
         1798220048.7,
         "1708215937427842"
+      ],
+      [
+        1798221207.0,
+        "3009609119401550"
       ]
     ]
   },
@@ -2202,5 +2201,11 @@
       "18125714107955999",
       1798220026.8
     ]
-  ]
+  ],
+  "yarin": {
+    "tries": {
+      "2026-12-25": 1
+    },
+    "last": "2026-12-25"
+  }
 }
