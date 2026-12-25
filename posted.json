@@ -398,8 +398,8 @@
     },
     "2026-12-25": {
       "reels": 4,
-      "posts": 3,
-      "stories": 7,
+      "posts": 4,
+      "stories": 8,
       "breaking": 3
     }
   },
@@ -448,27 +448,12 @@
       "daily_scores_story"
     ],
     "2026-12-25": [
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "weekend_guide"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798133595.045485,
-      "kw": [
-        "aktürkoğlu",
-        "filistinli",
-        "futbol",
-        "gazze",
-        "gelen",
-        "kerem",
-        "nden",
-        "oynadı",
-        "çocuklarla",
-        "şeridi"
-      ],
-      "title": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı!"
-    },
     {
       "ts": 1798134478.6552742,
       "kw": [
@@ -698,7 +683,7 @@
     "breaking-16": 1798215161.5046346,
     "1642": 1798216967.1766243,
     "0742": 1798184568.4322371,
-    "1727": 1798133271.8758078,
+    "1727": 1798219700.3187242,
     "1827": 1798136873.6274598,
     "0912": 1798189998.9282,
     "1942": 1798141378.101199,
@@ -734,10 +719,6 @@
   "daily_report_sent": "2026-12-24",
   "account_guard": {
     "log": [
-      [
-        1798047179.7,
-        "feed"
-      ],
       [
         1798050763.9,
         "story"
@@ -981,6 +962,14 @@
       [
         1798217202.6,
         "feed"
+      ],
+      [
+        1798219895.5,
+        "feed"
+      ],
+      [
+        1798220026.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -995,7 +984,7 @@
       "usage": 26,
       "total": 100
     },
-    "last_tagset": "93ba6184a0",
+    "last_tagset": "e51d90495a",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
@@ -1005,10 +994,6 @@
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798130821.6,
-        "1b5032890a7b23fa"
-      ],
       [
         1798133594.9,
         "83ab975b0435fd61"
@@ -1064,6 +1049,10 @@
       [
         1798217202.6,
         "fa1c09345cdab207"
+      ],
+      [
+        1798219895.5,
+        "53a247e69c47568d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1429,8 +1418,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 69,
-      "other": 38
+      "publish": 77,
+      "other": 40
     }
   },
   "video_specials": {
@@ -1873,12 +1862,13 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 22,
-        "onay": 17,
+        "ikinci": 24,
+        "onay": 19,
         "engel": 7,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
-        }
+        },
+        "duzeltme": 1
       }
     },
     "listeler": [
@@ -1890,6 +1880,19 @@
           "oklahomacitythunderminnesotatimberwolvesoklahomacitythunderminnesotatimberwolves",
           "philadelphia76erslosangeleslakersphiladelphia76erslosangeleslakers",
           "sanantoniospursnewyorkknickssanantoniospursnewyorkknicks"
+        ]
+      },
+      {
+        "gun": "2026-12-25",
+        "maclar": [
+          "astonvillaleedsunitedastonvillaleedsunited",
+          "coventrycitychelseacoventrycitychelsea",
+          "evertonsunderlandevertonsunderland",
+          "fulhambrightonhovefulhambrightonhove",
+          "hullcityliverpoolhullcityliverpool",
+          "newcastleunitedmanchestercitynewcastleunitedmanchestercity",
+          "tottenhamafcbournemouthtottenhamafcbournemouth",
+          "ıpswichtownbrentfordipswichtownbrentford"
         ]
       }
     ],
@@ -1978,6 +1981,16 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Mozaik armalar: Son soruyu bilen az!"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "akis",
+        "baslik": "26.12 - 27.12 Maç Programı"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -1987,14 +2000,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798130854.0,
-        "1787403926164867"
-      ],
-      [
-        1798133613.4,
-        "1701195774694576"
-      ],
       [
         1798140233.6,
         "1176392675370744"
@@ -2046,6 +2051,10 @@
       [
         1798217235.3,
         "30077784298520355"
+      ],
+      [
+        1798220048.7,
+        "1708215937427842"
       ]
     ]
   },
@@ -2167,6 +2176,11 @@
       "17982071451176673",
       "18022703849968578",
       1798215066.4
+    ],
+    [
+      "17984745414173801",
+      "18125714107955999",
+      1798220026.8
     ]
   ]
 }
