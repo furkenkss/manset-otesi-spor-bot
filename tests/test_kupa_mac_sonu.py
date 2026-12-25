@@ -116,11 +116,13 @@ bot.write_step_summary = lambda *a, **k: None
 bot.takim_logo.pair = lambda *a, **k: None
 
 
-def _no_flow(*a, **k):
-    raise AssertionError("Kupa maçında maç akışı videosu üretilmemeli (gol verisi yok)")
+def _no_video(fn, out, **k):  # video üretilemezse kart Post'una dönülür
+    got["video"] = k
+    return None
 
 
-bot.video_reels.render_data_reel = _no_flow
+_real_render, _real_story = bot.video_reels.render_data_reel, bot.publish_story
+bot.video_reels.render_data_reel = _no_video
 drawing_ok = [False]
 
 
@@ -163,6 +165,7 @@ data = {"daily_counts": {"2026-12-22": {"reels": 0, "posts": 0, "stories": 0, "b
 ok = bot.try_instant_big_club_score_card(datetime(2026, 12, 22, 23, 5, tzinfo=bot.TR_TZ), data, "22.12.2026 23:05")
 check(ok is True, "Kupa maçı anlık maç sonu kartıyla yayın yoluna girdi")
 check(got.get("pen") == {"home": "4", "away": "3"}, "penaltı sonucu karta geçti")
+check(got["video"]["verdict"] == "TRABZONSPOR PENALTILARLA KAZANDI" and got["video"]["details"] == d, "Kupa maçında da animasyonlu video denendi")
 check(got.get("caps") == ["TÜRKİYE KUPASI", "İLK YARI 0-1", "MAÇ SONU 1-1", "PENALTILAR 4-3"], "çizim Reels'i skor başlıklarıyla denendi")
 check("İlk yarı: 0-1" in got.get("caption", "") and got["caption"].count("Penaltılar") == 1, "açıklamada ilk yarı, penaltı bir kez")
 check("Penaltılar: 4-3" in got.get("caption", ""), "açıklamada penaltı sonucu")
@@ -196,4 +199,28 @@ check("İlk yarı: 1-0" in got.get("caption", ""), "ilk yarı Maçkolik'te yokke
 check(got.get("caps") is None, "golcü varken çizim Reels'i gol başlıklarını kullanır")
 check(Path("kart.jpg").exists(), "golcülü kart üretildi")
 shutil.copy("kart.jpg", "/tmp/kupa_bein_kart.jpg")
+# Uçtan uca: gerçek video üretimi; gönderi Reels'i ve aynı görüntüden Story videosu yayına gider (ağ sahte)
+bot.video_reels.render_data_reel = _real_render
+bot.publish_reel = _reel
+bot.publish_story = _real_story
+bot.GITHUB_REPOSITORY = "x/y"
+bot.publish_media = lambda p, *a, **k: f"url:{Path(p).name}"
+bot.time.sleep = lambda *a: None
+gated, sent = [], []
+bot._final_gate = lambda kind, caption="", image_urls=None, default=None, **k: gated.append((kind, image_urls)) or caption
+bot._pre_publish_gate = lambda *a, **k: True
+bot._post_media_publish = lambda *a, **k: _Resp(200, data={"id": "1"})
+bot.ig_check_response = lambda r, *a, **k: {"id": "1"}
+bot.requests.post = lambda url, *a, **k: sent.append(k.get("data") or {}) or _Resp(200, data={"id": "1"})
+bot.run_management_board_review = lambda *a, **k: {"approved": True, "log": []}
+bot.wait_for_container = lambda *a, **k: True
+got.clear()
+data5 = {"daily_counts": {"2026-12-22": {"reels": 0, "posts": 0, "stories": 0, "breaking": 0}}, "posted_scores": []}
+ok = bot.try_instant_big_club_score_card(datetime(2026, 12, 22, 22, 40, tzinfo=bot.TR_TZ), data5, "22.12.2026 22:40")
+check(ok is True and "reel_caption" in got and "caption" not in got, "maç sonu videolu Reels olarak çıktı")
+check(Path("mac_sonu_story.mp4").exists() and Path("mac_sonu_story.jpg").exists(), "Story videosu ve son karesi hazır")
+check(any(d.get("video_url") == "url:mac_sonu_story.mp4" and d.get("media_type") == "STORIES" for d in sent),
+      f"Story video olarak gönderildi ({sent})")
+check([k for k, _ in gated].count("story") == 1, "Story son denetimden geçti")
+shutil.copy("mac_sonu_story.jpg", "/tmp/kupa_bein_story.jpg")
 print("Tüm Kupa maç sonu testleri geçti.")
