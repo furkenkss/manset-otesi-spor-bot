@@ -152,17 +152,10 @@
     "https://www.sozcu.com.tr/son-dakika-turkiye-kupasi-nda-kura-cekimi-fenerbahce-galatasaray-besiktas-ve-trabzonspor-un-p393670",
     "https://www.aspor.com.tr/fenerbahce/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti",
     "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
-    "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli"
+    "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
+    "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu",
-      "sum": "Sarı-lacivertli kulübün internet sitesinden yapılan açıklamada, Türk futbolunda son dönemde yaşanan yönetim krizlerine ve yapısal sorunlara dikkati çekilerek dört başlık altında çözüm önerileri kamuoyuyla paylaşıldı. Yasa dışı bahis, futbol",
-      "link": "https://www.aa.com.tr/tr/spor/fenerbahce-kulubu-turk-futbolunda-koklu-reform-yapilmasi-cagrisinda-bulundu/4169865",
-      "d": "2026-12-24"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -339,6 +332,15 @@
       "link": "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
       "img": "https://iaftm.tmgrup.com.tr/6f7829/1200/675/0/0/596/335?u=https://iftm.tmgrup.com.tr/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekiminde-eslesmeler-belli-oldu-iste-4-buyuklerin-rakipleri-1798201241818.jpeg",
       "d": "2026-12-25"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması",
+      "sum": "Inter Başkanı Giuseppe Marotta, sözleşmesi sezon sonunda bitecek olan milli futbolcu Hakan Çalhanoğlu ile yola devam etmeye kararlı olduklarını açıkladı. Marotta, Hakan Çalhanoğlu'nun çok ciddi bir profesyonel olduğunu ve onunla devam etmek",
+      "link": "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/124jpg-mkvnR1LUiESeEwWngj-SVw.jpg",
+      "d": "2026-12-25"
     }
   ],
   "daily_counts": {
@@ -391,14 +393,14 @@
     "2026-12-25": {
       "reels": 2,
       "posts": 1,
-      "stories": 4,
+      "stories": 5,
       "breaking": 3
     }
   },
   "last_post_iso": "2026-12-25T15:42:49.191268+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Fotomaç",
-  "last_category": "FUTBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -443,19 +445,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798118184.0915196,
-      "kw": [
-        "adresi",
-        "bonservis",
-        "onuachu",
-        "paul",
-        "piyangosu",
-        "trabzonspor",
-        "ücreti"
-      ],
-      "title": "Trabzonspor'a Paul Onuachu piyangosu! Yeni adresi ve bonservis ücreti..."
-    },
     {
       "ts": 1798119016.635319,
       "kw": [
@@ -648,6 +637,19 @@
         "çekiminde"
       ],
       "title": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu! İşte 4 büyüklerin rakipleri"
+    },
+    {
+      "ts": 1798204599.5134857,
+      "kw": [
+        "anılmıştı",
+        "açıklaması",
+        "başkandan",
+        "fenerbahçe",
+        "galatasaray",
+        "hakan",
+        "çalhanoğlu"
+      ],
+      "title": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması"
     }
   ],
   "posted_scores": [
@@ -703,7 +705,7 @@
     "1127": 1798198069.7746952,
     "2039": 1798144786.451275,
     "2117": 1798147089.7070022,
-    "1313": 1798118033.2285268,
+    "1313": 1798204427.7746646,
     "breaking-08": 1798187031.187617,
     "0924": 1798190707.7503743,
     "breaking-09": 1798105566.6683655,
@@ -998,6 +1000,10 @@
       [
         1798202996.8,
         "feed"
+      ],
+      [
+        1798204599.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1111,12 +1117,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-22",
-      "t": "Beşiktaş Fuzul-Fenerbahçe Tarfin",
-      "s": "EuroLeague'de heyecan sürüyor. Dev turnuvada 19. hafta karşılaşmasında Beşiktaş Fuzul ile Fenerbahçe Tarfin karşı karşıya geliyor. EuroLeague'deki Türk derbisini haberimizden canlı olarak takip edebilirsiniz. Skoru güncellemek için tıklayın",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-22",
       "t": "Nübel'den flaş Süper Lig itirafı \"Başka bir seviyede\" diyerek 3 isim verdi, biri ezeli rakipten",
@@ -1420,6 +1420,12 @@
       "t": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri",
       "s": "Yapılan kura çekimine göre son 16 turu eşleşmeleri Amed Sportif Faaliyetler-Samsunspor, Fenerbahçe-Kocaelispor, Gaziantep-Galatasaray, Kasımpaşa-Beşiktaş, Çaykur Rizespor-Corendon Alanyaspor, TÜMOSAN Konyaspor-Erzurumspor FK, Arca Çorum FK-",
       "c": "FUTBOL"
+    },
+    {
+      "d": "2026-12-25",
+      "t": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması",
+      "s": "Inter Başkanı Giuseppe Marotta, sözleşmesi sezon sonunda bitecek olan milli futbolcu Hakan Çalhanoğlu ile yola devam etmeye kararlı olduklarını açıkladı. Marotta, Hakan Çalhanoğlu'nun çok ciddi bir profesyonel olduğunu ve onunla devam etmek",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1447,8 +1453,8 @@
       "other": 69
     },
     "2026-12-25": {
-      "publish": 41,
-      "other": 27
+      "publish": 44,
+      "other": 28
     }
   },
   "video_specials": {
@@ -1891,8 +1897,8 @@
       },
       "2026-12-25": {
         "okunamadi": 6,
-        "ikinci": 15,
-        "onay": 10,
+        "ikinci": 16,
+        "onay": 11,
         "engel": 6,
         "yeniden": {
           "https://www.sozcu.com.tr/pfdk-dan-4-super-lig-kulubune-para-cezasi-p393638": 1
@@ -1950,6 +1956,11 @@
         "gun": "2026-12-25",
         "grup": "akis",
         "baslik": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri"
+      },
+      {
+        "gun": "2026-12-25",
+        "grup": "story",
+        "baslik": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
