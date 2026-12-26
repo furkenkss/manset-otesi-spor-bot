@@ -103,3 +103,16 @@ def strip_site_header(text: str, title: str = "") -> str:
                 cut = max(cut, i + len(t))
     rest = out[cut:].lstrip(" .!?…|:-–—") if cut else _PREFIX_RE.sub("", out)
     return rest if len(rest) >= _MIN_REST else out
+
+
+# Başlık artıkları (26.12.2026: "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)" kartta aynen çıktı)
+_TITLE_TAG = r"(?:MA[ÇçC]\s+(?:SONUCU|[ÖöO]ZET[İIiı])|[ÖöO]ZET(?:\s+[İIiı]ZLE)?)"
+_TITLE_TAG_RE = re.compile(rf"\s*\(\s*{_TITLE_TAG}\s*\)|\s*[|–—-]\s*{_TITLE_TAG}\s*$|^\s*{_TITLE_TAG}\s*[|:–—-]\s*", re.I)
+_GLUED_COLON_RE = re.compile(r"(?<=[^\W\d_]):(?=[^\s/:])")
+
+
+def clean_title(title: str) -> str:
+    """Başlıktaki "(MAÇ SONUCU)" gibi site etiketini siler, iki noktadan sonraki eksik boşluğu koyar."""
+    t = str(title or "")
+    out = _GLUED_COLON_RE.sub(": ", _TITLE_TAG_RE.sub("", t)).strip()
+    return out or t

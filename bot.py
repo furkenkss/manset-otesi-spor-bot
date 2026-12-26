@@ -57,7 +57,7 @@ from editorial_team import (
 
 import feedparser
 import requests
-from site_artigi import strip_site_header
+from site_artigi import clean_title, strip_site_header
 import aciklama_denetcisi
 import acil
 import acil_tarama
@@ -85,6 +85,7 @@ import original_content
 import mac_sonu_video
 import post_reels
 import dikey_kart
+import spor_gorseli
 import caption_label
 import shorts_telegram
 import facebook_reels
@@ -1791,7 +1792,7 @@ def fetch_candidate_news(posted_urls: set):
             # Son dakikada tarayıcı 15 başlık okur; bot daha azını okursa bulunan haber adaylarda yoktur
             for idx, entry in enumerate(feed.entries[:15 if FORCE_MODE == "breaking" else 12]):
                 link = (entry.get("link") or "").strip()
-                title = clean_html(entry.get("title", ""))
+                title = clean_title(clean_html(entry.get("title", "")))
                 summary = clean_html(entry.get("summary") or entry.get("description") or "")
                 if not link or not title or link in posted_urls:
                     continue
@@ -4511,7 +4512,7 @@ def _match_rss_entries() -> list:
             except Exception:
                 pub_ts = 0.0
             _MATCH_RSS_CACHE.append({
-                "title": clean_html(entry.get("title", "")),
+                "title": clean_title(clean_html(entry.get("title", ""))),
                 "summary": clean_html(entry.get("summary") or entry.get("description") or ""),
                 "link": (entry.get("link") or "").strip(), "source": src["source"],
                 "image_url": extract_rss_image_url(entry), "pub_ts": pub_ts})
@@ -5456,9 +5457,22 @@ def compose_photo_background(W: int, H: int, bg_image: Path | None, photo_window
     return img
 
 
+def _drawn_background(category: str, title: str, summary: str, accent: tuple, out: Path, size: tuple, cy: int,
+                      max_box: int = 340) -> Path:
+    """Fotoğrafı olmayan haber için sahalı, logolu çizim (spor_gorseli.py): kart görselsiz yayınlanmaz."""
+    from video_reels import detect_sport
+    sport = detect_sport(f"{title} {summary}", default=_CATEGORY_SPORT.get(category, ""))
+    print("Haber fotoğrafı yok: kendi çizimimiz kullanılıyor.")
+    return spor_gorseli.draw(out, sport, takim_logo.news_logos(title, summary), accent, size, cy, max_box)
+
+
 def build_feed_post_image(category: str, title: str, summary: str, source: str, date_str: str, is_breaking: bool = False, bg_image: Path | None = None, standing: str = "", article: dict | None = None):
     W, H = 1080, 1350
-    img = compose_photo_background(W, H, bg_image, photo_window_end=0.28)
+    accent = get_dynamic_accent(category, title, is_breaking=is_breaking)
+    photo, drawn = bg_image, not (bg_image and bg_image.exists())
+    if drawn:
+        photo = _drawn_background(category, title, summary, accent, POST_IMAGE.with_name("cizim_post.jpg"), (W, H), 284, max_box=210)  # üstte rozet, 415'te kategori
+    img = compose_photo_background(W, H, photo, photo_window_end=0.28)
     draw = ImageDraw.Draw(img)
 
     font_brand = load_font(30, bold=True)
@@ -5468,7 +5482,6 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     font_sum = load_font(32, bold=False)
     font_credit = load_font(26, bold=True)
 
-    accent = get_dynamic_accent(category, title, is_breaking=is_breaking)
     badge_text = "SON DAKİKA" if is_breaking else "MÖ SPOR"
     badge_fg = text_on(accent)
     badge_w = 340
@@ -5477,9 +5490,10 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
     draw_date_pill(img, (badge_w + 41, 121), date_str, font_meta)
     draw = ImageDraw.Draw(img)
 
-    y = 415 if (bg_image and bg_image.exists()) else 240
+    y = 415
     draw.rectangle([(80, y), (92, y + 42)], fill=accent)
-    takim_logo.paste_row(img, takim_logo.news_logos(title, summary), W - 80, y + 12, 96)
+    if not drawn:  # çizimde logolar zaten büyük
+        takim_logo.paste_row(img, takim_logo.news_logos(title, summary), W - 80, y + 12, 96)
     draw.text((110, y + 4), category, font=font_cat, fill=readable_on_dark(accent))
     y += 68
 
@@ -5570,6 +5584,10 @@ def _build_dikey_haber(article: dict, date_str: str, is_breaking: bool, bg_image
     """Haberin 9:16 kartı (Story ve karttan Reels; dikey_kart.py)."""
     accent = get_dynamic_accent(article["category"], article["title"], is_breaking=is_breaking)
     logos = takim_logo.news_logos(article["title"], article.get("summary", ""))
+    if not (bg_image and bg_image.exists()):
+        bg_image = _drawn_background(article["category"], article["title"], article.get("summary", ""), accent,
+                                     out.with_name("cizim_dikey.jpg"), (dikey_kart.W, dikey_kart.HERO), 580)
+        logos = []  # çizimde logolar zaten büyük
     return dikey_kart.draw_card(
         out, photo=bg_image, badge="SON DAKİKA" if is_breaking else "MÖ SPOR", badge_fill=accent,
         badge_text=text_on(accent), label_color=readable_on_dark(accent), category=article["category"], title=article["title"],
