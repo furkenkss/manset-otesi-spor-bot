@@ -222,9 +222,32 @@ _NEWS_RE = re.compile(
 _CASE_WORDS = {"inter", "milan", "roma", "porto", "monaco", "celtic"}  # küçük harfle yazılmışsa kulüp sayılmaz
 
 
+# Kişi adı da olan kulüp adları ("Milan Skriniar", "Everton Ribeiro"; 26.12.2026: Skriniar haberine AC Milan logosu çıktı).
+# Ardından büyük harfli bir soyadı geliyorsa kişidir; kulüpten söz eden devam sözcükleri (ve başka kulüp adı) hariç.
+_PERSON_FIRST_RE = re.compile(r"(?<!\w)(?<!AC )(Milan|M[Iİ]LAN|Everton|EVERTON)[ \t]+(?=([^\W\d_]+))")
+_CLUB_NEXT = ("derbi", "kulub", "kulup", "teknik", "mac", "forvet", "yildiz", "transfer", "taraftar", "yonetim", "forma",
+              "baskan", "cephe", "serie", "sampiyon", "avrupa", "uefa", "lig", "kupa", "defans", "kaleci", "futbolcu",
+              "oyuncu", "golcu", "stoper", "kanat", "orta", "efsane", "kadro", "deplasman", "galibiyet")
+
+
+def without_person_names(text: str) -> str:
+    """Kulüp aranacak metinden kişi adı olan "Milan"/"Everton"u ve "Inter Milan"daki fazladan "Milan"ı çıkarır."""
+    src = unicodedata.normalize("NFC", text or "")
+    src = re.sub(r"(?<!\w)(Inter|INTER) (?:Milan|M[Iİ]LAN)(?!\w)", r"\1", src)
+
+    def drop(m):
+        nxt = m.group(2)
+        low = fold(nxt)
+        if not nxt[0].isupper() or low in _NEWS_MAP or low.startswith(_CLUB_NEXT):
+            return m.group(0)
+        return ""
+
+    return _PERSON_FIRST_RE.sub(drop, src)
+
+
 def teams_in(text: str, limit: int = 3) -> list:
     """Metinde adı geçen kulüpler, geçiş sırasıyla: [(ad, spor)]. Aynı logo bir kez."""
-    src = unicodedata.normalize("NFC", text or "")
+    src = without_person_names(text)
     low = fold(src)
     same = len(low) == len(src)
     out, seen = [], set()
@@ -250,7 +273,7 @@ def news_logos(title: str, summary: str = "", limit: int = 3) -> list:
     """Haber kartı için logolar: başlıktaki kulüpler; başlıkta yoksa özette kişinin kendi kulübü olarak anılan tek kulüp."""
     teams = teams_in(title, limit)
     if not teams and len(teams_in(summary, 3)) == 1:
-        low = fold(summary)
+        low = fold(without_person_names(summary))
         for m in _NEWS_RE.finditer(low):
             before = low[max(0, m.start() - 12):m.start()]
             if _OWN_RE.search(low[m.end(1):]) and not re.search(r"\b(?:eski|rakip)\s+$", before):

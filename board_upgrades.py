@@ -19,6 +19,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+import takim_logo
+
 TR_TZ = timezone(timedelta(hours=3))
 
 # ==========================================================
@@ -77,7 +79,7 @@ def extract_score_badge_text(title: str, summary: str = "") -> str:
 
 def get_locked_palette(category: str, title: str = "") -> tuple[tuple[int, int, int], tuple[int, int, int] | None]:
     """Sabit kategori rengi + derbi/büyük maçta ikinci takım mikro çerçeve rengi."""
-    low = (title or "").lower()
+    low = takim_logo.without_person_names(title).lower()
     matched = [col for name, col in TEAM_COLORS.items() if name in low]
     if len(matched) >= 2:
         return matched[0], matched[1]

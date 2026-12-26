@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import re
 
+import takim_logo
+
 _BRANCHES = (
     ("voleybol", re.compile(r"\b(?:voleybol|filenin|sultanlar ligi|efeler ligi|vakıfbank|eczacıbaşı|smaçör|set vermedi)")),
     ("basketbol", re.compile(r"\b(?:basketbol|basket\b|euroleague|eurocup|nba|wnba|bsl\b|pota(?:da|sı|sına|ya|nın)?\b|ribaund|"
@@ -68,7 +70,7 @@ def branch(article: dict) -> str:
 
 
 def clubs(text: str) -> set:
-    return set(_CLUB_RE.findall(_low(text)))
+    return set(_CLUB_RE.findall(_low(takim_logo.without_person_names(text))))
 
 
 def _story_words(title: str) -> set:
