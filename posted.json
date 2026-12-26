@@ -495,19 +495,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798201081.042293,
-      "kw": [
-        "başladı",
-        "fenerbahçe",
-        "görüşmeler",
-        "gözdesi",
-        "resmi",
-        "transferin",
-        "yolunda"
-      ],
-      "title": "Transferin gözdesi Fenerbahçe yolunda! Resmi görüşmeler başladı"
-    },
-    {
       "ts": 1798201883.7112267,
       "kw": [
         "attı",
@@ -857,7 +844,7 @@
     "breaking-09": 1798276854.8964174,
     "breaking-10": 1798280631.5382838,
     "1139": 1798285210.435777,
-    "breaking-12": 1798201435.0657508,
+    "breaking-12": 1798287828.0828044,
     "1732": 1798220085.8677063,
     "breaking-18": 1798223031.9851377,
     "1834": 1798223682.6788762,
@@ -880,10 +867,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798114976.2,
-        "feed"
-      ],
       [
         1798116495.4,
         "feed"
