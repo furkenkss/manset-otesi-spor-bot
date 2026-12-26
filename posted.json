@@ -169,7 +169,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
     "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062",
     "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum",
-    "https://www.ntvspor.net/futbol/galeri-mcburnieyi-saskina-donduren-fenerbahce-surprizi-bir-anda-neye-ugradigini-sasirdi-435385"
+    "https://www.ntvspor.net/futbol/galeri-mcburnieyi-saskina-donduren-fenerbahce-surprizi-bir-anda-neye-ugradigini-sasirdi-435385",
+    "https://www.aa.com.tr/tr/spor/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-126-104-yendi/4171495",
+    "https://www.aa.com.tr/tr/spor/samsunlu-para-milli-sporcu-kendisine-ait-avrupa-rekorunu-kirmak-istiyor/4171433",
+    "https://www.sabah.com.tr/spor/basketbol/2026/12/26/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-yendi"
   ],
   "today_items": [
     {
@@ -831,7 +834,7 @@
     "2137": 1798234667.062571,
     "2223": 1798237433.2655523,
     "0633": 1798266829.2999527,
-    "0724": 1798183493.7289815,
+    "0724": 1798269888.193126,
     "1212": 1798200768.640487,
     "1603": 1798214648.2473037,
     "1433": 1798209230.169205,
@@ -846,10 +849,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798094431.4,
-        "story"
-      ],
       [
         1798097338.6,
         "feed"
@@ -1115,18 +1114,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798263773.0,
-      "usage": 30,
+      "ts": 1798269888.2,
+      "usage": 34,
       "total": 100
     },
-    "last_tagset": "3c5d931237",
+    "last_tagset": "55cff6b861",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1574,7 +1573,7 @@
     },
     "2026-12-26": {
       "publish": 36,
-      "other": 17
+      "other": 18
     }
   },
   "video_specials": {
@@ -2028,7 +2027,8 @@
       },
       "2026-12-26": {
         "onay": 9,
-        "duzeltme": 2
+        "duzeltme": 2,
+        "engel": 3
       }
     },
     "listeler": [
