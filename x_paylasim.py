@@ -35,6 +35,7 @@ STATE_KEY = "x_paylasim"
 DAILY_CAP = 16                 # hesap başına; X'in doğrulanmamış sınırı 50, asıl sınır Buffer istek kotası
 LIMIT = 280
 MAX_IMAGES = 4
+MAX_SENTENCES = 2              # başlığın altında en çok iki özet cümlesi (skor/fikstür satırları sayılmaz)
 AUTH_PAUSE_H, LIMIT_PAUSE_H, NOTIFY_GAP_H = 24, 6, 24
 POLL_WAITS = (5, 10, 20, 30, 45)   # video işlenirken; her sorgu kotadan yer
 MAX_RUN_AGE_SEC = int(os.environ.get("X_MAX_RUN_MIN", "").strip() or 30) * 60
@@ -99,7 +100,7 @@ def x_text(caption: str) -> str:
         for line in para.split("\n"):
             line = line.strip()
             tags += re.findall(r"#\w+", line)
-            line = re.sub(r"(?:^|\s)#\w+", "", line).strip()
+            line = re.sub(r"(?:^|\s)#\w+|https?://\S+|www\.\S+", "", line).strip()
             if not line:
                 continue
             if _ATTRIBUTION_RE.search(line):
@@ -132,18 +133,23 @@ def x_text(caption: str) -> str:
             text = text.rsplit(" ", 1)[0] if " " in text else text[:-1]
         text = text.rstrip(" ,;:-") + "…"
     else:
-        full = False
+        full, prose = False, 0
         for i, lines in enumerate(blocks):
             for j, line in enumerate(lines):
                 bits = _sentences(line)
                 for k, sentence in enumerate(bits):
                     if i and sentence.endswith("?"):   # kapanış sorusu
                         continue
+                    is_prose = sentence.endswith((".", "!", "…"))
+                    if is_prose and prose >= MAX_SENTENCES:
+                        full = True
+                        break
                     sep = " " if k else ("\n" if j else "\n\n")
                     if weight(text + sep + sentence) > budget:
                         full = True
                         break
                     text += sep + sentence
+                    prose += is_prose
                 if full:
                     break
             if full:

@@ -61,6 +61,8 @@ def test_metin():
     uzun = x.x_text("[SPOR] " + "kelime " * 80)
     assert x.weight(uzun) <= 280 and uzun.endswith("…")
     assert x.weight("⚽ş") == 3
+    uc = x.x_text("Başlık\n\nBir oldu. İki oldu. Üç oldu. https://ornek.com/a")
+    assert "İki oldu." in uc and "Üç" not in uc and "http" not in uc
 
 
 def kur(tmp):
