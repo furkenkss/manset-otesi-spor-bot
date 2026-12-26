@@ -179,19 +179,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
     "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
     "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
-    "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907"
+    "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
+    "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Sabah Spor",
-      "title": "Ertuğrul Doğan'dan transfer müjdesi. \"Richarlison sadece başlangıç\"",
-      "title_orig": "Ertuğrul Doğan'dan transfer müjdesi! \"Richarlison sadece başlangıç\"",
-      "sum": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan, Mısır basınına yaptığı açıklamada Richarlison transferinin bir başlangıç olduğunu belirtti. Doğan, taraftarlara yeni transferlerin yolda olduğunu ve transferle yetinmeyeceklerini söyledi.",
-      "link": "https://www.sabah.com.tr/spor/futbol/2026/12/25/ertugrul-dogandan-transfer-mujdesi-richarlison-sadece-baslangic",
-      "img": "https://iasbh.tmgrup.com.tr/81e4e5/1200/675/0/0/1600/899?u=https://isbh.tmgrup.com.tr/sbh/2026/12/25/1798193015877.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "BASKETBOL",
       "source": "AjansSpor",
@@ -368,6 +359,14 @@
       "sum": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
       "link": "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
       "d": "2026-12-26"
+    },
+    {
+      "category": "1. LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı",
+      "sum": "Trendyol 1. Lig'in 19 haftalık ilk devresinde maç başına sarı kart ortalaması 4,28, kırmızı kart ortalaması ise 0,25 oldu. Bu sezon en fazla sarı kartı 48'er kez Turka Esenler Erokspor, Alagöz Holding Iğdır FK ve Muğlaspor görürken, Eminevi",
+      "link": "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -426,14 +425,14 @@
     "2026-12-26": {
       "reels": 6,
       "posts": 3,
-      "stories": 8,
+      "stories": 9,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-26T15:42:49.032501+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "1. LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -494,35 +493,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798202996.9021838,
-      "kw": [
-        "belli",
-        "büyüklerin",
-        "eşleşmeler",
-        "kupası",
-        "kura",
-        "rakipleri",
-        "turu",
-        "türkiye",
-        "ziraat",
-        "çekiminde"
-      ],
-      "title": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu! İşte 4 büyüklerin rakipleri"
-    },
-    {
-      "ts": 1798204599.5134857,
-      "kw": [
-        "anılmıştı",
-        "açıklaması",
-        "başkandan",
-        "fenerbahçe",
-        "galatasaray",
-        "hakan",
-        "çalhanoğlu"
-      ],
-      "title": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması"
-    },
     {
       "ts": 1798205272.571233,
       "kw": [
@@ -782,6 +752,18 @@
         "talya"
       ],
       "title": "Beşiktaş'ta İtalya harekatı! Hedefteki isim belli oldu"
+    },
+    {
+      "ts": 1798291014.016998,
+      "kw": [
+        "devrede",
+        "kart",
+        "kırmızı",
+        "sarı",
+        "trendyol",
+        "çıktı"
+      ],
+      "title": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı"
     }
   ],
   "posted_scores": [
@@ -838,7 +820,7 @@
     "1127": 1798284470.1699047,
     "2039": 1798231188.3948178,
     "2117": 1798233461.6118815,
-    "1313": 1798204427.7746646,
+    "1313": 1798290835.1172113,
     "breaking-08": 1798273424.509177,
     "0924": 1798277125.1656244,
     "breaking-09": 1798276854.8964174,
@@ -867,14 +849,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798116495.4,
-        "feed"
-      ],
-      [
-        1798118183.8,
-        "story"
-      ],
       [
         1798119016.5,
         "feed"
@@ -1110,6 +1084,10 @@
       [
         1798289276.7,
         "feed"
+      ],
+      [
+        1798291013.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1247,12 +1225,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Jankat Yılmaz: \"Bütün kupalara talibiz\"",
-      "s": "Galatasaray'da Jankat Yılmaz, 7-0 galibyetle tamamlanan Muş Spor maçını değerlendirdi. \"Hem rakip takımı hem de kendi takım arkadaşlarımı tebrik ederim. Bizim için güzel bir maç oldu, bol gollü oldu. Tüm kupalara talibiz, Galatasaray'a bu y",
-      "c": "FUTBOL"
-    },
     {
       "d": "2026-12-24",
       "t": "Türk Telekom 3 sayıyla mağlup oldu",
@@ -1551,6 +1523,12 @@
       "t": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı",
       "s": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı",
+      "s": "Trendyol 1. Lig'in 19 haftalık ilk devresinde maç başına sarı kart ortalaması 4,28, kırmızı kart ortalaması ise 0,25 oldu. Bu sezon en fazla sarı kartı 48'er kez Turka Esenler Erokspor, Alagöz Holding Iğdır FK ve Muğlaspor görürken, Eminevi",
+      "c": "1. LİG"
     }
   ],
   "meta_api_calls": {
@@ -1582,8 +1560,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 68,
-      "other": 30
+      "publish": 71,
+      "other": 31
     }
   },
   "video_specials": {
@@ -2036,10 +2014,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 17,
+        "onay": 18,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 7
+        "ikinci": 8
       }
     },
     "listeler": [
@@ -2157,6 +2135,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
