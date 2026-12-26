@@ -168,19 +168,10 @@
     "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
     "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
     "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062",
-    "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum"
+    "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum",
+    "https://www.ntvspor.net/futbol/galeri-mcburnieyi-saskina-donduren-fenerbahce-surprizi-bir-anda-neye-ugradigini-sasirdi-435385"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
-      "title_orig": "Ve Galatasaray'ın ilk transferi belli oldu! Beşiktaş'ın eski yıldızı geliyor",
-      "sum": "Galatasaray, Aston Villa'da yeterince forma şansı bulamayan ve kiralık olarak önerilen Tammy Abraham'ı kadrosuna katmak için temaslara başladı. Sarı-kırmızılı yönetim, bonservis bedeli ödenmeyecek olması sebebiyle bu transfere sıcak bakıyor",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor",
-      "img": "https://iaaspr.tmgrup.com.tr/6aab01/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/25/ve-galatasarayin-ilk-transferi-belli-oldu-besiktasin-eski-yildizi-geliyor-1798179105854.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -359,6 +350,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum",
       "img": "https://iaaspr.tmgrup.com.tr/a6cc7c/1200/1200/60/0/640/579?u=https://iaspr.tmgrup.com.tr/2026/12/25/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum-1798229412889.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı",
+      "title_orig": "McBurnie'yi şaşkına döndüren Fenerbahçe sürprizi",
+      "sum": "Hull City forması giyen Oli McBurnie, Türk futbolseverlerden çok sayıda mesaj aldığını belirtti. Tecrübeli forvet, Instagram'da binlerce Fenerbahçe'ye gel mesajı aldığını ve Türk halkının futbola tutkusunun kendisini şaşırttığını söyledi. M",
+      "link": "https://www.ntvspor.net/futbol/galeri-mcburnieyi-saskina-donduren-fenerbahce-surprizi-bir-anda-neye-ugradigini-sasirdi-435385",
+      "img": "https://images.ntvspor.net/images/olimcburnie-282634.JPG",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -415,16 +416,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 2,
+      "reels": 3,
       "posts": 0,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T01:23:53.264181+03:00",
+  "last_post_iso": "2026-12-26T08:42:52.260403+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -749,6 +750,17 @@
         "transferde"
       ],
       "title": "Galatasaray'da İlkay Gündoğan'a İtalya'dan iki talip! Transferde son durum..."
+    },
+    {
+      "ts": 1798264072.772446,
+      "kw": [
+        "döndüren",
+        "fenerbahçe",
+        "mcburnie",
+        "sürprizi",
+        "şaşkına"
+      ],
+      "title": "McBurnie'yi şaşkına döndüren Fenerbahçe sürprizi"
     }
   ],
   "posted_scores": [
@@ -789,7 +801,7 @@
     "breaking-14": 1798208626.256677,
     "1427": 1798208858.0666623,
     "1912": 1798225991.126265,
-    "0542": 1798177375.772758,
+    "0542": 1798263773.0036821,
     "0612": 1798179172.8872368,
     "1242": 1798202569.6461985,
     "1512": 1798211567.0334556,
@@ -834,14 +846,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798088833.2,
-        "story"
-      ],
-      [
-        1798091229.5,
-        "feed"
-      ],
       [
         1798092942.1,
         "feed"
@@ -1093,6 +1097,10 @@
       [
         1798261619.5,
         "story"
+      ],
+      [
+        1798264072.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1103,18 +1111,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798259049.4,
-      "usage": 29,
+      "ts": 1798263773.0,
+      "usage": 30,
       "total": 100
     },
-    "last_tagset": "7172ae07f2",
+    "last_tagset": "1d6be600ed",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
       [
@@ -1184,6 +1192,10 @@
       [
         1798237630.0,
         "667da150847ff532"
+      ],
+      [
+        1798264072.6,
+        "bf6f72e87c59bc5c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1218,12 +1230,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Manchester United ligde kümeye, borsada tepeye oynuyor",
-      "s": "İngiltere Premier Ligi'nde peş peşe aldığı kötü sonuçlarla ligin dibine demir atan Manchester United, yeşil sahalardaki kötü performansının aksine borsada doludizgin ilerliyor. Borsada işlem gören kulüpler arasında piyasa değeri en yüksek o",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-23",
       "t": "Samsunspor, Kupa’da Sivasspor’u geçti",
@@ -1522,6 +1528,12 @@
       "t": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
       "s": "Galatasaray'da teknik direktör Okan Buruk'un planları arasında yer almayan 36 yaşındaki İlkay Gündoğan ile yolların ayrılması planlanıyor. İtalya Serie A'dan Monza ve Sassuolo kulüpleri oyuncunun durumunu takip ediyor. Henüz somut bir tekli",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı",
+      "s": "Hull City forması giyen Oli McBurnie, Türk futbolseverlerden çok sayıda mesaj aldığını belirtti. Tecrübeli forvet, Instagram'da binlerce Fenerbahçe'ye gel mesajı aldığını ve Türk halkının futbola tutkusunun kendisini şaşırttığını söyledi. M",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1553,8 +1565,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 14,
-      "other": 11
+      "publish": 18,
+      "other": 13
     }
   },
   "video_specials": {
@@ -2007,7 +2019,7 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 4
+        "onay": 5
       }
     },
     "listeler": [],
@@ -2031,6 +2043,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2107,6 +2124,10 @@
       [
         1798237668.6,
         "1861963871623382"
+      ],
+      [
+        1798264107.8,
+        "4632198317109318"
       ]
     ]
   },
