@@ -199,6 +199,9 @@ def clean_text(s: str, title: str = "") -> str:
     return " ".join(good)
 
 
+# Rakamsız maddede konu adı büyük yazılır: tek başına "KART" yer tutucu gibi duruyordu (25.12.2026, son denetim engelledi)
+_SHOWN_TOPIC = {"KART": "KREDİ KARTI"}
+
 def topic_of(text: str, kind: str) -> tuple:
     low = _low(text)
     for label, pat, pts in (_NEWS_TOPICS if kind == "news" else _SPORT_TOPICS):
@@ -521,7 +524,8 @@ def write_texts(items: list, kind: str, generate=None) -> list:
                 # Konu etiketi yazılan başlığa göre: tam metinde geçen yan konu karta büyük yazılmasın
                 branch = topic_of(f"{todo[i]['t']} {todo[i].get('s', '')}", kind)[0] if kind == "sport" else ""
                 todo[i]["topic"] = (branch if branch in ("NBA", "BASKETBOL", "VOLEYBOL") else "") or topic_of(txt["head"], kind)[0] \
-                    or topic_of(todo[i]["t"], kind)[0] or todo[i].get("topic", "")
+                    or topic_of(todo[i]["t"], kind)[0] \
+                    or ("EKONOMİ" if kind == "news" else todo[i].get("topic", ""))
     if not answered:
         for it in items:
             if not it.get("head"):
@@ -720,7 +724,7 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
 
     scenes = []
     for it in items:
-        big = it.get("big") or it.get("topic") or ""
+        big = it.get("big") or _SHOWN_TOPIC.get(it.get("topic"), it.get("topic")) or ""
         scenes.append({"big": fit(big, dr.CONTENT_W, 230 if it.get("big") else 150, 70, True, 1),
                        "head": fit(it["head"], dr.CONTENT_W, 74, 50, True, 4),
                        "detail": fit(it["detail"], dr.CONTENT_W - 88, 44, 34, False, 4) if it.get("detail") else None,

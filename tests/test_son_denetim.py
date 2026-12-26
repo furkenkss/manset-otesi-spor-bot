@@ -73,6 +73,7 @@ def gate(kind="post", images=None, caption=CAP, gem=None, **k):
 
 
 data = {}
+sd.NO_SECOND_HOURS = range(0)  # saat testten testa değişmesin
 sd.bind(data)
 g = G(OK_)
 check(gate(gem=g) == CAP and g.calls == 2, "temiz paylaşım iki ayrı okumayla onaylanır")
@@ -203,7 +204,6 @@ check(sd.gate("post", [img], CAP, "@x", requests_mod=G(503), sleep_fn=lambda s: 
       and not sd.turn_lost(), "denetlenemeyen haber yayınlanmaz, haber harcanmaz")
 
 # ikinci okuma: yayından ÖNCE, engeller
-sd.NO_SECOND_HOURS = range(0)  # saat testten testa değişmesin
 data = {}
 sd.bind(data)
 BAD = {"sorun": True, "ne": "haberin kendisi yok", "guven": 92}
