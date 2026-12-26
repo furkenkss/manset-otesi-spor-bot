@@ -442,6 +442,12 @@
       "posts": 7,
       "stories": 15,
       "breaking": 1
+    },
+    "2026-12-27": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-26T23:40:06.469080+03:00",
@@ -847,7 +853,8 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
   ],
   "score_retries": {
     "2026-12-24|gecenin_sonuclari": 1
@@ -875,7 +882,7 @@
     "1039": 1798281587.557148,
     "1127": 1798284470.1699047,
     "2039": 1798317606.4705381,
-    "2117": 1798233461.6118815,
+    "2117": 1798319883.9316654,
     "1313": 1798290835.1172113,
     "breaking-08": 1798273424.509177,
     "0924": 1798277125.1656244,
@@ -1155,6 +1162,10 @@
       [
         1798318032.5,
         "feed"
+      ],
+      [
+        1798320050.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1165,8 +1176,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798315481.4,
-      "usage": 37,
+      "ts": 1798319883.9,
+      "usage": 36,
       "total": 100
     },
     "last_tagset": "35128b81a6",
@@ -1631,8 +1642,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 0,
-      "other": 1
+      "publish": 3,
+      "other": 3
     }
   },
   "video_specials": {
@@ -2093,237 +2104,24 @@
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1,
           "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
         }
+      },
+      "2026-12-27": {
+        "onay": 1
       }
     },
     "listeler": [
       {
-        "gun": "2026-12-26",
+        "gun": "2026-12-27",
         "maclar": [
-          "76ers126104lakers76ers126104lakers",
-          "heat85131celticsheat85131celtics",
-          "nuggets116108warriorsnuggets116108warriors",
-          "spurs9391knicksspurs9391knicks",
-          "thunder114107timberwolvesthunder114107timberwolves"
-        ]
-      },
-      {
-        "gun": "2026-12-26",
-        "maclar": [
-          "astonvillaleedsunitedastonvillaleedsunited",
-          "evertonsunderlandevertonsunderland",
-          "fulhambrightonfulhambrighton",
-          "hullcityliverpoolhullcityliverpool",
-          "newcastlemancitynewcastlemancity",
-          "tottenhambournemouthtottenhambournemouth",
-          "ıpswichtownbrentfordipswichtownbrentford"
-        ]
-      },
-      {
-        "gun": "2026-12-26",
-        "maclar": [
-          "newcastleunitedmanchestercitynewcastleunitedmanchestercity"
-        ]
-      },
-      {
-        "gun": "2026-12-26",
-        "maclar": [
-          "bullspistonsbullspistons",
-          "clippersgrizzliesclippersgrizzlies",
-          "hawkshornetshawkshornets",
-          "jazzpacersjazzpacers",
-          "magicraptorsmagicraptors",
-          "maverickssunsmaverickssuns",
-          "netspelicansnetspelicans",
-          "wizardstrailblazerswizardstrailblazers"
-        ]
-      },
-      {
-        "gun": "2026-12-26",
-        "maclar": [
-          "beşiktaşfuzul10187körfezbasketbeşiktaşfuzul10187körfezbasket"
+          "beşiktaşfuzulkörfezbasket10187beşiktaşfuzulkörfezbasket10187"
         ]
       }
     ],
     "yayinlar": [
       {
-        "gun": "2026-12-26",
+        "gun": "2026-12-27",
         "grup": "story",
         "baslik": "Günün özeti"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Gecenin sonuçları"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "26.12.2026 Maç Programı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Fenerbahçe Tarfin, Denizli'de farka koştu"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Galatasaray MCT Technic'ten 12 farklık galibiyet"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Aston Villa evinde Leeds United'ı devirdi"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Bu Geceki NBA Maç Programı (26.12.2026 • 19:04 TSİ)"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Fenerbahçe Medicana'dan Altekma deplasmanında geri dönüş"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Trabzonspor'dan Muhammed Salah paylaşımı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Yarın ne var? 27 Aralık Pazar maç programı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "1. Beşiktaş Fuzul, Körfez Basket'i 101-87 yendi. Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasındaki karşılaşma Beşiktaş'ın sahasında "
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "story",
-        "baslik": "İddia: Fulham ve Crystal Palace, Shakhtar Donetsk Teknik Direktörü Arda Turan'ı takip ediyor"
-      },
-      {
-        "gun": "2026-12-26",
-        "grup": "akis",
-        "baslik": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
