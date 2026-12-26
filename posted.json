@@ -446,8 +446,8 @@
     },
     "2026-12-27": {
       "reels": 1,
-      "posts": 0,
-      "stories": 1,
+      "posts": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -511,24 +511,13 @@
       "story_mac|23:00|newcastle|mancity",
       "story_mac|23:00|newcastleunited|manchestercity",
       "matchday",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "daily_scores",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798237630.1080308,
-      "kw": [
-        "dolar",
-        "ilginç",
-        "milyon",
-        "puan",
-        "tablo",
-        "topladı",
-        "ödeyecek"
-      ],
-      "title": "736 puan topladı, 7 milyon dolar ödeyecek! F1'de ilginç tablo"
-    },
     {
       "ts": 1798261619.7790208,
       "kw": [
@@ -902,7 +891,7 @@
     "1834": 1798310091.3726475,
     "2022": 1798316573.688018,
     "2137": 1798321065.7250457,
-    "2223": 1798237433.2655523,
+    "2223": 1798323854.420539,
     "0633": 1798266829.2999527,
     "0724": 1798269888.193126,
     "1212": 1798287172.6005466,
@@ -1173,6 +1162,14 @@
       [
         1798321371.5,
         "feed"
+      ],
+      [
+        1798324077.0,
+        "feed"
+      ],
+      [
+        1798324243.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1183,24 +1180,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798319883.9,
+      "ts": 1798323854.4,
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798237630.0,
-        "667da150847ff532"
-      ],
       [
         1798264072.6,
         "bf6f72e87c59bc5c"
@@ -1276,6 +1269,10 @@
       [
         1798321371.5,
         "dc820b1bf5260786"
+      ],
+      [
+        1798324077.0,
+        "df6d8f09d93e9d36"
       ]
     ],
     "cooldown_warmup": true,
@@ -1649,8 +1646,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 8,
-      "other": 4
+      "publish": 16,
+      "other": 7
     }
   },
   "video_specials": {
@@ -2114,7 +2111,8 @@
         }
       },
       "2026-12-27": {
-        "onay": 2
+        "onay": 4,
+        "duzeltme": 1
       }
     },
     "listeler": [
@@ -2122,6 +2120,18 @@
         "gun": "2026-12-27",
         "maclar": [
           "beşiktaşfuzulkörfezbasket10187beşiktaşfuzulkörfezbasket10187"
+        ]
+      },
+      {
+        "gun": "2026-12-27",
+        "maclar": [
+          "astonvilla20leedsunitedastonvilla20leedsunited",
+          "everton02sunderlandeverton02sunderland",
+          "fulham04brightonfulham04brighton",
+          "hullcity11liverpoolhullcity11liverpool",
+          "newcastle12mancitynewcastle12mancity",
+          "tottenham10bournemouthtottenham10bournemouth",
+          "ıpswichtown00brentfordipswichtown00brentford"
         ]
       }
     ],
@@ -2135,6 +2145,16 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları: 26 Aralık Cumartesi"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2144,10 +2164,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798237668.6,
-        "1861963871623382"
-      ],
       [
         1798264107.8,
         "4632198317109318"
@@ -2223,6 +2239,10 @@
       [
         1798321407.6,
         "1568405741787043"
+      ],
+      [
+        1798324261.2,
+        "1902558414075027"
       ]
     ]
   },
@@ -2371,6 +2391,11 @@
       "18389335576233912",
       "18240813352326118",
       1798301371.1
+    ],
+    [
+      "17925435813467560",
+      "18086903057424963",
+      1798324243.3
     ]
   ],
   "yarin": {
@@ -2442,6 +2467,10 @@
       ],
       [
         1798321416.5,
+        "ok"
+      ],
+      [
+        1798324264.3,
         "ok"
       ]
     ],
