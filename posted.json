@@ -174,19 +174,10 @@
     "https://www.aa.com.tr/tr/spor/samsunlu-para-milli-sporcu-kendisine-ait-avrupa-rekorunu-kirmak-istiyor/4171433",
     "https://www.sabah.com.tr/spor/basketbol/2026/12/26/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-yendi",
     "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
-    "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390"
+    "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
+    "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541"
   ],
   "today_items": [
-    {
-      "category": "RESMİ TRANSFER",
-      "source": "A Spor",
-      "title": "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
-      "title_orig": "Fenerbahçe'ye transferde kötü haber! Resmi imzayı attı",
-      "sum": "Aston Villa, Fenerbahçe'nin transfer etmek istediği Emiliano Buendia ile 2029 yılına kadar sözleşme uzattığını duyurdu. Arjantinli futbolcu, 30'uncu yaş gününde İngiliz ekibi ile olan sözleşmesini 2 sezon daha uzattı. Öte yandan Ziraat Türk",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti",
-      "img": "https://iaaspr.tmgrup.com.tr/84a95a/1200/1200/0/0/628/629?u=https://iaspr.tmgrup.com.tr/2026/12/25/fenerbahceye-transferde-kotu-haber-resmi-imzayi-atti-1798196518934.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "FUTBOL",
       "source": "Fotomaç",
@@ -367,6 +358,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
       "img": "https://images.ntvspor.net/images/murilo-2-675982.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta",
+      "sum": "Yiğido Gençlik Taraftar Grubu Temsilcisi Bekir Daştan, Robinho ve Cicinho'nun da aralarında bulunduğu futbolcuların terlettiği 25 formadan oluşan koleksiyonunu 258 bin lira başlangıç fiyatıyla açık artırmaya çıkardı. Daştan, bu satıştan eld",
+      "link": "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -425,14 +424,14 @@
     "2026-12-26": {
       "reels": 4,
       "posts": 2,
-      "stories": 6,
+      "stories": 7,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-26T12:25:25.164289+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -493,17 +492,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798194366.3638196,
-      "kw": [
-        "cezası",
-        "kulübüne",
-        "para",
-        "pfdk",
-        "süper"
-      ],
-      "title": "PFDK'den 4 Süper Lig kulübüne para cezası"
-    },
     {
       "ts": 1798195365.1029646,
       "kw": [
@@ -790,6 +778,20 @@
         "transfer"
       ],
       "title": "5 milyon euroya bu transfer biter! Beşiktaş stoperini Brezilya'da buldu"
+    },
+    {
+      "ts": 1798281733.9074938,
+      "kw": [
+        "cicinho",
+        "destek",
+        "formalar",
+        "robinho",
+        "satışta",
+        "sivasspor",
+        "terlettiği",
+        "yıldızın"
+      ],
+      "title": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta"
     }
   ],
   "posted_scores": [
@@ -842,7 +844,7 @@
     "1827": 1798223263.8306658,
     "0912": 1798276381.7615788,
     "1942": 1798227772.6935816,
-    "1039": 1798195184.273086,
+    "1039": 1798281587.557148,
     "1127": 1798198069.7746952,
     "2039": 1798231188.3948178,
     "2117": 1798233461.6118815,
@@ -1122,6 +1124,10 @@
       [
         1798277567.9,
         "feed"
+      ],
+      [
+        1798281733.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1259,12 +1265,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
-      "s": "Arsenal Teknik Direktörü Mikel Arteta, Fenerbahçe'nin transfer gündeminde yer alan Cristhian Mosquera'nın geleceği hakkında açıklamalarda bulundu. İspanyol teknik adam, genç savunmacıyı kadroda tutmak istediklerini belirterek ayrılığa kapıy",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-23",
       "t": "Galatasaray, RAMS Park'ın zeminini yeniliyor",
@@ -1563,6 +1563,12 @@
       "t": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor",
       "s": "Stoper transferi yapmak isteyen Beşiktaş, Palmeiras forması giyen Murilo ile ilgileniyor ve 5 milyon euroluk bonservis bedeli transferi cazip kılıyor. Galatasaray golcü transferi için Kader Meite ve George Illenikhena'yı gündemine aldı. Tra",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta",
+      "s": "Yiğido Gençlik Taraftar Grubu Temsilcisi Bekir Daştan, Robinho ve Cicinho'nun da aralarında bulunduğu futbolcuların terlettiği 25 formadan oluşan koleksiyonunu 258 bin lira başlangıç fiyatıyla açık artırmaya çıkardı. Daştan, bu satıştan eld",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1594,8 +1600,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 48,
-      "other": 23
+      "publish": 51,
+      "other": 24
     }
   },
   "video_specials": {
@@ -2048,10 +2054,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 12,
+        "onay": 13,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 2
+        "ikinci": 3
       }
     },
     "listeler": [
@@ -2144,6 +2150,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
