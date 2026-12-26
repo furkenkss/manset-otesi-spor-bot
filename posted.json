@@ -194,19 +194,11 @@
     "https://www.ntvspor.net/futbol/galeri-brighton-fulham-deplasmaninda-farkli-kazandi-435418",
     "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127",
     "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi",
-    "https://www.fotospor.com.tr/basketbol/besiktas-fuzul-korfez-basket101-87-mac-sonucu-720240"
+    "https://www.fotospor.com.tr/basketbol/besiktas-fuzul-korfez-basket101-87-mac-sonucu-720240",
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
-      "title_orig": "Galatasaray'da İlkay Gündoğan'a İtalya'dan iki talip! Transferde son durum...",
-      "sum": "Galatasaray'da teknik direktör Okan Buruk'un planları arasında yer almayan 36 yaşındaki İlkay Gündoğan ile yolların ayrılması planlanıyor. İtalya Serie A'dan Monza ve Sassuolo kulüpleri oyuncunun durumunu takip ediyor. Henüz somut bir tekli",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum",
-      "img": "https://iaaspr.tmgrup.com.tr/a6cc7c/1200/1200/60/0/640/579?u=https://iaspr.tmgrup.com.tr/2026/12/25/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum-1798229412889.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -381,6 +373,15 @@
       "sum": "Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında Beşiktaş Fuzul, sahasında Körfez Basket'i 101-87 yendi.",
       "link": "https://www.fotospor.com.tr/basketbol/besiktas-fuzul-korfez-basket101-87-mac-sonucu-720240",
       "d": "2026-12-26"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "A Spor",
+      "title": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı",
+      "sum": "TFF 1. Lig ekibi Metro Holding Kayserispor, Atila Gerin'den boşalan teknik direktörlük koltuğuna Ömer Erdoğan'ı getirdi. Kulüp başkanı Ali Çamlı, Erdoğan ile 1,5 yıllık prensip anlaşmasına varıldığını ve resmi sözleşmenin önümüzdeki günlerd",
+      "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
+      "img": "https://iaaspr.tmgrup.com.tr/bd93de/1200/1200/0/0/780/780?u=https://iaspr.tmgrup.com.tr/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti-1798309751188.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -438,15 +439,15 @@
     },
     "2026-12-26": {
       "reels": 10,
-      "posts": 6,
+      "posts": 7,
       "stories": 14,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T20:41:23.441340+03:00",
+  "last_post_iso": "2026-12-26T21:34:51.360145+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Fotospor",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -508,28 +509,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798223372.579894,
-      "kw": [
-        "ederdim",
-        "fenerbahçe",
-        "hayal",
-        "oynamayı",
-        "stadında"
-      ],
-      "title": "‘Fenerbahçe stadında oynamayı hayal ederdim’"
-    },
-    {
-      "ts": 1798224019.1074505,
-      "kw": [
-        "bahçeşehir",
-        "etti",
-        "koleji",
-        "mağlup",
-        "trabzonspor"
-      ],
-      "title": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti"
-    },
     {
       "ts": 1798227942.5571554,
       "kw": [
@@ -841,6 +820,18 @@
         "sonucu"
       ],
       "title": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)"
+    },
+    {
+      "ts": 1798310445.982849,
+      "kw": [
+        "anlaştı",
+        "erdoğan",
+        "holding",
+        "kayserispor",
+        "metro",
+        "ömer"
+      ],
+      "title": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı"
     }
   ],
   "posted_scores": [
@@ -906,7 +897,7 @@
     "breaking-12": 1798287828.0828044,
     "1732": 1798306378.7534807,
     "breaking-18": 1798309426.5054233,
-    "1834": 1798223682.6788762,
+    "1834": 1798310091.3726475,
     "2022": 1798230175.7707644,
     "2137": 1798234667.062571,
     "2223": 1798237433.2655523,
@@ -1180,6 +1171,10 @@
       [
         1798309765.8,
         "story"
+      ],
+      [
+        1798310445.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1194,20 +1189,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "faee23c1c0",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798224019.0,
-        "82ac7ae25ee6ca72"
-      ],
       [
         1798226197.5,
         "ea3447dad3ff3e23"
@@ -1287,6 +1278,10 @@
       [
         1798307609.7,
         "94979c3c3ae1e2a1"
+      ],
+      [
+        1798310445.9,
+        "298300948f6a5976"
       ]
     ],
     "cooldown_warmup": true,
@@ -1321,12 +1316,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Emre Belözoğlu, Aziz Yıldırım ile yaptığı transfer zirvesinde Ademola Lookman'ı takımda görmek istediğini belirtti",
-      "s": "Fenerbahçe'de gözler ara transfer dönemine çevrildi. Teknik direktör Emre Belözoğlu, salı günü Erzincanspor ile oynanan karşılaşma sonrası yaptığı açıklamada yarın Başkan Aziz Yıldırım ile görüşeceklerini ifade etmişti. Emre Belözoğlu'nun i",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-24",
       "t": "Gençlerbirliği, Umut Nayir ile anlaştı",
@@ -1625,6 +1614,12 @@
       "t": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
       "s": "Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında Beşiktaş Fuzul, sahasında Körfez Basket'i 101-87 yendi.",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı",
+      "s": "TFF 1. Lig ekibi Metro Holding Kayserispor, Atila Gerin'den boşalan teknik direktörlük koltuğuna Ömer Erdoğan'ı getirdi. Kulüp başkanı Ali Çamlı, Erdoğan ile 1,5 yıllık prensip anlaşmasına varıldığını ve resmi sözleşmenin önümüzdeki günlerd",
+      "c": "FUTBOL"
     }
   ],
   "meta_api_calls": {
@@ -1656,8 +1651,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 123,
-      "other": 49
+      "publish": 127,
+      "other": 50
     }
   },
   "video_specials": {
@@ -2110,10 +2105,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 32,
+        "onay": 33,
         "duzeltme": 2,
-        "engel": 7,
-        "ikinci": 22,
+        "engel": 8,
+        "ikinci": 23,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1,
           "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2329,6 +2324,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2421,6 +2421,10 @@
       [
         1798307644.8,
         "1849967639629772"
+      ],
+      [
+        1798310476.9,
+        "1687876732810717"
       ]
     ]
   },
@@ -2626,6 +2630,10 @@
       ],
       [
         1798307649.8,
+        "ok"
+      ],
+      [
+        1798310480.4,
         "ok"
       ]
     ],
