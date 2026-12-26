@@ -21,6 +21,7 @@ from datetime import datetime, timedelta
 
 import tr_names
 import neutral_headline as _nh
+import takim_logo
 
 # ----------------------------------------------------------------------------
 # Ortak yardımcılar
@@ -72,6 +73,7 @@ def _team_table() -> list[str]:
 
 def find_clubs(text: str, extra: list | tuple = ()) -> list[str]:
     """Metindeki bilinen kulüp adları (metindeki yazımıyla, ilk görünme sırasıyla, tekrarsız)."""
+    text = takim_logo.without_person_names(text)
     found: list[tuple[int, str]] = []
     seen = set()
     for name in list(extra) + _team_table():

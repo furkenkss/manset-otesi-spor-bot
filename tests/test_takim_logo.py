@@ -42,6 +42,24 @@ def test_headlines():
     assert tl.teams_in("Alperen Şengün Rockets'ı sırtladı") == [("Houston Rockets", "nba")]
 
 
+def test_person_name_is_not_club():
+    t = lambda s: [n for n, _ in tl.teams_in(s)]
+    # 26.12.2026: oyuncunun adı "Milan", AC Milan logosu çıktı
+    assert t("Fenerbahçe'nin en istikrarlı ismi Milan Skriniar") == ["Fenerbahçe"]
+    assert t("FENERBAHÇE'DE MİLAN ŠKRINIAR") == ["Fenerbahçe"]
+    assert t("FENERBAHCE'DE MILAN SKRINIAR") == ["Fenerbahçe"]
+    assert t("Everton Ribeiro'dan veda") == []
+    assert t("Inter Milan kazandı") == ["Inter"]
+    for s in ("Milan'dan transfer atağı", "Milan derbisi Inter'in", "Milan Teknik Direktörü konuştu",
+              "AC Milan Skriniar için teklif yaptı", "Milan, Leao ile anlaştı", "Milan Juventus'u yendi"):
+        assert "Milan" in t(s), s
+    assert t("Everton, Liverpool'u yendi") == ["Everton", "Liverpool"]
+    from kisi_foto import person_names
+    assert "Milan Skriniar" in person_names({"title": "Kaptan Milan Skriniar konuştu"})
+    import spor_metin
+    assert spor_metin.find_clubs("Fenerbahçe'de Milan Skriniar") == ["Fenerbahçe"]
+
+
 def test_summary_only_own_club():
     tl.fetch = _logo
     n = lambda s: len(tl.news_logos("Klay Thompson 3 bin üçlük barajını aştı", s))

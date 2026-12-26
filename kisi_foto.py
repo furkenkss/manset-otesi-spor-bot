@@ -133,7 +133,7 @@ def person_names(article: dict) -> list:
     out = []
     for m in _NAME_RE.finditer(f"{title}. {article.get('summary', '')}"):
         words = m.group(0).split()
-        while words and (set(_tokens(words[0])) & _NOT_NAME or takim_logo.teams_in(words[0], 1)):
+        while words and (set(_tokens(words[0])) & _NOT_NAME or takim_logo.teams_in(" ".join(words[:2]), 1)):
             words = words[1:]
         name = " ".join(words)
         if len(words) >= 2 and not set(_tokens(name)) & _NOT_NAME and not takim_logo.teams_in(name, 1) and name not in out:
