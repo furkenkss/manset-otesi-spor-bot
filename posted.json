@@ -176,18 +176,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
     "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
     "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
+    "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması",
-      "sum": "Inter Başkanı Giuseppe Marotta, sözleşmesi sezon sonunda bitecek olan milli futbolcu Hakan Çalhanoğlu ile yola devam etmeye kararlı olduklarını açıkladı. Marotta, Hakan Çalhanoğlu'nun çok ciddi bir profesyonel olduğunu ve onunla devam etmek",
-      "link": "https://www.sozcu.com.tr/adi-sik-sik-galatasaray-ve-fenerbahce-ile-anilmisti-baskandan-hakan-calhanoglu-aciklamasi-p393685",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/124jpg-mkvnR1LUiESeEwWngj-SVw.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -367,6 +359,14 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
       "img": "https://iaaspr.tmgrup.com.tr/ff43d2/1200/1200/115/0/649/534?u=https://iaspr.tmgrup.com.tr/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor-1798265158687.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar",
+      "sum": "Fenerbahçe'de Trendyol Süper Lig'in ilk 16 haftasında takımın en istikrarlı ismi, tüm maçlarda forma giyen kaptan Milan Skriniar oldu. Sarı-lacivertli takımda Skriniar'ın yanı sıra Matteo Guendouzi, N'Golo Kante, Oğuz Aydın ve Vedat Muric l",
+      "link": "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -425,14 +425,14 @@
     "2026-12-26": {
       "reels": 5,
       "posts": 2,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-26T14:27:49.536629+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -493,19 +493,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798198555.3526888,
-      "kw": [
-        "belli",
-        "beşiktaş",
-        "eski",
-        "galatasaray",
-        "geliyor",
-        "transferi",
-        "yıldızı"
-      ],
-      "title": "Ve Galatasaray'ın ilk transferi belli oldu! Beşiktaş'ın eski yıldızı geliyor"
-    },
     {
       "ts": 1798199166.124962,
       "kw": [
@@ -794,6 +781,17 @@
         "yıldız"
       ],
       "title": "Fenerbahçe'ye aynı takımdan 2 transfer birden! Hem milli yıldız hem de yeni golcü geliyor"
+    },
+    {
+      "ts": 1798285496.1172476,
+      "kw": [
+        "fenerbahçe",
+        "ismi",
+        "istikrarlı",
+        "milan",
+        "skriniar"
+      ],
+      "title": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar"
     }
   ],
   "posted_scores": [
@@ -855,7 +853,7 @@
     "0924": 1798277125.1656244,
     "breaking-09": 1798276854.8964174,
     "breaking-10": 1798280631.5382838,
-    "1139": 1798198791.0434566,
+    "1139": 1798285210.435777,
     "breaking-12": 1798201435.0657508,
     "1732": 1798220085.8677063,
     "breaking-18": 1798223031.9851377,
@@ -879,14 +877,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798111935.1,
-        "feed"
-      ],
-      [
-        1798112611.3,
-        "story"
-      ],
       [
         1798114258.5,
         "story"
@@ -1130,6 +1120,10 @@
       [
         1798284682.3,
         "feed"
+      ],
+      [
+        1798285495.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1271,12 +1265,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı",
-      "s": "Suwen Kadın Futbol Süper Ligi'nde ilk yarı 15. hafta maçlarıyla tamamlandı.",
-      "c": "KADIN FUTBOLU"
-    },
     {
       "d": "2026-12-23",
       "t": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı",
@@ -1575,6 +1563,12 @@
       "t": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor",
       "s": "Fenerbahçe, ara transfer dönemi çalışmaları kapsamında Almanya'ya yönelerek Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i kadrosuna katmak için harekete geçti. Yönetici Cihan Kamer'in Almanya ziyareti sırasında milli fut",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar",
+      "s": "Fenerbahçe'de Trendyol Süper Lig'in ilk 16 haftasında takımın en istikrarlı ismi, tüm maçlarda forma giyen kaptan Milan Skriniar oldu. Sarı-lacivertli takımda Skriniar'ın yanı sıra Matteo Guendouzi, N'Golo Kante, Oğuz Aydın ve Vedat Muric l",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1606,8 +1600,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 55,
-      "other": 26
+      "publish": 58,
+      "other": 27
     }
   },
   "video_specials": {
@@ -2060,10 +2054,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 14,
+        "onay": 15,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 4
+        "ikinci": 5
       }
     },
     "listeler": [
@@ -2166,6 +2160,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
