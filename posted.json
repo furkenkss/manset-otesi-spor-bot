@@ -177,19 +177,10 @@
     "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
     "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
     "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
-    "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533"
+    "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
+    "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek",
-      "title_orig": "TRANSFER HABERİ: Galatasaray'da o ayrılık rafa kalkabilir! Performansı kafaları karıştırdı",
-      "sum": "Ziraat Türkiye Kupası 5. eleme turunda Muşspor'u 7-0 yenen Galatasaray'da, ilk kez 11'de sahaya çıkan Renato Nhaga 2 gol ve 1 asistle oynadı. Kiralık olarak gönderilmesi beklenen 19 yaşındaki futbolcunun performansı sonrası kulüp, oyuncuyu ",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/transfer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi",
-      "img": "https://iaaspr.tmgrup.com.tr/9134e8/1200/1200/92/0/625/533?u=https://iaspr.tmgrup.com.tr/2026/12/25/transer-haberi-galatasarayda-o-ayrilik-rafa-kalkabilir-performansi-kafalari-karistirdi-1798180863861.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -367,6 +358,16 @@
       "sum": "Fenerbahçe'de Trendyol Süper Lig'in ilk 16 haftasında takımın en istikrarlı ismi, tüm maçlarda forma giyen kaptan Milan Skriniar oldu. Sarı-lacivertli takımda Skriniar'ın yanı sıra Matteo Guendouzi, N'Golo Kante, Oğuz Aydın ve Vedat Muric l",
       "link": "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
       "d": "2026-12-26"
+    },
+    {
+      "category": "KADIN VOLEYBOLU",
+      "source": "A Spor",
+      "title": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi",
+      "title_orig": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi!",
+      "sum": "VakıfBank ve A Milli Kadın Voleybol Takımı oyuncusu Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi. Güneş bu yıl VakıfBank ile Şampiyonlar Ligi, Sultanlar Ligi, Kupa Voley, Şampiyonlar Kupa",
+      "link": "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
+      "img": "https://iaaspr.tmgrup.com.tr/384ed9/1200/1200/62/0/726/664?u=https://iaspr.tmgrup.com.tr/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi-1798284800618.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -424,15 +425,15 @@
     },
     "2026-12-26": {
       "reels": 5,
-      "posts": 2,
+      "posts": 3,
       "stories": 8,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T14:27:49.536629+03:00",
+  "last_post_iso": "2026-12-26T15:12:52.598808+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "KADIN VOLEYBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -493,20 +494,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798199166.124962,
-      "kw": [
-        "aldı",
-        "andre",
-        "bölümünde",
-        "fazla",
-        "onana",
-        "süper",
-        "süreyi",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı"
-    },
     {
       "ts": 1798201081.042293,
       "kw": [
@@ -792,6 +779,22 @@
         "skriniar"
       ],
       "title": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar"
+    },
+    {
+      "ts": 1798287348.1900969,
+      "kw": [
+        "2026",
+        "federasyonu",
+        "güneş",
+        "oyuncusu",
+        "seçildi",
+        "tarafından",
+        "uluslararası",
+        "voleybol",
+        "yılının",
+        "zehra"
+      ],
+      "title": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi!"
     }
   ],
   "posted_scores": [
@@ -863,7 +866,7 @@
     "2223": 1798237433.2655523,
     "0633": 1798266829.2999527,
     "0724": 1798269888.193126,
-    "1212": 1798200768.640487,
+    "1212": 1798287172.6005466,
     "1603": 1798214648.2473037,
     "1433": 1798209230.169205,
     "breaking-20": 1798230405.7439146,
@@ -877,14 +880,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798114258.5,
-        "story"
-      ],
-      [
-        1798114448.0,
-        "feed"
-      ],
       [
         1798114976.2,
         "feed"
@@ -1124,6 +1119,10 @@
       [
         1798285495.5,
         "story"
+      ],
+      [
+        1798287348.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1138,20 +1137,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "2077d0d602",
+    "last_tagset": "e0bce18219",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798198555.0,
-        "aa747de2549380e6"
-      ],
       [
         1798201080.7,
         "8670fa0acad62a9e"
@@ -1231,6 +1226,10 @@
       [
         1798284682.3,
         "8776ed0812c5fa47"
+      ],
+      [
+        1798287348.1,
+        "03487c3c16562730"
       ]
     ],
     "cooldown_warmup": true,
@@ -1265,12 +1264,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Galatasaray, Ziraat Türkiye Kupası'nda son 16 turuna kaldı",
-      "s": "Türkiye Kupası'nı 19 kezle en çok kazanan takım ünvanına sahip Galatasaray, bu sezon 5. turdan dahil olduğu organizasyonda Nesine 2. Lig ekibi Muşspor'u konuk etti. Maçın 12. dakikasında Galatasaray öne geçti. Orta alanda topu alan Nhaga'nı",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday",
@@ -1569,6 +1562,12 @@
       "t": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar",
       "s": "Fenerbahçe'de Trendyol Süper Lig'in ilk 16 haftasında takımın en istikrarlı ismi, tüm maçlarda forma giyen kaptan Milan Skriniar oldu. Sarı-lacivertli takımda Skriniar'ın yanı sıra Matteo Guendouzi, N'Golo Kante, Oğuz Aydın ve Vedat Muric l",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi",
+      "s": "VakıfBank ve A Milli Kadın Voleybol Takımı oyuncusu Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi. Güneş bu yıl VakıfBank ile Şampiyonlar Ligi, Sultanlar Ligi, Kupa Voley, Şampiyonlar Kupa",
+      "c": "KADIN VOLEYBOLU"
     }
   ],
   "meta_api_calls": {
@@ -1600,8 +1599,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 58,
-      "other": 27
+      "publish": 62,
+      "other": 28
     }
   },
   "video_specials": {
@@ -2054,10 +2053,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 15,
+        "onay": 16,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 5
+        "ikinci": 6
       }
     },
     "listeler": [
@@ -2165,6 +2164,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2174,10 +2178,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798198592.1,
-        "29548083068133996"
-      ],
       [
         1798201113.8,
         "1911570556499351"
@@ -2257,6 +2257,10 @@
       [
         1798284717.6,
         "1188869587446988"
+      ],
+      [
+        1798287380.1,
+        "2302664110683207"
       ]
     ]
   },
@@ -2412,6 +2416,10 @@
     "log": [
       [
         1798284725.9,
+        "ok"
+      ],
+      [
+        1798287382.8,
         "ok"
       ]
     ],
