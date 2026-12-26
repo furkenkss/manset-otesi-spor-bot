@@ -178,19 +178,10 @@
     "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
     "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
     "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
-    "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi"
+    "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
+    "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti",
-      "title_orig": "Ve Endrick, Galatasaray'dan gelen teklifi görünce düşünmek için süre dahi istemedi",
-      "sum": "Real Madrid forması giyen 20 yaşındaki Brezilyalı golcü Endrick, Galatasaray'dan gelen kiralama teklifini değerlendirmeye almayarak reddetti. Oyuncuyu bonservisiyle kadrosuna katmak isteyen Milan'ın transferde daha avantajlı olduğu ve İtaly",
-      "link": "https://www.ntvspor.net/futbol/galeri-ve-endrick-galatasaraydan-gelen-teklifi-gorunce-dusunmek-icin-sure-dahi-istemedi-435355",
-      "img": "https://images.ntvspor.net/images/m23n5n235-966796.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "TRANSFER",
       "source": "Sabah Spor",
@@ -368,6 +359,15 @@
       "link": "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
       "img": "https://iaaspr.tmgrup.com.tr/384ed9/1200/1200/62/0/726/664?u=https://iaspr.tmgrup.com.tr/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi-1798284800618.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı",
+      "title_orig": "Beşiktaş'ta İtalya harekatı! Hedefteki isim belli oldu",
+      "sum": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
+      "link": "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -424,16 +424,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 5,
+      "reels": 6,
       "posts": 3,
       "stories": 8,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T15:12:52.598808+03:00",
+  "last_post_iso": "2026-12-26T15:42:49.032501+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "KADIN VOLEYBOLU",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -494,18 +494,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798201883.7112267,
-      "kw": [
-        "attı",
-        "fenerbahçe",
-        "imzayı",
-        "kötü",
-        "resmi",
-        "transferde"
-      ],
-      "title": "Fenerbahçe'ye transferde kötü haber! Resmi imzayı attı"
-    },
     {
       "ts": 1798202996.9021838,
       "kw": [
@@ -782,6 +770,18 @@
         "zehra"
       ],
       "title": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi!"
+    },
+    {
+      "ts": 1798289276.8165631,
+      "kw": [
+        "belli",
+        "beşiktaş",
+        "harekatı",
+        "hedefteki",
+        "isim",
+        "talya"
+      ],
+      "title": "Beşiktaş'ta İtalya harekatı! Hedefteki isim belli oldu"
     }
   ],
   "posted_scores": [
@@ -824,7 +824,7 @@
     "1912": 1798225991.126265,
     "0542": 1798263773.0036821,
     "0612": 1798265570.4521055,
-    "1242": 1798202569.6461985,
+    "1242": 1798288969.2383344,
     "1512": 1798211567.0334556,
     "1524": 1798212289.9378762,
     "breaking-16": 1798215161.5046346,
@@ -1106,6 +1106,10 @@
       [
         1798287348.1,
         "feed"
+      ],
+      [
+        1798289276.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1116,28 +1120,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798284470.2,
-      "usage": 35,
+      "ts": 1798288969.2,
+      "usage": 34,
       "total": 100
     },
-    "last_tagset": "e0bce18219",
+    "last_tagset": "d6bdc87b74",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798201080.7,
-        "8670fa0acad62a9e"
-      ],
-      [
-        1798201883.4,
-        "43721113ac665f60"
-      ],
       [
         1798202996.8,
         "13b7a4d4d26a18ad"
@@ -1213,6 +1209,10 @@
       [
         1798287348.1,
         "03487c3c16562730"
+      ],
+      [
+        1798289276.7,
+        "ed01c28359519105"
       ]
     ],
     "cooldown_warmup": true,
@@ -1245,14 +1245,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Arda Güler, LaLiga'da ayın oyuncusu ödülüne aday",
-      "s": "Real Madrid'de forma giyen milli futbolcu Arda Güler, LaLiga'da aralık ayının oyuncusu ödülüne aday gösterildi. Ödülün diğer adayları Barcelona'dan Raphinha, Ral Betis'ten Isco, Athletic Bilbao'dan Aymeric Laporte ve Alaves'ten Toni Martine",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-24",
       "t": "Jankat Yılmaz: \"Bütün kupalara talibiz\"",
@@ -1551,6 +1545,12 @@
       "t": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi",
       "s": "VakıfBank ve A Milli Kadın Voleybol Takımı oyuncusu Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi. Güneş bu yıl VakıfBank ile Şampiyonlar Ligi, Sultanlar Ligi, Kupa Voley, Şampiyonlar Kupa",
       "c": "KADIN VOLEYBOLU"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı",
+      "s": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1582,8 +1582,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 62,
-      "other": 28
+      "publish": 68,
+      "other": 30
     }
   },
   "video_specials": {
@@ -2036,10 +2036,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 16,
+        "onay": 17,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 6
+        "ikinci": 7
       }
     },
     "listeler": [
@@ -2152,6 +2152,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2161,14 +2166,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798201113.8,
-        "1911570556499351"
-      ],
-      [
-        1798201916.2,
-        "4674170869532509"
-      ],
       [
         1798203029.6,
         "2275257370095794"
@@ -2244,6 +2241,10 @@
       [
         1798287380.1,
         "2302664110683207"
+      ],
+      [
+        1798289310.1,
+        "29721093257520358"
       ]
     ]
   },
@@ -2403,6 +2404,10 @@
       ],
       [
         1798287382.8,
+        "ok"
+      ],
+      [
+        1798289319.1,
         "ok"
       ]
     ],
