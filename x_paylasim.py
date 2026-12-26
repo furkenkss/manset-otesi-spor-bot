@@ -30,6 +30,8 @@ from pathlib import Path
 import requests
 
 import gemini_client
+import kayit
+import x_analiz
 
 API = "https://api.buffer.com"
 UPLOAD = "https://uploads.buffer.com/uploads"
@@ -176,7 +178,7 @@ _PROMPT = """Aşağıdaki onaylanmış Instagram açıklamasından X (Twitter) i
 - En fazla {limit} karakter. Etiket, bağlantı, emoji, @hesap, takip/kaydet çağrısı, "işte", "flaş", "bomba", "şok", üç nokta YOK.
 Yalnız gönderi metnini döndür.
 
-AÇIKLAMA:
+{notes}AÇIKLAMA:
 {caption}"""
 _BANNED_RE = re.compile(r"https?:|www\.|[@#…]|\.\.\.|takip et|kaydet|profil|yorum yap|\b(?:işte|flaş|bomba|şok|inanılmaz)\b", re.I)
 _CLAIM_STEMS = ("resmen", "resmi", "kesinleş", "imzala", "açıkla", "duyur", "doğrula", "onayla", "hayatını kaybet", "istifa")
@@ -211,7 +213,7 @@ def faithful(body: str, caption: str) -> bool:
     return True
 
 
-def compose(caption: str, generate=None) -> str:
+def compose(caption: str, generate=None, notes: str = "") -> str:
     """X'e özgü metin; yazılamaz ya da açıklamaya sadık değilse kural tabanlı kısaltma."""
     fallback = x_text(caption)
     tags = list(dict.fromkeys(re.findall(r"#\w+", caption or "")))[:2]
@@ -219,7 +221,8 @@ def compose(caption: str, generate=None) -> str:
                                       if _ATTRIBUTION_RE.search(line.strip())))
     credits = re.sub(r"(?:\s*[•|]\s*@\w+)|\s*https?://\S+|\s*#\w+", "", credits).strip()
     limit = LIMIT - (weight(credits) + 2 if credits else 0)
-    payload = {"contents": [{"parts": [{"text": _PROMPT.format(limit=limit - 30, caption=caption)}]}],
+    payload = {"contents": [{"parts": [{"text": _PROMPT.format(limit=limit - 30, caption=caption, notes=(
+                   "BUGÜNKÜ YAZIM NOTU (yalnız üslup; buradan bilgi, ad ya da rakam ALMA):\n" + notes + "\n\n") if notes else "")}]}],
                "generationConfig": {"temperature": 0.4}}
     try:
         response, _ = (generate or gemini_client.generate_content)(payload, models=X_MODELS)
@@ -366,6 +369,15 @@ def create_post(channel_id: str, assets: list, text: str) -> str:
 
 # ---------- tur sonu ----------
 
+def _daily_notes(state: dict) -> str:
+    """Günde bir kez ilgi analizi (x_analiz); yeni not bildirim kaydına da yazılır (sabah denetimi okur)."""
+    now_tr = datetime.now(TR)
+    fresh = (state.get("analiz") or {}).get("date") != now_tr.strftime("%Y-%m-%d")
+    text = x_analiz.notes(state, now_tr, _graphql if _key() else None, state.get("org", ""), state.get("channel", ""))
+    if fresh and text and not _dry():
+        kayit.yaz(f"X günlük ilgi analizi (@{handle()}, ölçülen gönderi: {state['analiz'].get('measured', 0)}):\n{text}", "x")
+    return text
+
 def allowed_now(log: list, now_tr: datetime) -> bool:
     """Günlük sınır güne yayılır: sabah paylaşımları akşamın (maç, son dakika) hakkını yemesin."""
     today = sum(1 for e in log if datetime.fromtimestamp(float(e[0]), TR).date() == now_tr.date())
@@ -398,8 +410,11 @@ def _note_error(state: dict, exc: XError, now: float, notify) -> None:
 def _process(posted_path: Path, notify) -> None:
     if _dry():
         import dry_run
+        notes = _daily_notes({})
+        if notes:
+            dry_run._log({"api": "x", "step": "analiz", "notes": notes})
         for item in _queue:
-            text = compose(item["caption"])
+            text = compose(item["caption"], notes=notes)
             dry_run._log({"api": "x", "step": "createPost", "handle": handle(), "text": text,
                           "rule_text": item["text"], "weight": weight(text), "media": [f.suffix for f in item["files"]]})
         print(f"X (deneme modu): {len(_queue)} gönderi atılacaktı.")
@@ -430,7 +445,7 @@ def _process(posted_path: Path, notify) -> None:
                 kind = "video" if f.suffix == ".mp4" else "image"
                 assets.append({kind: {"id": upload(f, state["org"])}})
             try:
-                create_post(state["channel"], assets, compose(item["caption"]))
+                create_post(state["channel"], assets, compose(item["caption"], notes=_daily_notes(state)))
             except XError as exc:
                 if not exc.sure_not_sent:   # atılmış olabilir: sayılır, yeniden denenmez
                     state["log"].append([round(time.time(), 1), "?"])
@@ -466,8 +481,16 @@ def check() -> int:
     try:
         for ch in list_channels():
             print(f"Kanal: {ch['service']} @{ch['names'][0]} {'(bağlı)' if ch['ok'] else '(KOPUK/KİLİTLİ)'}")
-        find_channel()
+        org, channel = find_channel()
         print(f"@{handle()} X hesabı bağlı. Hiçbir şey yayınlanmadı.")
+        try:
+            posts = x_analiz.own_posts(_graphql, org, channel)
+            print(f"Ölçümü olan X gönderisi: {len(posts)}")
+        except Exception as exc:
+            print(f"::warning::X gönderi ölçümleri okunamadı: {str(exc)[:250]}")
+        trends = x_analiz.fetch_trends()
+        print(f"Google Trendler: {len(trends)} başlık: {', '.join(trends[:8])}")
+        print("Günlük yazım notu:\n" + (x_analiz.notes({}, datetime.now(TR), _graphql, org, channel) or "(üretilemedi)"))
         return 0
     except Exception as exc:
         print(f"::error::{str(exc).replace(_key(), '***')[:300]}")
