@@ -167,18 +167,10 @@
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/25/istanbulsporda-aytac-kara-ile-yollar-ayrildi",
     "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
     "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
-    "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062"
+    "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062",
+    "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "CNN Türk Spor",
-      "title": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı",
-      "title_orig": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı!",
-      "sum": "İngiliz gazetesi The Guardian'ın hazırladığı 2026 yılının en iyi 100 futbolcusu listesinde Real Madrid forması giyen Arda Güler 38. sırada yer alarak listeye giren tek Türk oyuncu oldu. Arda Güler; Muhammed Salah'ın 64., Victor Osimhen'in 6",
-      "link": "https://www.cnnturk.com/spor/futbol/arda-gulerden-buyuk-basari-osimhen-ve-salahi-geride-birakti-3512950",
-      "d": "2026-12-25"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -357,6 +349,16 @@
       "link": "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/9beebd67-0b68-4a1e-878d-e961b28bf46f.png",
       "d": "2026-12-25"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
+      "title_orig": "Galatasaray'da İlkay Gündoğan'a İtalya'dan iki talip! Transferde son durum...",
+      "sum": "Galatasaray'da teknik direktör Okan Buruk'un planları arasında yer almayan 36 yaşındaki İlkay Gündoğan ile yolların ayrılması planlanıyor. İtalya Serie A'dan Monza ve Sassuolo kulüpleri oyuncunun durumunu takip ediyor. Henüz somut bir tekli",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum",
+      "img": "https://iaaspr.tmgrup.com.tr/a6cc7c/1200/1200/60/0/640/579?u=https://iaspr.tmgrup.com.tr/2026/12/25/galatasarayda-ilkay-gundogana-italyadan-iki-talip-transferde-son-durum-1798229412889.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -415,14 +417,14 @@
     "2026-12-26": {
       "reels": 2,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-26T01:23:53.264181+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "FORMULA 1",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -466,7 +468,8 @@
     "2026-12-25": [
       "nba_fixture_night",
       "weekend_guide"
-    ]
+    ],
+    "2026-12-26": []
   },
   "used_legends": [],
   "recent_topics": [
@@ -733,6 +736,19 @@
         "ödeyecek"
       ],
       "title": "736 puan topladı, 7 milyon dolar ödeyecek! F1'de ilginç tablo"
+    },
+    {
+      "ts": 1798261619.7790208,
+      "kw": [
+        "durum",
+        "galatasaray",
+        "gündoğan",
+        "lkay",
+        "talip",
+        "talya",
+        "transferde"
+      ],
+      "title": "Galatasaray'da İlkay Gündoğan'a İtalya'dan iki talip! Transferde son durum..."
     }
   ],
   "posted_scores": [
@@ -767,7 +783,7 @@
   },
   "run_slots": {
     "breaking-04": 1798259049.4065528,
-    "0504": 1798175115.9890804,
+    "0504": 1798261490.1275797,
     "breaking-06": 1798180109.27081,
     "1324": 1798205090.0993433,
     "breaking-14": 1798208626.256677,
@@ -818,10 +834,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798086329.7,
-        "feed"
-      ],
       [
         1798088833.2,
         "story"
@@ -1077,6 +1089,10 @@
       [
         1798237630.0,
         "feed"
+      ],
+      [
+        1798261619.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1202,12 +1218,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Italiano'nun raporuyla her şey tersine döndü. Beşiktaş'tan \"Gitti\" derken takımda kalıyor",
-      "s": "Trendyol Süper Lig'de ara transferde yapacağı hamleler için çalışmalarını sürdüren Beşiktaş yol haritasını belirledi. Yapılacak takviyelerin yanı sıra yolları ayrılması planlanan isimler de belirlendi. Beşiktaş'ın önceliğinin stoper ve sağ",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Manchester United ligde kümeye, borsada tepeye oynuyor",
@@ -1506,6 +1516,12 @@
       "t": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
       "s": "Mercedes, 2026 sezonunda topladığı 736 puan sonucunda 2027 Formula 1 katılım ücreti olarak 7 milyon 177 bin 420 dolar ödeyecek. FIA'nın sistemine göre takımların ödeyeceği ücret, temel katılım bedeline kazanılan her puan için eklenen tutarl",
       "c": "FORMULA 1"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
+      "s": "Galatasaray'da teknik direktör Okan Buruk'un planları arasında yer almayan 36 yaşındaki İlkay Gündoğan ile yolların ayrılması planlanıyor. İtalya Serie A'dan Monza ve Sassuolo kulüpleri oyuncunun durumunu takip ediyor. Henüz somut bir tekli",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1537,8 +1553,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 11,
-      "other": 10
+      "publish": 14,
+      "other": 11
     }
   },
   "video_specials": {
@@ -1815,7 +1831,7 @@
   },
   "channel_summary_sent": "2026-12-25",
   "sports_history": {
-    "day": "2026-12-25",
+    "day": "2026-12-26",
     "plan": [],
     "done": [],
     "used": {
@@ -1991,7 +2007,7 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 3
+        "onay": 4
       }
     },
     "listeler": [],
@@ -2010,6 +2026,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
