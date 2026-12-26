@@ -193,19 +193,10 @@
     "https://www.aspor.com.tr/voleybol/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus",
     "https://www.ntvspor.net/futbol/galeri-brighton-fulham-deplasmaninda-farkli-kazandi-435418",
     "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127",
-    "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi"
+    "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi",
+    "https://www.fotospor.com.tr/basketbol/besiktas-fuzul-korfez-basket101-87-mac-sonucu-720240"
   ],
   "today_items": [
-    {
-      "category": "FORMULA 1",
-      "source": "AjansSpor",
-      "title": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
-      "title_orig": "736 puan topladı, 7 milyon dolar ödeyecek! F1'de ilginç tablo",
-      "sum": "Mercedes, 2026 sezonunda topladığı 736 puan sonucunda 2027 Formula 1 katılım ücreti olarak 7 milyon 177 bin 420 dolar ödeyecek. FIA'nın sistemine göre takımların ödeyeceği ücret, temel katılım bedeline kazanılan her puan için eklenen tutarl",
-      "link": "https://ajansspor.com/haber/736-puan-topladi-7-milyon-dolar-odeyecek-f1de-ilginc-tablo-742062",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/9beebd67-0b68-4a1e-878d-e961b28bf46f.png",
-      "d": "2026-12-25"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -382,6 +373,14 @@
       "link": "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi",
       "img": "https://iaaspr.tmgrup.com.tr/5b451f/1200/1200/89/0/622/533?u=https://iaspr.tmgrup.com.tr/2026/12/26/trabzonspordan-muhammed-salah-paylasimi-1798305613243.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Fotospor",
+      "title": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
+      "sum": "Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında Beşiktaş Fuzul, sahasında Körfez Basket'i 101-87 yendi.",
+      "link": "https://www.fotospor.com.tr/basketbol/besiktas-fuzul-korfez-basket101-87-mac-sonucu-720240",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -440,14 +439,14 @@
     "2026-12-26": {
       "reels": 10,
       "posts": 6,
-      "stories": 13,
+      "stories": 14,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-26T20:41:23.441340+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -831,6 +830,17 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor'dan Muhammed Salah paylaşımı"
+    },
+    {
+      "ts": 1798309765.957052,
+      "kw": [
+        "basket",
+        "beşiktaş",
+        "fuzul",
+        "körfez",
+        "sonucu"
+      ],
+      "title": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)"
     }
   ],
   "posted_scores": [
@@ -880,7 +890,7 @@
     "1642": 1798303367.702049,
     "0742": 1798270967.7244256,
     "1727": 1798306060.3749444,
-    "1827": 1798223263.8306658,
+    "1827": 1798309666.3261805,
     "0912": 1798276381.7615788,
     "1942": 1798227772.6935816,
     "1039": 1798281587.557148,
@@ -1166,6 +1176,10 @@
       [
         1798307609.7,
         "feed"
+      ],
+      [
+        1798309765.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1307,12 +1321,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Trabzonspor'a Paul Onuachu piyangosu. Yeni adresi ve bonservis ücreti...",
-      "s": "Trabzonspor'da ara transfer dönemi yaklaşırken dikkat çeken gelişmeler yaşanıyor. Bordo-mavililer geçen sezon gösterdiği performanstan uzak kalan Paul Onuachu ile vedalaşmaya hazırlanıyor. Son dönemde gözden düşen 32 yaşındaki Nijeryalı gol",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-24",
       "t": "Emre Belözoğlu, Aziz Yıldırım ile yaptığı transfer zirvesinde Ademola Lookman'ı takımda görmek istediğini belirtti",
@@ -1611,6 +1619,12 @@
       "t": "Trabzonspor'dan Muhammed Salah paylaşımı",
       "s": "Trabzonspor kulübü, yaz transfer döneminde kadroya kattığı Muhammed Salah hakkında resmi sosyal medya hesabı üzerinden paylaşım yaptı. Mısırlı futbolcu, sergilediği performansla bordo-mavili taraftarların sevgisini kazandı. Kulüp, oyuncunun",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
+      "s": "Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında Beşiktaş Fuzul, sahasında Körfez Basket'i 101-87 yendi.",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1642,8 +1656,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 120,
-      "other": 48
+      "publish": 123,
+      "other": 49
     }
   },
   "video_specials": {
@@ -2096,10 +2110,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 31,
+        "onay": 32,
         "duzeltme": 2,
         "engel": 7,
-        "ikinci": 21,
+        "ikinci": 22,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1,
           "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2146,6 +2160,12 @@
           "maverickssunsmaverickssuns",
           "netspelicansnetspelicans",
           "wizardstrailblazerswizardstrailblazers"
+        ]
+      },
+      {
+        "gun": "2026-12-26",
+        "maclar": [
+          "beşiktaşfuzul10187körfezbasketbeşiktaşfuzul10187körfezbasket"
         ]
       }
     ],
@@ -2304,6 +2324,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Yarın ne var? 27 Aralık Pazar maç programı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
