@@ -4291,6 +4291,12 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
     return post_ok or story_ok
 
 
+def try_night_results_reel_turn(now_tr: datetime, data: dict) -> bool:
+    """Gece yarısından sonraki Reels turu da Gecenin Sonuçları'nı dener: 23:00 maçları 01:00'de bitiyor, o saatten
+    sonra yalnız Reels turu kalıyordu ve 02:30 sessizliği yüzünden sonuçlar sabaha sarkıyordu (26.12.2026)."""
+    return now_tr.hour < 3 and try_football_results("breaking", now_tr, data)
+
+
 def run_football_results_demo(now_tr: datetime, data: dict) -> None:
     """Yalnız deneme modu (workflow: mode=gecenin_sonuclari + dry_run): dünün sonuçları, sabah turundaki gibi."""
     if not DRY_RUN:
@@ -8777,6 +8783,8 @@ def main():
         if mode in ("post", "breaking") and son_denetim.run_special(try_club_announcement, mode, now_tr, data):
             return
     elif mode == "reel":
+        if son_denetim.run_special(try_night_results_reel_turn, now_tr, data):
+            return
         # Gecenin son Reels turunda seri önce gelir (biten maçın skoru zaten ilk maddesi); skor kartı sonraki turda çıkar
         if (now_tr.hour == 23 or now_tr.hour <= 2) and try_daily_series_reel(now_tr, data):
             return

@@ -131,6 +131,11 @@ bot.publish_story = lambda u: False
 for _ in range(3):
     assert run("breaking", at(22, 8, 56), data)[0] is False
 check("daily_scores" in data["special_days"][DAY], "reddedilen gönderi en çok 3 kez denenir")
+_orig, calls = bot.try_football_results, []
+bot.try_football_results = lambda mode, now, d: calls.append(mode) or True
+check(bot.try_night_results_reel_turn(at(22, 1, 23), {}) and calls == ["breaking"], "gece yarısı sonrası Reels turu sonuçları dener")
+check(not bot.try_night_results_reel_turn(at(22, 23, 39), {}) and len(calls) == 1, "akşam Reels turu sonuçlara ayrılmaz")
+bot.try_football_results = _orig
 data = {}
 check(bot.football_results_due(data, at(21, 23, 22)) and not bot.football_results_due(data, at(21, 18)), "sınır doluyken yalnız kendi saatinde")
 
