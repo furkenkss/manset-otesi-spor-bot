@@ -188,19 +188,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/26/transfer-haberi-galatasarayda-3-yillik-imza-anlasma-saglandi",
     "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi",
     "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897",
-    "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi"
+    "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi",
+    "https://www.ntvspor.net/futbol/galeri-kocaelispor-baskani-recep-duruldan-gundem-yaratacak-tff-aciklamasi-435413"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı",
-      "title_orig": "Dursun Özbek'ten Okan Buruk kararı: Yıllar önceki o sözü hatırlattı",
-      "sum": "Galatasaray Başkanı Dursun Özbek, Ekol TV'de yaptığı açıklamalarda takımın teknik direktörü Okan Buruk'un geleceği hakkında da konuştu. 2022'de Okan Hoca ile konuşurken, başkan olduktan sonra buluştuk, 'Bak Okan Hoca, benim için en önemli ş",
-      "link": "https://www.ntvspor.net/futbol/galeri-dursun-ozbekten-okan-buruk-karari-yillar-onceki-o-sozu-hatirlatti-435382",
-      "img": "https://images.ntvspor.net/images/45566-134883.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "1. LİG",
       "source": "A Spor",
@@ -379,6 +370,15 @@
       "link": "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi",
       "img": "https://iaaspr.tmgrup.com.tr/b9351d/1200/1200/57/0/609/552?u=https://iaspr.tmgrup.com.tr/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi-1798294948155.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması",
+      "sum": "Kocaelispor Başkanı Recep Durul, Türk futbolunda son zamanlarda bir adalet ve şeffaflık olduğunu belirtti. TFF Başkanı İbrahim Hacıosmanoğlu döneminin en istikrarlı dönemlerden biri olduğunu ifade eden Durul, Türk futboluna en uygun sistemi",
+      "link": "https://www.ntvspor.net/futbol/galeri-kocaelispor-baskani-recep-duruldan-gundem-yaratacak-tff-aciklamasi-435413",
+      "img": "https://images.ntvspor.net/images/05464653-793585.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -437,14 +437,14 @@
     "2026-12-26": {
       "reels": 8,
       "posts": 4,
-      "stories": 10,
+      "stories": 11,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-26T18:12:53.369222+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -791,6 +791,19 @@
         "villa"
       ],
       "title": "Aston Villa evinde Leeds United'ı devirdi!"
+    },
+    {
+      "ts": 1798298889.9393177,
+      "kw": [
+        "açıklaması",
+        "başkanı",
+        "durul",
+        "gündem",
+        "kocaelispor",
+        "recep",
+        "yaratacak"
+      ],
+      "title": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması"
     }
   ],
   "posted_scores": [
@@ -835,7 +848,7 @@
     "0612": 1798265570.4521055,
     "1242": 1798288969.2383344,
     "1512": 1798297973.370566,
-    "1524": 1798212289.9378762,
+    "1524": 1798298690.0014153,
     "breaking-16": 1798215161.5046346,
     "1642": 1798216967.1766243,
     "0742": 1798270967.7244256,
@@ -876,10 +889,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798125450.0,
-        "feed"
-      ],
       [
         1798126122.7,
         "story"
@@ -1127,6 +1136,10 @@
       [
         1798298218.4,
         "feed"
+      ],
+      [
+        1798298889.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1137,8 +1150,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798294663.4,
-      "usage": 34,
+      "ts": 1798298690.0,
+      "usage": 37,
       "total": 100
     },
     "last_tagset": "8169ce7157",
@@ -1268,12 +1281,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu",
-      "s": "Sarı-lacivertli kulübün internet sitesinden yapılan açıklamada, Türk futbolunda son dönemde yaşanan yönetim krizlerine ve yapısal sorunlara dikkati çekilerek dört başlık altında çözüm önerileri kamuoyuyla paylaşıldı. Yasa dışı bahis, futbol",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-24",
       "t": "Galatasaray'da istifa kararı KAP'a bildirildi",
@@ -1572,6 +1579,12 @@
       "t": "Aston Villa evinde Leeds United'ı devirdi",
       "s": "İngiltere Premier Lig 17. hafta maçında Aston Villa, sahasında Leeds United'ı 2-0 mağlup etti. Ev sahibi ekibe galibiyeti getiren goller 16. dakikada Nicolas Jackson ve 28. dakikada Ilia Gruev'in kendi kalesine attığı golle geldi. Bu sonuçl",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması",
+      "s": "Kocaelispor Başkanı Recep Durul, Türk futbolunda son zamanlarda bir adalet ve şeffaflık olduğunu belirtti. TFF Başkanı İbrahim Hacıosmanoğlu döneminin en istikrarlı dönemlerden biri olduğunu ifade eden Durul, Türk futboluna en uygun sistemi",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1603,8 +1616,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 95,
-      "other": 38
+      "publish": 98,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2057,10 +2070,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 24,
+        "onay": 25,
         "duzeltme": 2,
         "engel": 4,
-        "ikinci": 14
+        "ikinci": 15
       }
     },
     "listeler": [
@@ -2213,6 +2226,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Aston Villa evinde Leeds United'ı devirdi"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
