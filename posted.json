@@ -190,19 +190,11 @@
     "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897",
     "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi",
     "https://www.ntvspor.net/futbol/galeri-kocaelispor-baskani-recep-duruldan-gundem-yaratacak-tff-aciklamasi-435413",
-    "https://www.aspor.com.tr/voleybol/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus"
+    "https://www.aspor.com.tr/voleybol/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus",
+    "https://www.ntvspor.net/futbol/galeri-brighton-fulham-deplasmaninda-farkli-kazandi-435418",
+    "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Fotomaç",
-      "title": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı",
-      "title_orig": "Aleksey Batrakov'a transfer engeli! Menajeri resmen açıkladı",
-      "sum": "Galatasaray'ın orta saha oyuncusu Aleksey Batrakov'un menajeri Vladimir Kuzmichev, Rus pasaportuna sahip olmasının İngiltere ve Almanya başta olmak üzere Avrupa'nın önde gelen kulüplerine transferinde engel teşkil edebileceğini belirtti. Ku",
-      "link": "https://www.fotomac.com.tr/galatasaray/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi",
-      "img": "https://iaftm.tmgrup.com.tr/268447/1200/675/0/33/800/483?u=https://iftm.tmgrup.com.tr/2026/12/25/aleksey-batrakova-transfer-engeli-menajeri-resmen-acikladi-1798213118991.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -380,6 +372,16 @@
       "link": "https://www.aspor.com.tr/voleybol/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus",
       "img": "https://iaaspr.tmgrup.com.tr/f41da6/1200/1200/189/0/533/343?u=https://iaspr.tmgrup.com.tr/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus-1798299909388.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Hürriyet Spor",
+      "title": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti",
+      "title_orig": "Brighton, Londra'da farklı kazandı! Ferdi Kadıoğlu...",
+      "sum": "Premier Lig'in 17. haftasında Brighton, deplasmanda Fulham'ı 4-0 yendi. Brighton'ın gollerini 6 ve 50. dakikalarda Jack Hinshelwood, 57. dakikada Charalampos Kostoulas ve 90. dakikada Yasin Ayari kaydetti. Bu sonuçla Brighton puanını 33'e y",
+      "link": "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127",
+      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b2ff60b9a08a601f67d6b15.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -437,15 +439,15 @@
     },
     "2026-12-26": {
       "reels": 9,
-      "posts": 5,
+      "posts": 6,
       "stories": 12,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T19:42:47.700857+03:00",
+  "last_post_iso": "2026-12-26T20:27:40.373772+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "VOLEYBOL",
+  "last_source": "Hürriyet Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -818,6 +820,18 @@
         "medicana"
       ],
       "title": "Fenerbahçe Medicana'dan Altekma deplasmanında geri dönüş"
+    },
+    {
+      "ts": 1798306275.4441345,
+      "kw": [
+        "brighton",
+        "farklı",
+        "ferdi",
+        "kadıoğlu",
+        "kazandı",
+        "londra"
+      ],
+      "title": "Brighton, Londra'da farklı kazandı! Ferdi Kadıoğlu..."
     }
   ],
   "posted_scores": [
@@ -866,7 +880,7 @@
     "breaking-16": 1798302256.1377728,
     "1642": 1798303367.702049,
     "0742": 1798270967.7244256,
-    "1727": 1798219700.3187242,
+    "1727": 1798306060.3749444,
     "1827": 1798223263.8306658,
     "0912": 1798276381.7615788,
     "1942": 1798227772.6935816,
@@ -1158,6 +1172,10 @@
       [
         1798303751.3,
         "feed"
+      ],
+      [
+        1798306275.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1172,14 +1190,14 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "96e5ff167b",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -1265,6 +1283,10 @@
       [
         1798303751.3,
         "213358fea73d4f56"
+      ],
+      [
+        1798306275.1,
+        "7f925b9dc2493f02"
       ]
     ],
     "cooldown_warmup": true,
@@ -1299,12 +1321,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Alperen Şengün'den, Philadelphia 76ers'a karşı double double!",
-      "s": "NBA'de normal sezon heyecanı 15 maçla devam etti. Houston Rockets, Xfinity Mobile Arena'da karşılaştığı Philadelphia 76ers'ı 124-97 mağlup ederek 22. galibiyetini elde etti. Houston'da milli basketbolcu Alperen Şengün, 27 sayı, 11 ribaund v",
-      "c": "NBA"
-    },
     {
       "d": "2026-12-24",
       "t": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu",
@@ -1603,6 +1619,12 @@
       "t": "Fenerbahçe Medicana'dan Altekma deplasmanında geri dönüş",
       "s": "Voleybol SMS Grup Efeler Ligi'nin 12. haftasında Fenerbahçe Medicana, deplasmanda Altekma'yı 3-1 yendi. TVF Atatürk Voleybol Spor Kompleksi'nde oynanan maçın setleri 25-23, 19-25, 23-25 ve 17-25 sona erdi. İlk seti kaybeden sarı-lacivertlil",
       "c": "VOLEYBOL"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti",
+      "s": "Premier Lig'in 17. haftasında Brighton, deplasmanda Fulham'ı 4-0 yendi. Brighton'ın gollerini 6 ve 50. dakikalarda Jack Hinshelwood, 57. dakikada Charalampos Kostoulas ve 90. dakikada Yasin Ayari kaydetti. Bu sonuçla Brighton puanını 33'e y",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1634,8 +1656,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 110,
-      "other": 44
+      "publish": 114,
+      "other": 45
     }
   },
   "video_specials": {
@@ -2088,10 +2110,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 28,
+        "onay": 29,
         "duzeltme": 2,
         "engel": 5,
-        "ikinci": 18,
+        "ikinci": 19,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
         }
@@ -2280,6 +2302,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Fenerbahçe Medicana'dan Altekma deplasmanında geri dönüş"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2372,6 +2399,10 @@
       [
         1798303783.4,
         "1180455421259339"
+      ],
+      [
+        1798306294.0,
+        "1169416902457690"
       ]
     ]
   },
@@ -2569,6 +2600,10 @@
       ],
       [
         1798303790.4,
+        "ok"
+      ],
+      [
+        1798306297.8,
         "ok"
       ]
     ],
