@@ -182,17 +182,13 @@
     "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
     "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540",
     "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864",
-    "https://www.fotospor.com.tr/spor-toto-super-lig/fenerbahce-etkinligine-katilmisti-konyasporda-flas-istifa-720205"
+    "https://www.fotospor.com.tr/spor-toto-super-lig/fenerbahce-etkinligine-katilmisti-konyasporda-flas-istifa-720205",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-transferde-kotu-haber-bunu-kimse-beklemiyordu",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/26/transfer-haberi-al-shababdan-paul-onuachu-aciklamasi",
+    "https://www.aspor.com.tr/galatasaray/2026/12/26/transfer-haberi-galatasarayda-3-yillik-imza-anlasma-saglandi",
+    "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Anadolu Ajansı",
-      "title": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti",
-      "sum": "Bahçeşehir Koleji, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında konuk ettiği Trabzonspor'u 101-79 yendi. Ligin zirvesindeki ev sahibi ekip bu sonuçla 11. galibiyetini alırken, Trabzonspor ise 8. yenilgisini yaşadı.",
-      "link": "https://www.aa.com.tr/tr/spor/bahcesehir-koleji-trabzonsporu-101-79-maglup-etti/4171291",
-      "d": "2026-12-25"
-    },
     {
       "category": "KADIN BASKETBOLU",
       "source": "Fotospor",
@@ -368,6 +364,16 @@
       "sum": "Trendyol Süper Lig ekiplerinden TÜMOSAN Konyaspor'da kulübün genel sekreteri ve basın sözcüsü Cengiz Yönet görevlerinden istifa ettiğini duyurdu.",
       "link": "https://www.fotospor.com.tr/spor-toto-super-lig/fenerbahce-etkinligine-katilmisti-konyasporda-flas-istifa-720205",
       "d": "2026-12-26"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı",
+      "title_orig": "Galatasaray'da flaş transfer gelişmesi! Resmi görüşmeler başladı",
+      "sum": "Galatasaray, ara transfer dönemi çalışmaları kapsamında CSKA Moskova forması giyen Matvey Kislyak'ın transferi için Rus kulübü ile resmi görüşmelere başladı. CSKA Moskova ilk görüşmede 21 yaşındaki oyuncu için 35 milyon avro bonservis bedel",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi",
+      "img": "https://iaaspr.tmgrup.com.tr/fb9197/1200/1200/283/0/957/675?u=https://iaspr.tmgrup.com.tr/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi-1798282452794.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -426,14 +432,14 @@
     "2026-12-26": {
       "reels": 7,
       "posts": 3,
-      "stories": 9,
+      "stories": 10,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-26T16:24:52.613808+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Fotospor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -494,34 +500,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798208996.4141676,
-      "kw": [
-        "dahi",
-        "düşünmek",
-        "endrick",
-        "galatasaray",
-        "gelen",
-        "görünce",
-        "istemedi",
-        "süre",
-        "teklifi"
-      ],
-      "title": "Ve Endrick, Galatasaray'dan gelen teklifi görünce düşünmek için süre dahi istemedi"
-    },
-    {
-      "ts": 1798209746.5313783,
-      "kw": [
-        "başlangıç",
-        "doğan",
-        "ertuğrul",
-        "müjdesi",
-        "richarlison",
-        "sadece",
-        "transfer"
-      ],
-      "title": "Ertuğrul Doğan'dan transfer müjdesi! \"Richarlison sadece başlangıç\""
-    },
     {
       "ts": 1798220586.9524183,
       "kw": [
@@ -773,6 +751,19 @@
         "konyaspor"
       ],
       "title": "Fenerbahçe etkinliğine katılmıştı! Konyaspor'da flaş istifa!"
+    },
+    {
+      "ts": 1798296181.8401108,
+      "kw": [
+        "başladı",
+        "flaş",
+        "galatasaray",
+        "gelişmesi",
+        "görüşmeler",
+        "resmi",
+        "transfer"
+      ],
+      "title": "Galatasaray'da flaş transfer gelişmesi! Resmi görüşmeler başladı"
     }
   ],
   "posted_scores": [
@@ -811,7 +802,7 @@
     "breaking-06": 1798266229.1931577,
     "1324": 1798291492.6154363,
     "breaking-14": 1798295030.3569427,
-    "1427": 1798208858.0666623,
+    "1427": 1798295335.0643036,
     "1912": 1798225991.126265,
     "0542": 1798263773.0036821,
     "0612": 1798265570.4521055,
@@ -858,14 +849,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798122635.1,
-        "story"
-      ],
-      [
-        1798123261.4,
-        "feed"
-      ],
       [
         1798125450.0,
         "feed"
@@ -1105,6 +1088,10 @@
       [
         1798295211.4,
         "feed"
+      ],
+      [
+        1798296181.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1242,12 +1229,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Galatasaraylı yıldızın menajerinden transfer itirafı. \"Türkiye'den isteyenler var\"",
-      "s": "Galatasaray'da ara transfer döneminim başlamasına az bir süre kala çalışmalar tüm hızıyla devam ediyor. Sarı-kırmızılılarda gelecek ve gidecek oyuncularla ilgili planlamalar sürüyor. Öte yandan Cimbom'un yıldız futbolcusu hakkında dikkat çe",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-24",
       "t": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak",
@@ -1546,6 +1527,12 @@
       "t": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
       "s": "Trendyol Süper Lig ekiplerinden TÜMOSAN Konyaspor'da kulübün genel sekreteri ve basın sözcüsü Cengiz Yönet görevlerinden istifa ettiğini duyurdu.",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı",
+      "s": "Galatasaray, ara transfer dönemi çalışmaları kapsamında CSKA Moskova forması giyen Matvey Kislyak'ın transferi için Rus kulübü ile resmi görüşmelere başladı. CSKA Moskova ilk görüşmede 21 yaşındaki oyuncu için 35 milyon avro bonservis bedel",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1577,8 +1564,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 84,
-      "other": 35
+      "publish": 87,
+      "other": 36
     }
   },
   "video_specials": {
@@ -2031,10 +2018,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 21,
+        "onay": 22,
         "duzeltme": 2,
-        "engel": 3,
-        "ikinci": 11
+        "engel": 4,
+        "ikinci": 12
       }
     },
     "listeler": [
@@ -2172,6 +2159,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
