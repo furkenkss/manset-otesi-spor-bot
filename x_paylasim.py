@@ -174,6 +174,9 @@ X_MODELS = ("gemini-3.1-flash-lite",)   # son denetimin kullandığı ilk modeli
 _PROMPT = """Aşağıdaki onaylanmış Instagram açıklamasından X (Twitter) için Türkçe bir gönderi metni yaz.
 - İlk satır tek cümlelik güçlü bir giriş: haberin en çarpıcı gerçeğiyle başla (kim, ne oldu, varsa rakam/skor). Merak uyandırsın ama bilgiyi SAKLAMASIN; soru sorma.
 - Boş satır. Sonra ilk satırı TEKRAR ETMEYEN 1-2 kısa cümle: neden, ayrıntı, maçta golcüler. Ek bilgi yoksa yalnız ilk satırı yaz.
+- Okurun bir yakınına göndermek isteyeceği somut bilgiyi (kimi etkiliyor, ne zaman, kaç; maçta saat/kanal) açıklamada
+  varsa ilk satıra al. (X'in yayımladığı sıralama kodunda en ağır olumlu tepkiler gönderiyi paylaşmak, alıntılamak ve
+  yanıtlamak; 'ilgilenmiyorum' ve sessize alma ise ağır ceza: abartılı ya da boş cümle yazma.)
 - YALNIZ açıklamada yazan bilgileri kullan. İddia olanı kesin gibi yazma, yeni isim, rakam, yorum, tahmin ekleme.
 - En fazla {limit} karakter. Etiket, bağlantı, emoji, @hesap, takip/kaydet çağrısı, "işte", "flaş", "bomba", "şok", üç nokta YOK.
 Yalnız gönderi metnini döndür.
