@@ -417,8 +417,8 @@
     },
     "2026-12-26": {
       "reels": 3,
-      "posts": 0,
-      "stories": 2,
+      "posts": 1,
+      "stories": 3,
       "breaking": 0
     }
   },
@@ -470,7 +470,9 @@
       "nba_fixture_night",
       "weekend_guide"
     ],
-    "2026-12-26": []
+    "2026-12-26": [
+      "nba_results_morning"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
@@ -802,7 +804,7 @@
     "1427": 1798208858.0666623,
     "1912": 1798225991.126265,
     "0542": 1798263773.0036821,
-    "0612": 1798179172.8872368,
+    "0612": 1798265570.4521055,
     "1242": 1798202569.6461985,
     "1512": 1798211567.0334556,
     "1524": 1798212289.9378762,
@@ -846,14 +848,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798092942.1,
-        "feed"
-      ],
-      [
-        1798093068.5,
-        "story"
-      ],
       [
         1798094267.9,
         "feed"
@@ -1101,6 +1095,14 @@
       [
         1798264072.6,
         "feed"
+      ],
+      [
+        1798265758.3,
+        "feed"
+      ],
+      [
+        1798265950.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1115,7 +1117,7 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "1d6be600ed",
+    "last_tagset": "3c97797728",
     "recent_ctas": [
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1196,6 +1198,10 @@
       [
         1798264072.6,
         "bf6f72e87c59bc5c"
+      ],
+      [
+        1798265758.3,
+        "e3f20e30b2ec27c0"
       ]
     ],
     "cooldown_warmup": true,
@@ -1565,8 +1571,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 18,
-      "other": 13
+      "publish": 28,
+      "other": 15
     }
   },
   "video_specials": {
@@ -2019,10 +2025,22 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 5
+        "onay": 7,
+        "duzeltme": 1
       }
     },
-    "listeler": [],
+    "listeler": [
+      {
+        "gun": "2026-12-26",
+        "maclar": [
+          "76ers126104lakers76ers126104lakers",
+          "heat85131celticsheat85131celtics",
+          "nuggets116108warriorsnuggets116108warriors",
+          "spurs9391knicksspurs9391knicks",
+          "thunder114107timberwolvesthunder114107timberwolves"
+        ]
+      }
+    ],
     "yayinlar": [
       {
         "gun": "2026-12-26",
@@ -2048,6 +2066,16 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2128,6 +2156,10 @@
       [
         1798264107.8,
         "4632198317109318"
+      ],
+      [
+        1798265968.5,
+        "1754655839330687"
       ]
     ]
   },
@@ -2258,6 +2290,11 @@
       "17984745414173801",
       "18125714107955999",
       1798220026.8
+    ],
+    [
+      "18098076827299583",
+      "18509257039098566",
+      1798265950.6
     ]
   ],
   "yarin": {
