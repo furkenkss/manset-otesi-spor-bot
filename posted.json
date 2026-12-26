@@ -421,7 +421,7 @@
     "2026-12-26": {
       "reels": 3,
       "posts": 2,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
@@ -482,7 +482,9 @@
       "story_mac|18:00|ipswichtown|brentford",
       "story_mac|18:00|tottenham|bournemouth",
       "story_mac|20:30|hullcity|liverpool",
-      "story_mac|23:00|newcastle|mancity"
+      "story_mac|23:00|newcastle|mancity",
+      "story_mac|23:00|newcastleunited|manchestercity",
+      "matchday"
     ]
   },
   "used_legends": [],
@@ -811,7 +813,7 @@
     "1524": 1798212289.9378762,
     "breaking-16": 1798215161.5046346,
     "1642": 1798216967.1766243,
-    "0742": 1798184568.4322371,
+    "0742": 1798270967.7244256,
     "1727": 1798219700.3187242,
     "1827": 1798223263.8306658,
     "0912": 1798189998.9282,
@@ -849,14 +851,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798097338.6,
-        "feed"
-      ],
-      [
-        1798097474.3,
-        "story"
-      ],
       [
         1798098330.7,
         "story"
@@ -1103,6 +1097,10 @@
       ],
       [
         1798267224.9,
+        "story"
+      ],
+      [
+        1798271119.3,
         "story"
       ]
     ],
@@ -1572,8 +1570,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 36,
-      "other": 18
+      "publish": 40,
+      "other": 19
     }
   },
   "video_specials": {
@@ -2026,7 +2024,7 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 9,
+        "onay": 10,
         "duzeltme": 2,
         "engel": 3
       }
@@ -2052,6 +2050,12 @@
           "newcastlemancitynewcastlemancity",
           "tottenhambournemouthtottenhambournemouth",
           "ıpswichtownbrentfordipswichtownbrentford"
+        ]
+      },
+      {
+        "gun": "2026-12-26",
+        "maclar": [
+          "newcastleunitedmanchestercitynewcastleunitedmanchestercity"
         ]
       }
     ],
@@ -2095,6 +2099,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "26.12.2026 Maç Programı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": ""
       },
       {
         "gun": "2026-12-26",
