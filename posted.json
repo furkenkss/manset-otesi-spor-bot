@@ -186,17 +186,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-transferde-kotu-haber-bunu-kimse-beklemiyordu",
     "https://www.aspor.com.tr/trabzonspor/2026/12/26/transfer-haberi-al-shababdan-paul-onuachu-aciklamasi",
     "https://www.aspor.com.tr/galatasaray/2026/12/26/transfer-haberi-galatasarayda-3-yillik-imza-anlasma-saglandi",
-    "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi",
+    "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897"
   ],
   "today_items": [
-    {
-      "category": "KADIN BASKETBOLU",
-      "source": "Fotospor",
-      "title": "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
-      "sum": "Halkbank Kadınlar Basketbol Türkiye Kupası yarı finalinde Galatasaray Çağdaş Faktoring, BOTAŞ'ı 77-56 mağlup etti. Bu sonuçla sarı-kırmızılı ekip adını finale yazdırdı.",
-      "d": "2026-12-25",
-      "seri": true
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -374,6 +367,15 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi",
       "img": "https://iaaspr.tmgrup.com.tr/fb9197/1200/1200/283/0/957/675?u=https://iaspr.tmgrup.com.tr/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi-1798282452794.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Sözcü Spor",
+      "title": "Galatasaray MCT Technic'ten 12 farklık galibiyet",
+      "sum": "Galatasaray MCT Technic, Basketbol Süper Ligi'nin 13. haftasında sahasında Türk Telekom'u 87-75 mağlup etti. Bu sonuçla sarı-kırmızılı ekip ligdeki 7. galibiyetini elde ederken, Türk Telekom 5. mağlubiyetini yaşadı.",
+      "link": "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/290jpg-kO2DjAf__kKiiayYjpz7jA.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -431,15 +433,15 @@
     },
     "2026-12-26": {
       "reels": 7,
-      "posts": 3,
+      "posts": 4,
       "stories": 10,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T16:24:52.613808+03:00",
+  "last_post_iso": "2026-12-26T17:43:35.969745+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Sözcü Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -764,6 +766,16 @@
         "transfer"
       ],
       "title": "Galatasaray'da flaş transfer gelişmesi! Resmi görüşmeler başladı"
+    },
+    {
+      "ts": 1798296798.8910139,
+      "kw": [
+        "farklık",
+        "galatasaray",
+        "galibiyet",
+        "technic"
+      ],
+      "title": "Galatasaray MCT Technic'ten 12 farklık galibiyet"
     }
   ],
   "posted_scores": [
@@ -837,7 +849,7 @@
     "0724": 1798269888.193126,
     "1212": 1798287172.6005466,
     "1603": 1798214648.2473037,
-    "1433": 1798209230.169205,
+    "1433": 1798296215.9716387,
     "breaking-20": 1798230405.7439146,
     "breaking-17": 1798133669.8768315,
     "1739": 1798220622.3045352,
@@ -1092,6 +1104,10 @@
       [
         1798296181.5,
         "story"
+      ],
+      [
+        1798296798.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1106,20 +1122,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "12ff644a71",
+    "last_tagset": "fa3f1fcb26",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798209746.4,
-        "956cc08fed4f02ca"
-      ],
       [
         1798214897.6,
         "e8b7737fa8e50862"
@@ -1195,6 +1207,10 @@
       [
         1798295211.4,
         "89b0a6bffdfa5d23"
+      ],
+      [
+        1798296798.8,
+        "4429ed64fe5ff604"
       ]
     ],
     "cooldown_warmup": true,
@@ -1229,12 +1245,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Basketbol Süper Ligi'nde 13. haftanın perdesi yarın açılacak",
-      "s": "Haftanın açılış müsabakasında Bahçeşehir Koleji, Trabzonspor'u konuk edecek. Sinan Erdem Spor Salonu'ndaki mücadele, saat 19.00'da başlayacak. Türkiye Basketbol Federasyonunun açıklamasına göre, ligde 13. haftanın programı şöyle: 19.00 Bahç",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-24",
       "t": "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
@@ -1533,6 +1543,12 @@
       "t": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı",
       "s": "Galatasaray, ara transfer dönemi çalışmaları kapsamında CSKA Moskova forması giyen Matvey Kislyak'ın transferi için Rus kulübü ile resmi görüşmelere başladı. CSKA Moskova ilk görüşmede 21 yaşındaki oyuncu için 35 milyon avro bonservis bedel",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Galatasaray MCT Technic'ten 12 farklık galibiyet",
+      "s": "Galatasaray MCT Technic, Basketbol Süper Ligi'nin 13. haftasında sahasında Türk Telekom'u 87-75 mağlup etti. Bu sonuçla sarı-kırmızılı ekip ligdeki 7. galibiyetini elde ederken, Türk Telekom 5. mağlubiyetini yaşadı.",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1564,8 +1580,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 87,
-      "other": 36
+      "publish": 91,
+      "other": 37
     }
   },
   "video_specials": {
@@ -2018,10 +2034,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 22,
+        "onay": 23,
         "duzeltme": 2,
         "engel": 4,
-        "ikinci": 12
+        "ikinci": 13
       }
     },
     "listeler": [
@@ -2164,6 +2180,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Galatasaray MCT Technic'ten 12 farklık galibiyet"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2173,10 +2194,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798209782.8,
-        "2396164364473497"
-      ],
       [
         1798215103.2,
         "1844626063505034"
@@ -2252,6 +2269,10 @@
       [
         1798295232.8,
         "4669807136586479"
+      ],
+      [
+        1798296832.5,
+        "1216753534358587"
       ]
     ]
   },
@@ -2428,6 +2449,10 @@
       ],
       [
         1798295235.8,
+        "ok"
+      ],
+      [
+        1798296835.0,
         "ok"
       ]
     ],
