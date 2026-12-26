@@ -187,17 +187,10 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/26/transfer-haberi-al-shababdan-paul-onuachu-aciklamasi",
     "https://www.aspor.com.tr/galatasaray/2026/12/26/transfer-haberi-galatasarayda-3-yillik-imza-anlasma-saglandi",
     "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi",
-    "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897"
+    "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897",
+    "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
-      "sum": "Kulüpler Birliği Başkanı Ertuğrul Doğan, Süper Lig kulüpleriyle yapılan toplantı sonrasında yabancı kuralı konusunda henüz ortak bir karar olmadığını belirtti. TFF'nin kuralına karşı kulüplerin itirazı bulunduğunu söyleyen Doğan, kulüplerin",
-      "d": "2026-12-25",
-      "seri": true
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -376,6 +369,16 @@
       "link": "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/290jpg-kO2DjAf__kKiiayYjpz7jA.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Aston Villa evinde Leeds United'ı devirdi",
+      "title_orig": "Aston Villa evinde Leeds United'ı devirdi!",
+      "sum": "İngiltere Premier Lig 17. hafta maçında Aston Villa, sahasında Leeds United'ı 2-0 mağlup etti. Ev sahibi ekibe galibiyeti getiren goller 16. dakikada Nicolas Jackson ve 28. dakikada Ilia Gruev'in kendi kalesine attığı golle geldi. Bu sonuçl",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi",
+      "img": "https://iaaspr.tmgrup.com.tr/b9351d/1200/1200/57/0/609/552?u=https://iaspr.tmgrup.com.tr/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi-1798294948155.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -432,16 +435,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 7,
+      "reels": 8,
       "posts": 4,
       "stories": 10,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T17:43:35.969745+03:00",
+  "last_post_iso": "2026-12-26T18:12:53.369222+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -776,6 +779,18 @@
         "technic"
       ],
       "title": "Galatasaray MCT Technic'ten 12 farklık galibiyet"
+    },
+    {
+      "ts": 1798298218.568858,
+      "kw": [
+        "aston",
+        "devirdi",
+        "evinde",
+        "leeds",
+        "united",
+        "villa"
+      ],
+      "title": "Aston Villa evinde Leeds United'ı devirdi!"
     }
   ],
   "posted_scores": [
@@ -819,7 +834,7 @@
     "0542": 1798263773.0036821,
     "0612": 1798265570.4521055,
     "1242": 1798288969.2383344,
-    "1512": 1798211567.0334556,
+    "1512": 1798297973.370566,
     "1524": 1798212289.9378762,
     "breaking-16": 1798215161.5046346,
     "1642": 1798216967.1766243,
@@ -1108,6 +1123,10 @@
       [
         1798296798.8,
         "feed"
+      ],
+      [
+        1798298218.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1122,14 +1141,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "fa3f1fcb26",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1211,6 +1230,10 @@
       [
         1798296798.8,
         "4429ed64fe5ff604"
+      ],
+      [
+        1798298218.4,
+        "3c715ef7bc6482e9"
       ]
     ],
     "cooldown_warmup": true,
@@ -1243,14 +1266,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
-      "s": "Trendyol Süper Lig'e verilen arayı lider olarak tamamlayan Galatasaray'da önemli gelişmeler yaşanıyor. Sarı-kırmızılılarda ara transfer döneminin başlamasına kısa bir süre kala temaslar hız kazandı. Teknik Direktör Okan Buruk'un raporu doğr",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-24",
       "t": "Fenerbahçe Kulübü, Türk futbolunda köklü reform yapılması çağrısında bulundu",
@@ -1549,6 +1566,12 @@
       "t": "Galatasaray MCT Technic'ten 12 farklık galibiyet",
       "s": "Galatasaray MCT Technic, Basketbol Süper Ligi'nin 13. haftasında sahasında Türk Telekom'u 87-75 mağlup etti. Bu sonuçla sarı-kırmızılı ekip ligdeki 7. galibiyetini elde ederken, Türk Telekom 5. mağlubiyetini yaşadı.",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Aston Villa evinde Leeds United'ı devirdi",
+      "s": "İngiltere Premier Lig 17. hafta maçında Aston Villa, sahasında Leeds United'ı 2-0 mağlup etti. Ev sahibi ekibe galibiyeti getiren goller 16. dakikada Nicolas Jackson ve 28. dakikada Ilia Gruev'in kendi kalesine attığı golle geldi. Bu sonuçl",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1580,8 +1603,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 91,
-      "other": 37
+      "publish": 95,
+      "other": 38
     }
   },
   "video_specials": {
@@ -2034,10 +2057,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 23,
+        "onay": 24,
         "duzeltme": 2,
         "engel": 4,
-        "ikinci": 13
+        "ikinci": 14
       }
     },
     "listeler": [
@@ -2185,6 +2208,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Galatasaray MCT Technic'ten 12 farklık galibiyet"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Aston Villa evinde Leeds United'ı devirdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2273,6 +2301,10 @@
       [
         1798296832.5,
         "1216753534358587"
+      ],
+      [
+        1798298251.2,
+        "1223980983411105"
       ]
     ]
   },
@@ -2453,6 +2485,10 @@
       ],
       [
         1798296835.0,
+        "ok"
+      ],
+      [
+        1798298259.9,
         "ok"
       ]
     ],
