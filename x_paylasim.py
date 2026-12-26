@@ -57,7 +57,7 @@ def _key() -> str:
 
 
 def handle() -> str:
-    default = "mansetotesispor" if "spor" in os.environ.get("GITHUB_REPOSITORY", "") else "mansetotesi"
+    default = "mansetotesispor" if "spor" in os.environ.get("GITHUB_REPOSITORY", "") else "mansetotesitr"
     return (os.environ.get("BUFFER_X_HANDLE", "").strip() or default).lstrip("@").lower()
 
 

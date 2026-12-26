@@ -203,6 +203,10 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           FACEBOOK_REELS: ${{ vars.FACEBOOK_REELS }}
           FACEBOOK_PUBLISHER_VIDEO: ${{ vars.FACEBOOK_PUBLISHER_VIDEO }}
+          # X: yayınlanan gönderi Buffer ile X'e de gider (x_paylasim.py). Anahtar yoksa kapalı.
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_X_HANDLE: ${{ vars.BUFFER_X_HANDLE }}
+          X_PAYLASIM: ${{ vars.X_PAYLASIM }}
           # Maç sonu Reels'ini YouTube Shorts'a da yükler (youtube_mac_sonu.py); anahtarlar Shorts botuyla aynı. Boşsa kapalı.
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
