@@ -181,19 +181,10 @@
     "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
     "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
     "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540",
-    "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864"
+    "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864",
+    "https://www.fotospor.com.tr/spor-toto-super-lig/fenerbahce-etkinligine-katilmisti-konyasporda-flas-istifa-720205"
   ],
   "today_items": [
-    {
-      "category": "MİLLİ TAKIM",
-      "source": "Sözcü Spor",
-      "title": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı",
-      "title_orig": "‘Fenerbahçe stadında oynamayı hayal ederdim’",
-      "sum": "Suudi Arabistan ekiplerinden Al-Ahli'de forma giyen milli futbolcu Merih Demiral, çocukken Fenerbahçe stadında top toplayıcılık yaptığını ve Şükrü Saraçoğlu'nda oynamayı hayal ettiğini söyledi. Fenerbahçe'den teklif gelmesi durumunda Al-Ahl",
-      "link": "https://www.sozcu.com.tr/milli-yildizdan-olay-aciklama-fenerbahce-stadinda-oynamayi-hayal-ederdim-p393725",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19122826jpg-vij07S2UeU6qr-uRv_Tq5g.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -368,6 +359,15 @@
       "link": "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202612264346129643461284yukateldenizlibasketfenerbahcetarfinjpg-yMmk4t931k6U01O8Kgdw_g.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Fotospor",
+      "title": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
+      "title_orig": "Fenerbahçe etkinliğine katılmıştı! Konyaspor'da flaş istifa!",
+      "sum": "Trendyol Süper Lig ekiplerinden TÜMOSAN Konyaspor'da kulübün genel sekreteri ve basın sözcüsü Cengiz Yönet görevlerinden istifa ettiğini duyurdu.",
+      "link": "https://www.fotospor.com.tr/spor-toto-super-lig/fenerbahce-etkinligine-katilmisti-konyasporda-flas-istifa-720205",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -427,13 +427,13 @@
       "reels": 7,
       "posts": 3,
       "stories": 9,
-      "breaking": 0
+      "breaking": 1
     }
   },
   "last_post_iso": "2026-12-26T16:24:52.613808+03:00",
-  "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "BASKETBOL",
+  "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
+  "last_source": "Fotospor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -761,6 +761,18 @@
         "tarfin"
       ],
       "title": "Fenerbahçe Tarfin, Denizli'de farka koştu"
+    },
+    {
+      "ts": 1798295211.603737,
+      "kw": [
+        "etkinliğine",
+        "fenerbahçe",
+        "flaş",
+        "istifa",
+        "katılmıştı",
+        "konyaspor"
+      ],
+      "title": "Fenerbahçe etkinliğine katılmıştı! Konyaspor'da flaş istifa!"
     }
   ],
   "posted_scores": [
@@ -798,7 +810,7 @@
     "0504": 1798261490.1275797,
     "breaking-06": 1798266229.1931577,
     "1324": 1798291492.6154363,
-    "breaking-14": 1798208626.256677,
+    "breaking-14": 1798295030.3569427,
     "1427": 1798208858.0666623,
     "1912": 1798225991.126265,
     "0542": 1798263773.0036821,
@@ -846,10 +858,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798119016.5,
-        "feed"
-      ],
       [
         1798122635.1,
         "story"
@@ -1089,6 +1097,14 @@
       [
         1798291745.2,
         "feed"
+      ],
+      [
+        1798295082.0,
+        "story"
+      ],
+      [
+        1798295211.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1103,14 +1119,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "0cedd69438",
+    "last_tagset": "12ff644a71",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1188,6 +1204,10 @@
       [
         1798291745.2,
         "cc2356e0789bc70b"
+      ],
+      [
+        1798295211.4,
+        "89b0a6bffdfa5d23"
       ]
     ],
     "cooldown_warmup": true,
@@ -1222,12 +1242,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak",
-      "s": "Gazeteci Doğan Gündoğdu, Arda Turan'ı yakından takip eden bir Premier Lig kulübünün, nisan ayında teklif hazırlığında olduğunu yazdı. Turan, anlaşma sağlaması halinde dünyanın 12 numaralı ligi olan Ukrayna Premier Ligi'nden, 1 numaralı ligi",
-      "c": "FUTBOL"
-    },
     {
       "d": "2026-12-24",
       "t": "Galatasaraylı yıldızın menajerinden transfer itirafı. \"Türkiye'den isteyenler var\"",
@@ -1526,6 +1540,12 @@
       "t": "Fenerbahçe Tarfin, Denizli'de farka koştu",
       "s": "Fenerbahçe Tarfin, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında deplasmanda Yukatel Denizli Basket'i 74-98 mağlup etti. Pamukkale Üniversitesi Spor Salonu'nda oynanan maçı 24 sayı farkla kazanan sarı-lacivertli ekip ligdeki 10. g",
       "c": "BASKETBOL"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
+      "s": "Trendyol Süper Lig ekiplerinden TÜMOSAN Konyaspor'da kulübün genel sekreteri ve basın sözcüsü Cengiz Yönet görevlerinden istifa ettiğini duyurdu.",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1557,8 +1577,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 77,
-      "other": 33
+      "publish": 84,
+      "other": 35
     }
   },
   "video_specials": {
@@ -2011,10 +2031,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 19,
+        "onay": 21,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 9
+        "ikinci": 11
       }
     },
     "listeler": [
@@ -2142,6 +2162,16 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Fenerbahçe Tarfin, Denizli'de farka koştu"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2226,6 +2256,10 @@
       [
         1798291783.9,
         "1531883749056605"
+      ],
+      [
+        1798295232.8,
+        "4669807136586479"
       ]
     ]
   },
@@ -2298,7 +2332,7 @@
   },
   "yollar_ayrildi": {
     "son": {
-      "cerceve": "2026-12-24T15:10:59.426581+03:00",
+      "cerceve": "2026-12-26T17:24:43.327765+03:00",
       "kesim": "2026-12-24T18:27:11.754996+03:00",
       "poster": "2026-12-25T23:24:22.802254+03:00"
     }
@@ -2366,6 +2400,11 @@
       "18104328671403818",
       "18115845776179147",
       1798267224.9
+    ],
+    [
+      "18143053771635493",
+      "18137040742875374",
+      1798295082.1
     ]
   ],
   "yarin": {
@@ -2393,6 +2432,10 @@
       ],
       [
         1798291791.4,
+        "ok"
+      ],
+      [
+        1798295235.8,
         "ok"
       ]
     ],
