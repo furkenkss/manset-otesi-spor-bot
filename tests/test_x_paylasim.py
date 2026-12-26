@@ -65,9 +65,30 @@ def test_metin():
     assert "İki oldu." in uc and "Üç" not in uc and "http" not in uc
 
 
+def gemini(text):
+    def generate(payload, models=None):
+        assert models == x.X_MODELS
+        return R({"candidates": [{"content": {"parts": [{"text": text}]}}]}), models[0]
+    return generate
+
+
+def test_x_yazimi():
+    iyi = "Galatasaray ayrılığı resmen açıkladı.\n\nSarı-kırmızılılar oyuncuya teşekkür etti."
+    t = x.compose(CAPTION, gemini(iyi))
+    assert t.startswith(iyi) and "CC BY 4.0" in t and t.endswith("#Galatasaray #Transfer") and x.weight(t) <= 280
+    for kotu in ("Galatasaray, Icardi ile yollarını ayırdı.",        # açıklamada olmayan ad
+                 "Galatasaray 5 milyon euro aldı.",                   # olmayan sayı
+                 "Galatasaray'da oyuncu istifa etti.",                # olmayan iddia
+                 "Galatasaray'da neler oluyor?",                      # soru
+                 "İşte Galatasaray'da ayrılık.", "kelime " * 60):
+        assert x.compose(CAPTION, gemini(kotu)) == x.x_text(CAPTION), kotu
+    assert x.compose(CAPTION, lambda p, models=None: (None, "")) == x.x_text(CAPTION)
+
+
 def kur(tmp):
     os.environ.update(BUFFER_API_KEY="SECRETKEY", GITHUB_REPOSITORY="u/manset-otesi-spor-bot")
     os.environ.pop("DRY_RUN", None)
+    os.environ.pop("GEMINI_API_KEY", None)
     os.environ.pop("BUFFER_X_HANDLE", None)
     img = Path(tmp) / "k.jpg"
     img.write_bytes(b"jpg")

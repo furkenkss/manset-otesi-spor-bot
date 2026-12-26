@@ -29,6 +29,8 @@ from pathlib import Path
 
 import requests
 
+import gemini_client
+
 API = "https://api.buffer.com"
 UPLOAD = "https://uploads.buffer.com/uploads"
 STATE_KEY = "x_paylasim"
@@ -164,6 +166,81 @@ def x_text(caption: str) -> str:
     return text + added
 
 
+# ---------- X'e özgü yazım (furkan 26.12.2026: "X'te asıl ilgi çeken metindir") ----------
+
+X_MODELS = ("gemini-3.1-flash-lite",)   # son denetimin kullandığı ilk modelin kotasını yemesin
+_PROMPT = """Aşağıdaki onaylanmış Instagram açıklamasından X (Twitter) için Türkçe bir gönderi metni yaz.
+- İlk satır tek cümlelik güçlü bir giriş: haberin en çarpıcı gerçeğiyle başla (kim, ne oldu, varsa rakam/skor). Merak uyandırsın ama bilgiyi SAKLAMASIN; soru sorma.
+- Boş satır. Sonra ilk satırı TEKRAR ETMEYEN 1-2 kısa cümle: neden, ayrıntı, maçta golcüler. Ek bilgi yoksa yalnız ilk satırı yaz.
+- YALNIZ açıklamada yazan bilgileri kullan. İddia olanı kesin gibi yazma, yeni isim, rakam, yorum, tahmin ekleme.
+- En fazla {limit} karakter. Etiket, bağlantı, emoji, @hesap, takip/kaydet çağrısı, "işte", "flaş", "bomba", "şok", üç nokta YOK.
+Yalnız gönderi metnini döndür.
+
+AÇIKLAMA:
+{caption}"""
+_BANNED_RE = re.compile(r"https?:|www\.|[@#…]|\.\.\.|takip et|kaydet|profil|yorum yap|\b(?:işte|flaş|bomba|şok|inanılmaz)\b", re.I)
+_CLAIM_STEMS = ("resmen", "resmi", "kesinleş", "imzala", "açıkla", "duyur", "doğrula", "onayla", "hayatını kaybet", "istifa")
+_NUMBER_RE = re.compile(r"\d+(?:[.,:]\d+)*")
+
+
+def _lower(text: str) -> str:
+    return text.replace("İ", "i").replace("I", "ı").lower().replace("’", "'")
+
+
+def faithful(body: str, caption: str) -> bool:
+    """Yazılan metin açıklamada olmayan sayı, ad ya da kesinlik iddiası eklemiyor mu?"""
+    source = _lower(caption)
+    if not body or _BANNED_RE.search(body) or body.rstrip()[-1] not in ".!\"”'’0123456789" or "?" in body.split("\n")[0]:
+        return False
+    if not set(_NUMBER_RE.findall(body)) <= set(_NUMBER_RE.findall(caption)):
+        return False
+    low = _lower(body)
+    if any(stem in low and stem not in source for stem in _CLAIM_STEMS):
+        return False
+    for sentence in re.split(r"(?<=[.!?:])\s+|\n+", body):
+        words = [w.strip("\"“”'‘’(),.!;:-") for w in sentence.split()]
+        for i, word in enumerate(words):
+            if not word[:1].isupper():
+                continue
+            # cümle başı sıradan bir sözcük olabilir; ek almışsa ya da ardından büyük harf geliyorsa addır
+            if i == 0 and not ("'" in word or "’" in word or (len(words) > 1 and words[1][:1].isupper())):
+                continue
+            stem = _lower(word).split("'")[0]
+            if stem not in source and not (len(stem) > 5 and stem[:5] in source):
+                return False
+    return True
+
+
+def compose(caption: str, generate=None) -> str:
+    """X'e özgü metin; yazılamaz ya da açıklamaya sadık değilse kural tabanlı kısaltma."""
+    fallback = x_text(caption)
+    tags = list(dict.fromkeys(re.findall(r"#\w+", caption or "")))[:2]
+    credits = "\n".join(dict.fromkeys(line.strip() for line in (caption or "").split("\n")
+                                      if _ATTRIBUTION_RE.search(line.strip())))
+    credits = re.sub(r"(?:\s*[•|]\s*@\w+)|\s*https?://\S+|\s*#\w+", "", credits).strip()
+    limit = LIMIT - (weight(credits) + 2 if credits else 0)
+    payload = {"contents": [{"parts": [{"text": _PROMPT.format(limit=limit - 30, caption=caption)}]}],
+               "generationConfig": {"temperature": 0.4}}
+    try:
+        response, _ = (generate or gemini_client.generate_content)(payload, models=X_MODELS)
+        if response is None or response.status_code != 200:
+            return fallback
+        body = response.json()["candidates"][0]["content"]["parts"][0]["text"].strip().strip("`").strip()
+    except Exception as exc:
+        print(f"X metni yazılamadı ({type(exc).__name__}); kural metni kullanılıyor.")
+        return fallback
+    if weight(body) > limit or not faithful(body, caption):
+        print(f"X metni açıklamaya sadık değil ya da uzun; kural metni kullanılıyor: {body[:120]}")
+        return fallback
+    text = body + (f"\n\n{credits}" if credits else "")
+    added = ""
+    for tag in tags:
+        piece = (" " if added else "\n\n") + tag
+        if weight(text + added + piece) <= LIMIT:
+            added += piece
+    return text + added
+
+
 # ---------- sıra ----------
 
 def queue(caption: str, images=(), video=None) -> bool:
@@ -182,7 +259,7 @@ def queue(caption: str, images=(), video=None) -> bool:
             copy = folder / f"medya{i}{'.mp4' if is_video else '.jpg'}"
             shutil.copyfile(src, copy)
             files.append(copy)
-        _queue.append({"text": text, "files": files, "folder": folder})
+        _queue.append({"caption": caption, "text": text, "files": files, "folder": folder})
         return True
     except Exception as exc:
         print(f"::warning::X paylaşımı sıraya alınamadı: {type(exc).__name__}")
@@ -322,8 +399,9 @@ def _process(posted_path: Path, notify) -> None:
     if _dry():
         import dry_run
         for item in _queue:
-            dry_run._log({"api": "x", "step": "createPost", "handle": handle(), "text": item["text"],
-                          "weight": weight(item["text"]), "media": [f.suffix for f in item["files"]]})
+            text = compose(item["caption"])
+            dry_run._log({"api": "x", "step": "createPost", "handle": handle(), "text": text,
+                          "rule_text": item["text"], "weight": weight(text), "media": [f.suffix for f in item["files"]]})
         print(f"X (deneme modu): {len(_queue)} gönderi atılacaktı.")
         return
     if time.monotonic() - _started > MAX_RUN_AGE_SEC:
@@ -352,7 +430,7 @@ def _process(posted_path: Path, notify) -> None:
                 kind = "video" if f.suffix == ".mp4" else "image"
                 assets.append({kind: {"id": upload(f, state["org"])}})
             try:
-                create_post(state["channel"], assets, item["text"])
+                create_post(state["channel"], assets, compose(item["caption"]))
             except XError as exc:
                 if not exc.sure_not_sent:   # atılmış olabilir: sayılır, yeniden denenmez
                     state["log"].append([round(time.time(), 1), "?"])
