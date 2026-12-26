@@ -173,19 +173,10 @@
     "https://www.aa.com.tr/tr/spor/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-126-104-yendi/4171495",
     "https://www.aa.com.tr/tr/spor/samsunlu-para-milli-sporcu-kendisine-ait-avrupa-rekorunu-kirmak-istiyor/4171433",
     "https://www.sabah.com.tr/spor/basketbol/2026/12/26/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-yendi",
-    "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi"
+    "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
+    "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı",
-      "title_orig": "Transferin gözdesi Fenerbahçe yolunda! Resmi görüşmeler başladı",
-      "sum": "Fenerbahçe, sağ bek pozisyonu için Çaykur Rizespor'da forma giyen Mithat Pala'yı transfer listesinin ilk sırasına yazdı. Sarı-lacivertli kulüp, 26 yaşındaki oyuncu için Karadeniz ekibiyle görüşmelere başladı. Taraflar arasında hafta içinde ",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/25/transferin-gozdesi-fenerbahce-yolunda-resmi-gorusmeler-basladi",
-      "img": "https://iaaspr.tmgrup.com.tr/14c3a6/1200/1200/241/0/649/407?u=https://iaspr.tmgrup.com.tr/2026/12/25/transferin-gozdesi-fenerbahce-yolunda-resmi-gorusmeler-basladi-1798181929950.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "RESMİ TRANSFER",
       "source": "A Spor",
@@ -366,6 +357,16 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
       "img": "https://iaaspr.tmgrup.com.tr/f95a89/1200/1200/150/0/683/533?u=https://iaspr.tmgrup.com.tr/2026/12/26/nbade-adem-bonali-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi-1798269901970.jpeg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "NTV Spor",
+      "title": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor",
+      "title_orig": "5 milyon euroya bu transfer biter! Beşiktaş stoperini Brezilya'da buldu",
+      "sum": "Stoper transferi yapmak isteyen Beşiktaş, Palmeiras forması giyen Murilo ile ilgileniyor ve 5 milyon euroluk bonservis bedeli transferi cazip kılıyor. Galatasaray golcü transferi için Kader Meite ve George Illenikhena'yı gündemine aldı. Tra",
+      "link": "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
+      "img": "https://images.ntvspor.net/images/murilo-2-675982.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -422,16 +423,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 3,
+      "reels": 4,
       "posts": 2,
       "stories": 6,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T08:42:52.260403+03:00",
+  "last_post_iso": "2026-12-26T12:25:25.164289+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "A Spor",
-  "last_category": "NBA",
+  "last_source": "NTV Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -775,6 +776,20 @@
         "philadelphia"
       ],
       "title": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi!"
+    },
+    {
+      "ts": 1798277568.0433457,
+      "kw": [
+        "beşiktaş",
+        "biter",
+        "brezilya",
+        "buldu",
+        "euroya",
+        "milyon",
+        "stoperini",
+        "transfer"
+      ],
+      "title": "5 milyon euroya bu transfer biter! Beşiktaş stoperini Brezilya'da buldu"
     }
   ],
   "posted_scores": [
@@ -833,7 +848,7 @@
     "2117": 1798233461.6118815,
     "1313": 1798204427.7746646,
     "breaking-08": 1798273424.509177,
-    "0924": 1798190707.7503743,
+    "0924": 1798277125.1656244,
     "breaking-09": 1798276854.8964174,
     "breaking-10": 1798194234.1717207,
     "1139": 1798198791.0434566,
@@ -860,10 +875,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798104525.4,
-        "feed"
-      ],
       [
         1798108971.7,
         "story"
@@ -1107,6 +1118,10 @@
       [
         1798276485.1,
         "story"
+      ],
+      [
+        1798277567.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1121,14 +1136,14 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "55cff6b861",
+    "last_tagset": "2afb81508e",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
       [
@@ -1206,6 +1221,10 @@
       [
         1798267073.1,
         "fd39efc42781e56a"
+      ],
+      [
+        1798277567.9,
+        "5f71f5e6a4295c35"
       ]
     ],
     "cooldown_warmup": true,
@@ -1238,14 +1257,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret",
-      "s": "Fenerbahçeli milli futbolcu Kerem Aktürkoğlu, soykırımcı İsrail'in Filistin'de sürdürdüğü zulme sessiz kalmayarak anlamlı bir harekete imza attı. Sadece sahadaki performansıyla değil, toplumsal duyarlılığıyla da sık sık gündeme gelen başarı",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
@@ -1544,6 +1557,12 @@
       "t": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
       "s": "Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı 126-104 yendi. Sezonun 20. galibiyetini alan 76ers'ta Tyrese Maxey 29 sayıyla maçın en skoreri oldu. Diğer maçta San Antonio Spurs, New York Knicks'i 93-91 mağlup ederken Victor Wembanyam",
       "c": "NBA"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor",
+      "s": "Stoper transferi yapmak isteyen Beşiktaş, Palmeiras forması giyen Murilo ile ilgileniyor ve 5 milyon euroluk bonservis bedeli transferi cazip kılıyor. Galatasaray golcü transferi için Kader Meite ve George Illenikhena'yı gündemine aldı. Tra",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1575,8 +1594,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 43,
-      "other": 21
+      "publish": 48,
+      "other": 22
     }
   },
   "video_specials": {
@@ -2029,10 +2048,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 11,
+        "onay": 12,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2120,6 +2139,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2204,6 +2228,10 @@
       [
         1798267260.2,
         "2621136048366425"
+      ],
+      [
+        1798277605.0,
+        "2408748639872833"
       ]
     ]
   },
