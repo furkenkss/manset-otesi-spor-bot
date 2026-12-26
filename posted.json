@@ -175,19 +175,10 @@
     "https://www.sabah.com.tr/spor/basketbol/2026/12/26/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-yendi",
     "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
     "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
-    "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541"
+    "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "Fotomaç",
-      "title": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri",
-      "title_orig": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu! İşte 4 büyüklerin rakipleri",
-      "sum": "Yapılan kura çekimine göre son 16 turu eşleşmeleri Amed Sportif Faaliyetler-Samsunspor, Fenerbahçe-Kocaelispor, Gaziantep-Galatasaray, Kasımpaşa-Beşiktaş, Çaykur Rizespor-Corendon Alanyaspor, TÜMOSAN Konyaspor-Erzurumspor FK, Arca Çorum FK-",
-      "link": "https://www.fotomac.com.tr/turkiye-kupasi/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekimi-canli",
-      "img": "https://iaftm.tmgrup.com.tr/6f7829/1200/675/0/0/596/335?u=https://iftm.tmgrup.com.tr/2026/12/25/ziraat-turkiye-kupasi-son-16-turu-kura-cekiminde-eslesmeler-belli-oldu-iste-4-buyuklerin-rakipleri-1798201241818.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -366,6 +357,16 @@
       "sum": "Yiğido Gençlik Taraftar Grubu Temsilcisi Bekir Daştan, Robinho ve Cicinho'nun da aralarında bulunduğu futbolcuların terlettiği 25 formadan oluşan koleksiyonunu 258 bin lira başlangıç fiyatıyla açık artırmaya çıkardı. Daştan, bu satıştan eld",
       "link": "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
       "d": "2026-12-26"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor",
+      "title_orig": "Fenerbahçe'ye aynı takımdan 2 transfer birden! Hem milli yıldız hem de yeni golcü geliyor",
+      "sum": "Fenerbahçe, ara transfer dönemi çalışmaları kapsamında Almanya'ya yönelerek Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i kadrosuna katmak için harekete geçti. Yönetici Cihan Kamer'in Almanya ziyareti sırasında milli fut",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
+      "img": "https://iaaspr.tmgrup.com.tr/ff43d2/1200/1200/115/0/649/534?u=https://iaspr.tmgrup.com.tr/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor-1798265158687.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -422,16 +423,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 4,
+      "reels": 5,
       "posts": 2,
       "stories": 7,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T12:25:25.164289+03:00",
+  "last_post_iso": "2026-12-26T14:27:49.536629+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -492,20 +493,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798195365.1029646,
-      "kw": [
-        "arda",
-        "başarı",
-        "büyük",
-        "bıraktı",
-        "geride",
-        "güler",
-        "osimhen",
-        "salah"
-      ],
-      "title": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı!"
-    },
     {
       "ts": 1798198555.3526888,
       "kw": [
@@ -792,6 +779,21 @@
         "yıldızın"
       ],
       "title": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta"
+    },
+    {
+      "ts": 1798284682.6537266,
+      "kw": [
+        "aynı",
+        "birden",
+        "fenerbahçe",
+        "geliyor",
+        "golcü",
+        "milli",
+        "takımdan",
+        "transfer",
+        "yıldız"
+      ],
+      "title": "Fenerbahçe'ye aynı takımdan 2 transfer birden! Hem milli yıldız hem de yeni golcü geliyor"
     }
   ],
   "posted_scores": [
@@ -845,7 +847,7 @@
     "0912": 1798276381.7615788,
     "1942": 1798227772.6935816,
     "1039": 1798281587.557148,
-    "1127": 1798198069.7746952,
+    "1127": 1798284470.1699047,
     "2039": 1798231188.3948178,
     "2117": 1798233461.6118815,
     "1313": 1798204427.7746646,
@@ -877,10 +879,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798108971.7,
-        "story"
-      ],
       [
         1798111935.1,
         "feed"
@@ -1128,6 +1126,10 @@
       [
         1798281733.8,
         "story"
+      ],
+      [
+        1798284682.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1138,18 +1140,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798280631.5,
-      "usage": 36,
+      "ts": 1798284470.2,
+      "usage": 35,
       "total": 100
     },
-    "last_tagset": "2afb81508e",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1231,6 +1233,10 @@
       [
         1798277567.9,
         "5f71f5e6a4295c35"
+      ],
+      [
+        1798284682.3,
+        "8776ed0812c5fa47"
       ]
     ],
     "cooldown_warmup": true,
@@ -1263,14 +1269,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Galatasaray, RAMS Park'ın zeminini yeniliyor",
-      "s": "Sezon içinde yeni çim serilen RAMS Park'ın zemininde oluşan bozulma sebebiyle sarı-kırmızılı kulüp, bir kez daha yenileme çalışması başlattı. Ligin 16. haftasındaki Corendon Alanyaspor müsabakasının ardından RAMS Park'ın zeminini kaldıran k",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Fenerbahçe arsaVev ilk yarıyı zirvede tamamladı",
@@ -1569,6 +1569,12 @@
       "t": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta",
       "s": "Yiğido Gençlik Taraftar Grubu Temsilcisi Bekir Daştan, Robinho ve Cicinho'nun da aralarında bulunduğu futbolcuların terlettiği 25 formadan oluşan koleksiyonunu 258 bin lira başlangıç fiyatıyla açık artırmaya çıkardı. Daştan, bu satıştan eld",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor",
+      "s": "Fenerbahçe, ara transfer dönemi çalışmaları kapsamında Almanya'ya yönelerek Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i kadrosuna katmak için harekete geçti. Yönetici Cihan Kamer'in Almanya ziyareti sırasında milli fut",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1600,8 +1606,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 51,
-      "other": 24
+      "publish": 55,
+      "other": 26
     }
   },
   "video_specials": {
@@ -2054,10 +2060,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 13,
+        "onay": 14,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 3
+        "ikinci": 4
       }
     },
     "listeler": [
@@ -2155,6 +2161,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2243,6 +2254,10 @@
       [
         1798277605.0,
         "2408748639872833"
+      ],
+      [
+        1798284717.6,
+        "1188869587446988"
       ]
     ]
   },
@@ -2390,5 +2405,36 @@
       "2026-12-25": 1
     },
     "last": "2026-12-25"
+  },
+  "x_paylasim": {
+    "token_fp": "d2945c53fe6a",
+    "pause_until": 0,
+    "notified_at": 0,
+    "log": [
+      [
+        1798284725.9,
+        "ok"
+      ]
+    ],
+    "org": "6b2d7a75d217bde0f077f06e",
+    "channel": "6b2f8ecf01be4a856c054f69",
+    "handle": "mansetotesispor",
+    "analiz": {
+      "date": "2026-12-26",
+      "notes": "1. İlk cümle, haberin öznesini ve yaşanan gelişmeyi doğrudan, hiçbir dolaylı anlatıma yer vermeden net bir yargıyla başlatmalıdır.\n\n2. Metinler, okurun hızlı tüketimine uygun olarak en fazla iki kısa paragraf ve toplamda 280 karakteri aşmayacak şekilde, sadece olayın temel verisine odaklanarak kurgulanmalıdır.\n\n3. Detaylarda \"neden\" ve \"nasıl\" sorularından ziyade, okurun günlük yaşamına veya merakına doğrudan dokunan \"sonuç\" ve \"etki\" bilgisi öne çıkarılmalıdır.\n\n4. Dil, tarafsız ve soğukkanlı bir gözlemci tonunda tutulmalı; yorum, tahmin veya haberin içeriğinde yer almayan hiçbir çıkarım metne dahil edilmemelidir.",
+      "trends": [
+        "is bankası emekli promosyonu (200+)",
+        "banka (500+)",
+        "atlético madrid (2000+)",
+        "telesiyej (2000+)",
+        "covid salgını (2000+)",
+        "milot rashica (1000+)",
+        "bakan (200+)",
+        "sebze (1000+)",
+        "fuat tosyalı (200+)",
+        "bir başkadır (200+)"
+      ],
+      "measured": 0
+    }
   }
 }
