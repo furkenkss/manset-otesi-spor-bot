@@ -10,7 +10,6 @@ etiketi eklenmez (X, gündem konularına otomatik gönderiyi yasaklıyor). Durum
 """
 from __future__ import annotations
 
-import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
@@ -73,7 +72,7 @@ def _own_block(posts: list[tuple]) -> str:
         return "KENDİ GÖNDERİLERİMİZ: henüz yeterli ölçüm yok."
     ranked = sorted(posts, key=lambda p: p[0], reverse=True)
     def lines(rows):
-        return "\n".join(f"- ({s:.0f} puan) {re.sub(r'\s+', ' ', t)[:200]}" for s, t in rows)
+        return "\n".join("- (%.0f puan) %s" % (s, " ".join(t.split())[:200]) for s, t in rows)
     return f"EN ÇOK İLGİ GÖRENLERİMİZ:\n{lines(ranked[:5])}\n\nEN AZ İLGİ GÖRENLERİMİZ:\n{lines(ranked[-5:])}"
 
 

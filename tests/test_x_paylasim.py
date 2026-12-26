@@ -103,7 +103,7 @@ def test_gunluk_analiz():
     def graphql(query, variables):
         assert variables["input"]["filter"] == {"channelIds": ["c1"], "status": ["sent"]}
         return {"posts": {"edges": [{"node": {"text": f"gönderi {i}", "metrics": [{"type": "reactions", "value": i}]}}
-                                    for i in range(12)]}}}
+                                    for i in range(12)]}}
     prompts = []
 
     def generate(payload, models=None):
