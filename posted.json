@@ -438,13 +438,13 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 9,
+      "reels": 10,
       "posts": 6,
       "stories": 13,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T20:27:40.373772+03:00",
+  "last_post_iso": "2026-12-26T20:41:23.441340+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
   "last_source": "A Spor",
   "last_category": "SÜPER LİG",
@@ -509,17 +509,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798220586.9524183,
-      "kw": [
-        "ekrem",
-        "kupa",
-        "maçları",
-        "memnun",
-        "olabilir"
-      ],
-      "title": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\""
-    },
     {
       "ts": 1798223372.579894,
       "kw": [
@@ -917,8 +906,7 @@
     "1603": 1798301051.453602,
     "1433": 1798296215.9716387,
     "breaking-20": 1798230405.7439146,
-    "breaking-17": 1798133669.8768315,
-    "1739": 1798220622.3045352,
+    "1739": 1798306883.882377,
     "breaking-22": 1798237699.255418,
     "breaking-23": 1798154447.546848,
     "breaking-07": 1798183222.3790753,
@@ -927,10 +915,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798134478.5,
-        "story"
-      ],
       [
         1798134966.3,
         "story"
@@ -1186,6 +1170,10 @@
       [
         1798306848.4,
         "story"
+      ],
+      [
+        1798307609.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1196,28 +1184,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798303176.0,
+      "ts": 1798306883.9,
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "faee23c1c0",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798219895.5,
-        "53a247e69c47568d"
-      ],
-      [
-        1798221173.3,
-        "0321918c960c5c09"
-      ],
       [
         1798224019.0,
         "82ac7ae25ee6ca72"
@@ -1297,6 +1277,10 @@
       [
         1798306275.1,
         "7f925b9dc2493f02"
+      ],
+      [
+        1798307609.7,
+        "94979c3c3ae1e2a1"
       ]
     ],
     "cooldown_warmup": true,
@@ -1666,8 +1650,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 117,
-      "other": 46
+      "publish": 120,
+      "other": 48
     }
   },
   "video_specials": {
@@ -2120,12 +2104,13 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 30,
+        "onay": 31,
         "duzeltme": 2,
-        "engel": 5,
-        "ikinci": 20,
+        "engel": 7,
+        "ikinci": 21,
         "yeniden": {
-          "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
+          "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1,
+          "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
         }
       }
     },
@@ -2322,6 +2307,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Trabzonspor'dan Muhammed Salah paylaşımı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Yarın ne var? 27 Aralık Pazar maç programı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2331,14 +2321,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798220048.7,
-        "1708215937427842"
-      ],
-      [
-        1798221207.0,
-        "3009609119401550"
-      ],
       [
         1798224051.8,
         "2107498993243358"
@@ -2418,11 +2400,15 @@
       [
         1798306294.0,
         "1169416902457690"
+      ],
+      [
+        1798307644.8,
+        "1849967639629772"
       ]
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-25",
+    "tried": "2026-12-26",
     "last": "2026-12-25",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
@@ -2572,9 +2558,9 @@
   ],
   "yarin": {
     "tries": {
-      "2026-12-25": 1
+      "2026-12-26": 1
     },
-    "last": "2026-12-25"
+    "last": "2026-12-26"
   },
   "x_paylasim": {
     "token_fp": "d2945c53fe6a",
@@ -2619,6 +2605,10 @@
       ],
       [
         1798306297.8,
+        "ok"
+      ],
+      [
+        1798307649.8,
         "ok"
       ]
     ],
