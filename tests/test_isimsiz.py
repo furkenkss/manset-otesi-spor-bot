@@ -115,4 +115,16 @@ for t in ("Leroy Sane Hull City'ye mi gidiyor? Galatasaray'da flaş transfer gel
           "Paribu'dan sürpriz teklif: Borsa devri için imza atıldı", "Galatasaray'a Osimhen müjdesi! Almanya'daki doktoru konuştu"):
     assert not isimsiz.find(t) and run(t, OK)[0], t
 
+# Paylaşım/mesaj haberinde ne dendiği kartta yoksa haber boştur (26.12.2026: "Trabzonspor'dan Muhammed Salah paylaşımı")
+PT = "Trabzonspor'dan Muhammed Salah paylaşımı"
+PS = ("Trabzonspor, sezonun ilk yarısına damga vuran yeni transferi Muhammed Salah hakkında resmi sosyal medya hesabı "
+      "üzerinden övgü dolu bir paylaşım yaptı.")
+for g in (None, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": PS})):
+    assert not run(PT, g, summary=PS, full=PS)[0]
+    soz = 'Kulüp, Salah\'ın fotoğrafını "Fırtınanın yeni kralı" notuyla paylaştı.'
+    ok, art = run(PT, g, summary=PS, full=PS + " " + soz)
+    assert ok and art["summary"].startswith(soz), art["summary"]
+assert not isimsiz.says_nothing("Fatih Tekke'den Salah sözleri: \"Dünya yıldızı\"", "")
+assert not isimsiz.says_nothing("Galatasaray Kasımpaşa'yı 3-1 yendi", "Okan Buruk açıklama yaptı.")
+
 print("TÜM TESTLER GEÇTİ")
