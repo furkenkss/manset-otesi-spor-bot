@@ -417,8 +417,8 @@
     },
     "2026-12-26": {
       "reels": 3,
-      "posts": 1,
-      "stories": 3,
+      "posts": 2,
+      "stories": 4,
       "breaking": 0
     }
   },
@@ -471,21 +471,19 @@
       "weekend_guide"
     ],
     "2026-12-26": [
-      "nba_results_morning"
+      "nba_results_morning",
+      "daily_fixture_noon",
+      "story_mac|15:30|astonvilla|leedsunited",
+      "story_mac|18:00|everton|sunderland",
+      "story_mac|18:00|fulham|brighton",
+      "story_mac|18:00|ipswichtown|brentford",
+      "story_mac|18:00|tottenham|bournemouth",
+      "story_mac|20:30|hullcity|liverpool",
+      "story_mac|23:00|newcastle|mancity"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798180205.3048005,
-      "kw": [
-        "acıbadem",
-        "galatasaray",
-        "raporu",
-        "sağlık"
-      ],
-      "title": "Galatasaray: Acıbadem Sağlık Raporu"
-    },
     {
       "ts": 1798190146.2367396,
       "kw": [
@@ -832,7 +830,7 @@
     "2022": 1798230175.7707644,
     "2137": 1798234667.062571,
     "2223": 1798237433.2655523,
-    "0633": 1798180426.630181,
+    "0633": 1798266829.2999527,
     "0724": 1798183493.7289815,
     "1212": 1798200768.640487,
     "1603": 1798214648.2473037,
@@ -848,10 +846,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798094267.9,
-        "feed"
-      ],
       [
         1798094431.4,
         "story"
@@ -1103,6 +1097,14 @@
       [
         1798265950.6,
         "story"
+      ],
+      [
+        1798267073.1,
+        "feed"
+      ],
+      [
+        1798267224.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1117,7 +1119,7 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "3c97797728",
+    "last_tagset": "3c5d931237",
     "recent_ctas": [
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1127,10 +1129,6 @@
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798180205.2,
-        "8f8978f617376084"
-      ],
       [
         1798198555.0,
         "aa747de2549380e6"
@@ -1202,6 +1200,10 @@
       [
         1798265758.3,
         "e3f20e30b2ec27c0"
+      ],
+      [
+        1798267073.1,
+        "fd39efc42781e56a"
       ]
     ],
     "cooldown_warmup": true,
@@ -1571,8 +1573,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 28,
-      "other": 15
+      "publish": 36,
+      "other": 17
     }
   },
   "video_specials": {
@@ -2025,8 +2027,8 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 7,
-        "duzeltme": 1
+        "onay": 9,
+        "duzeltme": 2
       }
     },
     "listeler": [
@@ -2038,6 +2040,18 @@
           "nuggets116108warriorsnuggets116108warriors",
           "spurs9391knicksspurs9391knicks",
           "thunder114107timberwolvesthunder114107timberwolves"
+        ]
+      },
+      {
+        "gun": "2026-12-26",
+        "maclar": [
+          "astonvillaleedsunitedastonvillaleedsunited",
+          "evertonsunderlandevertonsunderland",
+          "fulhambrightonfulhambrighton",
+          "hullcityliverpoolhullcityliverpool",
+          "newcastlemancitynewcastlemancity",
+          "tottenhambournemouthtottenhambournemouth",
+          "ıpswichtownbrentfordipswichtownbrentford"
         ]
       }
     ],
@@ -2076,6 +2090,16 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "26.12.2026 Maç Programı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2085,10 +2109,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798180239.8,
-        "1848997526311091"
-      ],
       [
         1798198592.1,
         "29548083068133996"
@@ -2160,6 +2180,10 @@
       [
         1798265968.5,
         "1754655839330687"
+      ],
+      [
+        1798267260.2,
+        "2621136048366425"
       ]
     ]
   },
@@ -2295,6 +2319,11 @@
       "18098076827299583",
       "18509257039098566",
       1798265950.6
+    ],
+    [
+      "18104328671403818",
+      "18115845776179147",
+      1798267224.9
     ]
   ],
   "yarin": {
