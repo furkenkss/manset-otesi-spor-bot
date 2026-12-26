@@ -3788,7 +3788,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
         nba_games = fetch_espn_scoreboard("basketball", "nba", today_espn)
         upcoming = [ev for ev in nba_games if ev["state"] == "pre"]
         if upcoming:
-            upcoming.sort(key=lambda e: (0 if any(b in f"{e['home']} {e['away']}".lower() for b in ("houston", "rockets", "76ers", "philadelphia")) else 1, e["tr_time"]))
+            upcoming.sort(key=lambda e: (0 if any(b in f"{e['home']} {e['away']}".lower() for b in ("houston", "rockets", "76ers", "philadelphia")) else 1, e["tr_time"] < "12:00", e["tr_time"]))  # gece yarısından sonrası sona
             import sports_cards
             # NBA geleneği: deplasman @ ev sahibi
             rows = [f"{ev['tr_time']} | {ev['away']} @ {ev['home']}" for ev in upcoming]
@@ -3796,7 +3796,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                 f"[NBA FİKSTÜR] Bu Geceki NBA Maç Programı ({date_str})\n\n"
                 + "\n".join(rows)
                 + "\n\nBu gece en çok hangi maçı bekliyorsunuz?\n\n"
-                "#NBA #Basketbol #NBATürkiye #AlperenŞengün #ManşetÖtesiSpor"
+                "#NBA #Basketbol #NBATürkiye " + ("#AlperenŞengün " if any("rockets" in r.lower() for r in rows) else "") + "#ManşetÖtesiSpor"
             )
             # 8'den fazla maç 2. sayfaya geçer; sayfalar tek animasyonlu videoda arka arkaya gösterilir
             n_pages = -(-len(upcoming) // 8)
