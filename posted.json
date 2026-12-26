@@ -493,16 +493,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798190146.2367396,
-      "kw": [
-        "kritik",
-        "kullanılan",
-        "oylamasında",
-        "star"
-      ],
-      "title": "NBA All-Star oylamasında kritik gün! Kullanılan her oy..."
-    },
-    {
       "ts": 1798194366.3638196,
       "kw": [
         "cezası",
@@ -844,7 +834,7 @@
     "1313": 1798204427.7746646,
     "breaking-08": 1798273424.509177,
     "0924": 1798190707.7503743,
-    "breaking-09": 1798105566.6683655,
+    "breaking-09": 1798276854.8964174,
     "breaking-10": 1798194234.1717207,
     "1139": 1798198791.0434566,
     "breaking-12": 1798201435.0657508,
@@ -870,10 +860,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798103829.3,
-        "story"
-      ],
       [
         1798104525.4,
         "feed"
