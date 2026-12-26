@@ -21,6 +21,10 @@ done: list = []
 bot.mark_list_story(done, ["13:00 | Gaziantep-Balıkesirspor (Kupa)", "17:00 | Göztepe-Çorum FK (Kupa)"])
 check(bot.shown_in_list_story(done, "13:00 | Gaziantep FK-Balikesirspor (Kupa)"), "farklı yazılan aynı maç tanınır")
 check(not bot.shown_in_list_story(done, "19:00 | Trabzonspor-Sebat Spor (Kupa)"), "listede olmayan maç yeni")
+bot.mark_list_story(done, ["23:00 | Newcastle-Man. City (PL • beIN Sports 4)", "18:00 | Tottenham-Bournemouth (PL)"])
+check(bot.shown_in_list_story(done, "23:00 | Newcastle United-Manchester City (PL)"), "iki adı da uzun yazılan aynı maç tanınır")
+check(bot._short_team("Manchester United") == "Man. United", "kısaltma takımı belirsiz bırakmaz")
+check(not bot.shown_in_list_story(done, "23:00 | Leicester City-Manchester United (PL)"), "aynı saatteki başka maç yeni")
 
 NOW = datetime(2026, 12, 24, 10, 42, tzinfo=bot.TR_TZ)
 pages: list = []
