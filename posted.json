@@ -840,7 +840,7 @@
     "2026-12-19|tur.1|Galatasaray|Alanyaspor",
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
   ],
-  "token_check_date": "2026-12-26",
+  "token_check_date": "2026-12-27",
   "daily_summary_posted_dates": [
     "2026-12-19",
     "2026-12-20",
@@ -1629,6 +1629,10 @@
     "2026-12-26": {
       "publish": 139,
       "other": 55
+    },
+    "2026-12-27": {
+      "publish": 0,
+      "other": 1
     }
   },
   "video_specials": {
@@ -1903,7 +1907,7 @@
       "media_count": 50
     }
   },
-  "channel_summary_sent": "2026-12-25",
+  "channel_summary_sent": "2026-12-26",
   "sports_history": {
     "day": "2026-12-26",
     "plan": [],
