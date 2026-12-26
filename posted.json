@@ -180,18 +180,10 @@
     "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
     "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
     "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
-    "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540"
+    "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540",
+    "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "AjansSpor",
-      "title": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\"",
-      "sum": "Galatasaray Çağdaş Faktoring, Basketbol Kadınlar Türkiye Kupası yarı finalinde BOTAŞ'ı 77-56 yenerek adını finale yazdırdı. Başantrenör Ekrem Memnun maçın ardından yaptığı açıklamada kupayı almak için ellerinden geleni yapacaklarını söyledi",
-      "link": "https://ajansspor.com/haber/ekrem-memnun-kupa-maclari-tek-mac-her-sey-olabilir-742041",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/84685f6d-da8d-4fa4-855e-3ed196e8b2fc.jpg",
-      "d": "2026-12-25"
-    },
     {
       "category": "MİLLİ TAKIM",
       "source": "Sözcü Spor",
@@ -367,6 +359,15 @@
       "sum": "Trendyol 1. Lig'in 19 haftalık ilk devresinde maç başına sarı kart ortalaması 4,28, kırmızı kart ortalaması ise 0,25 oldu. Bu sezon en fazla sarı kartı 48'er kez Turka Esenler Erokspor, Alagöz Holding Iğdır FK ve Muğlaspor görürken, Eminevi",
       "link": "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540",
       "d": "2026-12-26"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Sözcü Spor",
+      "title": "Fenerbahçe Tarfin, Denizli'de farka koştu",
+      "sum": "Fenerbahçe Tarfin, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında deplasmanda Yukatel Denizli Basket'i 74-98 mağlup etti. Pamukkale Üniversitesi Spor Salonu'nda oynanan maçı 24 sayı farkla kazanan sarı-lacivertli ekip ligdeki 10. g",
+      "link": "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202612264346129643461284yukateldenizlibasketfenerbahcetarfinjpg-yMmk4t931k6U01O8Kgdw_g.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -423,16 +424,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 6,
+      "reels": 7,
       "posts": 3,
       "stories": 9,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T15:42:49.032501+03:00",
+  "last_post_iso": "2026-12-26T16:24:52.613808+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "1. LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -493,21 +494,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798205272.571233,
-      "kw": [
-        "ayrılık",
-        "galatasaray",
-        "haberi",
-        "kafaları",
-        "kalkabilir",
-        "karıştırdı",
-        "performansı",
-        "rafa",
-        "transfer"
-      ],
-      "title": "TRANSFER HABERİ: Galatasaray'da o ayrılık rafa kalkabilir! Performansı kafaları karıştırdı"
-    },
     {
       "ts": 1798208996.4141676,
       "kw": [
@@ -764,6 +750,17 @@
         "çıktı"
       ],
       "title": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı"
+    },
+    {
+      "ts": 1798291745.450843,
+      "kw": [
+        "denizli",
+        "farka",
+        "fenerbahçe",
+        "koştu",
+        "tarfin"
+      ],
+      "title": "Fenerbahçe Tarfin, Denizli'de farka koştu"
     }
   ],
   "posted_scores": [
@@ -800,7 +797,7 @@
     "breaking-04": 1798259049.4065528,
     "0504": 1798261490.1275797,
     "breaking-06": 1798266229.1931577,
-    "1324": 1798205090.0993433,
+    "1324": 1798291492.6154363,
     "breaking-14": 1798208626.256677,
     "1427": 1798208858.0666623,
     "1912": 1798225991.126265,
@@ -1088,6 +1085,10 @@
       [
         1798291013.8,
         "story"
+      ],
+      [
+        1798291745.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1102,24 +1103,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "d6bdc87b74",
+    "last_tagset": "0cedd69438",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798202996.8,
-        "13b7a4d4d26a18ad"
-      ],
-      [
-        1798205272.4,
-        "dd73dde75a00263f"
-      ],
       [
         1798209746.4,
         "956cc08fed4f02ca"
@@ -1191,6 +1184,10 @@
       [
         1798289276.7,
         "ed01c28359519105"
+      ],
+      [
+        1798291745.2,
+        "cc2356e0789bc70b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1223,14 +1220,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Türk Telekom 3 sayıyla mağlup oldu",
-      "s": "Siauliai Arena'da oynanan karşılaşmada ilk çeyreği ev sahibi takım 19-14 önde geçerken, ikinci çeyrekte daha etkili oynayan Türk Telekom farkı eritti ve devreye 38-36 üstün girmeyi başardı. Karşılaşmanın üçüncü periyodunda da iyi oynayan An",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-24",
       "t": "Arda Turan 'Evet' derse dünya futbolunun zirvesinde olacak",
@@ -1529,6 +1520,12 @@
       "t": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı",
       "s": "Trendyol 1. Lig'in 19 haftalık ilk devresinde maç başına sarı kart ortalaması 4,28, kırmızı kart ortalaması ise 0,25 oldu. Bu sezon en fazla sarı kartı 48'er kez Turka Esenler Erokspor, Alagöz Holding Iğdır FK ve Muğlaspor görürken, Eminevi",
       "c": "1. LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Fenerbahçe Tarfin, Denizli'de farka koştu",
+      "s": "Fenerbahçe Tarfin, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında deplasmanda Yukatel Denizli Basket'i 74-98 mağlup etti. Pamukkale Üniversitesi Spor Salonu'nda oynanan maçı 24 sayı farkla kazanan sarı-lacivertli ekip ligdeki 10. g",
+      "c": "BASKETBOL"
     }
   ],
   "meta_api_calls": {
@@ -1560,8 +1557,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 71,
-      "other": 31
+      "publish": 77,
+      "other": 32
     }
   },
   "video_specials": {
@@ -2014,10 +2011,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 18,
+        "onay": 19,
         "duzeltme": 2,
         "engel": 3,
-        "ikinci": 8
+        "ikinci": 9
       }
     },
     "listeler": [
@@ -2140,6 +2137,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Fenerbahçe Tarfin, Denizli'de farka koştu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2149,14 +2151,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798203029.6,
-        "2275257370095794"
-      ],
-      [
-        1798205291.4,
-        "3478574508997771"
-      ],
       [
         1798209782.8,
         "2396164364473497"
@@ -2228,6 +2222,10 @@
       [
         1798289310.1,
         "29721093257520358"
+      ],
+      [
+        1798291783.9,
+        "1531883749056605"
       ]
     ]
   },
@@ -2391,6 +2389,10 @@
       ],
       [
         1798289319.1,
+        "ok"
+      ],
+      [
+        1798291791.4,
         "ok"
       ]
     ],
