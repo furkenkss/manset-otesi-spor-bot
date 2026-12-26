@@ -197,19 +197,10 @@
     "https://www.fotospor.com.tr/basketbol/besiktas-fuzul-korfez-basket101-87-mac-sonucu-720240",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
-    "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419"
+    "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419",
+    "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "A Spor",
-      "title": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
-      "title_orig": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi!",
-      "sum": "Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı 126-104 yendi. Sezonun 20. galibiyetini alan 76ers'ta Tyrese Maxey 29 sayıyla maçın en skoreri oldu. Diğer maçta San Antonio Spurs, New York Knicks'i 93-91 mağlup ederken Victor Wembanyam",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
-      "img": "https://iaaspr.tmgrup.com.tr/f95a89/1200/1200/150/0/683/533?u=https://iaspr.tmgrup.com.tr/2026/12/26/nbade-adem-bonali-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi-1798269901970.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "TRANSFER",
       "source": "NTV Spor",
@@ -383,6 +374,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419",
       "img": "https://images.ntvspor.net/images/95454-905434.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "VOLEYBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı",
+      "sum": "Voleybol SMS Grup Efeler Ligi'nde ilk devre 13 maçın 12'sini kazanan Ziraat Bankkart 35 puanla lider tamamladı. Halkbank ise 34 puanla ikinci sırada yer aldı. Ligin 2026-27 sezonunun ikinci yarısı 10 Ocak Pazar günü başlayacak ve normal sez",
+      "link": "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -439,16 +438,16 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 11,
+      "reels": 12,
       "posts": 7,
       "stories": 15,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T22:12:50.585109+03:00",
+  "last_post_iso": "2026-12-26T23:40:06.469080+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "VOLEYBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -510,29 +509,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798230360.1682844,
-      "kw": [
-        "ayrıldı",
-        "aytaç",
-        "kara",
-        "stanbulspor",
-        "yollar"
-      ],
-      "title": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı"
-    },
-    {
-      "ts": 1798231443.4302263,
-      "kw": [
-        "aleksey",
-        "batrakov",
-        "engeli",
-        "menajeri",
-        "resmen",
-        "transfer"
-      ],
-      "title": "Aleksey Batrakov'a transfer engeli! Menajeri resmen açıkladı"
-    },
     {
       "ts": 1798234939.2588458,
       "kw": [
@@ -832,6 +808,18 @@
         "çılgınlığı"
       ],
       "title": "Premier Lig'de Arda Turan çılgınlığı! İkinci talibi de anında ifşa oldu"
+    },
+    {
+      "ts": 1798318032.685935,
+      "kw": [
+        "devre",
+        "efeler",
+        "grup",
+        "ligi",
+        "tamamlandı",
+        "voleybol"
+      ],
+      "title": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı"
     }
   ],
   "posted_scores": [
@@ -886,7 +874,7 @@
     "1942": 1798314188.7691743,
     "1039": 1798281587.557148,
     "1127": 1798284470.1699047,
-    "2039": 1798231188.3948178,
+    "2039": 1798317606.4705381,
     "2117": 1798233461.6118815,
     "1313": 1798290835.1172113,
     "breaking-08": 1798273424.509177,
@@ -916,14 +904,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798144096.0,
-        "feed"
-      ],
-      [
-        1798145025.8,
-        "feed"
-      ],
       [
         1798147292.6,
         "story"
@@ -1171,6 +1151,10 @@
       [
         1798314346.6,
         "story"
+      ],
+      [
+        1798318032.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1185,24 +1169,16 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "6a29b3cdd8",
+    "last_tagset": "35128b81a6",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798230360.0,
-        "fa3e809087189703"
-      ],
-      [
-        1798231443.3,
-        "9e0ec62f250d1805"
-      ],
       [
         1798234939.0,
         "3381748f0a54a166"
@@ -1278,6 +1254,10 @@
       [
         1798312637.3,
         "165cc87f8b26805c"
+      ],
+      [
+        1798318032.5,
+        "3242c7c1aeb23acf"
       ]
     ],
     "cooldown_warmup": true,
@@ -1310,14 +1290,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Olise futbol tarihine geçecek bonservisle R. Madrid'e",
-      "s": "Bayern Münih forması giyen Michael Olise'nin Real Madrid'e transferinin tarihi şimdiden belirlenmiş durumda. Fransız kanat oyuncusu, 2027'de Real Madrid'e imza atacak. \"OLISE EN GEÇ 2028'DE REAL MADRID'E İMZA ATACAK\" Plettenberg söz konusu",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-24",
       "t": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı",
@@ -1616,6 +1590,12 @@
       "t": "İddia: Fulham ve Crystal Palace, Shakhtar Donetsk Teknik Direktörü Arda Turan'ı takip ediyor",
       "s": "İngiltere Premier Lig ekiplerinden Fulham ve Crystal Palace, Shakhtar Donetsk Teknik Direktörü Arda Turan'ı yakından takip ediyor. Sezon sonunda Ukrayna ekibiyle sözleşmesi sona erecek olan 39 yaşındaki teknik direktör, olası bir teklifi ka",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı",
+      "s": "Voleybol SMS Grup Efeler Ligi'nde ilk devre 13 maçın 12'sini kazanan Ziraat Bankkart 35 puanla lider tamamladı. Halkbank ise 34 puanla ikinci sırada yer aldı. Ligin 2026-27 sezonunun ikinci yarısı 10 Ocak Pazar günü başlayacak ve normal sez",
+      "c": "VOLEYBOL"
     }
   ],
   "meta_api_calls": {
@@ -1647,8 +1627,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 135,
-      "other": 54
+      "publish": 139,
+      "other": 55
     }
   },
   "video_specials": {
@@ -2101,10 +2081,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 35,
+        "onay": 36,
         "duzeltme": 2,
         "engel": 8,
-        "ikinci": 25,
+        "ikinci": 26,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1,
           "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2335,6 +2315,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "İddia: Fulham ve Crystal Palace, Shakhtar Donetsk Teknik Direktörü Arda Turan'ı takip ediyor"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2344,14 +2329,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798230376.4,
-        "1681959896999865"
-      ],
-      [
-        1798231476.1,
-        "1193088690090257"
-      ],
       [
         1798234960.3,
         "1158322120441871"
@@ -2427,6 +2404,10 @@
       [
         1798312671.2,
         "2110122863708711"
+      ],
+      [
+        1798318068.1,
+        "1123288644092427"
       ]
     ]
   },
@@ -2638,6 +2619,10 @@
       ],
       [
         1798312679.2,
+        "ok"
+      ],
+      [
+        1798318074.1,
         "ok"
       ]
     ],
