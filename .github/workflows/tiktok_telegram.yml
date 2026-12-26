@@ -73,7 +73,9 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_TIKTOK_HANDLE: ${{ vars.BUFFER_TIKTOK_HANDLE }}
-        run: python3 buffer_tiktok.py --kontrol
+        run: |
+          python3 x_paylasim.py --kontrol || true  # bağlı bütün kanalları da listeler
+          python3 buffer_tiktok.py --kontrol
 
       - name: Deneme
         if: inputs.dry_run && inputs.mode != 'baglanti'

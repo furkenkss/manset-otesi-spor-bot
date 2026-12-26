@@ -23,7 +23,7 @@ import requests
 API = "https://api.buffer.com"
 UPLOAD = "https://uploads.buffer.com/uploads"
 DEFAULT_HANDLE = "mansetotesispor"
-POLL_SEC, ASSET_TRIES, POST_TRIES = 10, 18, 24  # dosya en çok 3 dk, yayın en çok 4 dk beklenir
+POLL_SEC, ASSET_TRIES, POST_TRIES = 20, 9, 12  # dosya en çok 3 dk, yayın en çok 4 dk; seyrek sorgu (Buffer kotası X ile ortak)
 
 
 class BufferError(Exception):

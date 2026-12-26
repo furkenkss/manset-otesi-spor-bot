@@ -88,6 +88,7 @@ import dikey_kart
 import caption_label
 import shorts_telegram
 import facebook_reels
+import x_paylasim
 import silinen_esitle
 import youtube_mac_sonu
 import shorts_tespit
@@ -6497,6 +6498,9 @@ def _final_gate(kind: str, caption: str = "", urls: list | None = None, default:
                             notify=send_ops_notification, cover=cover)
 
 
+_x_cards: list = []  # yayınlanan Reels bir karttan üretildiyse o kartlar (X paylaşımı)
+
+
 def _kart_reels(kind: str, image_urls: list, caption: str, default: Path | None = None) -> bool | None:
     """Tek görselli gönderiyi (akış duraklatılmışken carousel'ı da) Reels olarak yayınlar (post_reels.py).
     None: video üretilemedi (çağıran eski yola döner ya da atlar); aksi halde yayın sonucu. Sayaçlar ve kilitler
@@ -6522,7 +6526,12 @@ def _kart_reels(kind: str, image_urls: list, caption: str, default: Path | None 
         caption = video_reels.append_credit(caption, video_reels.credit_line([music]))
     global _reel_has_publisher_video
     _reel_has_publisher_video = False
-    ok = publish_reel(video_url, caption, kart=reel_kart)
+    global _x_cards
+    _x_cards = [_HOSTED_LOCAL_PATHS.get(u) or default for u in image_urls]  # X'e video yerine kartın kendisi
+    try:
+        ok = publish_reel(video_url, caption, kart=reel_kart)
+    finally:
+        _x_cards = []
     if ok and music:
         video_reels.record_licenses(data, [music], "kart Reels")
     return bool(ok)
@@ -6589,6 +6598,7 @@ def publish_feed_post(image_url: str, caption: str):
     p_resp = _post_media_publish(creation_id)
     pub_id = ig_check_response(p_resp, "post_publish").get("id", "")
     print("Spor gönderisi başarıyla yayınlandı.")
+    x_paylasim.queue(caption, images=[POST_IMAGE])
     account_guard.note_caption(caption)
     try:
         _pp = run_post_publish_team(
@@ -6700,6 +6710,8 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     p_pub = _post_media_publish(parent_id)
     pub_id = ig_check_response(p_pub, "carousel_publish").get("id", "")
     print(f"Carousel ({len(child_ids)} slayt) başarıyla yayınlandı.")
+    slides = [_HOSTED_LOCAL_PATHS.get(u) for u in image_urls[:10]]
+    x_paylasim.queue(caption, images=[s for s in (slides[1:] if len(slides) > 4 else slides) if s])  # kapak başlığı metinde var
     account_guard.note_caption(caption)
     editor_audit_published_post(pub_id, "CAROUSEL_ALBUM", caption)
     return pub_id
@@ -6891,6 +6903,12 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover:
     global _last_reel_caption
     _last_reel_caption = caption
     account_guard.note_caption(caption)
+    if _x_cards and len(_x_cards) <= x_paylasim.MAX_IMAGES:
+        x_paylasim.queue(caption, images=_x_cards)
+    elif _reel_has_publisher_video:  # telif: X'e yalnız kapak
+        x_paylasim.queue(caption, images=[cover_file] if cover_file else [])
+    else:
+        x_paylasim.queue(caption, video=OUTPUT_REEL)
     if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
         facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
     editor_audit_published_post(pub_id, "REELS", caption)
@@ -9271,5 +9289,6 @@ if __name__ == "__main__":
         # Instagram akışı ve posted.json kaydı bittikten sonra: Facebook/YouTube hatası Instagram'ı etkileyemez
         try:
             facebook_reels.flush(POSTED_FILE, IG_USER_ID, send_ops_notification)
+            x_paylasim.flush(POSTED_FILE, send_ops_notification)
         finally:
             youtube_mac_sonu.flush(POSTED_FILE, shorts_telegram.send_reel_for_shorts)
