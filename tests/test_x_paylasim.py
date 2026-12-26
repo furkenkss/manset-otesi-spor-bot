@@ -7,7 +7,10 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import x_analiz  # noqa: E402
 import x_paylasim as x  # noqa: E402
+
+x_analiz.notes_real = x_analiz.notes
 
 CAPTION = """[SON DAKİKA] Galatasaray'da ayrılık resmen açıklandı
 
@@ -85,10 +88,51 @@ def test_x_yazimi():
     assert x.compose(CAPTION, lambda p, models=None: (None, "")) == x.x_text(CAPTION)
 
 
+def test_gunluk_analiz():
+    a = x_analiz
+    a.notes = a.notes_real
+    rss = (b'<rss xmlns:ht="x"><channel><item><title>asgari ucret</title>'
+           b'<ht:approx_traffic>50000+</ht:approx_traffic></item></channel></rss>')
+
+    def get(url, **kw):
+        r = R({})
+        r.content = rss
+        return r
+    assert a.fetch_trends(get) == ["asgari ucret (50000+)"]
+
+    def graphql(query, variables):
+        assert variables["input"]["filter"] == {"channelIds": ["c1"], "status": ["sent"]}
+        return {"posts": {"edges": [{"node": {"text": f"gönderi {i}", "metrics": [{"type": "reactions", "value": i}]}}
+                                    for i in range(12)]}}
+    prompts = []
+
+    def generate(payload, models=None):
+        prompts.append(payload["contents"][0]["parts"][0]["text"])
+        return R({"candidates": [{"content": {"parts": [{"text": "- Rakamla başla."}]}}]}), models[0]
+    state, now = {}, datetime(2026, 12, 27, 9, 0, tzinfo=x.TR)
+    for _ in range(2):   # günde bir istek
+        assert a.notes(state, now, graphql, "o1", "c1", generate, get) == "- Rakamla başla."
+    assert len(prompts) == 1 and "gönderi 11" in prompts[0] and "asgari ucret" in prompts[0]
+    assert state["analiz"]["measured"] == 11
+
+    def bozuk(*a_, **k):
+        raise RuntimeError("yok")
+    state = {}
+    assert a.notes(state, now, bozuk, "o1", "c1", bozuk, bozuk) == "" and state["analiz"]["date"] == "2026-12-27"
+    seen = []
+
+    def gen(payload, models=None):
+        seen.append(payload["contents"][0]["parts"][0]["text"])
+        return None, ""
+    x.compose(CAPTION, gen, notes="- Rakamla başla.")
+    assert "Rakamla başla" in seen[0]
+
+
 def kur(tmp):
     os.environ.update(BUFFER_API_KEY="SECRETKEY", GITHUB_REPOSITORY="u/manset-otesi-spor-bot")
     os.environ.pop("DRY_RUN", None)
     os.environ.pop("GEMINI_API_KEY", None)
+    x.x_analiz.notes = lambda *a, **k: ""   # ağ yok
     os.environ.pop("BUFFER_X_HANDLE", None)
     img = Path(tmp) / "k.jpg"
     img.write_bytes(b"jpg")
