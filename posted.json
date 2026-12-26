@@ -198,19 +198,10 @@
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
     "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419",
-    "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045"
+    "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
+    "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "NTV Spor",
-      "title": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor",
-      "title_orig": "5 milyon euroya bu transfer biter! Beşiktaş stoperini Brezilya'da buldu",
-      "sum": "Stoper transferi yapmak isteyen Beşiktaş, Palmeiras forması giyen Murilo ile ilgileniyor ve 5 milyon euroluk bonservis bedeli transferi cazip kılıyor. Galatasaray golcü transferi için Kader Meite ve George Illenikhena'yı gündemine aldı. Tra",
-      "link": "https://www.ntvspor.net/futbol/galeri-5-milyon-euroya-bu-transfer-biter-besiktas-stoperini-brezilyada-buldu-sporun-mansetleri-435390",
-      "img": "https://images.ntvspor.net/images/murilo-2-675982.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -382,6 +373,16 @@
       "sum": "Voleybol SMS Grup Efeler Ligi'nde ilk devre 13 maçın 12'sini kazanan Ziraat Bankkart 35 puanla lider tamamladı. Halkbank ise 34 puanla ikinci sırada yer aldı. Ligin 2026-27 sezonunun ikinci yarısı 10 Ocak Pazar günü başlayacak ve normal sez",
       "link": "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
       "d": "2026-12-26"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu",
+      "title_orig": "Sergej Jakirovic maçın ortasında kulübeyi terk etti! Doktorlar hemen yanına koştu",
+      "sum": "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool arasında oynanan karşılaşma 1-1 sona erdi. Hull City Teknik Direktörü Sergej Jakirovic, maçın 30. dakikasında mide rahatsızlığı yaşayarak soyunma odasına gitti ve kulüp doktorl",
+      "link": "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
+      "img": "https://images.ntvspor.net/images/95465477-400804.jpg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -444,16 +445,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-26T23:40:06.469080+03:00",
+  "last_post_iso": "2026-12-27T00:37:45.723255+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "VOLEYBOL",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -515,17 +516,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798234939.2588458,
-      "kw": [
-        "balogun",
-        "galatasaray",
-        "heyecanlandıran",
-        "paylaşım",
-        "taraftarlarını"
-      ],
-      "title": "Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım"
-    },
     {
       "ts": 1798237630.1080308,
       "kw": [
@@ -826,6 +816,23 @@
         "voleybol"
       ],
       "title": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı"
+    },
+    {
+      "ts": 1798321371.8312523,
+      "kw": [
+        "doktorlar",
+        "etti",
+        "hemen",
+        "jakirovic",
+        "koştu",
+        "kulübeyi",
+        "maçın",
+        "ortasında",
+        "sergej",
+        "terk",
+        "yanına"
+      ],
+      "title": "Sergej Jakirovic maçın ortasında kulübeyi terk etti! Doktorlar hemen yanına koştu"
     }
   ],
   "posted_scores": [
@@ -894,7 +901,7 @@
     "breaking-18": 1798309426.5054233,
     "1834": 1798310091.3726475,
     "2022": 1798316573.688018,
-    "2137": 1798234667.062571,
+    "2137": 1798321065.7250457,
     "2223": 1798237433.2655523,
     "0633": 1798266829.2999527,
     "0724": 1798269888.193126,
@@ -911,10 +918,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798147292.6,
-        "story"
-      ],
       [
         1798180205.2,
         "feed"
@@ -1166,6 +1169,10 @@
       [
         1798320050.4,
         "story"
+      ],
+      [
+        1798321371.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1180,20 +1187,16 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "35128b81a6",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798234939.0,
-        "3381748f0a54a166"
-      ],
       [
         1798237630.0,
         "667da150847ff532"
@@ -1269,6 +1272,10 @@
       [
         1798318032.5,
         "3242c7c1aeb23acf"
+      ],
+      [
+        1798321371.5,
+        "dc820b1bf5260786"
       ]
     ],
     "cooldown_warmup": true,
@@ -1301,14 +1308,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Metro Holding Kayserispor'da teknik direktör Atila Gerin ile yollar ayrıldı",
-      "s": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor'da teknik direktör Atila Gerin, yönetimle karşılıklı anlaşarak görevinden ayrıldı. Gerin yönetimindeki takım, ligin ilk yarısını 38 puanla ikinci sırada tamamladı. Teknik direktör, veda",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-24",
       "t": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı",
@@ -1607,6 +1608,12 @@
       "t": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı",
       "s": "Voleybol SMS Grup Efeler Ligi'nde ilk devre 13 maçın 12'sini kazanan Ziraat Bankkart 35 puanla lider tamamladı. Halkbank ise 34 puanla ikinci sırada yer aldı. Ligin 2026-27 sezonunun ikinci yarısı 10 Ocak Pazar günü başlayacak ve normal sez",
       "c": "VOLEYBOL"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu",
+      "s": "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool arasında oynanan karşılaşma 1-1 sona erdi. Hull City Teknik Direktörü Sergej Jakirovic, maçın 30. dakikasında mide rahatsızlığı yaşayarak soyunma odasına gitti ve kulüp doktorl",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1642,8 +1649,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 3,
-      "other": 3
+      "publish": 8,
+      "other": 4
     }
   },
   "video_specials": {
@@ -1659,7 +1666,8 @@
       "siralama_gol"
     ],
     "2026-12-25": [],
-    "2026-12-26": []
+    "2026-12-26": [],
+    "2026-12-27": []
   },
   "media_licenses": [
     {
@@ -2106,7 +2114,7 @@
         }
       },
       "2026-12-27": {
-        "onay": 1
+        "onay": 2
       }
     },
     "listeler": [
@@ -2122,6 +2130,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "Günün özeti"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2131,10 +2144,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798234960.3,
-        "1158322120441871"
-      ],
       [
         1798237668.6,
         "1861963871623382"
@@ -2210,6 +2219,10 @@
       [
         1798318068.1,
         "1123288644092427"
+      ],
+      [
+        1798321407.6,
+        "1568405741787043"
       ]
     ]
   },
@@ -2426,25 +2439,29 @@
       [
         1798318074.1,
         "ok"
+      ],
+      [
+        1798321416.5,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
     "channel": "6b2f8ecf01be4a856c054f69",
     "handle": "mansetotesispor",
     "analiz": {
-      "date": "2026-12-26",
-      "notes": "1. İlk cümle, haberin öznesini ve yaşanan gelişmeyi doğrudan, hiçbir dolaylı anlatıma yer vermeden net bir yargıyla başlatmalıdır.\n\n2. Metinler, okurun hızlı tüketimine uygun olarak en fazla iki kısa paragraf ve toplamda 280 karakteri aşmayacak şekilde, sadece olayın temel verisine odaklanarak kurgulanmalıdır.\n\n3. Detaylarda \"neden\" ve \"nasıl\" sorularından ziyade, okurun günlük yaşamına veya merakına doğrudan dokunan \"sonuç\" ve \"etki\" bilgisi öne çıkarılmalıdır.\n\n4. Dil, tarafsız ve soğukkanlı bir gözlemci tonunda tutulmalı; yorum, tahmin veya haberin içeriğinde yer almayan hiçbir çıkarım metne dahil edilmemelidir.",
+      "date": "2026-12-27",
+      "notes": "1. İlk cümlede özne ve yüklemi doğrudan kullanarak, okuru olayın merkezine taşıyan net bir haber cümlesi kurun.\n2. Metinleri 280 karakter sınırını zorlamadan, tek bir odak noktasına sahip, kısa ve yoğun paragraflar halinde kurgulayın.\n3. Okurun merakını gidermek için spekülasyon yerine, yalnızca eldeki veriye dayalı somut gelişmeleri ve \"ne oldu?\" sorusunun cevabını öne çıkarın.\n4. Okurun bugün arama eğilimlerinde olduğu gibi, popüler kültüre dair içeriklerde duygusal yorumlardan kaçınarak sadece güncel durumu bildiren tarafsız bir dil kullanın.",
       "trends": [
-        "is bankası emekli promosyonu (200+)",
-        "banka (500+)",
-        "atlético madrid (2000+)",
-        "telesiyej (2000+)",
-        "covid salgını (2000+)",
-        "milot rashica (1000+)",
-        "bakan (200+)",
-        "sebze (1000+)",
-        "fuat tosyalı (200+)",
-        "bir başkadır (200+)"
+        "standard liège - union saint-gilloise (100+)",
+        "harry potter film (100+)",
+        "belçika ligi (100+)",
+        "gönül dağı taner diziden ayrılıyor mu (500+)",
+        "tv8 canlı (1000+)",
+        "hawks - hornets (200+)",
+        "union saint gilloise (100+)",
+        "magnus carlsen (100+)",
+        "alan rickman (100+)",
+        "tzolakis (100+)"
       ],
       "measured": 0
     }
