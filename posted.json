@@ -192,19 +192,10 @@
     "https://www.ntvspor.net/futbol/galeri-kocaelispor-baskani-recep-duruldan-gundem-yaratacak-tff-aciklamasi-435413",
     "https://www.aspor.com.tr/voleybol/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus",
     "https://www.ntvspor.net/futbol/galeri-brighton-fulham-deplasmaninda-farkli-kazandi-435418",
-    "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127"
+    "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
-      "title_orig": "Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
-      "sum": "Monaco forması giyen Folarin Balogun, sosyal medya hesabından Galatasaray formasıyla antrenman yaptığı fotoğrafları paylaştı. Ismail Jakobs'un 4 numaralı formasıyla görünen 25 yaşındaki futbolcunun bu paylaşımı Galatasaray taraftarları aras",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/25/balogundan-galatasaray-taraftarlarini-heyecanlandiran-paylasim",
-      "img": "https://iaaspr.tmgrup.com.tr/8e6de2/1200/1200/0/14/960/974?u=https://iaspr.tmgrup.com.tr/2026/12/26/1798232597255.jpeg",
-      "d": "2026-12-25"
-    },
     {
       "category": "FORMULA 1",
       "source": "AjansSpor",
@@ -382,6 +373,15 @@
       "link": "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127",
       "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b2ff60b9a08a601f67d6b15.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Trabzonspor'dan Muhammed Salah paylaşımı",
+      "sum": "Trabzonspor kulübü, yaz transfer döneminde kadroya kattığı Muhammed Salah hakkında resmi sosyal medya hesabı üzerinden paylaşım yaptı. Mısırlı futbolcu, sergilediği performansla bordo-mavili taraftarların sevgisini kazandı. Kulüp, oyuncunun",
+      "link": "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi",
+      "img": "https://iaaspr.tmgrup.com.tr/5b451f/1200/1200/89/0/622/533?u=https://iaspr.tmgrup.com.tr/2026/12/26/trabzonspordan-muhammed-salah-paylasimi-1798305613243.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -440,14 +440,14 @@
     "2026-12-26": {
       "reels": 9,
       "posts": 6,
-      "stories": 12,
+      "stories": 13,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-26T20:27:40.373772+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Hürriyet Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -832,6 +832,16 @@
         "londra"
       ],
       "title": "Brighton, Londra'da farklı kazandı! Ferdi Kadıoğlu..."
+    },
+    {
+      "ts": 1798306848.7125611,
+      "kw": [
+        "muhammed",
+        "paylaşımı",
+        "salah",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor'dan Muhammed Salah paylaşımı"
     }
   ],
   "posted_scores": [
@@ -895,7 +905,7 @@
     "breaking-10": 1798280631.5382838,
     "1139": 1798285210.435777,
     "breaking-12": 1798287828.0828044,
-    "1732": 1798220085.8677063,
+    "1732": 1798306378.7534807,
     "breaking-18": 1798223031.9851377,
     "1834": 1798223682.6788762,
     "2022": 1798230175.7707644,
@@ -917,10 +927,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798133594.8,
-        "feed"
-      ],
       [
         1798134478.5,
         "story"
@@ -1176,6 +1182,10 @@
       [
         1798306275.1,
         "feed"
+      ],
+      [
+        1798306848.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1321,12 +1331,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Ve Trabzonspor, Richarlison'u resmen açıkladı: Maliyeti belli oldu",
-      "s": "Trabzonspor, Tottenham'dan Richarlison'u 8 milyon euro bonservis bedeli karşılığında kadrosuna kattı. Bordo-mavililer, Kamuyu Aydınlatma Platformu'na (KAP) yaptığı açıklamada bu rakamın 6 yıla yayılmış 12 taksit halinde ödeneceği belirtildi",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-24",
       "t": "Trabzonspor'a Paul Onuachu piyangosu. Yeni adresi ve bonservis ücreti...",
@@ -1625,6 +1629,12 @@
       "t": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti",
       "s": "Premier Lig'in 17. haftasında Brighton, deplasmanda Fulham'ı 4-0 yendi. Brighton'ın gollerini 6 ve 50. dakikalarda Jack Hinshelwood, 57. dakikada Charalampos Kostoulas ve 90. dakikada Yasin Ayari kaydetti. Bu sonuçla Brighton puanını 33'e y",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "Trabzonspor'dan Muhammed Salah paylaşımı",
+      "s": "Trabzonspor kulübü, yaz transfer döneminde kadroya kattığı Muhammed Salah hakkında resmi sosyal medya hesabı üzerinden paylaşım yaptı. Mısırlı futbolcu, sergilediği performansla bordo-mavili taraftarların sevgisini kazandı. Kulüp, oyuncunun",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1656,8 +1666,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 114,
-      "other": 45
+      "publish": 117,
+      "other": 46
     }
   },
   "video_specials": {
@@ -2110,10 +2120,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 29,
+        "onay": 30,
         "duzeltme": 2,
         "engel": 5,
-        "ikinci": 19,
+        "ikinci": 20,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
         }
@@ -2307,6 +2317,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "Trabzonspor'dan Muhammed Salah paylaşımı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
