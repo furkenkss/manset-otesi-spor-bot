@@ -3729,20 +3729,22 @@ def _list_match(row: str) -> tuple | None:
     if not m:
         return None
     home, away = takim_logo.split_match(m.group(2))
-    fold = lambda t: re.sub(r"[^a-z0-9]", "", acil_tarama.fold(t or ""))
+    fold = lambda t: " ".join(re.findall(r"[a-z0-9]+", takim_logo.fold(t or "")))
     return (m.group(1), fold(home), fold(away)) if home and away else None
 
 
 def shown_in_list_story(done: list, row: str) -> bool:
     """Bu maç bugün bir liste Story'sinde gösterildi mi? Kaynaklar adları farklı yazabildiği için aynı saatte
-    takımlardan birinin tutması yeterli (furkan 24.12.2026: Günün Fikstürü ile Maç Günü aynı listeyi iki kez gösterdi)."""
+    takımlardan birinin birebir ya da ikisinin de benzer olması yeterli (furkan 24.12.2026: aynı liste iki kez;
+    26.12: "Newcastle - Man. City" gösterilmişken "Newcastle United - Manchester City" tek maçlık Story oldu)."""
     key = _list_match(row)
     if not key:
         return False
     for mark in done:
         if str(mark).startswith(_STORY_MARK):
             t, home, away = str(mark)[len(_STORY_MARK):].split("|")
-            if t == key[0] and (home == key[1] or away == key[2]):
+            if t == key[0] and (home == key[1] or away == key[2]
+                                or (_same_team(home, key[1]) and _same_team(away, key[2]))):
                 return True
     return False
 
@@ -6081,11 +6083,19 @@ CLUB_PRIMARY_HEX = [
 ]
 
 
+# Boşlukta kesilince hangi takım olduğu anlaşılmayan adlar ("Manchester United" -> "Manchester")
+_SHORT_TEAM_NAMES = {"Manchester United": "Man. United", "Borussia Dortmund": "Dortmund",
+                     "Borussia Mönchengladbach": "Mönchengladbach", "Paris Saint-Germain": "PSG",
+                     "Sheffield United": "Sheffield Utd", "Nottingham Forest": "Nott. Forest"}
+
+
 def _short_team(name: str, n: int = 16) -> str:
     """Satır listesi için kısa takım adı; kelimeyi asla ortadan kesmez (uzunsa son boşlukta keser, tek kelimeyse bütün bırakır)."""
     name = (name or "").strip()
     if len(name) <= n:
         return name
+    if name in _SHORT_TEAM_NAMES:
+        return _SHORT_TEAM_NAMES[name]
     cut = name[:n].rsplit(" ", 1)[0]
     return cut if " " in name[:n] else name
 
