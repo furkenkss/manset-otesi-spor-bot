@@ -436,8 +436,8 @@
     },
     "2026-12-26": {
       "reels": 8,
-      "posts": 4,
-      "stories": 11,
+      "posts": 5,
+      "stories": 12,
       "breaking": 1
     }
   },
@@ -500,7 +500,8 @@
       "story_mac|20:30|hullcity|liverpool",
       "story_mac|23:00|newcastle|mancity",
       "story_mac|23:00|newcastleunited|manchestercity",
-      "matchday"
+      "matchday",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
@@ -876,7 +877,7 @@
     "0633": 1798266829.2999527,
     "0724": 1798269888.193126,
     "1212": 1798287172.6005466,
-    "1603": 1798214648.2473037,
+    "1603": 1798301051.453602,
     "1433": 1798296215.9716387,
     "breaking-20": 1798230405.7439146,
     "breaking-17": 1798133669.8768315,
@@ -889,10 +890,6 @@
   "daily_report_sent": "2026-12-25",
   "account_guard": {
     "log": [
-      [
-        1798126122.7,
-        "story"
-      ],
       [
         1798130821.6,
         "feed"
@@ -1140,6 +1137,14 @@
       [
         1798298889.7,
         "story"
+      ],
+      [
+        1798301232.3,
+        "feed"
+      ],
+      [
+        1798301371.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1154,7 +1159,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "fecf1c158b",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1247,6 +1252,10 @@
       [
         1798298218.4,
         "3c715ef7bc6482e9"
+      ],
+      [
+        1798301232.3,
+        "7db9328f96601b5c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1616,8 +1625,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 98,
-      "other": 40
+      "publish": 106,
+      "other": 42
     }
   },
   "video_specials": {
@@ -2070,10 +2079,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 25,
+        "onay": 27,
         "duzeltme": 2,
         "engel": 4,
-        "ikinci": 15
+        "ikinci": 17
       }
     },
     "listeler": [
@@ -2103,6 +2112,19 @@
         "gun": "2026-12-26",
         "maclar": [
           "newcastleunitedmanchestercitynewcastleunitedmanchestercity"
+        ]
+      },
+      {
+        "gun": "2026-12-26",
+        "maclar": [
+          "bullspistonsbullspistons",
+          "clippersgrizzliesclippersgrizzlies",
+          "hawkshornetshawkshornets",
+          "jazzpacersjazzpacers",
+          "magicraptorsmagicraptors",
+          "maverickssunsmaverickssuns",
+          "netspelicansnetspelicans",
+          "wizardstrailblazerswizardstrailblazers"
         ]
       }
     ],
@@ -2231,6 +2253,16 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "Bu Geceki NBA Maç Programı (26.12.2026 • 19:04 TSİ)"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2323,6 +2355,10 @@
       [
         1798298251.2,
         "1223980983411105"
+      ],
+      [
+        1798301405.4,
+        "1211658478092274"
       ]
     ]
   },
@@ -2468,6 +2504,11 @@
       "18143053771635493",
       "18137040742875374",
       1798295082.1
+    ],
+    [
+      "18389335576233912",
+      "18240813352326118",
+      1798301371.1
     ]
   ],
   "yarin": {
@@ -2507,6 +2548,10 @@
       ],
       [
         1798298259.9,
+        "ok"
+      ],
+      [
+        1798301410.2,
         "ok"
       ]
     ],
