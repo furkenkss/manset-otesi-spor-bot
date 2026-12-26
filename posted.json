@@ -438,13 +438,13 @@
       "breaking": 3
     },
     "2026-12-26": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 14,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-26T21:34:51.360145+03:00",
+  "last_post_iso": "2026-12-26T22:12:50.585109+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
   "last_source": "A Spor",
   "last_category": "FUTBOL",
@@ -871,7 +871,7 @@
     "1324": 1798291492.6154363,
     "breaking-14": 1798295030.3569427,
     "1427": 1798295335.0643036,
-    "1912": 1798225991.126265,
+    "1912": 1798312370.5867372,
     "0542": 1798263773.0036821,
     "0612": 1798265570.4521055,
     "1242": 1798288969.2383344,
@@ -1175,6 +1175,10 @@
       [
         1798310445.9,
         "feed"
+      ],
+      [
+        1798312637.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1189,7 +1193,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "6a29b3cdd8",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
@@ -1199,10 +1203,6 @@
       "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798226197.5,
-        "ea3447dad3ff3e23"
-      ],
       [
         1798230360.0,
         "fa3e809087189703"
@@ -1282,6 +1282,10 @@
       [
         1798310445.9,
         "298300948f6a5976"
+      ],
+      [
+        1798312637.3,
+        "165cc87f8b26805c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1651,8 +1655,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 127,
-      "other": 51
+      "publish": 132,
+      "other": 52
     }
   },
   "video_specials": {
@@ -2105,10 +2109,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 33,
+        "onay": 34,
         "duzeltme": 2,
         "engel": 8,
-        "ikinci": 23,
+        "ikinci": 24,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1,
           "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2329,6 +2333,11 @@
         "gun": "2026-12-26",
         "grup": "akis",
         "baslik": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı"
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "akis",
+        "baslik": "1. Beşiktaş Fuzul, Körfez Basket'i 101-87 yendi. Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasındaki karşılaşma Beşiktaş'ın sahasında "
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2338,14 +2347,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798224051.8,
-        "2107498993243358"
-      ],
-      [
-        1798226233.0,
-        "1141624878935170"
-      ],
       [
         1798230376.4,
         "1681959896999865"
@@ -2425,6 +2426,10 @@
       [
         1798310476.9,
         "1687876732810717"
+      ],
+      [
+        1798312671.2,
+        "2110122863708711"
       ]
     ]
   },
@@ -2461,10 +2466,10 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-25": 1
+      "2026-12-26": 1
     },
-    "no": 4,
-    "last": "2026-12-25",
+    "no": 5,
+    "last": "2026-12-26",
     "recent": [
       "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
       "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
@@ -2477,7 +2482,10 @@
       "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
       "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
       "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
-      "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı"
+      "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
+      "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
+      "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
+      "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi"
     ]
   },
   "deger_siralamasi": {
@@ -2634,6 +2642,10 @@
       ],
       [
         1798310480.4,
+        "ok"
+      ],
+      [
+        1798312679.2,
         "ok"
       ]
     ],
