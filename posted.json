@@ -172,17 +172,10 @@
     "https://www.ntvspor.net/futbol/galeri-mcburnieyi-saskina-donduren-fenerbahce-surprizi-bir-anda-neye-ugradigini-sasirdi-435385",
     "https://www.aa.com.tr/tr/spor/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-126-104-yendi/4171495",
     "https://www.aa.com.tr/tr/spor/samsunlu-para-milli-sporcu-kendisine-ait-avrupa-rekorunu-kirmak-istiyor/4171433",
-    "https://www.sabah.com.tr/spor/basketbol/2026/12/26/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-yendi"
+    "https://www.sabah.com.tr/spor/basketbol/2026/12/26/nbade-adem-bonali-philadelphia-76ers-los-angeles-lakersi-yendi",
+    "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı",
-      "sum": "Süper Lig'in 16 haftalık ilk bölümünde Trabzonspor'da 23 farklı oyuncu görev yaptı. Kaleci Andre Onana, 16 maçın tamamında sahada kalarak 1440 dakikayla takımda en fazla süre alan isim oldu. Onana'yı Stefan Savic 1349 dakika ve Chibuke Nwai",
-      "link": "https://www.aa.com.tr/tr/spor/trabzonsporda-super-ligin-ilk-bolumunde-en-fazla-sureyi-andre-onana-aldi/4170678",
-      "d": "2026-12-25"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -363,6 +356,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-mcburnieyi-saskina-donduren-fenerbahce-surprizi-bir-anda-neye-ugradigini-sasirdi-435385",
       "img": "https://images.ntvspor.net/images/olimcburnie-282634.JPG",
       "d": "2026-12-26"
+    },
+    {
+      "category": "NBA",
+      "source": "A Spor",
+      "title": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
+      "title_orig": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi!",
+      "sum": "Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı 126-104 yendi. Sezonun 20. galibiyetini alan 76ers'ta Tyrese Maxey 29 sayıyla maçın en skoreri oldu. Diğer maçta San Antonio Spurs, New York Knicks'i 93-91 mağlup ederken Victor Wembanyam",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/26/nbade-adem-bona-ve-lebron-jamesli-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi",
+      "img": "https://iaaspr.tmgrup.com.tr/f95a89/1200/1200/150/0/683/533?u=https://iaspr.tmgrup.com.tr/2026/12/26/nbade-adem-bonali-philadelphia-76ers-deplasmanda-los-angeles-lakersi-devirdi-1798269901970.jpeg",
+      "d": "2026-12-26"
     }
   ],
   "daily_counts": {
@@ -421,14 +424,14 @@
     "2026-12-26": {
       "reels": 3,
       "posts": 2,
-      "stories": 5,
+      "stories": 6,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-26T08:42:52.260403+03:00",
   "last_breaking_iso": "2026-12-25T15:23:55.064036+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -766,6 +769,22 @@
         "şaşkına"
       ],
       "title": "McBurnie'yi şaşkına döndüren Fenerbahçe sürprizi"
+    },
+    {
+      "ts": 1798276485.3948762,
+      "kw": [
+        "76ers",
+        "adem",
+        "angeles",
+        "bona",
+        "deplasmanda",
+        "devirdi",
+        "james",
+        "lakers",
+        "lebron",
+        "philadelphia"
+      ],
+      "title": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi!"
     }
   ],
   "posted_scores": [
@@ -816,7 +835,7 @@
     "0742": 1798270967.7244256,
     "1727": 1798219700.3187242,
     "1827": 1798223263.8306658,
-    "0912": 1798189998.9282,
+    "0912": 1798276381.7615788,
     "1942": 1798227772.6935816,
     "1039": 1798195184.273086,
     "1127": 1798198069.7746952,
@@ -1098,6 +1117,10 @@
       [
         1798271119.3,
         "story"
+      ],
+      [
+        1798276485.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1108,8 +1131,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798269888.2,
-      "usage": 34,
+      "ts": 1798276381.8,
+      "usage": 35,
       "total": 100
     },
     "last_tagset": "55cff6b861",
@@ -1231,12 +1254,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-23",
-      "t": "Samsunspor, Kupa’da Sivasspor’u geçti",
-      "s": "Ziraat Türkiye Kupası 5. turunda Ekenler Beton Sivasspor ile Samsunspor, BG Grup 4 Eylül Stadyumu'nda karşı karşıya geldi. Konuk Samsunspor, müsabakayı 2-0’lık skorla kazanarak adını son 16 turuna yazdıran taraf oldu. Karadeniz temsilcisini",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-23",
       "t": "Kerem Aktürkoğlu'ndan Gazzeli çocuklara ziyaret",
@@ -1535,6 +1552,12 @@
       "t": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı",
       "s": "Hull City forması giyen Oli McBurnie, Türk futbolseverlerden çok sayıda mesaj aldığını belirtti. Tecrübeli forvet, Instagram'da binlerce Fenerbahçe'ye gel mesajı aldığını ve Türk halkının futbola tutkusunun kendisini şaşırttığını söyledi. M",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-26",
+      "t": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
+      "s": "Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı 126-104 yendi. Sezonun 20. galibiyetini alan 76ers'ta Tyrese Maxey 29 sayıyla maçın en skoreri oldu. Diğer maçta San Antonio Spurs, New York Knicks'i 93-91 mağlup ederken Victor Wembanyam",
+      "c": "NBA"
     }
   ],
   "meta_api_calls": {
@@ -1566,8 +1589,8 @@
       "other": 51
     },
     "2026-12-26": {
-      "publish": 40,
-      "other": 19
+      "publish": 43,
+      "other": 21
     }
   },
   "video_specials": {
@@ -2020,9 +2043,10 @@
         "duzeltme": 1
       },
       "2026-12-26": {
-        "onay": 10,
+        "onay": 11,
         "duzeltme": 2,
-        "engel": 3
+        "engel": 3,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2105,6 +2129,11 @@
         "gun": "2026-12-26",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-26",
+        "grup": "story",
+        "baslik": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
