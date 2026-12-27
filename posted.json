@@ -202,19 +202,10 @@
     "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
     "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
     "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
-    "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049"
+    "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
+    "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212"
   ],
   "today_items": [
-    {
-      "category": "KADIN VOLEYBOLU",
-      "source": "A Spor",
-      "title": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi",
-      "title_orig": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi!",
-      "sum": "VakıfBank ve A Milli Kadın Voleybol Takımı oyuncusu Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi. Güneş bu yıl VakıfBank ile Şampiyonlar Ligi, Sultanlar Ligi, Kupa Voley, Şampiyonlar Kupa",
-      "link": "https://www.aspor.com.tr/voleybol/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi",
-      "img": "https://iaaspr.tmgrup.com.tr/384ed9/1200/1200/62/0/726/664?u=https://iaspr.tmgrup.com.tr/2026/12/26/zehra-gunes-uluslararasi-voleybol-federasyonu-tarafindan-2026-yilinin-en-iyi-2-oyuncusu-secildi-1798284800618.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -388,6 +379,14 @@
       "sum": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
       "link": "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
       "d": "2026-12-27"
+    },
+    {
+      "category": "NBA",
+      "source": "Anadolu Ajansı",
+      "title": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi",
+      "sum": "American Airlines Center'da Suns'ı ağırlayan Mavericks, rakibini mağlup etti. Karşılaşmada 41 sayı, 15 asist ve 7 ribaunt üreten Mavericks forması giyen 20 yaşındaki Flagg, NBA'de bir maçta en az 40 sayı ve 15 asistle oynayan en genç isim o",
+      "link": "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -452,14 +451,14 @@
     "2026-12-27": {
       "reels": 2,
       "posts": 4,
-      "stories": 5,
+      "stories": 6,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-27T10:24:49.983833+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -525,7 +524,8 @@
       "daily_fixture_noon",
       "story_mac|17:00|coventry|chelsea",
       "story_mac|19:30|man united|not forest",
-      "story_mac|22:00|crystal palace|arsenal"
+      "story_mac|22:00|crystal palace|arsenal",
+      "matchday"
     ]
   },
   "used_legends": [],
@@ -852,6 +852,20 @@
         "yeniden"
       ],
       "title": "Fenerbahçe'de Guirassy yeniden gündemde! Lukaku'ya İspanya'dan talip var"
+    },
+    {
+      "ts": 1798357602.6834989,
+      "kw": [
+        "cooper",
+        "flagg",
+        "geçen",
+        "mavericks",
+        "performansıyla",
+        "suns",
+        "tarihe",
+        "yendi"
+      ],
+      "title": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi"
     }
   ],
   "posted_scores": [
@@ -900,7 +914,7 @@
     "1524": 1798298690.0014153,
     "breaking-16": 1798302256.1377728,
     "1642": 1798303367.702049,
-    "0742": 1798270967.7244256,
+    "0742": 1798357368.3714406,
     "1727": 1798306060.3749444,
     "1827": 1798309666.3261805,
     "0912": 1798276381.7615788,
@@ -1222,6 +1236,10 @@
       [
         1798356481.8,
         "feed"
+      ],
+      [
+        1798357602.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1363,12 +1381,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Galatasaray: Acıbadem Sağlık Raporu",
-      "s": "Victor Osimhen, bugün Kemerburgaz Metin Oktay Tesisleri’nde tedavisinin ardından salonda ve sahada fizyoterapistler eşliğinde kendisi için hazırlanan özel program dahilinde çalıştı. Rafael Leão, Noel tatili çerçevesinde izinli bulunduğu Por",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak",
@@ -1662,6 +1674,12 @@
       "t": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
       "s": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi",
+      "s": "American Airlines Center'da Suns'ı ağırlayan Mavericks, rakibini mağlup etti. Karşılaşmada 41 sayı, 15 asist ve 7 ribaunt üreten Mavericks forması giyen 20 yaşındaki Flagg, NBA'de bir maçta en az 40 sayı ve 15 asistle oynayan en genç isim o",
+      "c": "NBA"
     }
   ],
   "meta_api_calls": {
@@ -1697,8 +1715,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 44,
-      "other": 20
+      "publish": 47,
+      "other": 21
     }
   },
   "video_specials": {
@@ -2162,7 +2180,7 @@
         }
       },
       "2026-12-27": {
-        "onay": 11,
+        "onay": 12,
         "duzeltme": 3
       }
     },
@@ -2262,6 +2280,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
