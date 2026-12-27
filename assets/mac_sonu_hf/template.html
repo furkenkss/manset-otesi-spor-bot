@@ -35,7 +35,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070b16}
 .bar{position:absolute;left:0;top:0;bottom:0;width:10px}
 .min{width:126px;text-align:right;font-weight:900;font-size:34px;color:#facc15}
 .row img{width:50px;height:50px;object-fit:contain;margin:0 22px}
-.pl{flex:1;font-weight:800;font-size:36px;white-space:nowrap}
+.pl{flex:1;font-weight:800;white-space:nowrap;overflow:hidden}
+.pl small{font-weight:700;font-size:.66em;color:#94a3b8;margin-left:18px}
+.pl small.g{color:#facc15}
+.dv{position:absolute;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:32px;color:#cbd5e1}
+.dv b{font-weight:900;font-size:46px;color:#fff}
+#detail{left:60px;width:960px;top:1070px;text-align:center;font-weight:700;color:#e2e8f0;white-space:nowrap}
 .rs{width:150px;text-align:center;font-weight:900;font-size:40px;color:#64748b;margin-right:14px}
 .rs b{color:#fff}
 #stats{left:60px;top:1074px;width:960px;height:404px;border-radius:26px;background:rgba(15,23,42,.94);border:1px solid rgba(255,255,255,.1)}
@@ -60,10 +65,10 @@ canvas{position:absolute;left:0;top:0}
   <div class="a crest" id="c1" style="left:675px"><img src="away.png"><div class="shine"></div></div>
   <div class="a name" id="n0" style="left:50px"></div><div class="a name" id="n1" style="left:590px"></div>
   <div class="a sc" id="s0" style="left:260px"></div><div class="a" id="dash"></div><div class="a sc" id="s1" style="left:600px"></div>
-  <div class="a" id="ft">MAÇ SONU</div><div class="a" id="verdict"></div>
+  <div class="a" id="ft">MAÇ SONU</div><div class="a" id="verdict"></div><div class="a" id="detail"></div>
   <div id="goals">
     <div class="a" id="track"><div class="a" id="fill"></div></div>
-    <div class="a tl" style="left:90px">0'</div><div class="a tl" style="left:526px">İY</div><div class="a tl" style="left:960px">90'</div>
+    <div class="a tl" id="m0" style="left:90px">0'</div><div class="a tl" id="m1">İY</div><div class="a tl" id="m2" style="left:950px"></div>
   </div>
   <div class="a" id="stats"></div>
   <div class="a fl" id="flash"></div>
@@ -77,18 +82,16 @@ const $ = s => document.querySelector(s);
 const root = $("#root"), DUR = D.duration;
 root.dataset.duration = DUR;
 root.style.setProperty("--h", rgb(D.hc)); root.style.setProperty("--a", rgb(D.ac)); root.style.setProperty("--acc", "#dc2626");
-const up = s => s.toLocaleUpperCase("tr");
-$("#chip").textContent = D.comp;
-$("#meta").textContent = D.date + "  •  @mansetotesispor  •  Veri: ESPN";
-[D.hc, D.ac].forEach((c, i) => $("#c" + i).style.borderColor = rgb(c));
-$("#n0").textContent = up(D.home); $("#n1").textContent = up(D.away);
-$("#s0").textContent = D.hs; $("#s1").textContent = D.as_;
-const win = D.hs > D.as_ ? 0 : D.as_ > D.hs ? 1 : -1;
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const text = (sel, v, size) => { const e = $(sel); e.textContent = v; if (size) e.style.fontSize = size + "px"; };
+text("#chip", D.comp, D.compSize); text("#meta", D.meta);
+text("#n0", D.names[0][0], D.names[0][1]); text("#n1", D.names[1][0], D.names[1][1]);
+text("#s0", D.score[0]); text("#s1", D.score[1]);
+const win = D.win;
 if (win >= 0) $("#s" + (1 - win)).style.color = "#94a3b8";
-$("#verdict").textContent = D.verdict;
-$("#mq1").textContent = (up(win === 1 ? D.away : D.home) + "  •  ").repeat(4);
-$("#mq2").textContent = (up(D.verdict || "MAÇ SONU") + "  •  ").repeat(4);
-[D.hc, D.ac].forEach((c, i) => $("#halo" + i).style.background = `radial-gradient(circle,rgba(${c},.75),transparent 62%)`);
+text("#verdict", D.verdict, D.verdictSize); text("#detail", D.detail, D.detailSize);
+text("#mq1", D.marquee[0]); text("#mq2", D.marquee[1]);
+[D.hc, D.ac].forEach((c, i) => { $("#c" + i).style.borderColor = rgb(c); $("#halo" + i).style.background = `radial-gradient(circle,rgba(${c},.75),transparent 62%)`; });
 
 const tl = gsap.timeline({ paused: true });
 tl.to({}, { duration: DUR }, 0);
@@ -105,43 +108,50 @@ tl.fromTo("#c1", { rotationY: 28, transformPerspective: 900 }, { rotationY: 0, d
 [.15, 4.2, 8.2].forEach(t => tl.fromTo(".shine", { x: -160 }, { x: 420, duration: .8, ease: "power2.inOut", immediateRender: false }, t));
 tl.fromTo("#verdict", { scale: 1.12 }, { scale: 1, duration: .8, ease: "power3.out" }, 0);
 
-/* goller: çizgide nokta, altında satır */
-const T0 = .7, STEP = Math.min(.42, 2.7 / Math.max(1, D.goals.length - 1));
-const goalsEl = $("#goals"), count = [0, 0];
-const rowH = Math.min(78, 300 / Math.max(1, D.goals.length));
-tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: T0 + STEP * D.goals.length, ease: "none" }, .2);
+/* goller: çizgide nokta (6'dan fazla golde çizgi yok, satırlara yer kalsın), altında satır */
+const T0 = D.t0, STEP = D.step, goalsEl = $("#goals");
+const rowsTop = D.track ? D.top + 100 : D.top + 8;
+const rowH = Math.min(78, (1478 - rowsTop) / Math.max(1, D.goals.length));
+$("#track").style.top = (D.top + 42) + "px";
+["#m0", "#m1", "#m2"].forEach(m => $(m).style.top = (D.top + 64) + "px");
+$("#m1").style.left = (90 + 45 / D.span * 900 - 12) + "px"; text("#m2", D.span + "'");
+if (!D.track) ["#track", "#m0", "#m1", "#m2"].forEach(m => $(m).style.display = "none");
+else tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: T0 + STEP * D.goals.length, ease: "none" }, .2);
 D.goals.forEach((g, i) => {
-  const side = g.side === "home" ? 0 : 1; count[side]++;
-  const col = rgb(side ? D.ac : D.hc), t = T0 + i * STEP;
-  const m = Math.min(90, parseInt(g.minute) || 0);
-  const mk = document.createElement("div"); mk.className = "a mk"; mk.style.left = (m * 10) + "px"; mk.style.background = col;
+  const col = rgb(g.side ? D.ac : D.hc), t = T0 + i * STEP;
+  const mk = document.createElement("div"); mk.className = "a mk"; mk.style.left = (g.pos * 900) + "px"; mk.style.background = col;
   $("#track").appendChild(mk);
-  const row = document.createElement("div"); row.className = "a row"; row.style.top = (1170 + i * rowH) + "px"; row.style.height = (rowH - 7) + "px";
-  const tag = (g.tag.includes("pen") ? " (P)" : "") + (g.tag.includes("k.k") ? " (KK)" : "");
-  row.innerHTML = `<div class="bar" style="background:${col}"></div><div class="min">${g.minute}</div><img src="${side ? "away" : "home"}.png"><div class="pl">${g.player}${tag}</div><div class="rs">${side ? count[0] : "<b>" + count[0] + "</b>"} - ${side ? "<b>" + count[1] + "</b>" : count[1]}</div>`;
+  const row = document.createElement("div"); row.className = "a row"; row.style.top = (rowsTop + i * rowH) + "px"; row.style.height = (rowH - 7) + "px";
+  const b = (v, mine) => mine ? `<b>${v}</b>` : v, ic = Math.min(50, rowH - 16);
+  row.innerHTML = `<div class="bar" style="background:${col}"></div><div class="min">${esc(g.minute)}</div><img src="${g.side ? "away" : "home"}.png" style="width:${ic}px;height:${ic}px"><div class="pl" style="font-size:${g.size}px">${esc(g.name)}${g.sub ? `<small class="${g.gold ? "g" : ""}">${esc(g.sub)}</small>` : ""}</div><div class="rs">${b(g.score[0], !g.side)} - ${b(g.score[1], g.side)}</div>`;
   goalsEl.appendChild(row);
   tl.fromTo(mk, { scale: 0 }, { scale: 1, duration: .45, ease: "back.out(3)" }, t);
   tl.fromTo(row, { opacity: 0, rotationX: -80, x: 140, transformPerspective: 800 }, { opacity: 1, rotationX: 0, x: 0, duration: .5, ease: "power3.out" }, t);
-  tl.fromTo(`#c${side}`, { scale: 1 }, { scale: 1.1, duration: .14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
-  $("#flash").style.background = col;
+  tl.fromTo(`#c${g.side}`, { scale: 1 }, { scale: 1.1, duration: .14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
   tl.set("#flash", { background: col }, t);
   tl.fromTo("#flash", { opacity: .14 }, { opacity: 0, duration: .25, immediateRender: false }, t);
 });
 const tFinal = T0 + STEP * Math.max(0, D.goals.length - 1) + .6;
 if (win >= 0) tl.fromTo(`#c${win}`, { scale: 1 }, { scale: 1.08, duration: .5, ease: "back.out(3)", immediateRender: false }, tFinal);
 
-/* istatistik ekranı */
-const st = D.stats.slice(0, 5), tS = DUR - (st.length ? 4.6 : -9);
-const stats = $("#stats");
-if (st.length) {
-  const pitch = 388 / st.length;
-  tl.to("#goals", { opacity: 0, x: -80, duration: .35, ease: "power2.in" }, tS - .35);
+/* istatistik ya da (kupa) ilk yarı / penaltı ekranı */
+const stats = $("#stats"), tS = D.tStats;
+stats.style.top = D.top + "px"; stats.style.height = (1478 - D.top) + "px";
+const items = D.stats.length ? D.stats : D.details;
+if (tS !== null && items.length) {
+  const pitch = (1478 - D.top - 16) / items.length;
+  if (D.goals.length) tl.to("#goals", { opacity: 0, x: -80, duration: .35, ease: "power2.in" }, tS - .35);
   tl.fromTo(stats, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, tS);
-  st.forEach(([label, hv, av], i) => {
-    const h = parseFloat(hv.replace("%", "").replace(",", ".")), a = parseFloat(av.replace("%", "").replace(",", "."));
-    const share = h / (h + a || 1), W = 888, mid = W * share;
-    const el = document.createElement("div"); el.className = "st"; el.style.top = (8 + i * pitch) + "px";
-    el.innerHTML = `<div class="v" style="left:0">${hv}</div><div class="l">${up(label)}</div><div class="v" style="right:0">${av}</div><div class="b bh" style="left:0;width:${mid - 4}px;background:${rgb(D.hc)};transform-origin:left"></div><div class="b ba" style="left:${mid + 4}px;width:${W - mid - 4}px;background:${rgb(D.ac)};transform-origin:right"></div>`;
+  items.forEach((it, i) => {
+    const el = document.createElement("div");
+    if (D.stats.length) {
+      const [label, hv, av, share] = it, W = 888, mid = W * share;
+      el.className = "st"; el.style.top = (8 + i * pitch + (pitch - 76) / 2) + "px";
+      el.innerHTML = `<div class="v" style="left:0">${esc(hv)}</div><div class="l">${esc(label)}</div><div class="v" style="right:0">${esc(av)}</div><div class="b" style="left:0;width:${mid - 4}px;background:${rgb(D.hc)};transform-origin:left"></div><div class="b" style="left:${mid + 4}px;width:${W - mid - 4}px;background:${rgb(D.ac)};transform-origin:right"></div>`;
+    } else {
+      el.className = "dv"; el.style.top = (8 + i * pitch) + "px"; el.style.height = pitch + "px";
+      el.innerHTML = `<span>${esc(it[0])}</span><b>${esc(it[1])}</b>`;
+    }
     stats.appendChild(el);
     tl.fromTo(el.querySelectorAll(".b"), { scaleX: 0 }, { scaleX: 1, duration: .8, ease: "power3.out" }, tS + .2 + .12 * i);
     tl.fromTo(el, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .4 }, tS + .1 + .12 * i);

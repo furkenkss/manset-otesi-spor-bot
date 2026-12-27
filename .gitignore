@@ -34,3 +34,6 @@ video_work/
 shorts*.mp4
 shorts_meta.json
 client_secret*.json
+
+# HyperFrames paketleri (maç sonu videosu)
+assets/mac_sonu_hf/node_modules/

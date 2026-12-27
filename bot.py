@@ -84,6 +84,7 @@ import deneme_reels
 import kapak
 import original_content
 import mac_sonu_video
+import mac_sonu_hf
 import post_reels
 import dikey_kart
 import spor_gorseli
@@ -4695,7 +4696,7 @@ def _render_match_video(ev: dict, competition: str, home_tr: str, away_tr: str, 
         details = mackolik_details(ev) if cup else []
         duration = mac_sonu_video.duration_for(goals, stats, details)
         res = video_reels.render_data_reel(
-            mac_sonu_video.render, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+            mac_sonu_hf.render, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
             duration=duration, home=home_tr, away=away_tr, home_score=ev["home_score"], away_score=ev["away_score"],
             competition=competition, goals=goals, brand=dict(SPORT_VIDEO_BRAND, accent=accent),
             home_color=ev.get("home_color") or None, away_color=ev.get("away_color") or None, date_str=day,
