@@ -15,6 +15,10 @@ import shorts_kanca  # noqa: E402
 import takim_logo  # noqa: E402
 
 
+# Bir çalıştırmada en çok (furkan 27.12.2026: "10da sınır koyduysa 9 olarak tamamla"; YouTube 10 kapaktan sonra 429 verdi)
+BATCH = 9
+
+
 def classify(title: str) -> tuple:
     """Yayınlanmış başlıktan (tür, içerik, kapak başlığı)."""
     title = re.sub(r"\s*#\w+", "", title).split("Goller")[0].strip()
@@ -83,6 +87,9 @@ def main(argv=None) -> int:
         skip = covered(youtube, [v for v, _ in videos])
         videos = [(v, t) for v, t in videos if v not in skip]
         print(f"{len(skip)} videonun kapağı zaten var, atlandı.")
+    if not args.dry_run:
+        print(f"Kapak bekleyen {len(videos)} video; bu turda en çok {BATCH}.")
+        videos = videos[:BATCH]
     done = 0
     for video_id, title in videos:
         kind, item, main_title = classify(title)

@@ -144,7 +144,7 @@ def test_uncertain_publish_not_repeated():
     bot.video_reels.verify_reel = lambda *a: (True, "ok")
     rr, rp = hs.render, hs.pick
     hs.render, hs.pick = lambda *a: 20.0, lambda d, k, n: rp(d, k, n, espn(ALL))
-    bot._publish_video_special = lambda *a: sys.exit(0)
+    bot._publish_video_special = lambda *a, **k: sys.exit(0)
     data = {}
     try:
         bot.try_ranking_series_reel(THU, data, "gol")
@@ -162,7 +162,7 @@ def test_marked_only_after_publish():
     hs.render = lambda *a: 20.0
     real, hs.pick = hs.pick, lambda d, k, n: real(d, k, n, espn(ALL))
     out = {"v": False}
-    bot._publish_video_special = lambda *a: out["v"]
+    bot._publish_video_special = lambda *a, **k: out["v"]
     data = {}
     assert not bot.try_ranking_series_reel(THU, data, "gol") and hs.due(data, THU) == "gol"
     out["v"] = True

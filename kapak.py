@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import io
 import os
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
@@ -66,6 +68,21 @@ def _fit_title(draw, title: str, max_w: int, max_h: int):
         if step * len(lines) <= max_h and all(draw.textlength(x, font=font) <= max_w for x in lines):
             return font, lines, step
     return None
+
+
+def stamp(video, cover) -> None:
+    """Kapağı videonun yalnız ilk karesine basar (furkan 27.12.2026): kapak yükleme vermeyen TikTok ve Facebook ilk kareyi
+    gösterir. Süre ve ses değişmez; olmazsa video olduğu gibi kalır."""
+    try:
+        with tempfile.TemporaryDirectory(prefix="ilkkare_") as tmp:
+            out = os.path.join(tmp, "out.mp4")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-i", str(cover), "-filter_complex",
+                            "[1:v][0:v]scale2ref[c][v0];[v0][c]overlay=enable='eq(n,0)',format=yuv420p[v]", "-map", "[v]",
+                            "-map", "0:a?", *kalite.VIDEO, "-c:a", "copy", "-movflags", "+faststart", out],
+                           check=True, timeout=300, capture_output=True)
+            shutil.move(out, str(video))
+    except Exception as exc:
+        print(f"Kapak ilk kareye basılamadı: {type(exc).__name__} {str(exc)[:100]}")
 
 
 def build(video, out, title: str, profile: str = "news", chip: str = "", photo=None, logos=()) -> Path | None:

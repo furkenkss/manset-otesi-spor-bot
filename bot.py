@@ -6871,9 +6871,9 @@ _reel_has_publisher_video = False  # OUTPUT_REEL haber sitesinin videosundan mı
 _last_reel_caption = ""  # son yayınlanan Reels'in Instagram'a giden (denetimden geçmiş) açıklaması
 
 
-def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover: dict | None = None, trial: bool = False):
+def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover: dict | str | None = None, trial: bool = False):
     """kart=(tür, görsel adresleri, yedek dosya): video bir karttan üretildiyse son denetim kartın kendisini okur.
-    cover: kapak.build bilgileri (title, chip, photo, logos). trial: bir haftalık deneme Reels'i adayı (deneme_reels.py)."""
+    cover: kapak.build bilgileri (title, chip, photo, logos) ya da hazır JPEG yolu. trial: bir haftalık deneme Reels'i adayı (deneme_reels.py)."""
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Reels).")
         return False
@@ -6881,6 +6881,8 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover:
     if caption is not None:
         if kart:  # liste kartında kapak, satırların hepsi dolu kare (kart zaten son denetimden geçer)
             cover_file = post_reels.cover(_HOSTED_LOCAL_PATHS.get(kart[1][0]) or kart[2], REEL_COVER) if kart[1] else None
+        elif isinstance(cover, str):  # oyun/quiz/sıralama: YouTube ile aynı renkli kapak (shorts_kanca)
+            cover_file = cover or None
         else:
             cover_file = kapak.build(OUTPUT_REEL, REEL_COVER, profile="sport", **cover) if cover else None
         caption = _final_gate(kart[0], caption, kart[1], kart[2]) if kart else _final_gate("reel", caption, **({"cover": cover_file} if cover_file else {}))
@@ -6932,6 +6934,8 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover:
         x_paylasim.queue(caption, images=[cover_file] if cover_file else [])
     else:
         x_paylasim.queue(caption, video=OUTPUT_REEL)
+    if cover_file and not _reel_has_publisher_video:  # X kendi kopyasını yukarıda aldı (kullanıcı isteği: X'e kapak yok)
+        kapak.stamp(OUTPUT_REEL, cover_file)
     if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
         facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
     editor_audit_published_post(pub_id, "REELS", caption)
@@ -7569,11 +7573,11 @@ def build_reel_with_stock_video(article: dict, date_str: str, candidates: list, 
     return res
 
 
-def _publish_video_special(data: dict, now_tr: datetime, caption: str, res: dict, context: str) -> bool:
+def _publish_video_special(data: dict, now_tr: datetime, caption: str, res: dict, context: str, cover: str = "") -> bool:
     """Üretilmiş özel Reels'i yayınlar; yalnızca yayın başarılıysa sayaç ve lisans kaydı."""
     caption = video_reels.append_credit(sanitize_and_validate_caption(put_reel_follow_line(caption)), res.get("credit", ""))
     video_url = push_reel_to_github()
-    ok = publish_reel(video_url, caption)
+    ok = publish_reel(video_url, caption, cover=cover)
     today_key = now_tr.strftime("%Y-%m-%d")
     if ok:
         video_reels.record_licenses(data, res.get("records", []), context)
@@ -7771,7 +7775,8 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
         print(f"::warning::[OYUN] Video üretilemedi, normal akış sürüyor: {str(exc)[:160]}")
         return False
     follow_outro.set_next_reason(oyun_reels.OUTRO)
-    if not _publish_video_special(data, now_tr, oyun_reels.caption(item), {"credit": "", "records": []}, item["key"]):
+    if not _publish_video_special(data, now_tr, oyun_reels.caption(item), {"credit": "", "records": []}, item["key"],
+                                  cover=shorts_kanca.cover(REEL_COVER, "game", item)):
         return False
     oyun_reels.mark_done(data, now_tr, item)
     save_posted(data)
@@ -7827,7 +7832,8 @@ def try_trial_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
     mod = quiz_reels if kind == "quiz" else oyun_reels
     oyun_reels.note_try(data, now_tr)
     follow_outro.set_next_reason(mod.OUTRO)
-    if not _publish_video_special(data, now_tr, mod.caption(item), {"credit": "", "records": []}, item["key"]):
+    if not _publish_video_special(data, now_tr, mod.caption(item), {"credit": "", "records": []}, item["key"],
+                                  cover=shorts_kanca.cover(REEL_COVER, "quiz" if kind == "quiz" else "game", item)):
         return False
     mod.mark_done(data, now_tr, item)
     oyun_reels.mark_kind(data, now_tr, kind)
@@ -7860,7 +7866,8 @@ def try_ranking_series_reel(now_tr: datetime, data: dict, kind: str) -> bool:
     before = json.loads(json.dumps(data[haftalik_siralama.STATE_KEY]))
     haftalik_siralama.mark_done(data, now_tr, ep)  # önce işaretle: sonucu belirsiz yayın ikinci kez çıkmasın
     save_posted(data)
-    if not _publish_video_special(data, now_tr, cap, {"credit": "", "records": []}, f"siralama {kind} {ep['league']}"):
+    if not _publish_video_special(data, now_tr, cap, {"credit": "", "records": []}, f"siralama {kind} {ep['league']}",
+                                  cover=shorts_kanca.cover(REEL_COVER, "ranking", {"board": kind}, haftalik_siralama.title(ep))):
         data[haftalik_siralama.STATE_KEY] = before
         save_posted(data)
         return False
@@ -7890,7 +7897,8 @@ def try_quiz_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
         print(f"::warning::[QUIZ] Video üretilemedi, normal akış sürüyor: {str(exc)[:160]}")
         return False
     follow_outro.set_next_reason(quiz_reels.OUTRO)
-    if not _publish_video_special(data, now_tr, quiz_reels.caption(item), {"credit": "", "records": []}, item["key"]):
+    if not _publish_video_special(data, now_tr, quiz_reels.caption(item), {"credit": "", "records": []}, item["key"],
+                                  cover=shorts_kanca.cover(REEL_COVER, "quiz", item)):
         return False
     quiz_reels.mark_done(data, now_tr, item)
     save_posted(data)
