@@ -227,19 +227,11 @@
     "https://www.fotomac.com.tr/fenerbahce/2026/12/27/mithat-paladan-flas-transfer-sozleri-gorusme-gerceklesecek",
     "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635",
     "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219",
-    "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-durdu/4172647"
+    "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-durdu/4172647",
+    "https://www.sozcu.com.tr/real-madrid-listesinde-arda-guler-detayi-milli-futbolcu-o-listede-yer-almadi-p394149",
+    "https://www.ntvspor.net/futbol/galeri-joao-pedro-coventry-karsisinda-firtina-gibi-esti-chelsea-deplasmandan-3-puanla-dondu-435459"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
-      "title_orig": "Galatasaray, Winsley Boteli transferinde gaza bastı! Eski takım arkadaşından olumlu referans",
-      "sum": "Galatasaray, teknik direktör Okan Buruk'un isteği doğrultusunda Winsley Boteli'yi kadrosuna katmak için Sion kulübüyle bonservis pazarlıklarını sürdürüyor. Sion'un 23 milyon euro seviyesindeki bonservis beklentisini düşürmeye çalışan sarı-k",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
-      "img": "https://iaaspr.tmgrup.com.tr/7901e4/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans-1798320460664.jpeg",
-      "d": "2026-12-27"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -412,6 +404,15 @@
       "sum": "Çayırova Belediyesi Spor Kompleksi'ndeki Halkbank Kadınlar Türkiye Kupası final maçının üçüncü çeyreğinin bitimine 1 dakika 42 saniye kala tribünlerde çıkan olaylar ve kötü tezahürat nedeniyle hakemler soyunma odasına gitti. Taraftarların b",
       "link": "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-durdu/4172647",
       "d": "2026-12-27"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Joao Pedro, Coventry karşısında fırtına gibi esti",
+      "sum": "İngiltere Premier Lig'in 17. haftasında Chelsea, deplasmanda Coventry City'yi 3-1 yendi. Chelsea'nin gollerini 7, 56 ve 62. dakikalarda hat-trick yapan Joao Pedro attı. Coventry'nin tek golünü ise 76. dakikada Ephron Mason-Clark kaydetti. B",
+      "link": "https://www.ntvspor.net/futbol/galeri-joao-pedro-coventry-karsisinda-firtina-gibi-esti-chelsea-deplasmandan-3-puanla-dondu-435459",
+      "img": "https://images.ntvspor.net/images/chelsea-380748.JPG",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -474,16 +475,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 8,
+      "reels": 9,
       "posts": 7,
       "stories": 13,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-27T19:42:51.098475+03:00",
+  "last_post_iso": "2026-12-27T20:40:24.354621+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "KADIN BASKETBOLU",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -556,16 +557,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798306848.7125611,
-      "kw": [
-        "muhammed",
-        "paylaşımı",
-        "salah",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor'dan Muhammed Salah paylaşımı"
-    },
     {
       "ts": 1798309765.957052,
       "kw": [
@@ -901,6 +892,19 @@
         "türkiye"
       ],
       "title": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu"
+    },
+    {
+      "ts": 1798393892.443923,
+      "kw": [
+        "coventry",
+        "esti",
+        "fırtına",
+        "gibi",
+        "joao",
+        "karşısında",
+        "pedro"
+      ],
+      "title": "Joao Pedro, Coventry karşısında fırtına gibi esti"
     }
   ],
   "posted_scores": [
@@ -977,17 +981,13 @@
     "1603": 1798387445.3390071,
     "1433": 1798382028.2096016,
     "breaking-20": 1798316754.5563195,
-    "1739": 1798306883.882377,
+    "1739": 1798393224.3668447,
     "breaking-22": 1798324302.2164752,
     "breaking-21": 1798235291.245508
   },
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798220586.4,
-        "story"
-      ],
       [
         1798221173.2,
         "feed"
@@ -1283,6 +1283,10 @@
       [
         1798392949.3,
         "story"
+      ],
+      [
+        1798393886.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1301,20 +1305,12 @@
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798303751.3,
-        "213358fea73d4f56"
-      ],
-      [
-        1798306275.1,
-        "7f925b9dc2493f02"
-      ],
       [
         1798307609.7,
         "94979c3c3ae1e2a1"
@@ -1394,6 +1390,10 @@
       [
         1798390029.6,
         "c44f2f1759672a57"
+      ],
+      [
+        1798393886.5,
+        "48a71837316feb36"
       ]
     ],
     "cooldown_warmup": true,
@@ -1428,12 +1428,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
-      "s": "Kulüpler Birliği Başkanı Ertuğrul Doğan, Süper Lig kulüpleriyle yapılan toplantı sonrasında yabancı kuralı konusunda henüz ortak bir karar olmadığını belirtti. TFF'nin kuralına karşı kulüplerin itirazı bulunduğunu söyleyen Doğan, kulüplerin",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı",
@@ -1741,6 +1735,13 @@
       "s": "Çayırova Belediyesi Spor Kompleksi'ndeki Halkbank Kadınlar Türkiye Kupası final maçının üçüncü çeyreğinin bitimine 1 dakika 42 saniye kala tribünlerde çıkan olaylar ve kötü tezahürat nedeniyle hakemler soyunma odasına gitti. Taraftarların b",
       "c": "KADIN BASKETBOLU",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Joao Pedro, Coventry karşısında fırtına gibi esti",
+      "s": "İngiltere Premier Lig'in 17. haftasında Chelsea, deplasmanda Coventry City'yi 3-1 yendi. Chelsea'nin gollerini 7, 56 ve 62. dakikalarda hat-trick yapan Joao Pedro attı. Coventry'nin tek golünü ise 76. dakikada Ephron Mason-Clark kaydetti. B",
+      "c": "AVRUPA",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1776,8 +1777,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 117,
-      "other": 49
+      "publish": 121,
+      "other": 50
     }
   },
   "video_specials": {
@@ -2241,12 +2242,13 @@
         }
       },
       "2026-12-27": {
-        "onay": 31,
+        "onay": 32,
         "duzeltme": 3,
-        "ikinci": 22,
-        "engel": 5,
+        "ikinci": 23,
+        "engel": 8,
         "yeniden": {
-          "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
+          "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 2,
+          "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
         }
       }
     },
@@ -2463,6 +2465,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Joao Pedro, Coventry karşısında fırtına gibi esti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2472,14 +2479,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798303783.4,
-        "1180455421259339"
-      ],
-      [
-        1798306294.0,
-        "1169416902457690"
-      ],
       [
         1798307644.8,
         "1849967639629772"
@@ -2547,7 +2546,7 @@
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-26",
+    "tried": "2026-12-27",
     "last": "2026-12-25",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
