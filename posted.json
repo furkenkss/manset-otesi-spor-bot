@@ -213,18 +213,11 @@
     "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277",
     "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188",
     "https://www.aspor.com.tr/gaziantep/2026/12/27/gaziantep-fknin-eski-futbolcusu-stephen-bitok-yasamini-yitirdi",
-    "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084"
+    "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084",
+    "https://www.ntvspor.net/futbol/galeri-emery-garnachoyu-resmen-duyurdu-galatasaray-maciyla-atesi-yakmisti-435449",
+    "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278"
   ],
   "today_items": [
-    {
-      "category": "VOLEYBOL",
-      "source": "A Spor",
-      "title": "Fenerbahçe Medicana'dan Altekma deplasmanında geri dönüş",
-      "sum": "Voleybol SMS Grup Efeler Ligi'nin 12. haftasında Fenerbahçe Medicana, deplasmanda Altekma'yı 3-1 yendi. TVF Atatürk Voleybol Spor Kompleksi'nde oynanan maçın setleri 25-23, 19-25, 23-25 ve 17-25 sona erdi. İlk seti kaybeden sarı-lacivertlil",
-      "link": "https://www.aspor.com.tr/voleybol/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus",
-      "img": "https://iaaspr.tmgrup.com.tr/f41da6/1200/1200/189/0/533/343?u=https://iaspr.tmgrup.com.tr/2026/12/26/fenerbahce-medicanadan-altekma-deplasmaninda-geri-donus-1798299909388.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "AVRUPA",
       "source": "Hürriyet Spor",
@@ -396,6 +389,14 @@
       "link": "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/trabzonsporun-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarkadaki-dugununden-dikkat-ceken-gorun-YyKFip2zGEGtP9v31J5HcQ.png",
       "d": "2026-12-27"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Fotospor",
+      "title": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz",
+      "sum": "İtalyan kulübü Napoli, milli futbolcu Barış Alper Yılmaz'ı kadrosuna katmak için Noa Lang'ın da yer alacağı bir takas formülü üzerinde düşünüyor. Bu iddia, La Gazzetta dello Sport gazetesinin haberinde yer aldı. Gelişme henüz resmi bir tran",
+      "link": "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -460,14 +461,14 @@
     "2026-12-27": {
       "reels": 5,
       "posts": 5,
-      "stories": 9,
+      "stories": 10,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-27T15:42:55.119160+03:00",
   "last_breaking_iso": "2026-12-27T15:23:53.924863+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -539,30 +540,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798289276.8165631,
-      "kw": [
-        "belli",
-        "beşiktaş",
-        "harekatı",
-        "hedefteki",
-        "isim",
-        "talya"
-      ],
-      "title": "Beşiktaş'ta İtalya harekatı! Hedefteki isim belli oldu"
-    },
-    {
-      "ts": 1798291014.016998,
-      "kw": [
-        "devrede",
-        "kart",
-        "kırmızı",
-        "sarı",
-        "trendyol",
-        "çıktı"
-      ],
-      "title": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı"
-    },
     {
       "ts": 1798291745.450843,
       "kw": [
@@ -899,6 +876,20 @@
         "şimşir"
       ],
       "title": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler"
+    },
+    {
+      "ts": 1798377431.151646,
+      "kw": [
+        "alper",
+        "barış",
+        "basını",
+        "lang",
+        "takasını",
+        "talyan",
+        "yılmaz",
+        "yılın"
+      ],
+      "title": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz"
     }
   ],
   "posted_scores": [
@@ -956,7 +947,7 @@
     "1127": 1798370869.5258746,
     "2039": 1798317606.4705381,
     "2117": 1798319883.9316654,
-    "1313": 1798290835.1172113,
+    "1313": 1798377230.378673,
     "breaking-08": 1798359823.9245358,
     "0924": 1798363489.9549537,
     "breaking-09": 1798276854.8964174,
@@ -982,14 +973,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798202996.8,
-        "feed"
-      ],
-      [
-        1798204599.4,
-        "story"
-      ],
       [
         1798205272.4,
         "feed"
@@ -1281,6 +1264,10 @@
       [
         1798375604.4,
         "feed"
+      ],
+      [
+        1798377431.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1430,12 +1417,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması",
-      "s": "Inter Başkanı Giuseppe Marotta, sözleşmesi sezon sonunda bitecek olan milli futbolcu Hakan Çalhanoğlu ile yola devam etmeye kararlı olduklarını açıkladı. Marotta, Hakan Çalhanoğlu'nun çok ciddi bir profesyonel olduğunu ve onunla devam etmek",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek",
@@ -1735,6 +1716,13 @@
       "s": "Trabzonspor'un genç oyuncusu Aral Şimşir, Aybüke Şevval Şimşir ile Danimarka'da hayatını birleştirdi. Çiftin düğün töreninden paylaşılan kareler sosyal medyada dikkat çekti.",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz",
+      "s": "İtalyan kulübü Napoli, milli futbolcu Barış Alper Yılmaz'ı kadrosuna katmak için Noa Lang'ın da yer alacağı bir takas formülü üzerinde düşünüyor. Bu iddia, La Gazzetta dello Sport gazetesinin haberinde yer aldı. Gelişme henüz resmi bir tran",
+      "c": "AVRUPA",
+      "src": "Fotospor"
     }
   ],
   "meta_api_calls": {
@@ -1770,8 +1758,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 80,
-      "other": 35
+      "publish": 83,
+      "other": 36
     }
   },
   "video_specials": {
@@ -2235,9 +2223,10 @@
         }
       },
       "2026-12-27": {
-        "onay": 21,
+        "onay": 22,
         "duzeltme": 3,
-        "ikinci": 9
+        "ikinci": 11,
+        "engel": 1
       }
     },
     "listeler": [
@@ -2386,6 +2375,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
