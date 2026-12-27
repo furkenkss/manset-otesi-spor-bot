@@ -17,8 +17,7 @@ import tema  # noqa: E402
 D = dt.date
 assert tema.current(today=D(2026, 12, 30)) is None
 assert tema.current(today=D(2026, 12, 31))[0] == "yilbasi" == tema.current(today=D(2027, 1, 1))[0]
-assert tema.current(today=D(2027, 2, 14))[0] == "sevgililer"  # Ramazan içinde de olsa o gün
-assert tema.current(today=D(2027, 2, 15))[0] == "ramazan"
+assert tema.current(today=D(2027, 2, 14))[0] == "ramazan"  # Sevgililer teması yok
 assert tema.current(today=D(2027, 3, 10))[0] == "bayram"
 assert tema.current(today=D(2027, 5, 19))[0] == "milli"  # Kurban Bayramı'nın 4. günü
 assert tema.current(today=D(2027, 3, 12)) is None
@@ -28,6 +27,10 @@ assert tema.current("ÖLÜM haberi", D(2027, 1, 1)) is None
 assert tema.current("Kazada 3 kişi hayatını kaybetti", D(2027, 11, 10))[0] == "anma"
 for name, text in [*tema.FIXED.values(), *tema.RELIGIOUS.values()]:
     assert name in tema.THEMES and text
+    for suffix, size in ((".jpg", (1080, 1350)), ("_dikey.jpg", (1080, 1920))):  # hazır çerçeve (araclar/tema_uret.py)
+        with Image.open(tema.ASSETS / f"{tema.slug(text)}{suffix}") as im:
+            assert im.size == size
+    assert (tema.ASSETS / f"{tema.slug(text)}.mp4").exists()
 
 with tempfile.TemporaryDirectory() as tmp:
     card = Path(tmp) / "k.jpg"
@@ -43,10 +46,6 @@ with tempfile.TemporaryDirectory() as tmp:
     x, y, cw, ch = tema.layout(1080, 1350)
     (bx0, by0, bx1, by1), = kart_anim.boxes(card)
     assert x < bx0 < bx1 < x + cw and y < by0 < by1 < y + ch
-
-    for name in tema.THEMES:  # her tema iki boyda da çizilir
-        assert tema.frame(1080, 1920, name, "DENEME").size == (1080, 1920)
-        assert tema.frame(1080, 1350, name, "DENEME").size == (1080, 1350)
 
     mp4 = Path(tmp) / "v.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=blue:s=1080x1920:d=1", "-f", "lavfi",
