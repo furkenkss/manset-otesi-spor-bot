@@ -482,9 +482,10 @@
     },
     "2026-12-27": {
       "reels": 9,
-      "posts": 7,
-      "stories": 14,
-      "breaking": 2
+      "posts": 8,
+      "stories": 15,
+      "breaking": 2,
+      "originals": 1
     }
   },
   "last_post_iso": "2026-12-27T20:40:24.354621+03:00",
@@ -558,23 +559,12 @@
       "story_mac|19:30|man united|not forest",
       "story_mac|22:00|crystal palace|arsenal",
       "matchday",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "original_pm"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798310445.982849,
-      "kw": [
-        "anlaştı",
-        "erdoğan",
-        "holding",
-        "kayserispor",
-        "metro",
-        "ömer"
-      ],
-      "title": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı"
-    },
     {
       "ts": 1798314346.7929099,
       "kw": [
@@ -978,7 +968,7 @@
     "breaking-12": 1798374233.9459748,
     "1732": 1798392770.7752767,
     "breaking-18": 1798395833.1782844,
-    "1834": 1798310091.3726475,
+    "1834": 1798396492.260008,
     "2022": 1798316573.688018,
     "2137": 1798321065.7250457,
     "2223": 1798323854.420539,
@@ -995,10 +985,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798224019.0,
-        "feed"
-      ],
       [
         1798226197.5,
         "feed"
@@ -1290,6 +1276,14 @@
       [
         1798396286.8,
         "story"
+      ],
+      [
+        1798396911.9,
+        "feed"
+      ],
+      [
+        1798397071.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1304,7 +1298,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "36af60017d",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
@@ -1314,14 +1308,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798307609.7,
-        "94979c3c3ae1e2a1"
-      ],
-      [
-        1798310445.9,
-        "298300948f6a5976"
-      ],
       [
         1798312637.3,
         "165cc87f8b26805c"
@@ -1397,6 +1383,10 @@
       [
         1798393886.5,
         "48a71837316feb36"
+      ],
+      [
+        1798396911.9,
+        "e271cddb05abde0f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1781,8 +1771,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 124,
-      "other": 52
+      "publish": 146,
+      "other": 55
     }
   },
   "video_specials": {
@@ -2246,9 +2236,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 33,
+        "onay": 35,
         "duzeltme": 3,
-        "ikinci": 24,
+        "ikinci": 26,
         "engel": 8,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 2,
@@ -2479,6 +2469,16 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "Melissa Vargas yılın kadın voleybolcusu seçildi"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "HAFTANIN SPOR TESTİ: KENDİNİ TEST ET"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2714,6 +2714,11 @@
       "17949496644088807",
       "18383167354210152",
       1798387757.1
+    ],
+    [
+      "18490620859113266",
+      "17996201457107943",
+      1798397071.9
     ]
   ],
   "yarin": {
@@ -2867,6 +2872,12 @@
         "tzolakis (100+)"
       ],
       "measured": 0
+    }
+  },
+  "weekly_quiz": {
+    "2026-W52": {
+      "ts": "2026-12-27T21:34:52.239427+03:00",
+      "q": 5
     }
   }
 }
