@@ -473,8 +473,8 @@
     },
     "2026-12-27": {
       "reels": 7,
-      "posts": 6,
-      "stories": 11,
+      "posts": 7,
+      "stories": 12,
       "breaking": 2
     }
   },
@@ -548,24 +548,12 @@
       "story_mac|17:00|coventry|chelsea",
       "story_mac|19:30|man united|not forest",
       "story_mac|22:00|crystal palace|arsenal",
-      "matchday"
+      "matchday",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798298889.9393177,
-      "kw": [
-        "açıklaması",
-        "başkanı",
-        "durul",
-        "gündem",
-        "kocaelispor",
-        "recep",
-        "yaratacak"
-      ],
-      "title": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması"
-    },
     {
       "ts": 1798303751.5031607,
       "kw": [
@@ -983,7 +971,7 @@
     "0633": 1798353233.2344835,
     "0724": 1798356289.9970312,
     "1212": 1798373598.149558,
-    "1603": 1798301051.453602,
+    "1603": 1798387445.3390071,
     "1433": 1798382028.2096016,
     "breaking-20": 1798316754.5563195,
     "1739": 1798306883.882377,
@@ -993,10 +981,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798214897.6,
-        "feed"
-      ],
       [
         1798215066.4,
         "story"
@@ -1296,6 +1280,14 @@
       [
         1798384661.7,
         "feed"
+      ],
+      [
+        1798387603.1,
+        "feed"
+      ],
+      [
+        1798387757.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1310,7 +1302,7 @@
       "usage": 39,
       "total": 100
     },
-    "last_tagset": "567409b209",
+    "last_tagset": "940d340031",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
@@ -1403,6 +1395,10 @@
       [
         1798384661.7,
         "837963d39dee126b"
+      ],
+      [
+        1798387603.1,
+        "26de21dec8b79caa"
       ]
     ],
     "cooldown_warmup": true,
@@ -1783,8 +1779,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 102,
-      "other": 43
+      "publish": 110,
+      "other": 45
     }
   },
   "video_specials": {
@@ -2248,9 +2244,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 27,
+        "onay": 29,
         "duzeltme": 3,
-        "ikinci": 18,
+        "ikinci": 20,
         "engel": 4
       }
     },
@@ -2292,6 +2288,23 @@
           "coventrychelseacoventrychelsea",
           "crystalpalacearsenalcrystalpalacearsenal",
           "manunitednotforestmanunitednotforest"
+        ]
+      },
+      {
+        "gun": "2026-12-27",
+        "maclar": [
+          "atlantahawkssanantoniospursatlantahawkssanantoniospurs",
+          "brooklynnetsnewyorkknicksbrooklynnetsnewyorkknicks",
+          "charlottehornetsmiamiheatcharlottehornetsmiamiheat",
+          "memphisgrizzlieslosangeleslakersmemphisgrizzlieslosangeleslakers",
+          "milwaukeebucksorlandomagicmilwaukeebucksorlandomagic",
+          "minnesotatimberwolvesgoldenstatewarriorsminnesotatimberwolvesgoldenstatewarriors",
+          "oklahomacitythunderhoustonrocketsoklahomacitythunderhoustonrockets",
+          "philadelphia76erslaclippersphiladelphia76erslaclippers",
+          "portlandtrailblazersdetroitpistonsportlandtrailblazersdetroitpistons",
+          "utahjazzsacramentokingsutahjazzsacramentokings",
+          "washingtonwizardsclevelandcavalierswashingtonwizardsclevelandcavaliers",
+          "ındianapacersdenvernuggetsindianapacersdenvernuggets"
         ]
       }
     ],
@@ -2430,6 +2443,16 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Bu Geceki NBA Maç Programı (27.12.2026 • 19:04 TSİ)"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2682,6 +2705,11 @@
       "18203623651415980",
       "18120289007335249",
       1798374515.9
+    ],
+    [
+      "17949496644088807",
+      "18383167354210152",
+      1798387757.1
     ]
   ],
   "yarin": {
@@ -2805,6 +2833,10 @@
       ],
       [
         1798384673.2,
+        "ok"
+      ],
+      [
+        1798387761.2,
         "ok"
       ]
     ],
