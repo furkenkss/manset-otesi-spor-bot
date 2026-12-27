@@ -209,18 +209,10 @@
     "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301",
     "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi",
     "https://www.sozcu.com.tr/gecen-sezon-super-lig-de-forma-giyen-yildiz-isim-hayatini-kaybetti-p394079",
-    "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294"
+    "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294",
+    "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Sözcü Spor",
-      "title": "Galatasaray MCT Technic'ten 12 farklık galibiyet",
-      "sum": "Galatasaray MCT Technic, Basketbol Süper Ligi'nin 13. haftasında sahasında Türk Telekom'u 87-75 mağlup etti. Bu sonuçla sarı-kırmızılı ekip ligdeki 7. galibiyetini elde ederken, Türk Telekom 5. mağlubiyetini yaşadı.",
-      "link": "https://www.sozcu.com.tr/galatasaray-mct-technic-ten-12-farklik-galibiyet-p393897",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/290jpg-kO2DjAf__kKiiayYjpz7jA.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "AVRUPA",
       "source": "A Spor",
@@ -393,6 +385,14 @@
       "sum": "Süper Lig'in 16 haftalık ilk bölümünde Fenerbahçeli futbolcular toplam 1 kırmızı ve 28 sarı kart gördü. Galatasaray derbisinde kırmızı kart gören Archie Brown, Profesyonel Futbol Disiplin Kurulu tarafından 3 maçla cezalandırıldı. Mason Gree",
       "link": "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294",
       "d": "2026-12-27"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Fotospor",
+      "title": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü",
+      "sum": "İtalyan spor sitesi TuttoJuve, milli futbolcu Kenan Yıldız'ın 2026 yılı performansını değerlendirdi. Yıldız'ın sahada olduğu dönemlerde fark yarattığı belirtilirken, yılın ikinci yarısında yaşadığı sakatlık nedeniyle puanının 10 üzerinden 6",
+      "link": "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -456,15 +456,15 @@
     },
     "2026-12-27": {
       "reels": 4,
-      "posts": 4,
+      "posts": 5,
       "stories": 9,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-27T14:27:49.510038+03:00",
+  "last_post_iso": "2026-12-27T15:13:18.137512+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -536,33 +536,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798285496.1172476,
-      "kw": [
-        "fenerbahçe",
-        "ismi",
-        "istikrarlı",
-        "milan",
-        "skriniar"
-      ],
-      "title": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar"
-    },
-    {
-      "ts": 1798287348.1900969,
-      "kw": [
-        "2026",
-        "federasyonu",
-        "güneş",
-        "oyuncusu",
-        "seçildi",
-        "tarafından",
-        "uluslararası",
-        "voleybol",
-        "yılının",
-        "zehra"
-      ],
-      "title": "Zehra Güneş, Uluslararası Voleybol Federasyonu tarafından 2026 yılının en iyi 2. oyuncusu seçildi!"
-    },
     {
       "ts": 1798289276.8165631,
       "kw": [
@@ -879,6 +852,19 @@
         "oyuncusu"
       ],
       "title": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown"
+    },
+    {
+      "ts": 1798373805.023241,
+      "kw": [
+        "düştü",
+        "etkiledi",
+        "kenan",
+        "kötü",
+        "puanı",
+        "sakatlık",
+        "yıldız"
+      ],
+      "title": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü"
     }
   ],
   "posted_scores": [
@@ -951,7 +937,7 @@
     "2223": 1798323854.420539,
     "0633": 1798353233.2344835,
     "0724": 1798356289.9970312,
-    "1212": 1798287172.6005466,
+    "1212": 1798373598.149558,
     "1603": 1798301051.453602,
     "1433": 1798296215.9716387,
     "breaking-20": 1798316754.5563195,
@@ -962,10 +948,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798199165.8,
-        "story"
-      ],
       [
         1798201080.7,
         "feed"
@@ -1257,6 +1239,10 @@
       [
         1798371724.1,
         "story"
+      ],
+      [
+        1798373804.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1271,20 +1257,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "e3aea28525",
+    "last_tagset": "8b899ba748",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798287348.1,
-        "03487c3c16562730"
-      ],
       [
         1798289276.7,
         "ed01c28359519105"
@@ -1364,6 +1346,10 @@
       [
         1798371082.3,
         "db286220098718be"
+      ],
+      [
+        1798373804.9,
+        "eadbdc34aa74bd38"
       ]
     ],
     "cooldown_warmup": true,
@@ -1398,12 +1384,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı",
-      "s": "Fenerbahçe, sağ bek pozisyonu için Çaykur Rizespor'da forma giyen Mithat Pala'yı transfer listesinin ilk sırasına yazdı. Sarı-lacivertli kulüp, 26 yaşındaki oyuncu için Karadeniz ekibiyle görüşmelere başladı. Taraflar arasında hafta içinde",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-25",
       "t": "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
@@ -1700,6 +1680,13 @@
       "s": "Süper Lig'in 16 haftalık ilk bölümünde Fenerbahçeli futbolcular toplam 1 kırmızı ve 28 sarı kart gördü. Galatasaray derbisinde kırmızı kart gören Archie Brown, Profesyonel Futbol Disiplin Kurulu tarafından 3 maçla cezalandırıldı. Mason Gree",
       "c": "SÜPER LİG",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü",
+      "s": "İtalyan spor sitesi TuttoJuve, milli futbolcu Kenan Yıldız'ın 2026 yılı performansını değerlendirdi. Yıldız'ın sahada olduğu dönemlerde fark yarattığı belirtilirken, yılın ikinci yarısında yaşadığı sakatlık nedeniyle puanının 10 üzerinden 6",
+      "c": "AVRUPA",
+      "src": "Fotospor"
     }
   ],
   "meta_api_calls": {
@@ -1735,8 +1722,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 63,
-      "other": 30
+      "publish": 67,
+      "other": 31
     }
   },
   "video_specials": {
@@ -2200,9 +2187,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 17,
+        "onay": 18,
         "duzeltme": 3,
-        "ikinci": 5
+        "ikinci": 6
       }
     },
     "listeler": [
@@ -2331,6 +2318,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2340,14 +2332,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798284717.6,
-        "1188869587446988"
-      ],
-      [
-        1798287380.1,
-        "2302664110683207"
-      ],
       [
         1798289310.1,
         "29721093257520358"
@@ -2427,6 +2411,10 @@
       [
         1798371119.0,
         "1754610922949751"
+      ],
+      [
+        1798373836.4,
+        "1839358140488600"
       ]
     ]
   },
@@ -2689,6 +2677,10 @@
       ],
       [
         1798371125.2,
+        "ok"
+      ],
+      [
+        1798373856.6,
         "ok"
       ]
     ],
