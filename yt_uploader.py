@@ -110,9 +110,10 @@ def check_channel(youtube) -> str:
 THUMB_WAIT_SEC, THUMB_STEP_SEC = 240, 10
 
 
-def set_thumbnail(youtube, video_id: str, path: str, sleep=time.sleep) -> bool:
+def set_thumbnail(youtube, video_id: str, path: str, sleep=time.sleep) -> Optional[bool]:
     """Shorts'a özel kapak (API 3.11.2026'dan beri destekliyor). YouTube videoyu işlemeyi bitirmeden konan kapak
-    tutmadığı için beklenir. Kanal telefonla doğrulanmamışsa 403 döner. Hata yüklemeyi başarısız saymaz."""
+    tutmadığı için beklenir. Kanal telefonla doğrulanmamışsa 403 döner. Hata yüklemeyi başarısız saymaz.
+    None: YouTube'un kapak sınırı (429) doldu, arıza değil; False: başka hata."""
     try:
         for _ in range(THUMB_WAIT_SEC // THUMB_STEP_SEC):
             items = (youtube.videos().list(part="processingDetails", id=video_id).execute() or {}).get("items") or []
@@ -125,7 +126,7 @@ def set_thumbnail(youtube, video_id: str, path: str, sleep=time.sleep) -> bool:
     except Exception as exc:
         print(f"::warning::Kapak eklenemedi ({video_id}): {str(exc)[:240]}")
         _note(f"⚠️ YouTube kapağı eklenemedi ({video_id}): {str(exc)[:200]}")
-        return False
+        return None if "HttpError 429" in str(exc) else False
 
 
 def upload_short(

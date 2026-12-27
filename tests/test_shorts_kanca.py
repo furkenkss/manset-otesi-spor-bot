@@ -95,7 +95,7 @@ class _Req:
 
 
 class _YT:
-    def __init__(self, fail=False):
+    def __init__(self, fail=False):  # fail: True ya da hata metni
         self.states, self.sets, self.fail = ["processing", "succeeded"], [], fail
 
     def videos(self):
@@ -109,7 +109,7 @@ class _YT:
 
     def set(self, videoId, media_body):
         self.sets.append(videoId)
-        return _Req(RuntimeError("403 forbidden") if self.fail else {})
+        return _Req(RuntimeError("403 forbidden" if self.fail is True else self.fail) if self.fail else {})
 
 
 yt_uploader._note = lambda *_: None
@@ -117,6 +117,8 @@ yt = _YT()
 check(yt_uploader.set_thumbnail(yt, "abc", str(tmp / "c.jpg"), sleep=lambda *_: None) and yt.sets == ["abc"] and not yt.states,
       "işleme bitince kapak konur")
 check(yt_uploader.set_thumbnail(_YT(fail=True), "abc", str(tmp / "c.jpg"), sleep=lambda *_: None) is False, "red yutulur")
+limit = _YT(fail="<HttpError 429 when requesting ...>")
+check(yt_uploader.set_thumbnail(limit, "abc", str(tmp / "c.jpg"), sleep=lambda *_: None) is None, "kapak sınırı arıza sayılmaz")
 
 
 # geri doldurma: kapağı olan video yeniden yüklenmez (kanalın kapak sınırı dar, 429)
