@@ -225,17 +225,10 @@
     "https://www.fotospor.com.tr/fenerbahce/fenerbahceden-3-temmuz-mesaji-bu-mucadele-bitmedi-720279",
     "https://www.sabah.com.tr/spor/futbol/2026/12/27/gaziantep-fknin-eski-futbolcusu-hayatini-kaybetti",
     "https://www.fotomac.com.tr/fenerbahce/2026/12/27/mithat-paladan-flas-transfer-sozleri-gorusme-gerceklesecek",
-    "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635"
+    "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635",
+    "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219"
   ],
   "today_items": [
-    {
-      "category": "VOLEYBOL",
-      "source": "Anadolu Ajansı",
-      "title": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı",
-      "sum": "Voleybol SMS Grup Efeler Ligi'nde ilk devre 13 maçın 12'sini kazanan Ziraat Bankkart 35 puanla lider tamamladı. Halkbank ise 34 puanla ikinci sırada yer aldı. Ligin 2026-27 sezonunun ikinci yarısı 10 Ocak Pazar günü başlayacak ve normal sez",
-      "link": "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
-      "d": "2026-12-26"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -410,6 +403,16 @@
       "link": "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635",
       "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b30e7429a08a601f67d6f00.jpg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "AjansSpor",
+      "title": "Donnarumma'nın forması tehlikede: Maresca kararını açıkladı",
+      "title_orig": "Donnarumma'nın forması tehlikede! Maresca kararını açıkladı",
+      "sum": "Manchester City Teknik Direktörü Enzo Maresca, Newcastle United maçındaki hatasının ardından kaleci Gianluigi Donnarumma'yı bir süre dinlendirmeyi düşünebileceklerini açıkladı. Maresca, takımının kolay gol yemesinden duyduğu rahatsızlığı di",
+      "link": "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/a8a3f66c-75e2-4dc2-bc99-b527658490da.png",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -472,16 +475,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 7,
+      "reels": 8,
       "posts": 7,
       "stories": 12,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-27T18:12:49.653935+03:00",
+  "last_post_iso": "2026-12-27T19:42:51.098475+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "Hürriyet Spor",
-  "last_category": "TRANSFER",
+  "last_source": "AjansSpor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -898,6 +901,17 @@
         "transfer"
       ],
       "title": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'"
+    },
+    {
+      "ts": 1798390035.9273405,
+      "kw": [
+        "donnarumma",
+        "forması",
+        "kararını",
+        "maresca",
+        "tehlikede"
+      ],
+      "title": "Donnarumma'nın forması tehlikede! Maresca kararını açıkladı"
     }
   ],
   "posted_scores": [
@@ -945,7 +959,7 @@
     "1512": 1798384369.6699932,
     "1524": 1798385095.1192636,
     "breaking-16": 1798388625.2020261,
-    "1642": 1798303367.702049,
+    "1642": 1798389771.1126983,
     "0742": 1798357368.3714406,
     "1727": 1798306060.3749444,
     "1827": 1798309666.3261805,
@@ -981,10 +995,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798217202.6,
-        "feed"
-      ],
       [
         1798219895.5,
         "feed"
@@ -1284,6 +1294,10 @@
       [
         1798387757.1,
         "story"
+      ],
+      [
+        1798390029.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1298,20 +1312,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "940d340031",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798301232.3,
-        "7db9328f96601b5c"
-      ],
       [
         1798303751.3,
         "213358fea73d4f56"
@@ -1395,6 +1405,10 @@
       [
         1798387603.1,
         "26de21dec8b79caa"
+      ],
+      [
+        1798390029.6,
+        "c44f2f1759672a57"
       ]
     ],
     "cooldown_warmup": true,
@@ -1427,14 +1441,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti",
-      "s": "Bahçeşehir Koleji, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında konuk ettiği Trabzonspor'u 101-79 yendi. Ligin zirvesindeki ev sahibi ekip bu sonuçla 11. galibiyetini alırken, Trabzonspor ise 8. yenilgisini yaşadı.",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-25",
       "t": "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
@@ -1740,6 +1748,13 @@
       "s": "Çaykur Rizespor'un futbolcusu Mithat Pala, \"Büyük takımlarda oynama hedefim var. Rizespor benim evim, oranın da razı geleceği bir teklif gelirse hedefim bu yönde\" dedi. En büyük hayalinin A Milli Takım'da oynamak olduğunu belirten 26 yaşınd",
       "c": "TRANSFER",
       "src": "Hürriyet Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Donnarumma'nın forması tehlikede: Maresca kararını açıkladı",
+      "s": "Manchester City Teknik Direktörü Enzo Maresca, Newcastle United maçındaki hatasının ardından kaleci Gianluigi Donnarumma'yı bir süre dinlendirmeyi düşünebileceklerini açıkladı. Maresca, takımının kolay gol yemesinden duyduğu rahatsızlığı di",
+      "c": "AVRUPA",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -1775,8 +1790,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 110,
-      "other": 46
+      "publish": 114,
+      "other": 47
     }
   },
   "video_specials": {
@@ -2240,10 +2255,13 @@
         }
       },
       "2026-12-27": {
-        "onay": 29,
+        "onay": 30,
         "duzeltme": 3,
-        "ikinci": 20,
-        "engel": 4
+        "ikinci": 21,
+        "engel": 5,
+        "yeniden": {
+          "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
+        }
       }
     },
     "listeler": [
@@ -2449,6 +2467,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Donnarumma'nın forması tehlikede: Maresca kararını açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2458,10 +2481,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798301405.4,
-        "1211658478092274"
-      ],
       [
         1798303783.4,
         "1180455421259339"
@@ -2828,6 +2847,10 @@
       ],
       [
         1798387761.2,
+        "ok"
+      ],
+      [
+        1798390043.1,
         "ok"
       ]
     ],
