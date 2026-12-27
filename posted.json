@@ -226,19 +226,10 @@
     "https://www.sabah.com.tr/spor/futbol/2026/12/27/gaziantep-fknin-eski-futbolcusu-hayatini-kaybetti",
     "https://www.fotomac.com.tr/fenerbahce/2026/12/27/mithat-paladan-flas-transfer-sozleri-gorusme-gerceklesecek",
     "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635",
-    "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219"
+    "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219",
+    "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-durdu/4172647"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu",
-      "title_orig": "Sergej Jakirovic maçın ortasında kulübeyi terk etti! Doktorlar hemen yanına koştu",
-      "sum": "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool arasında oynanan karşılaşma 1-1 sona erdi. Hull City Teknik Direktörü Sergej Jakirovic, maçın 30. dakikasında mide rahatsızlığı yaşayarak soyunma odasına gitti ve kulüp doktorl",
-      "link": "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
-      "img": "https://images.ntvspor.net/images/95465477-400804.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -413,6 +404,14 @@
       "link": "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/a8a3f66c-75e2-4dc2-bc99-b527658490da.png",
       "d": "2026-12-27"
+    },
+    {
+      "category": "KADIN BASKETBOLU",
+      "source": "Anadolu Ajansı",
+      "title": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu",
+      "sum": "Çayırova Belediyesi Spor Kompleksi'ndeki Halkbank Kadınlar Türkiye Kupası final maçının üçüncü çeyreğinin bitimine 1 dakika 42 saniye kala tribünlerde çıkan olaylar ve kötü tezahürat nedeniyle hakemler soyunma odasına gitti. Taraftarların b",
+      "link": "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-durdu/4172647",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -477,14 +476,14 @@
     "2026-12-27": {
       "reels": 8,
       "posts": 7,
-      "stories": 12,
+      "stories": 13,
       "breaking": 2
     }
   },
   "last_post_iso": "2026-12-27T19:42:51.098475+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "KADIN BASKETBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -557,18 +556,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798306275.4441345,
-      "kw": [
-        "brighton",
-        "farklı",
-        "ferdi",
-        "kadıoğlu",
-        "kazandı",
-        "londra"
-      ],
-      "title": "Brighton, Londra'da farklı kazandı! Ferdi Kadıoğlu..."
-    },
     {
       "ts": 1798306848.7125611,
       "kw": [
@@ -900,6 +887,20 @@
         "tehlikede"
       ],
       "title": "Donnarumma'nın forması tehlikede! Maresca kararını açıkladı"
+    },
+    {
+      "ts": 1798392949.662759,
+      "kw": [
+        "basketbolu",
+        "durdu",
+        "finali",
+        "kadınlar",
+        "kupası",
+        "nedeniyle",
+        "olaylar",
+        "türkiye"
+      ],
+      "title": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu"
     }
   ],
   "posted_scores": [
@@ -964,7 +965,7 @@
     "breaking-10": 1798367035.3834772,
     "1139": 1798371581.4156651,
     "breaking-12": 1798374233.9459748,
-    "1732": 1798306378.7534807,
+    "1732": 1798392770.7752767,
     "breaking-18": 1798309426.5054233,
     "1834": 1798310091.3726475,
     "2022": 1798316573.688018,
@@ -983,14 +984,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798219895.5,
-        "feed"
-      ],
-      [
-        1798220026.8,
-        "story"
-      ],
       [
         1798220586.4,
         "story"
@@ -1286,6 +1279,10 @@
       [
         1798390029.6,
         "feed"
+      ],
+      [
+        1798392949.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1431,12 +1428,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
-      "s": "Halkbank Kadınlar Basketbol Türkiye Kupası yarı finalinde Galatasaray Çağdaş Faktoring, BOTAŞ'ı 77-56 mağlup etti. Bu sonuçla sarı-kırmızılı ekip adını finale yazdırdı.",
-      "c": "KADIN BASKETBOLU"
-    },
     {
       "d": "2026-12-25",
       "t": "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
@@ -1743,6 +1734,13 @@
       "s": "Manchester City Teknik Direktörü Enzo Maresca, Newcastle United maçındaki hatasının ardından kaleci Gianluigi Donnarumma'yı bir süre dinlendirmeyi düşünebileceklerini açıkladı. Maresca, takımının kolay gol yemesinden duyduğu rahatsızlığı di",
       "c": "AVRUPA",
       "src": "AjansSpor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu",
+      "s": "Çayırova Belediyesi Spor Kompleksi'ndeki Halkbank Kadınlar Türkiye Kupası final maçının üçüncü çeyreğinin bitimine 1 dakika 42 saniye kala tribünlerde çıkan olaylar ve kötü tezahürat nedeniyle hakemler soyunma odasına gitti. Taraftarların b",
+      "c": "KADIN BASKETBOLU",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1778,8 +1776,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 114,
-      "other": 48
+      "publish": 117,
+      "other": 49
     }
   },
   "video_specials": {
@@ -2243,9 +2241,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 30,
+        "onay": 31,
         "duzeltme": 3,
-        "ikinci": 21,
+        "ikinci": 22,
         "engel": 5,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2460,6 +2458,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Donnarumma'nın forması tehlikede: Maresca kararını açıkladı"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2659,11 +2662,6 @@
     }
   },
   "hikaye_ayna": [
-    [
-      "17984745414173801",
-      "18125714107955999",
-      1798220026.8
-    ],
     [
       "18098076827299583",
       "18509257039098566",
