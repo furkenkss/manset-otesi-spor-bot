@@ -73,7 +73,7 @@ def build(video, out, title: str, profile: str = "news", chip: str = "", photo=N
         title = " ".join(str(title or "").split())
         if not title or isimsiz.find(title, title):
             return None
-        brand, handle, accent = BRANDS[profile]
+        brand, _handle, accent = BRANDS[profile]
         pic = None
         if photo and Path(photo).exists():
             with Image.open(photo) as raw:
@@ -127,7 +127,6 @@ def build(video, out, title: str, profile: str = "news", chip: str = "", photo=N
             d.text((MARGIN, y), line, font=font, fill=WHITE, stroke_width=3, stroke_fill=DARK)
             y += step
         d.rectangle((MARGIN, SAFE_BOTTOM - 70, MARGIN + 180, SAFE_BOTTOM - 58), fill=accent)
-        d.text((MARGIN, SAFE_BOTTOM - 24), handle, font=_font(36), fill=(190, 200, 215), anchor="lm")
         img.save(out, "JPEG", **kalite.JPEG)
         return Path(out)
     except Exception as exc:

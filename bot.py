@@ -2901,13 +2901,17 @@ def build_table_card_image(
 
     # Şık alt imza (MÖ monogram + marka + slogan)
     footer_y = 1715 if is_story else 1218
-    draw.line([(76, footer_y), (W - 76, footer_y)], fill=(255, 255, 255, 36), width=1)
-    draw.rounded_rectangle([(76, footer_y + 24), (126, footer_y + 74)], radius=12, fill=(*accent, 255))
-    draw.text((101, footer_y + 49), "MÖ", font=font_mono, fill=text_on(accent), anchor="mm")
     _fl = (footer_note or "").lower()
-    footer_line = f"{footer_note}  •  @mansetotesispor" if (footer_note and not any(k in _fl for k in ("arşivi", "veri:", "fikstür:", "espn"))) else "@mansetotesispor"
-    draw.text((144, footer_y + 49), footer_line, font=font_credit, fill=TEXT_WHITE, anchor="lm")
-    draw.text((W - 76, footer_y + 49), "MANŞET ÖTESİ SPOR", font=font_tag, fill=(148, 163, 184), anchor="rm")
+    if is_story:  # Story'de sayfa adı yazılmaz (Instagram kendi adını gösterir)
+        if footer_note and not any(k in _fl for k in ("arşivi", "veri:", "fikstür:", "espn")):
+            draw.text((76, footer_y + 49), footer_note, font=font_credit, fill=TEXT_WHITE, anchor="lm")
+    else:
+        draw.line([(76, footer_y), (W - 76, footer_y)], fill=(255, 255, 255, 36), width=1)
+        draw.rounded_rectangle([(76, footer_y + 24), (126, footer_y + 74)], radius=12, fill=(*accent, 255))
+        draw.text((101, footer_y + 49), "MÖ", font=font_mono, fill=text_on(accent), anchor="mm")
+        footer_line = f"{footer_note}  •  @mansetotesispor" if (footer_note and not any(k in _fl for k in ("arşivi", "veri:", "fikstür:", "espn"))) else "@mansetotesispor"
+        draw.text((144, footer_y + 49), footer_line, font=font_credit, fill=TEXT_WHITE, anchor="lm")
+        draw.text((W - 76, footer_y + 49), "MANŞET ÖTESİ SPOR", font=font_tag, fill=(148, 163, 184), anchor="rm")
 
     canvas.convert("RGB").save(out_path, format="JPEG", comment=kart_anim.comment(row_boxes), **kalite.JPEG)
 
@@ -4648,7 +4652,7 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
             "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
         ], check=True)
         ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, 14.0, MUSIC_M4A,
-                                        brand_text="@mansetotesispor • MAÇ SONU", accent=accent, work_dir=work,
+                                        brand_text="MAÇ SONU", accent=accent, work_dir=work,
                                         final_image=final_card if final_card and Path(final_card).exists() else None,
                                         min_images=2, logos=takim_logo.pair(ev["home"], ev["away"]) or ())
         print(f"Maç sonu çizim Reels'i hazır: {len(imgs)} onaylı çizim + maç sonu kartı ({', '.join(caps)}).")
@@ -5253,7 +5257,6 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     font_cat = load_font(32, bold=True)
     font_title = load_font(56, bold=True)
     font_sum = load_font(34, bold=False)
-    font_credit = load_font(28, bold=True)
 
     # Kategori zaten başlığın üstünde yazıyor; rozette tekrarlanmaz (RESMİ TRANSFER iki kez çıkıyor ve kutudan taşıyordu)
     badge_lbl, badge_x2 = "MÖ SPOR", 320
@@ -5284,14 +5287,7 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
             draw.text((70, y_cursor), line, font=font_sum, fill=(*TEXT_MUTED, 255))
             y_cursor += 44
 
-    draw.line([(70, 1690), (W - 70, 1690)], fill=(255, 255, 255, 36), width=1)
-    draw.rounded_rectangle([(70, 1712), (120, 1762)], radius=12, fill=(*accent, 255))
-    _fg = (*text_on(accent), 255)
-    draw.text((95, 1737), "MÖ", font=load_font(26, bold=True), fill=_fg, anchor="mm")
-    draw.text((138, 1737), "@mansetotesispor", font=font_credit, fill=(*TEXT_WHITE, 245), anchor="lm")
-    # İlk karede marka etiketi: izleyici videonun kimin olduğunu hemen görsün (rozetin üstünde, küçük ve okunur)
-    draw.text((72, 212), "@mansetotesispor", font=load_font(30, bold=True), fill=(*TEXT_WHITE, 245), anchor="lm",
-              stroke_width=2, stroke_fill=(7, 11, 22, 220))
+    # Sayfa adı yazılmaz: Reels'te Instagram kendi menüsünü ve profil adını bunun üstüne bindiriyor (27.12.2026)
     if source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source}):
         draw.text((W - 70, 1737), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255), anchor="rm")
     img.save(out_png, format="PNG")
@@ -5600,7 +5596,7 @@ def _build_dikey_haber(article: dict, date_str: str, is_breaking: bool, bg_image
         summary=build_direct_card_summary(article["title"], article.get("summary", ""), max_chars=210, wrap_width=38, max_lines=5),
         date_str=date_str, date_pill=draw_date_pill, save_opts=kalite.JPEG,
         logos=lambda img, right, cy, size: takim_logo.paste_row(img, logos, right, cy, size),
-        handle=f"Kaynak: {article['source']}  •  @mansetotesispor" if should_show_source("news", article) else "@mansetotesispor")
+        note=f"Kaynak: {article['source']}" if should_show_source("news", article) else "")
 
 
 def build_single_story_image(article: dict, date_str: str, is_breaking: bool = False, bg_image: Path | None = None):
@@ -5635,7 +5631,6 @@ def build_story_image(today_items: list, fallback_article: dict, date_str: str):
             line_y += item_lh
         y += 295
 
-    draw.text((80, 1760), "@mansetotesispor  •  Manşet Ötesi Spor Ağı", font=font_src, fill=TEXT_MUTED)
     img.save(STORY_IMAGE, format="JPEG", **kalite.JPEG)
 
 
@@ -6275,8 +6270,9 @@ def build_matchday_poster_image(
     draw.text((W // 2, cta_y), "Skor tahmininizi yorumlarda paylaşın!", font=f_sub, fill=(248, 250, 252, 235), anchor="mm")
 
     fy = 1710 if is_story else 1235
-    draw.line([(80, fy), (W - 80, fy)], fill=(255, 255, 255, 55), width=2)
-    draw.text((W // 2, fy + 44), "@mansetotesispor", font=f_foot, fill=(248, 250, 252, 245), anchor="mm")
+    if not is_story:
+        draw.line([(80, fy), (W - 80, fy)], fill=(255, 255, 255, 55), width=2)
+        draw.text((W // 2, fy + 44), "@mansetotesispor", font=f_foot, fill=(248, 250, 252, 245), anchor="mm")
     base.convert("RGB").save(out_path, format="JPEG", **kalite.JPEG)
 
 
@@ -7527,7 +7523,7 @@ def build_illustration_reel(article: dict, date_str: str, data: dict) -> bool:
             "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
         ], check=True)
         accent = get_dynamic_accent(article["category"], article["title"])
-        brand = f"@mansetotesispor • {article.get('category', '')}".strip(" •")
+        brand = str(article.get("category", "") or "")
         ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, REEL_DURATION_SEC, MUSIC_M4A,
                                         brand_text=brand, accent=accent, work_dir=work,
                                         logos=takim_logo.news_logos(article.get("title", ""), article.get("summary", "")))

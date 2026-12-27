@@ -231,8 +231,6 @@ def build_preview_story(ev: dict, out_path: Path, date_str: str, pos: dict | Non
     d.rounded_rectangle([(70, cy), (W - 70, cy + 190)], radius=30, fill=accent)
     d.text((W // 2, cy + 62), "KİM KAZANIR?", font=sc._font(66, True), fill=(20, 20, 20), anchor="mm")
     d.text((W // 2, cy + 134), "Tahminini DM'den yaz: 1 • X • 2", font=sc._font(34, True), fill=(30, 30, 30), anchor="mm")
-
-    d.text((W // 2, 1660), sc.HANDLE, font=sc._font(30, True), fill=sc.WHITE, anchor="mm")
     img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 

@@ -118,6 +118,11 @@ furkan Telegram'a bakmıyor, bildirimleri kapalı. Yukarıda "Telegram" diye ge�
   04:00 TSİ'de başlar (`special_days` anahtarı); günlük sayaçlar (`daily_counts`) takvim gününe göredir.
 - Her sabah 07:00 sonrası ilk tur dünün raporunu Telegram'a yollar (`maybe_send_daily_report`).
 
+## Dikey (9:16) video ve Story'de sayfa adı yazılmaz (furkan 27.12.2026)
+Reels, Story, Shorts, TikTok ve Facebook'ta uygulama kendi menüsünü ve profil adını videonun üstüne bindiriyor; gömülü
+@hesap adı bunlarla üst üste biniyordu. Yeni dikey şablonda üst 250 px ve alt 360 px'e marka/hesap yazısı koyma; üstteki
+"MÖ" rozeti ve ekran ortasındaki takip kapanışı kalır. 4:5 gönderi kartlarındaki imza aynen kalır.
+
 ## Yeni paylaşım türü eklerken: son denetim
 - Instagram: yalnız `publish_feed_post` / `publish_carousel_post` / `publish_story` / `publish_reel` kullan, denetim kendiliğinden çalışır. Görseli `upload_to_imgbb` ile yükle (denetlenecek yerel dosyayı o kaydeder), Reels'i `OUTPUT_REEL`'e yaz. `media_publish`'i doğrudan çağırma: kilit `RuntimeError` verir.
 - `main()` içinde yeni özel kartı `son_denetim.run_special(fonksiyon, ...)` ile çağır (fonksiyon paylaştıysa True döner): engellenen kart 'yapıldı' sayılmaz.

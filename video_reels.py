@@ -951,7 +951,6 @@ def _list_item_overlay(out_png: Path, rank: int, total: int, title: str, categor
     for ln in lines:
         d.text((70, y), ln, font=_font(size), fill=(255, 255, 255, 255))
         y += int(size * 1.22)
-    d.text((70, 1585), brand["handle"], font=_font(30), fill=(255, 255, 255, 240), anchor="lm")
     takim_logo.paste_row(img, list(logos), W - 70, 1070, 110)
     img.save(out_png)
     return out_png
