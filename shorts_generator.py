@@ -396,13 +396,6 @@ def _draw_centered_wrapped(
     return y
 
 
-def _render_brand(img: Image.Image, draw: ImageDraw.ImageDraw, theme: dict) -> None:
-    """Hesap adı en üstte: Shorts arayüzü alttaki yaklaşık 350 pikseli kendi başlığıyla kapatıyor."""
-    font = _load_font(36, bold=True)
-    label = "@mansetotesispor"
-    draw.text(((WIDTH - draw.textlength(label, font=font)) // 2, 66), label, font=font, fill=(210, 222, 240))
-
-
 def _wrap_px(text: str, font, max_w: int) -> List[str]:
     """Metni karakter sayısına göre değil gerçek piksel genişliğine göre böler."""
     lines: List[str] = []
@@ -803,7 +796,6 @@ def _render_quiz_frame(
         if next_y + 24 + 108 <= SAFE_BOTTOM:  # kutu yukarı itilmediyse altında yer aranır
             _draw_tespit(draw, tespit, below, theme)
 
-    _render_brand(img, draw, theme)
     return img
 
 
@@ -965,7 +957,6 @@ def _render_hook_slide(
         if _cta_bottom(footer_hint, card_y + 24) >= card_y + 24 + 108:  # kutu kartların üstüne itilmediyse
             _draw_tespit(draw, tespit, _cta_bottom(footer_hint, card_y + 24) + 18, theme)
 
-    _render_brand(img, draw, theme)
     return img
 
 
@@ -1106,7 +1097,6 @@ def _render_comparison_frame(
         if _cta_bottom(cta, y + 24) >= y + 24 + 108:
             _draw_tespit(draw, tespit, _cta_bottom(cta, y + 24) + 14, theme)
 
-    _render_brand(img, draw, theme)
     return img
 
 

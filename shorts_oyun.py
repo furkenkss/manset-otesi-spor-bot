@@ -395,7 +395,6 @@ def _background(top, bottom, glows=()) -> Image.Image:
         ImageDraw.Draw(mask).ellipse([(x - r) / 4, (cy - r) / 4, (x + r) / 4, (cy + r) / 4], fill=110)
         mask = mask.filter(ImageFilter.GaussianBlur(r / 9)).resize((W, H))
         img.paste(Image.new("RGB", (W, H), color), (0, 0), mask)
-    _text(ImageDraw.Draw(img), 540, 96, "@mansetotesispor", 34, MUTED, "SemiBold")
     return img
 
 

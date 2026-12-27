@@ -627,7 +627,7 @@ def _brand_band(W: int, H: int, text: str) -> Image.Image:
 
 
 def build_grid_reel(images: list, captions: list, out_mp4, duration: float = 10.0, music_m4a=None,
-                    brand_text: str = "@mansetotesispor", accent=GOLD, work_dir=None, final_image=None,
+                    brand_text: str = "", accent=GOLD, work_dir=None, final_image=None,
                     min_images: int = 3, logos=()) -> Path:
     """Dikey 1080x1920 Reels: her panel (Ken Burns, alt kısımda caption) sırayla, en sonda 2x2 ızgara.
     Segmentler eşit uzunlukta (n panel + 1 ızgara); 4 panelde ızgara ≈ son 2 sn. Doğrulama başarısızsa RuntimeError."""

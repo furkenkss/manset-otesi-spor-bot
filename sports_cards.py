@@ -256,10 +256,6 @@ def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, su
         d.text((96, top + 58), nm, font=nf, fill=WHITE)
         d.text((96, top + 110), highlight.get("team", ""), font=_font(22), fill=MUTED)
 
-    d.line([(64, footer_top), (W - 64, footer_top)], fill=LINE, width=2)
-    d.rounded_rectangle([(64, footer_top + 24), (114, footer_top + 74)], radius=10, fill=accent)
-    d.text((89, footer_top + 49), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
-    d.text((130, footer_top + 49), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
@@ -477,10 +473,11 @@ def build_match_result_card(home: str, away: str, home_score, away_score, league
         d.text((W // 2, cy2), "MAÇ SONA ERDİ", font=_font(52, True), fill=WHITE, anchor="mm")
     fy = Hh - (230 if story else 0)
     base = Hh if not story else fy + 118
-    d.line([(64, base - 112), (W - 64, base - 112)], fill=LINE, width=2)
-    d.rounded_rectangle([(64, base - 86), (114, base - 36)], radius=10, fill=accent)
-    d.text((89, base - 61), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
-    d.text((130, base - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
+    if not story:
+        d.line([(64, base - 112), (W - 64, base - 112)], fill=LINE, width=2)
+        d.rounded_rectangle([(64, base - 86), (114, base - 36)], radius=10, fill=accent)
+        d.text((89, base - 61), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
+        d.text((130, base - 61), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     img.save(out_path, format="JPEG", **kalite.JPEG)
     return out_path
 
@@ -651,9 +648,10 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     # Altlık
     fy = Hh - (300 if story else 112)
     d.line([(64, fy), (W - 64, fy)], fill=LINE, width=2)
-    d.rounded_rectangle([(64, fy + 26), (114, fy + 76)], radius=10, fill=accent)
-    d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
-    d.text((130, fy + 51), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
+    if not story:
+        d.rounded_rectangle([(64, fy + 26), (114, fy + 76)], radius=10, fill=accent)
+        d.text((89, fy + 51), "MÖ", font=_font(22, True), fill=text_on(accent), anchor="mm")
+        d.text((130, fy + 51), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
     d.text((W - 64, fy + 51), "Veri: ESPN", font=_font(24), fill=MUTED, anchor="rm")
     img.save(out_path, format="JPEG", comment=kart_anim.comment(rows_boxes), **kalite.JPEG)
     return out_path

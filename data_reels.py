@@ -39,7 +39,6 @@ CONTENT_W = W - 2 * SAFE_X   # 940
 TITLE_Y = 322                # başlığın üst çizgisi (marka hapının altı)
 CONTENT_BOTTOM = 1480        # önemli içerik bu çizgiyi geçmez
 NOTE_Y = 1516                # kaynak notu
-HANDLE_Y = 1560              # kullanıcı adı
 
 BG_TOP = (7, 11, 22)
 BG_BOT = (15, 23, 42)
@@ -445,11 +444,6 @@ def _make_base(brand, source_note, glows):
         _rr(bg, SAFE_X, 240, SAFE_X + pw, 294, 27, accent)
         d.text((SAFE_X + 26, 267), label, font=f, fill=_on_color(accent), anchor="lm")
     # Kullanıcı adı
-    if brand["handle"]:
-        _disc(bg, SAFE_X + 9, HANDLE_Y, 8, accent)
-        hf = _font(34, True)
-        d.text((SAFE_X + 30, HANDLE_Y), _ellipsize(brand["handle"], hf, CONTENT_W - 30),
-               font=hf, fill=(226, 232, 240), anchor="lm")
     # Kaynak notu
     if source_note:
         nf, nl, _ = _fit_text(source_note, CONTENT_W, 24, 16, False, 1)

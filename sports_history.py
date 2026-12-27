@@ -492,12 +492,6 @@ def render_story(event: dict, kind: str, out_path: Path, photo: Image.Image | No
     # --- alt imza
     q = "Bu anı hatırlıyor musun?" if event.get("tag") != "ANMA" else "Saygıyla anıyoruz."
     d.text((margin, footer_top - 6), q, font=_font(30, True), fill=(*readable_on_dark(accent), 255), anchor="ls")
-    d.line([(margin, footer_top + 14), (W - margin, footer_top + 14)], fill=(255, 255, 255, 50), width=1)
-    fy = footer_top + 40
-    d.rounded_rectangle([(margin, fy), (margin + 56, fy + 56)], radius=12, fill=(*accent, 255))
-    d.text((margin + 28, fy + 28), "MÖ", font=_font(24, True), fill=text_on(accent), anchor="mm")
-    d.text((margin + 74, fy + 28), HANDLE, font=_font(28, True), fill=WHITE, anchor="lm")
-    d.text((W - margin, fy + 28), "MANŞET ÖTESİ SPOR", font=_font(22, True), fill=MUTED, anchor="rm")
 
     canvas.convert("RGB").save(out_path, format="JPEG", **kalite.JPEG)
     return out_path

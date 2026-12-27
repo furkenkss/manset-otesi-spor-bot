@@ -415,10 +415,6 @@ def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_l
                 i += 1
     if post_live:
         d.text((W // 2, footer_top - 30), "Tamamı profildeki son gönderide", font=sc._font(28), fill=sc.MUTED, anchor="mm")
-    d.line([(64, footer_top), (W - 64, footer_top)], fill=sc.LINE, width=2)
-    d.rounded_rectangle([(64, footer_top + 24), (114, footer_top + 74)], radius=10, fill=ACCENT)
-    d.text((89, footer_top + 49), "MÖ", font=sc._font(22, True), fill=text_on(ACCENT), anchor="mm")
-    d.text((130, footer_top + 49), sc.HANDLE, font=sc._font(28, True), fill=sc.WHITE, anchor="lm")
     if hidden:
         d.text((W - 64, footer_top + 49), "Devamı sıradaki Story'de", font=sc._font(24), fill=sc.MUTED, anchor="rm")
     img.save(out_path, format="JPEG", **kalite.JPEG)

@@ -3,7 +3,8 @@
 
 24.12.2026 denetimi: 4:5 kart Reels'te ortada küçücük kalıyor, Story'de fotoğraf dar bir şerit ve altı boş görünüyordu.
 Fotoğraf üstte ekranın yarısını kaplar; rozet üstten 260 px, yazılar Reels açıklamasının üstünde kalır; "TAKİP ET"
-düğmesi yoktur (tıklanmıyor). Metin kesilmez: sığmazsa yazı küçülür, yine sığmazsa özet bloğu hiç çizilmez.
+düğmesi yoktur (tıklanmıyor). Sayfa adı yazılmaz: Reels/Story'de uygulama kendi profil adını
+üstüne bindiriyor (27.12.2026). Metin kesilmez: sığmazsa yazı küçülür, yine sığmazsa özet bloğu hiç çizilmez.
 """
 from __future__ import annotations
 
@@ -127,7 +128,7 @@ def layout(draw, title: str, summary: str) -> tuple:
 
 
 def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, badge_text: tuple, label_color: tuple,
-              category: str, title: str, summary: str, date_str: str, handle: str, date_pill, credit: str = "",
+              category: str, title: str, summary: str, date_str: str, date_pill, credit: str = "", note: str = "",
               logos=None, save_opts: dict | None = None) -> Path:
     """date_pill: bot.draw_date_pill; logos: kategori satırının sağına logo çizen fonksiyon (img, sağ, orta y, boy)."""
     img = Image.new("RGB", (W, H), BG)
@@ -182,7 +183,7 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
             draw.text((LEFT + 32, y), line, font=sf, fill=MUTED)
             y += lh
 
-    draw.line([(LEFT, 1600), (W - LEFT, 1600)], fill=(51, 65, 85), width=2)
-    draw.text((LEFT, 1648), handle, font=_font(30, True), fill=WHITE, anchor="lm")
+    if note:  # yalnız kaynak satırı (SHOW_SOURCE_CREDIT)
+        draw.text((LEFT, 1590), note, font=_font(24), fill=MUTED, anchor="lm")
     img.save(out, format="JPEG", **(save_opts or {"quality": 96, "subsampling": 0}))
     return Path(out)
