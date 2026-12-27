@@ -263,6 +263,8 @@ _PROMPT = (
     "\"ozet\"in ilk cümlesinde etkilenen illeri adlarıyla say.\n"
     "Bir sınırın başka birimdeki karşılığını (\"yıllık 3 bin kWh, yani ayda yaklaşık 820 TL\") ikinci bir şart gibi yazma, "
     "\"ve\" ile bağlama: asıl ölçütü söyle, karşılığını \"bu da yaklaşık ... eder\" diye ver, \"yaklaşık\" sözünü koru. "
+    "METİN \"3 bin kWh'i aşan ve 820 TL üzeri fatura ödeyen\" dese bile \"ve\"li yazma. Doğrusu: \"Yılda 3 bin kWh'ten "
+    "fazla elektrik kullananlar (bu, ayda yaklaşık 820 TL'lik faturaya denk gelir)\". "
     "BAŞLIK yaklaşık karşılığı asıl sınır gibi gösteriyorsa \"anlasiliyor\" false say ve \"baslik\"ı asıl ölçütle yaz. "
     "Hak, ödeme, vergi ya da fatura haberinde METİN'de varsa kimlerin muaf olduğunu ve başlangıç tarihinin kişiye göre "
     "değişip değişmediğini de yaz.\n"
