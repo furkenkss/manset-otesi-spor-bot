@@ -112,6 +112,49 @@ def _mux(silent: Path, music: Path, out_mp4: Path, duration: float) -> None:
                     str(out_mp4)], check=True, timeout=120, capture_output=True)
 
 
+def bands(image, gap: int = 8) -> list:
+    """Şeffaf yazı katmanını yatay dilimlere böler: [(RGBA, y)]. İ/Ü noktası gibi küçük boşluklar ayırmaz."""
+    alpha = image.getchannel("A")
+    rows = [y for y in range(image.height) if alpha.crop((0, y, image.width, y + 1)).getbbox()]
+    out, start = [], None
+    for y, nxt in zip(rows, rows[1:] + [None]):
+        start = y if start is None else start
+        if nxt is None or nxt - y > gap:
+            out.append((image.crop((0, start, image.width, y + 1)), start))
+            start = None
+    return out
+
+
+def moving(png: Path, duration: float, base=None, fps: int = 30) -> Path:
+    """Video üstüne binen yazı katmanı (PNG) -> hareketli, saydam MOV; base: altında sabit duran gölge (RGBA).
+    Çizilemezse png döner (çağıran sabit katmanla sürer)."""
+    out_mov = Path(png).with_suffix(".mov")
+    try:
+        _ensure()
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            with Image.open(png) as raw:
+                layers = []
+                for i, (band, y) in enumerate(bands(raw.convert("RGBA"))):
+                    band.save(work / f"k{i}.png")
+                    layers.append([f"k{i}.png", y])
+            if base is not None:
+                base.save(work / "zemin.png")
+            data = {"duration": duration, "base": base is not None, "layers": layers}
+            html = (APP / "katman.html").read_text(encoding="utf-8")
+            html = html.replace('data-duration="0"', f'data-duration="{duration}"')
+            (work / "index.html").write_text(html.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+            shutil.copy(APP / "node_modules" / "gsap" / "dist" / "gsap.min.js", work)
+            _run([CLI, "render", "--output", out_mov.resolve(), "--format", "mov", "--fps", fps, "--quality", "high"],
+                 work, 300)
+        print("Video üstü yazılar HyperFrames ile hareketlendirildi.")
+        return out_mov
+    except Exception as exc:
+        print(f"::warning::HyperFrames çizemedi, sabit yazı katmanı kullanılıyor: {exc}")
+        return Path(png)
+
+
 def render(scene: dict, out_mp4: Path, duration: float, fps: int = 30) -> bool:
     """Sessiz videoyu çizer. False: çizilemedi (çağıran eski videoyu üretir)."""
     try:
