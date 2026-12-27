@@ -5328,6 +5328,16 @@ def _render_static_photo_reel(use_bg: Path, accent_hex: str) -> tuple[bool, str]
     return ok, why
 
 
+def _card_reel(article: dict, date_str: str, is_breaking: bool, photo: Path) -> bool:
+    """Fotoğraflı haber Reels'i: 9:16 haber kartı HyperFrames ile hareketli. False: eski fotoğraflı Reels yapılır."""
+    try:
+        card = _build_dikey_haber(article, date_str, is_breaking, photo, ARTICLE_BG_IMG.with_name("reel_card.jpg"))
+        return hf_kart.reel(card, MUSIC_M4A, OUTPUT_REEL, REEL_DURATION_SEC)
+    except Exception as exc:
+        print(f"::warning::Haber kartı Reels'i üretilemedi, eski sahne: {str(exc)[:200]}")
+        return False
+
+
 def build_reel_video(article: dict, date_str: str, backup_articles: list | None = None, data: dict | None = None):
     generate_sports_music(BED_WAV, duration_sec=REEL_DURATION_SEC)
     fade_out_start = max(1.0, REEL_DURATION_SEC - 1.0)
@@ -5346,6 +5356,8 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
     )
 
     has_article_img = fetch_article_image_with_backup(article, ARTICLE_BG_IMG, backup_articles)
+    if has_article_img and _card_reel(article, date_str, False, ARTICLE_BG_IMG):
+        return
     if has_article_img:
         framed_bg = ARTICLE_BG_IMG.with_name("reel_framed_bg.png")  # PNG: ffmpeg mjpeg çözme hatasından kaçınır
         framed_ok = compose_framed_reel_bg(ARTICLE_BG_IMG, framed_bg, accent=accent)
