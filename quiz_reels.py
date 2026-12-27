@@ -13,6 +13,7 @@ from datetime import datetime
 
 from PIL import Image, ImageDraw
 
+import hf_sahne
 import oyun_reels
 import shorts_content
 import shorts_logo
@@ -137,14 +138,14 @@ def _logos(q: dict) -> tuple:
     return [x for x in top if x], opts if all(opts) else []
 
 
-def scene(item: dict) -> tuple:
+def scene(item: dict, intro: float = INTRO) -> tuple:
     qs = item["questions"]
     base = o._background((10, 16, 40), (22, 30, 70), ((180, 420, 420, (40, 70, 170)), (930, 1500, 460, (110, 60, 150))))
     d = ImageDraw.Draw(base)
     o._text(d, 540, 186, "3 SORUDA KAÇ YAPARSIN?", 66, o.YELLOW)
     logos = [_logos(q) for q in qs]
     length = ASK + SHOW
-    end = INTRO + len(qs) * length
+    end = intro + len(qs) * length
 
     def card(n: int, reveal: bool) -> Image.Image:
         q, (top, opts) = qs[n], logos[n]
@@ -203,8 +204,8 @@ def scene(item: dict) -> tuple:
     def frame(t):
         if t >= end:
             return last
-        n = max(0, min(len(qs) - 1, int((t - INTRO) / length)))
-        u = max(0.0, t - INTRO - n * length)
+        n = max(0, min(len(qs) - 1, int((t - intro) / length)))
+        u = max(0.0, t - intro - n * length)
         if u >= ASK:
             return cards[n][1]
         img = cards[n][0].copy()
@@ -220,7 +221,7 @@ def scene(item: dict) -> tuple:
     a.tone(0, 659, .3, .2, 8)
     a.tone(.15, 988, .5, .2, 7)
     for n in range(len(qs)):
-        t0 = INTRO + n * length
+        t0 = intro + n * length
         a.beat(t0, t0 + ASK - .3, 104 + 8 * n, .55)
         for k in range(3):
             a.tone(t0 + ASK - 3 + k, 1319, .12, .2, 22, 0)
@@ -231,5 +232,15 @@ def scene(item: dict) -> tuple:
 
 
 def build(item: dict, out_path) -> str:
+    """HyperFrames sahnesi (kendi kancasıyla: item["hooked"]); olmazsa eski sahne, kancayı çağıran ekler."""
+    item.pop("hooked", None)
+    try:
+        audio = scene(item, hf_sahne.HOOK_SEC)[1]
+        hf_sahne.quiz(item["questions"], audio, out_path, ASK, SHOW, END, _logos)
+        item["hooked"] = True
+        print("Quiz videosu HyperFrames ile çizildi.")
+        return str(out_path)
+    except Exception as exc:
+        print(f"::warning::HyperFrames çizemedi, eski quiz sahnesi kullanılıyor: {exc}")
     frame, audio = scene(item)
     return o._encode(frame, audio, out_path)

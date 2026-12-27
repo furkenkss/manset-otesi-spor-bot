@@ -84,6 +84,7 @@ import deneme_reels
 import kapak
 import original_content
 import mac_sonu_video
+import hf_sahne
 import mac_sonu_hf
 import post_reels
 import tema
@@ -869,7 +870,7 @@ def build_reel_hook_text(article: dict, is_breaking: bool = False) -> str:
         return "KULÜP GÜNDEMİ"
     return article.get("category", "SPOR")
 
-SHOW_SOURCE_CREDIT = os.environ.get("SHOW_SOURCE_CREDIT", "0").strip() == "1"
+SHOW_SOURCE_CREDIT = os.environ.get("SHOW_SOURCE_CREDIT", "1").strip() == "1"  # furkan 27.12.2026: "kaynağı aç ama küçük olsun"
 
 
 def should_show_source(content_kind: str = "news", article: dict | None = None) -> bool:
@@ -3106,7 +3107,7 @@ def _fixture_rows_to_dicts(rows: list) -> list:
         t, home, away, lg = (x.strip() for x in g[:4])
         out.append({"time": t.replace(".", ":"), "home": home, "away": away, "league": split_league_label(lg)[0],
                     "tv": get_league_tv_channel(lg) or "", "group": country_title(league_country(lg))})
-    return out[:8]
+    return out
 
 
 def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict):
@@ -3117,8 +3118,8 @@ def _publish_fixture_reel(rows: list, now_tr: datetime, caption: str, data: dict
         return None
     try:
         res = video_reels.render_data_reel(
-            data_reels.render_fixture_reel, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-            duration=15.0, rows=items, title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?",
+            hf_sahne.render_fixture, OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+            duration=hf_sahne.fixture_duration(len(items)), rows=items, title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?",
             date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
             brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)), crest_fn=takim_logo.match_crests)
     except Exception as exc:
@@ -3639,8 +3640,8 @@ def build_superlig_fixture_reel(rows: list, now_tr: datetime, data: dict, out_pa
         return None  # tek lig: "TÜRKİYE" başlığı gereksiz
     n = len(items)
     return video_reels.render_data_reel(
-        data_reels.render_fixture_reel, out_path or OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
-        duration=12.0 if n <= 3 else 15.0, rows=items, title="SÜPER LİG FİKSTÜRÜ",
+        hf_sahne.render_fixture, out_path or OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
+        duration=hf_sahne.fixture_duration(n), rows=items, title="SÜPER LİG FİKSTÜRÜ",
         subtitle=f"Bugün {n} maç", date_str=now_tr.strftime("%d.%m.%Y"), source_note="Saatler TSİ",
         brand=dict(SPORT_VIDEO_BRAND, accent=get_dynamic_accent("Süper Lig", "")), crest_fn=takim_logo.match_crests)
 
@@ -3919,12 +3920,15 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
                     sp = Path(f"fixture_slide_{idx_s}.jpg")
                     build_table_card_image("GÜNÜN FİKSTÜRÜ", pg_title, pg_sub, pg_rows, "", date_str, sp, is_story=False)
                     slide_paths.append(sp)
-                urls = [upload_to_imgbb(p) for p in slide_paths]
                 _arm_special(data, done_specials, "daily_fixture_noon")
-                _p_ok = publish_carousel_post(urls, sanitize_and_validate_caption(caption), review_image=POST_IMAGE,
-                                              as_reel=True)
-                write_step_summary("CAROUSEL - GÜNÜN FİKSTÜRÜ", "Ülke ülke maç programı",
-                                   f"{n_total} maç, {len(slide_paths)} slayt")
+                # Çok maçlı günde animasyonlu video sayfa sayfa bütün maçları gösterir; çizilemezse kart sayfaları
+                all_rows = add_exact_channels([m[2] for lbl in groups_in_order(groups) for m in groups[lbl]], now_tr)
+                _p_ok = _publish_fixture_reel(all_rows, now_tr, sanitize_and_validate_caption(caption), data)
+                if _p_ok is None:
+                    urls = [upload_to_imgbb(p) for p in slide_paths]
+                    _p_ok = publish_carousel_post(urls, sanitize_and_validate_caption(caption), review_image=POST_IMAGE,
+                                                  as_reel=True)
+                write_step_summary("GÜNÜN FİKSTÜRÜ", "Ülke ülke maç programı", f"{n_total} maç")
             else:
                 _arm_special(data, done_specials, "daily_fixture_noon")
                 # Kullanıcı isteği: fikstür animasyonlu Reels olarak (Reels daha çok etkileşim alıyor). Tek paylaşım:
@@ -5293,7 +5297,7 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
 
     # Sayfa adı yazılmaz: Reels'te Instagram kendi menüsünü ve profil adını bunun üstüne bindiriyor (27.12.2026)
     if source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source}):
-        draw.text((W - 70, 1737), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255), anchor="rm")
+        draw.text((70, y_cursor + 10), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255))
     img.save(out_png, format="PNG")
 
 
@@ -5533,10 +5537,10 @@ def build_feed_post_image(category: str, title: str, summary: str, source: str, 
                 _wy += 40
 
     draw.line([(80, 1210), (W - 80, 1210)], fill=(51, 65, 85), width=2)
-    post_footer = f"Kaynak: {source}  •  @mansetotesispor" if (source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source})) else "@mansetotesispor"
-    _ft = post_footer
-    draw.text((80, 1245), _ft, font=font_credit, fill=TEXT_WHITE)
-    draw_follow_pill(draw, W - 80, 1262, 80 + int(draw.textlength(_ft, font=font_credit)))
+    draw.text((80, 1245), "@mansetotesispor", font=font_credit, fill=TEXT_WHITE)
+    if source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source}):
+        draw.text((80, 1292), f"Kaynak: {source}", font=load_font(22, bold=False), fill=TEXT_MUTED)
+    draw_follow_pill(draw, W - 80, 1262, 80 + int(draw.textlength("@mansetotesispor", font=font_credit)))
     img.save(POST_IMAGE, format="JPEG", **kalite.JPEG)
     # Kart Reels'e çevrilirse küçülüp okunmuyordu: aynı haberin tam ekran dikey eşi (post_reels.py kullanır)
     dikey = _build_dikey_haber({**(article or {}), "category": category, "title": title, "summary": summary, "source": source},
@@ -7859,7 +7863,8 @@ def try_trial_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
             else:
                 print(f"[OYUN] {kind}: takım logosu inmedi, sıradaki tür.")
                 continue
-            shorts_kanca.add_hook(OUTPUT_REEL, "quiz" if kind == "quiz" else "game", item)
+            if not item.get("hooked"):
+                shorts_kanca.add_hook(OUTPUT_REEL, "quiz" if kind == "quiz" else "game", item)
             ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
             print(f"[OYUN] {kind}: {item['title']} ({why})")
         except Exception as exc:
@@ -7929,7 +7934,8 @@ def try_quiz_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
             print("[QUIZ] Yeni soru kalmadı; tur normal akışla sürüyor.")
             return False
         quiz_reels.build(item, OUTPUT_REEL)
-        shorts_kanca.add_hook(OUTPUT_REEL, "quiz", item)
+        if not item.get("hooked"):
+            shorts_kanca.add_hook(OUTPUT_REEL, "quiz", item)
         ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
         print(f"[QUIZ] {item['key']} ({why})")
         if not ok:
@@ -8397,7 +8403,7 @@ def run_logo_demo(now_tr: datetime, date_str: str) -> None:
     if best:
         build_table_card_image("MAÇ GÜNÜ", "GÜNÜN ÖNE ÇIKAN MAÇLARI", "Deneme", best, "", date_str, out / "logo_fikstur_story.jpg",
                                is_story=True, by_country=True)
-        data_reels.render_fixture_reel(
+        hf_sahne.render_fixture(
             out / "logo_fikstur_reels.mp4", _fixture_rows_to_dicts([r for _h, g in group_rows_by_country(best) for r in g]),
             title="GÜNÜN FİKSTÜRÜ", subtitle="Bugün hangi maçlar var?", date_str=now_tr.strftime("%d.%m.%Y"),
             source_note="Saatler TSİ", brand=dict(SPORT_VIDEO_BRAND, accent=(234, 179, 8)), crest_fn=takim_logo.match_crests)

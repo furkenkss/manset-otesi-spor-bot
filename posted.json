@@ -203,18 +203,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
     "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
     "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
-    "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212"
+    "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212",
+    "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı",
-      "title_orig": "Beşiktaş'ta İtalya harekatı! Hedefteki isim belli oldu",
-      "sum": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
-      "link": "https://www.cnnturk.com/spor/futbol/besiktasta-italya-harekati-hedefteki-isim-belli-oldu-3513907",
-      "d": "2026-12-26"
-    },
     {
       "category": "1. LİG",
       "source": "Anadolu Ajansı",
@@ -387,6 +379,15 @@
       "sum": "American Airlines Center'da Suns'ı ağırlayan Mavericks, rakibini mağlup etti. Karşılaşmada 41 sayı, 15 asist ve 7 ribaunt üreten Mavericks forması giyen 20 yaşındaki Flagg, NBA'de bir maçta en az 40 sayı ve 15 asistle oynayan en genç isim o",
       "link": "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212",
       "d": "2026-12-27"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
+      "title_orig": "Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif! Galatasaray kararını verdi",
+      "sum": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
+      "link": "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -451,14 +452,14 @@
     "2026-12-27": {
       "reels": 2,
       "posts": 4,
-      "stories": 6,
+      "stories": 7,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-27T10:24:49.983833+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "NBA",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -530,22 +531,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798276485.3948762,
-      "kw": [
-        "76ers",
-        "adem",
-        "angeles",
-        "bona",
-        "deplasmanda",
-        "devirdi",
-        "james",
-        "lakers",
-        "lebron",
-        "philadelphia"
-      ],
-      "title": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi!"
-    },
     {
       "ts": 1798277568.0433457,
       "kw": [
@@ -866,6 +851,21 @@
         "yendi"
       ],
       "title": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi"
+    },
+    {
+      "ts": 1798362937.2393672,
+      "kw": [
+        "akgün",
+        "euroluk",
+        "galatasaray",
+        "kararını",
+        "milyon",
+        "rusya",
+        "teklif",
+        "verdi",
+        "yunus"
+      ],
+      "title": "Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif! Galatasaray kararını verdi"
     }
   ],
   "posted_scores": [
@@ -917,7 +917,7 @@
     "0742": 1798357368.3714406,
     "1727": 1798306060.3749444,
     "1827": 1798309666.3261805,
-    "0912": 1798276381.7615788,
+    "0912": 1798362768.8632476,
     "1942": 1798314188.7691743,
     "1039": 1798281587.557148,
     "1127": 1798284470.1699047,
@@ -1240,6 +1240,10 @@
       [
         1798357602.6,
         "story"
+      ],
+      [
+        1798362937.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1381,12 +1385,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "NBA All-Star 2027 oylamasında bugün kullanılan her oy üç katı değerinde sayılacak",
-      "s": "NBA All-Star 2027 oylamasında bugün kullanılacak her oy 3 katı değerinde hesaplanacak. 19 Ocak 2027 tarihine kadar devam edecek oylamada milli basketbolcularımız Alperen Şengün, Tarık Biberovic ve Adem Bona taraftar desteği bekliyor. Housto",
-      "c": "NBA"
-    },
     {
       "d": "2026-12-25",
       "t": "PFDK'den 4 Süper Lig kulübüne para cezası",
@@ -1680,6 +1678,12 @@
       "t": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi",
       "s": "American Airlines Center'da Suns'ı ağırlayan Mavericks, rakibini mağlup etti. Karşılaşmada 41 sayı, 15 asist ve 7 ribaunt üreten Mavericks forması giyen 20 yaşındaki Flagg, NBA'de bir maçta en az 40 sayı ve 15 asistle oynayan en genç isim o",
       "c": "NBA"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
+      "s": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1715,8 +1719,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 47,
-      "other": 22
+      "publish": 50,
+      "other": 23
     }
   },
   "video_specials": {
@@ -2180,8 +2184,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 12,
-        "duzeltme": 3
+        "onay": 13,
+        "duzeltme": 3,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2285,6 +2290,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
