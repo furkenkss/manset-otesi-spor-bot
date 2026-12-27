@@ -205,18 +205,10 @@
     "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
     "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212",
     "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
-    "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz"
+    "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz",
+    "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Sözcü Spor",
-      "title": "Fenerbahçe Tarfin, Denizli'de farka koştu",
-      "sum": "Fenerbahçe Tarfin, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında deplasmanda Yukatel Denizli Basket'i 74-98 mağlup etti. Pamukkale Üniversitesi Spor Salonu'nda oynanan maçı 24 sayı farkla kazanan sarı-lacivertli ekip ligdeki 10. g",
-      "link": "https://www.sozcu.com.tr/fenerbahce-tarfin-denizli-de-farka-kostu-p393864",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202612264346129643461284yukateldenizlibasketfenerbahcetarfinjpg-yMmk4t931k6U01O8Kgdw_g.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Fotospor",
@@ -391,6 +383,14 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz",
       "img": "https://iaaspr.tmgrup.com.tr/696653/1200/1200/288/0/962/675?u=https://iaspr.tmgrup.com.tr/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz-1798362789458.jpg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı",
+      "sum": "Kasımpaşa, Trendyol Süper Lig'in ilk 16 haftasında 7 galibiyet, 7 beraberlik ve 2 yenilgi alarak 28 puan topladı ve ilk yarıyı 7. sırada tamamladı. Bu performansla takım, son 11 sezonun ilk 16 maçlık bölümündeki en iyi derecesine ulaştı. İs",
+      "link": "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -455,14 +455,14 @@
     "2026-12-27": {
       "reels": 3,
       "posts": 4,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-27T12:24:49.398498+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -534,20 +534,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798281733.9074938,
-      "kw": [
-        "cicinho",
-        "destek",
-        "formalar",
-        "robinho",
-        "satışta",
-        "sivasspor",
-        "terlettiği",
-        "yıldızın"
-      ],
-      "title": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta"
-    },
     {
       "ts": 1798284682.6537266,
       "kw": [
@@ -869,6 +855,18 @@
         "transferde"
       ],
       "title": "Fenerbahçe'yi reddetti, Galatasaray devreye girdi! Transferde büyük sürpriz"
+    },
+    {
+      "ts": 1798368203.2114995,
+      "kw": [
+        "attı",
+        "imza",
+        "kasımpaşa",
+        "maçlık",
+        "performansına",
+        "sezonun"
+      ],
+      "title": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı"
     }
   ],
   "posted_scores": [
@@ -922,7 +920,7 @@
     "1827": 1798309666.3261805,
     "0912": 1798362768.8632476,
     "1942": 1798314188.7691743,
-    "1039": 1798281587.557148,
+    "1039": 1798367987.028405,
     "1127": 1798284470.1699047,
     "2039": 1798317606.4705381,
     "2117": 1798319883.9316654,
@@ -952,14 +950,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798194366.1,
-        "story"
-      ],
-      [
-        1798195364.9,
-        "story"
-      ],
       [
         1798198555.0,
         "feed"
@@ -1247,6 +1237,10 @@
       [
         1798363693.2,
         "feed"
+      ],
+      [
+        1798368203.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1257,7 +1251,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798363490.0,
+      "ts": 1798367987.0,
       "usage": 38,
       "total": 100
     },
@@ -1392,12 +1386,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı",
-      "s": "İngiliz gazetesi The Guardian'ın hazırladığı 2026 yılının en iyi 100 futbolcusu listesinde Real Madrid forması giyen Arda Güler 38. sırada yer alarak listeye giren tek Türk oyuncu oldu. Arda Güler; Muhammed Salah'ın 64., Victor Osimhen'in 6",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-25",
       "t": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
@@ -1691,6 +1679,13 @@
       "t": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
       "s": "Galatasaray, ara transfer dönemi için sağ bek takviyesi çalışmaları kapsamında Manchester United forması giyen Noussair Mazraoui'yi transfer adayları arasına aldı. İngiliz kulübünün ocak ayında 29 yaşındaki futbolcuyla yollarını ayırmaya sı",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı",
+      "s": "Kasımpaşa, Trendyol Süper Lig'in ilk 16 haftasında 7 galibiyet, 7 beraberlik ve 2 yenilgi alarak 28 puan topladı ve ilk yarıyı 7. sırada tamamladı. Bu performansla takım, son 11 sezonun ilk 16 maçlık bölümündeki en iyi derecesine ulaştı. İs",
+      "c": "SÜPER LİG",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1726,8 +1721,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 53,
-      "other": 25
+      "publish": 56,
+      "other": 27
     }
   },
   "video_specials": {
@@ -2191,9 +2186,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 14,
+        "onay": 15,
         "duzeltme": 3,
-        "ikinci": 2
+        "ikinci": 3
       }
     },
     "listeler": [
@@ -2307,6 +2302,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
