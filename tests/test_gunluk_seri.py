@@ -235,6 +235,52 @@ def test_big_figure():
     assert gs.big_figure("Trabzonspor 0-1 Kocaelispor", "sport") == "0-1"
 
 
+def test_whole_compound_figures():
+    """26.12.2026: "1 milyon 750 bin lira" kartta "1 milyon" diye çıktı."""
+    for t, want in {
+        "Kentsel dönüşüme 1 milyon 750 bin liraya kadar destek": "1 milyon 750 bin TL",
+        "Bütçe 2 milyar 350 milyon 400 bin liraya çıktı": "2 milyar 350 milyon 400 bin TL",
+        "Asgari ücret net 36 bin 521 lira oldu": "36 bin 521 TL",
+        "Yatırımlar 2,3 trilyon lirayı aştı": "2,3 trilyon TL", "Destek 1.750.000 TL oldu": "1.750.000 TL",
+        "5 milyon 200 bin emekliye ödeme": "5 milyon 200 bin", "Prim 1,5 puan indi": "1,5 puan",
+        "Ceza 1.052 lira 15 kuruş": "1.052,15 TL", "Ceza 1 bin 52 lira 50 kuruş": "1.052,50 TL",
+        "Ödeme bin 500 lira oldu": "1.500 TL", "Ödeme iki bin 500 lira oldu": "", "Ceza 1 buçuk milyon lira": "1,5 milyon TL",
+        "Zam yüzde 20-25 bekleniyor": "%20-25", "Destek 25-30 bin lira": "25-30 bin TL",
+        "Başvuran 5 milyon 26 Aralık'ta açıklandı": "5 milyon", "750 bin 3 gün içinde yatacak": "750 bin", "12 binada tadilat": "",
+    }.items():
+        assert gs.big_figure(t, "news") == want, (t, gs.big_figure(t, "news"))
+
+
+def test_ai_figure_not_cut():
+    it = {"t": "İzmir'de kentsel dönüşüme 1 milyon 750 bin liraya kadar destek", "s": "Oran yüzde 50 olacak."}
+    for v in ("1 milyon", "1 milyon TL", "750 bin TL", "1 milyon 750 bin lira", "", "%50"):
+        assert gs.validate_ai({"baslik": it["t"], "vurgu": v}, it)["big"] == "1 milyon 750 bin TL", v
+    assert gs.validate_ai({"baslik": "İzmir'de kentsel dönüşüme 1 milyon liraya kadar destek"}, it) is None
+    k = {"t": "Motorine 2 lira 15 kuruş zam", "s": ""}
+    assert gs.validate_ai({"baslik": k["t"], "vurgu": "15 kuruş"}, k)["big"] == "2,15 TL"
+    b = {"t": "Zam yüzde 2 buçuk olacak", "s": ""}
+    assert gs.validate_ai({"baslik": b["t"], "vurgu": "%2"}, b)["big"] == "%2,5"
+    z = {"t": "Emekliye yüzde 20 zam ve 20 bin lira ikramiye", "s": ""}
+    assert gs.validate_ai({"baslik": z["t"], "vurgu": "%20"}, z)["big"] == "%20"
+
+
+def test_no_generic_word_in_big_type():
+    """Rakamsız maddede konu adı yalnız küçük etikettir; sığmayan rakam bölümü düşürmez."""
+    dr, seen, frames = gs.dr, [], []
+    old = dr._text, dr._encode, dr._fit_text
+    dr._text = lambda d, xy, s, f, *a, **k: (seen.append((s, f.size)), old[0](d, xy, s, f, *a, **k))[1]
+    dr._encode = lambda fr, *a, **k: frames.extend(im.size for i, im in enumerate(fr) if i % 60 == 0)
+    items = [{"head": "Üretici birlikleri yeni çiğ süt sözleşmelerinden memnun", "detail": "", "big": "", "topic": tp, "c": "EKONOMİ"} for tp in ("KART", "")]
+    items.append({"head": "Bütçe açığı arttı", "detail": "", "big": "888 milyar 888 milyon 888 bin 888 dolar", "topic": "FİYAT", "c": "EKONOMİ"})
+    try:
+        gs.render_series_reel("x.mp4", "news", items, 1, "26 Aralık 2026", {"handle": "@manset.otesi", "accent": (220, 38, 38)})
+    finally:
+        dr._text, dr._encode, dr._fit_text = old
+    assert any("sözleşmelerinden" in s for s, _z in seen)  # büyüyen başlıkta sözcük bölünmez
+    assert frames and {s for s, _z in seen} >= {"KREDİ KARTI", "EKONOMİ", "FİYAT"}
+    assert all(z <= 40 for s, z in seen if s in ("KART", "KREDİ KARTI", "EKONOMİ", "FİYAT")), seen
+
+
 def test_outro_reason_single_use():
     follow_outro.set_next_reason("Her akşam")
     follow_outro.append_follow_outro("/yok.mp4", KIND)

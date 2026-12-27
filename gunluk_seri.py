@@ -199,7 +199,7 @@ def clean_text(s: str, title: str = "") -> str:
     return " ".join(good)
 
 
-# Rakamsız maddede konu adı büyük yazılır: tek başına "KART" yer tutucu gibi duruyordu (25.12.2026, son denetim engelledi)
+# Konu adı yalnız küçük etikettir, büyük basılmaz: tek başına "KART"/"EKONOMİ" yer tutucu gibi duruyordu (25-26.12.2026)
 _SHOWN_TOPIC = {"KART": "KREDİ KARTI"}
 
 def topic_of(text: str, kind: str) -> tuple:
@@ -210,30 +210,76 @@ def topic_of(text: str, kind: str) -> tuple:
     return "", 0
 
 
+# Sayı, büyüklük sözcükleriyle birlikte bütün alınır: "1 milyon 750 bin liraya" karta "1 milyon" diye çıkmıştı (26.12.2026)
+_NUM = r"(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)(?!\d|[.,]\d)"
+_SCALE = r"(?:trilyon|milyar|milyon|bin(?!a|ic|ek))"
+_TIME = r"(?i:saat|gün|hafta|ay|yıl|yaş|puan|gol|sayı|maç|kişi|" + "|".join(m.lower() for m in MONTHS) + ")"
+_BIN = rf"{_NUM} bin(?!a|ic|ek)"
+_MILYON = rf"(?:{_NUM} trilyon(?: {_NUM} milyar)?(?: {_NUM} milyon)?|{_NUM} milyar(?: {_NUM} milyon)?|{_NUM} milyon)(?: {_BIN})?"
+_SCALED = rf"(?:{_MILYON}|{_BIN})"
+_TAIL = rf"(?: \d{{1,3}}(?![\d.,]*\d)(?! ?(?:{_TIME}|{_SCALE})))?"   # "8 bin 939"; "750 bin 3 gün" değil
+_FREE = r"(?<![\w.,])(?<!\d[-–])"
+_RANGE = rf"(?:{_NUM} ?[-–] ?)?"
+_CUR = r" (?:lira|TL|euro|avro|dolar)"
 _BIG_RES = (
-    re.compile(r"(?:%\s?|[Yy]üzde )(\d+(?:[.,]\d+)?)"),
-    re.compile(r"(\d+(?:[.,]\d+)?(?: bin(?: \d{1,3})?)?(?: (?:milyon|milyar|trilyon))? (?:lira|TL|euro|dolar)(?![\wçğıöşü])|"
-               r"\d+(?:[.,]\d+)? (?:milyon|milyar|trilyon)(?: (?:lira|TL|euro|dolar)(?![a-zçğıöşü]))?)"),
-    re.compile(r"(\d+ bin(?: \d{1,3})?|\d{1,3}\.\d{3})(?!\d)"),
-    re.compile(r"(\d+ (?:gün|puan|gol|sayı|maç|yıl|hafta|ay))(?![\wçğıöşü])"),
+    re.compile(rf"(?:%\s?|[Yy]üzde )({_RANGE}{_NUM})"),
+    re.compile(rf"{_FREE}({_RANGE}(?:{_SCALED}{_TAIL}|{_NUM}){_CUR}|{_RANGE}{_MILYON}{_TAIL})"),
+    re.compile(rf"{_FREE}({_RANGE}{_SCALED}{_TAIL}|\d{{1,3}}(?:\.\d{{3}})+(?!\d|,\d))"),
+    re.compile(rf"{_FREE}({_RANGE}{_NUM} (?:baz puan|gün|puan|gol|sayı|maç|yıl|hafta|ay))(?![\wçğıöşü])"),
 )
+_KURUS_RE = re.compile(rf"(?:{_FREE}({_SCALED}{_TAIL}|{_NUM}) lira )?(?<![\d.,])(\d{{1,2}}) kuruş")
+_NUM_WORD_RE = re.compile(r"(?:bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|bin)\s$", re.I)
+
+
+def _figures(title: str, kind: str) -> list:
+    """Metindeki büyük yazılabilecek veriler, bütün hâlleriyle ve öncelik sırasıyla."""
+    t = " ".join(str(title or "").split())
+    t = re.sub(r"(?<![\d.,])(\d+) buçuk\b", r"\1,5", t)
+    t = re.sub(r"(?<!\w)[Bb]in (\d{1,3})(?=" + _CUR + ")",
+               lambda m: m.group(0) if re.search(r"\d\s$", t[:m.start()]) or _NUM_WORD_RE.search(t[:m.start()])
+               else f"1.{int(m.group(1)):03d}", t)  # "bin 500 lira" -> 1.500
+    out = []
+    if kind == "sport":
+        out += [f"{m.group(1)}-{m.group(2)}" for m in re.finditer(r"(?<![\d.,-])(\d{1,3})\s?-\s?(\d{1,3})(?![\d.,-])", t)]
+    for m in _KURUS_RE.finditer(t):  # "2 lira 15 kuruş" -> 2,15 TL (kuruş düşerse yanlış bilgi olur)
+        n = m.group(1) or "0"
+        k = re.fullmatch(r"(\d+) bin(?: (\d{1,3}))?", n)
+        n = f"{k.group(1)}.{int(k.group(2) or 0):03d}" if k else n
+        if re.fullmatch(r"[\d.]+", n):
+            out.append(f"{n},{int(m.group(2)):02d} TL")
+    if out and kind != "sport":
+        t = _KURUS_RE.sub(" ", t)  # kuruşlu tutarın lirası ayrıca aday olmasın
+    for i, rx in enumerate(_BIG_RES):
+        for m in rx.finditer(t):
+            if i and _NUM_WORD_RE.search(t[:m.start()]):
+                continue  # "iki bin 500 lira": sayının başı yazıyla, yarısı büyütülmez
+            out.append("%" + m.group(1) if i == 0 else re.sub(r"\blira\b", "TL", m.group(1)))
+    return out
 
 
 def big_figure(title: str, kind: str) -> str:
-    """Başlıktaki en çarpıcı veri. Bulunamazsa boş (kartta konu adı büyük yazılır)."""
-    t = str(title or "")
-    if kind == "sport":
-        m = re.search(r"(?<![\d.,-])(\d{1,3})\s?-\s?(\d{1,3})(?![\d.,-])", t)
-        if m:
-            return f"{m.group(1)}-{m.group(2)}"
-    m = re.search(r"(?:(\d+) lira )?(\d{1,2}) kuruş", t)  # "2 lira 15 kuruş" -> 2,15 TL (kuruş düşerse yanlış bilgi olur)
-    if m:
-        return f"{int(m.group(1) or 0)},{int(m.group(2)):02d} TL"
-    for i, rx in enumerate(_BIG_RES):
-        m = rx.search(t)
-        if m:
-            return ("%" + m.group(1)) if i == 0 else re.sub(r"\blira\b", "TL", m.group(1))
-    return ""
+    """Başlıktaki en çarpıcı veri. Bulunamazsa boş (kartta büyük yazı olmaz, başlık büyür)."""
+    return next(iter(_figures(title, kind)), "")
+
+
+def _whole_figure(big: str, head: str, kind: str) -> str:
+    """Gemini'nin vurgusu başlıktaki tutarın yalnız bir parçasıysa ("1 milyon") bütününü verir."""
+    norm = re.sub(r"[Yy]üzde ", "%", re.sub(r"\blira\b", "TL", big))
+    all_figs = _figures(head, kind)
+    if all_figs and norm not in all_figs and re.search(r"kuruş|buçuk|(?<!\d )\bbin \d", _low(head)):
+        return all_figs[0]  # bu yazılışlar rakama çevrildi ("2 lira 15 kuruş" -> 2,15): parçası sayıyla eşleşmez
+    figs = [f for f in all_figs if _numbers(norm) <= _numbers(f)]
+    if not figs or any(f in norm for f in figs):
+        return norm
+    same = [f for f in figs if f.startswith("%") == norm.startswith("%")]
+    return (same or figs)[0]
+
+
+def _cut_amount(head: str, source: str) -> bool:
+    """Başlık, kaynaktaki bileşik tutarın yalnız ilk parçasını mı yazıyor ("1 milyon 750 bin" yerine "1 milyon")."""
+    amounts = lambda x: set(re.findall(_FREE + _SCALED + _TAIL, x))
+    src = amounts(source)
+    return any(a not in src and any(b.startswith(a + " ") for b in src) for a in amounts(head))
 
 
 # Haber metninde açıkça yazan yayıncı (uzun ad önce: "beIN Sports 1", "S Sport 2")
@@ -380,6 +426,7 @@ def _prompt(items: list, kind: str) -> str:
         "Soru, ünlem, merak uyandırıp bilgi saklama yok. Haber bir kişiyle ilgiliyse (transfer, ayrılık, sakatlık) adını yaz; "
         "adı metinde yoksa o haberi atla.\n"
         "- vurgu: haberdeki en önemli veri, en çok 12 karakter, metindeki rakamla birebir (örnek: %9,49 ya da 8.939 ya da 2-1). "
+        "Tutarı bölme: '1 milyon 750 bin lira' yerine '1 milyon' yazma (bu durumda uzun olabilir). "
         "Başlıkta ya da metinde oran, tutar veya skor varsa mutlaka yaz; rakam yoksa boş bırak.\n"
         f"- detay: başlıkta OLMAYAN ek bilgiyi veren tek tam cümle, en çok {MAX_DETAIL - 15} karakter. Ek bilgi yoksa boş bırak.\n"
         "- Haber bir teklif, beklenti ya da görüşmeyse bunu açıkça belirt; kesinleşmiş gibi yazma.\n"
@@ -448,6 +495,9 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
               f"iddia {'uygun' if _claims_ok(head, source) else 'kaynakta yok'}, "
               f"ad {'uygun' if _names_ok(head, source) else 'kaynakta yok'}): {head[:90]}")
         return None
+    if _cut_amount(head, source):
+        print(f"[SERİ] Gemini başlığı reddedildi (tutar yarım): {head[:90]}")
+        return None
     if hides_name(head, it):
         print(f"[SERİ] Gemini başlığı reddedildi (kim olduğu yazmıyor): {head[:90]}")
         return None
@@ -457,8 +507,12 @@ def validate_ai(obj: dict, it: dict, kind: str = "news") -> dict | None:
     big = " ".join(str(obj.get("vurgu") or "").split())
     # Büyük rakam başlığın rakamı olmalı: yan bilgi büyüyünce kart yanlış okunuyor (22.12.2026: transfer haberinde "5 gol")
     is_clock = re.fullmatch(r"\d{1,2}[.:]\d{2}", big) and "saat" in _low(head)
-    if not re.search(r"\d", big) or is_clock or re.fullmatch(r"\d{1,3}", big) or len(big) > 14 or not _numbers(big) <= _numbers(head):
+    if not re.search(r"\d", big) or is_clock or re.fullmatch(r"\d{1,3}", big) or not _numbers(big) <= _numbers(head):
         big = big_figure(head, kind)
+    else:
+        big = _whole_figure(big, head, kind)
+        if len(big) > 14 and big not in _figures(head, kind):
+            big = big_figure(head, kind)
     return {"head": head, "detail": detail, "big": big, "etki": impact}
 
 
@@ -697,10 +751,21 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
     if any(logos):
         import takim_logo
     tease_logos = [[takim_logo.ready(lg, 84) for lg in logos[i]] for i in range(ITEMS)]
+
+    def fit_big(text, w, size, mn):
+        """Büyük veri tek satıra sığmazsa None: bölüm düşmez, başlık tek başına yazılır."""
+        try:
+            return fit(text, w, size, mn, True, 1) if text else None
+        except ValueError:
+            return None
+
+    def topic(it):
+        return _SHOWN_TOPIC.get(it.get("topic"), it.get("topic")) or it.get("c") or ""
+
     teasers = []
     for i, it in enumerate(items):
-        big = it.get("big") or ""
-        label = it.get("topic") or it.get("c") or ""
+        big = fit_big(it.get("big"), 330, 62, 30)
+        label = topic(it)
         if it.get("teams") or not big:  # veri yoksa bilgi saklanmaz: başlığın kendisi yazılır
             label = it["head"]
         room = (500 if big else 850) - 94 * len(tease_logos[i])
@@ -709,14 +774,14 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         except ValueError:  # logoyla sığmıyorsa açılışta logosuz; maddenin kendi sahnesinde logo yine var
             tease_logos[i] = []
             lab = fit(label, 500 if big else 850, 42, 24, True, 2)
-        teasers.append((fit(big, 330, 62, 30, True, 1) if big else None, lab))
+        teasers.append((big, lab))
 
     def place_logos(big, body_h, n):
         """Sahnede logoların yeri: büyük verinin sağı > üstü > sığmazsa konu satırının sağ ucu. (yer, boy)"""
         if not n:
             return "", 0
         for size in (190, 150):
-            if dr._tw(big[0], big[1][0]) + n * (size + 20) + 20 <= dr.CONTENT_W:
+            if big and dr._tw(big[0], big[1][0]) + n * (size + 20) + 20 <= dr.CONTENT_W:
                 return "side", size
         if 440 + 150 + 30 + body_h <= dr.CONTENT_BOTTOM:
             return "top", 150
@@ -724,17 +789,25 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
 
     scenes = []
     for it in items:
-        big = it.get("big") or _SHOWN_TOPIC.get(it.get("topic"), it.get("topic")) or ""
-        scenes.append({"big": fit(big, dr.CONTENT_W, 230 if it.get("big") else 150, 70, True, 1),
+        big = fit_big(it.get("big"), dr.CONTENT_W, 230, 70)
+        scenes.append({"big": big, "big_h": big[2] * 1.15 + 36 if big else 0,
                        "head": fit(it["head"], dr.CONTENT_W, 74, 50, True, 4),
                        "detail": fit(it["detail"], dr.CONTENT_W - 88, 44, 34, False, 4) if it.get("detail") else None,
                        "kick": fit("Maç: " + it["kickoff"], dr.CONTENT_W - 88, 46, 30, True, 1) if it.get("kickoff") else None,
-                       "topic": dr._tr_upper(it.get("topic") or it.get("c") or "")})
+                       "topic": dr._tr_upper(topic(it))})
         s = scenes[-1]
         det = s["detail"]
-        body = s["big"][2] * 1.15 + 36 + len(s["head"][1]) * s["head"][2] * 1.2 \
-            + (54 + len(det[1]) * det[2] * 1.35 + 76 if det else 0) + (KICK_H + 28 if s["kick"] else 0)
         lgs = logos[len(scenes) - 1]
+        rest = (54 + len(det[1]) * det[2] * 1.35 + 76 if det else 0) + (KICK_H + 28 if s["kick"] else 0)
+        if not big:  # rakamsız maddede büyük yazı yok: başlığın kendisi, alana sığdığı kadar büyür
+            room = dr.CONTENT_BOTTOM - 440 - rest - (180 if lgs else 0)
+            for size in range(100, s["head"][2], -6):
+                f = dr._font(size, True)
+                lines = dr._wrap(it["head"], f, dr.CONTENT_W)
+                if len(lines) * size * 1.2 <= room and all(dr._tw(f, w) <= dr.CONTENT_W for w in it["head"].split()):
+                    s["head"] = (f, lines, size)
+                    break
+        body = s["big_h"] + len(s["head"][1]) * s["head"][2] * 1.2 + rest
         s["logo_at"], size = place_logos(s["big"], body, len(lgs))
         s["logo_size"], s["logos"] = size, [takim_logo.ready(lg, size) for lg in lgs]
 
@@ -783,15 +856,13 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         f = dr._font(34, True)
         lab = f"{idx + 1}/{ITEMS}"
         dr._text(d, (dr.SAFE_X, 366), lab, f, bright, 1)
-        if items[idx].get("big"):  # büyük yazı zaten konu adıysa tekrar yazma
-            dr._text(d, (dr.SAFE_X + dr._tw(f, lab) + 24, 366), s["topic"], f, dr.GREY, 1)
+        dr._text(d, (dr.SAFE_X + dr._tw(f, lab) + 24, 366), s["topic"], f, dr.GREY, 1)
         hf, hl, hs = s["head"]
-        bf, bl, bs = s["big"]
         det = s["detail"]
         head_h = len(hl) * hs * 1.2
         det_h = (len(det[1]) * det[2] * 1.35 + 76) if det else 0
         at, size = s["logo_at"], s["logo_size"]
-        total = bs * 1.15 + 36 + head_h + (54 + det_h if det else 0) + (size + 30 if at == "top" else 0) \
+        total = s["big_h"] + head_h + (54 + det_h if det else 0) + (size + 30 if at == "top" else 0) \
             + (KICK_H + 28 if s["kick"] else 0)
         y = 440 + max(0, (dr.CONTENT_BOTTOM - 440 - total) * 0.42)
         a = dr._ease(dr._seg(t, 0.0, 0.35))
@@ -801,12 +872,14 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
                 cx, cy = dr.SAFE_X + size / 2 + j * (size + 24), y + size / 2
             else:
                 cx = dr.SAFE_X + dr.CONTENT_W - size / 2 - (n - 1 - j) * (size + 20)
-                cy = y + bs * 0.6 if at == "side" else 386
+                cy = y + s["big"][2] * 0.6 if at == "side" else 386
             takim_logo.paste(im, lg, cx, cy + (1 - a) * 50, size, a)
         if at == "top":
             y += size + 30
-        dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
-        y += bs * 1.15 + 36
+        if s["big"]:
+            bf, bl, _bs = s["big"]
+            dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
+            y += s["big_h"]
         a = dr._ease(dr._seg(t, 0.12, 0.35))
         for ln in hl:
             dr._text(d, (dr.SAFE_X, y + (1 - a) * 40), ln, hf, dr.WHITE, a)
