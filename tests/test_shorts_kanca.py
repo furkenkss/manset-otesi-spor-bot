@@ -117,4 +117,16 @@ yt = _YT()
 check(yt_uploader.set_thumbnail(yt, "abc", str(tmp / "c.jpg"), sleep=lambda *_: None) and yt.sets == ["abc"] and not yt.states,
       "işleme bitince kapak konur")
 check(yt_uploader.set_thumbnail(_YT(fail=True), "abc", str(tmp / "c.jpg"), sleep=lambda *_: None) is False, "red yutulur")
+
+
+# geri doldurma: kapağı olan video yeniden yüklenmez (kanalın kapak sınırı dar, 429)
+class _Has:
+    def videos(self):
+        return self
+
+    def list(self, id, **kw):
+        return _Req({"items": [{"id": i, "contentDetails": {"hasCustomThumbnail": i == "eski"}} for i in id.split(",")]})
+
+
+check(youtube_kapak.covered(_Has(), ["eski", "yeni"]) == {"eski"}, "kapağı olan atlanır")
 print("Tüm kanca/kapak testleri geçti.")
