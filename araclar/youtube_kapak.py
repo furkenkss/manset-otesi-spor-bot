@@ -56,6 +56,15 @@ def uploads(youtube) -> list:
             return out
 
 
+def covered(youtube, ids: list) -> set:
+    """Özel kapağı zaten olanlar: yeniden koymak kanalın kapak sınırını (429) boşa harcar."""
+    out = set()
+    for i in range(0, len(ids), 50):
+        res = youtube.videos().list(part="contentDetails", id=",".join(ids[i:i + 50])).execute()
+        out |= {v["id"] for v in res.get("items", []) if v["contentDetails"].get("hasCustomThumbnail")}
+    return out
+
+
 def main(argv=None) -> int:
     import yt_uploader
     ap = argparse.ArgumentParser()
@@ -70,6 +79,10 @@ def main(argv=None) -> int:
     folder = Path(args.dry_run or "kapaklar")
     folder.mkdir(parents=True, exist_ok=True)
     videos = uploads(youtube)[:args.limit]
+    if not args.dry_run:
+        skip = covered(youtube, [v for v, _ in videos])
+        videos = [(v, t) for v, t in videos if v not in skip]
+        print(f"{len(skip)} videonun kapağı zaten var, atlandı.")
     done = 0
     for video_id, title in videos:
         kind, item, main_title = classify(title)
