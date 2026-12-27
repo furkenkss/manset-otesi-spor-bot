@@ -236,7 +236,8 @@
     "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-ertelendi/4172647",
     "https://ajansspor.com/haber/derbide-ortalik-karisti-parke-yandi-final-ertelendi-742227",
     "https://www.hurriyet.com.tr/sporarena/galatasaray-fenerbahce-arasinda-olayli-final-aziz-yildirim-tribune-cikti-derbi-ertelendi-43428970",
-    "https://www.aa.com.tr/tr/spor/melissa-vargas-yilin-kadin-voleybolcusu-secildi/4172297"
+    "https://www.aa.com.tr/tr/spor/melissa-vargas-yilin-kadin-voleybolcusu-secildi/4172297",
+    "https://www.aspor.com.tr/basketbol/2026/12/27/turkiye-basketbol-federasyonundan-olayli-final-icin-resmi-aciklama"
   ],
   "today_items": [
     {
@@ -980,15 +981,12 @@
     "breaking-20": 1798316754.5563195,
     "1739": 1798393224.3668447,
     "breaking-22": 1798324302.2164752,
-    "breaking-21": 1798235291.245508
+    "breaking-21": 1798235291.245508,
+    "breaking-19": 1798399401.1502953
   },
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798226197.5,
-        "feed"
-      ],
       [
         1798227942.4,
         "story"
