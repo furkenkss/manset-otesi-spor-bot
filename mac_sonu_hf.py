@@ -9,48 +9,21 @@ HeyGen hesabı/anahtarı yok, telemetri kapalı, alt sürece bot sırları veril
 from __future__ import annotations
 
 import json
-import os
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
 from PIL import ImageFont
 
 import data_reels as dr
+from hf_kart import APP, CLI, _ensure, _env, _run
 import kalite
 import mac_sonu_video as old
 import takim_logo
 import tr_names
 
 ROOT = Path(__file__).resolve().parent
-APP = ROOT / "assets" / "mac_sonu_hf"
-CLI = APP / "node_modules" / ".bin" / "hyperframes"
 FONTS = ROOT / "assets" / "fonts"
-
-
-def _env() -> dict:
-    keep = ("PATH", "HOME", "HYPERFRAMES_BROWSER_PATH")
-    return {**{k: os.environ[k] for k in keep if k in os.environ}, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
-
-
-def _run(cmd: list, cwd: Path, timeout: int) -> None:
-    r = subprocess.run([str(c) for c in cmd], cwd=cwd, env=_env(), capture_output=True, text=True, timeout=timeout)
-    if r.returncode:
-        raise RuntimeError(f"{Path(str(cmd[0])).name} {cmd[1]} başarısız: {(r.stderr or r.stdout)[-600:]}")
-
-
-def _ensure() -> None:
-    if CLI.exists():
-        return
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        raise RuntimeError("HyperFrames kurulu değil (assets/mac_sonu_hf içinde `npm ci`)")
-    try:
-        _run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], APP, 180)
-        _run([CLI, "browser", "ensure"], APP, 180)
-    except Exception:
-        shutil.rmtree(APP / "node_modules", ignore_errors=True)
-        raise
 
 
 def _size(text: str, width: int, start: int, low: int = 18, weight: str = "Black") -> int:

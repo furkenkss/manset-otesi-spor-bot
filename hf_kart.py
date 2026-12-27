@@ -1,0 +1,90 @@
+# -*- coding: utf-8 -*-
+"""Haber kartının HyperFrames çizimi (iki repoda aynı dosya; furkan 27.12.2026: "bütün videoları hyperframe yap").
+
+dikey_kart.py kartı çizerken katmanlarını (fotoğraf, gölge, rozet, başlık satırları, özet) buraya kaydeder; post_reels.py
+o kartı videoya çevirirken katmanları hareketle getirir. Son kare kartın kendisidir: yazı yeniden dizilmez, kesilmez.
+Sahne yoksa (kart sonradan yeniden yazıldıysa) ya da HyperFrames kurulamaz/çizemezse çağıran eski videoyu üretir.
+Paketler yalnız GitHub Actions'ta kurulur; HeyGen hesabı/anahtarı yok, telemetri kapalı, alt sürece sır verilmez.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+APP = ROOT / "assets" / "mac_sonu_hf"
+CLI = APP / "node_modules" / ".bin" / "hyperframes"
+
+_SCENES: dict = {}  # kart dosyasının özeti -> sahne
+
+
+def _env() -> dict:
+    keep = ("PATH", "HOME", "HYPERFRAMES_BROWSER_PATH")
+    return {**{k: os.environ[k] for k in keep if k in os.environ}, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
+
+
+def _run(cmd: list, cwd: Path, timeout: int) -> None:
+    r = subprocess.run([str(c) for c in cmd], cwd=cwd, env=_env(), capture_output=True, text=True, timeout=timeout)
+    if r.returncode:
+        raise RuntimeError(f"{Path(str(cmd[0])).name} {cmd[1]} başarısız: {(r.stderr or r.stdout)[-600:]}")
+
+
+def _ensure() -> None:
+    if CLI.exists():
+        return
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise RuntimeError("HyperFrames kurulu değil (assets/mac_sonu_hf içinde `npm ci`)")
+    try:
+        _run(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], APP, 180)
+        _run([CLI, "browser", "ensure"], APP, 180)
+    except Exception:
+        shutil.rmtree(APP / "node_modules", ignore_errors=True)
+        raise
+
+
+def _key(path) -> str:
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()
+
+
+def register(card, scene: dict) -> None:
+    """scene: photo (RGB ya da None), shade (RGBA), accent, late (y sınırı), layers [(RGBA, x, y)] geliş sırasıyla."""
+    _SCENES[_key(card)] = scene
+
+
+def scene(card) -> dict | None:
+    try:
+        return _SCENES.get(_key(card))
+    except OSError:
+        return None
+
+
+def render(scene: dict, out_mp4: Path, duration: float, fps: int = 30) -> bool:
+    """Sessiz videoyu çizer. False: çizilemedi (çağıran eski videoyu üretir)."""
+    try:
+        _ensure()
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            layers = []
+            for i, (image, x, y) in enumerate(scene["layers"]):
+                image.save(work / f"k{i}.png")
+                layers.append([f"k{i}.png", x, y])
+            scene["shade"].save(work / "shade.png")
+            if scene["photo"] is not None:
+                scene["photo"].save(work / "photo.png")
+            data = {"duration": duration, "photo": scene["photo"] is not None, "accent": list(scene["accent"]),
+                    "late": scene["late"], "layers": layers}
+            html = (APP / "kart.html").read_text(encoding="utf-8")
+            html = html.replace('data-duration="0"', f'data-duration="{duration}"')
+            (work / "index.html").write_text(html.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+            shutil.copy(APP / "node_modules" / "gsap" / "dist" / "gsap.min.js", work)
+            _run([CLI, "render", "--output", Path(out_mp4).resolve(), "--fps", fps, "--quality", "high"], work, 300)
+        print("Haber kartı videosu HyperFrames ile çizildi.")
+        return True
+    except Exception as exc:
+        print(f"::warning::HyperFrames çizemedi, eski kart videosu kullanılıyor: {exc}")
+        return False
