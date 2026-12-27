@@ -199,17 +199,10 @@
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
     "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419",
     "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
-    "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425"
+    "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
+    "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta",
-      "sum": "Yiğido Gençlik Taraftar Grubu Temsilcisi Bekir Daştan, Robinho ve Cicinho'nun da aralarında bulunduğu futbolcuların terlettiği 25 formadan oluşan koleksiyonunu 258 bin lira başlangıç fiyatıyla açık artırmaya çıkardı. Daştan, bu satıştan eld",
-      "link": "https://www.aa.com.tr/tr/spor/robinhodan-cicinhoya-25-yildizin-terlettigi-formalar-sivasspora-destek-icin-satista/4171541",
-      "d": "2026-12-26"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -383,6 +376,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
       "img": "https://images.ntvspor.net/images/95465477-400804.jpg",
       "d": "2026-12-26"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
+      "title_orig": "Galatasaray, Winsley Boteli transferinde gaza bastı! Eski takım arkadaşından olumlu referans",
+      "sum": "Galatasaray, teknik direktör Okan Buruk'un isteği doğrultusunda Winsley Boteli'yi kadrosuna katmak için Sion kulübüyle bonservis pazarlıklarını sürdürüyor. Sion'un 23 milyon euro seviyesindeki bonservis beklentisini düşürmeye çalışan sarı-k",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
+      "img": "https://iaaspr.tmgrup.com.tr/7901e4/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans-1798320460664.jpeg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -447,14 +450,14 @@
     "2026-12-27": {
       "reels": 1,
       "posts": 1,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-27T00:37:45.723255+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -514,23 +517,11 @@
       "nba_fixture_night",
       "daily_scores",
       "daily_scores_story"
-    ]
+    ],
+    "2026-12-27": []
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798261619.7790208,
-      "kw": [
-        "durum",
-        "galatasaray",
-        "gündoğan",
-        "lkay",
-        "talip",
-        "talya",
-        "transferde"
-      ],
-      "title": "Galatasaray'da İlkay Gündoğan'a İtalya'dan iki talip! Transferde son durum..."
-    },
     {
       "ts": 1798264072.772446,
       "kw": [
@@ -822,6 +813,23 @@
         "yanına"
       ],
       "title": "Sergej Jakirovic maçın ortasında kulübeyi terk etti! Doktorlar hemen yanına koştu"
+    },
+    {
+      "ts": 1798348030.69607,
+      "kw": [
+        "arkadaşından",
+        "bastı",
+        "boteli",
+        "eski",
+        "galatasaray",
+        "gaza",
+        "olumlu",
+        "referans",
+        "takım",
+        "transferinde",
+        "winsley"
+      ],
+      "title": "Galatasaray, Winsley Boteli transferinde gaza bastı! Eski takım arkadaşından olumlu referans"
     }
   ],
   "posted_scores": [
@@ -857,7 +865,7 @@
   },
   "run_slots": {
     "breaking-04": 1798345434.362331,
-    "0504": 1798261490.1275797,
+    "0504": 1798347893.7015789,
     "breaking-06": 1798266229.1931577,
     "1324": 1798291492.6154363,
     "breaking-14": 1798295030.3569427,
@@ -1169,6 +1177,10 @@
       [
         1798324243.3,
         "story"
+      ],
+      [
+        1798348030.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1306,12 +1318,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Kerem Aktürkoğlu Gazze Şeridi'nden gelen Filistinli çocuklarla futbol oynadı",
-      "s": "Kerem Aktürkoğlu, Mısır'ın başkenti Kahire'de Gazze Şeridi'nden gelen yaklaşık 100 Filistinli çocukla bir araya geldi. Çocuklarla futbol oynayan Aktürkoğlu, onlara takımının formalarını ve imzalı futbol toplarını hediye etti. Aktürkoğlu, Ga",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-24",
       "t": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı",
@@ -1610,6 +1616,12 @@
       "t": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu",
       "s": "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool arasında oynanan karşılaşma 1-1 sona erdi. Hull City Teknik Direktörü Sergej Jakirovic, maçın 30. dakikasında mide rahatsızlığı yaşayarak soyunma odasına gitti ve kulüp doktorl",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
+      "s": "Galatasaray, teknik direktör Okan Buruk'un isteği doğrultusunda Winsley Boteli'yi kadrosuna katmak için Sion kulübüyle bonservis pazarlıklarını sürdürüyor. Sion'un 23 milyon euro seviyesindeki bonservis beklentisini düşürmeye çalışan sarı-k",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1645,8 +1657,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 16,
-      "other": 11
+      "publish": 19,
+      "other": 12
     }
   },
   "video_specials": {
@@ -1924,7 +1936,7 @@
   },
   "channel_summary_sent": "2026-12-26",
   "sports_history": {
-    "day": "2026-12-26",
+    "day": "2026-12-27",
     "plan": [],
     "done": [],
     "used": {
@@ -2110,7 +2122,7 @@
         }
       },
       "2026-12-27": {
-        "onay": 4,
+        "onay": 5,
         "duzeltme": 1
       }
     },
@@ -2154,6 +2166,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
