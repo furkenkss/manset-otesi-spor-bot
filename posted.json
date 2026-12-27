@@ -201,17 +201,10 @@
     "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
     "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
     "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
-    "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427"
+    "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
+    "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Fenerbahçe'nin en istikrarlı ismi Milan Skriniar",
-      "sum": "Fenerbahçe'de Trendyol Süper Lig'in ilk 16 haftasında takımın en istikrarlı ismi, tüm maçlarda forma giyen kaptan Milan Skriniar oldu. Sarı-lacivertli takımda Skriniar'ın yanı sıra Matteo Guendouzi, N'Golo Kante, Oğuz Aydın ve Vedat Muric l",
-      "link": "https://www.aa.com.tr/tr/spor/fenerbahcenin-en-istikrarli-ismi-milan-skriniar/4171533",
-      "d": "2026-12-26"
-    },
     {
       "category": "KADIN VOLEYBOLU",
       "source": "A Spor",
@@ -386,6 +379,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
       "img": "https://images.ntvspor.net/images/haaland-342010.JPG",
       "d": "2026-12-27"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
+      "title_orig": "Fenerbahçe'de Guirassy yeniden gündemde! Lukaku'ya İspanya'dan talip var",
+      "sum": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
+      "link": "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -449,15 +451,15 @@
     },
     "2026-12-27": {
       "reels": 2,
-      "posts": 3,
+      "posts": 4,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-27T08:43:19.244873+03:00",
+  "last_post_iso": "2026-12-27T10:24:49.983833+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -837,6 +839,19 @@
         "puanı"
       ],
       "title": "Manchester City, Haaland ve Doku ile 3 puanı kaptı"
+    },
+    {
+      "ts": 1798356481.9105303,
+      "kw": [
+        "fenerbahçe",
+        "guirassy",
+        "gündemde",
+        "lukaku",
+        "spanya",
+        "talip",
+        "yeniden"
+      ],
+      "title": "Fenerbahçe'de Guirassy yeniden gündemde! Lukaku'ya İspanya'dan talip var"
     }
   ],
   "posted_scores": [
@@ -908,14 +923,13 @@
     "2137": 1798321065.7250457,
     "2223": 1798323854.420539,
     "0633": 1798353233.2344835,
-    "0724": 1798269888.193126,
+    "0724": 1798356289.9970312,
     "1212": 1798287172.6005466,
     "1603": 1798301051.453602,
     "1433": 1798296215.9716387,
     "breaking-20": 1798316754.5563195,
     "1739": 1798306883.882377,
     "breaking-22": 1798324302.2164752,
-    "breaking-07": 1798183222.3790753,
     "breaking-21": 1798235291.245508
   },
   "daily_report_sent": "2026-12-26",
@@ -1204,6 +1218,10 @@
       [
         1798353571.7,
         "story"
+      ],
+      [
+        1798356481.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1218,20 +1236,16 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "3c5d931237",
+    "last_tagset": "1d6be600ed",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798267073.1,
-        "fd39efc42781e56a"
-      ],
       [
         1798277567.9,
         "5f71f5e6a4295c35"
@@ -1311,6 +1325,10 @@
       [
         1798353376.4,
         "97225deb54f8826f"
+      ],
+      [
+        1798356481.8,
+        "5ec0708d0dc40868"
       ]
     ],
     "cooldown_warmup": true,
@@ -1345,17 +1363,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Beşiktaş 5-0 Eskişehirspor",
-      "s": "",
-      "c": "ZİRAAT TÜRKİYE KUPASI",
-      "k": "score",
-      "h": "Beşiktaş",
-      "a": "Eskişehirspor",
-      "hs": 5,
-      "as": 0
-    },
     {
       "d": "2026-12-25",
       "t": "Galatasaray: Acıbadem Sağlık Raporu",
@@ -1649,6 +1656,12 @@
       "t": "Manchester City, Haaland ve Doku ile 3 puanı kaptı",
       "s": "İngiltere Premier Lig'in 17. haftasında Manchester City, deplasmanda Newcastle United'ı 2-1 yendi. Manchester City'nin gollerini 17. dakikada Erling Haaland ve 44. dakikada Jeremy Doku atarken, Newcastle United'ın tek golü 41. dakikada Jaco",
       "c": "AVRUPA"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
+      "s": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
+      "c": "SÜPER LİG"
     }
   ],
   "meta_api_calls": {
@@ -1684,8 +1697,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 40,
-      "other": 19
+      "publish": 44,
+      "other": 20
     }
   },
   "video_specials": {
@@ -2149,7 +2162,7 @@
         }
       },
       "2026-12-27": {
-        "onay": 10,
+        "onay": 11,
         "duzeltme": 3
       }
     },
@@ -2244,6 +2257,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2253,10 +2271,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798267260.2,
-        "2621136048366425"
-      ],
       [
         1798277605.0,
         "2408748639872833"
@@ -2336,6 +2350,10 @@
       [
         1798353604.5,
         "1179648631274890"
+      ],
+      [
+        1798356514.3,
+        "1776420937391177"
       ]
     ]
   },
@@ -2586,6 +2604,10 @@
       ],
       [
         1798353609.8,
+        "ok"
+      ],
+      [
+        1798356517.1,
         "ok"
       ]
     ],
