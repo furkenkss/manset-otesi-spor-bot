@@ -570,18 +570,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798318032.685935,
-      "kw": [
-        "devre",
-        "efeler",
-        "grup",
-        "ligi",
-        "tamamlandı",
-        "voleybol"
-      ],
-      "title": "Voleybol SMS Grup Efeler Ligi'nde ilk devre tamamlandı"
-    },
-    {
       "ts": 1798321371.8312523,
       "kw": [
         "doktorlar",
@@ -922,7 +910,7 @@
     "2026-12-19|tur.1|Galatasaray|Alanyaspor",
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
   ],
-  "token_check_date": "2026-12-27",
+  "token_check_date": "2026-12-28",
   "daily_summary_posted_dates": [
     "2026-12-19",
     "2026-12-20",
@@ -1287,8 +1275,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798400577.5,
-      "usage": 38,
+      "ts": 1798405256.2,
+      "usage": 37,
       "total": 100
     },
     "last_tagset": "8169ce7157",
@@ -1771,6 +1759,10 @@
     "2026-12-27": {
       "publish": 156,
       "other": 58
+    },
+    "2026-12-28": {
+      "publish": 0,
+      "other": 4
     }
   },
   "video_specials": {
@@ -2044,9 +2036,131 @@
       ],
       "followers": 5,
       "media_count": 50
+    },
+    "2026-W53": {
+      "media_count_7d": 50,
+      "by_type": {
+        "REELS": {
+          "count": 49,
+          "reach": 176.2,
+          "saved": 0.1,
+          "shares": 0.0,
+          "likes": 0.6,
+          "comments": 0.0,
+          "views": 194.4,
+          "avg_watch_sec": 3.8,
+          "skip_rate": 63.6
+        },
+        "CAROUSEL_ALBUM": {
+          "count": 1,
+          "reach": 1.0,
+          "saved": 0.0,
+          "shares": 0.0,
+          "likes": 0.0,
+          "comments": 0.0,
+          "views": 5.0
+        }
+      },
+      "by_slot": {
+        "00-03": {
+          "count": 4,
+          "reach": 241.2
+        },
+        "06-09": {
+          "count": 2,
+          "reach": 153.0
+        },
+        "09-12": {
+          "count": 5,
+          "reach": 104.4
+        },
+        "12-15": {
+          "count": 4,
+          "reach": 186.8
+        },
+        "15-18": {
+          "count": 13,
+          "reach": 218.3
+        },
+        "18-21": {
+          "count": 12,
+          "reach": 158.0
+        },
+        "21-24": {
+          "count": 10,
+          "reach": 135.9
+        }
+      },
+      "top_saved": [
+        {
+          "line": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için gi",
+          "category": "#süperlig",
+          "kind": "REELS",
+          "saved": 2,
+          "reach": 489
+        },
+        {
+          "line": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı",
+          "category": "#transfer",
+          "kind": "REELS",
+          "saved": 1,
+          "reach": 503
+        },
+        {
+          "line": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takım",
+          "category": "#transfer",
+          "kind": "REELS",
+          "saved": 1,
+          "reach": 360
+        },
+        {
+          "line": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
+          "category": "#formula1",
+          "kind": "REELS",
+          "saved": 1,
+          "reach": 113
+        },
+        {
+          "line": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 b",
+          "category": "#futbol",
+          "kind": "REELS",
+          "saved": 0,
+          "reach": 522
+        }
+      ],
+      "top_categories": [
+        {
+          "category": "#futbol",
+          "count": 2,
+          "reach": 359.0
+        },
+        {
+          "category": "#süperlig",
+          "count": 6,
+          "reach": 254.7
+        },
+        {
+          "category": "#transfer",
+          "count": 8,
+          "reach": 246.5
+        },
+        {
+          "category": "#avrupa",
+          "count": 8,
+          "reach": 210.0
+        },
+        {
+          "category": "#kadınvoleybolu",
+          "count": 1,
+          "reach": 153.0
+        }
+      ],
+      "followers": 24,
+      "media_count": 163,
+      "followers_delta": 19
     }
   },
-  "channel_summary_sent": "2026-12-26",
+  "channel_summary_sent": "2026-12-27",
   "sports_history": {
     "day": "2026-12-27",
     "plan": [],
