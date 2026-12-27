@@ -211,18 +211,11 @@
     "https://www.sozcu.com.tr/gecen-sezon-super-lig-de-forma-giyen-yildiz-isim-hayatini-kaybetti-p394079",
     "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294",
     "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277",
-    "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188"
+    "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188",
+    "https://www.aspor.com.tr/gaziantep/2026/12/27/gaziantep-fknin-eski-futbolcusu-stephen-bitok-yasamini-yitirdi",
+    "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması",
-      "sum": "Kocaelispor Başkanı Recep Durul, Türk futbolunda son zamanlarda bir adalet ve şeffaflık olduğunu belirtti. TFF Başkanı İbrahim Hacıosmanoğlu döneminin en istikrarlı dönemlerden biri olduğunu ifade eden Durul, Türk futboluna en uygun sistemi",
-      "link": "https://www.ntvspor.net/futbol/galeri-kocaelispor-baskani-recep-duruldan-gundem-yaratacak-tff-aciklamasi-435413",
-      "img": "https://images.ntvspor.net/images/05464653-793585.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "VOLEYBOL",
       "source": "A Spor",
@@ -394,6 +387,15 @@
       "link": "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/fb3ffce3-668f-4af1-a507-7fb2bea05ef2.jpg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler",
+      "sum": "Trabzonspor'un genç oyuncusu Aral Şimşir, Aybüke Şevval Şimşir ile Danimarka'da hayatını birleştirdi. Çiftin düğün töreninden paylaşılan kareler sosyal medyada dikkat çekti.",
+      "link": "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/trabzonsporun-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarkadaki-dugununden-dikkat-ceken-gorun-YyKFip2zGEGtP9v31J5HcQ.png",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -456,16 +458,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 4,
+      "reels": 5,
       "posts": 5,
       "stories": 9,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-27T15:13:18.137512+03:00",
+  "last_post_iso": "2026-12-27T15:42:55.119160+03:00",
   "last_breaking_iso": "2026-12-27T15:23:53.924863+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "FUTBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -878,6 +880,25 @@
         "tolgay"
       ],
       "title": "Tolgay Arslan'ın yeni takımı belli oldu! Resmi açıklama geldi"
+    },
+    {
+      "ts": 1798375610.4415724,
+      "kw": [
+        "aral",
+        "daki",
+        "danimarka",
+        "dikkat",
+        "düğününden",
+        "evlendi",
+        "görüntüler",
+        "sedasız",
+        "sessiz",
+        "trabzonspor",
+        "yıldızı",
+        "çeken",
+        "şimşir"
+      ],
+      "title": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler"
     }
   ],
   "posted_scores": [
@@ -921,7 +942,7 @@
     "1912": 1798312370.5867372,
     "0542": 1798350199.6696248,
     "0612": 1798351968.1798098,
-    "1242": 1798288969.2383344,
+    "1242": 1798375375.1341617,
     "1512": 1798297973.370566,
     "1524": 1798298690.0014153,
     "breaking-16": 1798302256.1377728,
@@ -1256,6 +1277,10 @@
       [
         1798374710.8,
         "feed"
+      ],
+      [
+        1798375604.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1270,14 +1295,14 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "b8e559b7ac",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1367,6 +1392,10 @@
       [
         1798374710.8,
         "b3b87f70bf6f91f6"
+      ],
+      [
+        1798375604.4,
+        "7a16df9dca689f00"
       ]
     ],
     "cooldown_warmup": true,
@@ -1399,14 +1428,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri",
-      "s": "Yapılan kura çekimine göre son 16 turu eşleşmeleri Amed Sportif Faaliyetler-Samsunspor, Fenerbahçe-Kocaelispor, Gaziantep-Galatasaray, Kasımpaşa-Beşiktaş, Çaykur Rizespor-Corendon Alanyaspor, TÜMOSAN Konyaspor-Erzurumspor FK, Arca Çorum FK-",
-      "c": "FUTBOL"
-    },
     {
       "d": "2026-12-25",
       "t": "Adı sık sık Galatasaray ve Fenerbahçe ile anılmıştı! Başkandan Hakan Çalhanoğlu açıklaması",
@@ -1705,6 +1728,13 @@
       "s": "Tolgay Arslan, “Bu büyük ve geleneksel kulüp için çalışabilmekten gerçekten çok mutluyum. Birlikte çalışarak gerçekleştirmek istediğimiz büyük bir potansiyel görüyorum. 3. Lig, işçi sınıfının ligi ve Waldhof da işçi sınıfının kulübü. Bu değ",
       "c": "FUTBOL",
       "src": "AjansSpor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler",
+      "s": "Trabzonspor'un genç oyuncusu Aral Şimşir, Aybüke Şevval Şimşir ile Danimarka'da hayatını birleştirdi. Çiftin düğün töreninden paylaşılan kareler sosyal medyada dikkat çekti.",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1740,8 +1770,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 76,
-      "other": 33
+      "publish": 80,
+      "other": 34
     }
   },
   "video_specials": {
@@ -2205,9 +2235,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 20,
+        "onay": 21,
         "duzeltme": 3,
-        "ikinci": 8
+        "ikinci": 9
       }
     },
     "listeler": [
@@ -2351,6 +2381,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2447,6 +2482,10 @@
       [
         1798374746.1,
         "1711629203790105"
+      ],
+      [
+        1798375644.8,
+        "1415898850473160"
       ]
     ]
   },
@@ -2722,6 +2761,10 @@
       ],
       [
         1798374749.0,
+        "ok"
+      ],
+      [
+        1798375651.1,
         "ok"
       ]
     ],
