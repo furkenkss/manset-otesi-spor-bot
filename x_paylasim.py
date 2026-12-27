@@ -168,6 +168,46 @@ def x_text(caption: str) -> str:
     return text + added
 
 
+_ITEM_RE = re.compile(r"^(\d{1,2})\.\s+(\S.*)$")
+
+
+def x_thread(caption: str) -> list[str]:
+    """Toplu manşet açıklaması (1. başlık + bilgi satırı) 280'e sığmaz: her madde dizide ayrı gönderi olur
+    (furkan 27.12.2026: "bu tip haberlerde de içeriği ekle"). Liste değilse []."""
+    items, current, head = [], None, ""
+    for line in (caption or "").split("\n"):
+        line = line.strip()
+        m = _ITEM_RE.match(line)
+        if m and int(m.group(1)) == len(items) + 1:
+            current = [m.group(2)]
+            items.append(current)
+        elif not line or line.startswith(("#", "@")):
+            current = None
+        elif current is not None:
+            current.append(line)
+        elif not items and not head:
+            head = _PREFIX_RE.sub(lambda p: p.group(1) + " ", line).strip()
+    if len(items) < 3 or not any(len(i) > 1 for i in items):
+        return []
+    parts = []
+    for n, item in enumerate(items, 1):
+        title, info = item[0], " ".join(item[1:])
+        options = [f"{n}. {title}\n{info}".strip(), f"{n}. {info or title}", f"{n}. {title}"]
+        text = next((o for o in options if weight(o) <= LIMIT), "")
+        if not text:
+            text = options[-1]
+            while weight(text + "…") > LIMIT:
+                text = text.rsplit(" ", 1)[0]
+            text += "…"
+        parts.append(text)
+    if head and weight(f"{head}\n\n{parts[0]}") <= LIMIT:
+        parts[0] = f"{head}\n\n{parts[0]}"
+    for tag in list(dict.fromkeys(re.findall(r"#\w+", caption)))[:2]:
+        if weight(f"{parts[-1]} {tag}") <= LIMIT:
+            parts[-1] += f" {tag}"
+    return parts
+
+
 # ---------- X'e özgü yazım (furkan 26.12.2026: "X'te asıl ilgi çeken metindir") ----------
 
 X_MODELS = ("gemini-3.1-flash-lite",)   # son denetimin kullandığı ilk modelin kotasını yemesin
@@ -357,8 +397,10 @@ def upload(path: Path, org_id: str, sleep_fn=time.sleep) -> str:
     return asset_id
 
 
-def create_post(channel_id: str, assets: list, text: str) -> str:
+def create_post(channel_id: str, assets: list, text: str, thread: list | None = None) -> str:
     inp = {"channelId": channel_id, "text": text, "schedulingType": "automatic", "mode": "shareNow", "assets": assets}
+    if thread:   # dizi listesi yayının kaynağıdır: kök gönderi de içinde
+        inp["metadata"] = {"twitter": {"thread": [{"text": t, "assets": [] if i else assets} for i, t in enumerate(thread)]}}
     res = _graphql("mutation Post($input: CreatePostInput!) { createPost(input: $input) { __typename "
                    "... on PostActionSuccess { post { id status } } ... on MutationError { message } } }",
                    {"input": inp}).get("createPost") or {}
@@ -371,6 +413,19 @@ def create_post(channel_id: str, assets: list, text: str) -> str:
 
 
 # ---------- tur sonu ----------
+
+def _publish(state: dict, assets: list, caption: str) -> None:
+    parts = x_thread(caption)
+    if parts:
+        try:
+            create_post(state["channel"], assets, parts[0], thread=parts)
+            return
+        except XError as exc:
+            if not exc.sure_not_sent or exc.kind != "other":
+                raise
+            print(f"::warning::X dizisi kabul edilmedi, tek gönderi atılıyor: {exc}")
+    create_post(state["channel"], assets, compose(caption, notes=_daily_notes(state)))
+
 
 def _daily_notes(state: dict) -> str:
     """Günde bir kez ilgi analizi (x_analiz); yeni not bildirim kaydına da yazılır (sabah denetimi okur)."""
@@ -417,8 +472,9 @@ def _process(posted_path: Path, notify) -> None:
         if notes:
             dry_run._log({"api": "x", "step": "analiz", "notes": notes})
         for item in _queue:
-            text = compose(item["caption"], notes=notes)
-            dry_run._log({"api": "x", "step": "createPost", "handle": handle(), "text": text,
+            parts = x_thread(item["caption"])
+            text = parts[0] if parts else compose(item["caption"], notes=notes)
+            dry_run._log({"api": "x", "step": "createPost", "handle": handle(), "text": text, "thread": parts,
                           "rule_text": item["text"], "weight": weight(text), "media": [f.suffix for f in item["files"]]})
         print(f"X (deneme modu): {len(_queue)} gönderi atılacaktı.")
         return
@@ -448,7 +504,7 @@ def _process(posted_path: Path, notify) -> None:
                 kind = "video" if f.suffix == ".mp4" else "image"
                 assets.append({kind: {"id": upload(f, state["org"])}})
             try:
-                create_post(state["channel"], assets, compose(item["caption"], notes=_daily_notes(state)))
+                _publish(state, assets, item["caption"])
             except XError as exc:
                 if not exc.sure_not_sent:   # atılmış olabilir: sayılır, yeniden denenmez
                     state["log"].append([round(time.time(), 1), "?"])

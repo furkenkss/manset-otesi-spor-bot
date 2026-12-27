@@ -127,4 +127,14 @@ for g in (None, gen({"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet
 assert not isimsiz.says_nothing("Fatih Tekke'den Salah sözleri: \"Dünya yıldızı\"", "")
 assert not isimsiz.says_nothing("Galatasaray Kasımpaşa'yı 3-1 yendi", "Okan Buruk açıklama yaptı.")
 
+# Hava uyarısında il sayısı yetmez, adlar kartta olmalı (27.12.2026: "dört ili sarı kodla uyardı")
+HT = "Kar geliyor: Dört ile sarı kodlu uyarı"
+HS = "Meteoroloji dört ili kar yağışı nedeniyle sarı kodla uyardı."
+liste = isimsiz._province_lists("<ul><li>Antalya,</li><li>Burdur</li><li>Isparta</li><li><a>Mersin</a></li></ul>")
+assert liste == ["İller: Antalya, Burdur, Isparta, Mersin."], liste
+ok, art = run(HT, None, summary=HS, full=HS + " " + liste[0])
+assert ok and art["title"].endswith(": Antalya, Burdur, Isparta, Mersin"), art["title"]
+assert art["summary"].startswith("Uyarıda adı geçen iller: Antalya"), art["summary"]
+assert not run(HT, None, summary=HS, full=HS)[0]
+
 print("TÜM TESTLER GEÇTİ")

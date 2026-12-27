@@ -171,6 +171,29 @@ def clearly_ok(title: str) -> bool:
     return has_name(t) or bool(re.search(r"\d", t))
 
 
+PROVINCES = (
+    "Adana Adıyaman Afyonkarahisar Ağrı Amasya Ankara Antalya Artvin Aydın Balıkesir Bilecik Bingöl Bitlis Bolu Burdur "
+    "Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun "
+    "Gümüşhane Hakkari Hatay Isparta Mersin İstanbul İzmir Kars Kastamonu Kayseri Kırklareli Kırşehir Kocaeli Konya "
+    "Kütahya Malatya Manisa Kahramanmaraş Mardin Muğla Muş Nevşehir Niğde Ordu Rize Sakarya Samsun Siirt Sinop Sivas "
+    "Tekirdağ Tokat Trabzon Tunceli Şanlıurfa Uşak Van Yozgat Zonguldak Aksaray Bayburt Karaman Kırıkkale Batman "
+    "Şırnak Bartın Ardahan Iğdır Yalova Karabük Kilis Osmaniye Düzce").split()
+PROVINCE_RE = re.compile(r"(?<!\w)(?:" + "|".join(PROVINCES) + r")(?!\w)")
+
+def _province_lists(page: str) -> list[str]:
+    """Uyarı haberlerinde iller çoğu zaman <li> listesindedir: art arda gelen il maddeleri tek cümle olur."""
+    out, run = [], []
+    for raw in re.findall(r"<li(?:\s[^>]*)?>(.*?)</li>", page, flags=re.I | re.S) + [""]:
+        item = html.unescape(re.sub(r"<[^>]+>", " ", raw)).strip(" \t\r\n,.;•-\xa0")
+        if item in PROVINCES:
+            run.append(item)
+            continue
+        if 2 <= len(run) <= 20:  # 81 ili sayan menü liste sayılmaz
+            out.append("İller: " + ", ".join(dict.fromkeys(run)) + ".")
+        run = []
+    return out
+
+
 def full_text(link: str, requests_mod=None) -> str:
     """Haberin TAM metni (ad bazen 8. paragrafta ya da ara başlıkta): JSON-LD articleBody, yoksa başlık ve paragraflar."""
     if not str(link).startswith("http"):
@@ -191,10 +214,11 @@ def full_text(link: str, requests_mod=None) -> str:
         art = re.search(r"<article[^>]*>(.*?)</article>", page, flags=re.I | re.S)
         scan = re.sub(r"<(script|style|noscript|nav|footer|aside)\b[^>]*>.*?</\1\s*>", " ", art.group(1) if art else page, flags=re.I | re.S)
         bodies += [m.group(2) for m in re.finditer(r"<(h1|h2|h3|p|figcaption)(?:\s[^>]*)?>(.*?)</\1>", scan, flags=re.I | re.S)]
+        bodies += _province_lists(scan)
         seen, out = set(), []
         for part in bodies:
             txt = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", part))).strip()
-            if len(txt) >= 20 and txt not in seen:
+            if (len(txt) >= 20 or txt.startswith("İller: ")) and txt not in seen:
                 seen.add(txt)
                 out.append(txt)
         return " ".join(out)[:FULL_TEXT_MAX]
@@ -497,6 +521,41 @@ def _require_words(article: dict, full: str) -> bool:
     return False
 
 
+# "Meteoroloji dört ili uyardı" deyip illeri saymayan hava haberi boştur (furkan 27.12.2026: "bu tip haberlerde de içeriği ekle")
+_WEATHER_RE = re.compile(r"meteoroloj|(?:sarı|turuncu|kırmızı)[\"”']?\s+kod|sağanak|fırtına|kar yağışı", re.IGNORECASE)
+_COUNTS = {"iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10}
+_CITY_COUNT_RE = re.compile(
+    r"(?<!\w)(\d{1,2}|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|bazı|birçok|çok sayıda)\s+(?:il|ile|ili|ilde|için|kent|kente|kenti|kentte)(?!\w)",
+    re.IGNORECASE)
+
+
+def _require_provinces(article: dict, full: str) -> bool:
+    """İl sayısı söylenip adları verilmeyen hava haberine adlar tam metinden eklenir; bulunamazsa haber atlanır."""
+    title, summary = str(article.get("title", "")), str(article.get("summary", ""))
+    m = _CITY_COUNT_RE.search(title) or _CITY_COUNT_RE.search(summary)
+    if not m or not _WEATHER_RE.search(f"{title} {summary}"):
+        return True
+    if len(set(PROVINCE_RE.findall(f"{title} {summary}"))) >= 2:
+        return True
+    sentences = re.split(r"(?<=[.!?])\s+", full or "")
+    listed = next((s for s in sentences if "İller: " in s), "")
+    listed = listed[listed.find("İller: "):] if listed else " ".join(s for s in sentences if len(set(PROVINCE_RE.findall(s))) >= 2)
+    cities = list(dict.fromkeys(PROVINCE_RE.findall(listed)))
+    if len(cities) < 2:
+        STATE["temporary"] = not full
+        print(f"[ANLAŞILIRLIK] atlandı (illerin adı metinde yok): {title[:90]}")
+        return False
+    names = ", ".join(cities[:20])
+    article["summary"] = f"Uyarıda adı geçen iller: {names}. {summary}".strip()
+    count = m.group(1).lower()
+    count = int(count) if count.isdigit() else _COUNTS.get(count)
+    # Başlık yalnız sayı söylüyorsa ve liste o sayıyı tutuyorsa adlar başlığa da girer (kapak kartında yalnız başlık var)
+    if count == len(cities) and count <= 6 and len(title) + len(names) <= 150:
+        article["title"] = f"{title.rstrip(' .!')}: {names}"
+        _CLEARED.add(article["title"])
+    return True
+
+
 def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
     """Haberi yerinde düzeltir. False: okuyan kim/ne olduğunu ya da haberin kendisini öğrenemeyecek, paylaşılmaz
     (bkz. `temporary`). Başarılıysa özet, tam metinden yazılan asıl bilgiyle değişir."""
@@ -519,7 +578,7 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
     footage = bool(article.get("video_haberi") or _desks.SENSATIONAL_RE.search(title))
     if res is None:
         if clearly_ok(title) and not footage:
-            return _require_words(article, full)
+            return _require_words(article, full) and _require_provinces(article, full)
         STATE["temporary"] = True
         print(f"[ANLAŞILIRLIK] yapay zekâya ulaşılamadı, şüpheli başlık bekletildi: {title[:90]}")
         return False
@@ -543,7 +602,7 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
     new = valid_summary(new, text)
     if new:
         article["summary"] = new
-    return _require_words(article, full)
+    return _require_words(article, full) and _require_provinces(article, full)
 
 
 # Başlık iddia olduğunu zaten söylüyorsa yeniden işaretlenmez

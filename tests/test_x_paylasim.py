@@ -203,3 +203,12 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("OK", name)
+
+# Toplu manşet açıklaması dizi olur: her maddenin bilgisi X'te görünür (27.12.2026)
+import x_paylasim as _x
+_cap = ("[GÜNÜN MANŞETLERİ] 27.12.2026\n\n" + "\n\n".join(f"{n}. Başlık {n}\nBu maddenin asıl bilgisi {n} numaralı cümledir." for n in range(1, 6))
+        + "\n\nHangisi sizin için günün en önemli haberi?\n\n@manset.otesi\n#gündem #haber #ekonomi")
+_p = _x.x_thread(_cap)
+assert len(_p) == 5 and all(f"bilgisi {n} " in _p[n - 1] and _x.weight(_p[n - 1]) <= _x.LIMIT for n in range(1, 6)), _p
+assert _x.x_thread("Tek haber başlığı.\n\nAçıklama cümlesi.") == []
+print("DİZİ TESTİ GEÇTİ")
