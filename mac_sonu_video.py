@@ -137,12 +137,6 @@ def _background(hc: tuple, ac: tuple, handle: str, note: str, accent: tuple) -> 
     d = ImageDraw.Draw(base)
     if note:
         d.text((W // 2, 1512), note, font=dr._font(22, False), fill=dr.GREY, anchor="mm")
-    if handle:
-        f = dr._font(34, True)
-        tw = d.textlength(handle, font=f)
-        x = (W - tw - 30) / 2
-        dr._disc(base, x + 8, 1560, 8, accent)
-        d.text((x + 30, 1560), handle, font=f, fill=(226, 232, 240), anchor="lm")
     return base
 
 

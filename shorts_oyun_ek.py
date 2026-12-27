@@ -164,7 +164,6 @@ def logoquiz_scene(item: dict) -> tuple:
     for y in range(40, H, 70):  # noktalı kâğıt
         for x in range(40 + 35 * (y // 70 % 2), W, 70):
             d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(231, 222, 204))
-    o._text(d, 540, 96, "@mansetotesispor", 34, (110, 104, 92), "SemiBold")
     o._text(d, 540, 182, "LOGODAN TAKIMI BİL", 76, INK)
     round_len = _ASK + _SHOW
     end = _INTRO + 4 * round_len

@@ -133,6 +133,13 @@ jobs:
       - name: Install dependencies
         run: bash .github/scripts/kurulum.sh  # takılan indirmeyi kesip yeniden dener
 
+      - name: Node (maç sonu videosu, opsiyonel)
+        # HyperFrames Node 22 ister; paketler yalnız maç videosu çizilirken kurulur (mac_sonu_hf.py), olmazsa eski sahne
+        continue-on-error: true
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: YouTube kütüphanesi (maç sonu Shorts, opsiyonel)
         # Kurulamazsa tur sürer: maç sonu videosu YouTube yerine Telegram'a gider (youtube_mac_sonu.py)
         if: vars.YT_MATCH_END != '0'

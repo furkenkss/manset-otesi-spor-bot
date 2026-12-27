@@ -414,7 +414,7 @@ Kaydırmalı maç listesinde maçların ülke ülke sayfalara bölünmesi (bir s
 Soru, tahmin ve simülasyon oyunlarında gizlenen cevap, soru işareti ya da silüet; oyunun kendi (kurgu) skoru.
 Oyun videosunun ilk karesinde içeriğin üstünü örten büyük kırmızı kanca bandı (meydan okuma cümlesi).
 Fotoğraf yerine sayfanın kendi konu simgesi tasarımı (terazi, grafik, meclis binası, küre vb.) konuyla uyuşuyorsa; olay haberinde
-il adı yazılı işaretli harita. Oyuncak maket gol canlandırmasında oyuncuların oyuncak görünmesi, birbirine benzemesi ve forma/saha ayrıntılarının sade olması. {frames}
+il adı yazılı işaretli harita. Maç sonu videosunun arka planında kayan büyük, soluk, kenardan taşan süs yazısı (takım adı, sonuç). Oyuncak maket gol canlandırmasında oyuncuların oyuncak görünmesi, birbirine benzemesi ve forma/saha ayrıntılarının sade olması. {frames}
 Haberler bugüne aittir ve eğitim verinden yenidir: transfer, görev, skor gibi bilgileri kendi bilginle SINAMA.
 AYRICA paylaşımın BÜTÜNÜNÜ değerlendirip JSON'a şu alanları da ekle:
 "okur": {{"belli": true/false, "eksik": "neyi öğrenemiyor", "guven": 0-100}} — yalnız başlığı ve görseli gören biri haberin
