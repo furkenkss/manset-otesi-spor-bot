@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Özel gün temaları (iki repoda aynı dosya; furkan 27.12.2026: yılbaşı, Ramazan, Sevgililer, resmi/milli/dini günler).
+"""Özel gün temaları (iki repoda aynı dosya; furkan 27.12.2026: yılbaşı, Ramazan, bayramlar, resmi/milli günler;
+Sevgililer Günü ve kandiller isteğiyle yok).
 
 Tema günü her kart ve video, o güne özel renkli bir çerçevenin İÇİNE küçültülerek yerleştirilir: süs ve kutlama yazısı
 yalnız çerçevede durur, içeriğin üstüne hiçbir şey binmez. Tarihler Türkiye saatine göredir; gün geçince kendiliğinden
@@ -26,7 +27,7 @@ TR = dt.timezone(dt.timedelta(hours=3))
 
 # Çerçeve görselleri HyperFrames ile önceden üretilir (araclar/tema_uret.py)
 ASSETS = Path(__file__).resolve().parent / "assets" / "tema"
-THEMES = ("yilbasi", "ramazan", "bayram", "kandil", "milli", "isci", "anma")
+THEMES = ("yilbasi", "ramazan", "bayram", "milli", "isci", "anma")
 
 # Her yıl aynı güne düşenler: (ay, gün) -> (tema, yazı)
 FIXED = {
@@ -52,12 +53,6 @@ RELIGIOUS = {
     **_days(dt.date(2027, 2, 8), dt.date(2027, 3, 8), "ramazan", "HAYIRLI RAMAZANLAR"),
     **_days(dt.date(2027, 3, 9), dt.date(2027, 3, 11), "bayram", "RAMAZAN BAYRAMI MÜBAREK OLSUN"),
     **_days(dt.date(2027, 5, 16), dt.date(2027, 5, 19), "bayram", "KURBAN BAYRAMI MÜBAREK OLSUN"),
-    dt.date(2027, 1, 4): ("kandil", "MİRAÇ KANDİLİ MÜBAREK OLSUN"),
-    dt.date(2027, 1, 22): ("kandil", "BERAT KANDİLİ MÜBAREK OLSUN"),
-    dt.date(2027, 3, 5): ("kandil", "KADİR GECESİ MÜBAREK OLSUN"),
-    dt.date(2027, 8, 13): ("kandil", "MEVLİD KANDİLİ MÜBAREK OLSUN"),
-    dt.date(2027, 12, 2): ("kandil", "REGAİP KANDİLİ MÜBAREK OLSUN"),
-    dt.date(2027, 12, 24): ("kandil", "MİRAÇ KANDİLİ MÜBAREK OLSUN"),
 }
 
 SENSITIVE = re.compile(
