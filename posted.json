@@ -221,19 +221,13 @@
     "https://www.ntvspor.net/futbol/galeri-politano-parayi-gecti-bakin-besiktastan-ne-istedi-kabul-edilirse-aninda-imzalayacak-435446",
     "https://www.sozcu.com.tr/unlu-futbolcunun-esinden-gozyaslari-icinde-veda-trabzon-dan-sonra-tasinacaklari-adres-belli-oldu-p394116",
     "https://www.sozcu.com.tr/unlu-futbolcunun-esinden-gozyaslari-icinde-veda-trabzon-dan-sonra-tasinacaklari-adres-belli-oldu-p394116",
-    "https://www.hurriyet.com.tr/sporarena/fenerbahce-sorloth-transferi-icin-teklif-yapiyor-formul-bulundu-43428786"
+    "https://www.hurriyet.com.tr/sporarena/fenerbahce-sorloth-transferi-icin-teklif-yapiyor-formul-bulundu-43428786",
+    "https://www.fotospor.com.tr/fenerbahce/fenerbahceden-3-temmuz-mesaji-bu-mucadele-bitmedi-720279",
+    "https://www.sabah.com.tr/spor/futbol/2026/12/27/gaziantep-fknin-eski-futbolcusu-hayatini-kaybetti",
+    "https://www.fotomac.com.tr/fenerbahce/2026/12/27/mithat-paladan-flas-transfer-sozleri-gorusme-gerceklesecek",
+    "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "İddia: Fulham ve Crystal Palace, Shakhtar Donetsk Teknik Direktörü Arda Turan'ı takip ediyor",
-      "title_orig": "Premier Lig'de Arda Turan çılgınlığı! İkinci talibi de anında ifşa oldu",
-      "sum": "İngiltere Premier Lig ekiplerinden Fulham ve Crystal Palace, Shakhtar Donetsk Teknik Direktörü Arda Turan'ı yakından takip ediyor. Sezon sonunda Ukrayna ekibiyle sözleşmesi sona erecek olan 39 yaşındaki teknik direktör, olası bir teklifi ka",
-      "link": "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419",
-      "img": "https://images.ntvspor.net/images/95454-905434.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "VOLEYBOL",
       "source": "Anadolu Ajansı",
@@ -407,6 +401,15 @@
       "link": "https://www.hurriyet.com.tr/sporarena/fenerbahce-sorloth-transferi-icin-teklif-yapiyor-formul-bulundu-43428786",
       "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b310abf640bbb504c810c41.jpg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Hürriyet Spor",
+      "title": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'",
+      "sum": "Çaykur Rizespor'un futbolcusu Mithat Pala, \"Büyük takımlarda oynama hedefim var. Rizespor benim evim, oranın da razı geleceği bir teklif gelirse hedefim bu yönde\" dedi. En büyük hayalinin A Milli Takım'da oynamak olduğunu belirten 26 yaşınd",
+      "link": "https://www.hurriyet.com.tr/sporarena/mithat-paladan-transfer-aciklamasi-gorusme-gerceklesecek-43428635",
+      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b30e7429a08a601f67d6f00.jpg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -469,13 +472,13 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 6,
+      "reels": 7,
       "posts": 6,
       "stories": 11,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-27T17:33:48.192361+03:00",
+  "last_post_iso": "2026-12-27T18:12:49.653935+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
   "last_source": "Hürriyet Spor",
   "last_category": "TRANSFER",
@@ -550,41 +553,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798296181.8401108,
-      "kw": [
-        "başladı",
-        "flaş",
-        "galatasaray",
-        "gelişmesi",
-        "görüşmeler",
-        "resmi",
-        "transfer"
-      ],
-      "title": "Galatasaray'da flaş transfer gelişmesi! Resmi görüşmeler başladı"
-    },
-    {
-      "ts": 1798296798.8910139,
-      "kw": [
-        "farklık",
-        "galatasaray",
-        "galibiyet",
-        "technic"
-      ],
-      "title": "Galatasaray MCT Technic'ten 12 farklık galibiyet"
-    },
-    {
-      "ts": 1798298218.568858,
-      "kw": [
-        "aston",
-        "devirdi",
-        "evinde",
-        "leeds",
-        "united",
-        "villa"
-      ],
-      "title": "Aston Villa evinde Leeds United'ı devirdi!"
-    },
     {
       "ts": 1798298889.9393177,
       "kw": [
@@ -930,6 +898,18 @@
         "yapıyor"
       ],
       "title": "Fenerbahçe, Sörloth transferi için teklif yapıyor! Formül bulundu"
+    },
+    {
+      "ts": 1798384665.6133304,
+      "kw": [
+        "açıklaması",
+        "gerçekleşecek",
+        "görüşme",
+        "mithat",
+        "pala",
+        "transfer"
+      ],
+      "title": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'"
     }
   ],
   "posted_scores": [
@@ -974,7 +954,7 @@
     "0542": 1798350199.6696248,
     "0612": 1798351968.1798098,
     "1242": 1798375375.1341617,
-    "1512": 1798297973.370566,
+    "1512": 1798384369.6699932,
     "1524": 1798298690.0014153,
     "breaking-16": 1798302256.1377728,
     "1642": 1798303367.702049,
@@ -1312,6 +1292,10 @@
       [
         1798382565.3,
         "feed"
+      ],
+      [
+        1798384661.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1326,24 +1310,16 @@
       "usage": 41,
       "total": 100
     },
-    "last_tagset": "2077d0d602",
+    "last_tagset": "567409b209",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798296798.8,
-        "4429ed64fe5ff604"
-      ],
-      [
-        1798298218.4,
-        "3c715ef7bc6482e9"
-      ],
       [
         1798301232.3,
         "7db9328f96601b5c"
@@ -1423,6 +1399,10 @@
       [
         1798382565.3,
         "d8dbc4d20e3a5123"
+      ],
+      [
+        1798384661.7,
+        "837963d39dee126b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1455,14 +1435,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı",
-      "s": "Suudi Arabistan ekiplerinden Al-Ahli'de forma giyen milli futbolcu Merih Demiral, çocukken Fenerbahçe stadında top toplayıcılık yaptığını ve Şükrü Saraçoğlu'nda oynamayı hayal ettiğini söyledi. Fenerbahçe'den teklif gelmesi durumunda Al-Ahl",
-      "c": "MİLLİ TAKIM"
-    },
     {
       "d": "2026-12-25",
       "t": "Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti",
@@ -1767,6 +1741,13 @@
       "s": "Fenerbahçe, Atletico Madrid'de forma giyen Alexander Sörloth'u ara transfer sezonunda kadrosuna katmak için hazırlıklara başladı. Sarı-lacivertli yönetim, oyuncuyu ikna etmek için sportif plan ve mali şartlar üzerinde çalışıyor. Oyuncudan o",
       "c": "TRANSFER",
       "src": "Hürriyet Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'",
+      "s": "Çaykur Rizespor'un futbolcusu Mithat Pala, \"Büyük takımlarda oynama hedefim var. Rizespor benim evim, oranın da razı geleceği bir teklif gelirse hedefim bu yönde\" dedi. En büyük hayalinin A Milli Takım'da oynamak olduğunu belirten 26 yaşınd",
+      "c": "TRANSFER",
+      "src": "Hürriyet Spor"
     }
   ],
   "meta_api_calls": {
@@ -1802,8 +1783,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 97,
-      "other": 41
+      "publish": 102,
+      "other": 42
     }
   },
   "video_specials": {
@@ -2267,10 +2248,10 @@
         }
       },
       "2026-12-27": {
-        "onay": 26,
+        "onay": 27,
         "duzeltme": 3,
-        "ikinci": 16,
-        "engel": 3
+        "ikinci": 18,
+        "engel": 4
       }
     },
     "listeler": [
@@ -2444,6 +2425,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2453,14 +2439,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798296832.5,
-        "1216753534358587"
-      ],
-      [
-        1798298251.2,
-        "1223980983411105"
-      ],
       [
         1798301405.4,
         "1211658478092274"
@@ -2823,6 +2801,10 @@
       ],
       [
         1798382568.2,
+        "ok"
+      ],
+      [
+        1798384673.2,
         "ok"
       ]
     ],
