@@ -238,18 +238,10 @@
     "https://www.hurriyet.com.tr/sporarena/galatasaray-fenerbahce-arasinda-olayli-final-aziz-yildirim-tribune-cikti-derbi-ertelendi-43428970",
     "https://www.aa.com.tr/tr/spor/melissa-vargas-yilin-kadin-voleybolcusu-secildi/4172297",
     "https://www.aspor.com.tr/basketbol/2026/12/27/turkiye-basketbol-federasyonundan-olayli-final-icin-resmi-aciklama",
-    "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaraydan-resmi-aciklama-ertelenen-derbi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaraydan-resmi-aciklama-ertelenen-derbi",
+    "https://www.aspor.com.tr/futbol/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
-      "title_orig": "Fenerbahçe'de Guirassy yeniden gündemde! Lukaku'ya İspanya'dan talip var",
-      "sum": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
-      "link": "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
-      "d": "2026-12-27"
-    },
     {
       "category": "NBA",
       "source": "Anadolu Ajansı",
@@ -421,6 +413,16 @@
       "sum": "Milli voleybolcu Melissa Vargas, Volleyball World tarafından 2026 yılının en iyi kadın voleybolcusu seçildi. Vargas, 2026 yılında ay-yıldızlı formayla Avrupa Şampiyonası ve Milletler Ligi'nde şampiyonluk yaşayarak her iki organizasyonda da ",
       "link": "https://www.aa.com.tr/tr/spor/melissa-vargas-yilin-kadin-voleybolcusu-secildi/4172297",
       "d": "2026-12-27"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Manchester United, Nottingham Forest'ı 2-0 yendi",
+      "title_orig": "3 puanı 2 golle elde ettiler",
+      "sum": "İngiltere Premier Lig'in 17. haftasında Manchester United, sahasında Nottingham Forest'ı 2-0 mağlup etti. Ev sahibi ekip adına golleri 47. dakikada Youri Tielemans ve 51. dakikada Marcus Rashford attı. Bu sonuçla Manchester United iki maç s",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar",
+      "img": "https://iaaspr.tmgrup.com.tr/25e018/1200/1200/52/0/588/536?u=https://iaspr.tmgrup.com.tr/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar-1798396695659.jpeg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -483,17 +485,17 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 10,
+      "reels": 11,
       "posts": 8,
       "stories": 15,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-27T22:12:59.193461+03:00",
+  "last_post_iso": "2026-12-27T23:39:45.743099+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "KADIN VOLEYBOLU",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -890,6 +892,16 @@
         "yılın"
       ],
       "title": "Melissa Vargas yılın kadın voleybolcusu seçildi"
+    },
+    {
+      "ts": 1798404267.1069727,
+      "kw": [
+        "elde",
+        "ettiler",
+        "golle",
+        "puanı"
+      ],
+      "title": "3 puanı 2 golle elde ettiler"
     }
   ],
   "posted_scores": [
@@ -945,7 +957,7 @@
     "1942": 1798400577.5059254,
     "1039": 1798367987.028405,
     "1127": 1798370869.5258746,
-    "2039": 1798317606.4705381,
+    "2039": 1798403985.7556944,
     "2117": 1798319883.9316654,
     "1313": 1798377230.378673,
     "breaking-08": 1798359823.9245358,
@@ -974,14 +986,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798230360.0,
-        "feed"
-      ],
-      [
-        1798231443.3,
-        "feed"
-      ],
       [
         1798233614.3,
         "story"
@@ -1269,6 +1273,10 @@
       [
         1798398980.7,
         "feed"
+      ],
+      [
+        1798404257.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1283,20 +1291,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "4c96bf6607",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798312637.3,
-        "165cc87f8b26805c"
-      ],
       [
         1798318032.5,
         "3242c7c1aeb23acf"
@@ -1376,6 +1380,10 @@
       [
         1798398980.7,
         "9b8589f77634a12d"
+      ],
+      [
+        1798404257.9,
+        "8d7c575509c5f47d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1408,14 +1416,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı",
-      "s": "Trendyol 1. Lig ekiplerinden İstanbulspor, orta saha oyuncusu Aytaç Kara ile yollarını ayırdı. Kulüpten yapılan açıklamada oyuncuya emekleri için teşekkür edildi. 33 yaşındaki futbolcu bu sezon lig ve kupada 8 maçta görev alıp 1 gol kaydett",
-      "c": "1. LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "Aleksey Batrakov'a transfer engeli. Menajeri resmen açıkladı",
@@ -1725,6 +1727,13 @@
       "s": "Milli voleybolcu Melissa Vargas, Volleyball World tarafından 2026 yılının en iyi kadın voleybolcusu seçildi. Vargas, 2026 yılında ay-yıldızlı formayla Avrupa Şampiyonası ve Milletler Ligi'nde şampiyonluk yaşayarak her iki organizasyonda da",
       "c": "KADIN VOLEYBOLU",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Manchester United, Nottingham Forest'ı 2-0 yendi",
+      "s": "İngiltere Premier Lig'in 17. haftasında Manchester United, sahasında Nottingham Forest'ı 2-0 mağlup etti. Ev sahibi ekip adına golleri 47. dakikada Youri Tielemans ve 51. dakikada Marcus Rashford attı. Bu sonuçla Manchester United iki maç s",
+      "c": "AVRUPA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1760,8 +1769,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 152,
-      "other": 57
+      "publish": 156,
+      "other": 58
     }
   },
   "video_specials": {
@@ -2225,9 +2234,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 36,
+        "onay": 37,
         "duzeltme": 3,
-        "ikinci": 27,
+        "ikinci": 28,
         "engel": 8,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 2,
@@ -2473,6 +2482,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "1. Fenerbahçeli Archie Brown 3 maç men cezası aldı. Galatasaray derbisinde kırmızı kart gören İngiliz futbolcu, takımın ligin ilk bölümündek"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Manchester United, Nottingham Forest'ı 2-0 yendi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2482,18 +2496,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798307644.8,
-        "1849967639629772"
-      ],
-      [
-        1798310476.9,
-        "1687876732810717"
-      ],
-      [
-        1798312671.2,
-        "2110122863708711"
-      ],
       [
         1798318068.1,
         "1123288644092427"
