@@ -204,17 +204,10 @@
     "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
     "https://www.cnnturk.com/spor/futbol/fenerbahcede-guirassy-yeniden-gundemde-lukakuya-ispanyadan-talip-var-3514049",
     "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212",
-    "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078"
+    "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
+    "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz"
   ],
   "today_items": [
-    {
-      "category": "1. LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı",
-      "sum": "Trendyol 1. Lig'in 19 haftalık ilk devresinde maç başına sarı kart ortalaması 4,28, kırmızı kart ortalaması ise 0,25 oldu. Bu sezon en fazla sarı kartı 48'er kez Turka Esenler Erokspor, Alagöz Holding Iğdır FK ve Muğlaspor görürken, Eminevi",
-      "link": "https://www.aa.com.tr/tr/spor/trendyol-1-ligde-ilk-devrede-813-sari-47-kirmizi-kart-cikti/4171540",
-      "d": "2026-12-26"
-    },
     {
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
@@ -388,6 +381,16 @@
       "sum": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
       "link": "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
       "d": "2026-12-27"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
+      "title_orig": "Fenerbahçe'yi reddetti, Galatasaray devreye girdi! Transferde büyük sürpriz",
+      "sum": "Galatasaray, ara transfer dönemi için sağ bek takviyesi çalışmaları kapsamında Manchester United forması giyen Noussair Mazraoui'yi transfer adayları arasına aldı. İngiliz kulübünün ocak ayında 29 yaşındaki futbolcuyla yollarını ayırmaya sı",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz",
+      "img": "https://iaaspr.tmgrup.com.tr/696653/1200/1200/288/0/962/675?u=https://iaspr.tmgrup.com.tr/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz-1798362789458.jpg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -450,16 +453,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 2,
+      "reels": 3,
       "posts": 4,
       "stories": 7,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-27T10:24:49.983833+03:00",
+  "last_post_iso": "2026-12-27T12:24:49.398498+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -866,6 +869,20 @@
         "yunus"
       ],
       "title": "Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif! Galatasaray kararını verdi"
+    },
+    {
+      "ts": 1798363697.1665883,
+      "kw": [
+        "büyük",
+        "devreye",
+        "fenerbahçe",
+        "galatasaray",
+        "girdi",
+        "reddetti",
+        "sürpriz",
+        "transferde"
+      ],
+      "title": "Fenerbahçe'yi reddetti, Galatasaray devreye girdi! Transferde büyük sürpriz"
     }
   ],
   "posted_scores": [
@@ -925,7 +942,7 @@
     "2117": 1798319883.9316654,
     "1313": 1798290835.1172113,
     "breaking-08": 1798359823.9245358,
-    "0924": 1798277125.1656244,
+    "0924": 1798363489.9549537,
     "breaking-09": 1798276854.8964174,
     "breaking-10": 1798280631.5382838,
     "1139": 1798285210.435777,
@@ -949,10 +966,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798190146.0,
-        "story"
-      ],
       [
         1798194366.1,
         "story"
@@ -1244,6 +1257,10 @@
       [
         1798362937.1,
         "story"
+      ],
+      [
+        1798363693.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1254,18 +1271,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798359823.9,
+      "ts": 1798363490.0,
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "1d6be600ed",
+    "last_tagset": "218b0ee27d",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1351,6 +1368,10 @@
       [
         1798356481.8,
         "5ec0708d0dc40868"
+      ],
+      [
+        1798363693.2,
+        "aac3131a5c908e31"
       ]
     ],
     "cooldown_warmup": true,
@@ -1383,14 +1404,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "PFDK'den 4 Süper Lig kulübüne para cezası",
-      "s": "Profesyonel Futbol Disiplin Kurulu, Trabzonspor, İstanbul Başakşehir ve Göztepe'ye 280'er bin, Arca Çorum FK'ye ise 275 bin lira para cezası verdi. Galatasaray ve Beşiktaş taraftarlarının bazı kartları sonraki iç saha maçı için bloke edildi",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "Arda Güler'den büyük başarı: Osimhen ve Salah'ı geride bıraktı",
@@ -1684,6 +1699,12 @@
       "t": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
       "s": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
       "c": "SÜPER LİG"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
+      "s": "Galatasaray, ara transfer dönemi için sağ bek takviyesi çalışmaları kapsamında Manchester United forması giyen Noussair Mazraoui'yi transfer adayları arasına aldı. İngiliz kulübünün ocak ayında 29 yaşındaki futbolcuyla yollarını ayırmaya sı",
+      "c": "TRANSFER"
     }
   ],
   "meta_api_calls": {
@@ -1719,8 +1740,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 50,
-      "other": 23
+      "publish": 53,
+      "other": 25
     }
   },
   "video_specials": {
@@ -2184,9 +2205,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 13,
+        "onay": 14,
         "duzeltme": 3,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2295,6 +2316,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2387,6 +2413,10 @@
       [
         1798356514.3,
         "1776420937391177"
+      ],
+      [
+        1798363730.0,
+        "2421949488556668"
       ]
     ]
   },
@@ -2641,6 +2671,10 @@
       ],
       [
         1798356517.1,
+        "ok"
+      ],
+      [
+        1798363736.2,
         "ok"
       ]
     ],
