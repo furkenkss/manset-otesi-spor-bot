@@ -449,8 +449,8 @@
     },
     "2026-12-27": {
       "reels": 2,
-      "posts": 2,
-      "stories": 4,
+      "posts": 3,
+      "stories": 5,
       "breaking": 0
     }
   },
@@ -519,7 +519,11 @@
       "daily_scores_story"
     ],
     "2026-12-27": [
-      "nba_results_morning"
+      "nba_results_morning",
+      "daily_fixture_noon",
+      "story_mac|17:00|coventry|chelsea",
+      "story_mac|19:30|man united|not forest",
+      "story_mac|22:00|crystal palace|arsenal"
     ]
   },
   "used_legends": [],
@@ -903,7 +907,7 @@
     "2022": 1798316573.688018,
     "2137": 1798321065.7250457,
     "2223": 1798323854.420539,
-    "0633": 1798266829.2999527,
+    "0633": 1798353233.2344835,
     "0724": 1798269888.193126,
     "1212": 1798287172.6005466,
     "1603": 1798301051.453602,
@@ -917,10 +921,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798180205.2,
-        "feed"
-      ],
       [
         1798190146.0,
         "story"
@@ -1196,6 +1196,14 @@
       [
         1798352308.6,
         "story"
+      ],
+      [
+        1798353376.4,
+        "feed"
+      ],
+      [
+        1798353571.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1210,7 +1218,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "3c97797728",
+    "last_tagset": "3c5d931237",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
@@ -1299,6 +1307,10 @@
       [
         1798352166.8,
         "c341e538d25e496e"
+      ],
+      [
+        1798353376.4,
+        "97225deb54f8826f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1672,8 +1684,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 32,
-      "other": 16
+      "publish": 40,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2137,8 +2149,8 @@
         }
       },
       "2026-12-27": {
-        "onay": 8,
-        "duzeltme": 2
+        "onay": 10,
+        "duzeltme": 3
       }
     },
     "listeler": [
@@ -2171,6 +2183,14 @@
           "raptors8494magicraptors8494magic",
           "suns109117maverickssuns109117mavericks",
           "trailblazers113123wizardstrailblazers113123wizards"
+        ]
+      },
+      {
+        "gun": "2026-12-27",
+        "maclar": [
+          "coventrychelseacoventrychelsea",
+          "crystalpalacearsenalcrystalpalacearsenal",
+          "manunitednotforestmanunitednotforest"
         ]
       }
     ],
@@ -2214,6 +2234,16 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "27.12.2026 Maç Programı"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2223,10 +2253,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798265968.5,
-        "1754655839330687"
-      ],
       [
         1798267260.2,
         "2621136048366425"
@@ -2306,6 +2332,10 @@
       [
         1798352340.8,
         "1176865091930000"
+      ],
+      [
+        1798353604.5,
+        "1179648631274890"
       ]
     ]
   },
@@ -2464,6 +2494,11 @@
       "18423626716092457",
       "18158443432546964",
       1798352308.6
+    ],
+    [
+      "17975393742194241",
+      "18020289671992576",
+      1798353571.7
     ]
   ],
   "yarin": {
@@ -2547,6 +2582,10 @@
       ],
       [
         1798352345.3,
+        "ok"
+      ],
+      [
+        1798353609.8,
         "ok"
       ]
     ],
