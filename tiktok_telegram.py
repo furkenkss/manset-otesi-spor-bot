@@ -29,6 +29,7 @@ import buffer_tiktok
 import kayit
 import shorts_content
 import shorts_denetim
+import kapak
 import shorts_kanca
 import shorts_oyun
 import shorts_tespit
@@ -179,7 +180,11 @@ def _produce(kind: str, item: dict, video, history) -> tuple:
                     import shorts_generator
                     shorts_generator.ALLOW_EDGE = False
                     shorts_generator.render(kind, item, str(raw))
-                shorts_kanca.add_hook(raw, kind, item)  # ilk kare TikTok profilinde kapak olur
+                shorts_kanca.add_hook(raw, kind, item)
+                # İlk kare TikTok profilinde kapak olur; TikTok'ta logo yok, "logos" boş verilir
+                cover = shorts_kanca.cover(Path(tmp) / "kapak.jpg", kind, {**item, "logos": []}, item.get("title", ""))
+                if cover:
+                    kapak.stamp(raw, cover)
             if kind != "game":  # slaytlı videonun anlatımı kendi içinde
                 voiced = bool(shorts_generator.last_voice)
                 if not voiced:  # sessiz slayt TikTok'ta izlenmez; kendi sesi olan oyun videosu gider

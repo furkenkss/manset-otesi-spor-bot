@@ -22,7 +22,7 @@ bot.video_reels.probe_media = lambda p: {"duration": 30.0}
 bot.video_reels.verify_reel = lambda *a: (True, "ok")
 
 
-def _pub(data, now, cap, res, ctx):
+def _pub(data, now, cap, res, ctx, cover=""):
     if ok["v"]:
         pub.append((now, ctx, cap))
     return ok["v"]

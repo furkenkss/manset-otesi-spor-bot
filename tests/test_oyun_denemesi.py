@@ -39,7 +39,7 @@ bot.fetch_espn_scoreboard = lambda *a: []
 bot.fetch_mackolik_fixtures = lambda *a, **k: []
 
 
-def _pub(data, now, cap, res, ctx):
+def _pub(data, now, cap, res, ctx, cover=""):
     if state["publish"]:
         pub.append((now, ctx, cap))
     return state["publish"]

@@ -20,7 +20,7 @@ bot.video_reels.verify_reel = lambda *a: (True, "ok")
 built = []
 
 
-def _pub(data, now, cap, res, ctx):
+def _pub(data, now, cap, res, ctx, cover=""):
     pub.append((now, ctx, cap))
     return ok["v"]
 
