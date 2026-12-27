@@ -218,18 +218,12 @@
     "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278",
     "https://www.sozcu.com.tr/trabzonspor-u-richarlison-kesmedi-bir-yildiz-daha-geliyor-p394111",
     "https://www.aspor.com.tr/fenerbahce/2026/12/27/son-dakika-fenerbahcede-mert-hakan-yandasin-sozlesmesi-feshedildi",
-    "https://www.ntvspor.net/futbol/galeri-politano-parayi-gecti-bakin-besiktastan-ne-istedi-kabul-edilirse-aninda-imzalayacak-435446"
+    "https://www.ntvspor.net/futbol/galeri-politano-parayi-gecti-bakin-besiktastan-ne-istedi-kabul-edilirse-aninda-imzalayacak-435446",
+    "https://www.sozcu.com.tr/unlu-futbolcunun-esinden-gozyaslari-icinde-veda-trabzon-dan-sonra-tasinacaklari-adres-belli-oldu-p394116",
+    "https://www.sozcu.com.tr/unlu-futbolcunun-esinden-gozyaslari-icinde-veda-trabzon-dan-sonra-tasinacaklari-adres-belli-oldu-p394116",
+    "https://www.hurriyet.com.tr/sporarena/fenerbahce-sorloth-transferi-icin-teklif-yapiyor-formul-bulundu-43428786"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "A Spor",
-      "title": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı",
-      "sum": "TFF 1. Lig ekibi Metro Holding Kayserispor, Atila Gerin'den boşalan teknik direktörlük koltuğuna Ömer Erdoğan'ı getirdi. Kulüp başkanı Ali Çamlı, Erdoğan ile 1,5 yıllık prensip anlaşmasına varıldığını ve resmi sözleşmenin önümüzdeki günlerd",
-      "link": "https://www.aspor.com.tr/tff-birinci-lig/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti",
-      "img": "https://iaaspr.tmgrup.com.tr/bd93de/1200/1200/0/0/780/780?u=https://iaspr.tmgrup.com.tr/2026/12/26/metro-holding-kayserispor-omer-erdogan-ile-anlasti-1798309751188.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -403,6 +397,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-politano-parayi-gecti-bakin-besiktastan-ne-istedi-kabul-edilirse-aninda-imzalayacak-435446",
       "img": "https://images.ntvspor.net/images/n3453n4534-876502.jpg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Hürriyet Spor",
+      "title": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu",
+      "title_orig": "Fenerbahçe, Sörloth transferi için teklif yapıyor! Formül bulundu",
+      "sum": "Fenerbahçe, Atletico Madrid'de forma giyen Alexander Sörloth'u ara transfer sezonunda kadrosuna katmak için hazırlıklara başladı. Sarı-lacivertli yönetim, oyuncuyu ikna etmek için sportif plan ve mali şartlar üzerinde çalışıyor. Oyuncudan o",
+      "link": "https://www.hurriyet.com.tr/sporarena/fenerbahce-sorloth-transferi-icin-teklif-yapiyor-formul-bulundu-43428786",
+      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b310abf640bbb504c810c41.jpg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -466,15 +470,15 @@
     },
     "2026-12-27": {
       "reels": 6,
-      "posts": 5,
+      "posts": 6,
       "stories": 11,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-27T16:24:44.372310+03:00",
+  "last_post_iso": "2026-12-27T17:33:48.192361+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Hürriyet Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -913,6 +917,19 @@
         "politano"
       ],
       "title": "Politano parayı geçti, bakın Beşiktaş'tan ne istedi! Kabul edilirse anında imzalayacak"
+    },
+    {
+      "ts": 1798382565.366624,
+      "kw": [
+        "bulundu",
+        "fenerbahçe",
+        "formül",
+        "sörloth",
+        "teklif",
+        "transferi",
+        "yapıyor"
+      ],
+      "title": "Fenerbahçe, Sörloth transferi için teklif yapıyor! Formül bulundu"
     }
   ],
   "posted_scores": [
@@ -987,7 +1004,7 @@
     "0724": 1798356289.9970312,
     "1212": 1798373598.149558,
     "1603": 1798301051.453602,
-    "1433": 1798296215.9716387,
+    "1433": 1798382028.2096016,
     "breaking-20": 1798316754.5563195,
     "1739": 1798306883.882377,
     "breaking-22": 1798324302.2164752,
@@ -996,10 +1013,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798209746.4,
-        "feed"
-      ],
       [
         1798214897.6,
         "feed"
@@ -1295,6 +1308,10 @@
       [
         1798381846.5,
         "story"
+      ],
+      [
+        1798382565.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1309,24 +1326,16 @@
       "usage": 41,
       "total": 100
     },
-    "last_tagset": "b51114298f",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798291745.2,
-        "cc2356e0789bc70b"
-      ],
-      [
-        1798295211.4,
-        "89b0a6bffdfa5d23"
-      ],
       [
         1798296798.8,
         "4429ed64fe5ff604"
@@ -1410,6 +1419,10 @@
       [
         1798378089.4,
         "ac7ee43b6f0ac8cc"
+      ],
+      [
+        1798382565.3,
+        "d8dbc4d20e3a5123"
       ]
     ],
     "cooldown_warmup": true,
@@ -1444,12 +1457,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Ekrem Memnun: \"Kupa maçları tek maç her şey olabilir\"",
-      "s": "Galatasaray Çağdaş Faktoring, Basketbol Kadınlar Türkiye Kupası yarı finalinde BOTAŞ'ı 77-56 yenerek adını finale yazdırdı. Başantrenör Ekrem Memnun maçın ardından yaptığı açıklamada kupayı almak için ellerinden geleni yapacaklarını söyledi",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-25",
       "t": "Al-Ahli forması giyen Merih Demiral Fenerbahçe iddialarını yanıtladı",
@@ -1753,6 +1760,13 @@
       "s": "Beşiktaş, Napoli forması giyen Matteo Politano'ya sezon başına 4 milyon euro ve 2028'e kadar sözleşme teklif etti. Ancak futbolcu, 2029'a kadar geçerli bir sözleşme talep ediyor. Beşiktaş'ın bu teklifi güncelleyip güncellemeyeceği henüz net",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu",
+      "s": "Fenerbahçe, Atletico Madrid'de forma giyen Alexander Sörloth'u ara transfer sezonunda kadrosuna katmak için hazırlıklara başladı. Sarı-lacivertli yönetim, oyuncuyu ikna etmek için sportif plan ve mali şartlar üzerinde çalışıyor. Oyuncudan o",
+      "c": "TRANSFER",
+      "src": "Hürriyet Spor"
     }
   ],
   "meta_api_calls": {
@@ -1788,8 +1802,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 93,
-      "other": 40
+      "publish": 97,
+      "other": 41
     }
   },
   "video_specials": {
@@ -2253,10 +2267,10 @@
         }
       },
       "2026-12-27": {
-        "onay": 25,
+        "onay": 26,
         "duzeltme": 3,
-        "ikinci": 14,
-        "engel": 1
+        "ikinci": 16,
+        "engel": 3
       }
     },
     "listeler": [
@@ -2425,6 +2439,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "İddia: Matteo Politano'nun Beşiktaş'tan transfer için 2029'a kadar sözleşme istediği belirtildi"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2434,14 +2453,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798291783.9,
-        "1531883749056605"
-      ],
-      [
-        1798295232.8,
-        "4669807136586479"
-      ],
       [
         1798296832.5,
         "1216753534358587"
@@ -2808,6 +2819,10 @@
       ],
       [
         1798378153.5,
+        "ok"
+      ],
+      [
+        1798382568.2,
         "ok"
       ]
     ],
