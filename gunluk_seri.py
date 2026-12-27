@@ -23,7 +23,7 @@ import data_reels as dr
 import isimsiz
 
 ITEMS = 3
-INTRO_SEC = 2.6
+INTRO_SEC = 3.4
 ITEM_SEC = 5.0
 DURATION = INTRO_SEC + ITEMS * ITEM_SEC
 MAX_TRIES = 2          # aynı gün en çok bu kadar tur denenir; sonra tur normal haber Reels'ine kalır
@@ -57,6 +57,17 @@ SERIES = {
         "handle": "@mansetotesispor", "tags": ("#spor", "#ManşetÖtesiSpor"),
     },
 }
+
+# Açılış kancası (furkan 27.12.2026): ilk karede izleyiciye kendisini ilgilendirdiğini söyler; bilgi altında açıkça yazar
+_HOOKS = {
+    "ASGARİ ÜCRET": "ASGARİ ÜCRETLİYSEN BAK", "EMEKLİ": "EMEKLİYSEN BAK", "MAAŞ": "MAAŞ ALIYORSAN BAK",
+    "AKARYAKIT": "ARACIN VARSA BAK", "FATURA": "FATURA ÖDÜYORSAN BAK", "KİRA": "EVİN YA DA KİRAN VARSA BAK",
+    "ENFLASYON": "ALIM GÜCÜN İÇİN BAK", "KART": "KREDİ KARTIN VARSA BAK", "FAİZ": "PARAN YA DA BORCUN VARSA BAK",
+    "KREDİ": "KREDİ ÇEKECEKSEN BAK", "VERGİ": "VERGİ ÖDÜYORSAN BAK", "ALTIN": "ALTININ VARSA BAK",
+    "DÖVİZ": "DOLAR VE EURO NE OLDU?", "FİYAT": "ALIŞVERİŞ YAPIYORSAN BAK", "DESTEK": "DESTEK BEKLİYORSAN BAK",
+    "İŞ İLANI": "İŞ ARIYORSAN BAK", "BORSA": "BORSADA PARAN VARSA BAK",
+}
+_HOOK_DEFAULT = "BU SENİ İLGİLENDİRİYOR"
 
 _B = r"(?<![\wçğıöşü])"
 # (etiket, desen, puan): sıra önemli, ilk eşleşen konu olur
@@ -423,6 +434,7 @@ def _prompt(items: list, kind: str) -> str:
         "- YALNIZCA verilen başlık ve metindeki bilgiyi kullan. Tahmin, yorum, dış bilgi, tavsiye YOK.\n"
         f"- baslik: en çok {MAX_HEAD - 20} karakter, tam cümle, kendi sözcüklerinle; asıl bilgiyi (isim, oran, tutar) açıkça söyle. "
         "Oran, tutar, kadro sayısı varsa başlıkta da yaz ('oranlar belli oldu' DEĞİL, 'ilk oran yüzde 9,49 oldu'). "
+        "Başlık tek başına anlaşılsın: fiyat, ücret, zam ya da kira yazıyorsan NEYİN ya da KİMİN olduğunu da yaz. "
         "Soru, ünlem, merak uyandırıp bilgi saklama yok. Haber bir kişiyle ilgiliyse (transfer, ayrılık, sakatlık) adını yaz; "
         "adı metinde yoksa o haberi atla.\n"
         "- vurgu: haberdeki en önemli veri, en çok 12 karakter, metindeki rakamla birebir (örnek: %9,49 ya da 8.939 ya da 2-1). "
@@ -585,7 +597,9 @@ def write_texts(items: list, kind: str, generate=None) -> list:
             if not it.get("head"):
                 it.update(_rule_text(it, kind) or {})
     # Hazır maç maddesi önce, sonra etkisi yüksek olan; eşitlikte puan sırası
-    done = sorted((it for it in items if it.get("head")), key=lambda it: -9 if it.get("ready") else -it.get("etki", 2))
+    # Açılışta ilk madde büyük gösterilir: eşit etkide rakamlı olan öne
+    done = sorted((it for it in items if it.get("head")),
+                  key=lambda it: (-9 if it.get("ready") else -it.get("etki", 2), not it.get("big")))
     out = []
     for it in done:
         # Ayrı haberler aynı olaya ait olabilir (başlıklar yeniden yazılınca belli olur)
@@ -762,19 +776,23 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
     def topic(it):
         return _SHOWN_TOPIC.get(it.get("topic"), it.get("topic")) or it.get("c") or ""
 
+    news = kind == "news"  # para serisinde açılış: kanca + ilk gelişme büyük + sıradaki ikisi
     teasers = []
     for i, it in enumerate(items):
-        big = fit_big(it.get("big"), 330, 62, 30)
-        label = topic(it)
-        if it.get("teams") or not big:  # veri yoksa bilgi saklanmaz: başlığın kendisi yazılır
-            label = it["head"]
-        room = (500 if big else 850) - 94 * len(tease_logos[i])
+        lead = news and i == 0
+        # Büyük veri açılışta yalnız ilk maddede ve skorda: "300-500 TL FİYAT" neyin fiyatı olduğunu söylemiyordu (27.12.2026)
+        big = fit_big(it.get("big"), dr.CONTENT_W - 92, 150, 60) if lead else \
+            fit_big(it.get("big"), 330, 62, 30) if it.get("teams") else None
+        label = it["head"]
+        room = (500 if big and not lead else dr.CONTENT_W - 90) - 94 * len(tease_logos[i])
+        size, lines = (52, 3) if lead else (40, 2 if news else 3)
         try:
-            lab = fit(label, room, 42, 24, True, 2)
+            lab = fit(label, room, size, 24, True, lines)
         except ValueError:  # logoyla sığmıyorsa açılışta logosuz; maddenin kendi sahnesinde logo yine var
             tease_logos[i] = []
-            lab = fit(label, 500 if big else 850, 42, 24, True, 2)
-        teasers.append((big, lab))
+            lab = fit(label, 500 if big and not lead else dr.CONTENT_W - 90, size, 24, True, lines)
+        teasers.append((big, lab, topic(it)))
+    hook = fit(_HOOKS.get(items[0].get("topic"), _HOOK_DEFAULT), dr.CONTENT_W, 100, 64, True, 2) if news else None
 
     def place_logos(big, body_h, n):
         """Sahnede logoların yeri: büyük verinin sağı > üstü > sığmazsa konu satırının sağ ucu. (yer, boy)"""
@@ -821,7 +839,60 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             if f > 0.02:
                 dr._rr(im, x, y, x + w * f, y + 10, 5, bright)
 
+    def row(im, d, i, y, h, a, title=""):
+        """Açılıştaki tek madde kutusu: (skor) + başlığın tamamı; title verilirse üstünde konu etiketi."""
+        bg, (lf, ll, ls), _tp = teasers[i]
+        x0 = dr.SAFE_X + (1 - a) * 80
+        dr._rr(im, x0, y, x0 + dr.CONTENT_W, y + h, 24, dr.CARD, a)
+        dr._rr(im, x0, y, x0 + 12, y + h, 6, accent, a)
+        cy = y + h / 2
+        for j, lg in enumerate(reversed(tease_logos[i])):
+            takim_logo.paste(im, lg, x0 + dr.CONTENT_W - 24 - 42 - j * 94, cy, 84, a)
+        tx = x0 + 46
+        if title:
+            d.text((tx, y + 16), title, font=dr._font(28, True), fill=bright)
+            cy += 18
+        if bg:
+            d.text((tx, cy), bg[1][0], font=bg[0], fill=bright, anchor="lm")
+            tx += 360
+        yy = cy - (len(ll) - 1) * ls * 0.6
+        for ln in ll:
+            d.text((tx, yy), ln, font=lf, fill=dr.WHITE, anchor="lm")
+            yy += ls * 1.2
+
+    def news_intro(im, d, t):
+        dr._text(d, (dr.SAFE_X, 276), " ".join(cfg["name"]), dr._font(46, True), bright, 1)
+        dr._text(d, (dr.SAFE_X, 338), ep, dr._font(30, True), dr.GREY, 1)
+        hf, hl, hs = hook
+        y = 400
+        for ln in hl:  # ilk karede tam görünür (kapak ve kaydırmayı durduran kare)
+            d.text((dr.SAFE_X, y), ln, font=hf, fill=dr.WHITE)
+            y += hs * 1.14
+        y += 26
+        big, (lf, ll, ls), tp = teasers[0]
+        big_h = big[2] * 1.2 if big else 0
+        h = 96 + big_h + len(ll) * ls * 1.2
+        dr._rr(im, dr.SAFE_X, y, dr.SAFE_X + dr.CONTENT_W, y + h, 28, dr.CARD, 1)
+        dr._rr(im, dr.SAFE_X, y, dr.SAFE_X + 14, y + h, 7, accent, 1)
+        d.text((dr.SAFE_X + 46, y + 24), tp, font=dr._font(32, True), fill=dr.GREY)
+        yy = y + 72
+        if big:
+            d.text((dr.SAFE_X + 46, yy), big[1][0], font=big[0], fill=bright)
+            yy += big_h
+        for ln in ll:
+            d.text((dr.SAFE_X + 46, yy), ln, font=lf, fill=dr.WHITE)
+            yy += ls * 1.2
+        y += h + 20
+        rh = min(170, (dr.CONTENT_BOTTOM - y - 16) / 2)
+        for i in (1, 2):
+            a = dr._ease(dr._seg(t, 0.35 + i * 0.2, 0.3))
+            if a > 0.01:
+                row(im, d, i, y, rh, a, teasers[i][2])
+            y += rh + 16
+
     def intro(im, d, t):
+        if news:
+            return news_intro(im, d, t)
         y = 372
         dr._text(d, (dr.SAFE_X, y), ep, dr._font(38, True), dr.GREY, 1)
         y += 78
@@ -831,24 +902,10 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             d.text((dr.SAFE_X + dx, y), ln, font=name_font, fill=bright if "3" in ln else dr.WHITE)
             y += step
         y = max(y + 40, 960)
-        for i, (bg, lb) in enumerate(teasers):
+        for i in range(ITEMS):
             a = dr._ease(dr._seg(t, 0.15 + i * 0.12, 0.3))
-            if a <= 0.01:
-                continue
-            x0, y0 = dr.SAFE_X + (1 - a) * 80, y + i * 160
-            dr._rr(im, x0, y0, x0 + dr.CONTENT_W, y0 + 140, 24, dr.CARD, a)
-            dr._rr(im, x0, y0, x0 + 12, y0 + 140, 6, accent, a)
-            for j, lg in enumerate(reversed(tease_logos[i])):
-                takim_logo.paste(im, lg, x0 + dr.CONTENT_W - 24 - 42 - j * 94, y0 + 70, 84, a)
-            tx = x0 + 46
-            if bg:
-                d.text((tx, y0 + 70), bg[1][0], font=bg[0], fill=bright, anchor="lm")
-                tx += 360
-            lf, ll, ls = lb
-            yy = y0 + 70 - (len(ll) - 1) * ls * 0.6
-            for ln in ll:
-                d.text((tx, yy), ln, font=lf, fill=dr.WHITE, anchor="lm")
-                yy += ls * 1.2
+            if a > 0.01:
+                row(im, d, i, y + i * 160, 140, a)
 
     def scene(im, d, idx, t):
         s = scenes[idx]
@@ -909,7 +966,7 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
     def frame(t):
         idx = -1 if t < INTRO_SEC else min(ITEMS - 1, int((t - INTRO_SEC) / ITEM_SEC))
         local = t if idx < 0 else t - INTRO_SEC - idx * ITEM_SEC
-        if local > 1.0:  # hareket bitti: sahne bir kez çizilir, yalnız ilerleme çubuğu akar
+        if local > 1.2:  # hareket bitti: sahne bir kez çizilir, yalnız ilerleme çubuğu akar
             if idx not in settled:
                 im = base.copy()
                 d = ImageDraw.Draw(im)
