@@ -229,7 +229,13 @@
     "https://ajansspor.com/haber/donnarummanin-formasi-tehlikede-maresca-kararini-acikladi-742219",
     "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-durdu/4172647",
     "https://www.sozcu.com.tr/real-madrid-listesinde-arda-guler-detayi-milli-futbolcu-o-listede-yer-almadi-p394149",
-    "https://www.ntvspor.net/futbol/galeri-joao-pedro-coventry-karsisinda-firtina-gibi-esti-chelsea-deplasmandan-3-puanla-dondu-435459"
+    "https://www.ntvspor.net/futbol/galeri-joao-pedro-coventry-karsisinda-firtina-gibi-esti-chelsea-deplasmandan-3-puanla-dondu-435459",
+    "https://www.cnnturk.com/spor/voleybol/galatasaray-cagdas-faktoring-fenerbahce-tarfin-derbisinde-gerginlik-final-macina-ara-verildi-3514335",
+    "https://www.ntvspor.net/basketbol/galeri-galatasaray-fenerbahce-finali-yarida-kaldi-olayli-derbi-ertelendi-435458",
+    "https://www.sozcu.com.tr/potada-galatasaray-fenerbahce-derbisinde-ortalik-karisti-oyun-durdu-devreye-aziz-yildirim-girdi-p394136",
+    "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-ertelendi/4172647",
+    "https://ajansspor.com/haber/derbide-ortalik-karisti-parke-yandi-final-ertelendi-742227",
+    "https://www.hurriyet.com.tr/sporarena/galatasaray-fenerbahce-arasinda-olayli-final-aziz-yildirim-tribune-cikti-derbi-ertelendi-43428970"
   ],
   "today_items": [
     {
@@ -970,7 +976,7 @@
     "1139": 1798371581.4156651,
     "breaking-12": 1798374233.9459748,
     "1732": 1798392770.7752767,
-    "breaking-18": 1798309426.5054233,
+    "breaking-18": 1798395833.1782844,
     "1834": 1798310091.3726475,
     "2022": 1798316573.688018,
     "2137": 1798321065.7250457,
@@ -988,10 +994,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798221173.2,
-        "feed"
-      ],
       [
         1798223372.4,
         "story"
