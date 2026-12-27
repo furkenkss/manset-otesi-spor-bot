@@ -63,6 +63,21 @@ def scene(card) -> dict | None:
         return None
 
 
+def reel(card, music: Path, out_mp4: Path, duration: float, fps: int = 30) -> bool:
+    """Kartın sahnesini çizip verilen müzikle birleştirir. False: sahne yok ya da çizilemedi."""
+    sahne = scene(card)
+    if not sahne:
+        return False
+    with tempfile.TemporaryDirectory() as tmp:
+        silent = Path(tmp) / "sessiz.mp4"
+        if not render(sahne, silent, duration, fps):
+            return False
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(music), "-map", "0:v", "-map", "1:a",
+                        "-t", f"{duration:.2f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                        str(out_mp4)], check=True, timeout=120, capture_output=True)
+    return True
+
+
 def render(scene: dict, out_mp4: Path, duration: float, fps: int = 30) -> bool:
     """Sessiz videoyu çizer. False: çizilemedi (çağıran eski videoyu üretir)."""
     try:
