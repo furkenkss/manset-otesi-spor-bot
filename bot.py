@@ -84,6 +84,7 @@ import deneme_reels
 import kapak
 import original_content
 import mac_sonu_video
+import hf_kart
 import hf_sahne
 import mac_sonu_hf
 import post_reels
@@ -6841,6 +6842,8 @@ def publish_story(image_url: str):
     if clip:
         tema.video(clip[0], _tema_text(""))
         tema.image(clip[1], _tema_text(""))
+    if not cards and not clip and hf_kart.scene(STORY_IMAGE):
+        cards = [STORY_IMAGE]  # haber Story'si: kart HyperFrames ile hareketli video olur
     video_url = _story_clip(clip[0]) if clip else _story_video(cards)
     if video_url and clip:
         cards = [clip[1]]

@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 import account_guard
+import hf_kart
 import kart_anim
 import video_reels
 import kalite
@@ -161,6 +162,13 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
     if anim:
         _render_animated(Path(out_mp4), music, total, anim[1])
         return _verified(out_mp4, total, len(cards), rec)
+    sahne = hf_kart.scene(cards[0]) if len(cards) == 1 else None
+    silent = work / "kart_hf.mp4"
+    if sahne and hf_kart.render(sahne, silent, total, FPS):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(music), "-map", "0:v", "-map", "1:a",
+                        "-t", f"{total:.2f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                        str(out_mp4)], check=True, timeout=120, capture_output=True)
+        return _verified(out_mp4, total, 1, rec)
 
     cmd = ["ffmpeg", "-y", "-v", "error"]
     if len(frames) == 1:

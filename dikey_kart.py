@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
+
+import hf_kart
 
 W, H = 1080, 1920
 HERO = 980              # fotoğraf alanı (ekranın %51'i)
@@ -127,15 +129,32 @@ def layout(draw, title: str, summary: str) -> tuple:
         size -= 2
 
 
+def _layers(img: Image.Image, base: Image.Image, cuts: list) -> list:
+    """Zeminden farklı pikseller, yatay dilim dilim: [(RGBA, x, y)]."""
+    r, g, b = ImageChops.difference(img, base).split()
+    mask = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v else 0)
+    full = img.convert("RGBA")
+    full.putalpha(mask)
+    out = []
+    for y0, y1 in zip(cuts, cuts[1:]):
+        band = full.crop((0, y0, W, y1))
+        box = band.getchannel("A").getbbox()
+        if box:
+            out.append((band.crop(box), box[0], y0 + box[1]))
+    return out
+
+
 def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, badge_text: tuple, label_color: tuple,
               category: str, title: str, summary: str, date_str: str, date_pill, credit: str = "", note: str = "",
               logos=None, save_opts: dict | None = None) -> Path:
     """date_pill: bot.draw_date_pill; logos: kategori satırının sağına logo çizen fonksiyon (img, sağ, orta y, boy)."""
     img = Image.new("RGB", (W, H), BG)
     has_photo = bool(photo and Path(photo).exists())
+    top = None
     if has_photo:
         try:
-            img.paste(hero(Path(photo)), (0, 0))
+            top = hero(Path(photo))
+            img.paste(top, (0, 0))
         except Exception as exc:
             print(f"Dikey kart fotoğrafı atlandı: {exc}")
             has_photo = False
@@ -147,7 +166,9 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
         elif y >= HERO - 220:
             a = int(255 * min(1.0, (y - (HERO - 220)) / 210) ** 1.3)
         shade.putpixel((0, y), a)
-    img.paste(Image.new("RGB", (W, H), BG), (0, 0), shade.resize((W, H)))
+    shade = shade.resize((W, H))
+    img.paste(Image.new("RGB", (W, H), BG), (0, 0), shade)
+    base = img.copy()  # yazısız zemin: videoda katmanlar bunun üstüne gelir (hf_kart.py)
     draw = ImageDraw.Draw(img)
     draw.rectangle([(0, 0), (W, 10)], fill=badge_fill)
 
@@ -170,10 +191,13 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
         draw.text((W - 40, CAT_Y - 40), credit, font=_font(20), fill=(203, 213, 225), anchor="rs")
 
     tf, title_lines, sf, sum_lines = layout(draw, title, summary)
+    cuts = [0, CAT_Y - 76, TEXT_Y - 8]  # video katmanlarının yatay sınırları
     y = TEXT_Y
     for line in title_lines:
         draw.text((LEFT, y), line, font=tf, fill=WHITE)
         y += int(tf.size * 1.22)
+        cuts.append(y + 4)
+    late = cuts[-1] - 2  # bundan aşağısı (özet, kaynak) başlıktan sonra gelir
     if sum_lines:
         lh = int(sf.size * 1.38)
         y += 26
@@ -182,8 +206,13 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
         for line in sum_lines:
             draw.text((LEFT + 32, y), line, font=sf, fill=MUTED)
             y += lh
+        cuts.append(y + 34)
 
     if note:  # yalnız kaynak satırı (SHOW_SOURCE_CREDIT)
         draw.text((LEFT, 1590), note, font=_font(24), fill=MUTED, anchor="lm")
     img.save(out, format="JPEG", **(save_opts or {"quality": 96, "subsampling": 0}))
+    shadow = Image.new("RGBA", (W, H), BG + (0,))
+    shadow.putalpha(shade)
+    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late,
+                           "layers": _layers(img, base, cuts + [H])})
     return Path(out)
