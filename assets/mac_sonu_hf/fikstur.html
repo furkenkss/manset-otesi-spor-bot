@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:I;src:url(InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(InterDisplay-Black.otf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070b16}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I;color:#fff;background:#070b16}
+.a{position:absolute}
+#prog{left:0;bottom:0;height:10px;width:1080px;background:var(--acc);transform-origin:left;z-index:7}
+/* marka rozeti üstte 262 px'ten başlar (üst 250 px'e marka yazılmaz) */
+.brand{left:60px;top:262px;height:76px;display:flex;align-items:center;gap:16px;background:rgba(7,11,22,.82);border-radius:40px;padding:0 30px 0 6px;z-index:5;font-weight:900;font-size:32px;letter-spacing:1px}
+.brand i{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#111;font-style:normal;font-size:28px;text-align:center;line-height:64px}
+/* kanca: ilk kareden tam ekran, sonra yukarı kayar */
+.hook{inset:0;z-index:4;background:radial-gradient(circle at 50% 45%,var(--glow),#070b16 70%);text-align:center}
+.hook b{position:absolute;left:70px;width:940px;top:640px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;font-weight:900;line-height:1.12}
+.hook em{display:block;font-style:normal;color:var(--acc)}
+.hook span{display:flex;justify-content:center;gap:34px}
+.hook img{width:170px;height:170px;object-fit:contain;background:#fff;border-radius:50%;padding:24px}
+#bg{inset:0;background:radial-gradient(circle at 90% 8%,var(--glow),transparent 40%),linear-gradient(#070b16,#0d1528)}
+.ln{border:3px solid rgba(255,255,255,.07);left:540px;top:1000px;border-radius:50%;transform:translate(-50%,-50%)}
+#t{left:70px;top:352px;font-weight:900;white-space:nowrap}
+#s{left:70px;top:464px;font-weight:700;font-size:30px;color:#94a3b8;white-space:nowrap}
+.gh{left:70px;font-weight:900;font-size:30px;color:var(--acc);letter-spacing:5px;white-space:nowrap}
+.pg{left:0;top:0;width:1080px;height:1920px}
+.num{right:60px;top:275px;font-weight:900;font-size:34px;background:rgba(7,11,22,.82);border-radius:40px;padding:4px 24px}
+.m{left:50px;width:980px;border-radius:28px;background:#111a2e;border:2px solid rgba(255,255,255,.1);overflow:hidden}
+.gl{top:0;bottom:0;width:420px}
+.cr{border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}.cr img{width:76%;height:76%;object-fit:contain}
+.time{left:340px;width:300px;text-align:center;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.tv{left:340px;width:300px;text-align:center;white-space:nowrap}
+.tv i{font-style:normal;font-weight:800;color:#111;background:var(--acc);border-radius:20px;padding:3px 18px}
+.tn{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cta{left:70px;width:940px;top:1395px;text-align:center;background:var(--acc);color:#111;font-weight:900;font-size:36px;padding:20px;border-radius:24px}
+</style></head>
+<body>
+<div id="root" data-composition-id="v" data-start="0" data-width="1080" data-height="1920" data-duration="0">
+  <div class="a" id="bg"></div><div class="a ln" id="r1" style="width:760px;height:760px"></div><div class="a ln" id="r2" style="width:1300px;height:1300px"></div>
+  <div class="a" id="t"></div><div class="a" id="s"></div><div id="list"></div><div class="a" id="cta">Maç sonu skor tahminini yorumlara yaz!</div>
+  <div class="a brand"><i>MÖ</i><span id="brand"></span></div>
+  <div class="a hook"><b id="hookb"></b></div>
+  <div class="a" id="prog"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const D=__DATA__, $=s=>document.querySelector(s), DUR=D.duration;
+$("#root").dataset.duration=DUR;
+$("#root").style.setProperty("--acc",`rgb(${D.accent})`);
+$("#root").style.setProperty("--glow",D.glow);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const el=h=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
+$("#brand").textContent=D.brand;
+$("#hookb").style.fontSize=D.hook.size+"px";
+$("#hookb").innerHTML=(D.hook.logos.length?`<span>${D.hook.logos.map(f=>`<img src="${f}">`).join("")}</span>`:"")+`<div>${esc(D.hook.line)}<em>${esc(D.hook.accent)}</em></div>`;
+const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
+tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:DUR,ease:"none"},0);
+const inn=(sel,t,from,d=.6,ease="power3.out")=>tl.fromTo(sel,Object.assign({opacity:0},from),{opacity:1,x:0,y:0,scale:1,rotationX:0,duration:d,ease},t);
+tl.fromTo("#hookb",{scale:.92},{scale:1,duration:.35,ease:"back.out(3)"},0);
+tl.fromTo("#hookb",{scale:1},{scale:1.05,duration:D.hookSec-.7,ease:"none",immediateRender:false},.35);
+tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookSec-.35);
+$("#t").textContent=D.title;$("#t").style.fontSize=D.titleSize+"px";$("#s").textContent=D.sub;
+tl.fromTo("#r1",{scale:.85},{scale:1.15,duration:DUR,ease:"none"},0);tl.fromTo("#r2",{scale:1.1},{scale:.9,duration:DUR,ease:"none"},0);
+let n=0;
+D.pages.forEach((rows,p)=>{
+ const start=D.hookSec+p*D.pageSec, pid="#p"+p, step=Math.min(.35,D.pageSec/3/rows.length);
+ $("#list").appendChild(el(`<div class="a pg" id="p${p}"></div>`));
+ const L=$(pid);
+ if(p) tl.fromTo(pid,{opacity:0},{opacity:1,duration:.01,immediateRender:true},start);
+ if(p<D.pages.length-1) tl.to(pid,{x:-1100,duration:.3,ease:"power3.in"},start+D.pageSec-.3);
+ if(D.pages.length>1) L.appendChild(el(`<div class="a num">${p+1}/${D.pages.length}</div>`));
+ rows.forEach((r,j)=>{
+  const big=r.h>=200, h=r.h, t=start+j*step, id="#m"+(n++);
+  if(r.group) L.appendChild(el(`<div class="a gh" style="top:${r.y-46}px">${esc(r.group)}</div>`));
+  const cs=big?170:Math.min(96,h-16), ct=big?22:(h-cs)/2, cx=big?44:18;
+  const crest=(f,side)=>f?`<div class="a cr" style="${side}:${cx}px;top:${ct}px;width:${cs}px;height:${cs}px"><img src="${f}"></div>`:"";
+  const glow=(c,side)=>`<div class="a gl" style="${side}:0;background:linear-gradient(${side=="left"?90:270}deg,rgba(${c},.45),transparent)"></div>`;
+  const timeSize=big?96:Math.min(54,h*.42), tvSize=big?26:Math.max(17,Math.min(22,h*.18));
+  const nameTop=big?h-58:(h-r.nameSize*1.25)/2, nx=big?14:cx+cs+12, nw=big?310:340-nx-4;
+  const name=(txt,side)=>`<div class="a tn" style="${side}:${nx}px;width:${nw}px;top:${nameTop}px;font-size:${r.nameSize}px;text-align:${big?"center":side}">${esc(txt)}</div>`;
+  const timeTop=big?48:(r.tv?h*.5-timeSize*.55-tvSize*.7:(h-timeSize*1.1)/2);
+  L.appendChild(el(`<div class="a m" id="${id.slice(1)}" style="top:${r.y}px;height:${h}px">${glow(r.hc,"left")}${glow(r.ac,"right")}${crest(r.hl,"left")}${crest(r.al,"right")}
+   <div class="a time" style="top:${timeTop}px;font-size:${timeSize}px">${esc(r.time)}</div>${r.tv?`<div class="a tv" style="top:${big?h-92:timeTop+timeSize*1.12}px;font-size:${tvSize}px"><i>${esc(r.tv)}</i></div>`:""}${name(r.home,"left")}${name(r.away,"right")}</div>`));
+  inn(id,t,{rotationX:-85,y:40,transformPerspective:900},.5,"back.out(1.4)");
+  tl.fromTo(id+" .time",{scale:1.9,opacity:0},{scale:1,opacity:1,duration:.4,ease:"power4.out"},t+.2);
+  if(r.big) tl.fromTo(id,{scale:1},{scale:1.04,duration:.35,yoyo:true,repeat:1,immediateRender:false},start+rows.length*step+1.2);
+ });
+});
+inn("#cta",D.hookSec+Math.min(D.pageSec-1,2.4),{y:80},.6,"back.out(2)");
+window.__timelines=window.__timelines||{};window.__timelines["v"]=tl;
+</script>
+</body></html>

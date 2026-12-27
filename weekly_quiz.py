@@ -90,7 +90,8 @@ def harvest(data: dict, now_tr: datetime | None = None) -> None:
                 continue
             summ = str(it.get("sum") or it.get("summary") or "").strip()
             pool.append({"d": now_tr.strftime("%Y-%m-%d"), "t": title[:200], "s": summ[:260],
-                         "c": str(it.get("category", "")).strip()})
+                         "c": str(it.get("category", "")).strip(),
+                         "src": str(it.get("source", "")).strip()[:60]})
             seen.add(title.lower())
         data[POOL_KEY] = pool[-POOL_MAX:]
         quiz = data.get(QUIZ_KEY)
