@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:I;src:url(InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(InterDisplay-Black.otf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070b16}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I;color:#fff;background:#070b16}
+.a{position:absolute}
+.plane{top:-100px;height:2120px;width:760px;transform:skewX(-11deg)}
+#pl{left:-190px;background:linear-gradient(180deg,var(--h),transparent 85%);opacity:.34}
+#pr{left:520px;background:linear-gradient(0deg,var(--a),transparent 85%);opacity:.34}
+#seam{left:538px;top:-100px;width:6px;height:2120px;transform:rotate(10deg);background:linear-gradient(transparent,#fff,transparent);opacity:.35}
+.ring{left:540px;top:640px;border:2px solid rgba(255,255,255,.09);border-radius:50%;transform:translate(-50%,-50%)}
+.mq{left:0;white-space:nowrap;font-weight:900;font-size:230px;letter-spacing:-6px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.14)}
+#shade{inset:0;background:linear-gradient(180deg,rgba(7,11,22,.6) 0,transparent 20%,transparent 46%,rgba(7,11,22,.88) 62%,#070b16 82%)}
+.chip{left:50%;top:262px;transform:translateX(-50%);background:#fff;color:#070b16;font-weight:900;font-size:36px;letter-spacing:3px;padding:14px 40px;border-radius:60px;white-space:nowrap}
+#meta{left:0;width:1080px;top:350px;text-align:center;font-weight:700;font-size:28px;color:#cbd5e1}
+.crest{top:395px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#dfe4ee);display:flex;align-items:center;justify-content:center;overflow:hidden;border:9px solid #fff}
+.crest img{width:205px;height:205px;object-fit:contain}
+.shine{position:absolute;top:-40px;left:0;width:80px;height:360px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:translateX(-160px) rotate(18deg)}
+.halo{top:250px;width:560px;height:560px;border-radius:50%;opacity:.45}
+.name{top:678px;width:440px;text-align:center;font-weight:900;font-size:46px;text-transform:uppercase}
+.sc{top:728px;width:220px;text-align:center;font-weight:900;font-size:210px;line-height:1;text-shadow:0 10px 0 rgba(0,0,0,.45)}
+#dash{left:506px;top:830px;width:68px;height:18px;border-radius:9px;background:#94a3b8}
+#ft{left:50%;top:948px;transform:translateX(-50%);background:var(--acc);font-weight:900;font-size:32px;letter-spacing:4px;padding:8px 34px;border-radius:40px;white-space:nowrap}
+#verdict{left:60px;width:960px;top:1012px;text-align:center;font-weight:900;font-size:46px;color:#facc15;white-space:nowrap}
+#track{left:90px;top:1112px;width:900px;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+#fill{left:0;top:0;height:8px;border-radius:4px;background:#fff;width:900px;transform-origin:left}
+.mk{top:-13px;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:5px solid #fff}
+.tl{top:1134px;font-weight:700;font-size:22px;color:#94a3b8}
+.row{left:60px;width:960px;height:74px;border-radius:18px;background:rgba(20,30,52,.94);border:1px solid rgba(255,255,255,.08);overflow:hidden;display:flex;align-items:center;transform-origin:50% 0}
+.bar{position:absolute;left:0;top:0;bottom:0;width:10px}
+.min{width:126px;text-align:right;font-weight:900;font-size:34px;color:#facc15}
+.row img{width:50px;height:50px;object-fit:contain;margin:0 22px}
+.pl{flex:1;font-weight:800;white-space:nowrap;overflow:hidden}
+.pl small{font-weight:700;font-size:.66em;color:#94a3b8;margin-left:18px}
+.pl small.g{color:#facc15}
+.dv{position:absolute;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:32px;color:#cbd5e1}
+.dv b{font-weight:900;font-size:46px;color:#fff}
+#detail{left:60px;width:960px;top:1070px;text-align:center;font-weight:700;color:#e2e8f0;white-space:nowrap}
+.rs{width:150px;text-align:center;font-weight:900;font-size:40px;color:#64748b;margin-right:14px}
+.rs b{color:#fff}
+#stats{left:60px;top:1074px;width:960px;height:404px;border-radius:26px;background:rgba(15,23,42,.94);border:1px solid rgba(255,255,255,.1)}
+.st{position:absolute;left:36px;width:888px;height:76px}
+.st .v{position:absolute;top:2px;font-weight:900;font-size:34px}
+.st .l{position:absolute;width:100%;text-align:center;top:8px;font-weight:700;font-size:23px;letter-spacing:3px;color:#cbd5e1}
+.st .b{position:absolute;top:50px;height:11px;border-radius:6px}
+canvas{position:absolute;left:0;top:0}
+#prog{left:0;bottom:0;height:10px;width:1080px;background:var(--acc);transform-origin:left}
+.fl{inset:0;opacity:0}
+</style></head>
+<body>
+<div id="root" data-composition-id="macsonu" data-start="0" data-width="1080" data-height="1920" data-duration="0">
+  <div class="a plane" id="pl"></div><div class="a plane" id="pr"></div><div class="a" id="seam"></div>
+  <div class="a ring" id="r1" style="width:840px;height:840px"></div><div class="a ring" id="r2" style="width:1200px;height:1200px"></div>
+  <div class="a mq" id="mq1" style="top:520px"></div><div class="a mq" id="mq2" style="top:760px"></div>
+  <div class="a" id="shade"></div>
+  <div class="a halo" id="halo0" style="left:-10px"></div><div class="a halo" id="halo1" style="left:530px"></div>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="a chip" id="chip"></div><div class="a" id="meta"></div>
+  <div class="a crest" id="c0" style="left:135px"><img src="home.png"><div class="shine"></div></div>
+  <div class="a crest" id="c1" style="left:675px"><img src="away.png"><div class="shine"></div></div>
+  <div class="a name" id="n0" style="left:50px"></div><div class="a name" id="n1" style="left:590px"></div>
+  <div class="a sc" id="s0" style="left:260px"></div><div class="a" id="dash"></div><div class="a sc" id="s1" style="left:600px"></div>
+  <div class="a" id="ft">MAÇ SONU</div><div class="a" id="verdict"></div><div class="a" id="detail"></div>
+  <div id="goals">
+    <div class="a" id="track"><div class="a" id="fill"></div></div>
+    <div class="a tl" id="m0" style="left:90px">0'</div><div class="a tl" id="m1">İY</div><div class="a tl" id="m2" style="left:950px"></div>
+  </div>
+  <div class="a" id="stats"></div>
+  <div class="a fl" id="flash"></div>
+  <div class="a" id="prog"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const D = __DATA__;
+const rgb = c => `rgb(${c.join(",")})`;
+const $ = s => document.querySelector(s);
+const root = $("#root"), DUR = D.duration;
+root.dataset.duration = DUR;
+root.style.setProperty("--h", rgb(D.hc)); root.style.setProperty("--a", rgb(D.ac)); root.style.setProperty("--acc", "#dc2626");
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const text = (sel, v, size) => { const e = $(sel); e.textContent = v; if (size) e.style.fontSize = size + "px"; };
+text("#chip", D.comp, D.compSize); text("#meta", D.meta);
+text("#n0", D.names[0][0], D.names[0][1]); text("#n1", D.names[1][0], D.names[1][1]);
+text("#s0", D.score[0]); text("#s1", D.score[1]);
+const win = D.win;
+if (win >= 0) $("#s" + (1 - win)).style.color = "#94a3b8";
+text("#verdict", D.verdict, D.verdictSize); text("#detail", D.detail, D.detailSize);
+text("#mq1", D.marquee[0]); text("#mq2", D.marquee[1]);
+[D.hc, D.ac].forEach((c, i) => { $("#c" + i).style.borderColor = rgb(c); $("#halo" + i).style.background = `radial-gradient(circle,rgba(${c},.75),transparent 62%)`; });
+
+const tl = gsap.timeline({ paused: true });
+tl.to({}, { duration: DUR }, 0);
+/* arka plan sürekli hareketli; skor, arma ve sonuç ilk kareden yerinde (furkan 25.12) */
+tl.fromTo("#mq1", { x: 0 }, { x: -520, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#mq2", { x: -700 }, { x: -180, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#r1", { scale: .92 }, { scale: 1.1, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#r2", { scale: 1.08 }, { scale: .94, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#seam", { x: -40 }, { x: 40, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#s0,#s1", { scale: 1.16 }, { scale: 1, duration: .6, ease: "expo.out" }, 0);
+tl.fromTo("#c0", { rotationY: -28, transformPerspective: 900 }, { rotationY: 0, duration: .9, ease: "back.out(2)" }, 0);
+tl.fromTo("#c1", { rotationY: 28, transformPerspective: 900 }, { rotationY: 0, duration: .9, ease: "back.out(2)" }, 0);
+[.15, 4.2, 8.2].forEach(t => tl.fromTo(".shine", { x: -160 }, { x: 420, duration: .8, ease: "power2.inOut", immediateRender: false }, t));
+tl.fromTo("#verdict", { scale: 1.12 }, { scale: 1, duration: .8, ease: "power3.out" }, 0);
+
+/* goller: çizgide nokta (6'dan fazla golde çizgi yok, satırlara yer kalsın), altında satır */
+const T0 = D.t0, STEP = D.step, goalsEl = $("#goals");
+const rowsTop = D.track ? D.top + 100 : D.top + 8;
+const rowH = Math.min(78, (1478 - rowsTop) / Math.max(1, D.goals.length));
+$("#track").style.top = (D.top + 42) + "px";
+["#m0", "#m1", "#m2"].forEach(m => $(m).style.top = (D.top + 64) + "px");
+$("#m1").style.left = (90 + 45 / D.span * 900 - 12) + "px"; text("#m2", D.span + "'");
+if (!D.track) ["#track", "#m0", "#m1", "#m2"].forEach(m => $(m).style.display = "none");
+else tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 1, duration: T0 + STEP * D.goals.length, ease: "none" }, .2);
+D.goals.forEach((g, i) => {
+  const col = rgb(g.side ? D.ac : D.hc), t = T0 + i * STEP;
+  const mk = document.createElement("div"); mk.className = "a mk"; mk.style.left = (g.pos * 900) + "px"; mk.style.background = col;
+  $("#track").appendChild(mk);
+  const row = document.createElement("div"); row.className = "a row"; row.style.top = (rowsTop + i * rowH) + "px"; row.style.height = (rowH - 7) + "px";
+  const b = (v, mine) => mine ? `<b>${v}</b>` : v, ic = Math.min(50, rowH - 16);
+  row.innerHTML = `<div class="bar" style="background:${col}"></div><div class="min">${esc(g.minute)}</div><img src="${g.side ? "away" : "home"}.png" style="width:${ic}px;height:${ic}px"><div class="pl" style="font-size:${g.size}px">${esc(g.name)}${g.sub ? `<small class="${g.gold ? "g" : ""}">${esc(g.sub)}</small>` : ""}</div><div class="rs">${b(g.score[0], !g.side)} - ${b(g.score[1], g.side)}</div>`;
+  goalsEl.appendChild(row);
+  tl.fromTo(mk, { scale: 0 }, { scale: 1, duration: .45, ease: "back.out(3)" }, t);
+  tl.fromTo(row, { opacity: 0, rotationX: -80, x: 140, transformPerspective: 800 }, { opacity: 1, rotationX: 0, x: 0, duration: .5, ease: "power3.out" }, t);
+  tl.fromTo(`#c${g.side}`, { scale: 1 }, { scale: 1.1, duration: .14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+  tl.set("#flash", { background: col }, t);
+  tl.fromTo("#flash", { opacity: .14 }, { opacity: 0, duration: .25, immediateRender: false }, t);
+});
+const tFinal = T0 + STEP * Math.max(0, D.goals.length - 1) + .6;
+if (win >= 0) tl.fromTo(`#c${win}`, { scale: 1 }, { scale: 1.08, duration: .5, ease: "back.out(3)", immediateRender: false }, tFinal);
+
+/* istatistik ya da (kupa) ilk yarı / penaltı ekranı */
+const stats = $("#stats"), tS = D.tStats;
+stats.style.top = D.top + "px"; stats.style.height = (1478 - D.top) + "px";
+const items = D.stats.length ? D.stats : D.details;
+if (tS !== null && items.length) {
+  const pitch = (1478 - D.top - 16) / items.length;
+  if (D.goals.length) tl.to("#goals", { opacity: 0, x: -80, duration: .35, ease: "power2.in" }, tS - .35);
+  tl.fromTo(stats, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, tS);
+  items.forEach((it, i) => {
+    const el = document.createElement("div");
+    if (D.stats.length) {
+      const [label, hv, av, share] = it, W = 888, mid = W * share;
+      el.className = "st"; el.style.top = (8 + i * pitch + (pitch - 76) / 2) + "px";
+      el.innerHTML = `<div class="v" style="left:0">${esc(hv)}</div><div class="l">${esc(label)}</div><div class="v" style="right:0">${esc(av)}</div><div class="b" style="left:0;width:${mid - 4}px;background:${rgb(D.hc)};transform-origin:left"></div><div class="b" style="left:${mid + 4}px;width:${W - mid - 4}px;background:${rgb(D.ac)};transform-origin:right"></div>`;
+    } else {
+      el.className = "dv"; el.style.top = (8 + i * pitch) + "px"; el.style.height = pitch + "px";
+      el.innerHTML = `<span>${esc(it[0])}</span><b>${esc(it[1])}</b>`;
+    }
+    stats.appendChild(el);
+    tl.fromTo(el.querySelectorAll(".b"), { scaleX: 0 }, { scaleX: 1, duration: .8, ease: "power3.out" }, tS + .2 + .12 * i);
+    tl.fromTo(el, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .4 }, tS + .1 + .12 * i);
+  });
+} else gsap.set(stats, { opacity: 0 });
+
+/* konfeti: tohumlu, zaman çizgisinin fonksiyonu */
+let seed = 7; const rnd = (a, b) => a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const conf = win < 0 ? [] : Array.from({ length: 150 }, () => ({ x: rnd(0, 1080), y: rnd(-1000, -20), v: rnd(420, 820), s: rnd(9, 21), p: rnd(0, 6.28), c: D.conf[Math.floor(rnd(0, D.conf.length))] }));
+const ctx = $("#cv").getContext("2d"), clock = { t: 0 };
+function draw() {
+  ctx.clearRect(0, 0, 1080, 1920);
+  const el = clock.t - .1; if (el < 0) return;
+  for (const k of conf) {
+    const y = k.y + k.v * el; if (y < -20 || y > 1920 || (y > 240 && y < 390)) continue;
+    ctx.save(); ctx.translate(k.x + 34 * Math.sin(k.p + el * 3), y); ctx.rotate(k.p + el * 2.2);
+    const w = k.s * Math.abs(Math.cos(k.p + el * 6)) + 3; ctx.fillStyle = rgb(k.c); ctx.fillRect(-w / 2, -k.s * .75, w, k.s * 1.5); ctx.restore();
+  }
+}
+tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: draw }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["macsonu"] = tl;
+</script>
+</body></html>
