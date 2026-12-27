@@ -93,7 +93,7 @@ def _history(item: dict, now: datetime) -> str:
 def sentence(kind: str, item: dict, now: datetime) -> str:
     """kind: shorts_generator türü. Haberde (news) kurallarla hesaplanacak alan yok, cümle eklenmez."""
     rules = {
-        "game": lambda: {"career": _career, "sim": _sim, "race": _race, "logoquiz": _logoquiz}[item["type"]](item),
+        "game": lambda: {"career": _career, "sim": _sim, "race": _race, "logoquiz": _logoquiz}.get(item["type"], lambda _: "")(item),
         "comparison": lambda: _comparison(item),
         "match": lambda: _match(item),
         "history": lambda: _history(item, now),

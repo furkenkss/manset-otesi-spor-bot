@@ -248,5 +248,227 @@ def logoquiz_scene(item: dict) -> tuple:
     return frame, a
 
 
-PICKERS = {"logoquiz": pick_logoquiz}
-SCENES = {"logoquiz": logoquiz_scene}
+# ---------------------------------------------------------------- ortak kulüp: içerik (furkan 27.12.2026: yeni türler)
+COMMON_ROUNDS, _C_NAMES, _C_THINK, _C_SHOW = 3, 1.0, 4.0, 2.0
+CLUB_DAYS = 30
+
+
+def _used(history, prefix: str) -> list:
+    """'prefix:YYYY-MM-DD:a+b+c' anahtarlarındaki (tarih, öğe) çiftleri."""
+    out = []
+    for key in history or ():
+        p = str(key).split(":")
+        if len(p) >= 3 and p[0] == prefix:
+            out += [(p[1], x) for x in p[2].split("+")]
+    return out
+
+
+def pick_common(history, now_tr: datetime) -> dict | None:
+    """Üç futbolcu, tek ortak kulüp. Üçünün bankada başka ortak kulübü (kariyer sonrası notu dahil) varsa o üçlü
+    kurulmaz: cevap tek olmalı."""
+    careers = o.load_careers()
+    clubs = {s[1] for c in careers for s in c["stops"]}
+    all_clubs = {}
+    for c in careers:
+        note = " ".join([str(c.get("after") or ""), *c.get("fact", [])])
+        all_clubs[c["id"]] = {s[1] for s in c["stops"]} | {k for k in clubs if k in note}
+    recent = set()
+    for day, slug in _used(history, "common"):
+        try:
+            if (now_tr.date() - datetime.strptime(day, "%Y-%m-%d").date()).days < CLUB_DAYS:
+                recent.add(slug)
+        except ValueError:
+            continue
+    rng = random.Random(f"common:{now_tr:%Y-%m-%d}:{len(history or ())}")
+    pool = sorted(k for k in clubs if o._slug(k) not in recent)
+    rng.shuffle(pool)
+    rounds, seen = [], set()
+    for club in pool:
+        players = [c for c in careers if c["id"] not in seen and any(s[1] == club for s in c["stops"])]
+        for _ in range(30):
+            if len(players) < 3:
+                break
+            three = rng.sample(players, 3)
+            if set.intersection(*(all_clubs[c["id"]] for c in three)) == {club}:
+                rounds.append({"club": club, "players": [c["name"] for c in three]})
+                seen.update(c["id"] for c in three)
+                break
+        if len(rounds) == COMMON_ROUNDS:
+            break
+    if len(rounds) < COMMON_ROUNDS:
+        return None
+    key = f"common:{now_tr:%Y-%m-%d}:" + "+".join(o._slug(r["club"]) for r in rounds)
+    return {"type": "common", "rounds": rounds, "key": key,
+            "title": f"{rounds[0]['players'][0]}, {rounds[0]['players'][1]}... Ortak kulüp hangisi?",
+            "description": "Üç futbolcunun formasını giydiği ortak kulübü bul. Üç soru, cevaplar videoda.",
+            "cta": "Kaçta kaç yaptın?", "hashtags": ["#Futbol", "#FutbolQuiz", "#OrtakKulüp"]}
+
+
+def common_scene(item: dict) -> tuple:
+    rounds = item["rounds"]
+    ask = 3 * _C_NAMES + _C_THINK
+    length = ask + _C_SHOW
+    end = len(rounds) * length
+    base = o._background((8, 40, 52), (6, 14, 30), [(180, 420, 460, (0, 150, 130)), (920, 1400, 430, (60, 60, 170))])
+    logos = [badge(r["club"], 300) for r in rounds]
+
+    def frame(t):
+        img = base.copy()
+        d = ImageDraw.Draw(img)
+        if t >= end:
+            o._text(d, 540, 330, f"{len(rounds)}'te kaç yaptın?", 92, YELLOW)
+            for n, r in enumerate(rounds):
+                y = 600 + 300 * n
+                _paste(img, logos[n].resize((220, 220), Image.Resampling.LANCZOS), 210, y)
+                o._text(d, 360, y - 34, r["club"], 66, anchor="lm", maxw=660)
+                o._text(d, 360, y + 46, ", ".join(p.split()[-1] for p in r["players"]), 36, (190, 215, 225), "Bold",
+                        maxw=660, anchor="lm")
+            if item.get("comment_cta", True):
+                o._text(d, 540, 1520, "Skorunu yoruma yaz", 52, WHITE)
+            return img
+        n = min(len(rounds) - 1, int(t / length))
+        u = t - n * length
+        r = rounds[n]
+        o._text(d, 540, 190, "ORTAK KULÜP HANGİSİ?", 76)
+        o._text(d, 540, 272, f"Soru {n + 1} / {len(rounds)}", 44, YELLOW, "Bold")
+        for i, name in enumerate(r["players"]):
+            y = 370 + 190 * i
+            k = o._back((u - i * _C_NAMES) / .3) if u >= i * _C_NAMES else 0
+            if k <= 0:
+                d.rounded_rectangle([60, y, 1020, y + 160], 34, outline=(40, 90, 105), width=4)
+                continue
+            x = 60 + int(500 * max(0.0, 1 - k))
+            d.rounded_rectangle([x, y, x + 960, y + 160], 34, fill=(16, 62, 80), outline=(0, 190, 165), width=4)
+            o._text(d, x + 480, y + 80, name, 64, maxw=900)
+        if u < ask:
+            d.ellipse([390, 990, 690, 1290], fill=(12, 44, 60), outline=YELLOW, width=10)
+            left = ask - u
+            o._text(d, 540, 1140, str(int(left) + 1) if left <= _C_THINK else "?", 160, YELLOW)
+        else:
+            z = max(.05, min(1.08, o._back((u - ask) / .35)))
+            pic = logos[n].resize((int(300 * z),) * 2, Image.Resampling.BILINEAR)
+            _paste(img, pic, 540, 1130)
+            d.rounded_rectangle([60, 1320, 1020, 1450], 44, fill=YELLOW)
+            o._text(d, 540, 1385, r["club"], 80, DARK, maxw=900)
+        return img
+
+    a = o._Audio(end + 3.2)
+    for n in range(len(rounds)):
+        t0 = n * length
+        for i in range(3):
+            a.whoosh(t0 + i * _C_NAMES, .3)
+            a.tone(t0 + i * _C_NAMES + .12, 392 * 2 ** (i * 3 / 12), .4, .2, 8)
+        for i in range(int(_C_THINK * 2)):
+            _noise(a, t0 + 3 * _C_NAMES + i * .5, .035, .12, 3, 11, False)
+        for i, semi in enumerate((0, 4, 7, 12)):
+            a.tone(t0 + ask + i * .06, 523 * 2 ** (semi / 12), .8, .13, 4.5)
+    a.beat(0, end, bpm=100, vol=.6)
+    a.fanfare(end + .1, .2)
+    return frame, a
+
+
+# ---------------------------------------------------------------- hangisi daha değerli: içerik
+VALUE_ROUNDS, _V_ASK, _V_SHOW = 5, 3.2, 2.0
+_MIN_GAP = 1.06  # bundan yakın değerler sorulmaz: güncellemede sıra değişebilir
+
+
+def pick_value(history, now_tr: datetime) -> dict | None:
+    """Kadro değeri karşılaştırması (content_bank/takim_degerleri.json). Aynı ikili tekrar sorulmaz; zorluk artar."""
+    import deger_siralamasi
+    import takim_logo
+    data = deger_siralamasi.load()
+    teams = data["takimlar"]
+    used = {x for _, x in _used(history, "value")}
+    pair_id = lambda a, b: "~".join(sorted((o._slug(a["ad"]), o._slug(b["ad"]))))
+    pairs = [(a, b) for i, a in enumerate(teams) for b in teams[i + 1:]
+             if max(a["deger"], b["deger"]) / min(a["deger"], b["deger"]) >= _MIN_GAP and pair_id(a, b) not in used]
+    rng = random.Random(f"value:{now_tr:%Y-%m-%d}:{len(history or ())}")
+    rng.shuffle(pairs)
+    pairs.sort(key=lambda p: -round(max(p[0]["deger"], p[1]["deger"]) / min(p[0]["deger"], p[1]["deger"]), 0))
+    pool = [p for p in pairs if max(p[0]["deger"], p[1]["deger"]) / min(p[0]["deger"], p[1]["deger"]) < 2.5]
+    rounds, seen = [], set()
+    for level in range(VALUE_ROUNDS):
+        low, high = ((1.6, 2.5), (1.4, 1.8), (1.2, 1.5), (1.1, 1.25), (_MIN_GAP, 1.12))[level]
+        for a, b in pool:
+            ratio = max(a["deger"], b["deger"]) / min(a["deger"], b["deger"])
+            if low <= ratio < high and not {a["ad"], b["ad"]} & seen:
+                pair = [a, b] if rng.random() < .5 else [b, a]
+                if not o._NO_LOGOS and any(takim_logo.get(t["ad"]) is None for t in pair):
+                    continue
+                rounds.append(pair)
+                seen |= {a["ad"], b["ad"]}
+                break
+    if len(rounds) < VALUE_ROUNDS:
+        return None
+    key = f"value:{now_tr:%Y-%m-%d}:" + "+".join(pair_id(*r) for r in rounds)
+    return {"type": "value", "rounds": rounds, "key": key, "source": data["kaynak"],
+            "title": f"{rounds[0][0]['ad']} mi, {rounds[0][1]['ad']} mi? Hangi kadro daha değerli?",
+            "description": f"5 eşleşmede daha değerli kadroyu seç. Değerler: {data['kaynak']}.",
+            "cta": "5'te kaç yaptın?", "hashtags": ["#Futbol", "#FutbolQuiz", "#TransferHaberleri"]}
+
+
+def _value_badge(team: dict, size: int) -> Image.Image:
+    name = team["ad"]
+    if not o._NO_LOGOS:
+        import takim_logo
+        logo = takim_logo.get(name)
+        if logo is not None:
+            return takim_logo.crest(logo, size)
+    return badge(name, size)
+
+
+def value_scene(item: dict) -> tuple:
+    rounds = item["rounds"]
+    length = _V_ASK + _V_SHOW
+    end = len(rounds) * length
+    base = o._background((48, 14, 20), (14, 10, 34), [(540, 380, 440, (170, 40, 40)), (540, 1280, 440, (40, 60, 170))])
+    logos = [[_value_badge(t, 260) for t in r] for r in rounds]
+
+    def frame(t):
+        img = base.copy()
+        d = ImageDraw.Draw(img)
+        if t >= end:
+            o._text(d, 540, 560, "5'te kaç yaptın?", 100, YELLOW)
+            o._text(d, 540, 720, "Takımın listede miydi?", 58)
+            if item.get("comment_cta", True):
+                o._text(d, 540, 860, "Skorunu yoruma yaz", 52)
+            return img
+        n = min(len(rounds) - 1, int(t / length))
+        u = t - n * length
+        show = u >= _V_ASK
+        best = max(x["deger"] for x in rounds[n])
+        o._text(d, 540, 180, "HANGİ KADRO DAHA DEĞERLİ?", 68)
+        o._text(d, 540, 258, f"Soru {n + 1} / {len(rounds)}", 42, YELLOW, "Bold")
+        for i, team in enumerate(rounds[n]):
+            y = 340 + 640 * i
+            win = show and team["deger"] == best
+            x = 60 + int((1 - o._ease(u / .3)) * (1100 if i else -1100))
+            d.rounded_rectangle([x, y, x + 960, y + 500], 46, fill=(20, 120, 70) if win else (34, 26, 62),
+                                outline=(90, 255, 170) if win else (110, 90, 170), width=10 if win else 4)
+            _paste(img, logos[n][i], x + 480, y + 170)
+            o._text(d, x + 480, y + 352, team["ad"], 66, maxw=880)
+            if show:
+                value = team["deger"] * o._ease((u - _V_ASK) / .6)
+                o._text(d, x + 480, y + 438, f"{value:,.0f} milyon €".replace(",", "."), 58, YELLOW)
+        if not show:
+            d.ellipse([465, 845, 615, 995], fill=YELLOW)
+            o._text(d, 540, 920, str(min(3, int(_V_ASK - u) + 1)), 90, DARK)
+        else:
+            o._text(d, 540, 1540, f"Kaynak: {item['source']}", 30, o.MUTED, "SemiBold")
+        return img
+
+    a = o._Audio(end + 3.2)
+    for n in range(len(rounds)):
+        t0 = n * length
+        a.whoosh(t0, .35)
+        for i in range(3):
+            a.tone(t0 + _V_ASK - 3 + i, 1175, .12, .2, 22, 0)
+        for i, semi in enumerate((0, 4, 7)):
+            a.tone(t0 + _V_ASK + i * .07, 587 * 2 ** (semi / 12), .7, .14, 5)
+    a.beat(0, end, bpm=118, vol=.7)
+    a.fanfare(end + .1, .2)
+    return frame, a
+
+
+PICKERS = {"logoquiz": pick_logoquiz, "common": pick_common, "value": pick_value}
+SCENES = {"logoquiz": logoquiz_scene, "common": common_scene, "value": value_scene}

@@ -162,7 +162,7 @@ def main():
     for item in (career, {"type": "logoquiz", "key": "logoquiz:x"}):
         before = len(hist)
         hist = short("game", item, "")
-        assert len(hist) == before + 1 and hist[-1].split(":")[0] in ("sim", "race") and hist[-1] != sim["key"], hist
+        assert len(hist) == before + 1 and hist[-1].split(":")[0] in ("sim", "race", "common", "value") and hist[-1] != sim["key"], hist
     assert tt.already_sent({"type": "race", "key": "race:2026-12-24:tur.1:16"}, ["race:2026-12-23:tur.1:16"], NOW)
     assert not tt.already_sent({"type": "race", "key": "race:2026-12-24:tur.1:18"}, ["race:2026-12-23:tur.1:16"], NOW)
     # Geçmiş: gitmemiş olan gider, gitmiş/bilinmeyen atlanır

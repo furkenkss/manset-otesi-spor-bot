@@ -147,7 +147,7 @@ jobs:
       - name: Deneme çıktısını media dalına koy
         if: steps.meta.outputs.skip == '0' && inputs.dry_run
         run: |
-          mkdir -p dryrun_out && mv shorts.mp4 shorts_meta.json dryrun_out/
+          mkdir -p dryrun_out && mv shorts.mp4 shorts_meta.json dryrun_out/ && { mv shorts_kapak.jpg dryrun_out/ || true; }
           python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-shorts'), sep='\n')"
 
       - name: YouTube'a yükle

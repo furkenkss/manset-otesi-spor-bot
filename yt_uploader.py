@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import time
 from typing import Optional
 
 try:
@@ -106,12 +107,34 @@ def check_channel(youtube) -> str:
     return f"{bad}: {why}" + ("." if owner else f"; @{want} adında bir kanal da bulunamadı.")
 
 
+THUMB_WAIT_SEC, THUMB_STEP_SEC = 240, 10
+
+
+def set_thumbnail(youtube, video_id: str, path: str, sleep=time.sleep) -> bool:
+    """Shorts'a özel kapak (API 3.11.2026'dan beri destekliyor). YouTube videoyu işlemeyi bitirmeden konan kapak
+    tutmadığı için beklenir. Kanal telefonla doğrulanmamışsa 403 döner. Hata yüklemeyi başarısız saymaz."""
+    try:
+        for _ in range(THUMB_WAIT_SEC // THUMB_STEP_SEC):
+            items = (youtube.videos().list(part="processingDetails", id=video_id).execute() or {}).get("items") or []
+            if items and (items[0].get("processingDetails") or {}).get("processingStatus") == "succeeded":
+                break
+            sleep(THUMB_STEP_SEC)
+        youtube.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(path, mimetype="image/jpeg")).execute()
+        print(f"Kapak eklendi: {video_id}")
+        return True
+    except Exception as exc:
+        print(f"::warning::Kapak eklenemedi ({video_id}): {str(exc)[:240]}")
+        _note(f"⚠️ YouTube kapağı eklenemedi ({video_id}): {str(exc)[:200]}")
+        return False
+
+
 def upload_short(
     video_path: str,
     title: str,
     description: str = "",
     tags: Optional[list[str]] = None,
     privacy: Optional[str] = None,
+    thumbnail: str = "",
 ) -> Optional[str]:
     """Uploads an MP4 to YouTube Shorts and returns the Shorts URL on success."""
     global last_error
@@ -189,6 +212,8 @@ def upload_short(
 
         url = f"https://youtube.com/shorts/{vid_id}"
         print(f"YOUTUBE YÜKLENDİ ({yt_privacy}): {url}")
+        if thumbnail:
+            set_thumbnail(youtube, vid_id, thumbnail)
         return url
     except HttpError as exc:
         msg = str(exc)
@@ -212,12 +237,16 @@ def upload_short(
         return None
 
 
-def check_videos(ids: list[str]) -> int:
-    """Videoların YouTube'daki gerçek görünürlüğünü yazar (yalnız okur). Hepsi herkese açıksa 0 döner."""
+def client():
     creds = Credentials(token=None, refresh_token=os.environ.get("YT_REFRESH_TOKEN", "").strip(), token_uri=TOKEN_URI,
                         client_id=os.environ.get("YT_CLIENT_ID", "").strip(),
                         client_secret=os.environ.get("YT_CLIENT_SECRET", "").strip(), scopes=SCOPES)
-    youtube = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def check_videos(ids: list[str]) -> int:
+    """Videoların YouTube'daki gerçek görünürlüğünü yazar (yalnız okur). Hepsi herkese açıksa 0 döner."""
+    youtube = client()
     items = (youtube.videos().list(part="status", id=",".join(ids)).execute() or {}).get("items") or []
     found = {i.get("id"): i.get("status") or {} for i in items}
     for vid in ids:
@@ -261,7 +290,8 @@ def main() -> int:
         _note("⚠️ YouTube Shorts yüklenmedi: video denetim onayı taşımıyor.")
         return 1
     url = upload_short(args.video, title, args.description or meta.get("description", ""), tags=meta.get("tags"),
-                       privacy=args.privacy)
+                       privacy=args.privacy,
+                       **({"thumbnail": meta["thumbnail"]} if meta.get("thumbnail") else {}))
     if not url:
         return 1
     # İçerik yalnız gerçekten yayınlandıysa 'kullanıldı' sayılır

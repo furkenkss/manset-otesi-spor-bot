@@ -412,6 +412,7 @@ gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmamas
 Maç sonucu kartında gollerin iki sütuna ayrılması (solda ev sahibi, sağda deplasman); toplam gol iki sütunun toplamıdır.
 Kaydırmalı maç listesinde maçların ülke ülke sayfalara bölünmesi (bir sayfadaki maç sayısının başlıktaki toplamdan az olması).
 Soru, tahmin ve simülasyon oyunlarında gizlenen cevap, soru işareti ya da silüet; oyunun kendi (kurgu) skoru.
+Oyun videosunun ilk karesinde içeriğin üstünü örten büyük kırmızı kanca bandı (meydan okuma cümlesi).
 Fotoğraf yerine sayfanın kendi konu simgesi tasarımı (terazi, grafik, meclis binası, küre vb.) konuyla uyuşuyorsa; olay haberinde
 il adı yazılı işaretli harita. Oyuncak maket gol canlandırmasında oyuncuların oyuncak görünmesi, birbirine benzemesi ve forma/saha ayrıntılarının sade olması. {frames}
 Haberler bugüne aittir ve eğitim verinden yenidir: transfer, görev, skor gibi bilgileri kendi bilginle SINAMA.

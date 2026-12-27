@@ -54,7 +54,7 @@ def _days_since(history, prefix: str, suffix: str, now_tr: datetime) -> float:
     return best
 
 
-GAMES = ("career", "sim", "logoquiz", "race")
+GAMES = ("career", "common", "value", "sim", "logoquiz", "race")
 
 
 def game_order(history) -> list:
