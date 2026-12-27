@@ -19,6 +19,7 @@ assert tema.current(today=D(2026, 12, 30)) is None
 assert tema.current(today=D(2026, 12, 31))[0] == "yilbasi" == tema.current(today=D(2027, 1, 1))[0]
 assert tema.current(today=D(2027, 2, 14))[0] == "ramazan"  # Sevgililer teması yok
 assert tema.current(today=D(2027, 3, 10))[0] == "bayram"
+assert tema.current(today=D(2027, 3, 5))[0] == "ramazan" and tema.current(today=D(2027, 1, 4)) is None  # kandil teması yok
 assert tema.current(today=D(2027, 5, 19))[0] == "milli"  # Kurban Bayramı'nın 4. günü
 assert tema.current(today=D(2027, 3, 12)) is None
 # hassas haberde kutlama yok, anma günü her zaman
