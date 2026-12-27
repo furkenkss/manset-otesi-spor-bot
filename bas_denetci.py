@@ -241,7 +241,7 @@ Başka bir denetçi onayladı ama o sık yanılıyor; onun yerine sen baştan ba
    birbiriyle çelişiyor; haberde anlatılan ESKİ ARKA PLAN çelişki değildir: "ilk uçuş 2024'te yapılmıştı" denip yeni bir
    prototipin bugün uçtuğunun anlatılması normaldir), tekrar (son 24 saatin listesindeki başka bir gönderiyle aynı içerik).
 
-HATA DEĞİL: sayfanın logosu, takip çağrısı, tasarım tercihi, konuyla ilgili temsili ya da arşiv fotoğraf, kendi çizimi
+HATA DEĞİL: özel gün çerçevesi ve kutlama/anma yazısı ("MUTLU YILLAR" gibi), 10 Kasım'da siyah beyaz görüntü, sayfanın logosu, takip çağrısı, tasarım tercihi, konuyla ilgili temsili ya da arşiv fotoğraf, kendi çizimi
 harita/grafik/simge, maç listesi, puan durumu, gol krallığı gibi sıralama grafikleri (eşit değerler ve animasyonun
 yarım kalmış sütunları dahil), soru/tahmin oyununda gizlenen cevap, videonun geçiş anları, Story'de açıklama
 olmaması. Haberler eğitim verinden yenidir: kişi, takım, görev, tarih ve skoru kendi bilginle sınama. Fotoğraftaki kişinin

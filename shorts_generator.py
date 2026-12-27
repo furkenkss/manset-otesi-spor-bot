@@ -44,6 +44,7 @@ import shorts_oyun
 import shorts_siralama
 import shorts_oyun_ek
 import shorts_tespit
+import tema
 
 try:
     from shorts_telegram import send_reel_for_shorts
@@ -1303,6 +1304,10 @@ def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: 
         meta["thumbnail"] = shorts_kanca.cover(cover, kind, item, meta["title"])
         shorts_kanca.add_hook(out_path, kind, item)
         add_subscribe_band(out_path)
+        text = f"{meta['title']} {meta.get('description', '')}"
+        tema.video(out_path, text)
+        if meta["thumbnail"]:
+            tema.image(meta["thumbnail"], text)
         meta["denetim"] = shorts_denetim.audit(out_path, meta, item, published)
         if meta["denetim"]["ok"]:
             return kind, item, meta

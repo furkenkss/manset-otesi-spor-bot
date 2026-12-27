@@ -412,6 +412,8 @@ gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmamas
 Maç sonucu kartında gollerin iki sütuna ayrılması (solda ev sahibi, sağda deplasman); toplam gol iki sütunun toplamıdır.
 Zirve yarışı animasyonunda sıralama değişirken iki takım satırının anlık üst üste gelmesi ve en alttaki satırın girip çıkarken
 silik ya da yarım görünmesi.
+Özel gün teması: görselin çevresindeki renkli süslü çerçeve, üstündeki kutlama ya da anma yazısı ("MUTLU YILLAR",
+"HAYIRLI RAMAZANLAR" gibi) ve 10 Kasım'da siyah beyaz görüntü.
 Kaydırmalı maç listesinde maçların ülke ülke sayfalara bölünmesi (bir sayfadaki maç sayısının başlıktaki toplamdan az olması).
 Soru, tahmin ve simülasyon oyunlarında gizlenen cevap, soru işareti ya da silüet; oyunun kendi (kurgu) skoru.
 Oyun videosunun ilk karesinde içeriğin üstünü örten büyük kırmızı kanca bandı (meydan okuma cümlesi).
