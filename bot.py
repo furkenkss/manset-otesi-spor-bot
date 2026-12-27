@@ -6941,7 +6941,8 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover:
     if cover_file and not _reel_has_publisher_video:  # X kendi kopyasını yukarıda aldı (kullanıcı isteği: X'e kapak yok)
         kapak.stamp(OUTPUT_REEL, cover_file)
     if not _PUBLISH_HALTED:  # Instagram bu turda kısıt bildirdiyse aynı uygulamayla ek yükleme yapma
-        facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video)
+        facebook_reels.queue_reel(OUTPUT_REEL, caption, publisher_video=_reel_has_publisher_video,
+                                  news=bool((son_denetim.current_article or {}).get("link")))
     editor_audit_published_post(pub_id, "REELS", caption)
     return True
 
