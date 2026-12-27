@@ -211,4 +211,9 @@ _cap = ("[GÜNÜN MANŞETLERİ] 27.12.2026\n\n" + "\n\n".join(f"{n}. Başlık {n
 _p = _x.x_thread(_cap)
 assert len(_p) == 5 and all(f"bilgisi {n} " in _p[n - 1] and _x.weight(_p[n - 1]) <= _x.LIMIT for n in range(1, 6)), _p
 assert _x.x_thread("Tek haber başlığı.\n\nAçıklama cümlesi.") == []
+# Seri açıklaması (bilgi aynı satırda) ve uzun skor listesi de dizi olur
+assert len(_x.x_thread("1. Başlık bir. Ayrıntı bir.\n\nTakip satırı.\n\n2. Başlık iki. Ayrıntı.\n\n3. Başlık üç.")) == 3
+_s = "[GECENİN SONUÇLARI] 26.12\n\n" + "\n\n".join(f"LİG {k}\n" + "\n".join(f"Ev Sahibi Takım {k}{i} {i}-1 Deplasman Takımı" for i in range(5)) for k in range(3))
+_p = _x.x_thread(_s + "\n\n@mansetotesispor\n#futbol")
+assert len(_p) > 1 and sum(t.count("-1 Deplasman") for t in _p) == 15 and all(_x.weight(t) <= _x.LIMIT for t in _p), _p
 print("DİZİ TESTİ GEÇTİ")
