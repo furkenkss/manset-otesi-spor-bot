@@ -1,0 +1,47 @@
+# Geçici deneme: HyperFrames GitHub Actions'ta çalışıyor mu? Hiçbir şey paylaşmaz, sır kullanmaz.
+name: HyperFrames denemesi
+on:
+  push:
+    branches: [claude/project-thread-0kdt7s]
+    paths: ["deneme/hyperframes/**", ".github/workflows/hyperframes_deneme.yml"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Kurulum
+        run: |
+          set -e
+          s=$(date +%s)
+          mkdir -p /tmp/hf/proj && cd /tmp/hf/proj
+          npm init -y >/dev/null
+          PUPPETEER_SKIP_DOWNLOAD=1 npm i -q hyperframes@0.10.76 gsap@3.15.1
+          npx hyperframes browser ensure
+          cp node_modules/gsap/dist/gsap.min.js .
+          cp "$GITHUB_WORKSPACE"/assets/fonts/InterDisplay-*.otf .
+          curl -sSf -o home.png https://a.espncdn.com/i/teamlogos/soccer/500/436.png
+          curl -sSf -o away.png https://a.espncdn.com/i/teamlogos/soccer/500/997.png
+          cp "$GITHUB_WORKSPACE"/deneme/hyperframes/{template.html,build.py,match.json} ..
+          cd .. && python3 build.py
+          echo "KURULUM SÜRESİ: $(($(date +%s)-s)) sn"
+      - name: Video üret
+        run: |
+          cd /tmp/hf/proj
+          s=$(date +%s)
+          npx hyperframes render --output ../video.mp4 --fps 30 --quality high
+          echo "RENDER SÜRESİ: $(($(date +%s)-s)) sn"
+          ffprobe -v error -show_entries format=duration,size -of csv=p=0 ../video.mp4 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-deneme
+          path: /tmp/hf/video.mp4
+          retention-days: 3
