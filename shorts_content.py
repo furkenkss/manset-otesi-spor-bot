@@ -182,7 +182,8 @@ def pick_news(posted: dict, history: set, now_tr: datetime) -> dict | None:
             summary = _clean_summary(item.get("s", ""), title)
             if len(summary) < MIN_SUMMARY or isimsiz.says_nothing(title, summary):   # ne dendiği yoksa video da boş olur
                 continue
-            return {"title": title, "summary": summary, "category": _clean_text(item.get("c")), "key": key}
+            return {"title": title, "summary": summary, "category": _clean_text(item.get("c")), "key": key,
+                    "source": _clean_text(item.get("src"))}
     except Exception as exc:
         print(f"Shorts haber seçimi atlandı: {exc}")
     return None
@@ -379,6 +380,8 @@ def build_news_script(news: dict) -> dict | None:
                 if script:
                     if news["summary"] not in script["description"]:   # açıklamada haberin ayrıntısı da dursun (furkan 27.12.2026)
                         script["description"] = f"{script['description']}\n\n{news['summary']}"
+                    if news.get("source"):
+                        script["description"] += f"\n\nKaynak: {news['source']}"
                     return script
             except Exception as exc:
                 print(f"Shorts senaryosu okunamadı: {str(exc)[:80]}")
