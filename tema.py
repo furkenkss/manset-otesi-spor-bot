@@ -10,40 +10,28 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
-import math
 import os
-import random
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageOps
 
 import kalite
 import kart_anim
 
 TR = dt.timezone(dt.timedelta(hours=3))
-GOLD, WHITE = (245, 196, 80), (255, 255, 255)
 
-# ad: (çerçevenin üst rengi, alt rengi, vurgu, süs)
-THEMES = {
-    "yilbasi": ((132, 16, 30), (12, 62, 44), GOLD, "kar"),
-    "sevgililer": ((190, 24, 76), (96, 10, 48), (255, 190, 210), "kalp"),
-    "ramazan": ((24, 28, 78), (10, 14, 44), GOLD, "hilal"),
-    "bayram": ((8, 92, 80), (4, 46, 44), GOLD, "hilal"),
-    "kandil": ((30, 20, 70), (10, 8, 34), GOLD, "hilal"),
-    "milli": ((208, 12, 28), (150, 6, 18), WHITE, "bayrak"),
-    "isci": ((190, 30, 40), (110, 14, 22), WHITE, "yildiz"),
-    "anma": ((18, 18, 18), (0, 0, 0), (200, 200, 200), "kurdele"),
-}
+# Çerçeve görselleri HyperFrames ile önceden üretilir (araclar/tema_uret.py)
+ASSETS = Path(__file__).resolve().parent / "assets" / "tema"
+THEMES = ("yilbasi", "ramazan", "bayram", "kandil", "milli", "isci", "anma")
 
 # Her yıl aynı güne düşenler: (ay, gün) -> (tema, yazı)
 FIXED = {
     (12, 31): ("yilbasi", "MUTLU YILLAR"),
     (1, 1): ("yilbasi", "MUTLU YILLAR"),
-    (2, 14): ("sevgililer", "14 ŞUBAT SEVGİLİLER GÜNÜ"),
     (3, 18): ("milli", "18 MART ÇANAKKALE ZAFERİ"),
     (4, 23): ("milli", "23 NİSAN KUTLU OLSUN"),
     (5, 1): ("isci", "1 MAYIS KUTLU OLSUN"),
@@ -94,88 +82,20 @@ def current(text: str = "", today: dt.date | None = None) -> tuple | None:
     return found
 
 
-def _font(size: int):
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-              "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"):
-        if Path(p).exists():
-            return ImageFont.truetype(p, size=size)
-    return ImageFont.load_default()
-
-
 def layout(w: int, h: int) -> tuple:
-    """İçeriğin çerçevedeki yeri: (x, y, genişlik, yükseklik). Dikeyde üst boşluk daha büyük (uygulama başlığı)."""
-    top, bottom = (196, 34) if h / w > 1.5 else (96, 22)
-    k = (h - top - bottom) / h
-    cw, ch = int(w * k) // 2 * 2, int(h * k) // 2 * 2
+    """İçeriğin çerçevedeki yeri: (x, y, genişlik, yükseklik); sahne.html ile aynı (1080'de kenarlar 90 px)."""
+    cw = round(w * 900 / 1080) // 2 * 2
+    ch = round(h * 900 / 1080) // 2 * 2
+    top = round(h * (200 / 1920 if h / w > 1.5 else 110 / 1350))
     return (w - cw) // 2, top, cw, ch
 
 
-def _star(d, cx, cy, r, fill, rot=-math.pi / 2):
-    d.polygon([(cx + (r if i % 2 == 0 else r * 0.42) * math.cos(rot + i * math.pi / 5),
-                cy + (r if i % 2 == 0 else r * 0.42) * math.sin(rot + i * math.pi / 5)) for i in range(10)], fill=fill)
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.translate(str.maketrans("ÇĞİÖŞÜçğıöşü", "CGIOSUcgiosu")).lower()).strip("-")
 
 
-def _ornament(d, kind: str, cx: float, cy: float, r: float, accent: tuple, ground: tuple):
-    if kind == "kar" and r > 10 and int(cx + cy) % 3 == 0:  # yılbaşı topu
-        d.line([cx, cy - r * 1.5, cx, cy - r], fill=accent, width=2)
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=accent)
-        d.ellipse([cx - r * 0.55, cy - r * 0.6, cx - r * 0.1, cy - r * 0.15], fill=WHITE)
-    elif kind == "kar":
-        for i in range(3):
-            a = i * math.pi / 3
-            d.line([cx - r * math.cos(a), cy - r * math.sin(a), cx + r * math.cos(a), cy + r * math.sin(a)],
-                   fill=WHITE, width=max(2, int(r / 5)))
-    elif kind == "kalp":
-        d.ellipse([cx - r, cy - r * 0.8, cx + r * 0.04, cy + r * 0.2], fill=accent)
-        d.ellipse([cx - r * 0.04, cy - r * 0.8, cx + r, cy + r * 0.2], fill=accent)
-        d.polygon([(cx - r * 0.97, cy - r * 0.12), (cx + r * 0.97, cy - r * 0.12), (cx, cy + r)], fill=accent)
-    elif kind in ("hilal", "bayrak"):
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=accent)
-        d.ellipse([cx - r * 0.45, cy - r * 0.8, cx + r * 1.15, cy + r * 0.8], fill=ground)
-        _star(d, cx + r * 0.75, cy, r * 0.45, accent, rot=math.pi)
-    elif kind == "yildiz":
-        _star(d, cx, cy, r, accent)
-    elif kind == "kurdele":
-        d.polygon([(cx - r * 0.5, cy - r), (cx - r * 0.1, cy - r), (cx + r * 0.7, cy + r), (cx + r * 0.25, cy + r)], fill=accent)
-        d.polygon([(cx + r * 0.5, cy - r), (cx + r * 0.1, cy - r), (cx - r * 0.7, cy + r), (cx - r * 0.25, cy + r)], fill=accent)
-
-
-def frame(w: int, h: int, theme: str, text: str) -> Image.Image:
-    """w x h çerçeve (ortası içerikle örtülecek)."""
-    top_c, bottom_c, accent, kind = THEMES[theme]
-    img = Image.linear_gradient("L").resize((w, h))
-    img = Image.composite(Image.new("RGB", (w, h), bottom_c), Image.new("RGB", (w, h), top_c), img)
-    d = ImageDraw.Draw(img)
-    x, y, cw, ch = layout(w, h)
-    rng = random.Random(theme)  # süs yerleri her karede aynı
-
-    def ground(at_y):
-        return img.getpixel((2, min(h - 1, max(0, int(at_y)))))
-
-    # yanlar: ince kenar boşluğuna süs
-    r = min(x * 0.34, 17)
-    for i, sy in enumerate(range(y + 40, y + ch - 20, 118)):
-        for side, sx in enumerate((x / 2, w - x / 2)):
-            yy = sy + (i + side) % 2 * 36
-            _ornament(d, kind, sx, yy, r * rng.uniform(0.7, 1.0), accent, ground(yy))
-    # üst şerit: ortada yazı, iki yanında büyük süs
-    mid = y - 48
-    size = 50
-    while size > 24 and d.textlength(text, font=_font(size)) > w - 260:
-        size -= 2
-    font = _font(size)
-    half = d.textlength(text, font=font) / 2
-    d.text((w / 2, mid), text, font=font, fill=WHITE, anchor="mm")
-    for sign in (-1, 1):
-        cx = w / 2 + sign * (half + 54)
-        if 40 < cx < w - 40:
-            _ornament(d, kind, cx, mid, 27, accent, ground(mid))
-    if y > 120:  # dikey: yazının üstü de dolsun
-        for sx in range(60, w, 96):
-            sy = 40 + rng.randint(-14, 30)
-            _ornament(d, kind, sx, sy, rng.uniform(9, 15), accent, ground(sy))
-    d.rectangle([x - 4, y - 4, x + cw + 3, y + ch + 3], outline=accent, width=4)
-    return img
+def _asset(found: tuple, w: int, h: int, ext: str) -> Path:
+    return ASSETS / f"{slug(found[1])}{'_dikey' if ext == 'jpg' and h / w > 1.5 else ''}.{ext}"
 
 
 def _digest(path: Path) -> str:
@@ -204,7 +124,8 @@ def image(path, text: str = "") -> bool:
             src = ImageOps.grayscale(src).convert("RGB")
         w, h = src.size
         x, y, cw, ch = layout(w, h)
-        out = frame(w, h, *found)
+        with Image.open(_asset(found, w, h, "jpg")) as back:
+            out = back.convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
         out.paste(src.resize((cw, ch), Image.Resampling.LANCZOS), (x, y))
         extra = {"comment": kart_anim.comment([(x + a * cw / w, y + b * ch / h, x + c * cw / w, y + e * ch / h)
                                                for a, b, c, e in boxes])} if boxes else {}
@@ -227,12 +148,16 @@ def video(path, text: str = "") -> bool:
                                 "-of", "csv=p=0:s=x", str(path)], capture_output=True, text=True, timeout=60, check=True)
         w, h = (int(v) for v in probe.stdout.strip().split("x")[:2])
         x, y, cw, ch = layout(w, h)
+        if h / w > 1.5:  # dikey video: hareketli sahne döner
+            back = ["-stream_loop", "-1", "-i", str(_asset(found, w, h, "mp4"))]
+        else:
+            back = ["-loop", "1", "-framerate", "30", "-i", str(_asset(found, w, h, "jpg"))]
+        gray = ",hue=s=0" if found[0] == "anma" else ""
         with tempfile.TemporaryDirectory(prefix="tema_") as tmp:
-            png, out = os.path.join(tmp, "f.png"), os.path.join(tmp, "out.mp4")
-            frame(w, h, *found).save(png)
-            gray = ",hue=s=0" if found[0] == "anma" else ""
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-i", png, "-filter_complex",
-                            f"[0:v]scale={cw}:{ch}{gray},setsar=1[c];[1:v][c]overlay={x}:{y},format=yuv420p[v]",
+            out = os.path.join(tmp, "out.mp4")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), *back, "-filter_complex",
+                            f"[0:v]scale={cw}:{ch}{gray},setsar=1[c];[1:v]scale={w}:{h},setsar=1[b];"
+                            f"[b][c]overlay={x}:{y}:shortest=1,format=yuv420p[v]",
                             "-map", "[v]", "-map", "0:a?", *kalite.VIDEO, "-c:a", "copy", "-movflags", "+faststart", out],
                            check=True, timeout=600, capture_output=True)
             shutil.move(out, str(path))
