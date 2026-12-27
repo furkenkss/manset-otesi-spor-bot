@@ -9,6 +9,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
+    continue-on-error: true   # deneme: hata olsa da e-posta gitmesin, sonuç günlükten okunur
     timeout-minutes: 15
     env:
       HYPERFRAMES_NO_TELEMETRY: "1"
@@ -18,6 +19,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Botun kurulumu (ffmpeg)
+        run: bash .github/scripts/kurulum.sh
       - name: Kurulum
         run: |
           set -e
