@@ -200,19 +200,10 @@
     "https://www.ntvspor.net/futbol/galeri-premier-ligde-arda-turan-cilginligi-ikinci-talibi-de-aninda-ifsa-oldu-435419",
     "https://www.aa.com.tr/tr/spor/voleybol-sms-grup-efeler-liginde-ilk-devre-tamamlandi/4172045",
     "https://www.ntvspor.net/futbol/galeri-sergej-jakirovic-macin-ortasinda-kulubeyi-terk-etti-doktorlar-hemen-yanina-kostu-435425",
-    "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans"
+    "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
+    "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor",
-      "title_orig": "Fenerbahçe'ye aynı takımdan 2 transfer birden! Hem milli yıldız hem de yeni golcü geliyor",
-      "sum": "Fenerbahçe, ara transfer dönemi çalışmaları kapsamında Almanya'ya yönelerek Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i kadrosuna katmak için harekete geçti. Yönetici Cihan Kamer'in Almanya ziyareti sırasında milli fut",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor",
-      "img": "https://iaaspr.tmgrup.com.tr/ff43d2/1200/1200/115/0/649/534?u=https://iaspr.tmgrup.com.tr/2026/12/26/fenerbahceye-ayni-takimdan-2-transfer-birden-hem-milli-yildiz-hem-de-yeni-golcu-geliyor-1798265158687.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -386,6 +377,15 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans",
       "img": "https://iaaspr.tmgrup.com.tr/7901e4/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2026/12/27/galatasaray-winsley-boteli-transferinde-gaza-basti-eski-takim-arkadasindan-olumlu-referans-1798320460664.jpeg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Manchester City, Haaland ve Doku ile 3 puanı kaptı",
+      "sum": "İngiltere Premier Lig'in 17. haftasında Manchester City, deplasmanda Newcastle United'ı 2-1 yendi. Manchester City'nin gollerini 17. dakikada Erling Haaland ve 44. dakikada Jeremy Doku atarken, Newcastle United'ın tek golü 41. dakikada Jaco",
+      "link": "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
+      "img": "https://images.ntvspor.net/images/haaland-342010.JPG",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -448,16 +448,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-27T00:37:45.723255+03:00",
+  "last_post_iso": "2026-12-27T08:43:19.244873+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -830,6 +830,18 @@
         "winsley"
       ],
       "title": "Galatasaray, Winsley Boteli transferinde gaza bastı! Eski takım arkadaşından olumlu referans"
+    },
+    {
+      "ts": 1798350412.6430874,
+      "kw": [
+        "city",
+        "doku",
+        "haaland",
+        "kaptı",
+        "manchester",
+        "puanı"
+      ],
+      "title": "Manchester City, Haaland ve Doku ile 3 puanı kaptı"
     }
   ],
   "posted_scores": [
@@ -871,7 +883,7 @@
     "breaking-14": 1798295030.3569427,
     "1427": 1798295335.0643036,
     "1912": 1798312370.5867372,
-    "0542": 1798263773.0036821,
+    "0542": 1798350199.6696248,
     "0612": 1798265570.4521055,
     "1242": 1798288969.2383344,
     "1512": 1798297973.370566,
@@ -1181,6 +1193,10 @@
       [
         1798348030.5,
         "story"
+      ],
+      [
+        1798350412.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1191,18 +1207,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798345434.3,
+      "ts": 1798350199.7,
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "facfe71f0c",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1284,6 +1300,10 @@
       [
         1798324077.0,
         "df6d8f09d93e9d36"
+      ],
+      [
+        1798350412.5,
+        "c49f72ffc7ca3f23"
       ]
     ],
     "cooldown_warmup": true,
@@ -1318,12 +1338,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-24",
-      "t": "Beşiktaş'ın Danilo için yaptığı 18.5 milyon euroluk teklife oyuncu Brezilya dışına çıkmak istemediği için olumsuz yaklaştı",
-      "s": "Botafogo forması giyen 25 yaşındaki orta saha oyuncusu Danilo için Beşiktaş 18.5 milyon euro teklif etti. Dinamo Moskova 19 milyon euro ile en yüksek teklifi verirken, Palmeiras 15 milyon euro ve bir İngiliz kulübü 17 milyon euro önerdi. Da",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-24",
       "t": "Beşiktaş 5-0 Eskişehirspor",
@@ -1622,6 +1636,12 @@
       "t": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
       "s": "Galatasaray, teknik direktör Okan Buruk'un isteği doğrultusunda Winsley Boteli'yi kadrosuna katmak için Sion kulübüyle bonservis pazarlıklarını sürdürüyor. Sion'un 23 milyon euro seviyesindeki bonservis beklentisini düşürmeye çalışan sarı-k",
       "c": "TRANSFER"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Manchester City, Haaland ve Doku ile 3 puanı kaptı",
+      "s": "İngiltere Premier Lig'in 17. haftasında Manchester City, deplasmanda Newcastle United'ı 2-1 yendi. Manchester City'nin gollerini 17. dakikada Erling Haaland ve 44. dakikada Jeremy Doku atarken, Newcastle United'ın tek golü 41. dakikada Jaco",
+      "c": "AVRUPA"
     }
   ],
   "meta_api_calls": {
@@ -1657,8 +1677,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 19,
-      "other": 12
+      "publish": 23,
+      "other": 14
     }
   },
   "video_specials": {
@@ -2122,7 +2142,7 @@
         }
       },
       "2026-12-27": {
-        "onay": 5,
+        "onay": 6,
         "duzeltme": 1
       }
     },
@@ -2171,6 +2191,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Manchester City, Haaland ve Doku ile 3 puanı kaptı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2259,6 +2284,10 @@
       [
         1798324261.2,
         "1902558414075027"
+      ],
+      [
+        1798350445.8,
+        "1608799577672551"
       ]
     ]
   },
@@ -2487,6 +2516,10 @@
       ],
       [
         1798324264.3,
+        "ok"
+      ],
+      [
+        1798350454.1,
         "ok"
       ]
     ],
