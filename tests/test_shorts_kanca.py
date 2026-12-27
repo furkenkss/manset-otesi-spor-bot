@@ -76,7 +76,9 @@ for title, kind, sub in (("Ajax, Milan, Barcelona... Bu futbolcu kim? #Shorts", 
                          ("Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?", "game", "race"),
                          ("Logodan takımı bil: 4'te kaç yaparsın?", "game", "logoquiz"),
                          ("Beşiktaş 2-1 Galatasaray | Maç Sonu #Shorts", "match_end", None),
-                         ("1962'de 100 sayı atan oyuncu kimdir?", "quiz", None)):
+                         ("1962'de 100 sayı atan oyuncu kimdir?", "quiz", None),
+                         ("1997 finalinde Juventus'u 3-1 yenen takım hangisiydi?", "quiz", None),
+                         ("MS | Trabzonspor 0-1 Kocaelispor (SÜPER LİG)Goller: 90' A", "match_end", None)):
     got_kind, got, main = youtube_kapak.classify(title)
     check(got_kind == kind and got.get("type") == sub and "#" not in main, f"sınıflandırma: {title[:40]}")
 

@@ -17,7 +17,7 @@ import takim_logo  # noqa: E402
 
 def classify(title: str) -> tuple:
     """Yayınlanmış başlıktan (tür, içerik, kapak başlığı)."""
-    title = re.sub(r"\s*#\w+", "", title).strip()
+    title = re.sub(r"\s*#\w+", "", title).split("Goller")[0].strip()
     low = title.lower()
     if "bu futbolcu kim" in low:
         clubs = [c.strip() for c in title.split("...")[0].split(",") if c.strip()]
@@ -32,11 +32,14 @@ def classify(title: str) -> tuple:
     for mark, board in (("puan durumu", "puan"), ("gol krall", "gol"), ("en değerli", "deger")):
         if mark in low:
             return "ranking", {"board": board}, title
+    title = re.sub(r"^(?:spor quiz:|ms \|)\s*", "", title, flags=re.I)
     logos = [x for x in takim_logo.news_logos(title, "") if x is not None]
-    if "maçın akışı" in low or "maç sonu" in low or re.search(r"\s\d+\s*-\s*\d+\s", title):
+    if "maçın akışı" in low or "maç sonu" in low or low.startswith("ms |"):
         return "match_end", {"logos": logos}, title.split("|")[0].strip()
-    if title.endswith("?"):
+    if title.endswith(("?", "…")) or low.startswith("spor quiz"):  # soru metninde skor geçebilir ("3-1 yenen takım?")
         return "quiz", {"question": title, "logos": []}, title
+    if re.search(r"\s\d+-\d+\s", title):
+        return "match_end", {"logos": logos}, title.split("\n")[0].split("|")[0].split("Goller")[0].strip()
     return "news", {"logos": logos}, title
 
 

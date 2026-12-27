@@ -343,7 +343,7 @@ def common_scene(item: dict) -> tuple:
         if u < ask:
             d.ellipse([390, 990, 690, 1290], fill=(12, 44, 60), outline=YELLOW, width=10)
             left = ask - u
-            o._text(d, 540, 1140, str(int(left) + 1) if left <= _C_THINK else "?", 160, YELLOW)
+            o._text(d, 540, 1140, str(min(int(_C_THINK), int(left) + 1)) if left <= _C_THINK else "?", 160, YELLOW)
         else:
             z = max(.05, min(1.08, o._back((u - ask) / .35)))
             pic = logos[n].resize((int(300 * z),) * 2, Image.Resampling.BILINEAR)
