@@ -139,7 +139,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          package-manager-cache: false
 
       - name: YouTube kütüphanesi (maç sonu Shorts, opsiyonel)
         # Kurulamazsa tur sürer: maç sonu videosu YouTube yerine Telegram'a gider (youtube_mac_sonu.py)
