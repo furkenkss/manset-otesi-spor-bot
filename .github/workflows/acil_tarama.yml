@@ -27,7 +27,7 @@ jobs:
   tara:
     concurrency:
       group: acil-spor-tarama
-      cancel-in-progress: true
+      cancel-in-progress: false  # yarıda iptal GitHub'da "iptal edildi" e-postası üretiyordu; tarama ~20 sn sürer
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

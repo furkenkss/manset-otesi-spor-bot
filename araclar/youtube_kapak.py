@@ -91,7 +91,11 @@ def main(argv=None) -> int:
         if not path or args.dry_run:
             done += bool(path)
             continue
-        if not yt_uploader.set_thumbnail(youtube, video_id, path):
+        result = yt_uploader.set_thumbnail(youtube, video_id, path)
+        if result is None:  # sınır dolunca çalışma başarısız sayılmaz (hata e-postası gitmesin), sonraki gün sürer
+            print(f"Kapak sınırı doldu: {done}/{len(videos)} videoya kapak eklendi, kalanı daha sonra.")
+            return 0
+        if not result:
             print(f"Durdu: {done}/{len(videos)} videoya kapak eklendi.")  # aynı hata hepsinde tekrarlanmasın
             return 1
         done += 1
