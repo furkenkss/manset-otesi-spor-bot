@@ -113,6 +113,18 @@ def _page(card_path: Path) -> tuple:
                          for x0, y0, x1, y1 in rects]
 
 
+def _sheets(cards: list, animated: bool, max_total: float) -> list:
+    """hf_kart.pages için sayfalar: zamanlama eski yolla (kart_anim.plan / slayt süresi) aynıdır."""
+    pages = [_page(Path(c)) for c in cards]
+    if animated:
+        starts, stags, _total = kart_anim.plan([len(p[2]) for p in pages], FADE_SEC, max_total)
+    else:
+        starts, stags = [i * SLIDE_SEC for i in range(len(pages))], [0.0] * len(pages)
+    return [{"bg": empty if rects else full, "rows": [(full.crop(r), r[0], r[1]) for r in rects],
+             "start": start, "stag": stag, "zoom": 0.0}
+            for (full, empty, rects), start, stag in zip(pages, starts, stags)]
+
+
 def _render_animated(out_mp4: Path, music: Path, total: float, frames) -> None:
     """Kareleri ffmpeg'e borular."""
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -159,11 +171,19 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
     else:
         music = work / "kart_muzik.m4a"
         rec = video_reels.prepare_music(music, total, synth_wav_fn=synth_wav_fn, data=data, profile=profile)
+    if len(cards) > 1 or anim:
+        if hf_kart.pages(out_mp4, music, total, _sheets(cards, bool(anim), max_total), FADE_SEC, FPS):
+            return _verified(out_mp4, total, len(cards), rec)
     if anim:
         _render_animated(Path(out_mp4), music, total, anim[1])
         return _verified(out_mp4, total, len(cards), rec)
     if len(cards) == 1 and hf_kart.reel(cards[0], music, out_mp4, total, FPS):
         return _verified(out_mp4, total, 1, rec)
+    if len(cards) == 1 and not anim:
+        sheet = _sheets(cards, False, max_total)
+        sheet[0]["zoom"] = ZOOM
+        if hf_kart.pages(out_mp4, music, total, sheet, FADE_SEC, FPS):
+            return _verified(out_mp4, total, 1, rec)
 
     cmd = ["ffmpeg", "-y", "-v", "error"]
     if len(frames) == 1:

@@ -72,10 +72,44 @@ def reel(card, music: Path, out_mp4: Path, duration: float, fps: int = 30) -> bo
         silent = Path(tmp) / "sessiz.mp4"
         if not render(sahne, silent, duration, fps):
             return False
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(music), "-map", "0:v", "-map", "1:a",
-                        "-t", f"{duration:.2f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
-                        str(out_mp4)], check=True, timeout=120, capture_output=True)
+        _mux(silent, music, out_mp4, duration)
     return True
+
+
+def pages(out_mp4: Path, music: Path, duration: float, sheets: list, fade: float, fps: int = 30) -> bool:
+    """Kart sayfaları (liste, carousel, düz kart): sheets = [{bg: kare, rows: [(kare, x, y)], start, stag, zoom}].
+    False: çizilemedi (çağıran ffmpeg yoluna döner)."""
+    try:
+        _ensure()
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            data = {"duration": round(duration, 2), "fade": fade, "pages": []}
+            for i, sheet in enumerate(sheets):
+                sheet["bg"].save(work / f"s{i}.png")
+                rows = []
+                for j, (image, x, y) in enumerate(sheet["rows"]):
+                    image.save(work / f"s{i}_{j}.png")
+                    rows.append([f"s{i}_{j}.png", x, y])
+                data["pages"].append({"bg": f"s{i}.png", "rows": rows, "start": round(sheet["start"], 3),
+                                      "stag": sheet["stag"], "zoom": sheet["zoom"]})
+            html = (APP / "sayfalar.html").read_text(encoding="utf-8")
+            html = html.replace('data-duration="0"', f'data-duration="{data["duration"]}"')
+            (work / "index.html").write_text(html.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+            shutil.copy(APP / "node_modules" / "gsap" / "dist" / "gsap.min.js", work)
+            silent = work / "sessiz.mp4"
+            _run([CLI, "render", "--output", silent, "--fps", fps, "--quality", "high"], work, 180 + int(duration * 6))
+            _mux(silent, music, out_mp4, duration)
+        print(f"Kart videosu HyperFrames ile çizildi ({len(sheets)} sayfa).")
+        return True
+    except Exception as exc:
+        print(f"::warning::HyperFrames çizemedi, eski kart videosu kullanılıyor: {exc}")
+        return False
+
+
+def _mux(silent: Path, music: Path, out_mp4: Path, duration: float) -> None:
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(music), "-map", "0:v", "-map", "1:a",
+                    "-t", f"{duration:.2f}", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
+                    str(out_mp4)], check=True, timeout=120, capture_output=True)
 
 
 def render(scene: dict, out_mp4: Path, duration: float, fps: int = 30) -> bool:
