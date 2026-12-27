@@ -216,18 +216,10 @@
     "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084",
     "https://www.ntvspor.net/futbol/galeri-emery-garnachoyu-resmen-duyurdu-galatasaray-maciyla-atesi-yakmisti-435449",
     "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278",
-    "https://www.sozcu.com.tr/trabzonspor-u-richarlison-kesmedi-bir-yildiz-daha-geliyor-p394111"
+    "https://www.sozcu.com.tr/trabzonspor-u-richarlison-kesmedi-bir-yildiz-daha-geliyor-p394111",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/27/son-dakika-fenerbahcede-mert-hakan-yandasin-sozlesmesi-feshedildi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Trabzonspor'dan Muhammed Salah paylaşımı",
-      "sum": "Trabzonspor kulübü, yaz transfer döneminde kadroya kattığı Muhammed Salah hakkında resmi sosyal medya hesabı üzerinden paylaşım yaptı. Mısırlı futbolcu, sergilediği performansla bordo-mavili taraftarların sevgisini kazandı. Kulüp, oyuncunun",
-      "link": "https://www.aspor.com.tr/trabzonspor/2026/12/26/trabzonspordan-muhammed-salah-paylasimi",
-      "img": "https://iaaspr.tmgrup.com.tr/5b451f/1200/1200/89/0/622/533?u=https://iaspr.tmgrup.com.tr/2026/12/26/trabzonspordan-muhammed-salah-paylasimi-1798305613243.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "BASKETBOL",
       "source": "Fotospor",
@@ -398,6 +390,16 @@
       "link": "https://www.sozcu.com.tr/trabzonspor-u-richarlison-kesmedi-bir-yildiz-daha-geliyor-p394111",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/31jpg-VLizrRYqnU_ZY0G0zJM29A.jpg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi",
+      "title_orig": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi!",
+      "sum": "Fenerbahçe, 2020-2021 sezonundan bu yana kadroda yer alan ve kaptanlık yapan Mert Hakan Yandaş ile sözleşmenin karşılıklı anlaşılarak feshedildiğini açıkladı. Kulüp, oyuncuya emekleri için teşekkür ederek kariyerinde başarılar diledi.",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/27/son-dakika-fenerbahcede-mert-hakan-yandasin-sozlesmesi-feshedildi",
+      "img": "https://iaspr.tmgrup.com.tr/Defaults/Upload/aspr-default-1754911153600.png",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -463,13 +465,13 @@
       "reels": 6,
       "posts": 5,
       "stories": 10,
-      "breaking": 1
+      "breaking": 2
     }
   },
   "last_post_iso": "2026-12-27T16:24:44.372310+03:00",
-  "last_breaking_iso": "2026-12-27T15:23:53.924863+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -541,17 +543,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798291745.450843,
-      "kw": [
-        "denizli",
-        "farka",
-        "fenerbahçe",
-        "koştu",
-        "tarfin"
-      ],
-      "title": "Fenerbahçe Tarfin, Denizli'de farka koştu"
-    },
     {
       "ts": 1798295211.603737,
       "kw": [
@@ -903,6 +894,18 @@
         "yıldız"
       ],
       "title": "Trabzonspor'u Richarlison kesmedi: Bir yıldız daha geliyor"
+    },
+    {
+      "ts": 1798380771.729602,
+      "kw": [
+        "fenerbahçe",
+        "feshedildi",
+        "hakan",
+        "mert",
+        "sözleşmesi",
+        "yandaş"
+      ],
+      "title": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi!"
     }
   ],
   "posted_scores": [
@@ -941,7 +944,7 @@
     "0504": 1798347893.7015789,
     "breaking-06": 1798352658.5097687,
     "1324": 1798377884.3840086,
-    "breaking-14": 1798295030.3569427,
+    "breaking-14": 1798380655.7768252,
     "1427": 1798295335.0643036,
     "1912": 1798312370.5867372,
     "0542": 1798350199.6696248,
@@ -1281,6 +1284,10 @@
       [
         1798378089.4,
         "feed"
+      ],
+      [
+        1798380771.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1430,12 +1437,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti",
-      "s": "Real Madrid forması giyen 20 yaşındaki Brezilyalı golcü Endrick, Galatasaray'dan gelen kiralama teklifini değerlendirmeye almayarak reddetti. Oyuncuyu bonservisiyle kadrosuna katmak isteyen Milan'ın transferde daha avantajlı olduğu ve İtaly",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "Ertuğrul Doğan'dan transfer müjdesi. \"Richarlison sadece başlangıç\"",
@@ -1737,6 +1738,13 @@
       "s": "Trabzonspor, Manchester City'de oynayan Hırvat futbolcu Mateo Kovacic'i kadrosuna katmak için girişimlere başladı. Sözleşmesi sezon sonunda bitecek olan orta saha oyuncusuyla İtalyan kulübü Milan da ilgileniyor ve oyuncuyu sezon sonunda bon",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi",
+      "s": "Fenerbahçe, 2020-2021 sezonundan bu yana kadroda yer alan ve kaptanlık yapan Mert Hakan Yandaş ile sözleşmenin karşılıklı anlaşılarak feshedildiğini açıkladı. Kulüp, oyuncuya emekleri için teşekkür ederek kariyerinde başarılar diledi.",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1772,8 +1780,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 87,
-      "other": 37
+      "publish": 90,
+      "other": 38
     }
   },
   "video_specials": {
@@ -2237,9 +2245,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 23,
+        "onay": 24,
         "duzeltme": 3,
-        "ikinci": 12,
+        "ikinci": 13,
         "engel": 1
       }
     },
@@ -2399,6 +2407,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "İddia: Trabzonspor Manchester City forması giyen Mateo Kovacic'i transfer etmek için harekete geçti"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2575,7 +2588,7 @@
   "yollar_ayrildi": {
     "son": {
       "cerceve": "2026-12-26T17:24:43.327765+03:00",
-      "kesim": "2026-12-24T18:27:11.754996+03:00",
+      "kesim": "2026-12-27T17:11:17.338067+03:00",
       "poster": "2026-12-25T23:24:22.802254+03:00"
     }
   },
