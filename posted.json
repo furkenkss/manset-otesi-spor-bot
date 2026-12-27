@@ -215,19 +215,10 @@
     "https://www.aspor.com.tr/gaziantep/2026/12/27/gaziantep-fknin-eski-futbolcusu-stephen-bitok-yasamini-yitirdi",
     "https://www.sozcu.com.tr/trabzonspor-un-yildizi-aral-simsir-sessiz-sedasiz-evlendi-danimarka-daki-dugununden-dikkat-ceken-p394084",
     "https://www.ntvspor.net/futbol/galeri-emery-garnachoyu-resmen-duyurdu-galatasaray-maciyla-atesi-yakmisti-435449",
-    "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278"
+    "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278",
+    "https://www.sozcu.com.tr/trabzonspor-u-richarlison-kesmedi-bir-yildiz-daha-geliyor-p394111"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Hürriyet Spor",
-      "title": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti",
-      "title_orig": "Brighton, Londra'da farklı kazandı! Ferdi Kadıoğlu...",
-      "sum": "Premier Lig'in 17. haftasında Brighton, deplasmanda Fulham'ı 4-0 yendi. Brighton'ın gollerini 6 ve 50. dakikalarda Jack Hinshelwood, 57. dakikada Charalampos Kostoulas ve 90. dakikada Yasin Ayari kaydetti. Bu sonuçla Brighton puanını 33'e y",
-      "link": "https://www.hurriyet.com.tr/sporarena/brighton-londrada-farkli-kazandi-ferdi-kadioglu-43428127",
-      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b2ff60b9a08a601f67d6b15.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -397,6 +388,16 @@
       "sum": "İtalyan kulübü Napoli, milli futbolcu Barış Alper Yılmaz'ı kadrosuna katmak için Noa Lang'ın da yer alacağı bir takas formülü üzerinde düşünüyor. Bu iddia, La Gazzetta dello Sport gazetesinin haberinde yer aldı. Gelişme henüz resmi bir tran",
       "link": "https://www.fotospor.com.tr/galatasaray/italyan-basini-yilin-takasini-duyurdu-noa-lang-baris-alper-yilmaz-720278",
       "d": "2026-12-27"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "İddia: Trabzonspor Manchester City forması giyen Mateo Kovacic'i transfer etmek için harekete geçti",
+      "title_orig": "Trabzonspor'u Richarlison kesmedi: Bir yıldız daha geliyor",
+      "sum": "Trabzonspor, Manchester City'de oynayan Hırvat futbolcu Mateo Kovacic'i kadrosuna katmak için girişimlere başladı. Sözleşmesi sezon sonunda bitecek olan orta saha oyuncusuyla İtalyan kulübü Milan da ilgileniyor ve oyuncuyu sezon sonunda bon",
+      "link": "https://www.sozcu.com.tr/trabzonspor-u-richarlison-kesmedi-bir-yildiz-daha-geliyor-p394111",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/31jpg-VLizrRYqnU_ZY0G0zJM29A.jpg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -459,16 +460,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 5,
+      "reels": 6,
       "posts": 5,
       "stories": 10,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-27T15:42:55.119160+03:00",
+  "last_post_iso": "2026-12-27T16:24:44.372310+03:00",
   "last_breaking_iso": "2026-12-27T15:23:53.924863+03:00",
-  "last_source": "Fotospor",
-  "last_category": "AVRUPA",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -890,6 +891,18 @@
         "yılın"
       ],
       "title": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz"
+    },
+    {
+      "ts": 1798378093.30001,
+      "kw": [
+        "daha",
+        "geliyor",
+        "kesmedi",
+        "richarlison",
+        "trabzonspor",
+        "yıldız"
+      ],
+      "title": "Trabzonspor'u Richarlison kesmedi: Bir yıldız daha geliyor"
     }
   ],
   "posted_scores": [
@@ -927,7 +940,7 @@
     "breaking-04": 1798345434.362331,
     "0504": 1798347893.7015789,
     "breaking-06": 1798352658.5097687,
-    "1324": 1798291492.6154363,
+    "1324": 1798377884.3840086,
     "breaking-14": 1798295030.3569427,
     "1427": 1798295335.0643036,
     "1912": 1798312370.5867372,
@@ -973,10 +986,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798205272.4,
-        "feed"
-      ],
       [
         1798208996.1,
         "story"
@@ -1268,6 +1277,10 @@
       [
         1798377431.0,
         "story"
+      ],
+      [
+        1798378089.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1282,20 +1295,16 @@
       "usage": 40,
       "total": 100
     },
-    "last_tagset": "df772c82a2",
+    "last_tagset": "b51114298f",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798289276.7,
-        "ed01c28359519105"
-      ],
       [
         1798291745.2,
         "cc2356e0789bc70b"
@@ -1383,6 +1392,10 @@
       [
         1798375604.4,
         "7a16df9dca689f00"
+      ],
+      [
+        1798378089.4,
+        "ac7ee43b6f0ac8cc"
       ]
     ],
     "cooldown_warmup": true,
@@ -1415,14 +1428,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Galatasaray'da Muşspor maçında 2 gol ve 1 asistle oynayan Renato Nhaga'nın takımdaki geleceği netleşecek",
-      "s": "Ziraat Türkiye Kupası 5. eleme turunda Muşspor'u 7-0 yenen Galatasaray'da, ilk kez 11'de sahaya çıkan Renato Nhaga 2 gol ve 1 asistle oynadı. Kiralık olarak gönderilmesi beklenen 19 yaşındaki futbolcunun performansı sonrası kulüp, oyuncuyu",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-25",
       "t": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti",
@@ -1723,6 +1730,13 @@
       "s": "İtalyan kulübü Napoli, milli futbolcu Barış Alper Yılmaz'ı kadrosuna katmak için Noa Lang'ın da yer alacağı bir takas formülü üzerinde düşünüyor. Bu iddia, La Gazzetta dello Sport gazetesinin haberinde yer aldı. Gelişme henüz resmi bir tran",
       "c": "AVRUPA",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "İddia: Trabzonspor Manchester City forması giyen Mateo Kovacic'i transfer etmek için harekete geçti",
+      "s": "Trabzonspor, Manchester City'de oynayan Hırvat futbolcu Mateo Kovacic'i kadrosuna katmak için girişimlere başladı. Sözleşmesi sezon sonunda bitecek olan orta saha oyuncusuyla İtalyan kulübü Milan da ilgileniyor ve oyuncuyu sezon sonunda bon",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1758,8 +1772,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 83,
-      "other": 36
+      "publish": 87,
+      "other": 37
     }
   },
   "video_specials": {
@@ -2223,9 +2237,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 22,
+        "onay": 23,
         "duzeltme": 3,
-        "ikinci": 11,
+        "ikinci": 12,
         "engel": 1
       }
     },
@@ -2380,6 +2394,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "İddia: Trabzonspor Manchester City forması giyen Mateo Kovacic'i transfer etmek için harekete geçti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2389,10 +2408,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798289310.1,
-        "29721093257520358"
-      ],
       [
         1798291783.9,
         "1531883749056605"
@@ -2480,6 +2495,10 @@
       [
         1798375644.8,
         "1415898850473160"
+      ],
+      [
+        1798378126.9,
+        "2582579585569881"
       ]
     ]
   },
@@ -2759,6 +2778,10 @@
       ],
       [
         1798375651.1,
+        "ok"
+      ],
+      [
+        1798378153.5,
         "ok"
       ]
     ],
