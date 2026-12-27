@@ -94,6 +94,20 @@ def narration(item: dict) -> list:
             (done + .3, f"{n} maç sonunda zirvede {_race_leader(item)} var. " + _pick(rng, (
                 "Sezonu kim şampiyon bitirir?", "Bu koltuk bırakılır mı, yoruma yaz."))),
         ]
+    if kind in ("common", "value"):
+        import shorts_oyun_ek as e
+        ask = 3 * e._C_NAMES + e._C_THINK if kind == "common" else e._V_ASK
+        length = ask + (e._C_SHOW if kind == "common" else e._V_SHOW)
+        rounds = item["rounds"]
+        if kind == "common":
+            lines = [(.25, _pick(rng, ("Üç futbolcu, tek ortak kulüp. Bulabilir misin?",
+                                       "Bu üç isim aynı formayı giydi. Hangi kulüp?")))]
+            answers = [f"Cevap {r['club']}." for r in rounds]
+        else:
+            lines = [(.25, _pick(rng, ("Hangi kadro daha pahalı? Beş soruda test et.",
+                                       "Sence hangisi daha değerli? Beşte beş yapabilecek misin?")))]
+            answers = [f"{max(r, key=lambda t: t['deger'])['ad']}." for r in rounds]
+        return lines + [(n * length + ask + .1, a) for n, a in enumerate(answers)]
     return []
 
 

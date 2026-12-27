@@ -1,31 +1,64 @@
 name: YouTube Video Kontrolü
 
-# Yalnızca elle çalışır ve yalnız okur: videolar YouTube'da gerçekten herkese açık mı?
+# Yalnızca elle çalışır. kontrol: videolar YouTube'da gerçekten herkese açık mı (yalnız okur)?
+# kapak: yayınlanmış Shorts'lara özel kapak ekler (araclar/youtube_kapak.py; video silinmez).
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'İşlem'
+        required: false
+        type: choice
+        default: kontrol
+        options:
+          - kontrol
+          - kapak
       ids:
-        description: 'Video kimlikleri (virgülle)'
-        required: true
+        description: 'kontrol: video kimlikleri (virgülle)'
+        required: false
+        default: ''
         type: string
+      limit:
+        description: 'kapak: en yeni kaç video'
+        required: false
+        default: '100'
+        type: string
+      dry_run:
+        description: 'kapak denemesi: YouTube''a koyma, kapakları media dalına yaz'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write  # yalnız deneme kapakları media dalına gider
 
 jobs:
   kontrol:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q requests google-api-python-client google-auth-oauthlib
-      - name: Görünürlüğü oku
+      - run: pip install -q requests pillow numpy google-api-python-client google-auth-oauthlib
+      - name: YouTube
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_HANDLE: ${{ vars.YT_CHANNEL_HANDLE || 'mansetotesispor' }}
+          MODE: ${{ inputs.mode }}
           IDS: ${{ inputs.ids }}
-        run: python3 yt_uploader.py --check="$IDS"
+          LIMIT: ${{ inputs.limit }}
+          DRY: ${{ inputs.dry_run && 'dryrun_out' || '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$MODE" = "kapak" ]; then
+            python3 araclar/youtube_kapak.py --limit "$LIMIT" --dry-run "$DRY"
+            if [ -n "$DRY" ]; then
+              python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-kapak'), sep='\n')"
+            fi
+          else
+            python3 yt_uploader.py --check="$IDS"
+          fi

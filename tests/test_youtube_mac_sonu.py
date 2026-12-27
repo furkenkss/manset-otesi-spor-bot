@@ -27,7 +27,7 @@ class FakeUploader:
         self.calls = []
         self.last_error = ""
 
-    def upload_short(self, path, title, description="", tags=None, privacy=None):
+    def upload_short(self, path, title, description="", tags=None, privacy=None, thumbnail=""):
         assert Path(path).exists() and Path(path).read_bytes() == b"video", "kopya video yüklenmeli"
         self.calls.append({"title": title, "description": description, "tags": tags, "privacy": privacy})
         res = self.results.pop(0)

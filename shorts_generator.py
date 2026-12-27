@@ -38,6 +38,7 @@ except ImportError:
 
 import shorts_content
 import shorts_denetim
+import shorts_kanca
 import shorts_logo
 import shorts_oyun
 import shorts_siralama
@@ -1298,6 +1299,9 @@ def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: 
         item = {**item, "tespit": shorts_tespit.sentence(kind, item, now_tr)}
         meta = build_meta(kind, item)
         render(kind, item, out_path)
+        cover = os.path.splitext(out_path)[0] + "_kapak.jpg"
+        meta["thumbnail"] = shorts_kanca.cover(cover, kind, item, meta["title"])
+        shorts_kanca.add_hook(out_path, kind, item)
         add_subscribe_band(out_path)
         meta["denetim"] = shorts_denetim.audit(out_path, meta, item, published)
         if meta["denetim"]["ok"]:

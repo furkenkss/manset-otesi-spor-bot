@@ -29,6 +29,7 @@ import buffer_tiktok
 import kayit
 import shorts_content
 import shorts_denetim
+import shorts_kanca
 import shorts_oyun
 import shorts_tespit
 import tiktok_ozgun
@@ -178,6 +179,7 @@ def _produce(kind: str, item: dict, video, history) -> tuple:
                     import shorts_generator
                     shorts_generator.ALLOW_EDGE = False
                     shorts_generator.render(kind, item, str(raw))
+                shorts_kanca.add_hook(raw, kind, item)  # ilk kare TikTok profilinde kapak olur
             if kind != "game":  # slaytlı videonun anlatımı kendi içinde
                 voiced = bool(shorts_generator.last_voice)
                 if not voiced:  # sessiz slayt TikTok'ta izlenmez; kendi sesi olan oyun videosu gider

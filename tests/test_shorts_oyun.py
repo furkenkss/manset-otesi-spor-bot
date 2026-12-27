@@ -103,14 +103,14 @@ def test_race():
 
 def test_sira():
     order = o.game_order(["career:a", "sim:2026-12-20:x", "race:2026-12-21:tur.1:16", "quiz:1"])
-    assert order == ["logoquiz", "career", "sim", "race"]
+    assert order == ["common", "value", "logoquiz", "career", "sim", "race"]
     o.crest = lambda name, size, team_id=None: o.Image.new("RGBA", (size, size), (200, 30, 40, 255))
     hist, kinds = [], []
     for day in range(12):
         item = o.pick_game(hist, NOW + timedelta(days=day), get=fake_get(), derbies=list(o.PAIRS))
         hist.append(item["key"])
         kinds.append(item["type"])
-    assert kinds[:4] == list(o.GAMES) and all(a != b for a, b in zip(kinds, kinds[1:]))
+    assert kinds[:6] == list(o.GAMES) and all(a != b for a, b in zip(kinds, kinds[1:]))
 
 
 def test_derbi_yalniz_derbi_haftasinda():

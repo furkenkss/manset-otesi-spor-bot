@@ -95,6 +95,7 @@ import x_paylasim
 import silinen_esitle
 import youtube_mac_sonu
 import shorts_tespit
+import shorts_kanca
 import shorts_siralama
 import sports_history
 import match_day_card
@@ -7761,6 +7762,7 @@ def try_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
             print("[OYUN] Yeni içerik kalmadı; tur normal akışla sürüyor.")
             return False
         oyun_reels.shorts_oyun.build(item, OUTPUT_REEL, comment_cta=False)
+        shorts_kanca.add_hook(OUTPUT_REEL, "game", item)
         ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
         print(f"[OYUN] {item['title']} ({why})")
         if not ok:
@@ -7811,6 +7813,7 @@ def try_trial_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
             else:
                 print(f"[OYUN] {kind}: takım logosu inmedi, sıradaki tür.")
                 continue
+            shorts_kanca.add_hook(OUTPUT_REEL, "quiz" if kind == "quiz" else "game", item)
             ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
             print(f"[OYUN] {kind}: {item['title']} ({why})")
         except Exception as exc:
@@ -7878,6 +7881,7 @@ def try_quiz_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
             print("[QUIZ] Yeni soru kalmadı; tur normal akışla sürüyor.")
             return False
         quiz_reels.build(item, OUTPUT_REEL)
+        shorts_kanca.add_hook(OUTPUT_REEL, "quiz", item)
         ok, why = video_reels.verify_reel(OUTPUT_REEL, video_reels.probe_media(OUTPUT_REEL)["duration"])
         print(f"[QUIZ] {item['key']} ({why})")
         if not ok:

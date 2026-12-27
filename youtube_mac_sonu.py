@@ -36,6 +36,7 @@ KINDS = {"match_end", "match_flow", "goal_model"}  # goal_model: yalnız karış
 DEFAULT_DAILY_MAX = 4
 AUTH_PAUSE_H = 24
 MAX_RUN_AGE_SEC = 14 * 60      # spor_bot.yml süresi dolmadan bitsin
+HOOK_CENTER = 1420             # maç videosunda kanca skoru ve logoları örtmesin
 KEEP_DAYS = 30                 # yüklenen maç anahtarları bu kadar tutulur
 LIMIT_MARKERS = ("uploadLimitExceeded", "quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded")
 AUTH_MARKERS = ("invalid_grant", "invalid_client", "unauthorized_client", "beklenen kanala", "secret'ı eksik",
@@ -126,6 +127,19 @@ def _fallback(item: dict, why: str, telegram_fn) -> None:
         print(f"::warning::Maç sonu Shorts Telegram'a da gönderilemedi: {type(exc).__name__}")
 
 
+def _dress(item: dict) -> dict:
+    """YouTube kopyasına kapak ve kanca (shorts_kanca). Olmazsa video olduğu gibi yüklenir."""
+    try:
+        import shorts_kanca
+        data = {"teams": item["tags"]}
+        cover = shorts_kanca.cover(item["path"].with_name("kapak.jpg"), item["kind"], data, item["title"].split("|")[0].strip())
+        shorts_kanca.add_hook(item["path"], item["kind"], data, center=HOOK_CENTER)
+        return {"thumbnail": cover} if cover else {}
+    except Exception as exc:
+        print(f"::warning::Maç sonu Shorts kapağı/kancası eklenemedi: {type(exc).__name__}")
+        return {}
+
+
 def _error_kind(err: str) -> str:
     if any(m in err for m in LIMIT_MARKERS):
         return "limit"
@@ -177,10 +191,11 @@ def _process(posted_path: Path, telegram_fn, uploader) -> None:
             if used >= daily_max():
                 _fallback(item, f"günlük sınır doldu ({used}/{daily_max()})", telegram_fn)
                 continue
+            extra = _dress(item)
             try:
                 uploader.last_error = ""
                 url = uploader.upload_short(str(item["path"]), item["title"], item["description"],
-                                            tags=["Maç Sonu", "Futbol"] + item["tags"], privacy=privacy)
+                                            tags=["Maç Sonu", "Futbol"] + item["tags"], privacy=privacy, **extra)
             except Exception as exc:  # yükleyici hata yutmazsa da tur düşmez, video Telegram'a gider
                 uploader.last_error, url = type(exc).__name__, None
             if url:
