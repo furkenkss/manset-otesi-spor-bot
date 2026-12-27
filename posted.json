@@ -207,19 +207,11 @@
     "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
     "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz",
     "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301",
-    "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi"
+    "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi",
+    "https://www.sozcu.com.tr/gecen-sezon-super-lig-de-forma-giyen-yildiz-isim-hayatini-kaybetti-p394079",
+    "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı",
-      "title_orig": "Galatasaray'da flaş transfer gelişmesi! Resmi görüşmeler başladı",
-      "sum": "Galatasaray, ara transfer dönemi çalışmaları kapsamında CSKA Moskova forması giyen Matvey Kislyak'ın transferi için Rus kulübü ile resmi görüşmelere başladı. CSKA Moskova ilk görüşmede 21 yaşındaki oyuncu için 35 milyon avro bonservis bedel",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi",
-      "img": "https://iaaspr.tmgrup.com.tr/fb9197/1200/1200/283/0/957/675?u=https://iaspr.tmgrup.com.tr/2026/12/26/galatasarayda-flas-transfer-gelismesi-resmi-gorusmeler-basladi-1798282452794.jpg",
-      "d": "2026-12-26"
-    },
     {
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
@@ -393,6 +385,14 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi",
       "img": "https://iaaspr.tmgrup.com.tr/486540/1200/1200/115/0/648/533?u=https://iaspr.tmgrup.com.tr/2026/12/27/anadolu-efes-jordan-loydla-yollarini-ayirdi-1798363021684.jpeg",
       "d": "2026-12-27"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown",
+      "sum": "Süper Lig'in 16 haftalık ilk bölümünde Fenerbahçeli futbolcular toplam 1 kırmızı ve 28 sarı kart gördü. Galatasaray derbisinde kırmızı kart gören Archie Brown, Profesyonel Futbol Disiplin Kurulu tarafından 3 maçla cezalandırıldı. Mason Gree",
+      "link": "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -457,14 +457,14 @@
     "2026-12-27": {
       "reels": 4,
       "posts": 4,
-      "stories": 8,
+      "stories": 9,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-27T14:27:49.510038+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "A Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -866,6 +866,19 @@
         "yollarını"
       ],
       "title": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı!"
+    },
+    {
+      "ts": 1798371724.3430147,
+      "kw": [
+        "archie",
+        "brown",
+        "bölümünün",
+        "fenerbahçe",
+        "hırçın",
+        "ligin",
+        "oyuncusu"
+      ],
+      "title": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown"
     }
   ],
   "posted_scores": [
@@ -928,7 +941,7 @@
     "0924": 1798363489.9549537,
     "breaking-09": 1798276854.8964174,
     "breaking-10": 1798367035.3834772,
-    "1139": 1798285210.435777,
+    "1139": 1798371581.4156651,
     "breaking-12": 1798287828.0828044,
     "1732": 1798306378.7534807,
     "breaking-18": 1798309426.5054233,
@@ -949,10 +962,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798198555.0,
-        "feed"
-      ],
       [
         1798199165.8,
         "story"
@@ -1244,6 +1253,10 @@
       [
         1798371082.3,
         "feed"
+      ],
+      [
+        1798371724.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1385,12 +1398,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı",
-      "s": "Süper Lig'in 16 haftalık ilk bölümünde Trabzonspor'da 23 farklı oyuncu görev yaptı. Kaleci Andre Onana, 16 maçın tamamında sahada kalarak 1440 dakikayla takımda en fazla süre alan isim oldu. Onana'yı Stefan Savic 1349 dakika ve Chibuke Nwai",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı",
@@ -1686,6 +1693,13 @@
       "s": "Anadolu Efes Basketbol Takımı, 2025-2026 sezonundan beri takımda forma giyen ABD'li oyun kurucu Jordan Loyd ile yollarını ayırdığını duyurdu. Kulüp, oyuncuya katkılarından dolayı teşekkür ederek kariyerinde başarılar diledi. Ayrılığın ardın",
       "c": "BASKETBOL",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown",
+      "s": "Süper Lig'in 16 haftalık ilk bölümünde Fenerbahçeli futbolcular toplam 1 kırmızı ve 28 sarı kart gördü. Galatasaray derbisinde kırmızı kart gören Archie Brown, Profesyonel Futbol Disiplin Kurulu tarafından 3 maçla cezalandırıldı. Mason Gree",
+      "c": "SÜPER LİG",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1721,8 +1735,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 60,
-      "other": 28
+      "publish": 63,
+      "other": 29
     }
   },
   "video_specials": {
@@ -2186,9 +2200,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 16,
+        "onay": 17,
         "duzeltme": 3,
-        "ikinci": 4
+        "ikinci": 5
       }
     },
     "listeler": [
@@ -2312,6 +2326,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
