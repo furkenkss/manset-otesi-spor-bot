@@ -91,6 +91,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `x_analiz.py` | **X günlük ilgi analizi (furkan 26.12.2026; iki repoda aynı dosya):** günde bir kez kendi X gönderilerimizin Buffer ölçümleri (≥10 ölçülmüş gönderi olunca) + Google Trendler TR akışı → Gemini ile en çok 4 maddelik yazım notu, `x_paylasim.compose` istemine girer (bilgi ekleyemez, gündem etiketi yok). Başkalarının X gönderileri/gündemi ücretli, okunmaz. Durum `posted.json` > `x_paylasim.analiz`, özet `bildirim_kaydi.jsonl` |
 | `.claude/agents/` | Geliştirme yardımcıları (botlar kullanmaz; iki repoda aynı): Ozan `kod-inceleyici`, Melis `buyume-stratejisti`, Koray `gorsel-denetci`, Sevgi `anahtar-bekcisi` (Haiku, diğerleri Sonnet). Yalnız kullanıcı isteyince çağrılır. msitarzewski/agency-agents'tan uyarlandı, MIT lisansı aynı klasörde |
 | `.claude/rules/sade-kod.md` | Sade kod kuralı (ponytail'den uyarlandı, yalnız metin; iki repoda aynı) |
+| `.claude/skills/youtube-shorts/` | Shorts başlık/ilk kare/ölçüm kontrol listesi (yalnız metin, botlar okumaz; MIT kaynaklardan uyarlandı) |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |
 
 ## Workflow'lar (`.github/workflows/`)
