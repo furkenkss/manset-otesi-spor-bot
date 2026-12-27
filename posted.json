@@ -481,14 +481,14 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 9,
+      "reels": 10,
       "posts": 8,
       "stories": 15,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-27T20:40:24.354621+03:00",
+  "last_post_iso": "2026-12-27T22:12:59.193461+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
   "last_source": "Anadolu Ajansı",
   "last_category": "KADIN VOLEYBOLU",
@@ -942,7 +942,7 @@
     "1324": 1798377884.3840086,
     "breaking-14": 1798380655.7768252,
     "1427": 1798381677.276837,
-    "1912": 1798312370.5867372,
+    "1912": 1798398779.2074728,
     "0542": 1798350199.6696248,
     "0612": 1798351968.1798098,
     "1242": 1798375375.1341617,
@@ -1284,6 +1284,10 @@
       [
         1798397071.9,
         "story"
+      ],
+      [
+        1798398980.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1298,7 +1302,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "36af60017d",
+    "last_tagset": "4c96bf6607",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
@@ -1387,6 +1391,10 @@
       [
         1798396911.9,
         "e271cddb05abde0f"
+      ],
+      [
+        1798398980.7,
+        "9b8589f77634a12d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1771,8 +1779,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 146,
-      "other": 55
+      "publish": 150,
+      "other": 56
     }
   },
   "video_specials": {
@@ -2236,9 +2244,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 35,
+        "onay": 36,
         "duzeltme": 3,
-        "ikinci": 26,
+        "ikinci": 27,
         "engel": 8,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 2,
@@ -2479,6 +2487,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "1. Fenerbahçeli Archie Brown 3 maç men cezası aldı. Galatasaray derbisinde kırmızı kart gören İngiliz futbolcu, takımın ligin ilk bölümündek"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2587,14 +2600,11 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-26": 1
+      "2026-12-27": 1
     },
-    "no": 5,
-    "last": "2026-12-26",
+    "no": 6,
+    "last": "2026-12-27",
     "recent": [
-      "Trabzonspor, Süper Lig'de 218 gün sonra sahasında kaybetti",
-      "NBA'de tarihi gece: Klay Thompson 3 bin barajını aştı, Doncic Lakers'ı sırtladı",
-      "Fenerbahçe'de korkutan sakatlık: Hastaneye kaldırıldı",
       "Fenerbahçe'ye Arsenal'den transfer yanıtı. Cristhian Mosquera için resmi açıklama",
       "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
       "UEFA Başkanı Ceferin, Rusya'nın men edilmesi için \"siyasi baskı\" gördüklerini söyledi",
@@ -2606,7 +2616,10 @@
       "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
       "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
       "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
-      "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi"
+      "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
+      "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown",
+      "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi",
+      "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi"
     ]
   },
   "deger_siralamasi": {
