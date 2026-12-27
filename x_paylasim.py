@@ -171,6 +171,40 @@ def x_text(caption: str) -> str:
 _ITEM_RE = re.compile(r"^(\d{1,2})\.\s+(\S.*)$")
 
 
+_SCORE_RE = re.compile(r"(?<![\d.])\d{1,3}\s?-\s?\d{1,3}(?![\d.])|(?<!\d)\d{2}:\d{2}(?!\d)")
+
+
+def _score_thread(caption: str) -> list[str]:
+    """Uzun skor/fikstür listesi: 280'de kesilmesin, satırlar dizi hâlinde hepsi gitsin. Kısaysa ya da liste değilse []."""
+    lines = []
+    for line in (caption or "").split("\n"):
+        line = line.strip()
+        if line.startswith(("#", "@")) or _CTA_RE.search(line) or line.endswith("?"):
+            continue
+        lines.append(_PREFIX_RE.sub(lambda p: p.group(1) + " ", line))
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    if weight(text) <= LIMIT or sum(bool(_SCORE_RE.search(l)) for l in lines) < 6:
+        return []
+    parts, current = [], ""
+    for block in text.split("\n\n"):               # lig başlığı maçlarından ayrılmasın
+        joined = f"{current}\n\n{block}" if current else block
+        if weight(joined) <= LIMIT:
+            current = joined
+            continue
+        if current:
+            parts.append(current)
+        current = ""
+        for line in block.split("\n"):
+            joined = f"{current}\n{line}" if current else line
+            if weight(joined) <= LIMIT:
+                current = joined
+            else:
+                parts.append(current)
+                current = line
+    parts.append(current)
+    return [p for p in parts if p and weight(p) <= LIMIT][:12]
+
+
 def x_thread(caption: str) -> list[str]:
     """Toplu manşet açıklaması (1. başlık + bilgi satırı) 280'e sığmaz: her madde dizide ayrı gönderi olur
     (furkan 27.12.2026: "bu tip haberlerde de içeriği ekle"). Liste değilse []."""
@@ -187,8 +221,8 @@ def x_thread(caption: str) -> list[str]:
             current.append(line)
         elif not items and not head:
             head = _PREFIX_RE.sub(lambda p: p.group(1) + " ", line).strip()
-    if len(items) < 3 or not any(len(i) > 1 for i in items):
-        return []
+    if len(items) < 3:
+        return _score_thread(caption)
     parts = []
     for n, item in enumerate(items, 1):
         title, info = item[0], " ".join(item[1:])

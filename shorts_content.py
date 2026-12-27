@@ -20,6 +20,7 @@ import match_day_card
 import match_preview
 import shorts_logo
 import shorts_oyun
+import isimsiz
 import site_artigi
 import sports_history
 import takim_logo
@@ -179,7 +180,7 @@ def pick_news(posted: dict, history: set, now_tr: datetime) -> dict | None:
             if not title or key == "news:" or key in used or _bad_chars(title):
                 continue
             summary = _clean_summary(item.get("s", ""), title)
-            if len(summary) < MIN_SUMMARY:
+            if len(summary) < MIN_SUMMARY or isimsiz.says_nothing(title, summary):   # ne dendiği yoksa video da boş olur
                 continue
             return {"title": title, "summary": summary, "category": _clean_text(item.get("c")), "key": key}
     except Exception as exc:
@@ -376,6 +377,8 @@ def build_news_script(news: dict) -> dict | None:
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
                 script = _validate_script(json.loads(text), news)
                 if script:
+                    if news["summary"] not in script["description"]:   # açıklamada haberin ayrıntısı da dursun (furkan 27.12.2026)
+                        script["description"] = f"{script['description']}\n\n{news['summary']}"
                     return script
             except Exception as exc:
                 print(f"Shorts senaryosu okunamadı: {str(exc)[:80]}")
