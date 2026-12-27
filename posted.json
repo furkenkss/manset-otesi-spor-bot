@@ -235,18 +235,10 @@
     "https://www.sozcu.com.tr/potada-galatasaray-fenerbahce-derbisinde-ortalik-karisti-oyun-durdu-devreye-aziz-yildirim-girdi-p394136",
     "https://www.aa.com.tr/tr/spor/kadinlar-basketbolu-turkiye-kupasi-finali-olaylar-nedeniyle-ertelendi/4172647",
     "https://ajansspor.com/haber/derbide-ortalik-karisti-parke-yandi-final-ertelendi-742227",
-    "https://www.hurriyet.com.tr/sporarena/galatasaray-fenerbahce-arasinda-olayli-final-aziz-yildirim-tribune-cikti-derbi-ertelendi-43428970"
+    "https://www.hurriyet.com.tr/sporarena/galatasaray-fenerbahce-arasinda-olayli-final-aziz-yildirim-tribune-cikti-derbi-ertelendi-43428970",
+    "https://www.aa.com.tr/tr/spor/melissa-vargas-yilin-kadin-voleybolcusu-secildi/4172297"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Manchester City, Haaland ve Doku ile 3 puanı kaptı",
-      "sum": "İngiltere Premier Lig'in 17. haftasında Manchester City, deplasmanda Newcastle United'ı 2-1 yendi. Manchester City'nin gollerini 17. dakikada Erling Haaland ve 44. dakikada Jeremy Doku atarken, Newcastle United'ın tek golü 41. dakikada Jaco",
-      "link": "https://www.ntvspor.net/futbol/galeri-manchester-city-haaland-ve-doku-ile-3-puani-kapti-435427",
-      "img": "https://images.ntvspor.net/images/haaland-342010.JPG",
-      "d": "2026-12-27"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -419,6 +411,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-joao-pedro-coventry-karsisinda-firtina-gibi-esti-chelsea-deplasmandan-3-puanla-dondu-435459",
       "img": "https://images.ntvspor.net/images/chelsea-380748.JPG",
       "d": "2026-12-27"
+    },
+    {
+      "category": "KADIN VOLEYBOLU",
+      "source": "Anadolu Ajansı",
+      "title": "Melissa Vargas yılın kadın voleybolcusu seçildi",
+      "sum": "Milli voleybolcu Melissa Vargas, Volleyball World tarafından 2026 yılının en iyi kadın voleybolcusu seçildi. Vargas, 2026 yılında ay-yıldızlı formayla Avrupa Şampiyonası ve Milletler Ligi'nde şampiyonluk yaşayarak her iki organizasyonda da ",
+      "link": "https://www.aa.com.tr/tr/spor/melissa-vargas-yilin-kadin-voleybolcusu-secildi/4172297",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -483,14 +483,14 @@
     "2026-12-27": {
       "reels": 9,
       "posts": 7,
-      "stories": 13,
+      "stories": 14,
       "breaking": 2
     }
   },
   "last_post_iso": "2026-12-27T20:40:24.354621+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "KADIN VOLEYBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -563,17 +563,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798309765.957052,
-      "kw": [
-        "basket",
-        "beşiktaş",
-        "fuzul",
-        "körfez",
-        "sonucu"
-      ],
-      "title": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)"
-    },
     {
       "ts": 1798310445.982849,
       "kw": [
@@ -911,6 +900,18 @@
         "pedro"
       ],
       "title": "Joao Pedro, Coventry karşısında fırtına gibi esti"
+    },
+    {
+      "ts": 1798396287.2073724,
+      "kw": [
+        "kadın",
+        "melissa",
+        "seçildi",
+        "vargas",
+        "voleybolcusu",
+        "yılın"
+      ],
+      "title": "Melissa Vargas yılın kadın voleybolcusu seçildi"
     }
   ],
   "posted_scores": [
@@ -961,7 +962,7 @@
     "1642": 1798389771.1126983,
     "0742": 1798357368.3714406,
     "1727": 1798392518.5591142,
-    "1827": 1798309666.3261805,
+    "1827": 1798396068.7418284,
     "0912": 1798362768.8632476,
     "1942": 1798314188.7691743,
     "1039": 1798367987.028405,
@@ -994,10 +995,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798223372.4,
-        "story"
-      ],
       [
         1798224019.0,
         "feed"
@@ -1289,6 +1286,10 @@
       [
         1798393886.5,
         "feed"
+      ],
+      [
+        1798396286.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1430,12 +1431,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Galatasaray Başkanı Dursun Özbek, teknik direktör Okan Buruk ile yola devam edeceklerini açıkladı",
-      "s": "Galatasaray Başkanı Dursun Özbek, Ekol TV'de yaptığı açıklamalarda takımın teknik direktörü Okan Buruk'un geleceği hakkında da konuştu. 2022'de Okan Hoca ile konuşurken, başkan olduktan sonra buluştuk, 'Bak Okan Hoca, benim için en önemli ş",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-25",
       "t": "İstanbulspor'da Aytaç Kara ile yollar ayrıldı",
@@ -1744,6 +1739,13 @@
       "s": "İngiltere Premier Lig'in 17. haftasında Chelsea, deplasmanda Coventry City'yi 3-1 yendi. Chelsea'nin gollerini 7, 56 ve 62. dakikalarda hat-trick yapan Joao Pedro attı. Coventry'nin tek golünü ise 76. dakikada Ephron Mason-Clark kaydetti. B",
       "c": "AVRUPA",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Melissa Vargas yılın kadın voleybolcusu seçildi",
+      "s": "Milli voleybolcu Melissa Vargas, Volleyball World tarafından 2026 yılının en iyi kadın voleybolcusu seçildi. Vargas, 2026 yılında ay-yıldızlı formayla Avrupa Şampiyonası ve Milletler Ligi'nde şampiyonluk yaşayarak her iki organizasyonda da",
+      "c": "KADIN VOLEYBOLU",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1779,8 +1781,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 121,
-      "other": 50
+      "publish": 124,
+      "other": 51
     }
   },
   "video_specials": {
@@ -2244,9 +2246,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 32,
+        "onay": 33,
         "duzeltme": 3,
-        "ikinci": 23,
+        "ikinci": 24,
         "engel": 8,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 2,
@@ -2472,6 +2474,11 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Joao Pedro, Coventry karşısında fırtına gibi esti"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "Melissa Vargas yılın kadın voleybolcusu seçildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
