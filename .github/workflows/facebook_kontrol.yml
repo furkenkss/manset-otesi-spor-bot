@@ -2,6 +2,12 @@
 name: Facebook token kontrolü
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "kontrol: token · izlenme: video izlenmelerini listele"
+        type: choice
+        options: [kontrol, izlenme]
+        default: kontrol
 permissions:
   contents: read
 jobs:
@@ -17,4 +23,4 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
-        run: python3 araclar/facebook_kontrol.py
+        run: python3 araclar/facebook_${{ inputs.mode }}.py

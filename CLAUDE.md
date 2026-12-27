@@ -104,7 +104,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - Telegram köprüsü ve `GH_SYNC_PAT` haber reposundadır; o köprü bu repoyu da günceller.
 - `youtube_kontrol.yml`: yalnız elle, yalnız okur. Verilen video kimliklerinin YouTube'daki gerçek görünürlüğünü yazar (`yt_uploader.py --check`).
 - `gonderi_sil.yml`: yalnız elle. `araclar/gonderi_sil.py` verilen Instagram kısa kodlarını ve Facebook video kimliklerini SİLER (geri alınamaz; yalnız kullanıcı isteyince). Instagram silme `instagram_manage_contents` izni ister.
-- `facebook_kontrol.yml`: yalnız elle. `araclar/facebook_kontrol.py` `FB_PAGE_TOKEN` ve `IG_ACCESS_TOKEN` için sayfa bağı, izin ve bitiş tarihini kontrol eder; yalnız okur, token yazdırmaz.
+- `facebook_kontrol.yml`: yalnız elle. `araclar/facebook_kontrol.py` `FB_PAGE_TOKEN` ve `IG_ACCESS_TOKEN` için sayfa bağı, izin ve bitiş tarihini kontrol eder; yalnız okur, token yazdırmaz. `mode=izlenme` (`araclar/facebook_izlenme.py`) sayfadaki videoların izlenmesini kayda yazar (yalnız okur, hep başarılı biter). 27.12.2026 ölçümü: 11:00 TSİ'den sonraki ilk 5-6 video ~200+ izlenme alıyor, sonrakiler 0-10 (neden Meta'da belgelenmiş değil).
 - `bot_durum.yml`: yalnız elle (workflow_dispatch). `araclar/bot_durum.py --actions --telegram` iki botun durumunu (kısıt/ısınma/gece/API engeli, son ve sıradaki paylaşım, son 24 saatin hatalı turları: canlı mı deneme mi) Telegram'a yollar. Yalnız okur; kurallar `account_guard.py`'den okunur, orada sabit adı değişirse rapor bilinen değere düşer.
 
 ## Telegram'a kendiliğinden bildirim yok (furkan 24.12.2026)
