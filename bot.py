@@ -8270,7 +8270,7 @@ def run_match_drawing_demo(now_tr: datetime, date_str: str, data: dict) -> bool:
         return False
     evs = []
     for sport, lg, lg_label, _t in VIDEO_MATCH_LEAGUES:
-        for back in range(0, 17):
+        for back in range(0, 4):
             d = (now_tr - timedelta(days=back)).strftime("%Y%m%d")
             for ev in fetch_espn_scoreboard(sport, lg, d):
                 txt = f"{ev['home']} {ev['away']}".lower()
