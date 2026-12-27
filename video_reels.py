@@ -34,6 +34,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import takim_logo
 from contrast import readable_on_dark, text_on
+import hf_kart
 import kalite
 
 W, H = 1080, 1920
@@ -727,6 +728,11 @@ def compose_overlay_with_shade(text_png: Path, out_png: Path) -> Path:
 _TRANSITIONS = ("slideleft", "smoothleft", "fade", "wipeup", "circleopen", "slideup", "fadeblack")
 
 
+def _still(path, duration: float) -> list:
+    """Sabit PNG katmanı döngüye alınır; hareketli katman (MOV) olduğu gibi okunur."""
+    return [] if str(path).endswith(".mov") else ["-loop", "1", "-t", f"{duration:.2f}"]
+
+
 def compose_segments_reel(segments: list[dict], out_mp4: Path, music_m4a: Path, duration: float,
                           accent_hex: str = "0xD61F26", global_png: Path | None = None,
                           xfade: float = 0.35) -> Path:
@@ -763,7 +769,8 @@ def compose_segments_reel(segments: list[dict], out_mp4: Path, music_m4a: Path, 
             oin.append(None)
     g_idx = None
     if global_png:
-        cmd += ["-loop", "1", "-t", f"{duration:.2f}", "-i", str(global_png)]
+        global_png = hf_kart.moving(global_png, duration)
+        cmd += [*_still(global_png, duration), "-i", str(global_png)]
         g_idx = idx
         idx += 1
     cmd += ["-i", str(music_m4a)]
@@ -899,7 +906,9 @@ def build_stock_news_reel(article: dict, out_mp4: Path, *, text_overlay_fn, quer
     try:
         txt = work / "text_overlay.png"
         text_overlay_fn(txt)
-        ov = compose_overlay_with_shade(txt, work / "overlay_full.png")
+        ov = hf_kart.moving(txt, duration, base=_shade_layer())
+        if ov == txt:  # hareketlendirilemedi: gölgeli sabit katman
+            ov = compose_overlay_with_shade(txt, work / "overlay_full.png")
         badge = build_badge_png(work / "badge.png")
         music = work / "music.m4a"
         music_rec = prepare_music(music, duration, synth_wav_fn, data, profile)
@@ -929,7 +938,7 @@ def _compose_with_persistent_overlay(segs, overlay_png, out_mp4, music, duration
         if cd and cd < seg_len + 0.3:
             cmd += ["-stream_loop", "-1"]
         cmd += ["-ss", f"{start:.2f}", "-t", f"{seg_len + 0.3:.2f}", "-i", str(s["clip"])]
-    cmd += ["-loop", "1", "-t", f"{duration:.2f}", "-i", str(overlay_png)]
+    cmd += [*_still(overlay_png, duration), "-i", str(overlay_png)]
     cmd += ["-loop", "1", "-t", f"{duration:.2f}", "-i", str(badge_png)]
     cmd += ["-i", str(music)]
     cmd += ["-f", "lavfi", "-i", f"color=c={accent_hex}:s={W}x10:d={duration:.2f}:r={FPS}"]
@@ -945,7 +954,8 @@ def _compose_with_persistent_overlay(segs, overlay_png, out_mp4, music, duration
         fc.append(f"[{last}][s{i}]xfade=transition={random.choice(_TRANSITIONS)}:duration={xfade:.3f}:"
                   f"offset={i * (seg_len - xfade):.3f}[x{i}]")
         last = f"x{i}"
-    fc.append(f"[{o}:v]format=rgba,fade=t=in:st=0.1:d=0.4:alpha=1[ov]")
+    fade = ",fade=t=in:st=0.1:d=0.4:alpha=1" if _still(overlay_png, duration) else ""  # hareketli yazı ilk karede görünür
+    fc.append(f"[{o}:v]format=rgba{fade}[ov]")
     fc.append(f"[{last}][ov]overlay=0:0:format=auto[v1]")
     fc.append(f"[v1][{b}:v]overlay=0:0:format=auto[v2]")
     fc.append(f"[v2][{bar}:v]overlay=x='-W+(W*t/{duration:.2f})':y=H-10:format=auto,format=yuv420p[v]")

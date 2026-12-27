@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute;left:0;top:0;display:block}
+</style></head>
+<body>
+<div id="root" data-composition-id="v" data-start="0" data-width="1080" data-height="1920" data-duration="0"></div>
+<script src="gsap.min.js"></script>
+<script>
+const D=__DATA__, DUR=D.duration, root=document.querySelector("#root");
+const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
+const img=(src,y,id)=>{const im=document.createElement("img"); im.className="a"; im.id=id; im.src=src; im.style.top=y+"px"; root.appendChild(im);};
+if(D.base) img("zemin.png",0,"z");
+let n=0;
+D.layers.forEach(([src,y],i)=>{
+  img(src,y,"k"+i);
+  // ilk karede her yazı okunur (kanca): dilimler yalnız kayıp vurgu yapar; üstteki degradeli marka şeridi durur
+  if(y>=200){
+    const t=.12*n++;
+    tl.fromTo("#k"+i,{x:-55},{x:0,duration:.5,ease:"back.out(1.8)"},t);
+    tl.fromTo("#k"+i,{scale:1,transformOrigin:"70px 50%"},{scale:1.06,duration:.2,yoyo:true,repeat:1,immediateRender:false,ease:"power2.out"},.7+t);
+  }
+});
+window.__timelines=window.__timelines||{};window.__timelines["v"]=tl;
+</script>
+</body></html>
