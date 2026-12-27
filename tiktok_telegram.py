@@ -33,6 +33,7 @@ import kapak
 import shorts_kanca
 import shorts_oyun
 import shorts_tespit
+import tema
 import tiktok_ozgun
 
 HISTORY_PATH = Path(__file__).with_name(".tiktok_history.json")
@@ -194,6 +195,7 @@ def _produce(kind: str, item: dict, video, history) -> tuple:
                 voiced = tiktok_ozgun.add_voice(raw, item, ready)
             caption = build_caption(short_caption_item(kind, item), voiced)
             fit_for_tiktok(ready, video, still_edge=item.get("type") == "sim")
+            tema.video(video, caption)
         title = short_caption_item(kind, item)["title"]
         meta = {"kind": kind, "title": title, "description": caption, "key": item["key"]}
         return caption, shorts_denetim.audit(video, meta, item, history)

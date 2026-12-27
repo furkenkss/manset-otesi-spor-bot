@@ -87,6 +87,7 @@ import mac_sonu_video
 import hf_sahne
 import mac_sonu_hf
 import post_reels
+import tema
 import dikey_kart
 import spor_gorseli
 import caption_label
@@ -6572,6 +6573,31 @@ def _skip_feed_turn() -> None:
     son_denetim.skip_turn()
 
 
+def _tema_text(caption: str) -> str:
+    """Özel gün çerçevesinin hassas haber denetimine bakacağı metin."""
+    a = son_denetim.current_article or {}
+    return f"{caption} {a.get('title', '')} {a.get('summary', '')}"
+
+
+def _tema_url(url: str, caption: str = "", default: Path | None = None) -> str:
+    """Özel gün teması (tema.py): görseli ve varsa 9:16 eşini temalayıp yeniden yükler. Tema yoksa adres aynen döner."""
+    local = _HOSTED_LOCAL_PATHS.get(url) or default
+    text = _tema_text(caption)
+    if not local or not tema.current(text):
+        return url
+    twin = post_reels.dikey(local)
+    if not tema.image(local, text) and not tema.done(local):
+        return url
+    if twin:
+        tema.image(twin, text)
+        post_reels.dikey_kaydet(local, twin)
+    try:
+        return upload_to_imgbb(Path(local))
+    except Exception as exc:  # tema yayını düşürmez
+        print(f"::warning::Temalı görsel yüklenemedi, temasız adresle devam: {str(exc)[:160]}")
+        return url
+
+
 def publish_feed_post(image_url: str, caption: str):
     # --- 7 AJANLI YÖNETİM KURULU (YAYIN ÖNCESİ: DENİZ, KEREM, ECE, KAAN) ---
     try:
@@ -6596,6 +6622,7 @@ def publish_feed_post(image_url: str, caption: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Post).")
         return False
+    image_url = _tema_url(image_url, caption, POST_IMAGE)
     _reels = _kart_reels("post", [image_url], caption, POST_IMAGE)  # her tek Post Reels olarak çıkar
     if _reels is not None:
         return _reels
@@ -6672,6 +6699,7 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
         return ""
+    image_urls = [_tema_url(u, caption) for u in image_urls]
     if as_reel:
         _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
         if _reels is not None:
@@ -6807,6 +6835,12 @@ def publish_story(image_url: str):
     if _PUBLISH_HALTED:
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Story).")
         return False
+    image_url = _tema_url(image_url, "", STORY_IMAGE)
+    for card in cards or []:
+        tema.image(card, _tema_text(""))
+    if clip:
+        tema.video(clip[0], _tema_text(""))
+        tema.image(clip[1], _tema_text(""))
     video_url = _story_clip(clip[0]) if clip else _story_video(cards)
     if video_url and clip:
         cards = [clip[1]]
@@ -6889,6 +6923,13 @@ def publish_reel(video_url: str, caption: str, kart: tuple | None = None, cover:
             cover_file = cover or None
         else:
             cover_file = kapak.build(OUTPUT_REEL, REEL_COVER, profile="sport", **cover) if cover else None
+        if not kart:  # özel gün çerçevesi; karttan üretilen videoda kartlar zaten temalı
+            _text = _tema_text(caption or "")
+            if caption is not None and GITHUB_REPOSITORY and (tema.video(OUTPUT_REEL, _text) or tema.done(OUTPUT_REEL)):
+                video_url = publish_media(OUTPUT_REEL, GITHUB_REPOSITORY)
+                time.sleep(15)
+                if cover_file:
+                    tema.image(cover_file, _text)
         caption = _final_gate(kart[0], caption, kart[1], kart[2]) if kart else _final_gate("reel", caption, **({"cover": cover_file} if cover_file else {}))
     if caption is None or not _pre_publish_gate("Reels"):
         return False

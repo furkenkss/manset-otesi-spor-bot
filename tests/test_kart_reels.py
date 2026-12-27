@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT))
 os.environ.setdefault("IG_USER_ID", "123")
 os.environ.setdefault("IG_ACCESS_TOKEN", "tok")
 os.environ.pop("FREESOUND_API_KEY", None)
+os.environ["TEMA"] = "0"  # özel gün çerçevesi görsel adreslerini değiştirir (tests/test_tema.py ayrı)
 import bot, account_guard, post_reels, son_denetim, video_reels  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
