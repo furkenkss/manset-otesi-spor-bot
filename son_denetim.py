@@ -410,6 +410,8 @@ HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MA
 fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması.
 Maç sonucu kartında gollerin iki sütuna ayrılması (solda ev sahibi, sağda deplasman); toplam gol iki sütunun toplamıdır.
+Zirve yarışı animasyonunda sıralama değişirken iki takım satırının anlık üst üste gelmesi ve en alttaki satırın girip çıkarken
+silik ya da yarım görünmesi.
 Kaydırmalı maç listesinde maçların ülke ülke sayfalara bölünmesi (bir sayfadaki maç sayısının başlıktaki toplamdan az olması).
 Soru, tahmin ve simülasyon oyunlarında gizlenen cevap, soru işareti ya da silüet; oyunun kendi (kurgu) skoru.
 Oyun videosunun ilk karesinde içeriğin üstünü örten büyük kırmızı kanca bandı (meydan okuma cümlesi).
