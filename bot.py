@@ -77,6 +77,7 @@ from gemini_client import generate_content
 from media_host import publish_media
 from category_desks import desk_review
 import isimsiz
+import ozet_satiri
 import spor_metin
 import account_guard
 import deneme_reels
@@ -8192,7 +8193,9 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
                 photo_for=_list_item_photo,
                 logos_for=lambda it: takim_logo.news_logos(it.get("title", ""), it.get("sum", "")))
             if res:
-                cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n".join(f"{n}. {it['title']}" for n, it in enumerate(items, 1))
+                lines = [ozet_satiri.content_line(it["title"], it.get("sum") or it.get("summary", "")) for it in items]   # başlık tek başına yetmez
+                cap = ("[GÜNÜN SPOR GÜNDEMİ]\n\n" + "\n\n".join(f"{n}. {it['title']}" + (f"\n{line}" if line else "")
+                                                              for n, (it, line) in enumerate(zip(items, lines), 1))
                        + "\n\nBugünün en büyük spor haberi hangisiydi?\n\n"
                        "@mansetotesispor\n#spor #futbol #günözeti #ManşetÖtesiSpor")
                 if _publish_video_special(data, now_tr, cap, res, "day_list"):
