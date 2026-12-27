@@ -490,6 +490,12 @@
       "stories": 15,
       "breaking": 2,
       "originals": 1
+    },
+    "2026-12-28": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2026-12-27T23:39:45.743099+03:00",
@@ -564,7 +570,8 @@
       "story_mac|22:00|crystal palace|arsenal",
       "matchday",
       "nba_fixture_night",
-      "original_pm"
+      "original_pm",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
@@ -946,7 +953,7 @@
     "1039": 1798367987.028405,
     "1127": 1798370869.5258746,
     "2039": 1798403985.7556944,
-    "2117": 1798319883.9316654,
+    "2117": 1798406267.5842905,
     "1313": 1798377230.378673,
     "breaking-08": 1798359823.9245358,
     "0924": 1798363489.9549537,
@@ -974,10 +981,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798233614.3,
-        "story"
-      ],
       [
         1798234939.0,
         "feed"
@@ -1265,6 +1268,10 @@
       [
         1798404257.9,
         "feed"
+      ],
+      [
+        1798406421.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1761,8 +1768,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 0,
-      "other": 4
+      "publish": 4,
+      "other": 5
     }
   },
   "video_specials": {
@@ -2356,251 +2363,26 @@
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 2,
           "try_trial_game_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
         }
+      },
+      "2026-12-28": {
+        "onay": 1
       }
     },
     "listeler": [
       {
-        "gun": "2026-12-27",
+        "gun": "2026-12-28",
         "maclar": [
-          "beşiktaşfuzulkörfezbasket10187beşiktaşfuzulkörfezbasket10187"
-        ]
-      },
-      {
-        "gun": "2026-12-27",
-        "maclar": [
-          "astonvilla20leedsunitedastonvilla20leedsunited",
-          "everton02sunderlandeverton02sunderland",
-          "fulham04brightonfulham04brighton",
-          "hullcity11liverpoolhullcity11liverpool",
-          "newcastle12mancitynewcastle12mancity",
-          "tottenham10bournemouthtottenham10bournemouth",
-          "ıpswichtown00brentfordipswichtown00brentford"
-        ]
-      },
-      {
-        "gun": "2026-12-27",
-        "maclar": [
-          "grizzlies122100clippersgrizzlies122100clippers",
-          "hornets111107hawkshornets111107hawks",
-          "pacers118114jazzpacers118114jazz",
-          "pelicans110113netspelicans110113nets",
-          "pistons115106bullspistons115106bulls",
-          "raptors8494magicraptors8494magic",
-          "suns109117maverickssuns109117mavericks",
-          "trailblazers113123wizardstrailblazers113123wizards"
-        ]
-      },
-      {
-        "gun": "2026-12-27",
-        "maclar": [
-          "coventrychelseacoventrychelsea",
-          "crystalpalacearsenalcrystalpalacearsenal",
-          "manunitednotforestmanunitednotforest"
-        ]
-      },
-      {
-        "gun": "2026-12-27",
-        "maclar": [
-          "atlantahawkssanantoniospursatlantahawkssanantoniospurs",
-          "brooklynnetsnewyorkknicksbrooklynnetsnewyorkknicks",
-          "charlottehornetsmiamiheatcharlottehornetsmiamiheat",
-          "memphisgrizzlieslosangeleslakersmemphisgrizzlieslosangeleslakers",
-          "milwaukeebucksorlandomagicmilwaukeebucksorlandomagic",
-          "minnesotatimberwolvesgoldenstatewarriorsminnesotatimberwolvesgoldenstatewarriors",
-          "oklahomacitythunderhoustonrocketsoklahomacitythunderhoustonrockets",
-          "philadelphia76erslaclippersphiladelphia76erslaclippers",
-          "portlandtrailblazersdetroitpistonsportlandtrailblazersdetroitpistons",
-          "utahjazzsacramentokingsutahjazzsacramentokings",
-          "washingtonwizardsclevelandcavalierswashingtonwizardsclevelandcavaliers",
-          "ındianapacersdenvernuggetsindianapacersdenvernuggets"
+          "coventry13chelseacoventry13chelsea",
+          "crystalpalace11arsenalcrystalpalace11arsenal",
+          "manunited20notforestmanunited20notforest"
         ]
       }
     ],
     "yayinlar": [
       {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Günün özeti"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Gecenin sonuçları: 26 Aralık Cumartesi"
-      },
-      {
-        "gun": "2026-12-27",
+        "gun": "2026-12-28",
         "grup": "story",
         "baslik": ""
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Manchester City, Haaland ve Doku ile 3 puanı kaptı"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Gecenin sonuçları"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "27.12.2026 Maç Programı"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "İddia: Trabzonspor Manchester City forması giyen Mateo Kovacic'i transfer etmek için harekete geçti"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "İddia: Matteo Politano'nun Beşiktaş'tan transfer için 2029'a kadar sözleşme istediği belirtildi"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Bu Geceki NBA Maç Programı (27.12.2026 • 19:04 TSİ)"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Donnarumma'nın forması tehlikede: Maresca kararını açıkladı"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Joao Pedro, Coventry karşısında fırtına gibi esti"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": "Melissa Vargas yılın kadın voleybolcusu seçildi"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "HAFTANIN SPOR TESTİ: KENDİNİ TEST ET"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "1. Fenerbahçeli Archie Brown 3 maç men cezası aldı. Galatasaray derbisinde kırmızı kart gören İngiliz futbolcu, takımın ligin ilk bölümündek"
-      },
-      {
-        "gun": "2026-12-27",
-        "grup": "akis",
-        "baslik": "Manchester United, Nottingham Forest'ı 2-0 yendi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
