@@ -206,18 +206,10 @@
     "https://www.aa.com.tr/tr/spor/nbade-mavericks-cooper-flaggin-tarihe-gecen-performansiyla-sunsi-yendi/4172212",
     "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
     "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz",
-    "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301"
+    "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301",
+    "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Fotospor",
-      "title": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
-      "title_orig": "Fenerbahçe etkinliğine katılmıştı! Konyaspor'da flaş istifa!",
-      "sum": "Trendyol Süper Lig ekiplerinden TÜMOSAN Konyaspor'da kulübün genel sekreteri ve basın sözcüsü Cengiz Yönet görevlerinden istifa ettiğini duyurdu.",
-      "link": "https://www.fotospor.com.tr/spor-toto-super-lig/fenerbahce-etkinligine-katilmisti-konyasporda-flas-istifa-720205",
-      "d": "2026-12-26"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -391,6 +383,16 @@
       "sum": "Kasımpaşa, Trendyol Süper Lig'in ilk 16 haftasında 7 galibiyet, 7 beraberlik ve 2 yenilgi alarak 28 puan topladı ve ilk yarıyı 7. sırada tamamladı. Bu performansla takım, son 11 sezonun ilk 16 maçlık bölümündeki en iyi derecesine ulaştı. İs",
       "link": "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301",
       "d": "2026-12-27"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "A Spor",
+      "title": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı",
+      "title_orig": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı!",
+      "sum": "Anadolu Efes Basketbol Takımı, 2025-2026 sezonundan beri takımda forma giyen ABD'li oyun kurucu Jordan Loyd ile yollarını ayırdığını duyurdu. Kulüp, oyuncuya katkılarından dolayı teşekkür ederek kariyerinde başarılar diledi. Ayrılığın ardın",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi",
+      "img": "https://iaaspr.tmgrup.com.tr/486540/1200/1200/115/0/648/533?u=https://iaspr.tmgrup.com.tr/2026/12/27/anadolu-efes-jordan-loydla-yollarini-ayirdi-1798363021684.jpeg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -453,16 +455,16 @@
       "breaking": 1
     },
     "2026-12-27": {
-      "reels": 3,
+      "reels": 4,
       "posts": 4,
       "stories": 8,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-27T12:24:49.398498+03:00",
+  "last_post_iso": "2026-12-27T14:27:49.510038+03:00",
   "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -534,21 +536,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798284682.6537266,
-      "kw": [
-        "aynı",
-        "birden",
-        "fenerbahçe",
-        "geliyor",
-        "golcü",
-        "milli",
-        "takımdan",
-        "transfer",
-        "yıldız"
-      ],
-      "title": "Fenerbahçe'ye aynı takımdan 2 transfer birden! Hem milli yıldız hem de yeni golcü geliyor"
-    },
     {
       "ts": 1798285496.1172476,
       "kw": [
@@ -867,6 +854,18 @@
         "sezonun"
       ],
       "title": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı"
+    },
+    {
+      "ts": 1798371086.2903976,
+      "kw": [
+        "anadolu",
+        "ayırdı",
+        "efes",
+        "jordan",
+        "loyd",
+        "yollarını"
+      ],
+      "title": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı!"
     }
   ],
   "posted_scores": [
@@ -921,7 +920,7 @@
     "0912": 1798362768.8632476,
     "1942": 1798314188.7691743,
     "1039": 1798367987.028405,
-    "1127": 1798284470.1699047,
+    "1127": 1798370869.5258746,
     "2039": 1798317606.4705381,
     "2117": 1798319883.9316654,
     "1313": 1798290835.1172113,
@@ -1241,6 +1240,10 @@
       [
         1798368203.0,
         "story"
+      ],
+      [
+        1798371082.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1255,24 +1258,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "218b0ee27d",
+    "last_tagset": "e3aea28525",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798277567.9,
-        "5f71f5e6a4295c35"
-      ],
-      [
-        1798284682.3,
-        "8776ed0812c5fa47"
-      ],
       [
         1798287348.1,
         "03487c3c16562730"
@@ -1352,6 +1347,10 @@
       [
         1798363693.2,
         "aac3131a5c908e31"
+      ],
+      [
+        1798371082.3,
+        "db286220098718be"
       ]
     ],
     "cooldown_warmup": true,
@@ -1384,14 +1383,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
-      "s": "Galatasaray, Aston Villa'da yeterince forma şansı bulamayan ve kiralık olarak önerilen Tammy Abraham'ı kadrosuna katmak için temaslara başladı. Sarı-kırmızılı yönetim, bonservis bedeli ödenmeyecek olması sebebiyle bu transfere sıcak bakıyor",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-25",
       "t": "Trabzonspor'da Süper Lig'in ilk bölümünde en fazla süreyi Andre Onana aldı",
@@ -1686,6 +1679,13 @@
       "s": "Kasımpaşa, Trendyol Süper Lig'in ilk 16 haftasında 7 galibiyet, 7 beraberlik ve 2 yenilgi alarak 28 puan topladı ve ilk yarıyı 7. sırada tamamladı. Bu performansla takım, son 11 sezonun ilk 16 maçlık bölümündeki en iyi derecesine ulaştı. İs",
       "c": "SÜPER LİG",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı",
+      "s": "Anadolu Efes Basketbol Takımı, 2025-2026 sezonundan beri takımda forma giyen ABD'li oyun kurucu Jordan Loyd ile yollarını ayırdığını duyurdu. Kulüp, oyuncuya katkılarından dolayı teşekkür ederek kariyerinde başarılar diledi. Ayrılığın ardın",
+      "c": "BASKETBOL",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1721,8 +1721,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 56,
-      "other": 27
+      "publish": 60,
+      "other": 28
     }
   },
   "video_specials": {
@@ -2186,9 +2186,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 15,
+        "onay": 16,
         "duzeltme": 3,
-        "ikinci": 3
+        "ikinci": 4
       }
     },
     "listeler": [
@@ -2307,6 +2307,11 @@
         "gun": "2026-12-27",
         "grup": "story",
         "baslik": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2316,10 +2321,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798277605.0,
-        "2408748639872833"
-      ],
       [
         1798284717.6,
         "1188869587446988"
@@ -2403,6 +2404,10 @@
       [
         1798363730.0,
         "2421949488556668"
+      ],
+      [
+        1798371119.0,
+        "1754610922949751"
       ]
     ]
   },
@@ -2661,6 +2666,10 @@
       ],
       [
         1798363736.2,
+        "ok"
+      ],
+      [
+        1798371125.2,
         "ok"
       ]
     ],
