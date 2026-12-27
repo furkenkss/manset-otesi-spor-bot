@@ -210,19 +210,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi",
     "https://www.sozcu.com.tr/gecen-sezon-super-lig-de-forma-giyen-yildiz-isim-hayatini-kaybetti-p394079",
     "https://www.aa.com.tr/tr/spor/fenerbahcede-ligin-ilk-bolumunun-en-hircin-oyuncusu-archie-brown/4172294",
-    "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277"
+    "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277",
+    "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Aston Villa evinde Leeds United'ı devirdi",
-      "title_orig": "Aston Villa evinde Leeds United'ı devirdi!",
-      "sum": "İngiltere Premier Lig 17. hafta maçında Aston Villa, sahasında Leeds United'ı 2-0 mağlup etti. Ev sahibi ekibe galibiyeti getiren goller 16. dakikada Nicolas Jackson ve 28. dakikada Ilia Gruev'in kendi kalesine attığı golle geldi. Bu sonuçl",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi",
-      "img": "https://iaaspr.tmgrup.com.tr/b9351d/1200/1200/57/0/609/552?u=https://iaspr.tmgrup.com.tr/2026/12/26/aston-villa-evinde-leeds-unitedi-devirdi-1798294948155.jpeg",
-      "d": "2026-12-26"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -393,6 +384,16 @@
       "sum": "İtalyan spor sitesi TuttoJuve, milli futbolcu Kenan Yıldız'ın 2026 yılı performansını değerlendirdi. Yıldız'ın sahada olduğu dönemlerde fark yarattığı belirtilirken, yılın ikinci yarısında yaşadığı sakatlık nedeniyle puanının 10 üzerinden 6",
       "link": "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277",
       "d": "2026-12-27"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "AjansSpor",
+      "title": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu",
+      "title_orig": "Tolgay Arslan'ın yeni takımı belli oldu! Resmi açıklama geldi",
+      "sum": "Tolgay Arslan, “Bu büyük ve geleneksel kulüp için çalışabilmekten gerçekten çok mutluyum. Birlikte çalışarak gerçekleştirmek istediğimiz büyük bir potansiyel görüyorum. 3. Lig, işçi sınıfının ligi ve Waldhof da işçi sınıfının kulübü. Bu değ",
+      "link": "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/fb3ffce3-668f-4af1-a507-7fb2bea05ef2.jpg",
+      "d": "2026-12-27"
     }
   ],
   "daily_counts": {
@@ -458,13 +459,13 @@
       "reels": 4,
       "posts": 5,
       "stories": 9,
-      "breaking": 0
+      "breaking": 1
     }
   },
   "last_post_iso": "2026-12-27T15:13:18.137512+03:00",
-  "last_breaking_iso": "2026-12-26T17:23:50.355175+03:00",
-  "last_source": "Fotospor",
-  "last_category": "AVRUPA",
+  "last_breaking_iso": "2026-12-27T15:23:53.924863+03:00",
+  "last_source": "AjansSpor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -865,6 +866,18 @@
         "yıldız"
       ],
       "title": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü"
+    },
+    {
+      "ts": 1798374711.5907595,
+      "kw": [
+        "arslan",
+        "açıklama",
+        "belli",
+        "resmi",
+        "takımı",
+        "tolgay"
+      ],
+      "title": "Tolgay Arslan'ın yeni takımı belli oldu! Resmi açıklama geldi"
     }
   ],
   "posted_scores": [
@@ -928,7 +941,7 @@
     "breaking-09": 1798276854.8964174,
     "breaking-10": 1798367035.3834772,
     "1139": 1798371581.4156651,
-    "breaking-12": 1798287828.0828044,
+    "breaking-12": 1798374233.9459748,
     "1732": 1798306378.7534807,
     "breaking-18": 1798309426.5054233,
     "1834": 1798310091.3726475,
@@ -948,14 +961,6 @@
   "daily_report_sent": "2026-12-26",
   "account_guard": {
     "log": [
-      [
-        1798201080.7,
-        "feed"
-      ],
-      [
-        1798201883.4,
-        "feed"
-      ],
       [
         1798202996.8,
         "feed"
@@ -1243,6 +1248,14 @@
       [
         1798373804.9,
         "feed"
+      ],
+      [
+        1798374515.9,
+        "story"
+      ],
+      [
+        1798374710.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1257,14 +1270,14 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "8b899ba748",
+    "last_tagset": "b8e559b7ac",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1350,6 +1363,10 @@
       [
         1798373804.9,
         "eadbdc34aa74bd38"
+      ],
+      [
+        1798374710.8,
+        "b3b87f70bf6f91f6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1384,12 +1401,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-25",
-      "t": "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
-      "s": "Aston Villa, Fenerbahçe'nin transfer etmek istediği Emiliano Buendia ile 2029 yılına kadar sözleşme uzattığını duyurdu. Arjantinli futbolcu, 30'uncu yaş gününde İngiliz ekibi ile olan sözleşmesini 2 sezon daha uzattı. Öte yandan Ziraat Türk",
-      "c": "RESMİ TRANSFER"
-    },
     {
       "d": "2026-12-25",
       "t": "Ziraat Türkiye Kupası son 16 turu kura çekiminde eşleşmeler belli oldu. İşte 4 büyüklerin rakipleri",
@@ -1687,6 +1698,13 @@
       "s": "İtalyan spor sitesi TuttoJuve, milli futbolcu Kenan Yıldız'ın 2026 yılı performansını değerlendirdi. Yıldız'ın sahada olduğu dönemlerde fark yarattığı belirtilirken, yılın ikinci yarısında yaşadığı sakatlık nedeniyle puanının 10 üzerinden 6",
       "c": "AVRUPA",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-27",
+      "t": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu",
+      "s": "Tolgay Arslan, “Bu büyük ve geleneksel kulüp için çalışabilmekten gerçekten çok mutluyum. Birlikte çalışarak gerçekleştirmek istediğimiz büyük bir potansiyel görüyorum. 3. Lig, işçi sınıfının ligi ve Waldhof da işçi sınıfının kulübü. Bu değ",
+      "c": "FUTBOL",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -1722,8 +1740,8 @@
       "other": 55
     },
     "2026-12-27": {
-      "publish": 67,
-      "other": 31
+      "publish": 76,
+      "other": 33
     }
   },
   "video_specials": {
@@ -2187,9 +2205,9 @@
         }
       },
       "2026-12-27": {
-        "onay": 18,
+        "onay": 20,
         "duzeltme": 3,
-        "ikinci": 6
+        "ikinci": 8
       }
     },
     "listeler": [
@@ -2323,6 +2341,16 @@
         "gun": "2026-12-27",
         "grup": "akis",
         "baslik": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "story",
+        "baslik": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu"
+      },
+      {
+        "gun": "2026-12-27",
+        "grup": "akis",
+        "baslik": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2415,6 +2443,10 @@
       [
         1798373836.4,
         "1839358140488600"
+      ],
+      [
+        1798374746.1,
+        "1711629203790105"
       ]
     ]
   },
@@ -2578,6 +2610,11 @@
       "17975393742194241",
       "18020289671992576",
       1798353571.7
+    ],
+    [
+      "18203623651415980",
+      "18120289007335249",
+      1798374515.9
     ]
   ],
   "yarin": {
@@ -2681,6 +2718,10 @@
       ],
       [
         1798373856.6,
+        "ok"
+      ],
+      [
+        1798374749.0,
         "ok"
       ]
     ],
