@@ -523,13 +523,13 @@
       "originals": 1
     },
     "2026-12-28": {
-      "reels": 7,
+      "reels": 8,
       "posts": 7,
       "stories": 11,
       "breaking": 4
     }
   },
-  "last_post_iso": "2026-12-28T18:13:02.599630+03:00",
+  "last_post_iso": "2026-12-28T19:42:57.595887+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
   "last_source": "NTV Spor",
   "last_category": "TRANSFER",
@@ -1007,7 +1007,7 @@
     "1512": 1798470783.1880002,
     "1524": 1798471495.4308596,
     "breaking-16": 1798475060.7932987,
-    "1642": 1798389771.1126983,
+    "1642": 1798476177.6081223,
     "0742": 1798443797.1404707,
     "1727": 1798392518.5591142,
     "1827": 1798396068.7418284,
@@ -1346,6 +1346,10 @@
       [
         1798474114.8,
         "story"
+      ],
+      [
+        1798476358.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1360,20 +1364,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "fecf1c158b",
+    "last_tagset": "ef2208d078",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798387603.1,
-        "26de21dec8b79caa"
-      ],
       [
         1798390029.6,
         "c44f2f1759672a57"
@@ -1457,6 +1457,10 @@
       [
         1798473963.1,
         "154db71ece2261db"
+      ],
+      [
+        1798476358.3,
+        "152f1e42d84e163b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1868,8 +1872,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 127,
-      "other": 54
+      "publish": 131,
+      "other": 55
     }
   },
   "video_specials": {
@@ -2466,9 +2470,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 30,
+        "onay": 31,
         "duzeltme": 1,
-        "ikinci": 21,
+        "ikinci": 22,
         "engel": 2
       }
     },
@@ -2664,6 +2668,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Celtic - Rangers: Top simülasyonunda kim kazanır?"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2700,16 +2709,18 @@
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-27",
-    "last": "2026-12-25",
+    "tried": "2026-12-28",
+    "last": "2026-12-28",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
       "career:etoo",
-      "logoquiz:2026-12-25:barcelona+marsilya+milan+tottenham"
+      "logoquiz:2026-12-25:barcelona+marsilya+milan+tottenham",
+      "sim:2026-12-28:celtic-rangers"
     ],
     "kinds": {
       "career": "2026-12-24",
-      "logoquiz": "2026-12-25"
+      "logoquiz": "2026-12-25",
+      "sim": "2026-12-28"
     }
   },
   "gol_maket": {
@@ -2879,10 +2890,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798301410.2,
-        "ok"
-      ],
-      [
         1798303790.4,
         "ok"
       ],
@@ -3028,6 +3035,10 @@
       ],
       [
         1798474132.3,
+        "ok"
+      ],
+      [
+        1798476374.0,
         "ok"
       ]
     ],
