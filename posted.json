@@ -243,19 +243,10 @@
     "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466",
     "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798",
     "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler",
-    "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233"
+    "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233",
+    "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-36-sayi-attigi-macta-thundera-yenildi/4172910"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "A Spor",
-      "title": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı",
-      "title_orig": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı!",
-      "sum": "Anadolu Efes Basketbol Takımı, 2025-2026 sezonundan beri takımda forma giyen ABD'li oyun kurucu Jordan Loyd ile yollarını ayırdığını duyurdu. Kulüp, oyuncuya katkılarından dolayı teşekkür ederek kariyerinde başarılar diledi. Ayrılığın ardın",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/27/anadolu-efes-jordan-loyd-ile-yollarini-ayirdi",
-      "img": "https://iaaspr.tmgrup.com.tr/486540/1200/1200/115/0/648/533?u=https://iaspr.tmgrup.com.tr/2026/12/27/anadolu-efes-jordan-loydla-yollarini-ayirdi-1798363021684.jpeg",
-      "d": "2026-12-27"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -430,6 +421,14 @@
       "link": "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271228-085132png-dpObEOG2tkaB4WdBpkwp2g.png",
       "d": "2026-12-28"
+    },
+    {
+      "category": "NBA",
+      "source": "Anadolu Ajansı",
+      "title": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi",
+      "sum": "Maçta yaklaşık 40 dakika süre alan Alperen Şengün, 36 sayı, 18 ribaunt, 4 asist, 2 top çalma ve 2 blokla oynayarak çift haneli istatistik üretti. Öte yandan Adem Bona'nın forma giydiği Philadelphia 76ers, deplasmanda Los Angeles Clippers'ı ",
+      "link": "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-36-sayi-attigi-macta-thundera-yenildi/4172910",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -500,15 +499,15 @@
     },
     "2026-12-28": {
       "reels": 2,
-      "posts": 3,
+      "posts": 4,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-28T09:33:44.922038+03:00",
+  "last_post_iso": "2026-12-28T10:24:55.696435+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "AVRUPA",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -587,19 +586,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798356481.9105303,
-      "kw": [
-        "fenerbahçe",
-        "guirassy",
-        "gündemde",
-        "lukaku",
-        "spanya",
-        "talip",
-        "yeniden"
-      ],
-      "title": "Fenerbahçe'de Guirassy yeniden gündemde! Lukaku'ya İspanya'dan talip var"
-    },
     {
       "ts": 1798357602.6834989,
       "kw": [
@@ -918,6 +904,20 @@
         "şokunu"
       ],
       "title": "Real Madrid'in yıldızı hayatının şokunu yaşadı: Tişörtünü yırttılar, kolyesini çalmaya çalıştılar"
+    },
+    {
+      "ts": 1798442960.5944977,
+      "kw": [
+        "alperen",
+        "attığı",
+        "maçta",
+        "rockets",
+        "sayı",
+        "thunder",
+        "yenildi",
+        "şengün"
+      ],
+      "title": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi"
     }
   ],
   "posted_scores": [
@@ -989,7 +989,7 @@
     "2137": 1798407468.8107493,
     "2223": 1798410232.443743,
     "0633": 1798439624.9359725,
-    "0724": 1798356289.9970312,
+    "0724": 1798442696.320532,
     "1212": 1798373598.149558,
     "1603": 1798387445.3390071,
     "1433": 1798382028.2096016,
@@ -1001,14 +1001,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798267073.1,
-        "feed"
-      ],
-      [
-        1798267224.9,
-        "story"
-      ],
       [
         1798271119.3,
         "story"
@@ -1296,6 +1288,10 @@
       [
         1798439850.7,
         "feed"
+      ],
+      [
+        1798442960.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1306,24 +1302,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798436570.8,
-      "usage": 36,
+      "ts": 1798442696.3,
+      "usage": 35,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "fbb781a1ac",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798356481.8,
-        "5ec0708d0dc40868"
-      ],
       [
         1798363693.2,
         "aac3131a5c908e31"
@@ -1399,6 +1391,10 @@
       [
         1798439850.7,
         "4704810c7d4e299e"
+      ],
+      [
+        1798442960.3,
+        "6d9a72badf35a548"
       ]
     ],
     "cooldown_warmup": true,
@@ -1433,12 +1429,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı",
-      "s": "Hull City forması giyen Oli McBurnie, Türk futbolseverlerden çok sayıda mesaj aldığını belirtti. Tecrübeli forvet, Instagram'da binlerce Fenerbahçe'ye gel mesajı aldığını ve Türk halkının futbola tutkusunun kendisini şaşırttığını söyledi. M",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-26",
       "t": "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
@@ -1753,6 +1743,13 @@
       "s": "Real Madrid forması giyen 20 yaşındaki futbolcu Yan Diomande, ülkesi Fildişi Sahili'nin Abidjan kentindeki bir konserde güvenlik zafiyeti nedeniyle zor anlar yaşadı. VIP bölümüne giren kişiler Diomande'nin tişörtünü yırttı ve kolyesini çalm",
       "c": "AVRUPA",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi",
+      "s": "Maçta yaklaşık 40 dakika süre alan Alperen Şengün, 36 sayı, 18 ribaunt, 4 asist, 2 top çalma ve 2 blokla oynayarak çift haneli istatistik üretti. Öte yandan Adem Bona'nın forma giydiği Philadelphia 76ers, deplasmanda Los Angeles Clippers'ı",
+      "c": "NBA",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1792,8 +1789,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 34,
-      "other": 18
+      "publish": 38,
+      "other": 20
     }
   },
   "video_specials": {
@@ -2390,7 +2387,7 @@
         }
       },
       "2026-12-28": {
-        "onay": 8,
+        "onay": 9,
         "duzeltme": 1
       }
     },
@@ -2461,6 +2458,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Real Madridli futbolcu Yan Diomande, Fildişi Sahili'ndeki bir konserde saldırıya uğradı"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2470,14 +2472,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798353604.5,
-        "1179648631274890"
-      ],
-      [
-        1798356514.3,
-        "1776420937391177"
-      ],
       [
         1798363730.0,
         "2421949488556668"
@@ -2621,11 +2615,6 @@
     }
   },
   "hikaye_ayna": [
-    [
-      "18104328671403818",
-      "18115845776179147",
-      1798267224.9
-    ],
     [
       "18143053771635493",
       "18137040742875374",
@@ -2821,6 +2810,10 @@
       ],
       [
         1798439873.0,
+        "ok"
+      ],
+      [
+        1798442966.6,
         "ok"
       ]
     ],
