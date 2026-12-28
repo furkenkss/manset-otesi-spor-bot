@@ -29,10 +29,6 @@ import requests
 from graph_config import GRAPH_API_VERSION, GRAPH_BASE
 
 STATE_KEY = "facebook_reels"
-# 1 haftalık deneme (furkan 27.12.2026): yalnız haber Reels'i, Meta gününde (11:00 TSİ'de başlar) en çok 6.
-# Sonraki videolar 0-10 izlenmede kalıyordu. TRIAL_END (3.01.2027 11:00 TSİ) sonrası eski davranış kendiliğinden döner.
-TRIAL_END = datetime(2027, 1, 3, 8, tzinfo=timezone.utc).timestamp()
-TRIAL_CAP = 6
 DAILY_CAP = 25                 # Meta sınırı kayan 24 saatte 30
 AUTH_PAUSE_H = 24              # token/izin hatası: token değişirse hemen kalkar
 LIMIT_PAUSE_H = 12             # istek limiti / eylem engeli
@@ -117,16 +113,13 @@ def facebook_caption(caption: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
 
 
-def queue_reel(video_path, caption: str, publisher_video: bool = False, news: bool = False) -> bool:
+def queue_reel(video_path, caption: str, publisher_video: bool = False) -> bool:
     """Instagram yayını başarılı olunca çağrılır; ağ isteği yapmaz. Dosya tur içinde değişebileceği için kopyalanır."""
     try:
         if not enabled():
             return False
         if publisher_video and os.environ.get("FACEBOOK_PUBLISHER_VIDEO", "").strip() != "1":
             print("Facebook Reels: yayıncı videosu telif riski nedeniyle Facebook'a yüklenmiyor.")
-            return False
-        if time.time() < TRIAL_END and not news:
-            print("Facebook Reels (deneme haftası): yalnız haber videoları gidiyor, bu video atlandı.")
             return False
         copy = Path(tempfile.mkdtemp(prefix="fbreel_")) / "reel.mp4"
         shutil.copyfile(video_path, copy)
@@ -268,11 +261,6 @@ def _process(posted_path: Path, ig_user_id: str, notify) -> None:
             return
         page_id, page_token = resolve_page(token, ig_user_id)
         for item in _queue:
-            if now < TRIAL_END:
-                day_start = (now - 8 * 3600) // 86400 * 86400 + 8 * 3600  # Pasifik gece yarısı (kışın UTC-8)
-                if sum(1 for e in state["log"] if float(e[0]) >= day_start) >= TRIAL_CAP:
-                    print(f"Facebook Reels (deneme haftası): bugünkü {TRIAL_CAP} video hakkı doldu; atlandı.")
-                    break
             try:
                 video_id = upload_reel(item["path"], item["caption"], page_id, page_token)
             except FacebookError as exc:

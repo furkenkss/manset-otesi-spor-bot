@@ -23,7 +23,6 @@ import facebook_reels as fr  # noqa: E402
 
 time.sleep = lambda *_a, **_k: None  # bekleme yok
 fr.STATUS_POLLS = (0,)
-trial_end, fr.TRIAL_END = fr.TRIAL_END, 0  # deneme haftası ayrı sınanır (en altta)
 
 IG = "17890000"
 PAGE_TOKEN = "EAAGIZLI-SAYFA-TOKEN"
@@ -139,23 +138,6 @@ def state(posted):
 
 def steps():
     return [c["step"] for c in calls]
-
-
-def test_deneme_haftasi():
-    fr.TRIAL_END = time.time() + 86400
-    try:
-        fresh()
-        check(fr.queue_reel(video(), "c") is False, "deneme: haber olmayan video sıraya alınmıyor")
-        day_start = (time.time() - 8 * 3600) // 86400 * 86400 + 8 * 3600
-        for count, expected in ((fr.TRIAL_CAP - 1, True), (fr.TRIAL_CAP, False)):
-            posted = fresh(data={fr.STATE_KEY: {"log": [[day_start, "v"]] * count}})
-            graph()
-            with contextlib.redirect_stdout(io.StringIO()):
-                check(fr.queue_reel(video(), "c", news=True), "deneme: haber sıraya alınıyor")
-                fr.flush(posted, IG, notify)
-            check(("upload" in steps()) is expected, f"deneme: günde {count} yüklemeden sonra {'gidiyor' if expected else 'atlanıyor'}")
-    finally:
-        fr.TRIAL_END = 0
 
 
 def test_kapali():
@@ -563,7 +545,6 @@ def test_facebook_aciklamasi():
 def main():
     test_facebook_aciklamasi()
     test_kapali()
-    test_deneme_haftasi()
     test_basarili_akis()
     test_kullanici_tokeni()
     test_yanlis_sayfa()
