@@ -246,19 +246,10 @@
     "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233",
     "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-36-sayi-attigi-macta-thundera-yenildi/4172910",
     "https://www.fotospor.com.tr/basketbol/fenerbahce-yarin-avrupa-sinavi-verecek-720329",
-    "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304"
+    "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304",
+    "https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikine-hos-geldin-sarah-franklin/61749"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "AjansSpor",
-      "title": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu",
-      "title_orig": "Tolgay Arslan'ın yeni takımı belli oldu! Resmi açıklama geldi",
-      "sum": "Tolgay Arslan, “Bu büyük ve geleneksel kulüp için çalışabilmekten gerçekten çok mutluyum. Birlikte çalışarak gerçekleştirmek istediğimiz büyük bir potansiyel görüyorum. 3. Lig, işçi sınıfının ligi ve Waldhof da işçi sınıfının kulübü. Bu değ",
-      "link": "https://ajansspor.com/haber/tolgay-arslanin-yeni-takimi-belli-oldu-resmi-aciklama-geldi-742188",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/fb3ffce3-668f-4af1-a507-7fb2bea05ef2.jpg",
-      "d": "2026-12-27"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -433,6 +424,14 @@
       "link": "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271228-112355png-6ozl_7Mg2UePl8PNKFGp8w.png",
       "d": "2026-12-28"
+    },
+    {
+      "category": "VOLEYBOL",
+      "source": "Galatasaray",
+      "title": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
+      "sum": "Galatasaray Daikin Kadın Voleybol Takımımız, transfer çalışmaları kapsamında Sarah Franklin’i kadrosuna kattı. Kulübümüz, 2002 doğumlu Amerikalı smaçör ile sezonun kalanında sözleşme imzaladı. Profesyonel voleybol kariyerine LOVB Madison’da",
+      "link": "https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikine-hos-geldin-sarah-franklin/61749",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -505,10 +504,10 @@
       "reels": 3,
       "posts": 4,
       "stories": 5,
-      "breaking": 0
+      "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-28T12:25:00.000119+03:00",
+  "last_post_iso": "2026-12-28T13:23:52.505245+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
   "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
@@ -905,6 +904,17 @@
         "yelek"
       ],
       "title": "Galatasaray'da flaş ayrılık: 'Okan Buruk antrenmanda yelek bile vermiyor'"
+    },
+    {
+      "ts": 1798453548.520937,
+      "kw": [
+        "daikin",
+        "franklin",
+        "galatasaray",
+        "geldin",
+        "sarah"
+      ],
+      "title": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin"
     }
   ],
   "posted_scores": [
@@ -965,7 +975,7 @@
     "1313": 1798377230.378673,
     "breaking-08": 1798446262.4799027,
     "0924": 1798449900.021664,
-    "breaking-10": 1798367035.3834772,
+    "breaking-10": 1798453432.7121654,
     "1139": 1798371581.4156651,
     "breaking-12": 1798374233.9459748,
     "1732": 1798392770.7752767,
@@ -988,10 +998,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798277567.9,
-        "feed"
-      ],
       [
         1798281733.8,
         "story"
@@ -1283,6 +1289,10 @@
       [
         1798450117.4,
         "feed"
+      ],
+      [
+        1798453548.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1293,11 +1303,11 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798449208.5,
+      "ts": 1798453432.7,
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "03865d4370",
+    "last_tagset": "180923b1ef",
     "recent_ctas": [
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
@@ -1386,6 +1396,10 @@
       [
         1798450117.4,
         "97388691dd33affe"
+      ],
+      [
+        1798453548.2,
+        "82e3b91deac752a7"
       ]
     ],
     "cooldown_warmup": true,
@@ -1420,12 +1434,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta",
-      "s": "Yiğido Gençlik Taraftar Grubu Temsilcisi Bekir Daştan, Robinho ve Cicinho'nun da aralarında bulunduğu futbolcuların terlettiği 25 formadan oluşan koleksiyonunu 258 bin lira başlangıç fiyatıyla açık artırmaya çıkardı. Daştan, bu satıştan eld",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-26",
       "t": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor",
@@ -1743,6 +1751,13 @@
       "s": "Galatasaray'da forma şansı bulmakta zorlanan sol bek Kazımcan Karataş'n takımdan ayrılması bekleniyor. Bu sezon 5 maçta toplam 128 dakika süre alan genç futbolcuyla Trabzonspor, Başakşehir ve Avrupa'dan bir kulüP ilgileniyor. Karataş'n Gala",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
+      "s": "Galatasaray Daikin Kadın Voleybol Takımımız, transfer çalışmaları kapsamında Sarah Franklin’i kadrosuna kattı. Kulübümüz, 2002 doğumlu Amerikalı smaçör ile sezonun kalanında sözleşme imzaladı. Profesyonel voleybol kariyerine LOVB Madison’da",
+      "c": "VOLEYBOL",
+      "src": "Galatasaray"
     }
   ],
   "meta_api_calls": {
@@ -1782,8 +1797,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 51,
-      "other": 24
+      "publish": 55,
+      "other": 26
     }
   },
   "video_specials": {
@@ -2380,9 +2395,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 12,
+        "onay": 13,
         "duzeltme": 1,
-        "ikinci": 2
+        "ikinci": 3
       }
     },
     "listeler": [
@@ -2478,6 +2493,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "2026'da takımın: dört büyüklerin yıl özeti"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Galatasaray Daikin'e hoş geldin Sarah Franklin"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2487,10 +2507,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798363730.0,
-        "2421949488556668"
-      ],
       [
         1798371119.0,
         "1754610922949751"
@@ -2510,6 +2526,10 @@
       [
         1798378126.9,
         "2582579585569881"
+      ],
+      [
+        1798453582.1,
+        "2952856018422097"
       ]
     ]
   },
@@ -2593,11 +2613,16 @@
   "kulup_duyuru": {
     "seen": [
       "https://www.galatasaray.org/haber/futbol/acibadem-saglik-raporu/acibadem-saglik-raporu/61721",
-      "https://www.galatasaray.org/haber/basketbol/kadin-basketbol/kamuoyuna-duyuru/61747"
+      "https://www.galatasaray.org/haber/basketbol/kadin-basketbol/kamuoyuna-duyuru/61747",
+      "https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikine-hos-geldin-sarah-franklin/61749"
     ],
     "log": [
       {
         "t": "2026-12-25T09:28:29.269473+03:00",
+        "club": "Galatasaray"
+      },
+      {
+        "t": "2026-12-28T13:23:52.505245+03:00",
         "club": "Galatasaray"
       }
     ]
@@ -2833,6 +2858,10 @@
       ],
       [
         1798450123.9,
+        "ok"
+      ],
+      [
+        1798453584.5,
         "ok"
       ]
     ],
