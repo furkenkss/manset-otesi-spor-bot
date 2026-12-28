@@ -271,17 +271,10 @@
     "https://ajansspor.com/haber/bursaspor-basketbol-aliaga-petkimspor-mac-sonucu-84-81-742351",
     "https://www.aspor.com.tr/trabzonspor/2026/12/28/andre-onanadan-muhammed-salah-itirafi-cogu-zaman-dusmandik",
     "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
-    "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007"
+    "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007",
+    "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467"
   ],
   "today_items": [
-    {
-      "category": "VOLEYBOL",
-      "source": "Galatasaray",
-      "title": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
-      "sum": "Galatasaray Daikin Kadın Voleybol Takımımız, transfer çalışmaları kapsamında Sarah Franklin’i kadrosuna kattı. Kulübümüz, 2002 doğumlu Amerikalı smaçör ile sezonun kalanında sözleşme imzaladı. Profesyonel voleybol kariyerine LOVB Madison’da",
-      "link": "https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikine-hos-geldin-sarah-franklin/61749",
-      "d": "2026-12-28"
-    },
     {
       "category": "TRANSFER",
       "source": "Anadolu Ajansı",
@@ -458,6 +451,16 @@
       "sum": "Galatasaray Kulübü Başkanı Dursun Özbek, \"Kadın basketbolda bu sene çok iddialıyız. Nitekim Türkiye Kupası'nı da bu sene müzemize götürdük\" dedi. 1905 Galatasaraylı Yönetici ve İş İnsanları Derneği'nin (1905 GSYİAD) İstanbul'da düzenlediği ",
       "link": "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü",
+      "title_orig": "Milli yıldızın ayrılığı Fenerbahçe’yi yakından ilgilendiriyor! Greenwood takımdan ayrılabilir",
+      "sum": "Juventus forması giyen Kenan Yıldız'ın PSG'ye transfer olması durumunda, İtalyan kulübünün Fenerbahçe'nin oyuncusu Mason Greenwood'u gündemine alabileceği iddia edildi. PSG'nin Kenan Yıldız için 100 milyon euroyu gözden çıkardığı belirtilir",
+      "link": "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos18896247jpeg-ID_Jd2ava0W9OFMy5ek6Uw.jpeg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -533,16 +536,16 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-28T23:39:55.678727+03:00",
+  "last_post_iso": "2026-12-29T00:37:50.847875+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "KADIN BASKETBOLU",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -960,6 +963,21 @@
         "özbek"
       ],
       "title": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız"
+    },
+    {
+      "ts": 1798494100.4374,
+      "kw": [
+        "ayrılabilir",
+        "ayrılığı",
+        "fenerbahçe",
+        "greenwood",
+        "ilgilendiriyor",
+        "milli",
+        "takımdan",
+        "yakından",
+        "yıldızın"
+      ],
+      "title": "Milli yıldızın ayrılığı Fenerbahçe’yi yakından ilgilendiriyor! Greenwood takımdan ayrılabilir"
     }
   ],
   "posted_scores": [
@@ -1028,7 +1046,7 @@
     "breaking-18": 1798482224.1329138,
     "1834": 1798482894.205297,
     "2022": 1798489378.985658,
-    "2137": 1798407468.8107493,
+    "2137": 1798493870.8626451,
     "2223": 1798410232.443743,
     "0633": 1798439624.9359725,
     "0724": 1798442696.320532,
@@ -1339,6 +1357,10 @@
       [
         1798492867.5,
         "story"
+      ],
+      [
+        1798494090.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1353,20 +1375,16 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "17a22e2fd9",
+    "last_tagset": "5055d8118a",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798407687.4,
-        "b8d64178a1fb2ac5"
-      ],
       [
         1798410502.4,
         "e8651c3d6cc4500c"
@@ -1442,6 +1460,10 @@
       [
         1798491121.8,
         "dfef4336a430c82b"
+      ],
+      [
+        1798494090.4,
+        "5ecb207455336493"
       ]
     ],
     "cooldown_warmup": true,
@@ -1476,12 +1498,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
-      "s": "Galatasaray, teknik direktör Okan Buruk'un isteği doğrultusunda Winsley Boteli'yi kadrosuna katmak için Sion kulübüyle bonservis pazarlıklarını sürdürüyor. Sion'un 23 milyon euro seviyesindeki bonservis beklentisini düşürmeye çalışan sarı-k",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-27",
       "t": "Manchester City, Haaland ve Doku ile 3 puanı kaptı",
@@ -1819,6 +1835,13 @@
       "s": "Galatasaray Kulübü Başkanı Dursun Özbek, \"Kadın basketbolda bu sene çok iddialıyız. Nitekim Türkiye Kupası'nı da bu sene müzemize götürdük\" dedi. 1905 Galatasaraylı Yönetici ve İş İnsanları Derneği'nin (1905 GSYİAD) İstanbul'da düzenlediği",
       "c": "KADIN BASKETBOLU",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü",
+      "s": "Juventus forması giyen Kenan Yıldız'ın PSG'ye transfer olması durumunda, İtalyan kulübünün Fenerbahçe'nin oyuncusu Mason Greenwood'u gündemine alabileceği iddia edildi. PSG'nin Kenan Yıldız için 100 milyon euroyu gözden çıkardığı belirtilir",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1862,12 +1885,11 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 3,
-      "other": 3
+      "publish": 7,
+      "other": 4
     }
   },
   "video_specials": {
-    "2026-12-20": [],
     "2026-12-21": [
       "day_list"
     ],
@@ -1881,7 +1903,8 @@
     "2026-12-25": [],
     "2026-12-26": [],
     "2026-12-27": [],
-    "2026-12-28": []
+    "2026-12-28": [],
+    "2026-12-29": []
   },
   "media_licenses": [
     {
@@ -2466,7 +2489,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 1
+        "onay": 2
       }
     },
     "listeler": [
@@ -2482,6 +2505,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Günün özeti"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2825,27 +2853,31 @@
       [
         1798476374.0,
         "ok"
+      ],
+      [
+        1798494110.7,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
     "channel": "6b2f8ecf01be4a856c054f69",
     "handle": "mansetotesispor",
     "analiz": {
-      "date": "2026-12-28",
-      "notes": "1. Metne doğrudan haberin öznesi veya en kritik gelişme ile başlayın; giriş cümlesini okurun merakını giderecek net bir bilgiyle kurun.\n\n2. Cümleleri kısa ve yalın tutun; bir tweet içerisinde en fazla iki cümle kullanarak bilginin hızla tüketilmesini sağlayın.\n\n3. Okurun günlük arama eğilimlerini (Resmi Gazete, hava durumu, popüler dizi/karakter gelişmeleri) haberin bağlamıyla ilişkilendirerek, veriye dayalı somut detayları ön plana çıkarın.\n\n4. Yorum, tahmin veya sübjektif ifadelerden kaçının; yalnızca doğrulanmış veriyi aktarın ve metni \"ne oldu?\" sorusuna yanıt veren bir sonuç cümlesiyle tamamlayın.",
+      "date": "2026-12-29",
+      "notes": "1. Metne doğrudan ana haberin öznesi veya sonucuyla başlayın; giriş cümlesini dolaylı anlatımdan ve gereksiz bağlaçlardan arındırın.\n2. Okurun dikkatini canlı tutmak için metni en fazla iki kısa paragraf veya üç cümle ile sınırlayın; detayları kronolojik değil, önem sırasına göre dizin.\n3. Okurun günlük arama eğilimlerini (gündemdeki isimler, skorlar, resmi veriler) metnin merkezine yerleştirin; yorum veya tahmin yerine sadece doğrulanmış veriyi aktarın.\n4. \"Ne oldu?\" sorusuna odaklanın; duygusal sıfatlardan, süslü ifadelerden ve okuru yönlendiren \"şok\", \"beklenen\" gibi öznel nitelemelerden kaçının.",
       "trends": [
-        "adana hava durumu (2000+)",
-        "aday mara (200+)",
-        "estevao (100+)",
-        "resmi gazete (2000+)",
-        "van dijk (200+)",
-        "tunus (1000+)",
-        "ömür usta mete ölecek mi (5000+)",
-        "tanju çolak (500+)",
-        "şekip mosturoğlu (100+)",
-        "daha 17 31 bölüm (2000+)"
+        "milli piyango bilet fiyatları (1000+)",
+        "ogeday (200+)",
+        "resmi gazete (5000+)",
+        "muğla (1000+)",
+        "ester (100+)",
+        "porto (1000+)",
+        "elektrik tüketimi (1000+)",
+        "masterchef 3 finalist kim oldu (10000+)",
+        "altı üstü istanbul 27. bölüm izle (5000+)",
+        "masterchef ayşe kaç yaşında (100+)"
       ],
-      "measured": 12
+      "measured": 14
     }
   },
   "weekly_quiz": {
