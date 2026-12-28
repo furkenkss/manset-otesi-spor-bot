@@ -974,7 +974,7 @@
     "2026-12-19|tur.1|Galatasaray|Alanyaspor",
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
   ],
-  "token_check_date": "2026-12-28",
+  "token_check_date": "2026-12-29",
   "daily_summary_posted_dates": [
     "2026-12-19",
     "2026-12-20",
@@ -1342,8 +1342,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798486916.6,
-      "usage": 36,
+      "ts": 1798492210.2,
+      "usage": 37,
       "total": 100
     },
     "last_tagset": "17a22e2fd9",
@@ -1853,6 +1853,10 @@
     "2026-12-28": {
       "publish": 159,
       "other": 64
+    },
+    "2026-12-29": {
+      "publish": 0,
+      "other": 2
     }
   },
   "video_specials": {
@@ -2251,7 +2255,7 @@
       "followers_delta": 19
     }
   },
-  "channel_summary_sent": "2026-12-27",
+  "channel_summary_sent": "2026-12-28",
   "sports_history": {
     "day": "2026-12-28",
     "plan": [],
