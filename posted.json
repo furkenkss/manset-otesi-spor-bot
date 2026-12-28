@@ -242,17 +242,10 @@
     "https://www.aspor.com.tr/futbol/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar",
     "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466",
     "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler",
+    "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı",
-      "sum": "Kasımpaşa, Trendyol Süper Lig'in ilk 16 haftasında 7 galibiyet, 7 beraberlik ve 2 yenilgi alarak 28 puan topladı ve ilk yarıyı 7. sırada tamamladı. Bu performansla takım, son 11 sezonun ilk 16 maçlık bölümündeki en iyi derecesine ulaştı. İs",
-      "link": "https://www.aa.com.tr/tr/spor/kasimpasa-son-11-sezonun-en-iyi-16-maclik-performansina-imza-atti/4172301",
-      "d": "2026-12-27"
-    },
     {
       "category": "BASKETBOL",
       "source": "A Spor",
@@ -427,6 +420,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler",
       "img": "https://iaaspr.tmgrup.com.tr/d4b271/0/0/0/0/1500/1032?u=https://iaspr.tmgrup.com.tr/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler-1798406723792.jpeg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Sözcü Spor",
+      "title": "Real Madridli futbolcu Yan Diomande, Fildişi Sahili'ndeki bir konserde saldırıya uğradı",
+      "title_orig": "Real Madrid'in yıldızı hayatının şokunu yaşadı: Tişörtünü yırttılar, kolyesini çalmaya çalıştılar",
+      "sum": "Real Madrid forması giyen 20 yaşındaki futbolcu Yan Diomande, ülkesi Fildişi Sahili'nin Abidjan kentindeki bir konserde güvenlik zafiyeti nedeniyle zor anlar yaşadı. VIP bölümüne giren kişiler Diomande'nin tişörtünü yırttı ve kolyesini çalm",
+      "link": "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271228-085132png-dpObEOG2tkaB4WdBpkwp2g.png",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -497,15 +500,15 @@
     },
     "2026-12-28": {
       "reels": 2,
-      "posts": 2,
+      "posts": 3,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-28T08:42:50.320858+03:00",
+  "last_post_iso": "2026-12-28T09:33:44.922038+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -898,6 +901,23 @@
         "olmayız"
       ],
       "title": "Fenerbahçe'de Kaio Jorge gelişmesi! \"Gitmesine engel olmayız\" dediler"
+    },
+    {
+      "ts": 1798439850.846167,
+      "kw": [
+        "hayatının",
+        "kolyesini",
+        "madrid",
+        "real",
+        "tişörtünü",
+        "yaşadı",
+        "yıldızı",
+        "yırttılar",
+        "çalmaya",
+        "çalıştılar",
+        "şokunu"
+      ],
+      "title": "Real Madrid'in yıldızı hayatının şokunu yaşadı: Tişörtünü yırttılar, kolyesini çalmaya çalıştılar"
     }
   ],
   "posted_scores": [
@@ -968,7 +988,7 @@
     "2022": 1798402964.5483248,
     "2137": 1798407468.8107493,
     "2223": 1798410232.443743,
-    "0633": 1798353233.2344835,
+    "0633": 1798439624.9359725,
     "0724": 1798356289.9970312,
     "1212": 1798373598.149558,
     "1603": 1798387445.3390071,
@@ -1272,6 +1292,10 @@
       [
         1798438804.3,
         "story"
+      ],
+      [
+        1798439850.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1286,20 +1310,16 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "3c97797728",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798353376.4,
-        "97225deb54f8826f"
-      ],
       [
         1798356481.8,
         "5ec0708d0dc40868"
@@ -1375,6 +1395,10 @@
       [
         1798438632.7,
         "196d306878bdf494"
+      ],
+      [
+        1798439850.7,
+        "4704810c7d4e299e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1409,12 +1433,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
-      "s": "Galatasaray'da teknik direktör Okan Buruk'un planları arasında yer almayan 36 yaşındaki İlkay Gündoğan ile yolların ayrılması planlanıyor. İtalya Serie A'dan Monza ve Sassuolo kulüpleri oyuncunun durumunu takip ediyor. Henüz somut bir tekli",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-26",
       "t": "Hull City forveti Oli McBurnie Fenerbahçe taraftarlarından binlerce mesaj aldığını açıkladı",
@@ -1728,6 +1746,13 @@
       "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırmaya hazırlanırken forvet arayışları kapsamında Cruzeiro forması giyen 24 yaşındaki Kaio Jorge'yi gündemine aldı. Sarı-lacivertli yönetimin oyuncu için 25-30 milyon euroluk bir bütçe ayırması bekl",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Real Madridli futbolcu Yan Diomande, Fildişi Sahili'ndeki bir konserde saldırıya uğradı",
+      "s": "Real Madrid forması giyen 20 yaşındaki futbolcu Yan Diomande, ülkesi Fildişi Sahili'nin Abidjan kentindeki bir konserde güvenlik zafiyeti nedeniyle zor anlar yaşadı. VIP bölümüne giren kişiler Diomande'nin tişörtünü yırttı ve kolyesini çalm",
+      "c": "AVRUPA",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1767,8 +1792,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 29,
-      "other": 17
+      "publish": 34,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2365,7 +2390,7 @@
         }
       },
       "2026-12-28": {
-        "onay": 7,
+        "onay": 8,
         "duzeltme": 1
       }
     },
@@ -2431,6 +2456,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Real Madridli futbolcu Yan Diomande, Fildişi Sahili'ndeki bir konserde saldırıya uğradı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2440,14 +2470,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798350445.8,
-        "1608799577672551"
-      ],
-      [
-        1798352340.8,
-        "1176865091930000"
-      ],
       [
         1798353604.5,
         "1179648631274890"
@@ -2795,6 +2817,10 @@
       ],
       [
         1798438809.0,
+        "ok"
+      ],
+      [
+        1798439873.0,
         "ok"
       ]
     ],
