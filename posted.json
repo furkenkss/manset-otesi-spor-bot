@@ -245,17 +245,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler",
     "https://www.sozcu.com.tr/real-madrid-in-yildizi-hayatinin-sokunu-yasadi-tisortunu-yirttilar-kolyesini-calmaya-calistilar-p394233",
     "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-36-sayi-attigi-macta-thundera-yenildi/4172910",
-    "https://www.fotospor.com.tr/basketbol/fenerbahce-yarin-avrupa-sinavi-verecek-720329"
+    "https://www.fotospor.com.tr/basketbol/fenerbahce-yarin-avrupa-sinavi-verecek-720329",
+    "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Fotospor",
-      "title": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü",
-      "sum": "İtalyan spor sitesi TuttoJuve, milli futbolcu Kenan Yıldız'ın 2026 yılı performansını değerlendirdi. Yıldız'ın sahada olduğu dönemlerde fark yarattığı belirtilirken, yılın ikinci yarısında yaşadığı sakatlık nedeniyle puanının 10 üzerinden 6",
-      "link": "https://www.fotospor.com.tr/avrupadan-futbol/sakatlik-kotu-etkiledi-kenan-yildizin-puani-dustu-720277",
-      "d": "2026-12-27"
-    },
     {
       "category": "FUTBOL",
       "source": "AjansSpor",
@@ -430,6 +423,16 @@
       "sum": "Basketbol Avrupa Ligi'nin 20. haftasinda Fenerbahce Tarfin, yarin Yunanistan temsilcisi Panathinaikos AKTOR ile karsilasacak. Musabaka Fenerbahçe'nin ev sahipliginde oynanacak.",
       "link": "https://www.fotospor.com.tr/basketbol/fenerbahce-yarin-avrupa-sinavi-verecek-720329",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor",
+      "title_orig": "Galatasaray'da flaş ayrılık: 'Okan Buruk antrenmanda yelek bile vermiyor'",
+      "sum": "Galatasaray'da forma şansı bulmakta zorlanan sol bek Kazımcan Karataş'n takımdan ayrılması bekleniyor. Bu sezon 5 maçta toplam 128 dakika süre alan genç futbolcuyla Trabzonspor, Başakşehir ve Avrupa'dan bir kulüP ilgileniyor. Karataş'n Gala",
+      "link": "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271228-112355png-6ozl_7Mg2UePl8PNKFGp8w.png",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -501,14 +504,14 @@
     "2026-12-28": {
       "reels": 2,
       "posts": 4,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-28T10:24:55.696435+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "Fotospor",
-  "last_category": "BASKETBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -587,21 +590,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798362937.2393672,
-      "kw": [
-        "akgün",
-        "euroluk",
-        "galatasaray",
-        "kararını",
-        "milyon",
-        "rusya",
-        "teklif",
-        "verdi",
-        "yunus"
-      ],
-      "title": "Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif! Galatasaray kararını verdi"
-    },
     {
       "ts": 1798363697.1665883,
       "kw": [
@@ -916,6 +904,21 @@
         "yarın"
       ],
       "title": "Fenerbahçe yarın Avrupa sınavı verecek"
+    },
+    {
+      "ts": 1798449474.743433,
+      "kw": [
+        "antrenmanda",
+        "ayrılık",
+        "bile",
+        "buruk",
+        "flaş",
+        "galatasaray",
+        "okan",
+        "vermiyor",
+        "yelek"
+      ],
+      "title": "Galatasaray'da flaş ayrılık: 'Okan Buruk antrenmanda yelek bile vermiyor'"
     }
   ],
   "posted_scores": [
@@ -967,7 +970,7 @@
     "0742": 1798443797.1404707,
     "1727": 1798392518.5591142,
     "1827": 1798396068.7418284,
-    "0912": 1798362768.8632476,
+    "0912": 1798449208.540928,
     "1942": 1798400577.5059254,
     "1039": 1798367987.028405,
     "1127": 1798370869.5258746,
@@ -1000,10 +1003,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798276485.1,
-        "story"
-      ],
       [
         1798277567.9,
         "feed"
@@ -1291,6 +1290,10 @@
       [
         1798444213.9,
         "story"
+      ],
+      [
+        1798449474.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1301,7 +1304,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798442696.3,
+      "ts": 1798449208.5,
       "usage": 35,
       "total": 100
     },
@@ -1428,12 +1431,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor",
-      "s": "Stoper transferi yapmak isteyen Beşiktaş, Palmeiras forması giyen Murilo ile ilgileniyor ve 5 milyon euroluk bonservis bedeli transferi cazip kılıyor. Galatasaray golcü transferi için Kader Meite ve George Illenikhena'yı gündemine aldı. Tra",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-26",
       "t": "Robinho'dan Cicinho'ya 25 yıldızın terlettiği formalar Sivasspor'a destek için satışta",
@@ -1750,6 +1747,13 @@
       "s": "Basketbol Avrupa Ligi'nin 20. haftasinda Fenerbahce Tarfin, yarin Yunanistan temsilcisi Panathinaikos AKTOR ile karsilasacak. Musabaka Fenerbahçe'nin ev sahipliginde oynanacak.",
       "c": "BASKETBOL",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor",
+      "s": "Galatasaray'da forma şansı bulmakta zorlanan sol bek Kazımcan Karataş'n takımdan ayrılması bekleniyor. Bu sezon 5 maçta toplam 128 dakika süre alan genç futbolcuyla Trabzonspor, Başakşehir ve Avrupa'dan bir kulüP ilgileniyor. Karataş'n Gala",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1789,8 +1793,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 43,
-      "other": 21
+      "publish": 47,
+      "other": 23
     }
   },
   "video_specials": {
@@ -2387,8 +2391,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 10,
-        "duzeltme": 1
+        "onay": 11,
+        "duzeltme": 1,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2474,6 +2479,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "Fenerbahçe yarın Avrupa sınavı verecek"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
