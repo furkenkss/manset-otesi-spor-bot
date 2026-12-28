@@ -272,17 +272,10 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/28/andre-onanadan-muhammed-salah-itirafi-cogu-zaman-dusmandik",
     "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
     "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007",
-    "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467"
+    "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
+    "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Anadolu Ajansı",
-      "title": "Kocaelispor'da defans oyuncusu Uğur Kaan Yıldız'ın sözleşmesi uzatıldı",
-      "sum": "Kocaelispor, kulübün X hesabından yaptığı açıklamada, \"Futbolcumuzun sözleşmesi, 2028-2029 sezonunun sonuna kadar uzatılmıştır. Birlikte nice başarılara Uğur Kaan.\" ifadesine yer verdi. 24 yaşındaki futbolcu ile imzalanan sözleşmede yer ala",
-      "link": "https://www.aa.com.tr/tr/spor/kocaelisporda-defans-oyuncusu-ugur-kaan-yildizin-sozlesmesi-uzatildi/4173293",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -461,6 +454,16 @@
       "link": "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos18896247jpeg-ID_Jd2ava0W9OFMy5ek6Uw.jpeg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Fotomaç",
+      "title": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor",
+      "title_orig": "Beşiktaş transferde B planını yaptı! Hadj Moussa olmazsa...",
+      "sum": "Beşiktaş, sağ kanat transferi için tecrübeli futbolcu Florian Thauvin ile ilgileniyor.",
+      "link": "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
+      "img": "https://iaftm.tmgrup.com.tr/bcec85/1200/675/0/83/800/533?u=https://iftm.tmgrup.com.tr/2026/12/28/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa-1798475396115.jpeg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -536,16 +539,16 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 1,
+      "reels": 2,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T00:37:50.847875+03:00",
+  "last_post_iso": "2026-12-29T01:23:43.178045+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotomaç",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -978,6 +981,18 @@
         "yıldızın"
       ],
       "title": "Milli yıldızın ayrılığı Fenerbahçe’yi yakından ilgilendiriyor! Greenwood takımdan ayrılabilir"
+    },
+    {
+      "ts": 1798496890.6109266,
+      "kw": [
+        "beşiktaş",
+        "hadj",
+        "moussa",
+        "olmazsa",
+        "planını",
+        "transferde"
+      ],
+      "title": "Beşiktaş transferde B planını yaptı! Hadj Moussa olmazsa..."
     }
   ],
   "posted_scores": [
@@ -1047,7 +1062,7 @@
     "1834": 1798482894.205297,
     "2022": 1798489378.985658,
     "2137": 1798493870.8626451,
-    "2223": 1798410232.443743,
+    "2223": 1798496623.646315,
     "0633": 1798439624.9359725,
     "0724": 1798442696.320532,
     "1212": 1798459970.4600985,
@@ -1062,14 +1077,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798321371.5,
-        "feed"
-      ],
-      [
-        1798324077.0,
-        "feed"
-      ],
       [
         1798324243.3,
         "story"
@@ -1361,6 +1368,10 @@
       [
         1798494090.4,
         "feed"
+      ],
+      [
+        1798496885.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1371,18 +1382,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798492210.2,
+      "ts": 1798496623.6,
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "5055d8118a",
+    "last_tagset": "2afb81508e",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1464,6 +1475,10 @@
       [
         1798494090.4,
         "5ecb207455336493"
+      ],
+      [
+        1798496885.8,
+        "ffe590d82a92f98c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1498,12 +1513,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Manchester City, Haaland ve Doku ile 3 puanı kaptı",
-      "s": "İngiltere Premier Lig'in 17. haftasında Manchester City, deplasmanda Newcastle United'ı 2-1 yendi. Manchester City'nin gollerini 17. dakikada Erling Haaland ve 44. dakikada Jeremy Doku atarken, Newcastle United'ın tek golü 41. dakikada Jaco",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-27",
       "t": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
@@ -1842,6 +1851,13 @@
       "s": "Juventus forması giyen Kenan Yıldız'ın PSG'ye transfer olması durumunda, İtalyan kulübünün Fenerbahçe'nin oyuncusu Mason Greenwood'u gündemine alabileceği iddia edildi. PSG'nin Kenan Yıldız için 100 milyon euroyu gözden çıkardığı belirtilir",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor",
+      "s": "Beşiktaş, sağ kanat transferi için tecrübeli futbolcu Florian Thauvin ile ilgileniyor.",
+      "c": "TRANSFER",
+      "src": "Fotomaç"
     }
   ],
   "meta_api_calls": {
@@ -1885,8 +1901,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 7,
-      "other": 4
+      "publish": 11,
+      "other": 6
     }
   },
   "video_specials": {
@@ -2489,7 +2505,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 2
+        "onay": 3
       }
     },
     "listeler": [
@@ -2510,6 +2526,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2727,10 +2748,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798321416.5,
-        "ok"
-      ],
-      [
         1798324264.3,
         "ok"
       ],
@@ -2856,6 +2873,10 @@
       ],
       [
         1798494110.7,
+        "ok"
+      ],
+      [
+        1798496896.9,
         "ok"
       ]
     ],
