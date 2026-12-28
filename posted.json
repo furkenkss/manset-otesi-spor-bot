@@ -259,18 +259,10 @@
     "https://www.aspor.com.tr/diger-sporlar/2026/12/28/khabib-nurmagomedov-arda-guler-ile-fotografini-paylasti",
     "https://www.ntvspor.net/futbol/galeri-oyle-bir-isim-kardes-yazip-arda-gulerle-fotografini-paylasti-ki-sosyal-medya-yangin-yerine-dondu-435502",
     "https://www.sozcu.com.tr/besiktas-a-bir-quaresma-daha-iste-istenen-bonservis-p394380",
-    "https://www.cnnturk.com/spor/futbol/galatasarayda-baris-alper-yilmaza-napoli-kancasi-noa-lang-takasi-gundemde-3514598"
+    "https://www.cnnturk.com/spor/futbol/galatasarayda-baris-alper-yilmaza-napoli-kancasi-noa-lang-takasi-gundemde-3514598",
+    "https://ajansspor.com/haber/kayserisporda-omer-erdogan-imzayi-atti-742323"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Joao Pedro, Coventry karşısında fırtına gibi esti",
-      "sum": "İngiltere Premier Lig'in 17. haftasında Chelsea, deplasmanda Coventry City'yi 3-1 yendi. Chelsea'nin gollerini 7, 56 ve 62. dakikalarda hat-trick yapan Joao Pedro attı. Coventry'nin tek golünü ise 76. dakikada Ephron Mason-Clark kaydetti. B",
-      "link": "https://www.ntvspor.net/futbol/galeri-joao-pedro-coventry-karsisinda-firtina-gibi-esti-chelsea-deplasmandan-3-puanla-dondu-435459",
-      "img": "https://images.ntvspor.net/images/chelsea-380748.JPG",
-      "d": "2026-12-27"
-    },
     {
       "category": "KADIN VOLEYBOLU",
       "source": "Anadolu Ajansı",
@@ -446,6 +438,16 @@
       "sum": "İtalyan basınında yer alan haberlere göre Napoli, Galatasaray'da forma giyen Barış Alper Yılmaz'ı kadrosuna katmak için harekete geçti. Napoli'nin bu transfer için Noa Lang'i takas formülüne dahil edebileceği ve Hollandalı futbolcuyu bonser",
       "link": "https://www.cnnturk.com/spor/futbol/galatasarayda-baris-alper-yilmaza-napoli-kancasi-noa-lang-takasi-gundemde-3514598",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "AjansSpor",
+      "title": "Kayserispor'da Ömer Erdoğan imzayı attı",
+      "title_orig": "Kayserispor'da Ömer Erdoğan imzayı attı!",
+      "sum": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor, teknik direktör Ömer Erdoğan ile 1,5 yıllık anlaşmaya vardı. Kulüpten yapılan açıklamada, \"Hedefimiz belli, inancımız tamdır, bu şehre şampiyonluk yaşatmak\" ifadeleri kullanıldı. Yönet",
+      "link": "https://ajansspor.com/haber/kayserisporda-omer-erdogan-imzayi-atti-742323",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/eb31f534-abf4-426c-ab1d-3678938a0b7f.jpg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -518,12 +520,12 @@
       "reels": 6,
       "posts": 5,
       "stories": 8,
-      "breaking": 3
+      "breaking": 4
     }
   },
   "last_post_iso": "2026-12-28T16:24:53.193135+03:00",
-  "last_breaking_iso": "2026-12-28T15:23:53.892934+03:00",
-  "last_source": "CNN Türk Spor",
+  "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
+  "last_source": "AjansSpor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -603,18 +605,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798380771.729602,
-      "kw": [
-        "fenerbahçe",
-        "feshedildi",
-        "hakan",
-        "mert",
-        "sözleşmesi",
-        "yandaş"
-      ],
-      "title": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi!"
-    },
     {
       "ts": 1798381846.6920059,
       "kw": [
@@ -939,6 +929,17 @@
         "yılmaz"
       ],
       "title": "Galatasaray'da Barış Alper Yılmaz'a Napoli kancası! Noa Lang takası gündemde"
+    },
+    {
+      "ts": 1798468102.8569825,
+      "kw": [
+        "attı",
+        "erdoğan",
+        "imzayı",
+        "kayserispor",
+        "ömer"
+      ],
+      "title": "Kayserispor'da Ömer Erdoğan imzayı attı!"
     }
   ],
   "posted_scores": [
@@ -977,7 +978,7 @@
     "0504": 1798434327.493809,
     "breaking-06": 1798439037.9710615,
     "1324": 1798464293.2068696,
-    "breaking-14": 1798380655.7768252,
+    "breaking-14": 1798467836.056606,
     "1427": 1798381677.276837,
     "1912": 1798398779.2074728,
     "0542": 1798436570.8253877,
@@ -1022,18 +1023,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798291745.2,
-        "feed"
-      ],
-      [
-        1798295082.0,
-        "story"
-      ],
-      [
-        1798295211.4,
-        "feed"
-      ],
       [
         1798296181.5,
         "story"
@@ -1333,6 +1322,10 @@
       [
         1798464526.1,
         "feed"
+      ],
+      [
+        1798468038.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1347,14 +1340,14 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "0797081a5f",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1474,12 +1467,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Aston Villa evinde Leeds United'ı devirdi",
-      "s": "İngiltere Premier Lig 17. hafta maçında Aston Villa, sahasında Leeds United'ı 2-0 mağlup etti. Ev sahibi ekibe galibiyeti getiren goller 16. dakikada Nicolas Jackson ve 28. dakikada Ilia Gruev'in kendi kalesine attığı golle geldi. Bu sonuçl",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-26",
       "t": "Kocaelispor Başkanı Recep Durul'dan gündem yaratacak TFF açıklaması",
@@ -1807,6 +1794,13 @@
       "s": "İtalyan basınında yer alan haberlere göre Napoli, Galatasaray'da forma giyen Barış Alper Yılmaz'ı kadrosuna katmak için harekete geçti. Napoli'nin bu transfer için Noa Lang'i takas formülüne dahil edebileceği ve Hollandalı futbolcuyu bonser",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Kayserispor'da Ömer Erdoğan imzayı attı",
+      "s": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor, teknik direktör Ömer Erdoğan ile 1,5 yıllık anlaşmaya vardı. Kulüpten yapılan açıklamada, \"Hedefimiz belli, inancımız tamdır, bu şehre şampiyonluk yaşatmak\" ifadeleri kullanıldı. Yönet",
+      "c": "SÜPER LİG",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -1846,8 +1840,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 97,
-      "other": 45
+      "publish": 101,
+      "other": 46
     }
   },
   "video_specials": {
@@ -2444,10 +2438,10 @@
         }
       },
       "2026-12-28": {
-        "onay": 23,
+        "onay": 24,
         "duzeltme": 1,
-        "ikinci": 14,
-        "engel": 1
+        "ikinci": 15,
+        "engel": 2
       }
     },
     "listeler": [
@@ -2598,6 +2592,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "İddia: Galatasaray'da Barış Alper Yılmaz'a Napoli kancası. Noa Lang takası gündemde"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "Kayserispor'da Ömer Erdoğan imzayı attı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2755,11 +2754,6 @@
     }
   },
   "hikaye_ayna": [
-    [
-      "18143053771635493",
-      "18137040742875374",
-      1798295082.1
-    ],
     [
       "18389335576233912",
       "18240813352326118",
