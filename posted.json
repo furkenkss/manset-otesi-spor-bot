@@ -262,19 +262,10 @@
     "https://www.cnnturk.com/spor/futbol/galatasarayda-baris-alper-yilmaza-napoli-kancasi-noa-lang-takasi-gundemde-3514598",
     "https://ajansspor.com/haber/kayserisporda-omer-erdogan-imzayi-atti-742323",
     "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia",
-    "https://www.ntvspor.net/futbol/galeri-super-ligin-17-haftasinda-4-macin-gunu-degistirildi-435511"
+    "https://www.ntvspor.net/futbol/galeri-super-ligin-17-haftasinda-4-macin-gunu-degistirildi-435511",
+    "https://www.sozcu.com.tr/unlu-yorumcu-osimhen-i-yerden-yere-vurdu-kulahima-anlat-bu-adamda-bir-sikinti-var-p394404"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Victor Osimhen Nijerya'daki bir etkinlikte Beşiktaş formalı bir kişiyle sohbet etti",
-      "title_orig": "Osimhen'in karşısına Beşiktaş formasıyla çıktı",
-      "sum": "Galatasaraylı futbolcu Victor Osimhen, ülkesi Nijerya'da katıldığı bir etkinlikte üzerinde Beşiktaş forması bulunan bir kişiyle uzun süre sohbet etti. Aynı etkinlikte Beşiktaşlı futbolcu Junior Olaitan'ın da yer aldığı görüldü. Söz konusu a",
-      "link": "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466",
-      "img": "https://images.ntvspor.net/images/osimhen2-639692.JPG",
-      "d": "2026-12-27"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -451,6 +442,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-super-ligin-17-haftasinda-4-macin-gunu-degistirildi-435511",
       "img": "https://images.ntvspor.net/images/super-lig-23m5-719486.jpg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Kaya Çilingiroğlu, Galatasaraylı futbolcu Victor Osimhen'in transferini ve maaşını eleştirdi",
+      "title_orig": "Ünlü yorumcu Osimhen'i yerden yere vurdu! 'Külahıma anlat! Bu adamda bir sıkıntı var'",
+      "sum": "TRT Spor yorumcusu Kaya Çilingiroğlu, Galatasaray'ın Nijeryalı oyuncusu Victor Osimhen hakkında sert eleştirilerde bulundu. Çilingiroğlu, \"Bütün dünyada hiçbir takım niye istemiyor? Sadece para için mi Galatasaray'a geldi? Külahıma anlat. B",
+      "link": "https://www.sozcu.com.tr/unlu-yorumcu-osimhen-i-yerden-yere-vurdu-kulahima-anlat-bu-adamda-bir-sikinti-var-p394404",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/123jpg-x9GVmLrQmUa5OgG16BDAOg.jpg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -520,15 +521,15 @@
       "originals": 1
     },
     "2026-12-28": {
-      "reels": 6,
+      "reels": 7,
       "posts": 6,
       "stories": 9,
       "breaking": 4
     }
   },
-  "last_post_iso": "2026-12-28T17:39:53.828667+03:00",
+  "last_post_iso": "2026-12-28T18:13:02.599630+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
+  "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -608,18 +609,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798384665.6133304,
-      "kw": [
-        "açıklaması",
-        "gerçekleşecek",
-        "görüşme",
-        "mithat",
-        "pala",
-        "transfer"
-      ],
-      "title": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'"
-    },
     {
       "ts": 1798390035.9273405,
       "kw": [
@@ -940,6 +929,22 @@
         "süper"
       ],
       "title": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi"
+    },
+    {
+      "ts": 1798471091.3289723,
+      "kw": [
+        "adamda",
+        "anlat",
+        "külahıma",
+        "osimhen",
+        "sıkıntı",
+        "vurdu",
+        "yerden",
+        "yere",
+        "yorumcu",
+        "ünlü"
+      ],
+      "title": "Ünlü yorumcu Osimhen'i yerden yere vurdu! 'Külahıma anlat! Bu adamda bir sıkıntı var'"
     }
   ],
   "posted_scores": [
@@ -984,7 +989,7 @@
     "0542": 1798436570.8253877,
     "0612": 1798438372.630291,
     "1242": 1798461771.016118,
-    "1512": 1798384369.6699932,
+    "1512": 1798470783.1880002,
     "1524": 1798385095.1192636,
     "breaking-16": 1798388625.2020261,
     "1642": 1798389771.1126983,
@@ -1023,14 +1028,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798296798.8,
-        "feed"
-      ],
-      [
-        1798298218.4,
-        "feed"
-      ],
       [
         1798298889.7,
         "story"
@@ -1330,6 +1327,10 @@
       [
         1798469421.7,
         "feed"
+      ],
+      [
+        1798471083.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1340,24 +1341,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798466273.4,
+      "ts": 1798470783.2,
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "f171df34b7",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798384661.7,
-        "837963d39dee126b"
-      ],
       [
         1798387603.1,
         "26de21dec8b79caa"
@@ -1437,6 +1434,10 @@
       [
         1798469421.7,
         "a379c262cc0740e6"
+      ],
+      [
+        1798471083.1,
+        "cdc05770a02b0315"
       ]
     ],
     "cooldown_warmup": true,
@@ -1471,12 +1472,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti",
-      "s": "Premier Lig'in 17. haftasında Brighton, deplasmanda Fulham'ı 4-0 yendi. Brighton'ın gollerini 6 ve 50. dakikalarda Jack Hinshelwood, 57. dakikada Charalampos Kostoulas ve 90. dakikada Yasin Ayari kaydetti. Bu sonuçla Brighton puanını 33'e y",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-26",
       "t": "Trabzonspor'dan Muhammed Salah paylaşımı",
@@ -1807,6 +1802,13 @@
       "s": "Türkiye Futbol Federasyonu, Süper Lig'in 17. haftasındaki 4 maçın oynanacağı günleri güncelledi. Yapılan değişiklikle Çaykur Rizespor - Gençlerbirliği maçı 17 Ocak Pazar gününe alındı. Kocaelispor - Kasımpaşa ile Alanyaspor - Başakşehir kar",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Kaya Çilingiroğlu, Galatasaraylı futbolcu Victor Osimhen'in transferini ve maaşını eleştirdi",
+      "s": "TRT Spor yorumcusu Kaya Çilingiroğlu, Galatasaray'ın Nijeryalı oyuncusu Victor Osimhen hakkında sert eleştirilerde bulundu. Çilingiroğlu, \"Bütün dünyada hiçbir takım niye istemiyor? Sadece para için mi Galatasaray'a geldi? Külahıma anlat. B",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1846,8 +1848,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 109,
-      "other": 48
+      "publish": 113,
+      "other": 50
     }
   },
   "video_specials": {
@@ -2444,9 +2446,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 26,
+        "onay": 27,
         "duzeltme": 1,
-        "ikinci": 17,
+        "ikinci": 18,
         "engel": 2
       }
     },
@@ -2613,6 +2615,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Kaya Çilingiroğlu, Galatasaraylı futbolcu Victor Osimhen'in transferini ve maaşını eleştirdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2828,14 +2835,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798296835.0,
-        "ok"
-      ],
-      [
-        1798298259.9,
-        "ok"
-      ],
-      [
         1798301410.2,
         "ok"
       ],
@@ -2977,6 +2976,10 @@
       ],
       [
         1798469430.7,
+        "ok"
+      ],
+      [
+        1798471099.5,
         "ok"
       ]
     ],
