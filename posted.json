@@ -261,19 +261,10 @@
     "https://www.sozcu.com.tr/besiktas-a-bir-quaresma-daha-iste-istenen-bonservis-p394380",
     "https://www.cnnturk.com/spor/futbol/galatasarayda-baris-alper-yilmaza-napoli-kancasi-noa-lang-takasi-gundemde-3514598",
     "https://ajansspor.com/haber/kayserisporda-omer-erdogan-imzayi-atti-742323",
-    "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia"
+    "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia",
+    "https://www.ntvspor.net/futbol/galeri-super-ligin-17-haftasinda-4-macin-gunu-degistirildi-435511"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Manchester United, Nottingham Forest'ı 2-0 yendi",
-      "title_orig": "3 puanı 2 golle elde ettiler",
-      "sum": "İngiltere Premier Lig'in 17. haftasında Manchester United, sahasında Nottingham Forest'ı 2-0 mağlup etti. Ev sahibi ekip adına golleri 47. dakikada Youri Tielemans ve 51. dakikada Marcus Rashford attı. Bu sonuçla Manchester United iki maç s",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar",
-      "img": "https://iaaspr.tmgrup.com.tr/25e018/1200/1200/52/0/588/536?u=https://iaspr.tmgrup.com.tr/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar-1798396695659.jpeg",
-      "d": "2026-12-27"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -451,6 +442,15 @@
       "link": "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia",
       "img": "https://iaaspr.tmgrup.com.tr/d761b6/0/0/0/0/2048/1365?u=https://iaspr.tmgrup.com.tr/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia-1798464839134.jpg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi",
+      "sum": "Türkiye Futbol Federasyonu, Süper Lig'in 17. haftasındaki 4 maçın oynanacağı günleri güncelledi. Yapılan değişiklikle Çaykur Rizespor - Gençlerbirliği maçı 17 Ocak Pazar gününe alındı. Kocaelispor - Kasımpaşa ile Alanyaspor - Başakşehir kar",
+      "link": "https://www.ntvspor.net/futbol/galeri-super-ligin-17-haftasinda-4-macin-gunu-degistirildi-435511",
+      "img": "https://images.ntvspor.net/images/super-lig-23m5-719486.jpg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -521,15 +521,15 @@
     },
     "2026-12-28": {
       "reels": 6,
-      "posts": 5,
+      "posts": 6,
       "stories": 9,
       "breaking": 4
     }
   },
-  "last_post_iso": "2026-12-28T16:24:53.193135+03:00",
+  "last_post_iso": "2026-12-28T17:39:53.828667+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -608,19 +608,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798382565.366624,
-      "kw": [
-        "bulundu",
-        "fenerbahçe",
-        "formül",
-        "sörloth",
-        "teklif",
-        "transferi",
-        "yapıyor"
-      ],
-      "title": "Fenerbahçe, Sörloth transferi için teklif yapıyor! Formül bulundu"
-    },
     {
       "ts": 1798384665.6133304,
       "kw": [
@@ -942,6 +929,17 @@
         "yaratacak"
       ],
       "title": "Mauro Icardi Süper Lig ekibiyle görüşüyor! Transferde gündem yaratacak iddia"
+    },
+    {
+      "ts": 1798469421.7902853,
+      "kw": [
+        "değiştirildi",
+        "günü",
+        "haftasında",
+        "maçın",
+        "süper"
+      ],
+      "title": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi"
     }
   ],
   "posted_scores": [
@@ -1015,7 +1013,7 @@
     "0724": 1798442696.320532,
     "1212": 1798459970.4600985,
     "1603": 1798387445.3390071,
-    "1433": 1798382028.2096016,
+    "1433": 1798468793.8408248,
     "breaking-20": 1798403103.8624284,
     "1739": 1798393224.3668447,
     "breaking-22": 1798410553.8390355,
@@ -1025,10 +1023,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798296181.5,
-        "story"
-      ],
       [
         1798296798.8,
         "feed"
@@ -1332,6 +1326,10 @@
       [
         1798468754.4,
         "story"
+      ],
+      [
+        1798469421.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1346,20 +1344,16 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "0797081a5f",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798382565.3,
-        "d8dbc4d20e3a5123"
-      ],
       [
         1798384661.7,
         "837963d39dee126b"
@@ -1439,6 +1433,10 @@
       [
         1798464526.1,
         "0d3c79f8e73f4801"
+      ],
+      [
+        1798469421.7,
+        "a379c262cc0740e6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1473,12 +1471,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Fenerbahçe Medicana'dan Altekma deplasmanında geri dönüş",
-      "s": "Voleybol SMS Grup Efeler Ligi'nin 12. haftasında Fenerbahçe Medicana, deplasmanda Altekma'yı 3-1 yendi. TVF Atatürk Voleybol Spor Kompleksi'nde oynanan maçın setleri 25-23, 19-25, 23-25 ve 17-25 sona erdi. İlk seti kaybeden sarı-lacivertlil",
-      "c": "VOLEYBOL"
-    },
     {
       "d": "2026-12-26",
       "t": "Brighton, Premier Lig'in 17. haftasında deplasmanda Fulham'ı 4-0 mağlup etti",
@@ -1808,6 +1800,13 @@
       "s": "Galatasaray ile sözleşmesi sona eren ve temmuz ayından beri boşta olan Mauro Icardi'nin, Süper Lig ekiplerinden Gaziantep FK ile transfer görüşmesi yaptığı öne sürüldü. A Spor yorumcusu Güvenç Kurtar, bütün şehrin oyuncuyu getirmek istediği",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi",
+      "s": "Türkiye Futbol Federasyonu, Süper Lig'in 17. haftasındaki 4 maçın oynanacağı günleri güncelledi. Yapılan değişiklikle Çaykur Rizespor - Gençlerbirliği maçı 17 Ocak Pazar gününe alındı. Kocaelispor - Kasımpaşa ile Alanyaspor - Başakşehir kar",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1847,8 +1846,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 105,
-      "other": 47
+      "publish": 109,
+      "other": 48
     }
   },
   "video_specials": {
@@ -2445,9 +2444,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 25,
+        "onay": 26,
         "duzeltme": 1,
-        "ikinci": 16,
+        "ikinci": 17,
         "engel": 2
       }
     },
@@ -2609,6 +2608,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "İddia: Gaziantep FK, boşta olan Mauro Icardi ile transfer görüşmesi yapıyor"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2824,14 +2828,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798291791.4,
-        "ok"
-      ],
-      [
-        1798295235.8,
-        "ok"
-      ],
-      [
         1798296835.0,
         "ok"
       ],
@@ -2977,6 +2973,10 @@
       ],
       [
         1798462126.5,
+        "ok"
+      ],
+      [
+        1798469430.7,
         "ok"
       ]
     ],
