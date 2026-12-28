@@ -502,13 +502,13 @@
       "originals": 1
     },
     "2026-12-28": {
-      "reels": 2,
+      "reels": 3,
       "posts": 4,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-28T10:24:55.696435+03:00",
+  "last_post_iso": "2026-12-28T12:25:00.000119+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
   "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
@@ -590,20 +590,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798363697.1665883,
-      "kw": [
-        "büyük",
-        "devreye",
-        "fenerbahçe",
-        "galatasaray",
-        "girdi",
-        "reddetti",
-        "sürpriz",
-        "transferde"
-      ],
-      "title": "Fenerbahçe'yi reddetti, Galatasaray devreye girdi! Transferde büyük sürpriz"
-    },
     {
       "ts": 1798368203.2114995,
       "kw": [
@@ -978,8 +964,7 @@
     "2117": 1798406267.5842905,
     "1313": 1798377230.378673,
     "breaking-08": 1798446262.4799027,
-    "0924": 1798363489.9549537,
-    "breaking-09": 1798276854.8964174,
+    "0924": 1798449900.021664,
     "breaking-10": 1798367035.3834772,
     "1139": 1798371581.4156651,
     "breaking-12": 1798374233.9459748,
@@ -1294,6 +1279,10 @@
       [
         1798449474.6,
         "story"
+      ],
+      [
+        1798450117.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1308,20 +1297,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "fbb781a1ac",
+    "last_tagset": "03865d4370",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798363693.2,
-        "aac3131a5c908e31"
-      ],
       [
         1798371082.3,
         "db286220098718be"
@@ -1397,6 +1382,10 @@
       [
         1798442960.3,
         "6d9a72badf35a548"
+      ],
+      [
+        1798450117.4,
+        "97388691dd33affe"
       ]
     ],
     "cooldown_warmup": true,
@@ -1793,8 +1782,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 47,
-      "other": 23
+      "publish": 51,
+      "other": 24
     }
   },
   "video_specials": {
@@ -2391,9 +2380,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 11,
+        "onay": 12,
         "duzeltme": 1,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2484,6 +2473,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "2026'da takımın: dört büyüklerin yıl özeti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2836,6 +2830,10 @@
       [
         1798442966.6,
         "ok"
+      ],
+      [
+        1798450123.9,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -2864,5 +2862,9 @@
       "ts": "2026-12-27T21:34:52.239427+03:00",
       "q": 5
     }
+  },
+  "yil_ozeti": {
+    "tries": 1,
+    "done": "2026-12-28T12:25:00.000119+03:00"
   }
 }
