@@ -264,19 +264,11 @@
     "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia",
     "https://www.ntvspor.net/futbol/galeri-super-ligin-17-haftasinda-4-macin-gunu-degistirildi-435511",
     "https://www.sozcu.com.tr/unlu-yorumcu-osimhen-i-yerden-yere-vurdu-kulahima-anlat-bu-adamda-bir-sikinti-var-p394404",
-    "https://www.ntvspor.net/futbol/galeri-ve-orban-icin-amedspordan-beklenen-transfer-aciklamasi-sonunda-geldi-435476"
+    "https://www.ntvspor.net/futbol/galeri-ve-orban-icin-amedspordan-beklenen-transfer-aciklamasi-sonunda-geldi-435476",
+    "https://www.aspor.com.tr/futbol/2026/12/28/dort-buyuklerden-gazze-icin-ortak-mesaj",
+    "https://www.cnnturk.com/spor/futbol/transfer-serkan-emrecan-terzi-sariyerde-3514943"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor",
-      "title_orig": "Fenerbahçe'de Kaio Jorge gelişmesi! \"Gitmesine engel olmayız\" dediler",
-      "sum": "Fenerbahçe, Romelu Lukaku ile yollarını ayırmaya hazırlanırken forvet arayışları kapsamında Cruzeiro forması giyen 24 yaşındaki Kaio Jorge'yi gündemine aldı. Sarı-lacivertli yönetimin oyuncu için 25-30 milyon euroluk bir bütçe ayırması bekl",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler",
-      "img": "https://iaaspr.tmgrup.com.tr/d4b271/0/0/0/0/1500/1032?u=https://iaspr.tmgrup.com.tr/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler-1798406723792.jpeg",
-      "d": "2026-12-28"
-    },
     {
       "category": "AVRUPA",
       "source": "Sözcü Spor",
@@ -454,6 +446,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-ve-orban-icin-amedspordan-beklenen-transfer-aciklamasi-sonunda-geldi-435476",
       "img": "https://images.ntvspor.net/images/m252n35n2523-179529.jpg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "1. LİG",
+      "source": "CNN Türk Spor",
+      "title": "Serkan Emrecan Terzi, Sarıyer’de",
+      "sum": "Trendyol 1. Lig takımlarından SMS Grup Sarıyer, Iğdır FK'den 22 yaşındaki sol bek Serkan Emrecan Terzi'yi sezon sonuna kadar kiraladı. Kulüp, yeni transferine lacivert-beyazlı formayla başarılar diledi.",
+      "link": "https://www.cnnturk.com/spor/futbol/transfer-serkan-emrecan-terzi-sariyerde-3514943",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -525,14 +525,14 @@
     "2026-12-28": {
       "reels": 8,
       "posts": 7,
-      "stories": 11,
+      "stories": 12,
       "breaking": 4
     }
   },
   "last_post_iso": "2026-12-28T19:42:57.595887+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "TRANSFER",
+  "last_source": "CNN Türk Spor",
+  "last_category": "1. LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -612,20 +612,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798392949.662759,
-      "kw": [
-        "basketbolu",
-        "durdu",
-        "finali",
-        "kadınlar",
-        "kupası",
-        "nedeniyle",
-        "olaylar",
-        "türkiye"
-      ],
-      "title": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu"
-    },
     {
       "ts": 1798393892.443923,
       "kw": [
@@ -949,6 +935,16 @@
         "transfer"
       ],
       "title": "Ve Orban için Amedspor'dan beklenen transfer açıklaması sonunda geldi"
+    },
+    {
+      "ts": 1798479424.121698,
+      "kw": [
+        "emrecan",
+        "sarıyer",
+        "serkan",
+        "terzi"
+      ],
+      "title": "Serkan Emrecan Terzi, Sarıyer’de"
     }
   ],
   "posted_scores": [
@@ -1012,7 +1008,7 @@
     "breaking-10": 1798453432.7121654,
     "1139": 1798458013.7594066,
     "breaking-12": 1798460633.9056396,
-    "1732": 1798392770.7752767,
+    "1732": 1798479171.1129508,
     "breaking-18": 1798395833.1782844,
     "1834": 1798396492.260008,
     "2022": 1798402964.5483248,
@@ -1032,10 +1028,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798306275.1,
-        "feed"
-      ],
       [
         1798306848.4,
         "story"
@@ -1335,6 +1327,10 @@
       [
         1798476358.3,
         "feed"
+      ],
+      [
+        1798479423.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1480,12 +1476,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
-      "s": "Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında Beşiktaş Fuzul, sahasında Körfez Basket'i 101-87 yendi.",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-26",
       "t": "Metro Holding Kayserispor Ömer Erdoğan ile anlaştı",
@@ -1818,6 +1808,13 @@
       "s": "Amedspor forması giyen Gift Orban'ın takımdan ayrılacağına yönelik transfer iddialarına yönetimden yanıt geldi. Yeşil-kırmızılı kulüp, Nijeryalı futbolcuyu göndermeye niyetlerinin olmadığını belirterek ayrılık iddialarını doğrulamadı. 24 ya",
       "c": "TRANSFER",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Serkan Emrecan Terzi, Sarıyer’de",
+      "s": "Trendyol 1. Lig takımlarından SMS Grup Sarıyer, Iğdır FK'den 22 yaşındaki sol bek Serkan Emrecan Terzi'yi sezon sonuna kadar kiraladı. Kulüp, yeni transferine lacivert-beyazlı formayla başarılar diledi.",
+      "c": "1. LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1857,8 +1854,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 131,
-      "other": 56
+      "publish": 135,
+      "other": 57
     }
   },
   "video_specials": {
@@ -2455,9 +2452,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 31,
+        "onay": 32,
         "duzeltme": 1,
-        "ikinci": 22,
+        "ikinci": 23,
         "engel": 2
       }
     },
@@ -2658,6 +2655,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Celtic - Rangers: Top simülasyonunda kim kazanır?"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "Serkan Emrecan Terzi, Sarıyer’de"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
