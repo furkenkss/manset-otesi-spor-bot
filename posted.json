@@ -252,19 +252,10 @@
     "https://www.aa.com.tr/tr/spor/kocaelisporda-defans-oyuncusu-ugur-kaan-yildizin-sozlesmesi-uzatildi/4173293",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-emre-belozoglu-kampa-almadi-fenerbahcede-flas-karar-resmen-duyuruldu-435495",
     "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-yildiz-isim-yok",
-    "https://ajansspor.com/haber/panathinaikos-maci-oncesi-besiktasa-bir-iyi-bir-kotu-haber-742305"
+    "https://ajansspor.com/haber/panathinaikos-maci-oncesi-besiktasa-bir-iyi-bir-kotu-haber-742305",
+    "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi",
-      "title_orig": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi!",
-      "sum": "Fenerbahçe, 2020-2021 sezonundan bu yana kadroda yer alan ve kaptanlık yapan Mert Hakan Yandaş ile sözleşmenin karşılıklı anlaşılarak feshedildiğini açıkladı. Kulüp, oyuncuya emekleri için teşekkür ederek kariyerinde başarılar diledi.",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/27/son-dakika-fenerbahcede-mert-hakan-yandasin-sozlesmesi-feshedildi",
-      "img": "https://iaspr.tmgrup.com.tr/Defaults/Upload/aspr-default-1754911153600.png",
-      "d": "2026-12-27"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -438,6 +429,16 @@
       "link": "https://ajansspor.com/haber/panathinaikos-maci-oncesi-besiktasa-bir-iyi-bir-kotu-haber-742305",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/895cb3db-8d54-4e72-bf8a-e5c3455e3e9b.jpg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor",
+      "title_orig": "Galatasaray'ın parası Fenerbahçe'nin kasasına! Mourinho'nun prensi, Türkiye'ye geri dönüyor",
+      "sum": "Galatasaray, ara transfer döneminde savunma hattını güçlendirmek için Al-Hilal'de oynayan Yusuf Akçiçek'e satın alma opsiyonlu kiralama teklifi yapmaya hazırlanıyor. Eylül 2025'te 22 milyon euro bonservisle Al-Hilal'e giden 20 yaşındaki sto",
+      "link": "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478",
+      "img": "https://images.ntvspor.net/images/m235n235-330081.jpg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -509,14 +510,14 @@
     "2026-12-28": {
       "reels": 4,
       "posts": 4,
-      "stories": 6,
+      "stories": 7,
       "breaking": 2
     }
   },
   "last_post_iso": "2026-12-28T14:27:44.105156+03:00",
   "last_breaking_iso": "2026-12-28T13:35:10.029434+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "BASKETBOL",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -595,19 +596,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798371724.3430147,
-      "kw": [
-        "archie",
-        "brown",
-        "bölümünün",
-        "fenerbahçe",
-        "hırçın",
-        "ligin",
-        "oyuncusu"
-      ],
-      "title": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown"
-    },
     {
       "ts": 1798373805.023241,
       "kw": [
@@ -934,6 +922,21 @@
         "öncesi"
       ],
       "title": "Panathinaikos maçı öncesi Beşiktaş'a bir iyi, bir kötü haber"
+    },
+    {
+      "ts": 1798458270.7102149,
+      "kw": [
+        "dönüyor",
+        "fenerbahçe",
+        "galatasaray",
+        "geri",
+        "kasasına",
+        "mourinho",
+        "parası",
+        "prensi",
+        "türkiye"
+      ],
+      "title": "Galatasaray'ın parası Fenerbahçe'nin kasasına! Mourinho'nun prensi, Türkiye'ye geri dönüyor"
     }
   ],
   "posted_scores": [
@@ -995,7 +998,7 @@
     "breaking-08": 1798446262.4799027,
     "0924": 1798449900.021664,
     "breaking-10": 1798453432.7121654,
-    "1139": 1798371581.4156651,
+    "1139": 1798458013.7594066,
     "breaking-12": 1798374233.9459748,
     "1732": 1798392770.7752767,
     "breaking-18": 1798395833.1782844,
@@ -1320,6 +1323,10 @@
       [
         1798457514.0,
         "feed"
+      ],
+      [
+        1798458270.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1465,12 +1472,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı",
-      "s": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-26",
       "t": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı",
@@ -1792,6 +1793,13 @@
       "s": "Beşiktaş Fuzul Erkek Basketbol Takımı'nda sakatlıkları bulunan iki oyuncunun sağlık durumu açıklandı. Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve tedavi sürecine başlandı. Sakatlığı biten Lonnie Walker IV'ün ise bu",
       "c": "BASKETBOL",
       "src": "AjansSpor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor",
+      "s": "Galatasaray, ara transfer döneminde savunma hattını güçlendirmek için Al-Hilal'de oynayan Yusuf Akçiçek'e satın alma opsiyonlu kiralama teklifi yapmaya hazırlanıyor. Eylül 2025'te 22 milyon euro bonservisle Al-Hilal'e giden 20 yaşındaki sto",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1831,8 +1839,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 71,
-      "other": 37
+      "publish": 75,
+      "other": 38
     }
   },
   "video_specials": {
@@ -2429,9 +2437,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 17,
+        "onay": 18,
         "duzeltme": 1,
-        "ikinci": 8,
+        "ikinci": 9,
         "engel": 1
       }
     },
@@ -2553,6 +2561,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Beşiktaş'ta Metecan Birsen'in sakatlandığı, Lonnie Walker'ın ise iyileştiği açıklandı"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
