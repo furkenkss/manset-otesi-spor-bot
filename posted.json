@@ -241,19 +241,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaraydan-resmi-aciklama-ertelenen-derbi",
     "https://www.aspor.com.tr/futbol/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar",
     "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466",
-    "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798"
+    "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
-      "title_orig": "Fenerbahçe'yi reddetti, Galatasaray devreye girdi! Transferde büyük sürpriz",
-      "sum": "Galatasaray, ara transfer dönemi için sağ bek takviyesi çalışmaları kapsamında Manchester United forması giyen Noussair Mazraoui'yi transfer adayları arasına aldı. İngiliz kulübünün ocak ayında 29 yaşındaki futbolcuyla yollarını ayırmaya sı",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz",
-      "img": "https://iaaspr.tmgrup.com.tr/696653/1200/1200/288/0/962/675?u=https://iaspr.tmgrup.com.tr/2026/12/27/fenerbahceyi-reddetti-galatasaray-devreye-girdi-transferde-buyuk-surpriz-1798362789458.jpg",
-      "d": "2026-12-27"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -426,6 +417,16 @@
       "sum": "İspanya Basketbol Ligi'nde Barcelona'ya karşı forma giyen Ömer Kutluay, 17 yaş 279 gün ile El Clasico tarihinde süre alan en genç üçüncü oyuncu oldu. Listenin ilk sırasında 16 yaş 285 gün ile Ismaila Diagne, ikinci sırasında ise 16 yaş 302 ",
       "link": "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor",
+      "title_orig": "Fenerbahçe'de Kaio Jorge gelişmesi! \"Gitmesine engel olmayız\" dediler",
+      "sum": "Fenerbahçe, Romelu Lukaku ile yollarını ayırmaya hazırlanırken forvet arayışları kapsamında Cruzeiro forması giyen 24 yaşındaki Kaio Jorge'yi gündemine aldı. Sarı-lacivertli yönetimin oyuncu için 25-30 milyon euroluk bir bütçe ayırması bekl",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler",
+      "img": "https://iaaspr.tmgrup.com.tr/d4b271/0/0/0/0/1500/1032?u=https://iaspr.tmgrup.com.tr/2026/12/28/fenerbahcede-kaio-jorge-gelismesi-gitmesine-engel-olmayiz-dediler-1798406723792.jpeg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -495,16 +496,16 @@
       "originals": 1
     },
     "2026-12-28": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-28T01:23:51.855111+03:00",
+  "last_post_iso": "2026-12-28T08:42:50.320858+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -581,18 +582,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798350412.6430874,
-      "kw": [
-        "city",
-        "doku",
-        "haaland",
-        "kaptı",
-        "manchester",
-        "puanı"
-      ],
-      "title": "Manchester City, Haaland ve Doku ile 3 puanı kaptı"
-    },
     {
       "ts": 1798356481.9105303,
       "kw": [
@@ -893,6 +882,20 @@
         "ömer"
       ],
       "title": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu"
+    },
+    {
+      "ts": 1798436842.587919,
+      "kw": [
+        "dediler",
+        "engel",
+        "fenerbahçe",
+        "gelişmesi",
+        "gitmesine",
+        "jorge",
+        "kaio",
+        "olmayız"
+      ],
+      "title": "Fenerbahçe'de Kaio Jorge gelişmesi! \"Gitmesine engel olmayız\" dediler"
     }
   ],
   "posted_scores": [
@@ -934,7 +937,7 @@
     "breaking-14": 1798380655.7768252,
     "1427": 1798381677.276837,
     "1912": 1798398779.2074728,
-    "0542": 1798350199.6696248,
+    "0542": 1798436570.8253877,
     "0612": 1798351968.1798098,
     "1242": 1798375375.1341617,
     "1512": 1798384369.6699932,
@@ -1267,6 +1270,10 @@
       [
         1798434576.2,
         "story"
+      ],
+      [
+        1798436837.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1277,24 +1284,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798431863.8,
+      "ts": 1798436570.8,
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "17768e6901",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798350412.5,
-        "c49f72ffc7ca3f23"
-      ],
       [
         1798352166.8,
         "c341e538d25e496e"
@@ -1370,6 +1373,10 @@
       [
         1798410502.4,
         "e8651c3d6cc4500c"
+      ],
+      [
+        1798436837.9,
+        "b0b0280e9d4733c0"
       ]
     ],
     "cooldown_warmup": true,
@@ -1404,12 +1411,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
-      "s": "Mercedes, 2026 sezonunda topladığı 736 puan sonucunda 2027 Formula 1 katılım ücreti olarak 7 milyon 177 bin 420 dolar ödeyecek. FIA'nın sistemine göre takımların ödeyeceği ücret, temel katılım bedeline kazanılan her puan için eklenen tutarl",
-      "c": "FORMULA 1"
-    },
     {
       "d": "2026-12-26",
       "t": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
@@ -1722,6 +1723,13 @@
       "s": "İspanya Basketbol Ligi'nde Barcelona'ya karşı forma giyen Ömer Kutluay, 17 yaş 279 gün ile El Clasico tarihinde süre alan en genç üçüncü oyuncu oldu. Listenin ilk sırasında 16 yaş 285 gün ile Ismaila Diagne, ikinci sırasında ise 16 yaş 302",
       "c": "BASKETBOL",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor",
+      "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırmaya hazırlanırken forvet arayışları kapsamında Cruzeiro forması giyen 24 yaşındaki Kaio Jorge'yi gündemine aldı. Sarı-lacivertli yönetimin oyuncu için 25-30 milyon euroluk bir bütçe ayırması bekl",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1761,8 +1769,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 17,
-      "other": 13
+      "publish": 21,
+      "other": 15
     }
   },
   "video_specials": {
@@ -2359,7 +2367,7 @@
         }
       },
       "2026-12-28": {
-        "onay": 4,
+        "onay": 5,
         "duzeltme": 1
       }
     },
@@ -2393,6 +2401,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2402,10 +2415,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798324261.2,
-        "1902558414075027"
-      ],
       [
         1798350445.8,
         "1608799577672551"
@@ -2753,6 +2762,10 @@
       ],
       [
         1798410519.5,
+        "ok"
+      ],
+      [
+        1798436849.1,
         "ok"
       ]
     ],
