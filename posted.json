@@ -249,7 +249,9 @@
     "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304",
     "https://www.galatasaray.org/haber/voleybol/kadin-voleybol/galatasaray-daikine-hos-geldin-sarah-franklin/61749",
     "https://www.ntvspor.net/futbol/galeri-hem-fenerbahce-hem-trabzonspora-yazildi-ugur-kaan-yildizin-oynayacagi-takim-resmen-ilan-edildi-435494",
-    "https://www.aa.com.tr/tr/spor/kocaelisporda-defans-oyuncusu-ugur-kaan-yildizin-sozlesmesi-uzatildi/4173293"
+    "https://www.aa.com.tr/tr/spor/kocaelisporda-defans-oyuncusu-ugur-kaan-yildizin-sozlesmesi-uzatildi/4173293",
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-emre-belozoglu-kampa-almadi-fenerbahcede-flas-karar-resmen-duyuruldu-435495",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-yildiz-isim-yok"
   ],
   "today_items": [
     {
@@ -433,6 +435,16 @@
       "sum": "Kocaelispor, kulübün X hesabından yaptığı açıklamada, \"Futbolcumuzun sözleşmesi, 2028-2029 sezonunun sonuna kadar uzatılmıştır. Birlikte nice başarılara Uğur Kaan.\" ifadesine yer verdi. 24 yaşındaki futbolcu ile imzalanan sözleşmede yer ala",
       "link": "https://www.aa.com.tr/tr/spor/kocaelisporda-defans-oyuncusu-ugur-kaan-yildizin-sozlesmesi-uzatildi/4173293",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Fenerbahçe'nin Antalya kampı kadrosu açıklandı",
+      "title_orig": "Fenerbahçe Antalya kampı kadrosunu açıkladı! Marco Asensio...",
+      "sum": "Fenerbahçe, sezonun ikinci yarısı öncesi 28 Aralık - 3 Ocak tarihleri arasında Antalya'da kamp yapacak. Tedavi süreçleri devam eden Marco Asensio, Alaettin Ekici ve Amara Diouf ile teknik heyetin planlaması doğrultusunda Ognjen Mimovic kamp",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-yildiz-isim-yok",
+      "img": "https://iaaspr.tmgrup.com.tr/746c69/1200/1200/124/0/659/534?u=https://iaspr.tmgrup.com.tr/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-marco-asensio-1798453925313.jpeg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -504,14 +516,14 @@
     "2026-12-28": {
       "reels": 3,
       "posts": 4,
-      "stories": 5,
+      "stories": 6,
       "breaking": 2
     }
   },
   "last_post_iso": "2026-12-28T13:23:52.505245+03:00",
   "last_breaking_iso": "2026-12-28T13:35:10.029434+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -930,6 +942,18 @@
         "yıldız"
       ],
       "title": "Kocaelispor'da defans oyuncusu Uğur Kaan Yıldız'ın sözleşmesi uzatıldı"
+    },
+    {
+      "ts": 1798455113.157227,
+      "kw": [
+        "antalya",
+        "asensio",
+        "fenerbahçe",
+        "kadrosunu",
+        "kampı",
+        "marco"
+      ],
+      "title": "Fenerbahçe Antalya kampı kadrosunu açıkladı! Marco Asensio..."
     }
   ],
   "posted_scores": [
@@ -983,7 +1007,7 @@
     "1827": 1798396068.7418284,
     "0912": 1798449208.540928,
     "1942": 1798400577.5059254,
-    "1039": 1798367987.028405,
+    "1039": 1798454413.5564783,
     "1127": 1798370869.5258746,
     "2039": 1798403985.7556944,
     "2117": 1798406267.5842905,
@@ -1316,6 +1340,10 @@
       [
         1798454524.6,
         "feed"
+      ],
+      [
+        1798455112.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1337,7 +1365,8 @@
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1786,6 +1815,13 @@
       "s": "Kocaelispor, kulübün X hesabından yaptığı açıklamada, \"Futbolcumuzun sözleşmesi, 2028-2029 sezonunun sonuna kadar uzatılmıştır. Birlikte nice başarılara Uğur Kaan.\" ifadesine yer verdi. 24 yaşındaki futbolcu ile imzalanan sözleşmede yer ala",
       "c": "TRANSFER",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Fenerbahçe'nin Antalya kampı kadrosu açıklandı",
+      "s": "Fenerbahçe, sezonun ikinci yarısı öncesi 28 Aralık - 3 Ocak tarihleri arasında Antalya'da kamp yapacak. Tedavi süreçleri devam eden Marco Asensio, Alaettin Ekici ve Amara Diouf ile teknik heyetin planlaması doğrultusunda Ognjen Mimovic kamp",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1825,8 +1861,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 63,
-      "other": 30
+      "publish": 67,
+      "other": 35
     }
   },
   "video_specials": {
@@ -2423,9 +2459,10 @@
         }
       },
       "2026-12-28": {
-        "onay": 15,
+        "onay": 16,
         "duzeltme": 1,
-        "ikinci": 5
+        "ikinci": 7,
+        "engel": 1
       }
     },
     "listeler": [
@@ -2536,6 +2573,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Kocaelispor'da defans oyuncusu Uğur Kaan Yıldız'ın sözleşmesi uzatıldı"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "Fenerbahçe'nin Antalya kampı kadrosu açıklandı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
