@@ -240,18 +240,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/27/turkiye-basketbol-federasyonundan-olayli-final-icin-resmi-aciklama",
     "https://www.aspor.com.tr/galatasaray/2026/12/27/galatasaraydan-resmi-aciklama-ertelenen-derbi",
     "https://www.aspor.com.tr/futbol/2026/12/27/manu-sahasinda-nefes-aldi-3-puani-2-golle-aldilar",
-    "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466"
+    "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466",
+    "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
-      "title_orig": "Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif! Galatasaray kararını verdi",
-      "sum": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
-      "link": "https://www.cnnturk.com/spor/futbol/yunus-akgune-rusyadan-30-milyon-euroluk-teklif-galatasaray-kararini-verdi-3514078",
-      "d": "2026-12-27"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -426,6 +418,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-osimhenin-karsisina-besiktas-formasiyla-cikti-o-anlar-dikkat-cekti-435466",
       "img": "https://images.ntvspor.net/images/osimhen2-639692.JPG",
       "d": "2026-12-27"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu",
+      "sum": "İspanya Basketbol Ligi'nde Barcelona'ya karşı forma giyen Ömer Kutluay, 17 yaş 279 gün ile El Clasico tarihinde süre alan en genç üçüncü oyuncu oldu. Listenin ilk sırasında 16 yaş 285 gün ile Ismaila Diagne, ikinci sırasında ise 16 yaş 302 ",
+      "link": "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-kutluay-el-clasico-tarihinin-en-genc-3-oyuncusu-oldu/4172798",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -497,14 +497,14 @@
     "2026-12-28": {
       "reels": 1,
       "posts": 1,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-28T01:23:51.855111+03:00",
   "last_breaking_iso": "2026-12-27T17:10:55.762431+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -576,27 +576,11 @@
       "original_pm",
       "daily_scores_story",
       "daily_scores"
-    ]
+    ],
+    "2026-12-28": []
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798348030.69607,
-      "kw": [
-        "arkadaşından",
-        "bastı",
-        "boteli",
-        "eski",
-        "galatasaray",
-        "gaza",
-        "olumlu",
-        "referans",
-        "takım",
-        "transferinde",
-        "winsley"
-      ],
-      "title": "Galatasaray, Winsley Boteli transferinde gaza bastı! Eski takım arkadaşından olumlu referans"
-    },
     {
       "ts": 1798350412.6430874,
       "kw": [
@@ -895,6 +879,20 @@
         "çıktı"
       ],
       "title": "Osimhen'in karşısına Beşiktaş formasıyla çıktı"
+    },
+    {
+      "ts": 1798434576.4172676,
+      "kw": [
+        "basketbolcu",
+        "clasico",
+        "genç",
+        "kutluay",
+        "milli",
+        "oyuncusu",
+        "tarihinin",
+        "ömer"
+      ],
+      "title": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu"
     }
   ],
   "posted_scores": [
@@ -930,7 +928,7 @@
   },
   "run_slots": {
     "breaking-04": 1798431863.8085544,
-    "0504": 1798347893.7015789,
+    "0504": 1798434327.493809,
     "breaking-06": 1798352658.5097687,
     "1324": 1798377884.3840086,
     "breaking-14": 1798380655.7768252,
@@ -978,10 +976,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798261619.5,
-        "story"
-      ],
       [
         1798264072.6,
         "feed"
@@ -1269,6 +1263,10 @@
       [
         1798410502.4,
         "feed"
+      ],
+      [
+        1798434576.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1406,12 +1404,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
-      "s": "Monaco forması giyen Folarin Balogun, sosyal medya hesabından Galatasaray formasıyla antrenman yaptığı fotoğrafları paylaştı. Ismail Jakobs'un 4 numaralı formasıyla görünen 25 yaşındaki futbolcunun bu paylaşımı Galatasaray taraftarları aras",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-26",
       "t": "736 puan topladı, 7 milyon dolar ödeyecek. F1'de ilginç tablo",
@@ -1723,6 +1715,13 @@
       "s": "Galatasaraylı futbolcu Victor Osimhen, ülkesi Nijerya'da katıldığı bir etkinlikte üzerinde Beşiktaş forması bulunan bir kişiyle uzun süre sohbet etti. Aynı etkinlikte Beşiktaşlı futbolcu Junior Olaitan'ın da yer aldığı görüldü. Söz konusu a",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu",
+      "s": "İspanya Basketbol Ligi'nde Barcelona'ya karşı forma giyen Ömer Kutluay, 17 yaş 279 gün ile El Clasico tarihinde süre alan en genç üçüncü oyuncu oldu. Listenin ilk sırasında 16 yaş 285 gün ile Ismaila Diagne, ikinci sırasında ise 16 yaş 302",
+      "c": "BASKETBOL",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1762,8 +1761,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 12,
-      "other": 12
+      "publish": 17,
+      "other": 13
     }
   },
   "video_specials": {
@@ -2164,7 +2163,7 @@
   },
   "channel_summary_sent": "2026-12-27",
   "sports_history": {
-    "day": "2026-12-27",
+    "day": "2026-12-28",
     "plan": [],
     "done": [],
     "used": {
@@ -2360,7 +2359,7 @@
         }
       },
       "2026-12-28": {
-        "onay": 3,
+        "onay": 4,
         "duzeltme": 1
       }
     },
@@ -2389,6 +2388,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Victor Osimhen Nijerya'daki bir etkinlikte Beşiktaş formalı bir kişiyle sohbet etti"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
