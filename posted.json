@@ -254,19 +254,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-yildiz-isim-yok",
     "https://ajansspor.com/haber/panathinaikos-maci-oncesi-besiktasa-bir-iyi-bir-kotu-haber-742305",
     "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478",
-    "https://www.aspor.com.tr/samsunspor/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri"
+    "https://www.aspor.com.tr/samsunspor/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri",
+    "https://www.sabah.com.tr/spor/basketbol/2026/12/28/besiktastan-metecan-birsen-icin-sakatlik-aciklamasi"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Hürriyet Spor",
-      "title": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu",
-      "title_orig": "Fenerbahçe, Sörloth transferi için teklif yapıyor! Formül bulundu",
-      "sum": "Fenerbahçe, Atletico Madrid'de forma giyen Alexander Sörloth'u ara transfer sezonunda kadrosuna katmak için hazırlıklara başladı. Sarı-lacivertli yönetim, oyuncuyu ikna etmek için sportif plan ve mali şartlar üzerinde çalışıyor. Oyuncudan o",
-      "link": "https://www.hurriyet.com.tr/sporarena/fenerbahce-sorloth-transferi-icin-teklif-yapiyor-formul-bulundu-43428786",
-      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b310abf640bbb504c810c41.jpg",
-      "d": "2026-12-27"
-    },
     {
       "category": "TRANSFER",
       "source": "Hürriyet Spor",
@@ -440,6 +431,15 @@
       "link": "https://www.aspor.com.tr/samsunspor/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri",
       "img": "https://iaaspr.tmgrup.com.tr/9f5013/1200/1200/147/0/630/483?u=https://iaspr.tmgrup.com.tr/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri-1798447807486.jpeg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Sabah Spor",
+      "title": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması",
+      "sum": "Beşiktaş Fuzul Erkek Basketbol Takımı'nın Körfez Basket ile oynadığı maçta sakatlanan Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve oyuncunun tedavi sürecine başlandı. Öte yandan, sakatlığı nedeniyle bir süredir oyna",
+      "link": "https://www.sabah.com.tr/spor/basketbol/2026/12/28/besiktastan-metecan-birsen-icin-sakatlik-aciklamasi",
+      "img": "https://iasbh.tmgrup.com.tr/32c6cf/1200/675/0/0/2048/1153?u=https://isbh.tmgrup.com.tr/sbh/2026/12/28/besiktastan-metecan-birsen-icin-sakatlik-aciklamasi-1798457209500.jpg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -512,13 +512,13 @@
       "reels": 4,
       "posts": 5,
       "stories": 7,
-      "breaking": 2
+      "breaking": 3
     }
   },
   "last_post_iso": "2026-12-28T15:12:50.449794+03:00",
-  "last_breaking_iso": "2026-12-28T13:35:10.029434+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_breaking_iso": "2026-12-28T15:23:53.892934+03:00",
+  "last_source": "Sabah Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -597,19 +597,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798373805.023241,
-      "kw": [
-        "düştü",
-        "etkiledi",
-        "kenan",
-        "kötü",
-        "puanı",
-        "sakatlık",
-        "yıldız"
-      ],
-      "title": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü"
-    },
     {
       "ts": 1798374711.5907595,
       "kw": [
@@ -950,6 +937,17 @@
         "yıldırım"
       ],
       "title": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri!"
+    },
+    {
+      "ts": 1798460981.2166884,
+      "kw": [
+        "açıklaması",
+        "beşiktaş",
+        "birsen",
+        "metecan",
+        "sakatlık"
+      ],
+      "title": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması"
     }
   ],
   "posted_scores": [
@@ -1012,7 +1010,7 @@
     "0924": 1798449900.021664,
     "breaking-10": 1798453432.7121654,
     "1139": 1798458013.7594066,
-    "breaking-12": 1798374233.9459748,
+    "breaking-12": 1798460633.9056396,
     "1732": 1798392770.7752767,
     "breaking-18": 1798395833.1782844,
     "1834": 1798396492.260008,
@@ -1336,6 +1334,10 @@
       [
         1798460166.7,
         "feed"
+      ],
+      [
+        1798460981.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1485,12 +1487,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Fenerbahçe Tarfin, Denizli'de farka koştu",
-      "s": "Fenerbahçe Tarfin, Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında deplasmanda Yukatel Denizli Basket'i 74-98 mağlup etti. Pamukkale Üniversitesi Spor Salonu'nda oynanan maçı 24 sayı farkla kazanan sarı-lacivertli ekip ligdeki 10. g",
-      "c": "BASKETBOL"
-    },
     {
       "d": "2026-12-26",
       "t": "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
@@ -1814,6 +1810,13 @@
       "s": "Samsunspor Başkanı Yüksel Yıldırım, sosyal medya hesabından yaptığı açıklamada takımın mevcut durumundan duyduğu üzüntüyü dile getirerek taraftarlara umutsuzluğa kapılmama çağrısı yaptı. Yıldırım, \"Hatalarımızı düzelteceğiz. Eksiklerimizi b",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması",
+      "s": "Beşiktaş Fuzul Erkek Basketbol Takımı'nın Körfez Basket ile oynadığı maçta sakatlanan Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve oyuncunun tedavi sürecine başlandı. Öte yandan, sakatlığı nedeniyle bir süredir oyna",
+      "c": "BASKETBOL",
+      "src": "Sabah Spor"
     }
   ],
   "meta_api_calls": {
@@ -1853,8 +1856,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 79,
-      "other": 39
+      "publish": 85,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2451,9 +2454,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 19,
+        "onay": 20,
         "duzeltme": 1,
-        "ikinci": 10,
+        "ikinci": 11,
         "engel": 1
       }
     },
@@ -2585,6 +2588,11 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
