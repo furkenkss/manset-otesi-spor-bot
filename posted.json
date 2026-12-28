@@ -497,8 +497,8 @@
     },
     "2026-12-28": {
       "reels": 2,
-      "posts": 1,
-      "stories": 2,
+      "posts": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
@@ -578,7 +578,9 @@
       "daily_scores_story",
       "daily_scores"
     ],
-    "2026-12-28": []
+    "2026-12-28": [
+      "nba_results_morning"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
@@ -938,7 +940,7 @@
     "1427": 1798381677.276837,
     "1912": 1798398779.2074728,
     "0542": 1798436570.8253877,
-    "0612": 1798351968.1798098,
+    "0612": 1798438372.630291,
     "1242": 1798375375.1341617,
     "1512": 1798384369.6699932,
     "1524": 1798385095.1192636,
@@ -979,18 +981,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798264072.6,
-        "feed"
-      ],
-      [
-        1798265758.3,
-        "feed"
-      ],
-      [
-        1798265950.6,
-        "story"
-      ],
       [
         1798267073.1,
         "feed"
@@ -1274,6 +1264,14 @@
       [
         1798436837.9,
         "feed"
+      ],
+      [
+        1798438632.7,
+        "feed"
+      ],
+      [
+        1798438804.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1288,7 +1286,7 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "2077d0d602",
+    "last_tagset": "3c97797728",
     "recent_ctas": [
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
@@ -1298,10 +1296,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798352166.8,
-        "c341e538d25e496e"
-      ],
       [
         1798353376.4,
         "97225deb54f8826f"
@@ -1377,6 +1371,10 @@
       [
         1798436837.9,
         "b0b0280e9d4733c0"
+      ],
+      [
+        1798438632.7,
+        "196d306878bdf494"
       ]
     ],
     "cooldown_warmup": true,
@@ -1769,8 +1767,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 21,
-      "other": 15
+      "publish": 29,
+      "other": 17
     }
   },
   "video_specials": {
@@ -2367,7 +2365,7 @@
         }
       },
       "2026-12-28": {
-        "onay": 5,
+        "onay": 7,
         "duzeltme": 1
       }
     },
@@ -2378,6 +2376,23 @@
           "coventry13chelseacoventry13chelsea",
           "crystalpalace11arsenalcrystalpalace11arsenal",
           "manunited20notforestmanunited20notforest"
+        ]
+      },
+      {
+        "gun": "2026-12-28",
+        "maclar": [
+          "76ers119117clippers76ers119117clippers",
+          "bucks92113magicbucks92113magic",
+          "grizzlies98110lakersgrizzlies98110lakers",
+          "hawks96132spurshawks96132spurs",
+          "hornets129123heathornets129123heat",
+          "jazz122117kingsjazz122117kings",
+          "nets106115knicksnets106115knicks",
+          "pacers102125nuggetspacers102125nuggets",
+          "thunder119102rocketsthunder119102rockets",
+          "timberwolves104105warriorstimberwolves104105warriors",
+          "trailblazers97104pistonstrailblazers97104pistons",
+          "wizards104123cavalierswizards104123cavaliers"
         ]
       }
     ],
@@ -2406,6 +2421,16 @@
         "gun": "2026-12-28",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2575,11 +2600,6 @@
   },
   "hikaye_ayna": [
     [
-      "18098076827299583",
-      "18509257039098566",
-      1798265950.6
-    ],
-    [
       "18104328671403818",
       "18115845776179147",
       1798267224.9
@@ -2623,6 +2643,11 @@
       "18490620859113266",
       "17996201457107943",
       1798397071.9
+    ],
+    [
+      "18111829298573664",
+      "18150662158596837",
+      1798438804.3
     ]
   ],
   "yarin": {
@@ -2766,6 +2791,10 @@
       ],
       [
         1798436849.1,
+        "ok"
+      ],
+      [
+        1798438809.0,
         "ok"
       ]
     ],
