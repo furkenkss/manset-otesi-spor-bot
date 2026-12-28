@@ -524,8 +524,8 @@
     },
     "2026-12-28": {
       "reels": 7,
-      "posts": 6,
-      "stories": 10,
+      "posts": 7,
+      "stories": 11,
       "breaking": 4
     }
   },
@@ -606,7 +606,8 @@
       "daily_scores"
     ],
     "2026-12-28": [
-      "nba_results_morning"
+      "nba_results_morning",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
@@ -1031,7 +1032,7 @@
     "0633": 1798439624.9359725,
     "0724": 1798442696.320532,
     "1212": 1798459970.4600985,
-    "1603": 1798387445.3390071,
+    "1603": 1798473823.641505,
     "1433": 1798468793.8408248,
     "breaking-20": 1798403103.8624284,
     "1739": 1798393224.3668447,
@@ -1042,10 +1043,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798301232.3,
-        "feed"
-      ],
       [
         1798301371.1,
         "story"
@@ -1345,6 +1342,14 @@
       [
         1798471825.4,
         "story"
+      ],
+      [
+        1798473963.1,
+        "feed"
+      ],
+      [
+        1798474114.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1359,7 +1364,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "f171df34b7",
+    "last_tagset": "fecf1c158b",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
@@ -1452,6 +1457,10 @@
       [
         1798471083.1,
         "cdc05770a02b0315"
+      ],
+      [
+        1798473963.1,
+        "154db71ece2261db"
       ]
     ],
     "cooldown_warmup": true,
@@ -1863,8 +1872,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 119,
-      "other": 51
+      "publish": 127,
+      "other": 53
     }
   },
   "video_specials": {
@@ -2461,9 +2470,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 28,
+        "onay": 30,
         "duzeltme": 1,
-        "ikinci": 19,
+        "ikinci": 21,
         "engel": 2
       }
     },
@@ -2497,6 +2506,15 @@
         "gun": "2026-12-28",
         "maclar": [
           "fenerbahçepanathinaikosfenerbahçepanathinaikos"
+        ]
+      },
+      {
+        "gun": "2026-12-28",
+        "maclar": [
+          "clevelandcavaliersbostoncelticsclevelandcavaliersbostonceltics",
+          "goldenstatewarriorsphoenixsunsgoldenstatewarriorsphoenixsuns",
+          "minnesotatimberwolvesdenvernuggetsminnesotatimberwolvesdenvernuggets",
+          "neworleanspelicanstorontoraptorsneworleanspelicanstorontoraptors"
         ]
       }
     ],
@@ -2640,6 +2658,16 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "Ve Orban için Amedspor'dan beklenen transfer açıklaması sonunda geldi"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Bu Geceki NBA Maç Programı (28.12.2026 • 19:03 TSİ)"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2841,6 +2869,11 @@
       "18145899691731790",
       "18184887202440394",
       1798454327.5
+    ],
+    [
+      "18197290300408556",
+      "18150643648587479",
+      1798474114.8
     ]
   ],
   "yarin": {
@@ -3000,6 +3033,10 @@
       ],
       [
         1798471099.5,
+        "ok"
+      ],
+      [
+        1798474132.3,
         "ok"
       ]
     ],
