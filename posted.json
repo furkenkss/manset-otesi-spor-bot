@@ -253,19 +253,10 @@
     "https://www.ntvspor.net/futbol/galeri-son-dakika-emre-belozoglu-kampa-almadi-fenerbahcede-flas-karar-resmen-duyuruldu-435495",
     "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-yildiz-isim-yok",
     "https://ajansspor.com/haber/panathinaikos-maci-oncesi-besiktasa-bir-iyi-bir-kotu-haber-742305",
-    "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478"
+    "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478",
+    "https://www.aspor.com.tr/samsunspor/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Matteo Politano'nun Beşiktaş'tan transfer için 2029'a kadar sözleşme istediği belirtildi",
-      "title_orig": "Politano parayı geçti, bakın Beşiktaş'tan ne istedi! Kabul edilirse anında imzalayacak",
-      "sum": "Beşiktaş, Napoli forması giyen Matteo Politano'ya sezon başına 4 milyon euro ve 2028'e kadar sözleşme teklif etti. Ancak futbolcu, 2029'a kadar geçerli bir sözleşme talep ediyor. Beşiktaş'ın bu teklifi güncelleyip güncellemeyeceği henüz net",
-      "link": "https://www.ntvspor.net/futbol/galeri-politano-parayi-gecti-bakin-besiktastan-ne-istedi-kabul-edilirse-aninda-imzalayacak-435446",
-      "img": "https://images.ntvspor.net/images/n3453n4534-876502.jpg",
-      "d": "2026-12-27"
-    },
     {
       "category": "TRANSFER",
       "source": "Hürriyet Spor",
@@ -439,6 +430,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478",
       "img": "https://images.ntvspor.net/images/m235n235-330081.jpg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri",
+      "title_orig": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri!",
+      "sum": "Samsunspor Başkanı Yüksel Yıldırım, sosyal medya hesabından yaptığı açıklamada takımın mevcut durumundan duyduğu üzüntüyü dile getirerek taraftarlara umutsuzluğa kapılmama çağrısı yaptı. Yıldırım, \"Hatalarımızı düzelteceğiz. Eksiklerimizi b",
+      "link": "https://www.aspor.com.tr/samsunspor/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri",
+      "img": "https://iaaspr.tmgrup.com.tr/9f5013/1200/1200/147/0/630/483?u=https://iaspr.tmgrup.com.tr/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri-1798447807486.jpeg",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -509,15 +510,15 @@
     },
     "2026-12-28": {
       "reels": 4,
-      "posts": 4,
+      "posts": 5,
       "stories": 7,
       "breaking": 2
     }
   },
-  "last_post_iso": "2026-12-28T14:27:44.105156+03:00",
+  "last_post_iso": "2026-12-28T15:12:50.449794+03:00",
   "last_breaking_iso": "2026-12-28T13:35:10.029434+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -937,6 +938,18 @@
         "türkiye"
       ],
       "title": "Galatasaray'ın parası Fenerbahçe'nin kasasına! Mourinho'nun prensi, Türkiye'ye geri dönüyor"
+    },
+    {
+      "ts": 1798460166.9185202,
+      "kw": [
+        "başkanı",
+        "samsunspor",
+        "sözleri",
+        "transfer",
+        "yüksel",
+        "yıldırım"
+      ],
+      "title": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri!"
     }
   ],
   "posted_scores": [
@@ -1008,7 +1021,7 @@
     "2223": 1798410232.443743,
     "0633": 1798439624.9359725,
     "0724": 1798442696.320532,
-    "1212": 1798373598.149558,
+    "1212": 1798459970.4600985,
     "1603": 1798387445.3390071,
     "1433": 1798382028.2096016,
     "breaking-20": 1798403103.8624284,
@@ -1020,14 +1033,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798285495.5,
-        "story"
-      ],
-      [
-        1798287348.1,
-        "feed"
-      ],
       [
         1798289276.7,
         "feed"
@@ -1327,6 +1332,10 @@
       [
         1798458270.6,
         "story"
+      ],
+      [
+        1798460166.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1341,14 +1350,14 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "a9e105ce9e",
+    "last_tagset": "567409b209",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -1438,6 +1447,10 @@
       [
         1798457514.0,
         "a16f2dd7a9319721"
+      ],
+      [
+        1798460166.7,
+        "bc8bbec61496d95e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1472,12 +1485,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-26",
-      "t": "Trendyol 1. Lig'de ilk devrede 813 sarı, 47 kırmızı kart çıktı",
-      "s": "Trendyol 1. Lig'in 19 haftalık ilk devresinde maç başına sarı kart ortalaması 4,28, kırmızı kart ortalaması ise 0,25 oldu. Bu sezon en fazla sarı kartı 48'er kez Turka Esenler Erokspor, Alagöz Holding Iğdır FK ve Muğlaspor görürken, Eminevi",
-      "c": "1. LİG"
-    },
     {
       "d": "2026-12-26",
       "t": "Fenerbahçe Tarfin, Denizli'de farka koştu",
@@ -1800,6 +1807,13 @@
       "s": "Galatasaray, ara transfer döneminde savunma hattını güçlendirmek için Al-Hilal'de oynayan Yusuf Akçiçek'e satın alma opsiyonlu kiralama teklifi yapmaya hazırlanıyor. Eylül 2025'te 22 milyon euro bonservisle Al-Hilal'e giden 20 yaşındaki sto",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri",
+      "s": "Samsunspor Başkanı Yüksel Yıldırım, sosyal medya hesabından yaptığı açıklamada takımın mevcut durumundan duyduğu üzüntüyü dile getirerek taraftarlara umutsuzluğa kapılmama çağrısı yaptı. Yıldırım, \"Hatalarımızı düzelteceğiz. Eksiklerimizi b",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1839,8 +1853,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 75,
-      "other": 38
+      "publish": 79,
+      "other": 39
     }
   },
   "video_specials": {
@@ -2437,9 +2451,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 18,
+        "onay": 19,
         "duzeltme": 1,
-        "ikinci": 9,
+        "ikinci": 10,
         "engel": 1
       }
     },
@@ -2566,6 +2580,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2602,6 +2621,10 @@
       [
         1798457554.7,
         "1087279417715233"
+      ],
+      [
+        1798460204.5,
+        "1623484552914787"
       ]
     ]
   },
@@ -2790,10 +2813,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798287382.8,
-        "ok"
-      ],
-      [
         1798289319.1,
         "ok"
       ],
@@ -2943,6 +2962,10 @@
       ],
       [
         1798457581.1,
+        "ok"
+      ],
+      [
+        1798460207.4,
         "ok"
       ]
     ],
