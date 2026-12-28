@@ -270,19 +270,10 @@
     "https://www.ntvspor.net/futbol/galeri-ve-napoliden-besiktas-icin-resmi-aciklama-geldi-hem-politano-hem-de-rrahmani-karari-verildi-435516",
     "https://ajansspor.com/haber/bursaspor-basketbol-aliaga-petkimspor-mac-sonucu-84-81-742351",
     "https://www.aspor.com.tr/trabzonspor/2026/12/28/andre-onanadan-muhammed-salah-itirafi-cogu-zaman-dusmandik",
-    "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html"
+    "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
+    "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor",
-      "title_orig": "Galatasaray'da flaş ayrılık: 'Okan Buruk antrenmanda yelek bile vermiyor'",
-      "sum": "Galatasaray'da forma şansı bulmakta zorlanan sol bek Kazımcan Karataş'n takımdan ayrılması bekleniyor. Bu sezon 5 maçta toplam 128 dakika süre alan genç futbolcuyla Trabzonspor, Başakşehir ve Avrupa'dan bir kulüP ilgileniyor. Karataş'n Gala",
-      "link": "https://www.sozcu.com.tr/galatasaray-da-flas-ayrilik-okan-buruk-antrenmanda-yelek-bile-vermiyor-p394304",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271228-112355png-6ozl_7Mg2UePl8PNKFGp8w.png",
-      "d": "2026-12-28"
-    },
     {
       "category": "VOLEYBOL",
       "source": "Galatasaray",
@@ -459,6 +450,14 @@
       "link": "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
       "img": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2134000/2134500.jpg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "KADIN BASKETBOLU",
+      "source": "Anadolu Ajansı",
+      "title": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız",
+      "sum": "Galatasaray Kulübü Başkanı Dursun Özbek, \"Kadın basketbolda bu sene çok iddialıyız. Nitekim Türkiye Kupası'nı da bu sene müzemize götürdük\" dedi. 1905 Galatasaraylı Yönetici ve İş İnsanları Derneği'nin (1905 GSYİAD) İstanbul'da düzenlediği ",
+      "link": "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007",
+      "d": "2026-12-28"
     }
   ],
   "daily_counts": {
@@ -528,16 +527,16 @@
       "originals": 1
     },
     "2026-12-28": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 14,
       "breaking": 4
     }
   },
-  "last_post_iso": "2026-12-28T22:12:48.228209+03:00",
+  "last_post_iso": "2026-12-28T23:39:55.678727+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "TRT Haber",
-  "last_category": "TÜRKİYE KUPASI",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "KADIN BASKETBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -617,16 +616,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798404267.1069727,
-      "kw": [
-        "elde",
-        "ettiler",
-        "golle",
-        "puanı"
-      ],
-      "title": "3 puanı 2 golle elde ettiler"
-    },
     {
       "ts": 1798410511.9816568,
       "kw": [
@@ -951,6 +940,20 @@
         "türkiye"
       ],
       "title": "Türkiye Kupası'nda son 16 turu heyecanı 12 Ocak'ta başlayacak"
+    },
+    {
+      "ts": 1798491130.158653,
+      "kw": [
+        "basketbolda",
+        "başkanı",
+        "galatasaray",
+        "iddialıyız",
+        "kadın",
+        "kulübü",
+        "sene",
+        "özbek"
+      ],
+      "title": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız"
     }
   ],
   "posted_scores": [
@@ -1006,7 +1009,7 @@
     "1942": 1798486971.1511486,
     "1039": 1798454413.5564783,
     "1127": 1798457264.8298225,
-    "2039": 1798403985.7556944,
+    "2039": 1798490395.6911805,
     "2117": 1798406267.5842905,
     "1313": 1798463638.3093646,
     "breaking-08": 1798446262.4799027,
@@ -1034,10 +1037,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798318032.5,
-        "feed"
-      ],
       [
         1798320050.4,
         "story"
@@ -1329,6 +1328,10 @@
       [
         1798487345.9,
         "story"
+      ],
+      [
+        1798491121.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1343,20 +1346,16 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "c22d444adc",
+    "last_tagset": "17a22e2fd9",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798404257.9,
-        "8d7c575509c5f47d"
-      ],
       [
         1798407687.4,
         "b8d64178a1fb2ac5"
@@ -1432,6 +1431,10 @@
       [
         1798485434.2,
         "f11922c54d0dc2a8"
+      ],
+      [
+        1798491121.8,
+        "dfef4336a430c82b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1466,12 +1469,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Sergej Jakirovic maçın ortasında kulübeyi terk etti. Doktorlar hemen yanına koştu",
-      "s": "İngiltere Premier Lig'in 17. haftasında Hull City ile Liverpool arasında oynanan karşılaşma 1-1 sona erdi. Hull City Teknik Direktörü Sergej Jakirovic, maçın 30. dakikasında mide rahatsızlığı yaşayarak soyunma odasına gitti ve kulüp doktorl",
-      "c": "AVRUPA"
-    },
     {
       "d": "2026-12-27",
       "t": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
@@ -1808,6 +1805,13 @@
       "s": "Ziraat Türkiye Kupası'nda son 16 turu maçlarının programı açıklandı. Türkiye Futbol Federasyonunun açıklamasına göre bu turdaki karşılaşmalar 12, 13 ve 14 Ocak 2027 tarihlerinde oynanacak. Maçların başlama saatleri ve eşleşmeleri de duyurul",
       "c": "TÜRKİYE KUPASI",
       "src": "TRT Haber"
+    },
+    {
+      "d": "2026-12-28",
+      "t": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız",
+      "s": "Galatasaray Kulübü Başkanı Dursun Özbek, \"Kadın basketbolda bu sene çok iddialıyız. Nitekim Türkiye Kupası'nı da bu sene müzemize götürdük\" dedi. 1905 Galatasaraylı Yönetici ve İş İnsanları Derneği'nin (1905 GSYİAD) İstanbul'da düzenlediği",
+      "c": "KADIN BASKETBOLU",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1847,8 +1851,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 153,
-      "other": 63
+      "publish": 159,
+      "other": 64
     }
   },
   "video_specials": {
@@ -2445,9 +2449,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 36,
+        "onay": 37,
         "duzeltme": 1,
-        "ikinci": 28,
+        "ikinci": 29,
         "engel": 3
       }
     },
@@ -2673,6 +2677,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "Türkiye Kupası'nda son 16 turu heyecanı 12 Ocak'ta başlayacak"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2889,14 +2898,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798312679.2,
-        "ok"
-      ],
-      [
-        1798318074.1,
-        "ok"
-      ],
       [
         1798321416.5,
         "ok"
