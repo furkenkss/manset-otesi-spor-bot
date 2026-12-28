@@ -523,13 +523,13 @@
       "originals": 1
     },
     "2026-12-28": {
-      "reels": 8,
+      "reels": 9,
       "posts": 7,
       "stories": 12,
       "breaking": 4
     }
   },
-  "last_post_iso": "2026-12-28T19:42:57.595887+03:00",
+  "last_post_iso": "2026-12-28T20:39:55.441535+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
   "last_source": "CNN Türk Spor",
   "last_category": "1. LİG",
@@ -1020,7 +1020,7 @@
     "1603": 1798473823.641505,
     "1433": 1798468793.8408248,
     "breaking-20": 1798403103.8624284,
-    "1739": 1798393224.3668447,
+    "1739": 1798479595.4537213,
     "breaking-22": 1798410553.8390355,
     "breaking-19": 1798399401.1502953,
     "breaking-07": 1798443602.9902928
@@ -1028,10 +1028,6 @@
   "daily_report_sent": "2026-12-27",
   "account_guard": {
     "log": [
-      [
-        1798306848.4,
-        "story"
-      ],
       [
         1798307609.7,
         "feed"
@@ -1331,6 +1327,10 @@
       [
         1798479423.9,
         "story"
+      ],
+      [
+        1798480027.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1345,20 +1345,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "ef2208d078",
+    "last_tagset": "faee23c1c0",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798390029.6,
-        "c44f2f1759672a57"
-      ],
       [
         1798393886.5,
         "48a71837316feb36"
@@ -1442,6 +1438,10 @@
       [
         1798476358.3,
         "152f1e42d84e163b"
+      ],
+      [
+        1798480027.4,
+        "16a111f521eb217e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1854,8 +1854,8 @@
       "other": 58
     },
     "2026-12-28": {
-      "publish": 135,
-      "other": 57
+      "publish": 139,
+      "other": 58
     }
   },
   "video_specials": {
@@ -2452,9 +2452,9 @@
         }
       },
       "2026-12-28": {
-        "onay": 32,
+        "onay": 33,
         "duzeltme": 1,
-        "ikinci": 23,
+        "ikinci": 24,
         "engel": 2
       }
     },
@@ -2660,6 +2660,11 @@
         "gun": "2026-12-28",
         "grup": "story",
         "baslik": "Serkan Emrecan Terzi, Sarıyer’de"
+      },
+      {
+        "gun": "2026-12-28",
+        "grup": "akis",
+        "baslik": "Yarın ne var? 29 Aralık Salı maç programı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2867,23 +2872,15 @@
   ],
   "yarin": {
     "tries": {
-      "2026-12-26": 1
+      "2026-12-28": 1
     },
-    "last": "2026-12-26"
+    "last": "2026-12-28"
   },
   "x_paylasim": {
     "token_fp": "d2945c53fe6a",
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798303790.4,
-        "ok"
-      ],
-      [
-        1798306297.8,
-        "ok"
-      ],
       [
         1798307649.8,
         "ok"
