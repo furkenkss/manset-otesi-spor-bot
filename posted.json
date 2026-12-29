@@ -284,19 +284,10 @@
     "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650",
     "https://ajansspor.com/haber/pendikspordan-galatasaraya-transfer-teklifi-742404",
     "https://www.ntvspor.net/futbol/galeri-eyvah-fenerbahcede-hic-planda-olmayan-diego-carlos-gelismesi-yasandi-435561",
-    "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565"
+    "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565",
+    "https://www.aa.com.tr/tr/spor/trabzonsporun-yildizi-muhammed-salahin-ismi-yasadigi-sokaga-verildi/4174641"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Gaziantep FK, boşta olan Mauro Icardi ile transfer görüşmesi yapıyor",
-      "title_orig": "Mauro Icardi Süper Lig ekibiyle görüşüyor! Transferde gündem yaratacak iddia",
-      "sum": "Galatasaray ile sözleşmesi sona eren ve temmuz ayından beri boşta olan Mauro Icardi'nin, Süper Lig ekiplerinden Gaziantep FK ile transfer görüşmesi yaptığı öne sürüldü. A Spor yorumcusu Güvenç Kurtar, bütün şehrin oyuncuyu getirmek istediği",
-      "link": "https://www.aspor.com.tr/spor-toto-super-lig/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia",
-      "img": "https://iaaspr.tmgrup.com.tr/d761b6/0/0/0/0/2048/1365?u=https://iaspr.tmgrup.com.tr/2026/12/28/mauro-icardi-super-lig-ekibiyle-gorusuyor-transferde-gundem-yaratacak-iddia-1798464839134.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -473,6 +464,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565",
       "img": "https://images.ntvspor.net/images/mustafa-ergun-674499",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi",
+      "sum": "Trabzon'un Yomra ilçesi Kaşüstü Mahallesi'ndeki Selvi Sokak'ın ismi, belediye meclisi kararıyla Mohamed Salah Caddesi olarak değiştirildi. Caddeye Salah'ın 10 numaralı Trabzonspor formalı portresi, imzası ve kulüp logolarının yer aldığı pan",
+      "link": "https://www.aa.com.tr/tr/spor/trabzonsporun-yildizi-muhammed-salahin-ismi-yasadigi-sokaga-verildi/4174641",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -548,15 +547,15 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 5,
+      "reels": 6,
       "posts": 4,
       "stories": 8,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T15:12:48.063552+03:00",
+  "last_post_iso": "2026-12-29T15:42:52.526794+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
+  "last_source": "Anadolu Ajansı",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -650,33 +649,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798460981.2166884,
-      "kw": [
-        "açıklaması",
-        "beşiktaş",
-        "birsen",
-        "metecan",
-        "sakatlık"
-      ],
-      "title": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması"
-    },
-    {
-      "ts": 1798462083.3617845,
-      "kw": [
-        "arda",
-        "fotoğrafını",
-        "güler",
-        "kardeş",
-        "kare",
-        "medyayı",
-        "paylaştı",
-        "sallayan",
-        "sosyal",
-        "yazıp"
-      ],
-      "title": "\"Kardeş\" yazıp Arda Güler'le fotoğrafını paylaştı: Sosyal medyayı sallayan kare"
-    },
     {
       "ts": 1798463856.7743607,
       "kw": [
@@ -962,6 +934,20 @@
         "takım"
       ],
       "title": "\"Takım dağılabilir\" demişti, korktuğu başına geliyor"
+    },
+    {
+      "ts": 1798548519.1611323,
+      "kw": [
+        "ismi",
+        "muhammed",
+        "salah",
+        "sokağa",
+        "trabzonspor",
+        "verildi",
+        "yaşadığı",
+        "yıldızı"
+      ],
+      "title": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi"
     }
   ],
   "posted_scores": [
@@ -1006,7 +992,7 @@
     "1912": 1798485168.2429442,
     "0542": 1798522970.4765432,
     "0612": 1798524774.6168694,
-    "1242": 1798461771.016118,
+    "1242": 1798548172.7932115,
     "1512": 1798470783.1880002,
     "1524": 1798471495.4308596,
     "breaking-16": 1798475060.7932987,
@@ -1046,18 +1032,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798374515.9,
-        "story"
-      ],
-      [
-        1798374710.8,
-        "feed"
-      ],
-      [
-        1798375604.4,
-        "feed"
-      ],
       [
         1798377431.0,
         "story"
@@ -1337,6 +1311,10 @@
       [
         1798546641.0,
         "feed"
+      ],
+      [
+        1798548513.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1347,24 +1325,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798543668.9,
-      "usage": 35,
+      "ts": 1798548172.8,
+      "usage": 34,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798462075.9,
-        "59df165f33fd1937"
-      ],
       [
         1798464526.1,
         "0d3c79f8e73f4801"
@@ -1432,6 +1406,10 @@
       [
         1798546641.0,
         "abca6a3b286b4a9e"
+      ],
+      [
+        1798548513.8,
+        "7b936cf6ad2b8b94"
       ]
     ],
     "cooldown_warmup": true,
@@ -1464,15 +1442,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler",
-      "s": "Trabzonspor'un genç oyuncusu Aral Şimşir, Aybüke Şevval Şimşir ile Danimarka'da hayatını birleştirdi. Çiftin düğün töreninden paylaşılan kareler sosyal medyada dikkat çekti.",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-27",
       "t": "İtalyan basını yılın takasını duyurdu: Noa Lang-Barış Alper Yılmaz",
@@ -1815,6 +1786,13 @@
       "s": "Antalyaspor Başkanı Mustafa Ergün, kulübün toplam borcunun 105 milyon euroya ulaştığını ve aylık 1 milyon euroya ihtiyaç duyduklarını açıkladı. Ergün, \"Ocak ayında bir ödeme yapmazsak takım dağılacak\" dedi. Alacaklarını tahsil edemeyen 19 f",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi",
+      "s": "Trabzon'un Yomra ilçesi Kaşüstü Mahallesi'ndeki Selvi Sokak'ın ismi, belediye meclisi kararıyla Mohamed Salah Caddesi olarak değiştirildi. Caddeye Salah'ın 10 numaralı Trabzonspor formalı portresi, imzası ve kulüp logolarının yer aldığı pan",
+      "c": "SÜPER LİG",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1858,8 +1836,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 68,
-      "other": 30
+      "publish": 72,
+      "other": 32
     }
   },
   "video_specials": {
@@ -2480,9 +2458,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 17,
+        "onay": 18,
         "duzeltme": 1,
-        "ikinci": 7,
+        "ikinci": 8,
         "engel": 1
       }
     },
@@ -2607,6 +2585,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2616,10 +2599,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798462100.5,
-        "1973866166928395"
-      ],
       [
         1798464566.3,
         "4722224554763504"
@@ -2635,6 +2614,10 @@
       [
         1798546658.8,
         "3314711752297214"
+      ],
+      [
+        1798548556.4,
+        "2198131417759261"
       ]
     ]
   },
@@ -2764,11 +2747,6 @@
   },
   "hikaye_ayna": [
     [
-      "18203623651415980",
-      "18120289007335249",
-      1798374515.9
-    ],
-    [
       "17949496644088807",
       "18383167354210152",
       1798387757.1
@@ -2815,14 +2793,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798374749.0,
-        "ok"
-      ],
-      [
-        1798375651.1,
-        "ok"
-      ],
       [
         1798378153.5,
         "ok"
@@ -2941,6 +2911,10 @@
       ],
       [
         1798546662.3,
+        "ok"
+      ],
+      [
+        1798548563.8,
         "ok"
       ]
     ],
