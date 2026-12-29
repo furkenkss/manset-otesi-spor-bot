@@ -288,17 +288,10 @@
     "https://www.aa.com.tr/tr/spor/trabzonsporun-yildizi-muhammed-salahin-ismi-yasadigi-sokaga-verildi/4174641",
     "https://www.fotospor.com.tr/avrupadan-futbol/paul-pogbadan-manchester-efsanesi-roy-keane-ve-gary-nevillee-cok-sert-tepki-bizi-oldurdunuz-720437",
     "https://www.aspor.com.tr/galatasaray/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti",
-    "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440"
+    "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu"
   ],
   "today_items": [
-    {
-      "category": "1. LİG",
-      "source": "CNN Türk Spor",
-      "title": "Serkan Emrecan Terzi, Sarıyer’de",
-      "sum": "Trendyol 1. Lig takımlarından SMS Grup Sarıyer, Iğdır FK'den 22 yaşındaki sol bek Serkan Emrecan Terzi'yi sezon sonuna kadar kiraladı. Kulüp, yeni transferine lacivert-beyazlı formayla başarılar diledi.",
-      "link": "https://www.cnnturk.com/spor/futbol/transfer-serkan-emrecan-terzi-sariyerde-3514943",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -475,6 +468,16 @@
       "sum": "Trendyol Süper Lig ekiplerinden Alanyaspor, Trabzonspor'dan ayrılan Metehan Mimaroğlu'nu kadrosuna kattığını duyurdu. Transfer haberi kulübün sosyal medya hesabından paylaşıldı.",
       "link": "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu",
+      "title_orig": "Greenwood'dan Süper Kupa açıklaması! Antalya kampında konuştu",
+      "sum": "Fenerbahçeli futbolcu Mason Greenwood, takımının Antalya kampında açıklamalarda bulundu. Greenwood, Trabzonspor ile oynayacakları Süper Kupa maçı için çok heyecanlı olduklarını ve sezonun erken döneminde kupa kazanmak istediklerini söyledi.",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu",
+      "img": "https://iaaspr.tmgrup.com.tr/5722f6/1200/1200/135/0/515/379?u=https://iaspr.tmgrup.com.tr/2026/12/29/mason-greenwooddan-emre-belozoglu-aciklamasi-umarim-kendisiyle-basarilar-elde-ederiz-1798554794593.jpeg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -551,15 +554,15 @@
     },
     "2026-12-29": {
       "reels": 7,
-      "posts": 4,
+      "posts": 5,
       "stories": 10,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T16:28:07.041491+03:00",
+  "last_post_iso": "2026-12-29T17:35:04.386644+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Fotospor",
-  "last_category": "RESMİ TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -652,21 +655,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798468754.6544507,
-      "kw": [
-        "ekibiyle",
-        "görüşüyor",
-        "gündem",
-        "icardi",
-        "iddia",
-        "mauro",
-        "süper",
-        "transferde",
-        "yaratacak"
-      ],
-      "title": "Mauro Icardi Süper Lig ekibiyle görüşüyor! Transferde gündem yaratacak iddia"
-    },
     {
       "ts": 1798469421.7902853,
       "kw": [
@@ -952,6 +940,19 @@
         "transferini"
       ],
       "title": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu!"
+    },
+    {
+      "ts": 1798555532.0356858,
+      "kw": [
+        "antalya",
+        "açıklaması",
+        "greenwood",
+        "kampında",
+        "konuştu",
+        "kupa",
+        "süper"
+      ],
+      "title": "Greenwood'dan Süper Kupa açıklaması! Antalya kampında konuştu"
     }
   ],
   "posted_scores": [
@@ -1026,7 +1027,7 @@
     "0724": 1798529105.4538693,
     "1212": 1798546368.077166,
     "1603": 1798473823.641505,
-    "1433": 1798468793.8408248,
+    "1433": 1798554904.394946,
     "breaking-20": 1798489489.1922047,
     "1739": 1798479595.4537213,
     "breaking-22": 1798497029.805207,
@@ -1037,10 +1038,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798382565.3,
-        "feed"
-      ],
       [
         1798384661.7,
         "feed"
@@ -1316,6 +1313,10 @@
       [
         1798554870.3,
         "story"
+      ],
+      [
+        1798555531.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1330,14 +1331,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "356110f67e",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1411,6 +1412,10 @@
       [
         1798551095.0,
         "1cbfedd7bc2e047a"
+      ],
+      [
+        1798555531.7,
+        "0c80604216789242"
       ]
     ],
     "cooldown_warmup": true,
@@ -1445,13 +1450,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "İddia: Matteo Politano'nun Beşiktaş'tan transfer için 2029'a kadar sözleşme istediği belirtildi",
-      "s": "Beşiktaş, Napoli forması giyen Matteo Politano'ya sezon başına 4 milyon euro ve 2028'e kadar sözleşme teklif etti. Ancak futbolcu, 2029'a kadar geçerli bir sözleşme talep ediyor. Beşiktaş'ın bu teklifi güncelleyip güncellemeyeceği henüz net",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-27",
       "t": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu",
@@ -1794,6 +1792,13 @@
       "s": "Trendyol Süper Lig ekiplerinden Alanyaspor, Trabzonspor'dan ayrılan Metehan Mimaroğlu'nu kadrosuna kattığını duyurdu. Transfer haberi kulübün sosyal medya hesabından paylaşıldı.",
       "c": "RESMİ TRANSFER",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu",
+      "s": "Fenerbahçeli futbolcu Mason Greenwood, takımının Antalya kampında açıklamalarda bulundu. Greenwood, Trabzonspor ile oynayacakları Süper Kupa maçı için çok heyecanlı olduklarını ve sezonun erken döneminde kupa kazanmak istediklerini söyledi.",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1837,8 +1842,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 87,
-      "other": 36
+      "publish": 91,
+      "other": 37
     }
   },
   "video_specials": {
@@ -2459,9 +2464,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 21,
+        "onay": 22,
         "duzeltme": 1,
-        "ikinci": 11,
+        "ikinci": 12,
         "engel": 1
       }
     },
@@ -2606,6 +2611,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2634,6 +2644,10 @@
       [
         1798551135.8,
         "1874859727059773"
+      ],
+      [
+        1798555551.1,
+        "2342124213236049"
       ]
     ]
   },
@@ -2810,10 +2824,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798382568.2,
-        "ok"
-      ],
-      [
         1798384673.2,
         "ok"
       ],
@@ -2931,6 +2941,10 @@
       ],
       [
         1798551162.2,
+        "ok"
+      ],
+      [
+        1798555554.3,
         "ok"
       ]
     ],
