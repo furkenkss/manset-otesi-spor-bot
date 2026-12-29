@@ -541,8 +541,8 @@
     },
     "2026-12-29": {
       "reels": 3,
-      "posts": 1,
-      "stories": 3,
+      "posts": 2,
+      "stories": 4,
       "breaking": 0
     }
   },
@@ -627,28 +627,20 @@
       "nba_fixture_night"
     ],
     "2026-12-29": [
-      "nba_results_morning"
+      "nba_results_morning",
+      "daily_fixture_noon",
+      "story_mac|22:30|hull city|leeds united",
+      "story_mac|22:30|tottenham|brighton",
+      "story_mac|23:15|everton|man city",
+      "story_mac|20:45|fenerbahce|panathinaikos",
+      "story_mac|22:00|hapoel tel aviv|maccabi tel aviv",
+      "story_mac|22:30|baskonia|valencia",
+      "story_mac|22:45|partizan|zalgiris",
+      "story_mac|23:00|real madrid|dubai"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798439850.846167,
-      "kw": [
-        "hayatının",
-        "kolyesini",
-        "madrid",
-        "real",
-        "tişörtünü",
-        "yaşadı",
-        "yıldızı",
-        "yırttılar",
-        "çalmaya",
-        "çalıştılar",
-        "şokunu"
-      ],
-      "title": "Real Madrid'in yıldızı hayatının şokunu yaşadı: Tişörtünü yırttılar, kolyesini çalmaya çalıştılar"
-    },
     {
       "ts": 1798442960.5944977,
       "kw": [
@@ -1043,7 +1035,7 @@
     "2022": 1798489378.985658,
     "2137": 1798493870.8626451,
     "2223": 1798496623.646315,
-    "0633": 1798439624.9359725,
+    "0633": 1798526040.1766162,
     "0724": 1798442696.320532,
     "1212": 1798459970.4600985,
     "1603": 1798473823.641505,
@@ -1057,14 +1049,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798353376.4,
-        "feed"
-      ],
-      [
-        1798353571.7,
-        "story"
-      ],
       [
         1798356481.8,
         "feed"
@@ -1348,6 +1332,14 @@
       [
         1798525134.5,
         "story"
+      ],
+      [
+        1798526305.8,
+        "feed"
+      ],
+      [
+        1798526480.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1362,7 +1354,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "3c97797728",
+    "last_tagset": "3c5d931237",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
@@ -1372,14 +1364,6 @@
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798438632.7,
-        "196d306878bdf494"
-      ],
-      [
-        1798439850.7,
-        "4704810c7d4e299e"
-      ],
       [
         1798442960.3,
         "6d9a72badf35a548"
@@ -1455,6 +1439,10 @@
       [
         1798524945.6,
         "e42772ec17cb08c6"
+      ],
+      [
+        1798526305.8,
+        "358ddfc4d6d9638e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1878,8 +1866,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 26,
-      "other": 16
+      "publish": 35,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2500,7 +2488,8 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 7
+        "onay": 9,
+        "duzeltme": 1
       }
     },
     "listeler": [
@@ -2517,6 +2506,19 @@
           "pelicans95108raptorspelicans95108raptors",
           "timberwolves113101nuggetstimberwolves113101nuggets",
           "warriors107110sunswarriors107110suns"
+        ]
+      },
+      {
+        "gun": "2026-12-29",
+        "maclar": [
+          "baskoniavalenciabaskoniavalencia",
+          "evertonmancityevertonmancity",
+          "fenerbahçepanathinaikosfenerbahçepanathinaikos",
+          "hapoeltelavivmaccabitelavivhapoeltelavivmaccabitelaviv",
+          "hullcityleedsunitedhullcityleedsunited",
+          "partizanzalgirispartizanzalgiris",
+          "realmadriddubairealmadriddubai",
+          "tottenhambrightontottenhambrighton"
         ]
       }
     ],
@@ -2550,6 +2552,16 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Gecenin sonuçları"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": ""
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "29.12.2026 Maç Programı"
       },
       {
         "gun": "2026-12-29",
@@ -2715,11 +2727,6 @@
   },
   "hikaye_ayna": [
     [
-      "17975393742194241",
-      "18020289671992576",
-      1798353571.7
-    ],
-    [
       "18203623651415980",
       "18120289007335249",
       1798374515.9
@@ -2753,6 +2760,11 @@
       "18357709594283986",
       "18140412764509442",
       1798525134.5
+    ],
+    [
+      "17963332836322799",
+      "18386280685245998",
+      1798526480.0
     ]
   ],
   "yarin": {
@@ -2766,14 +2778,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798352345.3,
-        "ok"
-      ],
-      [
-        1798353609.8,
-        "ok"
-      ],
       [
         1798356517.1,
         "ok"
@@ -2896,6 +2900,10 @@
       ],
       [
         1798525137.2,
+        "ok"
+      ],
+      [
+        1798526486.8,
         "ok"
       ]
     ],
