@@ -19,6 +19,7 @@ PER_SCENE = 5
 BIG4 = {"Galatasaray": 432, "Fenerbahçe": 436, "Beşiktaş": 1895, "Trabzonspor": 997}
 ROSTER_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/tur.1/teams/{}/roster"
 GROUPS = (("G", "KALECİLER", 1), ("D", "DEFANS", 4), ("M", "ORTA SAHA", 3), ("F", "FORVET", 1))
+CAPTION_LABELS = {"G": "Kaleciler", "D": "Defans", "M": "Orta saha", "F": "Forvet"}
 MIN_SQUAD = 14
 MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 
@@ -93,7 +94,7 @@ def content(match: dict, players: dict, logo=None) -> dict:
             scenes.append({"kicker": match["team"].replace("i", "İ").upper(), "big": label,
                            "head": "Forma numarasını aklında tut" + (f" ({i + 1}/{len(pages)})" if len(pages) > 1 else ""),
                            "rows": [(name, str(no)) for name, no in page], "logo": logo})
-        lines.append(f"{label.capitalize() if label != 'ORTA SAHA' else 'Orta saha'}: " + ", ".join(f"{no} {name}" for name, no in people))
+        lines.append(f"{CAPTION_LABELS[group]}: " + ", ".join(f"{no} {name}" for name, no in people))
     scenes.append({"kicker": "SIRA SENDE", "big": "11", "head": "Senin 11'in ne? Numaralarla yaz", "rows": [], "logo": logo})
     caption = (f"İlk 11'ini sen kur: {fixture} ({when})\n\nSen teknik direktör olsan kimi oynatırdın? Numaralarla 11'ini yaz.\n\n"
                + "\n".join(lines) + "\n\nListede bu sezon forma giyen oyuncular var; sakat ve cezalılar ayrıca açıklanır.\n\n"

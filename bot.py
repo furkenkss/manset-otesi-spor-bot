@@ -8082,7 +8082,12 @@ def try_lineup_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     """"İlk 11'ini sen kur" (ilk11.py): dört büyüklerin maçından önce bir Reels turunun yerine."""
     if not demo and not ilk11.due(data, now_tr):
         return False
-    match = ilk11.next_match(data, now_tr, fetch_mackolik_fixtures, ahead_hours=24 * 14 if demo else 36)
+    def _fixtures(day):  # Maçkolik kupayı da verir ama GitHub'a ara sıra 403 döner: ESPN lig ve Avrupa maçları eklenir
+        return (fetch_mackolik_fixtures(day, tries=1) or []) + [
+            ev for sport, lg, _a, _b in VIDEO_MATCH_LEAGUES for ev in fetch_espn_scoreboard(sport, lg, day.replace("-", ""))
+            if "postpon" not in str(ev.get("status_detail", "")).lower()]
+
+    match = ilk11.next_match(data, now_tr, _fixtures, ahead_hours=24 * 30 if demo else 36)
     if not match:
         return False
     players = ilk11.squad(match["team"])

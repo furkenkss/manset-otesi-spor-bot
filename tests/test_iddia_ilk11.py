@@ -76,6 +76,7 @@ def test_kadro():
     match = ilk11.next_match({}, NOW, lambda day: [ev] if day == "2027-01-11" else [])
     c = ilk11.content(match, got)
     assert len(c["scenes"]) == 7 and "Galatasaray - Alanyaspor" in c["caption"]
+    assert "Kaleciler: 1 Kaleci" in c["caption"]
     data = {}
     ilk11.mark_done(data, NOW, match)
     assert not ilk11.due(data, NOW + timedelta(days=1)) and ilk11.next_match(data, NOW, lambda d: [ev]) is None
