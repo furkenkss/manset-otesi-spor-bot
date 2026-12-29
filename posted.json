@@ -296,29 +296,11 @@
     "https://www.aa.com.tr/tr/spor/spor-dunyasinin-2026daki-unutulmaz-kayiplari/4174270",
     "https://www.ntvspor.net/futbol/galeri-dejavu-galatasaray-hic-de-yabanci-olmadigi-bir-krizle-karsi-karsiya-435573",
     "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442",
-    "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti"
+    "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti",
+    "https://www.aspor.com.tr/tff-birinci-lig/2026/12/29/bursasporda-hedef-super-lige-borcsuz-cikmak",
+    "https://www.fotospor.com.tr/basketbol/turk-telekom-london-lions-92-69-mac-sonucu-720475"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor",
-      "title_orig": "İşte Celta Vigo'nun Lukaku'ya yaptığı teklif! Fenerbahçe'den ayrılmak için bunu istiyor",
-      "sum": "İspanya LaLiga takımı Celta Vigo, Fenerbahçeli futbolcu Romelu Lukaku'ya 1.5 yıllık sözleşme ve yıllık 2.5 milyon euro teklif etti. Lukaku ise Fenerbahçe'den olan 4.5 milyon euro alacağının 3 milyon 250 bin eurosunu talep etti. Sezon başınd",
-      "link": "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
-      "img": "https://images.ntvspor.net/images/lukaku-824464.jpg",
-      "d": "2026-12-29"
-    },
-    {
-      "category": "NBA",
-      "source": "A Spor",
-      "title": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
-      "title_orig": "NBA'de Boston Celtics durdurulamıyor! Üst üste 12. kez kazandılar",
-      "sum": "Amerikan Basketbol Ligi'nde Boston Celtics, Cleveland Cavaliers'ı 134-120 mağlup ederek sezonun 24. ve üst üste 12. galibiyetini elde etti. Maçın en skorer ismi 28 sayıyla Boston Celtics'ten Payton Pritchard oldu. Günün diğer karşılaşmasınd",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
-      "img": "https://iaaspr.tmgrup.com.tr/964581/1200/1200/148/0/678/530?u=https://iaspr.tmgrup.com.tr/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar-1798527952913.jpeg",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Fotospor",
@@ -490,6 +472,22 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti",
       "img": "https://iaaspr.tmgrup.com.tr/97670f/1200/1200/124/0/657/533?u=https://iaspr.tmgrup.com.tr/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti-1798571291080.jpeg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
+      "sum": "Bursaspor Kulübü Başkanı Enes Çelik, Divan Kurulu Toplantısı'nda yaptığı açıklamada geçmişten kalan 2 milyar lira borcu 400 milyon lira seviyesine indirdiklerini belirtti. 18 Ocak'ta çıkaracakları kombine biletlerin gelirleriyle kalan tüm b",
+      "d": "2026-12-29",
+      "seri": true
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Fotospor",
+      "title": "Türk Telekom-London Lions: 92-69",
+      "sum": "Türk Telekom Erkek Basketbol Takımı, BKT Avrupa Kupası B Grubu'ndaki 12. maçında sahasında İngiliz kulübü London Lions'ı 92-69 yendi.",
+      "d": "2026-12-29",
+      "seri": true
     }
   ],
   "daily_counts": {
@@ -565,13 +563,13 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 11,
+      "reels": 12,
       "posts": 7,
       "stories": 15,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T22:13:29.572252+03:00",
+  "last_post_iso": "2026-12-29T23:39:56.509292+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
   "last_source": "A Spor",
   "last_category": "NBA",
@@ -1021,7 +1019,7 @@
     "1942": 1798573368.302035,
     "1039": 1798540793.1228635,
     "1127": 1798543668.926978,
-    "2039": 1798490395.6911805,
+    "2039": 1798576796.524712,
     "2117": 1798492775.6009266,
     "1313": 1798550035.28914,
     "breaking-08": 1798532653.4274774,
@@ -1333,6 +1331,10 @@
       [
         1798573546.5,
         "story"
+      ],
+      [
+        1798577018.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1347,7 +1349,7 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "faee23c1c0",
+    "last_tagset": "6a29b3cdd8",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1357,10 +1359,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798485434.2,
-        "f11922c54d0dc2a8"
-      ],
       [
         1798491121.8,
         "dfef4336a430c82b"
@@ -1436,6 +1434,10 @@
       [
         1798571820.1,
         "11cf8406f0a04591"
+      ],
+      [
+        1798577018.6,
+        "cd61e9d284d09c74"
       ]
     ],
     "cooldown_warmup": true,
@@ -1470,20 +1472,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Manchester United, Nottingham Forest'ı 2-0 yendi",
-      "s": "İngiltere Premier Lig'in 17. haftasında Manchester United, sahasında Nottingham Forest'ı 2-0 mağlup etti. Ev sahibi ekip adına golleri 47. dakikada Youri Tielemans ve 51. dakikada Marcus Rashford attı. Bu sonuçla Manchester United iki maç s",
-      "c": "AVRUPA",
-      "src": "A Spor"
-    },
-    {
-      "d": "2026-12-28",
-      "t": "Victor Osimhen Nijerya'daki bir etkinlikte Beşiktaş formalı bir kişiyle sohbet etti",
-      "s": "Galatasaraylı futbolcu Victor Osimhen, ülkesi Nijerya'da katıldığı bir etkinlikte üzerinde Beşiktaş forması bulunan bir kişiyle uzun süre sohbet etti. Aynı etkinlikte Beşiktaşlı futbolcu Junior Olaitan'ın da yer aldığı görüldü. Söz konusu a",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu",
@@ -1819,6 +1807,20 @@
       "s": "NBA All-Star 2027 oylamasının ilk sonuçları açıklandı. Houston Rockets forması giyen milli basketbolcu Alperen Şengün, 518 bin 560 oyla Batı Konferansı'nda 7. sırada yer alarak Kevin Durant ve Nikola Jokic'i geride bıraktı. Batı'da en çok o",
       "c": "NBA",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
+      "s": "Bursaspor Kulübü Başkanı Enes Çelik, Divan Kurulu Toplantısı'nda yaptığı açıklamada geçmişten kalan 2 milyar lira borcu 400 milyon lira seviyesine indirdiklerini belirtti. 18 Ocak'ta çıkaracakları kombine biletlerin gelirleriyle kalan tüm b",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Türk Telekom-London Lions: 92-69",
+      "s": "Türk Telekom Erkek Basketbol Takımı, BKT Avrupa Kupası B Grubu'ndaki 12. maçında sahasında İngiliz kulübü London Lions'ı 92-69 yendi.",
+      "c": "BASKETBOL",
+      "src": "Fotospor"
     }
   ],
   "meta_api_calls": {
@@ -1862,8 +1864,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 139,
-      "other": 53
+      "publish": 143,
+      "other": 54
     }
   },
   "video_specials": {
@@ -2486,9 +2488,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 33,
+        "onay": 34,
         "duzeltme": 1,
-        "ikinci": 23,
+        "ikinci": 24,
         "engel": 3,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2710,6 +2712,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "1. Bursaspor Başkanı Enes Çelik borcun 400 milyon liraya indiğini açıkladı. Kulüp, 18 Ocak'ta satışa çıkacak kombine bilet gelirleriyle kala"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2782,14 +2789,11 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-28": 1
+      "2026-12-29": 1
     },
-    "no": 7,
-    "last": "2026-12-28",
+    "no": 8,
+    "last": "2026-12-29",
     "recent": [
-      "Trabzonspor 4-1 Sebat Spor",
-      "Beşiktaş 5-0 Eskişehirspor",
-      "Galatasaray'dan transferde dev çalım. Fenerbahçe istiyordu Cimbom devreye girdi",
       "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
       "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
       "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
@@ -2801,7 +2805,10 @@
       "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi",
       "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi",
       "Bursaspor Basketbol - Aliağa Petkimspor maç sonucu: 84-81",
-      "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin"
+      "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
+      "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
+      "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
+      "Türk Telekom-London Lions: 92-69"
     ]
   },
   "deger_siralamasi": {
