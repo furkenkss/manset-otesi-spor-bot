@@ -541,7 +541,7 @@
     "2026-12-29": {
       "reels": 2,
       "posts": 0,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -624,7 +624,8 @@
     "2026-12-28": [
       "nba_results_morning",
       "nba_fixture_night"
-    ]
+    ],
+    "2026-12-29": []
   },
   "used_legends": [],
   "recent_topics": [
@@ -1018,7 +1019,7 @@
   },
   "run_slots": {
     "breaking-04": 1798518230.4462967,
-    "0504": 1798434327.493809,
+    "0504": 1798520695.7416236,
     "breaking-06": 1798439037.9710615,
     "1324": 1798464293.2068696,
     "breaking-14": 1798467836.056606,
@@ -1357,6 +1358,10 @@
       [
         1798496885.8,
         "feed"
+      ],
+      [
+        1798520818.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1886,8 +1891,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 11,
-      "other": 11
+      "publish": 14,
+      "other": 12
     }
   },
   "video_specials": {
@@ -2017,6 +2022,16 @@
       "author": "jarmoluk",
       "license": "Pixabay Content License",
       "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2026-12-29T05:06:58Z",
+      "context": "Tarihte bugün: Futbolun Kralı Pelé hayatını kaybetti",
+      "provider": "pixabay",
+      "id": "488717",
+      "page_url": "https://pixabay.com/photos/ball-grass-soccer-football-488717/",
+      "author": "jarmoluk",
+      "license": "Pixabay Content License",
+      "license_url": "https://pixabay.com/service/license-summary/"
     }
   ],
   "video_clips_used": [
@@ -2030,7 +2045,8 @@
     "pixabay:488714",
     "pixabay:488700",
     "wikimedia:4560121",
-    "pixabay:488718"
+    "pixabay:488718",
+    "pixabay:488717"
   ],
   "match_previews": {},
   "insights_weekly": {
@@ -2288,13 +2304,20 @@
   },
   "channel_summary_sent": "2026-12-28",
   "sports_history": {
-    "day": "2026-12-28",
-    "plan": [],
-    "done": [],
+    "day": "2026-12-29",
+    "plan": [
+      {
+        "id": "pele-anma-2022",
+        "kind": "today"
+      }
+    ],
+    "done": [
+      "pele-anma-2022"
+    ],
     "used": {
       "mu-cwc-2008": "2026-12-21",
       "wc-final-2022": "2026-12-22",
-      "pele-anma-2022": "2026-12-22",
+      "pele-anma-2022": "2026-12-29",
       "gs-juve-2013": "2026-12-23",
       "fb-gs-6-0-2002": "2026-12-23",
       "gs-mu-1993": "2026-12-24",
@@ -2490,7 +2513,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 3
+        "onay": 4
       }
     },
     "listeler": [
@@ -2516,6 +2539,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
