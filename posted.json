@@ -279,19 +279,10 @@
     "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
     "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
     "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
-    "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635"
+    "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635",
+    "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Sözcü Spor",
-      "title": "İddia: Beşiktaş, Sporting Lizbon forması giyen Eduardo Quaresma ile ilgileniyor",
-      "title_orig": "Beşiktaş’a bir Quaresma daha! İşte istenen bonservis",
-      "sum": "Beşiktaş, stoper Emmanuel Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için arayışlarını sürdürüyor. Portekiz basınında yer alan iddialara göre siyah-beyazlılar, Sporting Lizbon'un 24 yaşındaki stoperi Eduardo Quaresma'yı günd",
-      "link": "https://www.sozcu.com.tr/besiktas-a-bir-quaresma-daha-iste-istenen-bonservis-p394380",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/sporting-cpde-zafer-anipng-nN87uZf1l0yo6AktNcZWXQ.png",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -468,6 +459,16 @@
       "link": "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19247609jpg-au46gziCzkW_tsoXkWi45A.jpg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı",
+      "title_orig": "Dün gecenin ardından Gençlerbirliği'nden açıklama",
+      "sum": "Gençlerbirliği kulübü, sosyal medya hesaplarından yaptığı paylaşımda \"Bu hikayenin ilk sayfasında kırmızı-kara var. Globe Soccer Awards'da iki ödülle onurlandırılan altyapımızın yetiştirdiği Arda Güler'i tebrik ediyoruz\" ifadelerini kulland",
+      "link": "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562",
+      "img": "https://images.ntvspor.net/images/arad-guler-1-825414.jpg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -543,16 +544,16 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 4,
+      "reels": 5,
       "posts": 3,
       "stories": 7,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T12:24:51.778139+03:00",
+  "last_post_iso": "2026-12-29T14:27:48.480818+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "AVRUPA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -645,29 +646,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798455113.157227,
-      "kw": [
-        "antalya",
-        "asensio",
-        "fenerbahçe",
-        "kadrosunu",
-        "kampı",
-        "marco"
-      ],
-      "title": "Fenerbahçe Antalya kampı kadrosunu açıkladı! Marco Asensio..."
-    },
-    {
-      "ts": 1798457520.5241141,
-      "kw": [
-        "beşiktaş",
-        "kötü",
-        "maçı",
-        "panathinaikos",
-        "öncesi"
-      ],
-      "title": "Panathinaikos maçı öncesi Beşiktaş'a bir iyi, bir kötü haber"
-    },
     {
       "ts": 1798458270.7102149,
       "kw": [
@@ -973,6 +951,17 @@
         "zengin"
       ],
       "title": "Dünyanın en zengin insanı Premier Lig'e mi giriyor? Dev kulübü kurtaracak"
+    },
+    {
+      "ts": 1798543973.4749813,
+      "kw": [
+        "ardından",
+        "açıklama",
+        "gecenin",
+        "gençlerbirliği",
+        "nden"
+      ],
+      "title": "Dün gecenin ardından Gençlerbirliği'nden açıklama"
     }
   ],
   "posted_scores": [
@@ -1028,7 +1017,7 @@
     "0912": 1798535574.8926349,
     "1942": 1798486971.1511486,
     "1039": 1798540793.1228635,
-    "1127": 1798457264.8298225,
+    "1127": 1798543668.926978,
     "2039": 1798490395.6911805,
     "2117": 1798492775.6009266,
     "1313": 1798463638.3093646,
@@ -1057,14 +1046,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798368203.0,
-        "story"
-      ],
-      [
-        1798371082.3,
-        "feed"
-      ],
       [
         1798371724.1,
         "story"
@@ -1352,6 +1333,10 @@
       [
         1798541001.3,
         "story"
+      ],
+      [
+        1798543964.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1362,32 +1347,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798539862.6,
-      "usage": 38,
+      "ts": 1798543668.9,
+      "usage": 35,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "862e39546f",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798453548.2,
-        "82e3b91deac752a7"
-      ],
-      [
-        1798454524.6,
-        "e7bd925b7bc5e6e2"
-      ],
-      [
-        1798457514.0,
-        "a16f2dd7a9319721"
-      ],
       [
         1798460166.7,
         "bc8bbec61496d95e"
@@ -1455,6 +1428,10 @@
       [
         1798536612.6,
         "2855a648bc4af5f2"
+      ],
+      [
+        1798543964.4,
+        "ef1cd66a49e74232"
       ]
     ],
     "cooldown_warmup": true,
@@ -1489,13 +1466,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown",
-      "s": "Süper Lig'in 16 haftalık ilk bölümünde Fenerbahçeli futbolcular toplam 1 kırmızı ve 28 sarı kart gördü. Galatasaray derbisinde kırmızı kart gören Archie Brown, Profesyonel Futbol Disiplin Kurulu tarafından 3 maçla cezalandırıldı. Mason Gree",
-      "c": "SÜPER LİG",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-27",
       "t": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü",
@@ -1838,6 +1808,13 @@
       "s": "İngiliz basınına yansıyan iddialara göre, dünyanın en zengin insanı Elon Musk, Manchester United'ın azınlık hisselerini satın almak için bir yatırım grubuna katılmayı hedefliyor. Kulübü tek başına almayı düşünmeyen Musk'ın, daha önce de çoc",
       "c": "AVRUPA",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı",
+      "s": "Gençlerbirliği kulübü, sosyal medya hesaplarından yaptığı paylaşımda \"Bu hikayenin ilk sayfasında kırmızı-kara var. Globe Soccer Awards'da iki ödülle onurlandırılan altyapımızın yetiştirdiği Arda Güler'i tebrik ediyoruz\" ifadelerini kulland",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1881,8 +1858,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 56,
-      "other": 26
+      "publish": 60,
+      "other": 28
     }
   },
   "video_specials": {
@@ -2503,9 +2480,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 14,
+        "onay": 15,
         "duzeltme": 1,
-        "ikinci": 3
+        "ikinci": 4
       }
     },
     "listeler": [
@@ -2614,6 +2591,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2623,18 +2605,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798453582.1,
-        "2952856018422097"
-      ],
-      [
-        1798454545.3,
-        "1210168268578972"
-      ],
-      [
-        1798457554.7,
-        "1087279417715233"
-      ],
       [
         1798460204.5,
         "1623484552914787"
@@ -2650,6 +2620,10 @@
       [
         1798536638.2,
         "1399456382167904"
+      ],
+      [
+        1798544006.1,
+        "1671957850670293"
       ]
     ]
   },
@@ -2831,10 +2805,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798371125.2,
-        "ok"
-      ],
-      [
         1798373856.6,
         "ok"
       ],
@@ -2956,6 +2926,10 @@
       ],
       [
         1798536645.6,
+        "ok"
+      ],
+      [
+        1798544013.2,
         "ok"
       ]
     ],
