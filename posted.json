@@ -564,13 +564,13 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 14,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T20:46:42.117719+03:00",
+  "last_post_iso": "2026-12-29T22:13:29.572252+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
   "last_source": "AjansSpor",
   "last_category": "MİLLİ TAKIM",
@@ -1001,7 +1001,7 @@
     "1324": 1798550887.054833,
     "breaking-14": 1798554243.3510315,
     "1427": 1798554497.0298555,
-    "1912": 1798485168.2429442,
+    "1912": 1798571609.5885885,
     "0542": 1798522970.4765432,
     "0612": 1798524774.6168694,
     "1242": 1798548172.7932115,
@@ -1045,18 +1045,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798396911.9,
-        "feed"
-      ],
-      [
-        1798397071.9,
-        "story"
-      ],
-      [
-        1798398980.7,
-        "feed"
-      ],
       [
         1798404257.9,
         "feed"
@@ -1332,6 +1320,10 @@
       [
         1798569196.9,
         "story"
+      ],
+      [
+        1798571820.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1346,14 +1338,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "3f54f8888e",
+    "last_tagset": "faee23c1c0",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1431,6 +1423,10 @@
       [
         1798566984.9,
         "ac6832245460c989"
+      ],
+      [
+        1798571820.1,
+        "11cf8406f0a04591"
       ]
     ],
     "cooldown_warmup": true,
@@ -1857,8 +1853,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 129,
-      "other": 50
+      "publish": 135,
+      "other": 51
     }
   },
   "video_specials": {
@@ -2481,9 +2477,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 31,
+        "onay": 32,
         "duzeltme": 1,
-        "ikinci": 21,
+        "ikinci": 22,
         "engel": 3,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2695,6 +2691,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Sabri Sarıoğlu'nun acı günü"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Yarın ne var? 30 Aralık Çarşamba maç programı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2870,11 +2871,6 @@
   },
   "hikaye_ayna": [
     [
-      "18490620859113266",
-      "17996201457107943",
-      1798397071.9
-    ],
-    [
       "18111829298573664",
       "18150662158596837",
       1798438804.3
@@ -2907,9 +2903,9 @@
   ],
   "yarin": {
     "tries": {
-      "2026-12-28": 1
+      "2026-12-29": 1
     },
-    "last": "2026-12-28"
+    "last": "2026-12-29"
   },
   "x_paylasim": {
     "token_fp": "d2945c53fe6a",
