@@ -63,6 +63,20 @@ def scene(card) -> dict | None:
         return None
 
 
+def film(template: str, data: dict, images: dict, out: Path, fps: int = 30, timeout: int = 420) -> None:
+    """Şablonu görsellerle birlikte sessiz videoya çizer (images: dosya adı -> PIL). Hata olursa istisna verir."""
+    _ensure()
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        for name, image in images.items():
+            image.save(work / name)
+        html = (APP / template).read_text(encoding="utf-8")
+        html = html.replace('data-duration="0"', f'data-duration="{data["duration"]}"')
+        (work / "index.html").write_text(html.replace("__DATA__", json.dumps(data)), encoding="utf-8")
+        shutil.copy(APP / "node_modules" / "gsap" / "dist" / "gsap.min.js", work)
+        _run([CLI, "render", "--output", Path(out).resolve(), "--fps", fps, "--quality", "high"], work, timeout)
+
+
 def reel(card, music: Path, out_mp4: Path, duration: float, fps: int = 30) -> bool:
     """Kartın sahnesini çizip verilen müzikle birleştirir. False: sahne yok ya da çizilemedi."""
     sahne = scene(card)
