@@ -151,4 +151,18 @@ ok, art = run(HT, None, summary=HS, full=B)
 assert ok and art["summary"].startswith("Yağmur: Antalya, Muğla. Kar: Erzurum, Kars."), art["summary"]
 assert art["title"].endswith("Antalya, Muğla, Erzurum, Kars"), art["title"]
 
+# Sayı söyleyen başlık: hepsinin adı karta girer, eksikse haber atlanır (29.12.2026 PS Plus)
+OYUNLAR = ["No More Heroes 3", "Resident Evil Village", "Omega Quintet", "Like a Dragon: Infinite Wealth", "Tin Hearts", "Tails Noir"]
+sayfa = "<article><p>PS Plus kataloğundan altı oyun ocakta ayrılıyor.</p><ul>" + "".join(f"<li>{o}</li>" for o in OYUNLAR) + "</ul></article>"
+metin = isimsiz.full_text("https://x", type("R", (), {"get": staticmethod(lambda *a, **k: type("C", (), {"status_code": 200, "text": sayfa})())}))
+assert all(o in metin for o in OYUNLAR), metin
+BASLIK6 = "PS Plus'tan Ocak 2027'de 6 oyun kaldırılıyor"
+yanit = {"anlasiliyor": True, "baslik": "", "bilgi_var": True, "ozet": "", "liste": OYUNLAR}
+ok, art = run(BASLIK6, gen(yanit), summary="Abonelerin üç haftası var.", full=metin)
+assert ok and art["summary"].startswith("Listedekiler: No More Heroes 3, ") and "Tails Noir" in art["summary"], art["summary"]
+for eksik in (OYUNLAR[:2], OYUNLAR[:5] + ["Uydurma Oyun"]):
+    assert not run(BASLIK6, gen({**yanit, "liste": eksik}), summary="Abonelerin üç haftası var.", full=metin)[0]
+assert not run(BASLIK6, None, summary="Abonelerin üç haftası var.", full=metin)[0] and isimsiz.temporary()
+assert not isimsiz._ITEM_COUNT_RE.search("PlayStation 5 oyun konsolu zamlandı")
+
 print("TÜM TESTLER GEÇTİ")
