@@ -280,18 +280,10 @@
     "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
     "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
     "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635",
-    "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562"
+    "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562",
+    "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "İddia: Galatasaray'da Barış Alper Yılmaz'a Napoli kancası. Noa Lang takası gündemde",
-      "title_orig": "Galatasaray'da Barış Alper Yılmaz'a Napoli kancası! Noa Lang takası gündemde",
-      "sum": "İtalyan basınında yer alan haberlere göre Napoli, Galatasaray'da forma giyen Barış Alper Yılmaz'ı kadrosuna katmak için harekete geçti. Napoli'nin bu transfer için Noa Lang'i takas formülüne dahil edebileceği ve Hollandalı futbolcuyu bonser",
-      "link": "https://www.cnnturk.com/spor/futbol/galatasarayda-baris-alper-yilmaza-napoli-kancasi-noa-lang-takasi-gundemde-3514598",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "AjansSpor",
@@ -469,6 +461,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562",
       "img": "https://images.ntvspor.net/images/arad-guler-1-825414.jpg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı",
+      "sum": "Galatasaray'ın forvet oyuncusu Victor Osimhen'e, Nijerya'nın Lagos kentindeki evinde 28. doğum günü için sürpriz bir parti düzenlendi. Partide bir yakınının çocukluk yıllarındaki zorlukları ve hayatını kaybeden babasını anlattığı konuşma sı",
+      "link": "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/gozyaslari-ve-altin-isiklar-arasindapng-Ci5KLLaOX0mJ8_HdUnMDdw.png",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -546,13 +547,13 @@
     "2026-12-29": {
       "reels": 5,
       "posts": 3,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T14:27:48.480818+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
+  "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -962,6 +963,17 @@
         "nden"
       ],
       "title": "Dün gecenin ardından Gençlerbirliği'nden açıklama"
+    },
+    {
+      "ts": 1798544644.0413606,
+      "kw": [
+        "ağladı",
+        "gözyaşlarını",
+        "hüngür",
+        "osimhen",
+        "tutamadı"
+      ],
+      "title": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı"
     }
   ],
   "posted_scores": [
@@ -1024,7 +1036,7 @@
     "breaking-08": 1798532653.4274774,
     "0924": 1798536291.7910707,
     "breaking-10": 1798539862.585172,
-    "1139": 1798458013.7594066,
+    "1139": 1798544383.903727,
     "breaking-12": 1798460633.9056396,
     "1732": 1798479171.1129508,
     "breaking-18": 1798482224.1329138,
@@ -1046,10 +1058,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798371724.1,
-        "story"
-      ],
       [
         1798373804.9,
         "feed"
@@ -1337,6 +1345,10 @@
       [
         1798543964.4,
         "feed"
+      ],
+      [
+        1798544643.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1466,13 +1478,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Sakatlık kötü etkiledi: Kenan Yıldız'ın puanı düştü",
-      "s": "İtalyan spor sitesi TuttoJuve, milli futbolcu Kenan Yıldız'ın 2026 yılı performansını değerlendirdi. Yıldız'ın sahada olduğu dönemlerde fark yarattığı belirtilirken, yılın ikinci yarısında yaşadığı sakatlık nedeniyle puanının 10 üzerinden 6",
-      "c": "AVRUPA",
-      "src": "Fotospor"
-    },
     {
       "d": "2026-12-27",
       "t": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu",
@@ -1815,6 +1820,13 @@
       "s": "Gençlerbirliği kulübü, sosyal medya hesaplarından yaptığı paylaşımda \"Bu hikayenin ilk sayfasında kırmızı-kara var. Globe Soccer Awards'da iki ödülle onurlandırılan altyapımızın yetiştirdiği Arda Güler'i tebrik ediyoruz\" ifadelerini kulland",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı",
+      "s": "Galatasaray'ın forvet oyuncusu Victor Osimhen'e, Nijerya'nın Lagos kentindeki evinde 28. doğum günü için sürpriz bir parti düzenlendi. Partide bir yakınının çocukluk yıllarındaki zorlukları ve hayatını kaybeden babasını anlattığı konuşma sı",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1858,8 +1870,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 60,
-      "other": 28
+      "publish": 64,
+      "other": 29
     }
   },
   "video_specials": {
@@ -2480,9 +2492,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 15,
+        "onay": 16,
         "duzeltme": 1,
-        "ikinci": 4
+        "ikinci": 5
       }
     },
     "listeler": [
@@ -2596,6 +2608,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
