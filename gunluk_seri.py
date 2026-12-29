@@ -482,7 +482,7 @@ _VAGUE_RE = re.compile(r"belli oldu|netleş|açıklandı$|duyuruldu$|dikkat çek
 
 def _text_ok(text: str, source: str, limit: int) -> bool:
     return bool(text) and len(text) <= limit and not _DIRTY_RE.search(text) and not BAIT_RE.search(text) \
-        and _numbers(text) <= _numbers(source) and _names_ok(text, source) \
+        and not isimsiz._FILLER_RE.search(text) and _numbers(text) <= _numbers(source) and _names_ok(text, source) \
         and _claims_ok(text, source)
 
 
@@ -547,7 +547,8 @@ def _rule_text(it: dict, kind: str) -> dict | None:
         return None
     detail = ""
     for s in re.split(r"(?<=[.!?])\s+", it.get("s") or ""):
-        if 30 <= len(s) <= MAX_DETAIL and re.search(r"[.!]$", s) and not BAIT_RE.search(s) and not _same_event(s, head):
+        if 30 <= len(s) <= MAX_DETAIL and re.search(r"[.!]$", s) and not BAIT_RE.search(s) and not isimsiz._FILLER_RE.search(s) \
+                and not _same_event(s, head):
             detail = s
             break
     return {"head": head, "detail": detail, "big": big_figure(head, kind)}

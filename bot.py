@@ -615,7 +615,8 @@ def classify_sport_category(title: str, summary: str) -> str:
         return "FORMULA 1"
     if any(k in tl for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
         return "TRANSFER"
-    if _SP_LIG1_RE.search(tl) and "süper lig" not in tl:
+    # 28.12.2026: "Kayserispor'da imza" (metinde "1. Lig ekibi") SÜPER LİG etiketiyle çıkacaktı
+    if (_SP_LIG1_RE.search(tl) or re.search(r"1\. lig (?:ekib|takım)", al[:300])) and "süper lig" not in tl:
         return "1. LİG"
     # Futbol: önce başlık. UEFA turnuvası -> AVRUPA; Süper Lig kulübü (UEFA yok) -> SÜPER LİG; yabancı lig/kulüp -> AVRUPA.
     if _SP_UEFA_RE.search(tl):
@@ -1521,7 +1522,9 @@ def build_direct_card_summary(
                     parts = (cands[0].get("content") or {}).get("parts") or []
                     ai_txt = "".join(p.get("text", "") for p in parts).strip().strip('"').strip("'")
                     ai_txt = _strip_all_boilerplate(ai_txt)
-                    if 18 <= len(ai_txt) <= max_chars + 45:
+                    # 28.12.2026: kartta uydurma "107-126" skoru çıktı (gerçek 102-119); kaynakta olmayan sayı reddedilir
+                    invented = isimsiz._nh._numbers(ai_txt) - isimsiz._nh._numbers(f"{title} {cleaned}")
+                    if 18 <= len(ai_txt) <= max_chars + 45 and not invented:
                         fitted = fit_clean_summary(ai_txt, max_chars=max_chars + 35, wrap_width=wrap_width, max_lines=max_lines)
                         if fitted:
                             _DIRECT_CARD_CACHE[cache_key] = fitted
@@ -3850,7 +3853,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             caption = sanitize_and_validate_caption(
                 "[NBA] Gecenin sonuçları\n\n" + "\n".join(lines)  # karttaki bütün maçlar (24.12: 15 maç, açıklamada 11)
                 + "\n\nGecenin en iyi performansı sence hangisiydi? Yorumlarda yaz.\n\n"
-                "@mansetotesispor\n#NBA #NBASonuçları #Basketbol #AlperenŞengün #ManşetÖtesiSpor"
+                "@mansetotesispor\n#NBA #NBASonuçları #Basketbol " + ("#AlperenŞengün " if any("rockets" in l.lower() for l in lines) else "") + "#ManşetÖtesiSpor"
             )
             urls = [upload_to_imgbb(p) for p in slides]
             _arm_special(data, done_specials, "nba_results_morning")
