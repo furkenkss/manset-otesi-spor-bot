@@ -268,6 +268,7 @@ def test_no_generic_word_in_big_type():
     """Rakamsız maddede konu adı yalnız küçük etikettir; sığmayan rakam bölümü düşürmez."""
     dr, seen, frames = gs.dr, [], []
     old = dr._text, dr._encode, dr._fit_text
+    scenes, gs.hf_kart.scenes = gs.hf_kart.scenes, lambda *a, **k: False  # Pillow kareleri denetlenir
     dr._text = lambda d, xy, s, f, *a, **k: (seen.append((s, f.size)), old[0](d, xy, s, f, *a, **k))[1]
     dr._encode = lambda fr, *a, **k: frames.extend(im.size for i, im in enumerate(fr) if i % 60 == 0)
     items = [{"head": "Üretici birlikleri yeni çiğ süt sözleşmelerinden memnun", "detail": "", "big": "", "topic": tp, "c": "EKONOMİ"} for tp in ("KART", "")]
@@ -276,6 +277,7 @@ def test_no_generic_word_in_big_type():
         gs.render_series_reel("x.mp4", "news", items, 1, "26 Aralık 2026", {"handle": "@manset.otesi", "accent": (220, 38, 38)})
     finally:
         dr._text, dr._encode, dr._fit_text = old
+        gs.hf_kart.scenes = scenes
     assert any("sözleşmelerinden" in s for s, _z in seen)  # büyüyen başlıkta sözcük bölünmez
     assert frames and {s for s, _z in seen} >= {"KREDİ KARTI", "EKONOMİ", "FİYAT"}
     assert all(z <= 40 for s, z in seen if s in ("KART", "KREDİ KARTI", "EKONOMİ", "FİYAT")), seen

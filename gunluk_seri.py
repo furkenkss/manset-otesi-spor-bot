@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 from PIL import ImageDraw
 
 import data_reels as dr
+import hf_kart
 import isimsiz
 
 ITEMS = 3
@@ -839,8 +840,17 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             if f > 0.02:
                 dr._rr(im, x, y, x + w * f, y + 10, 5, bright)
 
+    marks: list = []  # son çizilen sahnenin parça kutuları (HyperFrames katmanları)
+
+    def mark(x0, y0, x1, y1, kind):
+        marks.append((max(0, x0), max(0, y0), min(dr.W, x1), min(dr.H, y1), kind))
+
+    def block(y0, y1, kind="head"):
+        mark(dr.SAFE_X - 8, y0, dr.SAFE_X + dr.CONTENT_W + 8, y1, kind)
+
     def row(im, d, i, y, h, a, title=""):
         """Açılıştaki tek madde kutusu: (skor) + başlığın tamamı; title verilirse üstünde konu etiketi."""
+        block(y, y + h + 1, "row")
         bg, (lf, ll, ls), _tp = teasers[i]
         x0 = dr.SAFE_X + (1 - a) * 80
         dr._rr(im, x0, y, x0 + dr.CONTENT_W, y + h, 24, dr.CARD, a)
@@ -861,17 +871,20 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             yy += ls * 1.2
 
     def news_intro(im, d, t):
-        dr._text(d, (dr.SAFE_X, 276), " ".join(cfg["name"]), dr._font(46, True), bright, 1)
-        dr._text(d, (dr.SAFE_X, 338), ep, dr._font(30, True), dr.GREY, 1)
+        dr._text(d, (dr.SAFE_X, 310), " ".join(cfg["name"]), dr._font(46, True), bright, 1)
+        dr._text(d, (dr.SAFE_X, 372), ep, dr._font(30, True), dr.GREY, 1)
         hf, hl, hs = hook
-        y = 400
+        block(300, 422, "big")
+        y = 434
         for ln in hl:  # ilk karede tam görünür (kapak ve kaydırmayı durduran kare)
             d.text((dr.SAFE_X, y), ln, font=hf, fill=dr.WHITE)
             y += hs * 1.14
+        block(430, y + 16, "big")
         y += 26
         big, (lf, ll, ls), tp = teasers[0]
         big_h = big[2] * 1.2 if big else 0
         h = 96 + big_h + len(ll) * ls * 1.2
+        block(y, y + h + 1, "row")
         dr._rr(im, dr.SAFE_X, y, dr.SAFE_X + dr.CONTENT_W, y + h, 28, dr.CARD, 1)
         dr._rr(im, dr.SAFE_X, y, dr.SAFE_X + 14, y + h, 7, accent, 1)
         d.text((dr.SAFE_X + 46, y + 24), tp, font=dr._font(32, True), fill=dr.GREY)
@@ -895,11 +908,13 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             return news_intro(im, d, t)
         y = 372
         dr._text(d, (dr.SAFE_X, y), ep, dr._font(38, True), dr.GREY, 1)
+        block(y - 8, y + 66, "big")
         y += 78
         step = int(name_font.size * 1.12)
         for i, ln in enumerate(cfg["name"]):
             dx = (1 - dr._ease(dr._seg(t, 0.0 + i * 0.06, 0.3))) * -60
             d.text((dr.SAFE_X + dx, y), ln, font=name_font, fill=bright if "3" in ln else dr.WHITE)
+            mark(dr.SAFE_X - 8, y, dr.SAFE_X + dr.CONTENT_W + 8, y + step, "big")
             y += step
         y = max(y + 40, 960)
         for i in range(ITEMS):
@@ -913,7 +928,9 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         f = dr._font(34, True)
         lab = f"{idx + 1}/{ITEMS}"
         dr._text(d, (dr.SAFE_X, 366), lab, f, bright, 1)
+        lab_right = dr.SAFE_X + dr._tw(f, lab) + 24 + dr._tw(f, s["topic"]) + 8
         dr._text(d, (dr.SAFE_X + dr._tw(f, lab) + 24, 366), s["topic"], f, dr.GREY, 1)
+        mark(dr.SAFE_X - 8, 358, lab_right, 420, "head")
         hf, hl, hs = s["head"]
         det = s["detail"]
         head_h = len(hl) * hs * 1.2
@@ -931,20 +948,25 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
                 cx = dr.SAFE_X + dr.CONTENT_W - size / 2 - (n - 1 - j) * (size + 20)
                 cy = y + s["big"][2] * 0.6 if at == "side" else 386
             takim_logo.paste(im, lg, cx, cy + (1 - a) * 50, size, a)
+            mark(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2, "row")
         if at == "top":
             y += size + 30
         if s["big"]:
             bf, bl, _bs = s["big"]
             dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
+            mark(dr.SAFE_X - 8, y - 6, dr.SAFE_X + dr._tw(bf, bl[0]) + 14, y + s["big_h"] - 4, "big")
             y += s["big_h"]
         a = dr._ease(dr._seg(t, 0.12, 0.35))
+        head_top = y - 4
         for ln in hl:
             dr._text(d, (dr.SAFE_X, y + (1 - a) * 40), ln, hf, dr.WHITE, a)
             y += hs * 1.2
+        block(head_top, y + 14, "head" if s["big"] else "big")
         if det:
             y += 54
             a = dr._ease(dr._seg(t, 0.45, 0.4))
             if a > 0.01:
+                block(y, y + det_h + 1, "row")
                 y0 = y + (1 - a) * 40
                 dr._rr(im, dr.SAFE_X, y0, dr.SAFE_X + dr.CONTENT_W, y0 + det_h, 26, dr.CARD, a)
                 dr._rr(im, dr.SAFE_X, y0, dr.SAFE_X + 12, y0 + det_h, 6, accent, a)
@@ -957,9 +979,28 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             y += 28 if det else 54
             a = dr._ease(dr._seg(t, 0.6, 0.35))
             kf, kl, _ks = s["kick"]
+            block(y, y + KICK_H + 1, "row")
             dr._rr(im, dr.SAFE_X, y, dr.SAFE_X + dr.CONTENT_W, y + KICK_H, 26, accent, a)
             dr._text(d, (dr.SAFE_X + 48, y + KICK_H / 2 + 1), kl[0], kf, dr._on_color(accent), a, anchor="lm")
 
+    pages, gap = [], 14
+    width = (dr.CONTENT_W - gap * (ITEMS - 1)) / ITEMS
+    for idx in range(-1, ITEMS):
+        marks.clear()
+        full = base.copy()
+        d = ImageDraw.Draw(full)
+        intro(full, d, 9.0) if idx < 0 else scene(full, d, idx, 1.2)
+        bg, bar = base.copy(), None
+        if idx >= 0:
+            for k in range(ITEMS):
+                x = dr.SAFE_X + k * (width + gap)
+                dr._rr(bg, x, 322, x + width, 332, 5, bright if k < idx else (51, 65, 85))
+            bar = [dr.SAFE_X + idx * (width + gap), width]
+        start = 0.0 if idx < 0 else INTRO_SEC + idx * ITEM_SEC
+        end = INTRO_SEC if idx < 0 else duration if idx == ITEMS - 1 else start + ITEM_SEC
+        pages.append({"full": full, "bg": bg, "rects": list(marks), "start": start, "len": end - start, "bar": bar})
+    if hf_kart.scenes(out_path, base, pages, duration, bright, audio_path):
+        return out_path
     n = int(round(duration * dr.FPS))
     settled = {}
 
