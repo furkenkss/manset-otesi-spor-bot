@@ -289,19 +289,10 @@
     "https://www.fotospor.com.tr/avrupadan-futbol/paul-pogbadan-manchester-efsanesi-roy-keane-ve-gary-nevillee-cok-sert-tepki-bizi-oldurdunuz-720437",
     "https://www.aspor.com.tr/galatasaray/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti",
     "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu",
+    "https://ajansspor.com/haber/sozlesmesi-dondurulacakti-emre-belozoglundan-marco-asensio-aciklamasi-742436"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Ve Napoli'den Beşiktaş için resmi açıklama geldi. Hem Politano hem de Rrahmani kararı verildi",
-      "title_orig": "Ve Napoli'den Beşiktaş için resmi açıklama geldi! Hem Politano hem de Rrahmani kararı verildi",
-      "sum": "Napoli Sportif Direktörü Giovanni Manna, Beşiktaş'ın transfer listesinde yer alan Amir Rrahmani ve Matteo Politano için henüz resmi bir teklif almadıklarını ancak görüşmelerden haberdar olduklarını belirtti. Manna, stoper Rrahmani için 10 m",
-      "link": "https://www.ntvspor.net/futbol/galeri-ve-napoliden-besiktas-icin-resmi-aciklama-geldi-hem-politano-hem-de-rrahmani-karari-verildi-435516",
-      "img": "https://images.ntvspor.net/images/rrahmani-politano-485846.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "BASKETBOL",
       "source": "AjansSpor",
@@ -478,6 +469,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu",
       "img": "https://iaaspr.tmgrup.com.tr/5722f6/1200/1200/135/0/515/379?u=https://iaspr.tmgrup.com.tr/2026/12/29/mason-greenwooddan-emre-belozoglu-aciklamasi-umarim-kendisiyle-basarilar-elde-ederiz-1798554794593.jpeg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "AjansSpor",
+      "title": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı",
+      "title_orig": "Emre Belözoğlu'ndan Marco Asensio açıklaması",
+      "sum": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumu hakkında açıklama yaptı. Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumunun birk",
+      "link": "https://ajansspor.com/haber/sozlesmesi-dondurulacakti-emre-belozoglundan-marco-asensio-aciklamasi-742436",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/e4fd5ea8-8dc2-4290-8710-6a70b522b879.jpg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -555,13 +556,13 @@
     "2026-12-29": {
       "reels": 8,
       "posts": 5,
-      "stories": 10,
+      "stories": 11,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T18:13:03.826658+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
+  "last_source": "AjansSpor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -655,22 +656,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798471091.3289723,
-      "kw": [
-        "adamda",
-        "anlat",
-        "külahıma",
-        "osimhen",
-        "sıkıntı",
-        "vurdu",
-        "yerden",
-        "yere",
-        "yorumcu",
-        "ünlü"
-      ],
-      "title": "Ünlü yorumcu Osimhen'i yerden yere vurdu! 'Külahıma anlat! Bu adamda bir sıkıntı var'"
-    },
     {
       "ts": 1798471825.7334585,
       "kw": [
@@ -942,6 +927,18 @@
         "süper"
       ],
       "title": "Greenwood'dan Süper Kupa açıklaması! Antalya kampında konuştu"
+    },
+    {
+      "ts": 1798558167.8780434,
+      "kw": [
+        "asensio",
+        "açıklaması",
+        "belözoğlu",
+        "emre",
+        "marco",
+        "ndan"
+      ],
+      "title": "Emre Belözoğlu'ndan Marco Asensio açıklaması"
     }
   ],
   "posted_scores": [
@@ -988,7 +985,7 @@
     "0612": 1798524774.6168694,
     "1242": 1798548172.7932115,
     "1512": 1798557183.8393931,
-    "1524": 1798471495.4308596,
+    "1524": 1798557900.285287,
     "breaking-16": 1798475060.7932987,
     "1642": 1798476177.6081223,
     "0742": 1798530169.6285117,
@@ -1027,10 +1024,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798384661.7,
-        "feed"
-      ],
       [
         1798387603.1,
         "feed"
@@ -1310,6 +1303,10 @@
       [
         1798557404.5,
         "feed"
+      ],
+      [
+        1798558167.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1443,13 +1440,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu",
-      "s": "Fenerbahçe, Atletico Madrid'de forma giyen Alexander Sörloth'u ara transfer sezonunda kadrosuna katmak için hazırlıklara başladı. Sarı-lacivertli yönetim, oyuncuyu ikna etmek için sportif plan ve mali şartlar üzerinde çalışıyor. Oyuncudan o",
-      "c": "TRANSFER",
-      "src": "Hürriyet Spor"
-    },
     {
       "d": "2026-12-27",
       "t": "Mithat Pala'dan transfer açıklaması: 'Görüşme gerçekleşecek!'",
@@ -1792,6 +1782,13 @@
       "s": "Fenerbahçeli futbolcu Mason Greenwood, takımının Antalya kampında açıklamalarda bulundu. Greenwood, Trabzonspor ile oynayacakları Süper Kupa maçı için çok heyecanlı olduklarını ve sezonun erken döneminde kupa kazanmak istediklerini söyledi.",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı",
+      "s": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumu hakkında açıklama yaptı. Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumunun birk",
+      "c": "SÜPER LİG",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -1835,8 +1832,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 95,
-      "other": 39
+      "publish": 99,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2459,9 +2456,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 23,
+        "onay": 24,
         "duzeltme": 1,
-        "ikinci": 13,
+        "ikinci": 14,
         "engel": 1
       }
     },
@@ -2616,6 +2613,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Premier Lig puan durumu (17. hafta sonrası): Arsenal 38 puanla lider, Manchester City 4 puan geride."
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
