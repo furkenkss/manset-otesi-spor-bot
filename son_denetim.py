@@ -32,6 +32,7 @@ from PIL import Image, ImageStat
 
 import aciklama_denetcisi
 import bas_denetci
+import category_desks
 import isimsiz
 import kalite
 from gemini_client import generate_content
@@ -360,6 +361,10 @@ def reel_frames(video: Path) -> list:
 def rule_issues(kind: str, images: list, caption: str) -> list:
     """Ağsız denetim: kesin hatalar."""
     issues = []
+    for head in (str((current_article or {}).get("title") or ""), (caption or "").strip().split("\n")[0]):
+        if category_desks.is_small_quake(head):
+            issues.append(f"4,0 altı deprem paylaşılmaz: {head[:60]}")
+            break
     if not images:
         issues.append("görsel/video dosyası okunamadı")
     elif (all if kind == "reel" else any)(_blank(im) for im in images):

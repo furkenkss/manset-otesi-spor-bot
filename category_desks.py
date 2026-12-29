@@ -202,6 +202,31 @@ def _is_turkey_related(text: str) -> bool:
     return any(re.search(r"\b" + re.escape(p), tl) for p in _TR_PLACES)
 
 
+MIN_SHARED_QUAKE = 4.0  # furkan 29.12.2026: altındaki deprem hiçbir yerde paylaşılmaz
+ALERT_QUAKE = 4.0       # Türkiye'de bu ve üzeri, 5 dakikalık tarayıcıyla hemen paylaşılır
+
+
+def _quake_headline_mag(title: str, text: str = "") -> float | None:
+    """Başlık deprem diyorsa büyüklük: önce başlıktan, başlıkta yoksa metinden."""
+    if not re.search(r"deprem|sarsıntı|sallan|sarsıl", _tr_lower(title)):
+        return None
+    return earthquake_magnitude(f"{title} deprem") or earthquake_magnitude(f"{title} {text}")
+
+
+def is_small_quake(title: str, text: str = "") -> bool:
+    mag = _quake_headline_mag(title, text)
+    return mag is not None and mag < MIN_SHARED_QUAKE
+
+
+def alert_quake_reason(title: str, text: str = "") -> str:
+    """Türkiye'de 4,0+ taze deprem: tek 1. kademe kaynak yeter (29.12.2026: 2 saatlik tarama 25 dk geciktirdi)."""
+    mag = _quake_headline_mag(title, text)
+    blob = f"{title} {text}"
+    if mag is None or mag < ALERT_QUAKE or not is_real_earthquake_event(blob) or not _is_turkey_related(blob) or only_old_dates(blob):
+        return ""
+    return f"Türkiye'de {mag:.1f} büyüklüğünde deprem"
+
+
 def major_earthquake_reason(text: str, title: str | None = None) -> str:
     """Büyük deprem ise kısa gerekçe, değilse boş string döner. title verilirse depremin BAŞLIKTA geçmesi şarttır:
     özete sızan başka haberin deprem cümlesi dava haberini "Afet Masası" son dakikası yapıyordu (21.12.2026)."""
