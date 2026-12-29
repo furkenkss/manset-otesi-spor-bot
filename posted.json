@@ -278,19 +278,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
     "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
     "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
-    "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555"
+    "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
+    "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Khabib Nurmagomedov, Arda Güler ile olan fotoğrafını \"Kardeş\" notuyla paylaştı",
-      "title_orig": "\"Kardeş\" yazıp Arda Güler'le fotoğrafını paylaştı: Sosyal medyayı sallayan kare",
-      "sum": "Eski UFC şampiyonu Khabib Nurmagomedov, Real Madrid'de forma giyen Arda Güler ile çekildiği fotoğrafı Instagram hesabından “Kardeş” notuyla paylaştı. İkilinin bu pozu sosyal medyada büyük yankı uyandırarak gündem oldu.",
-      "link": "https://www.ntvspor.net/futbol/galeri-oyle-bir-isim-kardes-yazip-arda-gulerle-fotografini-paylasti-ki-sosyal-medya-yangin-yerine-dondu-435502",
-      "img": "https://images.ntvspor.net/images/arda-guler-819290.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "TRANSFER",
       "source": "Sözcü Spor",
@@ -467,6 +458,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
       "img": "https://images.ntvspor.net/images/mn235n2n53-904068.jpg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Sözcü Spor",
+      "title": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi",
+      "title_orig": "Dünyanın en zengin insanı Premier Lig'e mi giriyor? Dev kulübü kurtaracak",
+      "sum": "İngiliz basınına yansıyan iddialara göre, dünyanın en zengin insanı Elon Musk, Manchester United'ın azınlık hisselerini satın almak için bir yatırım grubuna katılmayı hedefliyor. Kulübü tek başına almayı düşünmeyen Musk'ın, daha önce de çoc",
+      "link": "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19247609jpg-au46gziCzkW_tsoXkWi45A.jpg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -544,14 +545,14 @@
     "2026-12-29": {
       "reels": 4,
       "posts": 3,
-      "stories": 6,
+      "stories": 7,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T12:24:51.778139+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -644,31 +645,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798453548.520937,
-      "kw": [
-        "daikin",
-        "franklin",
-        "galatasaray",
-        "geldin",
-        "sarah"
-      ],
-      "title": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin"
-    },
-    {
-      "ts": 1798454524.7253697,
-      "kw": [
-        "defans",
-        "kaan",
-        "kocaelispor",
-        "oyuncusu",
-        "sözleşmesi",
-        "uzatıldı",
-        "uğur",
-        "yıldız"
-      ],
-      "title": "Kocaelispor'da defans oyuncusu Uğur Kaan Yıldız'ın sözleşmesi uzatıldı"
-    },
     {
       "ts": 1798455113.157227,
       "kw": [
@@ -984,6 +960,19 @@
         "zorunlu"
       ],
       "title": "Okan Buruk 750 dakika oynatmadı olanlar oldu! Galatasaray'da zorunlu ayrılık, mecbur kaldı"
+    },
+    {
+      "ts": 1798541001.5302465,
+      "kw": [
+        "dünyanın",
+        "giriyor",
+        "insanı",
+        "kulübü",
+        "kurtaracak",
+        "premier",
+        "zengin"
+      ],
+      "title": "Dünyanın en zengin insanı Premier Lig'e mi giriyor? Dev kulübü kurtaracak"
     }
   ],
   "posted_scores": [
@@ -1038,7 +1027,7 @@
     "1827": 1798482468.673354,
     "0912": 1798535574.8926349,
     "1942": 1798486971.1511486,
-    "1039": 1798454413.5564783,
+    "1039": 1798540793.1228635,
     "1127": 1798457264.8298225,
     "2039": 1798490395.6911805,
     "2117": 1798492775.6009266,
@@ -1359,6 +1348,10 @@
       [
         1798536612.6,
         "feed"
+      ],
+      [
+        1798541001.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1496,13 +1489,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı",
-      "s": "Anadolu Efes Basketbol Takımı, 2025-2026 sezonundan beri takımda forma giyen ABD'li oyun kurucu Jordan Loyd ile yollarını ayırdığını duyurdu. Kulüp, oyuncuya katkılarından dolayı teşekkür ederek kariyerinde başarılar diledi. Ayrılığın ardın",
-      "c": "BASKETBOL",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-27",
       "t": "Fenerbahçe'de ligin ilk bölümünün en hırçın oyuncusu Archie Brown",
@@ -1845,6 +1831,13 @@
       "s": "Galatasaray forması giyen 19 yaşındaki Arda Ünyay, sözleşmesindeki özel bir maddeye göre yeterli süre bulamazsa serbest kalma durumu nedeniyle takımdan ayrılabilir. Genç futbolcu bu sezon sarı-kırmızılı ekipte hiç resmi maça çıkmadı. 2028 y",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi",
+      "s": "İngiliz basınına yansıyan iddialara göre, dünyanın en zengin insanı Elon Musk, Manchester United'ın azınlık hisselerini satın almak için bir yatırım grubuna katılmayı hedefliyor. Kulübü tek başına almayı düşünmeyen Musk'ın, daha önce de çoc",
+      "c": "AVRUPA",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1888,8 +1881,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 52,
-      "other": 25
+      "publish": 56,
+      "other": 26
     }
   },
   "video_specials": {
@@ -2510,9 +2503,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 13,
+        "onay": 14,
         "duzeltme": 1,
-        "ikinci": 2
+        "ikinci": 3
       }
     },
     "listeler": [
@@ -2616,6 +2609,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
