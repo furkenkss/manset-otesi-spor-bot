@@ -541,8 +541,8 @@
     },
     "2026-12-29": {
       "reels": 3,
-      "posts": 0,
-      "stories": 2,
+      "posts": 1,
+      "stories": 3,
       "breaking": 0
     }
   },
@@ -626,7 +626,9 @@
       "nba_results_morning",
       "nba_fixture_night"
     ],
-    "2026-12-29": []
+    "2026-12-29": [
+      "nba_results_morning"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
@@ -1014,7 +1016,7 @@
     "1427": 1798468140.565566,
     "1912": 1798485168.2429442,
     "0542": 1798522970.4765432,
-    "0612": 1798438372.630291,
+    "0612": 1798524774.6168694,
     "1242": 1798461771.016118,
     "1512": 1798470783.1880002,
     "1524": 1798471495.4308596,
@@ -1055,14 +1057,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798352166.8,
-        "feed"
-      ],
-      [
-        1798352308.6,
-        "story"
-      ],
       [
         1798353376.4,
         "feed"
@@ -1346,6 +1340,14 @@
       [
         1798523273.4,
         "feed"
+      ],
+      [
+        1798524945.6,
+        "feed"
+      ],
+      [
+        1798525134.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1360,7 +1362,7 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "1d6be600ed",
+    "last_tagset": "3c97797728",
     "recent_ctas": [
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
@@ -1449,6 +1451,10 @@
       [
         1798523273.4,
         "0c4eb48878d43760"
+      ],
+      [
+        1798524945.6,
+        "e42772ec17cb08c6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1872,8 +1878,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 18,
-      "other": 14
+      "publish": 26,
+      "other": 16
     }
   },
   "video_specials": {
@@ -2494,7 +2500,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 5
+        "onay": 7
       }
     },
     "listeler": [
@@ -2502,6 +2508,15 @@
         "gun": "2026-12-29",
         "maclar": [
           "bursasporbasketbol8481aliağapetkimsporbursasporbasketbol8481aliağapetkimspor"
+        ]
+      },
+      {
+        "gun": "2026-12-29",
+        "maclar": [
+          "cavaliers120134celticscavaliers120134celtics",
+          "pelicans95108raptorspelicans95108raptors",
+          "timberwolves113101nuggetstimberwolves113101nuggets",
+          "warriors107110sunswarriors107110suns"
         ]
       }
     ],
@@ -2530,6 +2545,16 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2690,11 +2715,6 @@
   },
   "hikaye_ayna": [
     [
-      "18423626716092457",
-      "18158443432546964",
-      1798352308.6
-    ],
-    [
       "17975393742194241",
       "18020289671992576",
       1798353571.7
@@ -2728,6 +2748,11 @@
       "18197290300408556",
       "18150643648587479",
       1798474114.8
+    ],
+    [
+      "18357709594283986",
+      "18140412764509442",
+      1798525134.5
     ]
   ],
   "yarin": {
@@ -2867,6 +2892,10 @@
       ],
       [
         1798523286.7,
+        "ok"
+      ],
+      [
+        1798525137.2,
         "ok"
       ]
     ],
