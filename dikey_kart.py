@@ -110,6 +110,14 @@ def hero(path: Path) -> Image.Image:
     return im.crop(box).resize((W, HERO), Image.Resampling.LANCZOS)
 
 
+def keywords(words: list) -> list:
+    """Sarı vurgulanacak sözcükler: sayılar, yoksa ilk iki sözcük (kanca ve Reels kapağı ortak)."""
+    start = 0
+    while start < len(words) - 2 and words[start].lower().rstrip(":") in ("i̇ddia", "ve", "son", "dakika"):
+        start += 1  # "İddia: Ve ..." etiket ve bağlaç vurgulanmaz
+    return [w for w in words if any(c.isdigit() for c in w)] or words[start:start + 2]
+
+
 def intro(title: str) -> Image.Image:
     """Videonun ilk 2 saniyesi (kanca; furkan 29.12.2026: izleyenlerin üçte ikisi ilk 3 saniyede geçiyor): başlık ekranı
     dolduran punto ile, sayılar (yoksa ilk iki sözcük) sarı. Üstü saydam: fotoğraf ve rozet görünür."""
@@ -120,10 +128,7 @@ def intro(title: str) -> Image.Image:
     img.putalpha(ramp.resize((W, H)))
     draw = ImageDraw.Draw(img)
     words = str(title or "").split()
-    start = 0
-    while start < len(words) - 2 and words[start].lower().rstrip(":") in ("i̇ddia", "ve", "son", "dakika"):
-        start += 1  # "İddia: Ve ..." etiket ve bağlaç vurgulanmaz
-    keys = [w for w in words if any(c.isdigit() for c in w)] or words[start:start + 2]
+    keys = keywords(words)
     for size in range(132, 40, -4):
         font, step = _font(size, True), int(size * 1.18)
         lines = wrap(draw, title, font, 940)
