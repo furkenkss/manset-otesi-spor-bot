@@ -273,19 +273,10 @@
     "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
     "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007",
     "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
-    "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa"
+    "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
+    "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Fenerbahçe'nin Antalya kampı kadrosu açıklandı",
-      "title_orig": "Fenerbahçe Antalya kampı kadrosunu açıkladı! Marco Asensio...",
-      "sum": "Fenerbahçe, sezonun ikinci yarısı öncesi 28 Aralık - 3 Ocak tarihleri arasında Antalya'da kamp yapacak. Tedavi süreçleri devam eden Marco Asensio, Alaettin Ekici ve Amara Diouf ile teknik heyetin planlaması doğrultusunda Ognjen Mimovic kamp",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-yildiz-isim-yok",
-      "img": "https://iaaspr.tmgrup.com.tr/746c69/1200/1200/124/0/659/534?u=https://iaspr.tmgrup.com.tr/2026/12/28/fenerbahce-antalya-kampi-kadrosunu-acikladi-marco-asensio-1798453925313.jpeg",
-      "d": "2026-12-28"
-    },
     {
       "category": "BASKETBOL",
       "source": "AjansSpor",
@@ -464,6 +455,16 @@
       "link": "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
       "img": "https://iaftm.tmgrup.com.tr/bcec85/1200/675/0/83/800/533?u=https://iftm.tmgrup.com.tr/2026/12/28/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa-1798475396115.jpeg",
       "d": "2026-12-28"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor",
+      "title_orig": "İşte Celta Vigo'nun Lukaku'ya yaptığı teklif! Fenerbahçe'den ayrılmak için bunu istiyor",
+      "sum": "İspanya LaLiga takımı Celta Vigo, Fenerbahçeli futbolcu Romelu Lukaku'ya 1.5 yıllık sözleşme ve yıllık 2.5 milyon euro teklif etti. Lukaku ise Fenerbahçe'den olan 4.5 milyon euro alacağının 3 milyon 250 bin eurosunu talep etti. Sezon başınd",
+      "link": "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
+      "img": "https://images.ntvspor.net/images/lukaku-824464.jpg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -539,16 +540,16 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 2,
+      "reels": 3,
       "posts": 0,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T01:23:43.178045+03:00",
+  "last_post_iso": "2026-12-29T08:42:50.140147+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Fotomaç",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -629,34 +630,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798434576.4172676,
-      "kw": [
-        "basketbolcu",
-        "clasico",
-        "genç",
-        "kutluay",
-        "milli",
-        "oyuncusu",
-        "tarihinin",
-        "ömer"
-      ],
-      "title": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu"
-    },
-    {
-      "ts": 1798436842.587919,
-      "kw": [
-        "dediler",
-        "engel",
-        "fenerbahçe",
-        "gelişmesi",
-        "gitmesine",
-        "jorge",
-        "kaio",
-        "olmayız"
-      ],
-      "title": "Fenerbahçe'de Kaio Jorge gelişmesi! \"Gitmesine engel olmayız\" dediler"
-    },
     {
       "ts": 1798439850.846167,
       "kw": [
@@ -983,6 +956,21 @@
         "transferde"
       ],
       "title": "Beşiktaş transferde B planını yaptı! Hadj Moussa olmazsa..."
+    },
+    {
+      "ts": 1798523279.28404,
+      "kw": [
+        "ayrılmak",
+        "bunu",
+        "celta",
+        "fenerbahçe",
+        "istiyor",
+        "lukaku",
+        "teklif",
+        "vigo",
+        "yaptığı"
+      ],
+      "title": "İşte Celta Vigo'nun Lukaku'ya yaptığı teklif! Fenerbahçe'den ayrılmak için bunu istiyor"
     }
   ],
   "posted_scores": [
@@ -1025,7 +1013,7 @@
     "breaking-14": 1798467836.056606,
     "1427": 1798468140.565566,
     "1912": 1798485168.2429442,
-    "0542": 1798436570.8253877,
+    "0542": 1798522970.4765432,
     "0612": 1798438372.630291,
     "1242": 1798461771.016118,
     "1512": 1798470783.1880002,
@@ -1067,14 +1055,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798348030.5,
-        "story"
-      ],
-      [
-        1798350412.5,
-        "feed"
-      ],
       [
         1798352166.8,
         "feed"
@@ -1362,6 +1342,10 @@
       [
         1798520818.6,
         "story"
+      ],
+      [
+        1798523273.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1372,28 +1356,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798517731.7,
+      "ts": 1798522970.5,
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "2afb81508e",
+    "last_tagset": "1d6be600ed",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798410502.4,
-        "e8651c3d6cc4500c"
-      ],
-      [
-        1798436837.9,
-        "b0b0280e9d4733c0"
-      ],
       [
         1798438632.7,
         "196d306878bdf494"
@@ -1469,6 +1445,10 @@
       [
         1798496885.8,
         "ffe590d82a92f98c"
+      ],
+      [
+        1798523273.4,
+        "0c4eb48878d43760"
       ]
     ],
     "cooldown_warmup": true,
@@ -1501,14 +1481,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
-      "s": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-27",
       "t": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi",
@@ -1848,6 +1822,13 @@
       "s": "Beşiktaş, sağ kanat transferi için tecrübeli futbolcu Florian Thauvin ile ilgileniyor.",
       "c": "TRANSFER",
       "src": "Fotomaç"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor",
+      "s": "İspanya LaLiga takımı Celta Vigo, Fenerbahçeli futbolcu Romelu Lukaku'ya 1.5 yıllık sözleşme ve yıllık 2.5 milyon euro teklif etti. Lukaku ise Fenerbahçe'den olan 4.5 milyon euro alacağının 3 milyon 250 bin eurosunu talep etti. Sezon başınd",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1891,8 +1872,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 14,
-      "other": 12
+      "publish": 18,
+      "other": 14
     }
   },
   "video_specials": {
@@ -2513,7 +2494,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 4
+        "onay": 5
       }
     },
     "listeler": [
@@ -2544,6 +2525,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2756,14 +2742,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798324264.3,
-        "ok"
-      ],
-      [
-        1798350454.1,
-        "ok"
-      ],
-      [
         1798352345.3,
         "ok"
       ],
@@ -2885,6 +2863,10 @@
       ],
       [
         1798496896.9,
+        "ok"
+      ],
+      [
+        1798523286.7,
         "ok"
       ]
     ],
