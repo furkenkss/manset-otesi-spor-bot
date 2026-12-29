@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import ImageChops, ImageDraw
+from PIL import ImageDraw
 
 import data_reels as dr
 import hf_kart
@@ -40,40 +40,22 @@ def _row(fit, row, row_h):
 
 
 def _film(out_path, duration, count, base, scene, scene_sec, bright, audio_path) -> bool:
-    """Aynı yerleşimi HyperFrames ile oynatır (yazı yeniden dizilmez). False: çizilemedi, Pillow sahnesi sürer."""
-    try:
-        images, pages = {}, []
-        gap = 14
-        width = (dr.CONTENT_W - gap * (count - 1)) / count
-        for i in range(count):
-            full, empty, rects = base.copy(), base.copy(), []
-            scene(full, ImageDraw.Draw(full), i, 1.2, rects=rects)
-            scene(empty, ImageDraw.Draw(empty), i, 1.2, rows=False, text=False)
-            x = dr.SAFE_X + i * (width + gap)
-            empty.paste(base.crop((int(x), 322, int(x + width) + 1, 333)), (int(x), 322))  # çubuk videoda dolar
-            dr._rr(empty, x, 322, x + width, 332, 5, (51, 65, 85))
-            images[f"b{i}.png"] = empty
-            layers = []
-            for j, (x0, y0, x1, y1, kind) in enumerate(rects):
-                part = full.crop((x0, y0, x1, y1))
-                if kind != "row":  # yazı zeminsiz hareket eder, yoksa büyürken kutunun kenarı görünür
-                    diff = ImageChops.difference(part, empty.crop((x0, y0, x1, y1))).convert("L")
-                    part = part.convert("RGBA")
-                    part.putalpha(diff.point(lambda v: min(255, v * 6)))
-                images[f"l{i}_{j}.png"] = part
-                layers.append([f"l{i}_{j}.png", x0, y0, kind])
-            pages.append({"bg": f"b{i}.png", "layers": layers, "bar": [x, width]})
-        data = {"duration": round(duration, 2), "sec": scene_sec, "color": "rgb(%d,%d,%d)" % bright, "pages": pages}
-        out = Path(out_path)
-        silent = out.with_name("sahne_sessiz.mp4") if audio_path else out
-        hf_kart.film("sahne.html", data, images, silent)
-        if audio_path:
-            hf_kart._mux(silent, audio_path, out, duration)
-        print(f"Sahne videosu HyperFrames ile çizildi ({count} sahne).")
-        return True
-    except Exception as exc:
-        print(f"::warning::HyperFrames çizemedi, eski sahne videosu kullanılıyor: {exc}")
-        return False
+    """Aynı yerleşimi HyperFrames ile oynatır. False: çizilemedi, Pillow sahnesi sürer."""
+    pages, gap = [], 14
+    width = (dr.CONTENT_W - gap * (count - 1)) / count
+    for i in range(count):
+        full, rects = base.copy(), []
+        scene(full, ImageDraw.Draw(full), i, 1.2, rects=rects)
+        bg = base.copy()
+        x = dr.SAFE_X + i * (width + gap)
+        for k in range(count):
+            xk = dr.SAFE_X + k * (width + gap)
+            dr._rr(bg, xk, 322, xk + width, 332, 5, bright if k < i else (51, 65, 85))
+        # etiket, marka dışı sabit parçalar: ilerleme çubuğu ile büyük veri arasında kalan alan
+        top = next(r[1] for r in rects if r[4] == "big")
+        bg.paste(full.crop((0, 340, dr.W, top)), (0, 340))
+        pages.append({"full": full, "bg": bg, "rects": rects, "start": i * scene_sec, "len": scene_sec, "bar": [x, width]})
+    return hf_kart.scenes(out_path, base, pages, duration, bright, audio_path)
 
 
 def render_reel(out_path, content, brand, duration, audio_path=None):
@@ -112,8 +94,8 @@ def render_reel(out_path, content, brand, duration, audio_path=None):
             if f > 0.02:
                 dr._rr(im, x, 322, x + w * f, 332, 5, bright)
 
-    def scene(im, d, idx, t, rects=None, rows=True, text=True):
-        """rects verilirse her parçanın kutusu eklenir; text/rows=False o parçaları çizmeden yerleri hesaplar."""
+    def scene(im, d, idx, t, rects=None):
+        """rects verilirse her parçanın kutusu eklenir (HyperFrames katmanları)."""
         s = scenes[idx]
         progress(im, idx, min(1.0, t / scene_sec))
         kf, kl, ks = s["kicker"]
@@ -136,16 +118,14 @@ def render_reel(out_path, content, brand, duration, audio_path=None):
         y += top_h + 34
         left_x, right_x = dr.SAFE_X - 8, dr.SAFE_X + dr.CONTENT_W + 8
         a = dr._ease(dr._seg(t, 0.0, 0.3))
-        if text:
-            dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
+        dr._text(d, (dr.SAFE_X, y + (1 - a) * 50), bl[0], bf, bright, a)
         if rects is not None:
             rects.append((left_x, int(y) - 8, right_x, int(y + bs * 1.2) + 12, "big"))
         y += bs * 1.2 + 24
         a = dr._ease(dr._seg(t, 0.08, 0.3))
         head_top = int(y) - 8
         for ln in hl:
-            if text:
-                dr._text(d, (dr.SAFE_X, y + (1 - a) * 40), ln, hf, dr.WHITE, a)
+            dr._text(d, (dr.SAFE_X, y + (1 - a) * 40), ln, hf, dr.WHITE, a)
             y += hs * 1.2
         if rects is not None:
             rects.append((left_x, head_top, right_x, int(y) + 14, "head"))
@@ -155,7 +135,7 @@ def render_reel(out_path, content, brand, duration, audio_path=None):
             if rects is not None:
                 top = int(y + i * (row_h + ROW_GAP))
                 rects.append((dr.SAFE_X, top, dr.SAFE_X + dr.CONTENT_W, top + row_h + 1, "row"))
-            if rows and a > 0.01:
+            if a > 0.01:
                 x0, y0 = dr.SAFE_X + (1 - a) * 80, y + i * (row_h + ROW_GAP)
                 dr._rr(im, x0, y0, x0 + dr.CONTENT_W, y0 + row_h, 22, dr.CARD, a)
                 dr._rr(im, x0, y0, x0 + 12, y0 + row_h, 6, accent, a)

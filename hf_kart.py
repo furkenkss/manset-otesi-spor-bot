@@ -77,6 +77,40 @@ def film(template: str, data: dict, images: dict, out: Path, fps: int = 30, time
         _run([CLI, "render", "--output", Path(out).resolve(), "--fps", fps, "--quality", "high"], work, timeout)
 
 
+def scenes(out_path, base, pages: list, duration: float, color: tuple, audio_path=None) -> bool:
+    """Pillow'da dizilmiş sahneler (yazı yeniden dizilmez). pages: {full: bitmiş kare, bg: parçasız zemin, start, len,
+    bar: ilerleme çubuğunun dolacak dilimi [x, w] ya da None, rects: [(x0, y0, x1, y1, tür)]}. Tür: "big" ilk kareden
+    görünür, "head" alttan gelir (ikisi de base'e göre zeminsiz kesilir), "row" kutu olarak sağdan gelir.
+    False: çizilemedi (çağıran Pillow sahnesine döner)."""
+    try:
+        from PIL import ImageChops
+        images, data = {}, {"duration": round(duration, 2), "color": "rgb(%d,%d,%d)" % color, "pages": []}
+        for i, page in enumerate(pages):
+            images[f"b{i}.png"] = page["bg"]
+            layers = []
+            for j, (x0, y0, x1, y1, kind) in enumerate(page["rects"]):
+                box = (int(x0), int(y0), int(x1), int(y1))
+                part = page["full"].crop(box)
+                if kind != "row":  # yazı zeminsiz hareket eder, yoksa büyürken kutunun kenarı görünür
+                    mask = ImageChops.difference(part, base.crop(box)).convert("L").point(lambda v: min(255, v * 6))
+                    part = part.convert("RGBA")
+                    part.putalpha(mask)
+                images[f"l{i}_{j}.png"] = part
+                layers.append([f"l{i}_{j}.png", box[0], box[1], kind])
+            data["pages"].append({"bg": f"b{i}.png", "layers": layers, "bar": page["bar"],
+                                  "start": round(page["start"], 3), "len": round(page["len"], 3)})
+        out = Path(out_path)
+        silent = out.with_name("sahne_sessiz.mp4") if audio_path else out
+        film("sahne.html", data, images, silent, timeout=180 + int(duration * 6))
+        if audio_path:
+            _mux(silent, audio_path, out, duration)
+        print(f"Sahne videosu HyperFrames ile çizildi ({len(pages)} sahne).")
+        return True
+    except Exception as exc:
+        print(f"::warning::HyperFrames çizemedi, eski sahne videosu kullanılıyor: {exc}")
+        return False
+
+
 def reel(card, music: Path, out_mp4: Path, duration: float, fps: int = 30) -> bool:
     """Kartın sahnesini çizip verilen müzikle birleştirir. False: sahne yok ya da çizilemedi."""
     sahne = scene(card)

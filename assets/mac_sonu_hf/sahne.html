@@ -18,10 +18,12 @@ const el=(tag,cls,x,y,parent)=>{const e=document.createElement(tag); e.className
 D.pages.forEach((p,i)=>{
   const sheet=el("div","p",0,0,root); sheet.id="p"+i;
   el("img","a",0,0,sheet).src=p.bg;
-  const start=i*D.sec;
+  const start=p.start;
   if(i) tl.fromTo("#p"+i,{opacity:0},{opacity:1,duration:.3,ease:"none",immediateRender:true},start);
-  const bar=el("div","bar",p.bar[0],322,sheet); bar.id="c"+i; bar.style.width=p.bar[1]+"px"; bar.style.background=D.color;
-  tl.fromTo("#c"+i,{scaleX:0},{scaleX:1,duration:D.sec,ease:"none"},start);
+  if(p.bar){
+    const bar=el("div","bar",p.bar[0],322,sheet); bar.id="c"+i; bar.style.width=p.bar[1]+"px"; bar.style.background=D.color;
+    tl.fromTo("#c"+i,{scaleX:0},{scaleX:1,duration:p.len,ease:"none"},start);
+  }
   let row=0;
   p.layers.forEach(([src,x,y,kind],j)=>{
     const im=el("img","a",x,y,sheet); im.src=src; im.id="l"+i+"_"+j;
