@@ -274,19 +274,10 @@
     "https://www.aa.com.tr/tr/spor/galatasaray-kulubu-baskani-ozbek-kadin-basketbolda-bu-sene-cok-iddialiyiz/4174007",
     "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
     "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
-    "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523"
+    "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
+    "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "AjansSpor",
-      "title": "Beşiktaş'ta Metecan Birsen'in sakatlandığı, Lonnie Walker'ın ise iyileştiği açıklandı",
-      "title_orig": "Panathinaikos maçı öncesi Beşiktaş'a bir iyi, bir kötü haber",
-      "sum": "Beşiktaş Fuzul Erkek Basketbol Takımı'nda sakatlıkları bulunan iki oyuncunun sağlık durumu açıklandı. Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve tedavi sürecine başlandı. Sakatlığı biten Lonnie Walker IV'ün ise bu",
-      "link": "https://ajansspor.com/haber/panathinaikos-maci-oncesi-besiktasa-bir-iyi-bir-kotu-haber-742305",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/895cb3db-8d54-4e72-bf8a-e5c3455e3e9b.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -465,6 +456,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
       "img": "https://images.ntvspor.net/images/lukaku-824464.jpg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "NBA",
+      "source": "A Spor",
+      "title": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
+      "title_orig": "NBA'de Boston Celtics durdurulamıyor! Üst üste 12. kez kazandılar",
+      "sum": "Amerikan Basketbol Ligi'nde Boston Celtics, Cleveland Cavaliers'ı 134-120 mağlup ederek sezonun 24. ve üst üste 12. galibiyetini elde etti. Maçın en skorer ismi 28 sayıyla Boston Celtics'ten Payton Pritchard oldu. Günün diğer karşılaşmasınd",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
+      "img": "https://iaaspr.tmgrup.com.tr/964581/1200/1200/148/0/678/530?u=https://iaspr.tmgrup.com.tr/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar-1798527952913.jpeg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -541,15 +542,15 @@
     },
     "2026-12-29": {
       "reels": 3,
-      "posts": 2,
+      "posts": 3,
       "stories": 4,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T08:42:50.140147+03:00",
+  "last_post_iso": "2026-12-29T10:25:05.030447+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -965,6 +966,17 @@
         "yaptığı"
       ],
       "title": "İşte Celta Vigo'nun Lukaku'ya yaptığı teklif! Fenerbahçe'den ayrılmak için bunu istiyor"
+    },
+    {
+      "ts": 1798529344.0611424,
+      "kw": [
+        "boston",
+        "celtics",
+        "durdurulamıyor",
+        "kazandılar",
+        "üste"
+      ],
+      "title": "NBA'de Boston Celtics durdurulamıyor! Üst üste 12. kez kazandılar"
     }
   ],
   "posted_scores": [
@@ -1036,7 +1048,7 @@
     "2137": 1798493870.8626451,
     "2223": 1798496623.646315,
     "0633": 1798526040.1766162,
-    "0724": 1798442696.320532,
+    "0724": 1798529105.4538693,
     "1212": 1798459970.4600985,
     "1603": 1798473823.641505,
     "1433": 1798468793.8408248,
@@ -1049,10 +1061,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798356481.8,
-        "feed"
-      ],
       [
         1798357602.6,
         "story"
@@ -1340,6 +1348,10 @@
       [
         1798526480.0,
         "story"
+      ],
+      [
+        1798529343.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1350,18 +1362,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798522970.5,
-      "usage": 37,
+      "ts": 1798529105.4,
+      "usage": 38,
       "total": 100
     },
-    "last_tagset": "3c5d931237",
+    "last_tagset": "55cff6b861",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1443,6 +1455,10 @@
       [
         1798526305.8,
         "358ddfc4d6d9638e"
+      ],
+      [
+        1798529343.8,
+        "971550cd0363dd0f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1477,12 +1493,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "NBA'de Mavericks, Cooper Flagg'in tarihe geçen performansıyla Suns'ı yendi",
-      "s": "American Airlines Center'da Suns'ı ağırlayan Mavericks, rakibini mağlup etti. Karşılaşmada 41 sayı, 15 asist ve 7 ribaunt üreten Mavericks forması giyen 20 yaşındaki Flagg, NBA'de bir maçta en az 40 sayı ve 15 asistle oynayan en genç isim o",
-      "c": "NBA"
-    },
     {
       "d": "2026-12-27",
       "t": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
@@ -1823,6 +1833,13 @@
       "s": "İspanya LaLiga takımı Celta Vigo, Fenerbahçeli futbolcu Romelu Lukaku'ya 1.5 yıllık sözleşme ve yıllık 2.5 milyon euro teklif etti. Lukaku ise Fenerbahçe'den olan 4.5 milyon euro alacağının 3 milyon 250 bin eurosunu talep etti. Sezon başınd",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
+      "s": "Amerikan Basketbol Ligi'nde Boston Celtics, Cleveland Cavaliers'ı 134-120 mağlup ederek sezonun 24. ve üst üste 12. galibiyetini elde etti. Maçın en skorer ismi 28 sayıyla Boston Celtics'ten Payton Pritchard oldu. Günün diğer karşılaşmasınd",
+      "c": "NBA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1866,8 +1883,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 35,
-      "other": 18
+      "publish": 38,
+      "other": 20
     }
   },
   "video_specials": {
@@ -2488,7 +2505,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 9,
+        "onay": 10,
         "duzeltme": 1
       }
     },
@@ -2567,6 +2584,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2779,10 +2801,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798356517.1,
-        "ok"
-      ],
-      [
         1798363736.2,
         "ok"
       ],
@@ -2904,6 +2922,10 @@
       ],
       [
         1798526486.8,
+        "ok"
+      ],
+      [
+        1798529348.3,
         "ok"
       ]
     ],
