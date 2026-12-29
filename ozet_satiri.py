@@ -58,6 +58,9 @@ def _outside_quotes(sentences: list[str]):
 def content_line(title: str, summary: str, full: str = "") -> str:
     """Başlığın altında yayınlanacak bilgi cümlesi; yoksa ""."""
     if topic_group(title) == "hava":
+        split = isimsiz.weather_split(f"{summary} {full}")
+        if split:
+            return split
         # "Bazı iller" değil, hangi iller: liste birkaç cümleye bölünebildiği için il sayan cümlelerin hepsi okunur
         listed = [s for s in _sentences(f"{summary} {full}") if len(set(_PROVINCE_RE.findall(s))) >= 2]
         cities = list(dict.fromkeys(_PROVINCE_RE.findall(" ".join([title] + listed))))

@@ -239,7 +239,7 @@ _PROMPT = (
     "Öğrenmiyorsa \"baslik\" alanına METİN'deki gerçek adlarla, ne olduğunu açıkça söyleyen, en çok 120 karakterlik, ünlemsiz, "
     "doğru Türkçe karakterli (ç ğ ı ö ş ü) tek bir cümle başlık yaz. Eski başlıktaki somut bilgiyi kaybetme, \"açıklama yaptı\" diye bitirme. Haberin konusunu ve eski başlıktaki kulüp/kurum adını koru. "
     "Yalnız METİN'de geçen ad ve sayıları kullan, tahmin etme. Metin kim/ne olduğunu söylemiyorsa \"baslik\" boş kalsın. "
-    "AYRICA açıklamayı yaz. \"ozet\": yalnız METİN'deki bilgilerle 2-5 kısa cümle (150-700 karakter), haberin ASIL bilgisi: "
+    "Hava haberinde METİN ayırıyorsa hangi ilde yağmur, hangisinde kar beklendiğini ozet'te ayrı ayrı yaz. AYRICA açıklamayı yaz. \"ozet\": yalnız METİN'deki bilgilerle 2-5 kısa cümle (150-700 karakter), haberin ASIL bilgisi: "
     "ne oldu ya da neye karar verildi, kim, ne kadar, ne zaman, nerede; başlığın vadettiği şeyin cevabı (hangi ülke, hangi "
     "meslek, hangi cihaz, hangi formül, maçın SON skoru). \"Sorularını yanıtladı\", \"açıklamalarda bulundu\", ara başlık, "
     "kaynak tanıtımı, sponsor, \"güncellenecektir\" gibi dolgu yazma, başlığı tekrar etme, yorum ve tahmin katma.\n"
@@ -549,13 +549,50 @@ _CITY_COUNT_RE = re.compile(
     re.IGNORECASE)
 
 
+# Hangi ilde yağmur, hangisinde kar (furkan 29.12.2026: "11 il uyarıldı diyor, hangisinde ne, net ver")
+_KIND_RE = re.compile(
+    r"(?P<karisik>karla\s+karışık(?:\s+yağmur)?)|(?P<yagmur>yağmur|sağanak)|"
+    r"(?P<kar>(?<!\w)kar(?:\s+yağ\w*|lı(?!\w)|(?!\w)))", re.IGNORECASE)
+_KINDS = (("yagmur", "Yağmur"), ("karisik", "Karla karışık yağmur"), ("kar", "Kar"))
+
+
+def weather_split(text: str) -> str:
+    """"Yağmur: ... Kar: ...". Metin illeri en az iki yağış türüne açıkça ayırmıyorsa "" (tahmin yok)."""
+    found = {key: {} for key, _ in _KINDS}
+    for clause in re.split(r"(?<=[.!?])\s+|;", text or ""):
+        marks = sorted([(m.start(), "il", m.group(0)) for m in PROVINCE_RE.finditer(clause)]
+                       + [(m.start(), "tur", m.lastgroup) for m in _KIND_RE.finditer(clause)])
+        kinds = {v for _, t, v in marks if t == "tur"}
+        if len(kinds) == 1:
+            for _, t, v in marks:
+                if t == "il":
+                    found[next(iter(kinds))][v] = 1
+        elif len(kinds) > 1 and marks[0][1] == "il" and marks[-1][1] == "tur":
+            # "A ve B'de sağanak, C'de kar": her tür kendinden önceki illerindir; başka dizilişler belirsiz
+            cities, group = [], []
+            for _, t, v in marks + [(0, "il", "")]:
+                if t == "tur":
+                    group.append(v)
+                    continue
+                if group:
+                    for kind in group:
+                        found[kind].update(dict.fromkeys(cities, 1))
+                    cities, group = [], []
+                cities.append(v)
+    parts = [f"{label}: {', '.join(list(found[key])[:20])}." for key, label in _KINDS if found[key]]
+    return " ".join(parts) if len(parts) >= 2 else ""
+
+
 def _require_provinces(article: dict, full: str) -> bool:
     """İl sayısı söylenip adları verilmeyen hava haberine adlar tam metinden eklenir; bulunamazsa haber atlanır."""
     title, summary = str(article.get("title", "")), str(article.get("summary", ""))
-    m = _CITY_COUNT_RE.search(title) or _CITY_COUNT_RE.search(summary)
-    if not m or not _WEATHER_RE.search(f"{title} {summary}"):
+    if not _WEATHER_RE.search(f"{title} {summary}"):
         return True
-    if len(set(PROVINCE_RE.findall(f"{title} {summary}"))) >= 2:
+    split = weather_split(f"{summary} {full}")
+    if split and not summary.startswith(split):
+        article["summary"] = summary = f"{split} {summary}".strip()
+    m = _CITY_COUNT_RE.search(title) or _CITY_COUNT_RE.search(summary)
+    if not m or (not split and len(set(PROVINCE_RE.findall(f"{title} {summary}"))) >= 2):
         return True
     sentences = re.split(r"(?<=[.!?])\s+", full or "")
     listed = next((s for s in sentences if "İller: " in s), "")
@@ -566,7 +603,8 @@ def _require_provinces(article: dict, full: str) -> bool:
         print(f"[ANLAŞILIRLIK] atlandı (illerin adı metinde yok): {title[:90]}")
         return False
     names = ", ".join(cities[:20])
-    article["summary"] = f"Uyarıda adı geçen iller: {names}. {summary}".strip()
+    if not split:
+        article["summary"] = f"Uyarıda adı geçen iller: {names}. {summary}".strip()
     count = m.group(1).lower()
     count = int(count) if count.isdigit() else _COUNTS.get(count)
     # Başlık yalnız sayı söylüyorsa ve liste o sayıyı tutuyorsa adlar başlığa da girer (kapak kartında yalnız başlık var)
