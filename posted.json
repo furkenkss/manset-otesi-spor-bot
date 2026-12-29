@@ -295,19 +295,10 @@
     "https://www.sozcu.com.tr/acun-ilicali-fenerbahce-ye-baskan-adayi-olacak-mi-resmen-acikladi-p394722",
     "https://www.aa.com.tr/tr/spor/spor-dunyasinin-2026daki-unutulmaz-kayiplari/4174270",
     "https://www.ntvspor.net/futbol/galeri-dejavu-galatasaray-hic-de-yabanci-olmadigi-bir-krizle-karsi-karsiya-435573",
-    "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442"
+    "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442",
+    "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Fotomaç",
-      "title": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor",
-      "title_orig": "Beşiktaş transferde B planını yaptı! Hadj Moussa olmazsa...",
-      "sum": "Beşiktaş, sağ kanat transferi için tecrübeli futbolcu Florian Thauvin ile ilgileniyor.",
-      "link": "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
-      "img": "https://iaftm.tmgrup.com.tr/bcec85/1200/675/0/83/800/533?u=https://iftm.tmgrup.com.tr/2026/12/28/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa-1798475396115.jpeg",
-      "d": "2026-12-28"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -489,6 +480,16 @@
       "link": "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/24fadc3b-6782-47a2-8203-948622e9b3b3.jpg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "NBA",
+      "source": "A Spor",
+      "title": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı",
+      "title_orig": "Alperen Şengün'den All-Star yarışında büyük başarı! Durant ve Jokic'i geride bıraktı",
+      "sum": "NBA All-Star 2027 oylamasının ilk sonuçları açıklandı. Houston Rockets forması giyen milli basketbolcu Alperen Şengün, 518 bin 560 oyla Batı Konferansı'nda 7. sırada yer alarak Kevin Durant ve Nikola Jokic'i geride bıraktı. Batı'da en çok o",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti",
+      "img": "https://iaaspr.tmgrup.com.tr/97670f/1200/1200/124/0/657/533?u=https://iaspr.tmgrup.com.tr/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti-1798571291080.jpeg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -566,14 +567,14 @@
     "2026-12-29": {
       "reels": 11,
       "posts": 7,
-      "stories": 14,
+      "stories": 15,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T22:13:29.572252+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "MİLLİ TAKIM",
+  "last_source": "A Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -960,6 +961,22 @@
         "sarıoğlu"
       ],
       "title": "Sabri Sarıoğlu'nun acı günü!"
+    },
+    {
+      "ts": 1798573546.6387088,
+      "kw": [
+        "alperen",
+        "başarı",
+        "büyük",
+        "bıraktı",
+        "durant",
+        "geride",
+        "jokic",
+        "star",
+        "yarışında",
+        "şengün"
+      ],
+      "title": "Alperen Şengün'den All-Star yarışında büyük başarı! Durant ve Jokic'i geride bıraktı"
     }
   ],
   "posted_scores": [
@@ -1013,7 +1030,7 @@
     "1727": 1798565302.8537557,
     "1827": 1798568882.4489236,
     "0912": 1798535574.8926349,
-    "1942": 1798486971.1511486,
+    "1942": 1798573368.302035,
     "1039": 1798540793.1228635,
     "1127": 1798543668.926978,
     "2039": 1798490395.6911805,
@@ -1324,6 +1341,10 @@
       [
         1798571820.1,
         "feed"
+      ],
+      [
+        1798573546.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1334,7 +1355,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798568314.8,
+      "ts": 1798573368.3,
       "usage": 34,
       "total": 100
     },
@@ -1461,13 +1482,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Melissa Vargas yılın kadın voleybolcusu seçildi",
-      "s": "Milli voleybolcu Melissa Vargas, Volleyball World tarafından 2026 yılının en iyi kadın voleybolcusu seçildi. Vargas, 2026 yılında ay-yıldızlı formayla Avrupa Şampiyonası ve Milletler Ligi'nde şampiyonluk yaşayarak her iki organizasyonda da",
-      "c": "KADIN VOLEYBOLU",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-27",
       "t": "Manchester United, Nottingham Forest'ı 2-0 yendi",
@@ -1810,6 +1824,13 @@
       "s": "Eski futbolcu ve teknik direktör Sabri Sarıoğlu'nun babası Cemil Sarıoğlu hayatını kaybetti. Galatasaray Kulübü, eski kaptanı için taziye mesajı yayınladı. Cemil Sarıoğlu'nun cenazesi ikindi namazının ardından Yıldız Tabya Durak Camii'nden",
       "c": "MİLLİ TAKIM",
       "src": "AjansSpor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı",
+      "s": "NBA All-Star 2027 oylamasının ilk sonuçları açıklandı. Houston Rockets forması giyen milli basketbolcu Alperen Şengün, 518 bin 560 oyla Batı Konferansı'nda 7. sırada yer alarak Kevin Durant ve Nikola Jokic'i geride bıraktı. Batı'da en çok o",
+      "c": "NBA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1853,8 +1874,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 135,
-      "other": 51
+      "publish": 139,
+      "other": 53
     }
   },
   "video_specials": {
@@ -2477,9 +2498,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 32,
+        "onay": 33,
         "duzeltme": 1,
-        "ikinci": 22,
+        "ikinci": 23,
         "engel": 3,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2696,6 +2717,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Yarın ne var? 30 Aralık Çarşamba maç programı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
