@@ -298,18 +298,11 @@
     "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442",
     "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti",
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/29/bursasporda-hedef-super-lige-borcsuz-cikmak",
-    "https://www.fotospor.com.tr/basketbol/turk-telekom-london-lions-92-69-mac-sonucu-720475"
+    "https://www.fotospor.com.tr/basketbol/turk-telekom-london-lions-92-69-mac-sonucu-720475",
+    "https://www.ntvspor.net/futbol/galeri-fenerbahcede-ilk-ayrilik-bir-adim-uzakta-kulup-ve-oyuncu-arasinda-gorusmeler-basladi-435582",
+    "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Fotospor",
-      "title": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
-      "title_orig": "Yasin Özcan'a Süper Lig'den 2 talip! Kaderi Vincenzo İtaliano'ya bağlı...",
-      "sum": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
-      "link": "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
-      "d": "2026-12-29"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -488,6 +481,14 @@
       "sum": "Türk Telekom Erkek Basketbol Takımı, BKT Avrupa Kupası B Grubu'ndaki 12. maçında sahasında İngiliz kulübü London Lions'ı 92-69 yendi.",
       "d": "2026-12-29",
       "seri": true
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "CNN Türk Spor",
+      "title": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti",
+      "sum": "EuroLeague’in 20. haftasında Fenerbahçe Tarfin, evinde ağırladığı Panathinaikos’u 76-72 yendi. Sarunas Jasıkevıcıus yönetimindeki sarı-lacivertliler, bu sezon Avrupa’da iç sahada 12’de 12 yaparak toplamdaki 15’inci galibiyetini elde etti. K",
+      "link": "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -569,16 +570,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T23:39:56.509292+03:00",
+  "last_post_iso": "2026-12-30T00:37:59.654352+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "NBA",
+  "last_source": "CNN Türk Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -672,21 +673,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798494100.4374,
-      "kw": [
-        "ayrılabilir",
-        "ayrılığı",
-        "fenerbahçe",
-        "greenwood",
-        "ilgilendiriyor",
-        "milli",
-        "takımdan",
-        "yakından",
-        "yıldızın"
-      ],
-      "title": "Milli yıldızın ayrılığı Fenerbahçe’yi yakından ilgilendiriyor! Greenwood takımdan ayrılabilir"
-    },
     {
       "ts": 1798496890.6109266,
       "kw": [
@@ -955,6 +941,17 @@
         "şengün"
       ],
       "title": "Alperen Şengün'den All-Star yarışında büyük başarı! Durant ve Jokic'i geride bıraktı"
+    },
+    {
+      "ts": 1798580660.7525878,
+      "kw": [
+        "euroleague",
+        "fenerbahçe",
+        "geçti",
+        "panathinaikos",
+        "tarfin"
+      ],
+      "title": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti"
     }
   ],
   "posted_scores": [
@@ -1024,7 +1021,7 @@
     "breaking-18": 1798568649.0261128,
     "1834": 1798569291.646411,
     "2022": 1798575793.9502249,
-    "2137": 1798493870.8626451,
+    "2137": 1798580279.6685164,
     "2223": 1798496623.646315,
     "0633": 1798526040.1766162,
     "0724": 1798529105.4538693,
@@ -1041,14 +1038,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798406421.0,
-        "story"
-      ],
-      [
-        1798407687.4,
-        "feed"
-      ],
       [
         1798410502.4,
         "feed"
@@ -1328,6 +1317,10 @@
       [
         1798579211.2,
         "story"
+      ],
+      [
+        1798580653.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1342,24 +1335,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "6a29b3cdd8",
+    "last_tagset": "bd4754b778",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798491121.8,
-        "dfef4336a430c82b"
-      ],
-      [
-        1798494090.4,
-        "5ecb207455336493"
-      ],
       [
         1798496885.8,
         "ffe590d82a92f98c"
@@ -1431,6 +1416,10 @@
       [
         1798577018.6,
         "cd61e9d284d09c74"
+      ],
+      [
+        1798580653.4,
+        "1594f25aa4fb1b66"
       ]
     ],
     "cooldown_warmup": true,
@@ -1463,15 +1452,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Milli basketbolcu Ömer Kutluay, El Clasico tarihinin en genç 3. oyuncusu oldu",
-      "s": "İspanya Basketbol Ligi'nde Barcelona'ya karşı forma giyen Ömer Kutluay, 17 yaş 279 gün ile El Clasico tarihinde süre alan en genç üçüncü oyuncu oldu. Listenin ilk sırasında 16 yaş 285 gün ile Ismaila Diagne, ikinci sırasında ise 16 yaş 302",
-      "c": "BASKETBOL",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor",
@@ -1814,6 +1796,13 @@
       "s": "Türk Telekom Erkek Basketbol Takımı, BKT Avrupa Kupası B Grubu'ndaki 12. maçında sahasında İngiliz kulübü London Lions'ı 92-69 yendi.",
       "c": "BASKETBOL",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti",
+      "s": "EuroLeague’in 20. haftasında Fenerbahçe Tarfin, evinde ağırladığı Panathinaikos’u 76-72 yendi. Sarunas Jasıkevıcıus yönetimindeki sarı-lacivertliler, bu sezon Avrupa’da iç sahada 12’de 12 yaparak toplamdaki 15’inci galibiyetini elde etti. K",
+      "c": "BASKETBOL",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1861,14 +1850,11 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 3,
-      "other": 2
+      "publish": 7,
+      "other": 3
     }
   },
   "video_specials": {
-    "2026-12-21": [
-      "day_list"
-    ],
     "2026-12-22": [
       "standings"
     ],
@@ -1882,7 +1868,8 @@
     "2026-12-28": [],
     "2026-12-29": [
       "siralama_puan"
-    ]
+    ],
+    "2026-12-30": []
   },
   "media_licenses": [
     {
@@ -2494,7 +2481,8 @@
         }
       },
       "2026-12-30": {
-        "onay": 1
+        "onay": 2,
+        "engel": 1
       }
     },
     "listeler": [
@@ -2510,6 +2498,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "Günün özeti"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2727,10 +2720,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798407694.9,
-        "ok"
-      ],
-      [
         1798410519.5,
         "ok"
       ],
@@ -2853,27 +2842,31 @@
       [
         1798565598.1,
         "ok"
+      ],
+      [
+        1798580670.3,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
     "channel": "6b2f8ecf01be4a856c054f69",
     "handle": "mansetotesispor",
     "analiz": {
-      "date": "2026-12-29",
-      "notes": "1. Metne doğrudan ana haberin öznesi veya sonucuyla başlayın; giriş cümlesini dolaylı anlatımdan ve gereksiz bağlaçlardan arındırın.\n2. Okurun dikkatini canlı tutmak için metni en fazla iki kısa paragraf veya üç cümle ile sınırlayın; detayları kronolojik değil, önem sırasına göre dizin.\n3. Okurun günlük arama eğilimlerini (gündemdeki isimler, skorlar, resmi veriler) metnin merkezine yerleştirin; yorum veya tahmin yerine sadece doğrulanmış veriyi aktarın.\n4. \"Ne oldu?\" sorusuna odaklanın; duygusal sıfatlardan, süslü ifadelerden ve okuru yönlendiren \"şok\", \"beklenen\" gibi öznel nitelemelerden kaçının.",
+      "date": "2026-12-30",
+      "notes": "1. Metne doğrudan haberin öznesi veya en kritik gelişmeyle başlayın; giriş cümlesini gereksiz bağlaçlardan ve dolaylı anlatımdan arındırın.\n\n2. Cümleleri 20 kelimeyi geçmeyecek şekilde kısa tutun; tek bir tweet içinde en fazla iki ana bilgiye yer vererek okurun odaklanmasını kolaylaştırın.\n\n3. Yorum veya tahmin yerine yalnızca somut veriye (skor, istatistik, resmi açıklama) odaklanın; okurun \"ne oldu?\" sorusuna yanıt veren en güncel detayı ilk cümlede vurgulayın.\n\n4. Okurun bugün spora ve canlı sonuçlara yönelik yoğun ilgisini göz önünde bulundurarak, metinlerde \"sonuç\" ve \"program\" gibi pratik bilgileri, uzun analizlerin önüne geçirin.",
       "trends": [
-        "milli piyango bilet fiyatları (1000+)",
-        "ogeday (200+)",
-        "resmi gazete (5000+)",
-        "muğla (1000+)",
-        "ester (100+)",
-        "porto (1000+)",
-        "elektrik tüketimi (1000+)",
-        "masterchef 3 finalist kim oldu (10000+)",
-        "altı üstü istanbul 27. bölüm izle (5000+)",
-        "masterchef ayşe kaç yaşında (100+)"
+        "anne yarısı 14. bölüm (200+)",
+        "west ham (100+)",
+        "swansea city (100+)",
+        "tv 8 canlı izle (200+)",
+        "championship (100+)",
+        "benfica (2000+)",
+        "pl (200+)",
+        "altay sk (200+)",
+        "eurocup (100+)",
+        "everton (500+)"
       ],
-      "measured": 14
+      "measured": 16
     }
   },
   "weekly_quiz": {
