@@ -281,19 +281,12 @@
     "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
     "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635",
     "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562",
-    "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650"
+    "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650",
+    "https://ajansspor.com/haber/pendikspordan-galatasaraya-transfer-teklifi-742404",
+    "https://www.ntvspor.net/futbol/galeri-eyvah-fenerbahcede-hic-planda-olmayan-diego-carlos-gelismesi-yasandi-435561",
+    "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "AjansSpor",
-      "title": "Kayserispor'da Ömer Erdoğan imzayı attı",
-      "title_orig": "Kayserispor'da Ömer Erdoğan imzayı attı!",
-      "sum": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor, teknik direktör Ömer Erdoğan ile 1,5 yıllık anlaşmaya vardı. Kulüpten yapılan açıklamada, \"Hedefimiz belli, inancımız tamdır, bu şehre şampiyonluk yaşatmak\" ifadeleri kullanıldı. Yönet",
-      "link": "https://ajansspor.com/haber/kayserisporda-omer-erdogan-imzayi-atti-742323",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/eb31f534-abf4-426c-ab1d-3678938a0b7f.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -470,6 +463,16 @@
       "link": "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/gozyaslari-ve-altin-isiklar-arasindapng-Ci5KLLaOX0mJ8_HdUnMDdw.png",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı",
+      "title_orig": "\"Takım dağılabilir\" demişti, korktuğu başına geliyor",
+      "sum": "Antalyaspor Başkanı Mustafa Ergün, kulübün toplam borcunun 105 milyon euroya ulaştığını ve aylık 1 milyon euroya ihtiyaç duyduklarını açıkladı. Ergün, \"Ocak ayında bir ödeme yapmazsak takım dağılacak\" dedi. Alacaklarını tahsil edemeyen 19 f",
+      "link": "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565",
+      "img": "https://images.ntvspor.net/images/mustafa-ergun-674499",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -546,14 +549,14 @@
     },
     "2026-12-29": {
       "reels": 5,
-      "posts": 3,
+      "posts": 4,
       "stories": 8,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T14:27:48.480818+03:00",
+  "last_post_iso": "2026-12-29T15:12:48.063552+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Sözcü Spor",
+  "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
@@ -647,33 +650,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798458270.7102149,
-      "kw": [
-        "dönüyor",
-        "fenerbahçe",
-        "galatasaray",
-        "geri",
-        "kasasına",
-        "mourinho",
-        "parası",
-        "prensi",
-        "türkiye"
-      ],
-      "title": "Galatasaray'ın parası Fenerbahçe'nin kasasına! Mourinho'nun prensi, Türkiye'ye geri dönüyor"
-    },
-    {
-      "ts": 1798460166.9185202,
-      "kw": [
-        "başkanı",
-        "samsunspor",
-        "sözleri",
-        "transfer",
-        "yüksel",
-        "yıldırım"
-      ],
-      "title": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri!"
-    },
     {
       "ts": 1798460981.2166884,
       "kw": [
@@ -974,6 +950,18 @@
         "tutamadı"
       ],
       "title": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı"
+    },
+    {
+      "ts": 1798546641.1998827,
+      "kw": [
+        "başına",
+        "dağılabilir",
+        "demişti",
+        "geliyor",
+        "korktuğu",
+        "takım"
+      ],
+      "title": "\"Takım dağılabilir\" demişti, korktuğu başına geliyor"
     }
   ],
   "posted_scores": [
@@ -1046,7 +1034,7 @@
     "2223": 1798496623.646315,
     "0633": 1798526040.1766162,
     "0724": 1798529105.4538693,
-    "1212": 1798459970.4600985,
+    "1212": 1798546368.077166,
     "1603": 1798473823.641505,
     "1433": 1798468793.8408248,
     "breaking-20": 1798489489.1922047,
@@ -1058,10 +1046,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798373804.9,
-        "feed"
-      ],
       [
         1798374515.9,
         "story"
@@ -1349,6 +1333,10 @@
       [
         1798544643.7,
         "story"
+      ],
+      [
+        1798546641.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1363,20 +1351,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "862e39546f",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798460166.7,
-        "bc8bbec61496d95e"
-      ],
       [
         1798462075.9,
         "59df165f33fd1937"
@@ -1444,6 +1428,10 @@
       [
         1798543964.4,
         "ef1cd66a49e74232"
+      ],
+      [
+        1798546641.0,
+        "abca6a3b286b4a9e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1478,13 +1466,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Tolgay Arslan Almanya 3. Lig ekibi SV Waldhof Mannheim'ın sportif direktörü oldu",
-      "s": "Tolgay Arslan, “Bu büyük ve geleneksel kulüp için çalışabilmekten gerçekten çok mutluyum. Birlikte çalışarak gerçekleştirmek istediğimiz büyük bir potansiyel görüyorum. 3. Lig, işçi sınıfının ligi ve Waldhof da işçi sınıfının kulübü. Bu değ",
-      "c": "FUTBOL",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-27",
       "t": "Trabzonspor'un yıldızı Aral Şimşir sessiz sedasız evlendi: Danimarka'daki düğününden dikkat çeken görüntüler",
@@ -1827,6 +1808,13 @@
       "s": "Galatasaray'ın forvet oyuncusu Victor Osimhen'e, Nijerya'nın Lagos kentindeki evinde 28. doğum günü için sürpriz bir parti düzenlendi. Partide bir yakınının çocukluk yıllarındaki zorlukları ve hayatını kaybeden babasını anlattığı konuşma sı",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı",
+      "s": "Antalyaspor Başkanı Mustafa Ergün, kulübün toplam borcunun 105 milyon euroya ulaştığını ve aylık 1 milyon euroya ihtiyaç duyduklarını açıkladı. Ergün, \"Ocak ayında bir ödeme yapmazsak takım dağılacak\" dedi. Alacaklarını tahsil edemeyen 19 f",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1870,8 +1858,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 64,
-      "other": 29
+      "publish": 68,
+      "other": 30
     }
   },
   "video_specials": {
@@ -2492,9 +2480,10 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 16,
+        "onay": 17,
         "duzeltme": 1,
-        "ikinci": 5
+        "ikinci": 7,
+        "engel": 1
       }
     },
     "listeler": [
@@ -2613,6 +2602,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2622,10 +2616,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798460204.5,
-        "1623484552914787"
-      ],
       [
         1798462100.5,
         "1973866166928395"
@@ -2641,6 +2631,10 @@
       [
         1798544006.1,
         "1671957850670293"
+      ],
+      [
+        1798546658.8,
+        "3314711752297214"
       ]
     ]
   },
@@ -2822,10 +2816,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798373856.6,
-        "ok"
-      ],
-      [
         1798374749.0,
         "ok"
       ],
@@ -2947,6 +2937,10 @@
       ],
       [
         1798544013.2,
+        "ok"
+      ],
+      [
+        1798546662.3,
         "ok"
       ]
     ],
