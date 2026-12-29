@@ -33,6 +33,11 @@ def main():
     assert any(y >= s["late"] for _, _, y in s["layers"]) and any(1000 <= y < s["late"] for _, _, y in s["layers"])
     print("OK  katmanlar birleşince kart çıkıyor")
 
+    kanca = s["intro"]
+    assert kanca.size == (1080, 1920) and kanca.getpixel((10, 300))[3] == 0 and kanca.getpixel((10, 1400))[3] == 255
+    assert kanca.getchannel("R").point(lambda v: 255 if v > 200 else 0).crop((0, 800, 1080, 1560)).getbbox(), "büyük başlık yok"
+    print("OK  ilk saniyelerde büyük başlık (kanca)")
+
     os.environ.pop("GITHUB_ACTIONS", None)
     hf_kart.CLI = tmp / "yok"
     assert hf_kart.render(s, tmp / "v.mp4", 10.0) is False

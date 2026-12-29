@@ -110,6 +110,35 @@ def hero(path: Path) -> Image.Image:
     return im.crop(box).resize((W, HERO), Image.Resampling.LANCZOS)
 
 
+def intro(title: str) -> Image.Image:
+    """Videonun ilk 2 saniyesi (kanca; furkan 29.12.2026: izleyenlerin üçte ikisi ilk 3 saniyede geçiyor): başlık ekranı
+    dolduran punto ile, sayılar (yoksa ilk iki sözcük) sarı. Üstü saydam: fotoğraf ve rozet görünür."""
+    img = Image.new("RGBA", (W, H), BG + (0,))
+    ramp = Image.new("L", (1, H), 255)
+    for y in range(900):
+        ramp.putpixel((0, y), 0 if y < 640 else int(255 * (y - 640) / 260))
+    img.putalpha(ramp.resize((W, H)))
+    draw = ImageDraw.Draw(img)
+    words = str(title or "").split()
+    start = 0
+    while start < len(words) - 2 and words[start].lower().rstrip(":") in ("i̇ddia", "ve", "son", "dakika"):
+        start += 1  # "İddia: Ve ..." etiket ve bağlaç vurgulanmaz
+    keys = [w for w in words if any(c.isdigit() for c in w)] or words[start:start + 2]
+    for size in range(132, 40, -4):
+        font, step = _font(size, True), int(size * 1.18)
+        lines = wrap(draw, title, font, 940)
+        if len(lines) * step <= 660 and all(w in " ".join(lines).split() for w in words):
+            break
+    y = 1190 - len(lines) * step // 2
+    for line in lines:
+        x = (W - draw.textlength(line, font=font)) / 2
+        for word in line.split():
+            draw.text((x, y), word, font=font, fill=(255, 214, 0) if word in keys else WHITE)
+            x += draw.textlength(word + " ", font=font)
+        y += step
+    return img
+
+
 def layout(draw, title: str, summary: str) -> tuple:
     """(başlık yazısı, başlık satırları, özet yazısı, özet satırları): BOTTOM'a sığan en büyük boy."""
     room = BOTTOM - TEXT_Y
@@ -213,6 +242,6 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
     img.save(out, format="JPEG", **(save_opts or {"quality": 96, "subsampling": 0}))
     shadow = Image.new("RGBA", (W, H), BG + (0,))
     shadow.putalpha(shade)
-    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late,
+    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late, "intro": intro(title),
                            "layers": _layers(img, base, cuts + [H])})
     return Path(out)
