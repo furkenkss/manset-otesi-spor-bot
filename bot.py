@@ -1314,7 +1314,15 @@ def split_turkish_sentences(text: str) -> list[str]:
     protected = re.sub(r"\b(\d+)\.", r"\1__DOT__", text)
     protected = TR_ABBR_RE.sub(lambda m: m.group(0)[:-1] + "__DOT__", protected)
     parts = re.split(r"(?<=[.!?])\s+", protected)
-    return [p.replace("__DOT__", ".").strip() for p in parts if p.strip()]
+    # Tırnak içindeki cümleler ayrılmaz (29.12.2026: açıklama 'Eksiklerimizi biliyoruz ..." ifadelerini' diye,
+    # sözü söyleyen ve açılış tırnağı olmadan başladı). Kapanmayan tırnaklı kuyruk atılır.
+    out, buf = [], ""
+    for p in parts:
+        buf = f"{buf} {p.replace('__DOT__', '.').strip()}".strip()
+        if buf and len(re.findall('["“”]', buf)) % 2 == 0:
+            out.append(buf)
+            buf = ""
+    return out
 
 
 def _word_stems(text: str) -> set:
@@ -1552,7 +1560,7 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
     raw_sentences = split_turkish_sentences(cleaned)
     complete_sentences = [
         s for s in raw_sentences
-        if len(s) >= 20 and s[-1] in ".!?" and not s.endswith(("...", "…"))
+        if len(s) >= 20 and s.rstrip('"”')[-1:] in (".", "!", "?") and not s.rstrip('"”').endswith(("...", "…"))
     ]
     if prefer_facts and complete_sentences:
         complete_sentences = _prioritize_fact_sentences(complete_sentences)
@@ -1566,6 +1574,8 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
         elif not selected and len(lines) <= max(max_lines + 3, 6) and len(candidate) <= max_chars + 140:
             selected.append(s)
             break
+        elif len(re.findall('["“”]', s)) >= 2:
+            continue  # sığmayan uzun alıntı atlanır, sonraki cümleler denenir
         else:
             break
 
@@ -1581,7 +1591,7 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
     raw_sentences = split_turkish_sentences(cleaned)
     complete_sentences = [
         s for s in raw_sentences
-        if len(s) >= 20 and s[-1] in ".!?" and not s.endswith(("...", "…"))
+        if len(s) >= 20 and s.rstrip('"”')[-1:] in (".", "!", "?") and not s.rstrip('"”').endswith(("...", "…"))
     ]
 
     selected = []
@@ -1593,6 +1603,8 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
         elif not selected and len(lines) <= max(max_lines + 3, 6) and len(candidate) <= max_chars + 140:
             selected.append(s)
             break
+        elif len(re.findall('["“”]', s)) >= 2:
+            continue  # sığmayan uzun alıntı atlanır, sonraki cümleler denenir
         else:
             break
 

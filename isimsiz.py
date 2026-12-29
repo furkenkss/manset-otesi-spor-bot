@@ -256,7 +256,8 @@ _PROMPT = (
     "\"soylenti\": haberin asıl bilgisi henüz resmi olmayan bir iddia, söylenti ya da tek gazetecinin öngörüsüyse (transfer "
     "iddiası gibi) true.\n"
     "BAŞLIK abartılı ya da tık tuzağıysa (\"savaş alanına döndü\", \"korku dolu\", \"o anlar kamerada\" gibi) ya da yarım "
-    "kalmışsa, anlaşılır olsa da \"baslik\" alanına sade, tam cümlelik bir başlık yaz.\n"
+    "kalmışsa, anlaşılır olsa da \"baslik\" alanına sade, tam cümlelik bir başlık yaz. \"İşte ...\" diye başlayan ya da "
+    "\"açıklama geldi\" deyip ne dendiğini söylemeyen başlıkta da \"baslik\"ı açıklamanın/teklifin kendisiyle yaz.\n"
     "Haber birinin paylaşımı, mesajı ya da sözüyse \"ozet\"in İLK cümlesi ne yazdığını/dediğini tırnak içinde aynen versin "
     "(\"övgü dolu bir paylaşım yaptı\" yetmez); METİN'de sözün kendisi yoksa \"bilgi_var\" false.\n"
     "BAŞLIK soruysa (\"ne kadar?\", \"zam var mı?\", \"saat kaçta?\") yeni \"baslik\" sorunun cevabı olsun. Uyarı haberinde "
@@ -414,9 +415,18 @@ _WITHHOLD_RE = re.compile(r"\bişte\b[^.!?]*\b(?:fiyat|rakam|liste|oran|tablo)|\
 _VALUE_RE = re.compile(r"\d[\d.,]*\s*(?:TL|lira|dolar|euro|kuruş|puan)\b|\d\s*%|[₺$€]\s*\d", re.IGNORECASE)
 
 
+# Neyin olduğunu söylemeyen açılış/kapanış (29.12.2026: "İşte Celta Vigo'nun teklifi", "beklenen açıklama geldi")
+_TEASE_FRAME_RE = re.compile(
+    r"^(?:iddia:\s*)?(?:ve\s+)?işte(?!\w)|(?<!\w)açıklama(?:sı)?\s+(?:sonunda\s+)?geldi(?!\w)|"
+    r"(?<!\w)beklenen\s+(?:\w+\s+){0,2}(?:açıklama|karar|haber)\w*\s+(?:sonunda\s+)?(?:geldi|açıklandı|verildi|çıktı)",
+    re.IGNORECASE)
+
+
 def incomplete(title: str) -> bool:
     """Başlık yarım ya da asıl bilgiyi saklıyor: yalnız yeniden yazılabilirse paylaşılır."""
     t = title or ""
+    if _TEASE_FRAME_RE.search(t) and not re.search(r'["“]|\d', t):
+        return True
     return bool(_CUT_RE.search(t) or ((_WITHHOLD_RE.search(t) or _ASK_RE.search(t)) and not _VALUE_RE.search(t)))
 
 
@@ -606,7 +616,8 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
             return False
     elif not _fix_title(article, res, title, summary, text):
         return False
-    if res.get("soylenti") is True:
+    # Kaynak metin "basınına göre / iddia edildi" diyorsa yapay zekâ kaçırsa da kartta kesin bilgi gibi durmasın
+    if res.get("soylenti") is True or (_MOVE_RE.search(title) and _RUMOR_SOURCE_RE.search(summary)):
         _mark_claim(article)
     new = re.sub(r"\s+", " ", str(res.get("ozet") or "")).strip()
     new = valid_summary(new, text)
@@ -617,6 +628,10 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
 
 # Başlık iddia olduğunu zaten söylüyorsa yeniden işaretlenmez
 _CLAIM_RE = re.compile(r"iddia|öne\s+sürül|söylenti|ileri\s+sürül|yazdı\b|duyurdu|açıkladı|resmen", re.IGNORECASE)
+
+
+_RUMOR_SOURCE_RE = re.compile(r"basınında\s+(?:yer\s+alan|çıkan)|basınına\s+göre|iddiaya\s+göre|iddia\s+edildi|"
+                              r"öne\s+sürüldü", re.IGNORECASE)
 
 
 def _mark_claim(article: dict) -> None:

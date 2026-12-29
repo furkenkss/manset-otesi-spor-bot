@@ -70,6 +70,11 @@ for kind, it, title in (("game", item, ""), ("game", v, ""), ("quiz", {"question
     out = k.cover(tmp / "c.jpg", kind, it, title)
     check(out and Image.open(out).size == (1080, 1920), f"kapak: {kind}")
 
+# büyük "?" yalnız cevabı saklanan türde (29.12.2026: haber kapağı bilmece gibi görünüyordu)
+for kind, data, sari in (("news", {"logos": []}, False), ("match_end", {"teams": []}, False), ("quiz", {"question": "Kim?"}, True)):
+    r, g, b = Image.open(k.cover(tmp / "c.jpg", kind, data, "Kulüp yeni oyuncuyu kadrosuna kattı")).convert("RGB").getpixel((370, 720))
+    check((r > 200 and g > 180 and b < 80) == sari, f"soru işareti: {kind} {sari}")
+
 # yayınlanmış videolar: başlıktan tür
 for title, kind, sub in (("Ajax, Milan, Barcelona... Bu futbolcu kim? #Shorts", "game", "career"),
                          ("Galatasaray - Fenerbahçe: Top simülasyonunda kim kazanır?", "game", "sim"),

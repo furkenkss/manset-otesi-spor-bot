@@ -123,13 +123,18 @@ _COVERS = {"career": ((126, 34, 206), (30, 10, 80)), "common": ((0, 150, 136), (
            "ranking": ((30, 90, 220), (10, 14, 60))}
 
 
+_HIDDEN_ANSWER = ("career", "common", "value", "logoquiz", "quiz")
+
+
 def _draw_cover(headline: str, chip: str, key: str, logos: list) -> Image.Image | None:
     top, bottom = _COVERS.get(key, ((200, 24, 50), (40, 8, 30)))
     img = o._background(top, bottom, [(540, 760, 520, tuple(min(255, c + 60) for c in top))])
     d = ImageDraw.Draw(img)
-    if chip:
-        _chip(d, 440, chip)
     logos = logos[:3]
+    # Büyük "?" yalnız cevabı saklanan türde; haber/maç kapağı bilmece gibi görünmesin (29.12.2026, TikTok profili)
+    plain = not logos and key not in _HIDDEN_ANSWER
+    if chip and not plain:
+        _chip(d, 440, chip)
     if logos:
         size = 330 if len(logos) < 3 else 290
         for i, logo in enumerate(logos):
@@ -138,16 +143,19 @@ def _draw_cover(headline: str, chip: str, key: str, logos: list) -> Image.Image 
             mark = logo.convert("RGBA")
             mark.thumbnail((int(size * .7),) * 2, Image.Resampling.LANCZOS)
             img.paste(mark, (int(x - mark.width / 2), 720 - mark.height // 2), mark)
-    else:  # cevabı gizli tür: büyük soru işareti
+    elif not plain:
         d.ellipse([330, 510, 750, 930], fill=(255, 214, 0))
         o._text(d, 540, 724, "?", 300, bottom)
     for size in (156, 136, 118, 100, 86, 74, 64):
         lines = _wrap(headline, size)
-        if len(lines) * size * 1.16 <= 580 and all(o._font(size).getlength(x) <= 960 for x in lines):
+        if len(lines) * size * 1.16 <= (800 if plain else 580) and all(o._font(size).getlength(x) <= 960 for x in lines):
             break
     else:
         return None
-    y = 1270 - len(lines) * size * 1.16 / 2 + size * .58
+    top_y = (960 if plain else 1270) - len(lines) * size * 1.16 / 2
+    if chip and plain:
+        _chip(d, int(top_y - 100), chip)
+    y = top_y + size * .58
     for line in lines:
         o._text(d, 540, y, line, size, maxw=960, stroke_width=6, stroke_fill=(15, 8, 25))
         y += size * 1.16
