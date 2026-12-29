@@ -1656,6 +1656,7 @@ def save_posted(data: dict):
     except Exception as _le:
         print(f"Lisans kaydı atlandı: {_le}")
     insights_weekly.stamp_items(data, datetime.now(TR_TZ))  # today_items gün damgası (yayın kanalı özeti için)
+    iddia_karnesi.harvest(data, datetime.now(TR_TZ))  # today_items kırpılmadan önce
     data["urls"] = data["urls"][-500:]
     data["today_items"] = data["today_items"][-20:]
     try:
@@ -1849,6 +1850,8 @@ def fetch_candidate_news(posted_urls: set):
                 if not title:
                     continue
                 category = classify_sport_category(title, summary)
+                if is_completed_transfer(title, summary):
+                    iddia_karnesi.see(title, summary, src["source"])
                 raw_items.append({
                     "source": src["source"],
                     "tier": src.get("tier", 2),
@@ -7135,6 +7138,8 @@ import quiz_reels
 import sahne_reels
 import yarin
 import yil_ozeti
+import ilk11
+import iddia_karnesi
 import shorts_oyun_ek
 import deger_siralamasi
 import haftalik_siralama
@@ -8073,6 +8078,55 @@ def try_tomorrow_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
     return True
 
 
+def try_lineup_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """"İlk 11'ini sen kur" (ilk11.py): dört büyüklerin maçından önce bir Reels turunun yerine."""
+    if not demo and not ilk11.due(data, now_tr):
+        return False
+    def _fixtures(day):  # Maçkolik kupayı da verir ama GitHub'a ara sıra 403 döner: ESPN lig ve Avrupa maçları eklenir
+        return (fetch_mackolik_fixtures(day, tries=1) or []) + [
+            ev for sport, lg, _a, _b in VIDEO_MATCH_LEAGUES for ev in fetch_espn_scoreboard(sport, lg, day.replace("-", ""))
+            if "postpon" not in str(ev.get("status_detail", "")).lower()]
+
+    match = ilk11.next_match(data, now_tr, _fixtures, ahead_hours=24 * 30 if demo else 36)
+    if not match:
+        return False
+    players = ilk11.squad(match["team"])
+    logo = takim_logo.ready(takim_logo.get(match["team"]), 150)
+    if not players or logo is None:
+        print(f"[İLK 11] {match['team']} kadrosu ya da logosu alınamadı; video yapılmıyor.")
+        return False
+    ilk11.note_try(data, now_tr)
+    if not _publish_scene_reel(ilk11.content(match, players, logo), now_tr, data, "ilk 11"):
+        save_posted(data)
+        return False
+    ilk11.mark_done(data, now_tr, match)
+    save_posted(data)
+    write_step_summary("REEL - İLK 11'İNİ SEN KUR", f"{match['home']} - {match['away']}", "ilk11")
+    return True
+
+
+def try_claim_report_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """"İddia karnesi" (iddia_karnesi.py): pazar bir Reels turunun yerine, haftada bir."""
+    if not demo and not iddia_karnesi.due(data, now_tr):
+        return False
+    iddia_karnesi.harvest(data, now_tr)
+    iddia_karnesi.extract(data, generate_content)
+    rows, open_count = iddia_karnesi.resolved(data)
+    content = iddia_karnesi.content(rows, open_count, lambda club: takim_logo.ready(takim_logo.get(club), 58))
+    if not content:
+        print(f"[İDDİA KARNESİ] Kanıtlı {len(rows)} sonuç, {open_count} açık iddia; video yapılmıyor.")
+        save_posted(data)
+        return False
+    iddia_karnesi.note_try(data, now_tr)
+    if not _publish_scene_reel(content, now_tr, data, "iddia karnesi"):
+        save_posted(data)
+        return False
+    iddia_karnesi.mark_done(data, now_tr, rows)
+    save_posted(data)
+    write_step_summary("REEL - İDDİA KARNESİ", f"{len(rows)} sonuç", "iddia_karnesi")
+    return True
+
+
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > haftalık
     puan durumu / gol krallığı serisi > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
@@ -8081,7 +8135,7 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
         vs.pop(k, None)
     done = vs.setdefault(day, [])
-    if try_year_summary_reel(now_tr, data):
+    if try_year_summary_reel(now_tr, data) or try_claim_report_reel(now_tr, data) or try_lineup_reel(now_tr, data):
         return True
     # Deneme haftası: akşam oyun videosu maç akışından, maket golden ve günlük özel video sınırından önce gelir
     if try_trial_game_reel(now_tr, data):
@@ -8624,6 +8678,15 @@ def main():
             print("::error::seri modu yalnız deneme modunda (dry_run) çalışır; canlıda seri akşam Reels turunda kendiliğinden çıkar.")
         elif not try_daily_series_reel(now_tr, data, demo=True):
             print("::warning::Deneme: seri bölümü üretilemedi.")
+        return
+    if FORCE_MODE in ("ilk11", "iddia_karnesi"):  # yalnız deneme modu
+        if not DRY_RUN:
+            print(f"::error::{FORCE_MODE} modu yalnız deneme modunda (dry_run) çalışır.")
+            return
+        if FORCE_MODE == "iddia_karnesi":
+            fetch_candidate_news(set())
+        if not (try_lineup_reel if FORCE_MODE == "ilk11" else try_claim_report_reel)(now_tr, data, demo=True):
+            print(f"::warning::Deneme: {FORCE_MODE} videosu üretilemedi.")
         return
     if FORCE_MODE in ("yil_ozeti", "yarin"):  # yalnız deneme modu
         if not DRY_RUN:
