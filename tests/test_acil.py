@@ -134,7 +134,8 @@ for bad in ([it("AA", A)], [it("AA", A), it("AA", B)], [it("X", A, 2), it("Y", B
             [it("AA", "Ankara'da okullar tatil mi, kar tatili var mı?"), it("NTV", B)]):
     assert not at.find_big_news(bad, now, "haber"), bad
 assert at.find_big_news([it("AA", "Malatya'da 5,6 büyüklüğünde deprem meydana geldi")], now, "haber")
-assert not at.find_big_news([it("AA", "Malatya'da 4,1 büyüklüğünde deprem meydana geldi")], now, "haber")
+assert at.find_big_news([it("AA", "Malatya'da 4,1 büyüklüğünde deprem meydana geldi")], now, "haber")  # 29.12.2026: 4,0+ hemen
+assert not at.find_big_news([it("AA", "Malatya'da 3,5 büyüklüğünde deprem meydana geldi")], now, "haber")
 assert at.find_big_news([it("AA", "Trabzonspor'da teknik direktör Fatih Tekke istifa etti"), it("Fotomaç", "Fatih Tekke Trabzonspor'dan istifa etti", 2)], now, "spor")
 assert at.already_shared({"today_items": [{"title": A}]}, [B])
 

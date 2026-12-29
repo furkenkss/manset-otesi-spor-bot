@@ -76,7 +76,8 @@ def _stems(title: str) -> set:
 # ---------------------------------------------------------------- haber
 def quake_reason(title: str, summary: str) -> str:
     import category_desks
-    return category_desks.major_earthquake_reason(f"{title} {summary}", title=title)
+    return (category_desks.major_earthquake_reason(f"{title} {summary}", title=title)
+            or category_desks.alert_quake_reason(title, summary))
 
 
 def find_big_news(items: list[dict], now_ts: float, kind: str, skip=None) -> dict | None:
@@ -93,6 +94,10 @@ def find_big_news(items: list[dict], now_ts: float, kind: str, skip=None) -> dic
         t = low(it["title"])
         if _SOFT_RE.search(t):
             continue
+        if kind == "haber":
+            import category_desks
+            if category_desks.is_small_quake(it["title"], it.get("summary", "")):
+                continue
         if kind == "haber" and it.get("tier") == 1 and quake_reason(it["title"], it.get("summary", "")) and not skip([it["title"]]):
             return {"titles": [it["title"]], "sources": [it["source"]]}
         if rx.search(t) and not (kind == "spor" and _ROUTINE_RE.search(t)):
