@@ -2,6 +2,8 @@
 """Reels kapağı (kullanıcı isteği 24.12.2026; iki repoda aynı dosya): büyük başlıklı, logolu 1080x1920 JPEG.
 
 Kapak videodan rastgele bir kare olmasın, profile gelen sayfanın ne paylaştığını bir bakışta görsün.
+Fotoğraf net ve üstte, başlık küçük harfle altta (furkan 30.12.2026: büyük harfli, kararmış kapaklar ızgarada yazı duvarı
+gibi duruyordu, profil ziyareti takibe dönmüyordu).
 Instagram profil ızgarası ortadaki 1080x1440'ı, akış 1080x1350'yi gösterir: bütün yazı SAFE_TOP..SAFE_BOTTOM içindedir.
 Başlık kesilmez; sığmazsa ya da herhangi bir hata olursa None döner ve Instagram eskisi gibi videodan kare kullanır.
 Kapak, yayından önce videonun kareleriyle birlikte son denetimden geçer (son_denetim.gate(cover=...)).
@@ -17,20 +19,22 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+import dikey_kart
 import isimsiz
 import kalite
 
 W, H = 1080, 1920
 SAFE_TOP, SAFE_BOTTOM = 300, 1620
 MARGIN = 72
-PHOTO_TOP, PHOTO_MAX_H = 430, 540
 TITLE_SIZES = range(118, 57, -6)
 BRANDS = {
     "news": ("MANŞET ÖTESİ", "@manset.otesi", (214, 31, 38)),
     "sport": ("MANŞET ÖTESİ SPOR", "@mansetotesispor", (16, 185, 129)),
 }
 WHITE = (248, 250, 252)
+PHOTO_TOP = 240  # profil ızgarasının 3:4 kesimi 240. pikselden başlar; baş kesilmesin
 DARK = (8, 12, 24)
+YELLOW = (255, 214, 0)
 
 
 def tr_upper(text: str) -> str:
@@ -98,22 +102,31 @@ def build(video, out, title: str, profile: str = "news", chip: str = "", photo=N
         base = pic or _video_frame(Path(video))
         if base is None:
             return None
-        # Zemin: aynı görselin çok bulanık ve koyu hâli (videodaki yazılar okunmaz, doku kalır)
-        bg = ImageOps.fit(base, (W // 8, H // 8)).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.Resampling.BICUBIC)
-        img = ImageEnhance.Brightness(bg).enhance(0.3 if pic is not None else 0.45)
+        if pic is not None and pic.width < pic.height:  # dikey tasarım/harita fotoğraf alanına konmaz (kesilir)
+            pic = None
+        title_top, brand_y = 620, SAFE_TOP
+        if pic is not None:
+            img = Image.new("RGB", (W, H), dikey_kart.BG)
+            img.paste(dikey_kart.hero(Path(photo)), (0, PHOTO_TOP))
+            ramp = Image.new("L", (1, H), 0)
+            for y in range(H):
+                top = max(0.0, 1 - (y - PHOTO_TOP) / 120)  # üst kenar zemine karışır
+                low = (y - (PHOTO_TOP + dikey_kart.HERO - 290)) / 250  # alt kenar başlık zeminine
+                ramp.putpixel((0, y), int(255 * min(1.0, max(0.0, top, low))))
+            img.paste(Image.new("RGB", (W, H), dikey_kart.BG), (0, 0), ramp.resize((W, H)))
+            title_top, brand_y = PHOTO_TOP + dikey_kart.HERO - 150, SAFE_BOTTOM - 60  # rozet yüzü kapatmasın
+        else:
+            # Zemin: aynı görselin çok bulanık ve koyu hâli (videodaki yazılar okunmaz, doku kalır)
+            bg = ImageOps.fit(base, (W // 8, H // 8)).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.Resampling.BICUBIC)
+            img = ImageEnhance.Brightness(bg).enhance(0.45)
         d = ImageDraw.Draw(img)
 
-        title_top = 620
-        if pic is not None and pic.width > pic.height:  # dikey tasarım/harita panele konmaz (kesilir)
-            ph = min(PHOTO_MAX_H, round(W * pic.height / pic.width))
-            img.paste(ImageOps.fit(pic, (W, ph), method=Image.Resampling.LANCZOS, centering=(0.5, 0.35)), (0, PHOTO_TOP))
-            d.rectangle((0, PHOTO_TOP + ph, W, PHOTO_TOP + ph + 10), fill=accent)
-            title_top = PHOTO_TOP + ph + 40
-
         # Marka: rozet + sayfa adı
-        d.rounded_rectangle((MARGIN, SAFE_TOP, MARGIN + 104, SAFE_TOP + 104), radius=22, fill=accent)
-        d.text((MARGIN + 52, SAFE_TOP + 52), "MÖ", font=_font(52), fill=WHITE, anchor="mm")
-        d.text((MARGIN + 130, SAFE_TOP + 52), brand, font=_font(44 if len(brand) > 14 else 52), fill=WHITE, anchor="lm")
+        font = _font(44 if len(brand) > 14 else 52)
+        x = MARGIN if pic is None else int(W - 130 - d.textlength(brand, font=font)) // 2
+        d.rounded_rectangle((x, brand_y, x + 104, brand_y + 104), radius=22, fill=accent)
+        d.text((x + 52, brand_y + 52), "MÖ", font=_font(52), fill=WHITE, anchor="mm")
+        d.text((x + 130, brand_y + 52), brand, font=font, fill=WHITE, anchor="lm")
 
         y = title_top
         logos = [x for x in (logos or []) if x is not None][:3]
@@ -134,16 +147,21 @@ def build(video, out, title: str, profile: str = "news", chip: str = "", photo=N
             y += 138
 
         bottom = SAFE_BOTTOM - 90
-        fitted = _fit_title(d, tr_upper(title), W - 2 * MARGIN, bottom - y)
+        fitted = _fit_title(d, title, W - 2 * MARGIN, bottom - y)
         if not fitted:
             # Fotoğraf paneliyle sığmadıysa başlık öne alınır: paneli atlayıp bulanık zeminle yeniden dene
             return build(video, out, title, profile, chip, None, logos) if pic is not None else None
         font, lines, step = fitted
         y += max(0, (bottom - y - step * len(lines)) // 2)
+        keys = dikey_kart.keywords(title.split())
         for line in lines:
-            d.text((MARGIN, y), line, font=font, fill=WHITE, stroke_width=3, stroke_fill=DARK)
+            x = (W - d.textlength(line, font=font)) / 2
+            for word in line.split():
+                d.text((x, y), word, font=font, fill=YELLOW if word in keys else WHITE, stroke_width=3, stroke_fill=DARK)
+                x += d.textlength(word + " ", font=font)
             y += step
-        d.rectangle((MARGIN, SAFE_BOTTOM - 70, MARGIN + 180, SAFE_BOTTOM - 58), fill=accent)
+        if pic is None:
+            d.rectangle((MARGIN, SAFE_BOTTOM - 70, MARGIN + 180, SAFE_BOTTOM - 58), fill=accent)
         img.save(out, "JPEG", **kalite.JPEG)
         return Path(out)
     except Exception as exc:
