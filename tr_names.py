@@ -97,7 +97,10 @@ PLAYER_FIXES = {
     "ozdemir": "Özdemir", "kalayci": "Kalaycı", "sarikaya": "Sarıkaya",
     "ibrahim": "İbrahim", "ilhan": "İlhan", "ilyas": "İlyas", "omer": "Ömer", 
     "bulent": "Bülent", "goksu": "Göksu",
-    "sener": "Şener", "cagdas": "Çağdaş", "ugur": "Uğur", 
+    "sener": "Şener", "cagdas": "Çağdaş", "ugur": "Uğur",
+    "kazimcan": "Kazımcan", "karatas": "Karataş", "tarik": "Tarık", "cetin": "Çetin", "yigit": "Yiğit",
+    "bartug": "Bartuğ", "aydin": "Aydın", "ridvan": "Rıdvan", "umit": "Ümit", "akdag": "Akdağ", "topcu": "Topçu",
+    "kilicsoy": "Kılıçsoy", "nayir": "Nayır", "eskihellac": "Eskihellaç", "simsir": "Şimşir", "habesoglu": "Habeşoğlu",
 }
 # "-oglu" soyadlarında gövde düzeltmesi (Kadioglu -> Kadıoğlu, Ibrahimoglu -> İbrahimoğlu)
 _OGLU_STEMS = {
@@ -112,9 +115,12 @@ _OGLU_RE = re.compile(r"^([A-Za-z]{2,})o[gG][lL][uU]$")
 def _fix_token(tok: str) -> str:
     core = tok.rstrip(".,;:'\"")
     tail = tok[len(core):]
-    if not core or not core.isascii() or not core.isalpha():
+    if not core or not core.isalpha():
         return tok
-    low = core.lower()
+    # ESPN bazen yarım Türkçe yazar ("Çakir", "Gündogan"): sözlüğe harfler sadeleştirilerek bakılır
+    low = core.translate(_FOLD).lower()
+    if not core.isascii() and low not in PLAYER_FIXES:
+        return tok
     if low in PLAYER_FIXES:
         fixed = PLAYER_FIXES[low]
         if core.isupper() and len(core) > 1:

@@ -95,6 +95,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 | `.claude/agents/` | Geliştirme yardımcıları (botlar kullanmaz; iki repoda aynı): Ozan `kod-inceleyici`, Melis `buyume-stratejisti`, Koray `gorsel-denetci`, Sevgi `anahtar-bekcisi` (Haiku, diğerleri Sonnet). Yalnız kullanıcı isteyince çağrılır. msitarzewski/agency-agents'tan uyarlandı, MIT lisansı aynı klasörde |
 | `.claude/rules/sade-kod.md` | Sade kod kuralı (ponytail'den uyarlandı, yalnız metin; iki repoda aynı) |
 | `.claude/skills/youtube-shorts/` | Shorts başlık/ilk kare/ölçüm kontrol listesi (yalnız metin, botlar okumaz; MIT kaynaklardan uyarlandı) |
+| `ilk11.py` + `iddia_karnesi.py` + `assets/iddia_tohum.json` | (furkan 30.12.2026) "İlk 11'ini sen kur": dört büyüklerin maçından 3-36 saat önce (11-18 turu, en az 2 günde bir) ESPN kadrosuyla (bu sezon forma giymiş) video, izleyici numaralarla 11'ini yazar. "İddia karnesi": pazar 11-18, paylaşılan "İddia:" gelen transferlerinden en az 2'si kanıtla sonuçlandıysa (tamamlanmış transfer başlığı, ≥2 kaynak; kanıt yoksa açık kalır). İkisi de bir Reels turunun yerine; durum `posted.json` > `ilk11`, `iddia_karnesi`. Deneme: `mode=ilk11` / `mode=iddia_karnesi` + `dry_run`. Test: `tests/test_iddia_ilk11.py` |
 | `posted.json` | Paylaşılanlar, günlük sayaçlar, token kontrol tarihi. **Botlar `main`'e yazar.** |
 
 ## Workflow'lar (`.github/workflows/`)
