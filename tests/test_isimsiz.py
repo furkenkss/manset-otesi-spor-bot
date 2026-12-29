@@ -137,4 +137,18 @@ assert ok and art["title"].endswith(": Antalya, Burdur, Isparta, Mersin"), art["
 assert art["summary"].startswith("Uyarıda adı geçen iller: Antalya"), art["summary"]
 assert not run(HT, None, summary=HS, full=HS)[0]
 
+# Yağmur ve kar illeri ayrı yazılır (29.12.2026); metin ayırmıyorsa tahmin edilmez
+WS = isimsiz.weather_split
+A = "Gök gürültülü sağanak: Antalya, Burdur ve Isparta. Karla karışık yağmur: Sakarya, Düzce."
+assert WS(A) == "Yağmur: Antalya, Burdur, Isparta. Karla karışık yağmur: Sakarya, Düzce.", WS(A)
+B = "Antalya ve Muğla'da sağanak, Erzurum ile Kars'ta kar bekleniyor."
+assert WS(B) == "Yağmur: Antalya, Muğla. Kar: Erzurum, Kars.", WS(B)
+C = "İzmir çevrelerinde kuvvetli yağmur, Van'da ise yoğun kar yağışı bekleniyor."
+assert WS(C) == "Yağmur: İzmir. Kar: Van.", WS(C)
+assert WS("Yağmur ve kar beklenen iller: Antalya, Kars.") == ""
+assert WS("Kars ve Ardahan'da kar bekleniyor.") == ""
+ok, art = run(HT, None, summary=HS, full=B)
+assert ok and art["summary"].startswith("Yağmur: Antalya, Muğla. Kar: Erzurum, Kars."), art["summary"]
+assert art["title"].endswith("Antalya, Muğla, Erzurum, Kars"), art["title"]
+
 print("TÜM TESTLER GEÇTİ")
