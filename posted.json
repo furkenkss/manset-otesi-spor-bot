@@ -553,13 +553,13 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 7,
+      "reels": 8,
       "posts": 5,
       "stories": 10,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T17:35:04.386644+03:00",
+  "last_post_iso": "2026-12-29T18:13:03.826658+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
   "last_source": "A Spor",
   "last_category": "SÜPER LİG",
@@ -655,17 +655,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798469421.7902853,
-      "kw": [
-        "değiştirildi",
-        "günü",
-        "haftasında",
-        "maçın",
-        "süper"
-      ],
-      "title": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi"
-    },
     {
       "ts": 1798471091.3289723,
       "kw": [
@@ -998,7 +987,7 @@
     "0542": 1798522970.4765432,
     "0612": 1798524774.6168694,
     "1242": 1798548172.7932115,
-    "1512": 1798470783.1880002,
+    "1512": 1798557183.8393931,
     "1524": 1798471495.4308596,
     "breaking-16": 1798475060.7932987,
     "1642": 1798476177.6081223,
@@ -1317,6 +1306,10 @@
       [
         1798555531.7,
         "feed"
+      ],
+      [
+        1798557404.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1331,20 +1324,16 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "2e01fab7db",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798469421.7,
-        "a379c262cc0740e6"
-      ],
       [
         1798471083.1,
         "cdc05770a02b0315"
@@ -1416,6 +1405,10 @@
       [
         1798555531.7,
         "0c80604216789242"
+      ],
+      [
+        1798557404.5,
+        "9f281056736c855b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1842,8 +1835,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 91,
-      "other": 38
+      "publish": 95,
+      "other": 39
     }
   },
   "video_specials": {
@@ -1861,7 +1854,9 @@
     "2026-12-26": [],
     "2026-12-27": [],
     "2026-12-28": [],
-    "2026-12-29": []
+    "2026-12-29": [
+      "siralama_puan"
+    ]
   },
   "media_licenses": [
     {
@@ -2464,9 +2459,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 22,
+        "onay": 23,
         "duzeltme": 1,
-        "ikinci": 12,
+        "ikinci": 13,
         "engel": 1
       }
     },
@@ -2616,6 +2611,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Premier Lig puan durumu (17. hafta sonrası): Arsenal 38 puanla lider, Manchester City 4 puan geride."
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2773,6 +2773,18 @@
       "240209": "Fenerbahçe",
       "168385": "Amed SFK",
       "82009": "Çorum FK"
+    },
+    "puan": {
+      "tries": {
+        "2026-12-29": 1
+      },
+      "last": "2026-12-29",
+      "ligler": {
+        "eng.1": {
+          "mac": 340,
+          "gun": "2026-12-29"
+        }
+      }
     }
   },
   "hikaye_ayna": [
@@ -2945,6 +2957,10 @@
       ],
       [
         1798555554.3,
+        "ok"
+      ],
+      [
+        1798557424.2,
         "ok"
       ]
     ],
