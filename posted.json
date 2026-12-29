@@ -276,19 +276,10 @@
     "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
     "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
     "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
-    "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410"
+    "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
+    "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri",
-      "title_orig": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri!",
-      "sum": "Samsunspor Başkanı Yüksel Yıldırım, sosyal medya hesabından yaptığı açıklamada takımın mevcut durumundan duyduğu üzüntüyü dile getirerek taraftarlara umutsuzluğa kapılmama çağrısı yaptı. Yıldırım, \"Hatalarımızı düzelteceğiz. Eksiklerimizi b",
-      "link": "https://www.aspor.com.tr/samsunspor/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri",
-      "img": "https://iaaspr.tmgrup.com.tr/9f5013/1200/1200/147/0/630/483?u=https://iaspr.tmgrup.com.tr/2026/12/28/samsunspor-baskani-yuksel-yildirimdan-transfer-sozleri-1798447807486.jpeg",
-      "d": "2026-12-28"
-    },
     {
       "category": "BASKETBOL",
       "source": "Sabah Spor",
@@ -466,6 +457,14 @@
       "sum": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
       "link": "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
       "d": "2026-12-29"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak",
+      "sum": "Beşiktaş Fuzul Erkek Basketbol Takımı, Avrupa Ligi'nin 20. haftasında yarın deplasmanda Almanya'nın Bayern Münih ekibiyle karşılaşacak. Münih'teki SAP Garden Arena'da oynanacak müsabaka Türkiye saati ile 22.00'de başlayacak. Ligde 19 maçta ",
+      "link": "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -543,14 +542,14 @@
     "2026-12-29": {
       "reels": 3,
       "posts": 3,
-      "stories": 5,
+      "stories": 6,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T10:25:05.030447+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Fotospor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -967,6 +966,22 @@
         "özcan"
       ],
       "title": "Yasin Özcan'a Süper Lig'den 2 talip! Kaderi Vincenzo İtaliano'ya bağlı..."
+    },
+    {
+      "ts": 1798535778.988036,
+      "kw": [
+        "avrupa",
+        "basketbol",
+        "bayern",
+        "beşiktaş",
+        "fuzul",
+        "konuk",
+        "ligi",
+        "münih",
+        "olacak",
+        "yarın"
+      ],
+      "title": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak"
     }
   ],
   "posted_scores": [
@@ -1019,7 +1034,7 @@
     "0742": 1798530169.6285117,
     "1727": 1798478871.9614477,
     "1827": 1798482468.673354,
-    "0912": 1798449208.540928,
+    "0912": 1798535574.8926349,
     "1942": 1798486971.1511486,
     "1039": 1798454413.5564783,
     "1127": 1798457264.8298225,
@@ -1051,10 +1066,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798362937.1,
-        "story"
-      ],
       [
         1798363693.2,
         "feed"
@@ -1342,6 +1353,10 @@
       [
         1798530403.1,
         "story"
+      ],
+      [
+        1798535778.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1352,7 +1367,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798529105.4,
+      "ts": 1798535574.9,
       "usage": 38,
       "total": 100
     },
@@ -1483,12 +1498,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
-      "s": "Galatasaray, ara transfer dönemi için sağ bek takviyesi çalışmaları kapsamında Manchester United forması giyen Noussair Mazraoui'yi transfer adayları arasına aldı. İngiliz kulübünün ocak ayında 29 yaşındaki futbolcuyla yollarını ayırmaya sı",
-      "c": "TRANSFER"
-    },
     {
       "d": "2026-12-27",
       "t": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı",
@@ -1831,6 +1840,13 @@
       "s": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
       "c": "SÜPER LİG",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak",
+      "s": "Beşiktaş Fuzul Erkek Basketbol Takımı, Avrupa Ligi'nin 20. haftasında yarın deplasmanda Almanya'nın Bayern Münih ekibiyle karşılaşacak. Münih'teki SAP Garden Arena'da oynanacak müsabaka Türkiye saati ile 22.00'de başlayacak. Ligde 19 maçta",
+      "c": "BASKETBOL",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1874,8 +1890,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 43,
-      "other": 21
+      "publish": 47,
+      "other": 23
     }
   },
   "video_specials": {
@@ -2496,8 +2512,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 11,
-        "duzeltme": 1
+        "onay": 12,
+        "duzeltme": 1,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2527,6 +2544,12 @@
           "partizanzalgirispartizanzalgiris",
           "realmadriddubairealmadriddubai",
           "tottenhambrightontottenhambrighton"
+        ]
+      },
+      {
+        "gun": "2026-12-29",
+        "maclar": [
+          "bayernmünihbeşiktaşfuzulbayernmünihbeşiktaşfuzul"
         ]
       }
     ],
@@ -2585,6 +2608,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
