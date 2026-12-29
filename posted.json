@@ -563,13 +563,13 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 9,
+      "reels": 10,
       "posts": 7,
       "stories": 13,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T20:28:22.841187+03:00",
+  "last_post_iso": "2026-12-29T20:46:42.117719+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
   "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
@@ -1040,7 +1040,7 @@
     "1603": 1798560233.2684958,
     "1433": 1798554904.394946,
     "breaking-20": 1798489489.1922047,
-    "1739": 1798479595.4537213,
+    "1739": 1798566402.1298432,
     "breaking-22": 1798497029.805207,
     "breaking-19": 1798486916.604288,
     "breaking-07": 1798443602.9902928,
@@ -1049,10 +1049,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798393886.5,
-        "feed"
-      ],
       [
         1798396286.8,
         "story"
@@ -1336,6 +1332,10 @@
       [
         1798566362.8,
         "story"
+      ],
+      [
+        1798566984.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1350,20 +1350,16 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "1d6be600ed",
+    "last_tagset": "3f54f8888e",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798480027.4,
-        "16a111f521eb217e"
-      ],
       [
         1798485434.2,
         "f11922c54d0dc2a8"
@@ -1435,6 +1431,10 @@
       [
         1798565575.4,
         "d8d5950aa4366b9a"
+      ],
+      [
+        1798566984.9,
+        "ac6832245460c989"
       ]
     ],
     "cooldown_warmup": true,
@@ -1861,8 +1861,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 120,
-      "other": 47
+      "publish": 124,
+      "other": 48
     }
   },
   "video_specials": {
@@ -2485,9 +2485,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 29,
+        "onay": 30,
         "duzeltme": 1,
-        "ikinci": 19,
+        "ikinci": 20,
         "engel": 3,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2689,6 +2689,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Galatasaray, sözleşmesini feshetmek istediği El Chadaille Bitshiabu için Leipzig ile anlaşamadı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2725,18 +2730,20 @@
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-28",
-    "last": "2026-12-28",
+    "tried": "2026-12-29",
+    "last": "2026-12-29",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
       "career:etoo",
       "logoquiz:2026-12-25:barcelona+marsilya+milan+tottenham",
-      "sim:2026-12-28:celtic-rangers"
+      "sim:2026-12-28:celtic-rangers",
+      "race:2026-12-29:tur.1:16"
     ],
     "kinds": {
       "career": "2026-12-24",
       "logoquiz": "2026-12-25",
-      "sim": "2026-12-28"
+      "sim": "2026-12-28",
+      "race": "2026-12-29"
     }
   },
   "gol_maket": {
