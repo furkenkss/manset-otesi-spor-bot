@@ -287,18 +287,10 @@
     "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565",
     "https://www.aa.com.tr/tr/spor/trabzonsporun-yildizi-muhammed-salahin-ismi-yasadigi-sokaga-verildi/4174641",
     "https://www.fotospor.com.tr/avrupadan-futbol/paul-pogbadan-manchester-efsanesi-roy-keane-ve-gary-nevillee-cok-sert-tepki-bizi-oldurdunuz-720437",
-    "https://www.aspor.com.tr/galatasaray/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti"
+    "https://www.aspor.com.tr/galatasaray/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti",
+    "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "NTV Spor",
-      "title": "Ve Orban için Amedspor'dan beklenen transfer açıklaması sonunda geldi",
-      "sum": "Amedspor forması giyen Gift Orban'ın takımdan ayrılacağına yönelik transfer iddialarına yönetimden yanıt geldi. Yeşil-kırmızılı kulüp, Nijeryalı futbolcuyu göndermeye niyetlerinin olmadığını belirterek ayrılık iddialarını doğrulamadı. 24 ya",
-      "link": "https://www.ntvspor.net/futbol/galeri-ve-orban-icin-amedspordan-beklenen-transfer-aciklamasi-sonunda-geldi-435476",
-      "img": "https://images.ntvspor.net/images/m252n35n2523-179529.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "1. LİG",
       "source": "CNN Türk Spor",
@@ -474,6 +466,15 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti",
       "img": "https://iaaspr.tmgrup.com.tr/cca0f8/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti-1798549389263.jpeg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "Fotospor",
+      "title": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu",
+      "title_orig": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu!",
+      "sum": "Trendyol Süper Lig ekiplerinden Alanyaspor, Trabzonspor'dan ayrılan Metehan Mimaroğlu'nu kadrosuna kattığını duyurdu. Transfer haberi kulübün sosyal medya hesabından paylaşıldı.",
+      "link": "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -551,14 +552,14 @@
     "2026-12-29": {
       "reels": 7,
       "posts": 4,
-      "stories": 9,
+      "stories": 10,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T16:28:07.041491+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -651,17 +652,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798468102.8569825,
-      "kw": [
-        "attı",
-        "erdoğan",
-        "imzayı",
-        "kayserispor",
-        "ömer"
-      ],
-      "title": "Kayserispor'da Ömer Erdoğan imzayı attı!"
-    },
     {
       "ts": 1798468754.6544507,
       "kw": [
@@ -951,6 +941,17 @@
         "yıldızı"
       ],
       "title": "Galatasaray'a o yıldızı teklif etti"
+    },
+    {
+      "ts": 1798554870.7429152,
+      "kw": [
+        "alanyaspor",
+        "metehan",
+        "mimaroğlu",
+        "resmen",
+        "transferini"
+      ],
+      "title": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu!"
     }
   ],
   "posted_scores": [
@@ -991,7 +992,7 @@
     "breaking-06": 1798525523.2914,
     "1324": 1798550887.054833,
     "breaking-14": 1798554243.3510315,
-    "1427": 1798468140.565566,
+    "1427": 1798554497.0298555,
     "1912": 1798485168.2429442,
     "0542": 1798522970.4765432,
     "0612": 1798524774.6168694,
@@ -1036,10 +1037,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798381846.5,
-        "story"
-      ],
       [
         1798382565.3,
         "feed"
@@ -1315,6 +1312,10 @@
       [
         1798551095.0,
         "feed"
+      ],
+      [
+        1798554870.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1444,13 +1445,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Fenerbahçe'de Mert Hakan Yandaş'ın sözleşmesi feshedildi",
-      "s": "Fenerbahçe, 2020-2021 sezonundan bu yana kadroda yer alan ve kaptanlık yapan Mert Hakan Yandaş ile sözleşmenin karşılıklı anlaşılarak feshedildiğini açıkladı. Kulüp, oyuncuya emekleri için teşekkür ederek kariyerinde başarılar diledi.",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-27",
       "t": "İddia: Matteo Politano'nun Beşiktaş'tan transfer için 2029'a kadar sözleşme istediği belirtildi",
@@ -1793,6 +1787,13 @@
       "s": "İngiliz futbolunun efsane isimlerinden Wayne Rooney, Manchester United'ın kadro yapısını değiştirmesi gerektiğini belirterek Galatasaray'ın golcüsü Victor Osimhen için bir takas formülü önerdi. Rooney, \"Rashford'ı diğer tarafa gönderip Osim",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu",
+      "s": "Trendyol Süper Lig ekiplerinden Alanyaspor, Trabzonspor'dan ayrılan Metehan Mimaroğlu'nu kadrosuna kattığını duyurdu. Transfer haberi kulübün sosyal medya hesabından paylaşıldı.",
+      "c": "RESMİ TRANSFER",
+      "src": "Fotospor"
     }
   ],
   "meta_api_calls": {
@@ -1836,8 +1837,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 82,
-      "other": 35
+      "publish": 87,
+      "other": 36
     }
   },
   "video_specials": {
@@ -2458,9 +2459,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 20,
+        "onay": 21,
         "duzeltme": 1,
-        "ikinci": 10,
+        "ikinci": 11,
         "engel": 1
       }
     },
@@ -2600,6 +2601,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "İddia: Wayne Rooney, Marcus Rashford'ın Galatasaray'a gönderilip Victor Osimhen'in Manchester United'a kiralanmasını önerdi"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
