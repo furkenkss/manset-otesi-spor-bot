@@ -571,8 +571,8 @@
     },
     "2026-12-30": {
       "reels": 1,
-      "posts": 0,
-      "stories": 1,
+      "posts": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -668,23 +668,13 @@
       "story_mac|22:45|partizan|zalgiris",
       "story_mac|23:00|real madrid|dubai",
       "matchday",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "daily_scores",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798496890.6109266,
-      "kw": [
-        "beşiktaş",
-        "hadj",
-        "moussa",
-        "olmazsa",
-        "planını",
-        "transferde"
-      ],
-      "title": "Beşiktaş transferde B planını yaptı! Hadj Moussa olmazsa..."
-    },
     {
       "ts": 1798523279.28404,
       "kw": [
@@ -1022,7 +1012,7 @@
     "1834": 1798569291.646411,
     "2022": 1798575793.9502249,
     "2137": 1798580279.6685164,
-    "2223": 1798496623.646315,
+    "2223": 1798583041.2648017,
     "0633": 1798526040.1766162,
     "0724": 1798529105.4538693,
     "1212": 1798546368.077166,
@@ -1039,10 +1029,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798410502.4,
-        "feed"
-      ],
       [
         1798434576.2,
         "story"
@@ -1322,6 +1308,14 @@
       [
         1798580653.4,
         "feed"
+      ],
+      [
+        1798583241.3,
+        "feed"
+      ],
+      [
+        1798583416.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1336,14 +1330,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "bd4754b778",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
       [
@@ -1421,6 +1415,10 @@
       [
         1798580653.4,
         "1594f25aa4fb1b66"
+      ],
+      [
+        1798583241.3,
+        "5d55d9f2b8ab539a"
       ]
     ],
     "cooldown_warmup": true,
@@ -1851,8 +1849,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 7,
-      "other": 4
+      "publish": 15,
+      "other": 6
     }
   },
   "video_specials": {
@@ -2482,8 +2480,9 @@
         }
       },
       "2026-12-30": {
-        "onay": 2,
-        "engel": 1
+        "onay": 4,
+        "engel": 1,
+        "duzeltme": 1
       }
     },
     "listeler": [
@@ -2491,6 +2490,19 @@
         "gun": "2026-12-30",
         "maclar": [
           "türktelekom9269londonlionstürktelekom9269londonlions"
+        ]
+      },
+      {
+        "gun": "2026-12-30",
+        "maclar": [
+          "baskonia93105valenciabaskonia93105valencia",
+          "everton00mancityeverton00mancity",
+          "fenerbahce7672panathinaikosfenerbahce7672panathinaikos",
+          "hapoeltlv9189maccabihapoeltlv9189maccabi",
+          "hullcity05leedsunitedhullcity05leedsunited",
+          "partizan8876zalgirispartizan8876zalgiris",
+          "realmadrid88102dubairealmadrid88102dubai",
+          "tottenham11brightontottenham11brighton"
         ]
       }
     ],
@@ -2504,6 +2516,16 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları: 29 Aralık Salı"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2707,6 +2729,11 @@
       "18164455306520322",
       "17904965496417467",
       1798560556.7
+    ],
+    [
+      "18248778604315803",
+      "17922526482259730",
+      1798583416.8
     ]
   ],
   "yarin": {
@@ -2720,10 +2747,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798410519.5,
-        "ok"
-      ],
       [
         1798436849.1,
         "ok"
@@ -2847,6 +2870,10 @@
       [
         1798580670.3,
         "ok"
+      ],
+      [
+        1798583420.0,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -2879,5 +2906,185 @@
   "yil_ozeti": {
     "tries": 1,
     "done": "2026-12-28T12:25:00.000119+03:00"
+  },
+  "iddia_karnesi": {
+    "iddialar": [
+      {
+        "id": "iddiagalatasarayliardaunyaysozlesmesindekimaddenedeniyleayrilabilir",
+        "t": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir",
+        "s": "Galatasaray forması giyen 19 yaşındaki Arda Ünyay, sözleşmesindeki özel bir maddeye göre yeterli süre bulamazsa serbest kalma durumu nedeniyle takımdan ayrılabilir. Genç futbolcu bu sezon sarı-kırmızılı ekipte hiç resmi maça çıkmadı. 2028 y",
+        "d": "2026-12-29"
+      },
+      {
+        "id": "iddiawaynerooneymarcusrashfordingalatasarayagonderilipvictorosimheninmanchesteru",
+        "t": "İddia: Wayne Rooney, Marcus Rashford'ın Galatasaray'a gönderilip Victor Osimhen'in Manchester United'a kiralanmasını önerdi",
+        "s": "İngiliz futbolunun efsane isimlerinden Wayne Rooney, Manchester United'ın kadro yapısını değiştirmesi gerektiğini belirterek Galatasaray'ın golcüsü Victor Osimhen için bir takas formülü önerdi. Rooney, \"Rashford'ı diğer tarafa gönderip Osim",
+        "d": "2026-12-29"
+      },
+      {
+        "id": "iddiaingilterepremierligekibicrystalpalacegalatasaraylibarisalperyilmazileilgile",
+        "t": "İddia: İngiltere Premier Lig ekibi Crystal Palace, Galatasaraylı Barış Alper Yılmaz ile ilgileniyor",
+        "s": "İngiltere Premier Lig takımlarından Crystal Palace, Galatasaray'ın milli futbolcusu Barış Alper Yılmaz'ı transfer etmekle ilgileniyor. Londra temsilcisinin ocak ayındaki ara transfer döneminde kadrosunu güçlendirmek için harekete geçmeye ha",
+        "d": "2026-12-29"
+      },
+      {
+        "id": "iddiagalatasarayastonvillaformasigiyentammyabrahamikiralikolarakkadrosunakatmaki",
+        "t": "İddia: Galatasaray, Aston Villa forması giyen Tammy Abraham'ı kiralık olarak kadrosuna katmak için temaslara başladı",
+        "s": "Galatasaray, Aston Villa'da yeterince forma şansı bulamayan ve kiralık olarak önerilen Tammy Abraham'ı kadrosuna katmak için temaslara başladı. Sarı-kırmızılı yönetim, bonservis bedeli ödenmeyecek olması sebebiyle bu transfere sıcak bakıyor",
+        "d": "2026-12-25"
+      },
+      {
+        "id": "iddiafenerbahcecaykurrizespordanmithatpalailetransfergorusmelerinebasladi",
+        "t": "İddia: Fenerbahçe, Çaykur Rizespor'dan Mithat Pala ile transfer görüşmelerine başladı",
+        "s": "Fenerbahçe, sağ bek pozisyonu için Çaykur Rizespor'da forma giyen Mithat Pala'yı transfer listesinin ilk sırasına yazdı. Sarı-lacivertli kulüp, 26 yaşındaki oyuncu için Karadeniz ekibiyle görüşmelere başladı. Taraflar arasında hafta içinde ",
+        "d": "2026-12-25"
+      },
+      {
+        "id": "iddiaendrickgalatasarayinkiralamateklifinireddetti",
+        "t": "İddia: Endrick, Galatasaray'ın kiralama teklifini reddetti",
+        "s": "Real Madrid forması giyen 20 yaşındaki Brezilyalı golcü Endrick, Galatasaray'dan gelen kiralama teklifini değerlendirmeye almayarak reddetti. Oyuncuyu bonservisiyle kadrosuna katmak isteyen Milan'ın transferde daha avantajlı olduğu ve İtaly",
+        "d": "2026-12-25"
+      },
+      {
+        "id": "iddiabalogundangalatasaraytaraftarlariniheyecanlandiranpaylasim",
+        "t": "İddia: Balogun'dan Galatasaray taraftarlarını heyecanlandıran paylaşım",
+        "s": "Monaco forması giyen Folarin Balogun, sosyal medya hesabından Galatasaray formasıyla antrenman yaptığı fotoğrafları paylaştı. Ismail Jakobs'un 4 numaralı formasıyla görünen 25 yaşındaki futbolcunun bu paylaşımı Galatasaray taraftarları aras",
+        "d": "2026-12-25"
+      },
+      {
+        "id": "iddiagalatasaraydakadrodadusunulmeyenilkaygundoganaitalyadanikikulupilgigosteriy",
+        "t": "İddia: Galatasaray'da kadroda düşünülmeyen İlkay Gündoğan'a İtalya'dan iki kulüp ilgi gösteriyor",
+        "s": "Galatasaray'da teknik direktör Okan Buruk'un planları arasında yer almayan 36 yaşındaki İlkay Gündoğan ile yolların ayrılması planlanıyor. İtalya Serie A'dan Monza ve Sassuolo kulüpleri oyuncunun durumunu takip ediyor. Henüz somut bir tekli",
+        "d": "2026-12-26"
+      },
+      {
+        "id": "iddiabesiktaspalmeirasformasigiyenmuriloileilgileniyor",
+        "t": "İddia: Beşiktaş Palmeiras forması giyen Murilo ile ilgileniyor",
+        "s": "Stoper transferi yapmak isteyen Beşiktaş, Palmeiras forması giyen Murilo ile ilgileniyor ve 5 milyon euroluk bonservis bedeli transferi cazip kılıyor. Galatasaray golcü transferi için Kader Meite ve George Illenikhena'yı gündemine aldı. Tra",
+        "d": "2026-12-26"
+      },
+      {
+        "id": "iddiafenerbahceeintrachtfrankfurtformasigiyencanuzunveyounesebnoutalibitransfere",
+        "t": "İddia: Fenerbahçe, Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i transfer etmek istiyor",
+        "s": "Fenerbahçe, ara transfer dönemi çalışmaları kapsamında Almanya'ya yönelerek Eintracht Frankfurt forması giyen Can Uzun ve Younes Ebnoutalib'i kadrosuna katmak için harekete geçti. Yönetici Cihan Kamer'in Almanya ziyareti sırasında milli fut",
+        "d": "2026-12-26"
+      },
+      {
+        "id": "iddiabesiktasnapoliformasigiyenmatteopolitanoyukadrosunakatmakicingirisimlerebas",
+        "t": "İddia: Beşiktaş Napoli forması giyen Matteo Politano'yu kadrosuna katmak için girişimlere başladı",
+        "s": "Süper Lig'de mücadele eden Beşiktaş, devre arası transfer dönemi için İtalya Serie A ekibi Napoli'de forma giyen Matteo Politano'yu kadrosuna katmak amacıyla resmi girişimlere başladı. Siyah-beyazlı yönetim, 33 yaşındaki İtalyan kanat oyunc",
+        "d": "2026-12-26"
+      },
+      {
+        "id": "iddiagalatasaraymatveykislyaktransferiicincskamoskovaileresmigorusmelerebasladi",
+        "t": "İddia: Galatasaray, Matvey Kislyak transferi için CSKA Moskova ile resmi görüşmelere başladı",
+        "s": "Galatasaray, ara transfer dönemi çalışmaları kapsamında CSKA Moskova forması giyen Matvey Kislyak'ın transferi için Rus kulübü ile resmi görüşmelere başladı. CSKA Moskova ilk görüşmede 21 yaşındaki oyuncu için 35 milyon avro bonservis bedel",
+        "d": "2026-12-26"
+      },
+      {
+        "id": "iddiagalatasaraywinsleybotelitransferiicinsionilegorusmeleredevamediyor",
+        "t": "İddia: Galatasaray, Winsley Boteli transferi için Sion ile görüşmelere devam ediyor",
+        "s": "Galatasaray, teknik direktör Okan Buruk'un isteği doğrultusunda Winsley Boteli'yi kadrosuna katmak için Sion kulübüyle bonservis pazarlıklarını sürdürüyor. Sion'un 23 milyon euro seviyesindeki bonservis beklentisini düşürmeye çalışan sarı-k",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiafenerbahcedeguirassyyenidengundemdelukakuyaispanyadantalipvar",
+        "t": "İddia: Fenerbahçe'de Guirassy yeniden gündemde. Lukaku'ya İspanya'dan talip var",
+        "s": "Celta Vigo, Fenerbahçe forması giyen Romelu Lukaku'yu kadrosuna katmak istiyor. İspanyol temsilcisinin transferdeki en büyük engeli oyuncunun yüksek maaşı olurken, Fenerbahçe yönetimi ayrılığın gerçekleşmesi için kolaylık sağlamaya hazır. L",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiayunusakgunerusyadan30milyoneurolukteklifgalatasaraykarariniverdi",
+        "t": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
+        "s": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiagalatasarayfenerbahceninteklifinireddedenmanchesterunitedlinoussairmazraoui",
+        "t": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
+        "s": "Galatasaray, ara transfer dönemi için sağ bek takviyesi çalışmaları kapsamında Manchester United forması giyen Noussair Mazraoui'yi transfer adayları arasına aldı. İngiliz kulübünün ocak ayında 29 yaşındaki futbolcuyla yollarını ayırmaya sı",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiatrabzonspormanchestercityformasigiyenmateokovacicitransferetmekicinharekete",
+        "t": "İddia: Trabzonspor Manchester City forması giyen Mateo Kovacic'i transfer etmek için harekete geçti",
+        "s": "Trabzonspor, Manchester City'de oynayan Hırvat futbolcu Mateo Kovacic'i kadrosuna katmak için girişimlere başladı. Sözleşmesi sezon sonunda bitecek olan orta saha oyuncusuyla İtalyan kulübü Milan da ilgileniyor ve oyuncuyu sezon sonunda bon",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiamatteopolitanonunbesiktastantransfericin2029akadarsozlesmeistedigibelirtild",
+        "t": "İddia: Matteo Politano'nun Beşiktaş'tan transfer için 2029'a kadar sözleşme istediği belirtildi",
+        "s": "Beşiktaş, Napoli forması giyen Matteo Politano'ya sezon başına 4 milyon euro ve 2028'e kadar sözleşme teklif etti. Ancak futbolcu, 2029'a kadar geçerli bir sözleşme talep ediyor. Beşiktaş'ın bu teklifi güncelleyip güncellemeyeceği henüz net",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiafenerbahcesorlothtransferiicinteklifyapiyorformulbulundu",
+        "t": "İddia: Fenerbahçe, Sörloth transferi için teklif yapıyor. Formül bulundu",
+        "s": "Fenerbahçe, Atletico Madrid'de forma giyen Alexander Sörloth'u ara transfer sezonunda kadrosuna katmak için hazırlıklara başladı. Sarı-lacivertli yönetim, oyuncuyu ikna etmek için sportif plan ve mali şartlar üzerinde çalışıyor. Oyuncudan o",
+        "d": "2026-12-27"
+      },
+      {
+        "id": "iddiafenerbahcecruzeiroformasigiyenkaiojorgeyitransferetmekistiyor",
+        "t": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor",
+        "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırmaya hazırlanırken forvet arayışları kapsamında Cruzeiro forması giyen 24 yaşındaki Kaio Jorge'yi gündemine aldı. Sarı-lacivertli yönetimin oyuncu için 25-30 milyon euroluk bir bütçe ayırması bekl",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiagalatasaraydanayrilmasibeklenenkazimcankarataslatrabzonsporvebasaksehirilgi",
+        "t": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor",
+        "s": "Galatasaray'da forma şansı bulmakta zorlanan sol bek Kazımcan Karataş'n takımdan ayrılması bekleniyor. Bu sezon 5 maçta toplam 128 dakika süre alan genç futbolcuyla Trabzonspor, Başakşehir ve Avrupa'dan bir kulüP ilgileniyor. Karataş'n Gala",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiagalatasarayalhilalformasigiyeneskifenerbahceliyusufakcicekitransferetmekist",
+        "t": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor",
+        "s": "Galatasaray, ara transfer döneminde savunma hattını güçlendirmek için Al-Hilal'de oynayan Yusuf Akçiçek'e satın alma opsiyonlu kiralama teklifi yapmaya hazırlanıyor. Eylül 2025'te 22 milyon euro bonservisle Al-Hilal'e giden 20 yaşındaki sto",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiabesiktassportinglizbonformasigiyeneduardoquaresmaileilgileniyor",
+        "t": "İddia: Beşiktaş, Sporting Lizbon forması giyen Eduardo Quaresma ile ilgileniyor",
+        "s": "Beşiktaş, stoper Emmanuel Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için arayışlarını sürdürüyor. Portekiz basınında yer alan iddialara göre siyah-beyazlılar, Sporting Lizbon'un 24 yaşındaki stoperi Eduardo Quaresma'yı günd",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiagalatasaraydabarisalperyilmazanapolikancasinoalangtakasigundemde",
+        "t": "İddia: Galatasaray'da Barış Alper Yılmaz'a Napoli kancası. Noa Lang takası gündemde",
+        "s": "İtalyan basınında yer alan haberlere göre Napoli, Galatasaray'da forma giyen Barış Alper Yılmaz'ı kadrosuna katmak için harekete geçti. Napoli'nin bu transfer için Noa Lang'i takas formülüne dahil edebileceği ve Hollandalı futbolcuyu bonser",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiagaziantepfkbostaolanmauroicardiiletransfergorusmesiyapiyor",
+        "t": "İddia: Gaziantep FK, boşta olan Mauro Icardi ile transfer görüşmesi yapıyor",
+        "s": "Galatasaray ile sözleşmesi sona eren ve temmuz ayından beri boşta olan Mauro Icardi'nin, Süper Lig ekiplerinden Gaziantep FK ile transfer görüşmesi yaptığı öne sürüldü. A Spor yorumcusu Güvenç Kurtar, bütün şehrin oyuncuyu getirmek istediği",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiavenapolidenbesiktasicinresmiaciklamageldihempolitanohemderrahmanikarariveri",
+        "t": "İddia: Ve Napoli'den Beşiktaş için resmi açıklama geldi. Hem Politano hem de Rrahmani kararı verildi",
+        "s": "Napoli Sportif Direktörü Giovanni Manna, Beşiktaş'ın transfer listesinde yer alan Amir Rrahmani ve Matteo Politano için henüz resmi bir teklif almadıklarını ancak görüşmelerden haberdar olduklarını belirtti. Manna, stoper Rrahmani için 10 m",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiabesiktassagkanattransferiicinflorianthauvinileilgileniyor",
+        "t": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor",
+        "s": "Beşiktaş, sağ kanat transferi için tecrübeli futbolcu Florian Thauvin ile ilgileniyor.",
+        "d": "2026-12-28"
+      },
+      {
+        "id": "iddiaisteceltavigonunlukakuyayaptigitekliffenerbahcedenayrilmakicinbunuistiyor",
+        "t": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor",
+        "s": "İspanya LaLiga takımı Celta Vigo, Fenerbahçeli futbolcu Romelu Lukaku'ya 1.5 yıllık sözleşme ve yıllık 2.5 milyon euro teklif etti. Lukaku ise Fenerbahçe'den olan 4.5 milyon euro alacağının 3 milyon 250 bin eurosunu talep etti. Sezon başınd",
+        "d": "2026-12-29"
+      },
+      {
+        "id": "iddiayasinozcanasuperligdenamedsporvecorumfktalipoldu",
+        "t": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
+        "s": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
+        "d": "2026-12-29"
+      }
+    ],
+    "tohum": true,
+    "resmi": []
   }
 }
