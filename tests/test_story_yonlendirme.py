@@ -68,6 +68,18 @@ for ok in (True, False):
     assert data["daily_counts"]["2026-12-22"]["stories"] == (3 if ok else 2)
 print("OK  Story turu: yönlendirme yok, sayaç yalnız yayında artar")
 
+# 3b) Program listeleri akışa gitmez: post turu hiçbir şey yayınlamaz, Story turu yalnız Story yayınlar
+sent = []
+bot.publish_story = lambda url: sent.append("story") or True
+bot.publish_feed_post = bot.publish_carousel_post = bot.publish_reel = lambda *a, **k: sent.append("akış") or True
+bot.fetch_espn_scoreboard = lambda sport, lg, day: [dict(e, state="pre", tr_time="21:00") for e in EVENTS[:10]] if lg == "nba" else []
+for mode, out in (("post", []), ("story", ["story"])):
+    sent.clear()
+    data = {"daily_counts": {}, "special_days": {"2026-12-22": ["original_am", "matchday"]}}
+    bot.try_special_post_or_story(mode, now.replace(hour=19), data, "22.12.2026 • 19:03 TSİ")
+    assert sent == out and ("nba_fixture_night" in data["special_days"]["2026-12-22"]) is bool(out), (mode, sent)
+print("OK  NBA fikstürü yalnız Story")
+
 # 4) Gönderi varlığını iddia eden her Story metni yayın sonucuna bağlı
 for line in src.splitlines():
     if "Yeni post yayında" in line and not line.strip().startswith("#"):
