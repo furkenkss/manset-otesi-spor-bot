@@ -291,18 +291,10 @@
     "https://www.fotospor.com.tr/spor-toto-super-lig/alanyaspor-metehan-mimaroglunun-transferini-resmen-duyurdu-720440",
     "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu",
     "https://ajansspor.com/haber/sozlesmesi-dondurulacakti-emre-belozoglundan-marco-asensio-aciklamasi-742436",
-    "https://www.aspor.com.tr/galatasaray/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi"
+    "https://www.aspor.com.tr/galatasaray/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi",
+    "https://www.sozcu.com.tr/acun-ilicali-fenerbahce-ye-baskan-adayi-olacak-mi-resmen-acikladi-p394722"
   ],
   "today_items": [
-    {
-      "category": "TÜRKİYE KUPASI",
-      "source": "TRT Haber",
-      "title": "Türkiye Kupası'nda son 16 turu heyecanı 12 Ocak'ta başlayacak",
-      "sum": "Ziraat Türkiye Kupası'nda son 16 turu maçlarının programı açıklandı. Türkiye Futbol Federasyonunun açıklamasına göre bu turdaki karşılaşmalar 12, 13 ve 14 Ocak 2027 tarihlerinde oynanacak. Maçların başlama saatleri ve eşleşmeleri de duyurul",
-      "link": "https://www.trthaber.com/haber/spor/turkiye-kupasinda-son-16-turu-heyecani-12-ocakta-baslayacak-968154.html",
-      "img": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2134000/2134500.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "KADIN BASKETBOLU",
       "source": "Anadolu Ajansı",
@@ -482,6 +474,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi",
       "img": "https://iaaspr.tmgrup.com.tr/881583/1200/1200/0/0/0/0?u=https://iaspr.tmgrup.com.tr/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi-1798557887082.jpeg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Acun Ilıcalı Fenerbahçe yönetimiyle ilgili çalışma yapacağını açıkladı",
+      "title_orig": "Acun Ilıcalı Fenerbahçe'ye başkan adayı olacak mı? Resmen açıkladı",
+      "sum": "Acun Ilıcalı, Fenerbahçe'nin mevcut yönetimini yeterli bulmadığını ve gelecekte bu konuda çalışma yapacağını açıkladı. Ali Koç'un Fenerbahçe başkanlığı döneminde yöneticilik yapan Acun Ilıcalı, başkanlık konusunda dikkat çeken açıklamalarda",
+      "link": "https://www.sozcu.com.tr/acun-ilicali-fenerbahce-ye-baskan-adayi-olacak-mi-resmen-acikladi-p394722",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/11/acunpng-HJunexOGOUm0Qha_NEOTAg.png",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -558,15 +560,15 @@
     },
     "2026-12-29": {
       "reels": 9,
-      "posts": 6,
+      "posts": 7,
       "stories": 12,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T19:43:23.197968+03:00",
+  "last_post_iso": "2026-12-29T20:28:22.841187+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -943,6 +945,19 @@
         "yıldızına"
       ],
       "title": "Premier Lig ekibinden Galatasaray'ın yıldızına transfer kancası!"
+    },
+    {
+      "ts": 1798565575.5539446,
+      "kw": [
+        "acun",
+        "adayı",
+        "başkan",
+        "fenerbahçe",
+        "ilıcalı",
+        "olacak",
+        "resmen"
+      ],
+      "title": "Acun Ilıcalı Fenerbahçe'ye başkan adayı olacak mı? Resmen açıkladı"
     }
   ],
   "posted_scores": [
@@ -993,7 +1008,7 @@
     "breaking-16": 1798561435.7046363,
     "1642": 1798562603.2104166,
     "0742": 1798530169.6285117,
-    "1727": 1798478871.9614477,
+    "1727": 1798565302.8537557,
     "1827": 1798482468.673354,
     "0912": 1798535574.8926349,
     "1942": 1798486971.1511486,
@@ -1311,6 +1326,10 @@
       [
         1798563007.0,
         "feed"
+      ],
+      [
+        1798565575.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1325,14 +1344,14 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "eb61395493",
+    "last_tagset": "1d6be600ed",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1406,6 +1425,10 @@
       [
         1798563007.0,
         "4843295151d6e3f7"
+      ],
+      [
+        1798565575.4,
+        "d8d5950aa4366b9a"
       ]
     ],
     "cooldown_warmup": true,
@@ -1440,13 +1463,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Donnarumma'nın forması tehlikede: Maresca kararını açıkladı",
-      "s": "Manchester City Teknik Direktörü Enzo Maresca, Newcastle United maçındaki hatasının ardından kaleci Gianluigi Donnarumma'yı bir süre dinlendirmeyi düşünebileceklerini açıkladı. Maresca, takımının kolay gol yemesinden duyduğu rahatsızlığı di",
-      "c": "AVRUPA",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-27",
       "t": "Kadınlar basketbolu Türkiye Kupası finali olaylar nedeniyle durdu",
@@ -1789,6 +1805,13 @@
       "s": "İngiltere Premier Lig takımlarından Crystal Palace, Galatasaray'ın milli futbolcusu Barış Alper Yılmaz'ı transfer etmekle ilgileniyor. Londra temsilcisinin ocak ayındaki ara transfer döneminde kadrosunu güçlendirmek için harekete geçmeye ha",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Acun Ilıcalı Fenerbahçe yönetimiyle ilgili çalışma yapacağını açıkladı",
+      "s": "Acun Ilıcalı, Fenerbahçe'nin mevcut yönetimini yeterli bulmadığını ve gelecekte bu konuda çalışma yapacağını açıkladı. Ali Koç'un Fenerbahçe başkanlığı döneminde yöneticilik yapan Acun Ilıcalı, başkanlık konusunda dikkat çeken açıklamalarda",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1832,8 +1855,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 111,
-      "other": 45
+      "publish": 116,
+      "other": 46
     }
   },
   "video_specials": {
@@ -2456,9 +2479,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 27,
+        "onay": 28,
         "duzeltme": 1,
-        "ikinci": 17,
+        "ikinci": 18,
         "engel": 2,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2650,6 +2673,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "İddia: İngiltere Premier Lig ekibi Crystal Palace, Galatasaraylı Barış Alper Yılmaz ile ilgileniyor"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Acun Ilıcalı Fenerbahçe yönetimiyle ilgili çalışma yapacağını açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2991,6 +3019,10 @@
       ],
       [
         1798563041.4,
+        "ok"
+      ],
+      [
+        1798565598.1,
         "ok"
       ]
     ],
