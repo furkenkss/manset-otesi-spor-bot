@@ -555,8 +555,8 @@
     },
     "2026-12-29": {
       "reels": 8,
-      "posts": 5,
-      "stories": 11,
+      "posts": 6,
+      "stories": 12,
       "breaking": 0
     }
   },
@@ -651,23 +651,12 @@
       "story_mac|22:30|baskonia|valencia",
       "story_mac|22:45|partizan|zalgiris",
       "story_mac|23:00|real madrid|dubai",
-      "matchday"
+      "matchday",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798471825.7334585,
-      "kw": [
-        "amedspor",
-        "açıklaması",
-        "beklenen",
-        "orban",
-        "sonunda",
-        "transfer"
-      ],
-      "title": "Ve Orban için Amedspor'dan beklenen transfer açıklaması sonunda geldi"
-    },
     {
       "ts": 1798479424.121698,
       "kw": [
@@ -1012,7 +1001,7 @@
     "0633": 1798526040.1766162,
     "0724": 1798529105.4538693,
     "1212": 1798546368.077166,
-    "1603": 1798473823.641505,
+    "1603": 1798560233.2684958,
     "1433": 1798554904.394946,
     "breaking-20": 1798489489.1922047,
     "1739": 1798479595.4537213,
@@ -1024,10 +1013,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798387603.1,
-        "feed"
-      ],
       [
         1798387757.1,
         "story"
@@ -1307,6 +1292,14 @@
       [
         1798558167.7,
         "story"
+      ],
+      [
+        1798560397.0,
+        "feed"
+      ],
+      [
+        1798560556.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1317,11 +1310,11 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798556349.9,
+      "ts": 1798560233.3,
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "2e01fab7db",
+    "last_tagset": "940d340031",
     "recent_ctas": [
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
@@ -1331,14 +1324,6 @@
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798471083.1,
-        "cdc05770a02b0315"
-      ],
-      [
-        1798473963.1,
-        "154db71ece2261db"
-      ],
       [
         1798476358.3,
         "152f1e42d84e163b"
@@ -1406,6 +1391,10 @@
       [
         1798557404.5,
         "9f281056736c855b"
+      ],
+      [
+        1798560397.0,
+        "45ab0b7af2d8dfb8"
       ]
     ],
     "cooldown_warmup": true,
@@ -1832,8 +1821,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 99,
-      "other": 40
+      "publish": 107,
+      "other": 43
     }
   },
   "video_specials": {
@@ -2456,9 +2445,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 24,
+        "onay": 26,
         "duzeltme": 1,
-        "ikinci": 14,
+        "ikinci": 16,
         "engel": 1
       }
     },
@@ -2495,6 +2484,20 @@
         "gun": "2026-12-29",
         "maclar": [
           "bayernmünihbeşiktaşfuzulbayernmünihbeşiktaşfuzul"
+        ]
+      },
+      {
+        "gun": "2026-12-29",
+        "maclar": [
+          "atlantahawkschicagobullsatlantahawkschicagobulls",
+          "charlottehornetsorlandomagiccharlottehornetsorlandomagic",
+          "dallasmavericksmiamiheatdallasmavericksmiamiheat",
+          "losangeleslakershoustonrocketslosangeleslakershoustonrockets",
+          "memphisgrizzliessanantoniospursmemphisgrizzliessanantoniospurs",
+          "oklahomacitythundermilwaukeebucksoklahomacitythundermilwaukeebucks",
+          "portlandtrailblazersbrooklynnetsportlandtrailblazersbrooklynnets",
+          "sacramentokingsphiladelphia76erssacramentokingsphiladelphia76ers",
+          "ındianapacerslaclippersindianapacerslaclippers"
         ]
       }
     ],
@@ -2618,6 +2621,16 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "Bu Geceki NBA Maç Programı (29.12.2026 • 19:03 TSİ)"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2824,6 +2837,11 @@
       "17963332836322799",
       "18386280685245998",
       1798526480.0
+    ],
+    [
+      "18164455306520322",
+      "17904965496417467",
+      1798560556.7
     ]
   ],
   "yarin": {
@@ -2837,10 +2855,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798384673.2,
-        "ok"
-      ],
       [
         1798387761.2,
         "ok"
@@ -2963,6 +2977,10 @@
       ],
       [
         1798557424.2,
+        "ok"
+      ],
+      [
+        1798560562.1,
         "ok"
       ]
     ],
