@@ -390,7 +390,8 @@ _DIGEST_RE = re.compile(
     r"(?:ekonomide|gündemde|sporda|dünyada|piyasalarda|günün|haftanın)\s+öne\s+çıkan\s+(?:gelişmeler|başlıklar|haberler)|"
     r"günün\s+(?:özeti|manşetleri)\b", re.IGNORECASE)
 _FILLER_RE = re.compile(r"sorular(?:ını|ı)\s+yanıtla|katkılarıyla|bir\s+bakışta|güncellenecek|sayfayı\s+(?:lütfen\s+)?tekrar|"
-                        r"işte\s+detaylar|ayrıntılar\s+haberimizde", re.IGNORECASE)
+                        r"işte\s+detaylar|ayrıntılar\s+haberimizde|"
+                        r"(?<!\w)metinde\s+(?:[\wçğıöşü\'’]+\s+){0,4}(?:yer\s+alm(?:ıyor|amaktadır|adı)|belirtilm(?:iyor|emiş\w*|emektedir)|bulunm(?:uyor|amaktadır))", re.IGNORECASE)
 
 
 def is_digest(title: str) -> bool:

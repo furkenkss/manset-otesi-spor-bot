@@ -86,14 +86,18 @@ _CTA_RE = re.compile(r"takip (?:et|edin|etmeyi)\b|takipte kal|takibe al|\bkaydet
 _PREFIX_RE = re.compile(r"^\[([^\]]+)\]\s*")
 
 
+_DOMAIN_RE = re.compile(r"(?<![\w@.])(?:[\w-]+\.)+(?:com|co|org|net|tr|gov|io)\b(?:/[^\s)]*)?", re.IGNORECASE)
+
+
 def weight(text: str) -> int:
     """X'in karakter sayımı: Latin/Türkçe harf 1, emoji ve diğerleri 2."""
+    text = _DOMAIN_RE.sub("x" * 23, text)  # X her alan adını bağlantı sayar (28.12.2026: 280 aşıldı, gönderi reddedildi)
     return sum(1 if (c <= "\u10ff" or "\u2000" <= c <= "\u200d" or "\u2010" <= c <= "\u201f"
                      or "\u2032" <= c <= "\u2037") else 2 for c in text)
 
 
 def _sentences(paragraph: str) -> list[str]:
-    return [s for s in re.split(r"(?<=[.!?…])\s+(?=[\"'“(A-ZÇĞİÖŞÜ0-9•▪🔹📊])", paragraph.strip()) if s]
+    return [s for s in re.split(r"(?<=[.!?…])(?<!Prof\.)(?<!Dr\.)(?<!Doç\.)\s+(?=[\"'“(A-ZÇĞİÖŞÜ0-9•▪🔹📊])", paragraph.strip()) if s]
 
 
 def x_text(caption: str) -> str:
