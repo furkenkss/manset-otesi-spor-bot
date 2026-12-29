@@ -716,13 +716,18 @@ _RUMOR_SOURCE_RE = re.compile(r"basınında\s+(?:yer\s+alan|çıkan)|basınına\
                               r"öne\s+sürüldü", re.IGNORECASE)
 
 
+_OUTLET_RE = re.compile(r"^(Axios|Reuters|AP|AFP|Bloomberg|CNN|BBC|Politico|The Athletic|Marca|AS|Bild|Kicker|"
+                        r"Sky Sports?|Mundo Deportivo|L'[EÉ]quipe)\s*:\s*")
+
+
 def _mark_claim(article: dict) -> None:
     """Söylenti kesin bilgi gibi okunmasın (24.12.2026: "Olise ... R. Madrid'e")."""
     title = str(article.get("title", "")).strip()
     if not title or _CLAIM_RE.search(title):
         return
     article.setdefault("title_orig", title)
-    article["title"] = f"İddia: {title}"
+    m = _OUTLET_RE.match(title)  # "İddia: Axios: ..." çift ön ek olmasın (30.12.2026)
+    article["title"] = f"{m[1]} iddiası: {title[m.end():]}" if m else f"İddia: {title}"
     _CLEARED.add(article["title"])
 
 

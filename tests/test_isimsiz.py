@@ -165,4 +165,10 @@ for eksik in (OYUNLAR[:2], OYUNLAR[:5] + ["Uydurma Oyun"]):
 assert not run(BASLIK6, None, summary="Abonelerin üç haftası var.", full=metin)[0] and isimsiz.temporary()
 assert not isimsiz._ITEM_COUNT_RE.search("PlayStation 5 oyun konsolu zamlandı")
 
+for ham, beklenen in (("Axios: Trump çip yasasından endişeli", "Axios iddiası: Trump çip yasasından endişeli"),
+                      ("Galatasaray: Yeni forvet yolda", "İddia: Galatasaray: Yeni forvet yolda")):
+    a = {"title": ham}
+    isimsiz._mark_claim(a)
+    assert a["title"] == beklenen, a["title"]
+
 print("TÜM TESTLER GEÇTİ")
