@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2026-12-29",
-  "toplam": 6,
+  "toplam": 10,
   "guclu": 2
  },
  "bakilan": {
@@ -136,6 +136,18 @@
   "18042700616712295": {
    "gun": "2026-12-29",
    "sorun": []
+  },
+  "18055748438818844": {
+   "gun": "2026-12-29",
+   "sorun": [
+    "ilgisiz_gorsel"
+   ]
+  },
+  "18442618681147254": {
+   "gun": "2026-12-29",
+   "sorun": [
+    "ilgisiz_gorsel"
+   ]
   }
  },
  "gunler": {
@@ -177,9 +189,11 @@
    "turler": {}
   },
   "2026-12-29": {
-   "denetlenen": 4,
-   "kacan": 0,
-   "turler": {}
+   "denetlenen": 6,
+   "kacan": 2,
+   "turler": {
+    "ilgisiz_gorsel": 2
+   }
   }
  },
  "dersler": [
@@ -207,6 +221,16 @@
    "gun": "2026-12-24",
    "tur": "bilgi_yok",
    "ne": "Paylaşımda ayrılığın gerçekleştiği tarihe dair hiçbir bilgi bulunmuyor."
+  },
+  {
+   "gun": "2026-12-29",
+   "tur": "ilgisiz_gorsel",
+   "ne": "Beşiktaş transfer haberi için Lens forması giyen oyuncuların olduğu görsel kullanılmış"
+  },
+  {
+   "gun": "2026-12-29",
+   "tur": "ilgisiz_gorsel",
+   "ne": "Haber bir transfer iddiası hakkındayken görselde milli takım forması giyen oyuncuların maç anı kullanılmış."
   }
  ],
  "rapor_gunu": "2026-12-29"
