@@ -52,7 +52,8 @@ def _key(path) -> str:
 
 
 def register(card, scene: dict) -> None:
-    """scene: photo (RGB ya da None), shade (RGBA), accent, late (y sınırı), layers [(RGBA, x, y)] geliş sırasıyla."""
+    """scene: photo (RGB ya da None), shade (RGBA), accent, late (y sınırı), layers [(RGBA, x, y)] geliş sırasıyla,
+    intro (RGBA ya da yok): ilk 2 saniyede üstte duran büyük başlık."""
     _SCENES[_key(card)] = scene
 
 
@@ -216,8 +217,10 @@ def render(scene: dict, out_mp4: Path, duration: float, fps: int = 30) -> bool:
             scene["shade"].save(work / "shade.png")
             if scene["photo"] is not None:
                 scene["photo"].save(work / "photo.png")
+            if scene.get("intro") is not None:
+                scene["intro"].save(work / "intro.png")
             data = {"duration": duration, "photo": scene["photo"] is not None, "accent": list(scene["accent"]),
-                    "late": scene["late"], "layers": layers}
+                    "late": scene["late"], "layers": layers, "intro": scene.get("intro") is not None}
             html = (APP / "kart.html").read_text(encoding="utf-8")
             html = html.replace('data-duration="0"', f'data-duration="{duration}"')
             (work / "index.html").write_text(html.replace("__DATA__", json.dumps(data)), encoding="utf-8")

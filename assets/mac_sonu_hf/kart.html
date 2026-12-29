@@ -13,6 +13,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0f172a}
   <div class="a" id="hero"></div>
   <img class="a" id="shade" src="shade.png">
   <div id="list"></div>
+  <div id="kanca"></div>
   <div class="a" id="prog"></div>
 </div>
 <script src="gsap.min.js"></script>
@@ -21,19 +22,28 @@ const D=__DATA__, DUR=D.duration, $=s=>document.querySelector(s);
 const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
 if(D.photo){
   $("#hero").innerHTML='<img id="photo" class="a" src="photo.png">';
-  tl.fromTo("#photo",{scale:1,transformOrigin:"50% 35%"},{scale:1.12,duration:DUR,ease:"none"},0);
+  if(D.intro){ // ilk karede fotoğraf yakından gelir, sonra yavaşça büyür
+    tl.fromTo("#photo",{scale:1.18,transformOrigin:"50% 35%"},{scale:1,duration:.45,ease:"power3.out"},0);
+    tl.to("#photo",{scale:1.12,duration:DUR-.45,ease:"none"},.45);
+  } else tl.fromTo("#photo",{scale:1,transformOrigin:"50% 35%"},{scale:1.12,duration:DUR,ease:"none"},0);
 }
 $("#prog").style.background=`rgb(${D.accent})`;
 tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:DUR,ease:"none"},0);
 let late=0;
+const KANCA=D.intro?1.9:0; // büyük başlığın ekranda kaldığı süre
+if(D.intro){
+  $("#kanca").innerHTML='<img id="intro" class="a" src="intro.png">';
+  tl.fromTo("#intro",{scale:1.07,transformOrigin:"50% 62%"},{scale:1,duration:.35,ease:"power3.out"},0);
+  tl.to("#intro",{opacity:0,y:-60,duration:.3,ease:"power2.in"},KANCA-.15);
+}
 D.layers.forEach(([src,x,y],i)=>{
   const im=document.createElement("img"); im.className="a"; im.id="k"+i; im.src=src; im.style.left=x+"px"; im.style.top=y+"px";
   $("#list").appendChild(im);
   const id="#k"+i, ease="back.out(1.8)";
   // ilk karede başlık okunur (kanca): yazılar görünür durur, satır satır vurgu yapar; özet sonradan yükselir
-  if(y>=D.late) tl.fromTo(id,{y:80,opacity:0},{y:0,opacity:1,duration:.55,ease},1.3+.25*late++);
-  else if(y<980) tl.fromTo(id,{x:-55},{x:0,duration:.5,ease},0);
-  else tl.fromTo(id,{scale:1,transformOrigin:"0 50%"},{scale:1.09,duration:.22,yoyo:true,repeat:1,ease:"power2.out"},.15+.2*(i-2));
+  if(y>=D.late) tl.fromTo(id,{y:80,opacity:0},{y:0,opacity:1,duration:.55,ease},Math.max(1.3,KANCA+.5)+.25*late++);
+  else if(y<980) tl.fromTo(id,{x:-55},{x:0,duration:.5,ease},KANCA);
+  else tl.fromTo(id,{scale:1,transformOrigin:"0 50%"},{scale:1.09,duration:.22,yoyo:true,repeat:1,ease:"power2.out"},KANCA+.15+.2*(i-2));
 });
 window.__timelines=window.__timelines||{};window.__timelines["v"]=tl;
 </script>
