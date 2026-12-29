@@ -94,6 +94,17 @@ def narration(item: dict) -> list:
             (done + .3, f"{n} maç sonunda zirvede {_race_leader(item)} var. " + _pick(rng, (
                 "Sezonu kim şampiyon bitirir?", "Bu koltuk bırakılır mı, yoruma yaz."))),
         ]
+    if kind == "rules":
+        import shorts_oyun_yeni as y
+        return [(.25, f"{item['hook']}."), (y.rules_times(item)[-1] + .2, item["takeaway"])]
+    if kind == "blind":
+        import shorts_oyun_yeni as y
+        return [(.25, "Beş takım tek tek gelecek. Sıradakini görmeden yerini seç!"),
+                (y.blind_reveal() + .2, "İşte gerçek sıralama. Kaçını doğru yere koydun?")]
+    if kind == "memory":
+        import shorts_oyun_yeni as y
+        lines = [(.25, "Logoları aklında tut, biri kaybolacak.")]
+        return lines + [(t[3] + .1, f"{r['teams'][r['gone']]}.") for t, r in zip(y.memory_times(), item["rounds"])]
     if kind in ("common", "value"):
         import shorts_oyun_ek as e
         ask = 3 * e._C_NAMES + e._C_THINK if kind == "common" else e._V_ASK

@@ -1159,13 +1159,16 @@ CHAIN = {
     "quiz": ("quiz", "comparison"),
     # 17:37 turu: yalnız büyük maç varsa maç günü, yoksa oyun > tarihte bugün > quiz
     "gunun_ozel": ("match", "game", "history", "quiz"),
-    # 25-31.12.2026 karışım denemesi (shorts_siralama.SLOT_MODES)
+    # Kalıcı karışım (shorts_siralama.SLOT_PLAN)
+    "rules": ("rules", "game", "quiz"),
+    "memory": ("memory", "game", "quiz"),
+    "blind": ("blind", "game", "quiz"),
     "siralama": ("ranking", "game", "quiz"),
     "oyun_turu": ("game", "quiz"),
     "yildiz": ("big_news", "game", "quiz"),
 }
 # Bu turlar kariyer futbolcularını harcamaz; futbolcu tekrar çıkmadığı için hepsi 19:23 turuna kalır
-NO_CAREER = ("donusum", "gunun_ozel", "siralama", "oyun_turu", "yildiz")
+NO_CAREER = ("donusum", "gunun_ozel", "siralama", "oyun_turu", "yildiz", "rules", "memory", "blind")
 # shorts_telegram.py'nin tanıdığı tür adları
 _TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz",
                   "game": "quiz", "ranking": "standings"}
@@ -1204,6 +1207,8 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         elif kind == "game":
             kinds = [k for k in shorts_oyun.GAMES if k != "career"] if mode in NO_CAREER else None
             item = shorts_oyun.pick_game(history, now_tr, kinds=kinds)
+        elif kind in ("rules", "memory", "blind"):
+            item = shorts_oyun.pick_game(history, now_tr, kinds=[kind])
         elif kind == "career":
             item = shorts_oyun.pick_career(history)
         elif kind == "match":
@@ -1215,7 +1220,8 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         else:
             item = shorts_content.pick_quiz(history)
         if item:
-            return {"big_news": "news", "career": "game"}.get(kind, kind), item
+            return {"big_news": "news", "career": "game", "rules": "game", "memory": "game",
+                    "blind": "game"}.get(kind, kind), item
         print(f"Shorts: '{kind}' için uygun içerik yok, sıradaki türe geçiliyor.")
     raise RuntimeError("Hiçbir türde içerik bulunamadı.")
 
@@ -1299,7 +1305,14 @@ def make_checked(mode: str, history: list, now_tr: datetime.datetime, out_path: 
         kind, item = pick_content(mode, published + skip, now_tr)
         item = {**item, "tespit": shorts_tespit.sentence(kind, item, now_tr)}
         meta = build_meta(kind, item)
-        render(kind, item, out_path)
+        try:
+            render(kind, item, out_path)
+        except Exception as exc:  # çizilemeyen tür turu düşürmesin, başka içerik denenir
+            reasons.append(f"{meta['title']}: üretilemedi, {type(exc).__name__} {str(exc)[:160]}")
+            print(reasons[-1])
+            skip.append(item["key"])
+            mode = "quiz"  # çizim motoru bozuksa aynı türü yeniden denemek turu boşa harcar
+            continue
         cover = os.path.splitext(out_path)[0] + "_kapak.jpg"
         meta["thumbnail"] = shorts_kanca.cover(cover, kind, item, meta["title"])
         shorts_kanca.add_hook(out_path, kind, item)
@@ -1330,9 +1343,9 @@ def main() -> None:
     _CUSTOM_BG_URL = (args.bg_url or "").strip()
 
     now_tr = datetime.datetime.now(shorts_content.TR_TZ)
-    mode = shorts_siralama.trial_mode(args.mode, os.environ.get("SLOT_KEY", ""), now_tr)
+    mode = shorts_siralama.slot_mode(args.mode, os.environ.get("SLOT_KEY", ""))
     if mode != args.mode:
-        print(f"Karışım denemesi: '{args.mode}' turu '{mode}' olarak üretiliyor.")
+        print(f"Karışım planı: '{args.mode}' turu '{mode}' olarak üretiliyor.")
     try:
         kind, item, meta = make_checked(mode, shorts_content.load_history(), now_tr, args.out)
     except RuntimeError as exc:

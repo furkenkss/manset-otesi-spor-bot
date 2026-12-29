@@ -34,6 +34,12 @@ def texts(kind: str, item: dict) -> tuple:
             return "HANGİSİ DAHA PAHALI?", "5'TE KAÇ YAPARSIN?"
         if t == "logoquiz":
             return "4'TE 4 YAPABİLİR MİSİN?", "LOGODAN TAKIMI BİL"
+        if t == "rules":
+            return item["hook"], item.get("series", "")
+        if t == "blind":
+            return "KÖR SIRALAMA", "SIRADAKİNİ GÖRMEDEN SEÇ"
+        if t == "memory":
+            return "HANGİSİ KAYBOLDU?", "HAFIZA TESTİ"
         if t == "sim":
             return f"{item['home']} - {item['away']}: TARAFINI SEÇ!", "TOP SİMÜLASYONU"
         return "TAKIMIN KAÇINCI SIRADA?", f"{kapak.tr_upper(item.get('league', ''))} ZİRVE YARIŞI"
@@ -77,6 +83,8 @@ def _banner(headline: str, chip: str) -> Image.Image:
 
 def add_hook(video, kind: str, item: dict, center: int = 960) -> None:
     """Videonun başına kanca bandını bindirir; olmazsa video olduğu gibi kalır."""
+    if kind == "game" and item.get("type") in ("rules", "blind", "memory"):
+        return  # bu sahneler kendi dolu ekran kancasıyla açılır
     try:
         with tempfile.TemporaryDirectory(prefix="kanca_") as tmp:
             png, out = os.path.join(tmp, "k.png"), os.path.join(tmp, "out.mp4")
@@ -120,10 +128,11 @@ def _cover_logos(kind: str, item: dict) -> list:
 _COVERS = {"career": ((126, 34, 206), (30, 10, 80)), "common": ((0, 150, 136), (5, 40, 60)),
            "value": ((214, 40, 40), (60, 8, 30)), "logoquiz": ((230, 110, 0), (90, 20, 20)),
            "sim": ((20, 140, 90), (6, 40, 50)), "race": ((30, 90, 220), (10, 14, 60)), "quiz": ((210, 40, 110), (50, 10, 70)),
-           "ranking": ((30, 90, 220), (10, 14, 60))}
+           "ranking": ((30, 90, 220), (10, 14, 60)), "rules": ((18, 122, 67), (6, 40, 24)),
+           "blind": ((28, 30, 46), (10, 10, 20)), "memory": ((124, 58, 237), (24, 6, 56))}
 
 
-_HIDDEN_ANSWER = ("career", "common", "value", "logoquiz", "quiz")
+_HIDDEN_ANSWER = ("career", "common", "value", "logoquiz", "quiz", "blind", "memory")
 
 
 def _draw_cover(headline: str, chip: str, key: str, logos: list) -> Image.Image | None:

@@ -16,6 +16,9 @@ on:
           - game  # sıradaki oyun videosu
           - kariyer  # Kim bu futbolcu?
           - news
+          - rules  # 30 saniyede kural/taktik
+          - memory  # hangi takım kayboldu
+          - blind  # kör sıralama
           - gunun_ozel  # derbi/Avrupa maçı > sıradaki oyun > tarihte bugün > quiz
           - comparison
           - quiz
@@ -109,6 +112,11 @@ jobs:
         if: steps.meta.outputs.skip == '0'
         with:
           python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        if: steps.meta.outputs.skip == '0'
+        with:
+          node-version: '22'  # HyperFrames sahneleri
 
       - name: Gerekli paketleri kur
         if: steps.meta.outputs.skip == '0'
