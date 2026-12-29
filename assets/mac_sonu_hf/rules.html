@@ -66,7 +66,7 @@ const n=D.slides.length;
 D.slides.forEach((s,i)=>{add("#cards",`<div class="a card" id="c${i}"><div class="no">${i+1}</div><h>${esc(s.head)}</h><p>${esc(s.body)}</p></div>`);
  add("#steps","<i><b></b></i>");
  const t=i?D.times[i]:D.hookSec-.3;
- inn("#c"+i,t,{x:1100},.55,"back.out(1.2)");out("#c"+i,D.times[i+1]-.3,{x:-1100});
+ inn("#c"+i,t,{y:70},.4);out("#c"+i,D.times[i+1]-.25,{y:-50},.2);
  tl.fromTo(`#steps i:nth-child(${i+1}) b`,{scaleX:0},{scaleX:1,duration:D.times[i+1]-D.times[i],ease:"none"},D.times[i])});
 add("#cards",`<div class="a card end" id="ce"><h>AKILDA KALSIN</h><p>${esc(D.takeaway)}</p>${D.cta?`<q>${esc(D.question)}</q>`:""}</div>`);
 inn("#ce",D.times[n],{scale:.5},.5,"back.out(1.8)");

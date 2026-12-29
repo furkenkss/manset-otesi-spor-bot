@@ -62,7 +62,7 @@ D.rounds.forEach((r,n)=>{const [t0,hide,ask,ans]=r.t,N=r.teams.length,cols=N==4?
  <div class="after" style="opacity:0">${r.after.map((i,k)=>i==r.gone?card(k,'<div class="q">?</div>',"miss",`g${n}`):card(k,`<img src="r${n}_${i}.png">`,"",`x${n}_${i}`)).join("")}</div>
  <div class="a cover" style="opacity:0">?</div><div class="a cnt"></div><div class="a ans" style="opacity:0">${esc(r.teams[r.gone])}</div></div>`);
  tl.set(id,{opacity:1},t0);say(Math.max(0,t0-.3),"AKLINDA TUT!");
- r.teams.forEach((_,k)=>inn(`#b${n}_${k}`,t0+k*.06,{scale:0},.4,"back.out(2)"));
+ r.teams.forEach((_,k)=>inn(`#b${n}_${k}`,t0+k*.06,{scale:.6},.3,"power3.out"));
  tl.set(id+" .before",{opacity:0},hide+.3);
  inn(id+" .cover",hide,{y:900},.3);tl.to(id+" .cover",{opacity:0,y:-300,duration:.3},ask-.05);
  tl.set(id+" .after",{opacity:1},ask-.1);say(ask,"HANGİSİ KAYBOLDU?");

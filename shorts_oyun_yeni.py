@@ -147,6 +147,21 @@ def memory_times() -> list:
     return out
 
 
+def audit_times(item: dict) -> list | None:
+    """Denetçinin bakacağı 6 an: geçiş ortasına denk gelen kare "kesik/üst üste yazı" diye yanlış reddediliyor."""
+    kind = item.get("type")
+    if kind == "rules":
+        t = rules_times(item)
+        mids = [(a + b) / 2 for a, b in zip(t, t[1:])]
+        return [.6, *(mids + mids[-1:] * 4)[:4], t[-1] + 2.5]
+    if kind == "blind":
+        return [.6, *(HOOK + i * BLIND_EACH + 1.8 for i in (0, 1, 2, 4)), blind_reveal() + 4.0]
+    if kind == "memory":
+        a, b, c = memory_times()
+        return [.6, a[0] + 2.0, a[3] + 1.0, b[2] + 1.0, c[0] + 2.0, c[3] + 1.2]
+    return None
+
+
 # ---------------------------------------------------------------- sahne
 def _rules_scene(item: dict) -> tuple:
     times = rules_times(item)
