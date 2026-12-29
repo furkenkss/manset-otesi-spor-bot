@@ -111,8 +111,11 @@ _TITLE_TAG_RE = re.compile(rf"\s*\(\s*{_TITLE_TAG}\s*\)|\s*[|–—-]\s*{_TITLE_
 _GLUED_COLON_RE = re.compile(r"(?<=[^\W\d_]):(?=[^\s/:])")
 
 
+_QUAKE_KM_RE = re.compile(r"\[\s*\d+(?:[.,]\d+)?\s*km\s*\]\s*")  # AFAD ham başlığındaki "[173.73 km]"
+
+
 def clean_title(title: str) -> str:
     """Başlıktaki "(MAÇ SONUCU)" gibi site etiketini siler, iki noktadan sonraki eksik boşluğu koyar."""
     t = str(title or "")
-    out = _GLUED_COLON_RE.sub(": ", _TITLE_TAG_RE.sub("", t)).strip()
+    out = _GLUED_COLON_RE.sub(": ", _TITLE_TAG_RE.sub("", _QUAKE_KM_RE.sub("", t))).strip()
     return out or t

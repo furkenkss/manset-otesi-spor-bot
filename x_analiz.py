@@ -82,7 +82,8 @@ def notes(state: dict, now_tr: datetime, graphql=None, org: str = "", channel: s
     saved = state.get("analiz") or {}
     if saved.get("date") == today:
         return saved.get("notes", "")
-    state["analiz"] = {"date": today, "notes": ""}   # hata olsa da bugün yeniden denenmez (kota)
+    # hata olsa da bugün yeniden denenmez (kota); o gün dünkü not kullanılır (29.12.2026: 429 yüzünden boş kaldı)
+    state["analiz"] = {"date": today, "notes": saved.get("notes", "")}
     try:
         posts = []
         if graphql and org and channel:
