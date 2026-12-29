@@ -275,19 +275,10 @@
     "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
     "https://www.fotomac.com.tr/video-haber/videoizle/besiktas-transferde-b-planini-yapti-hadj-moussa-olmazsa",
     "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
-    "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar"
+    "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
+    "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor",
-      "title_orig": "Galatasaray'ın parası Fenerbahçe'nin kasasına! Mourinho'nun prensi, Türkiye'ye geri dönüyor",
-      "sum": "Galatasaray, ara transfer döneminde savunma hattını güçlendirmek için Al-Hilal'de oynayan Yusuf Akçiçek'e satın alma opsiyonlu kiralama teklifi yapmaya hazırlanıyor. Eylül 2025'te 22 milyon euro bonservisle Al-Hilal'e giden 20 yaşındaki sto",
-      "link": "https://www.ntvspor.net/futbol/galeri-galatasarayin-parasi-fenerbahcenin-kasasina-mourinhonun-prensi-turkiyeye-geri-donuyor-435478",
-      "img": "https://images.ntvspor.net/images/m235n235-330081.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -466,6 +457,15 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
       "img": "https://iaaspr.tmgrup.com.tr/964581/1200/1200/148/0/678/530?u=https://iaspr.tmgrup.com.tr/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar-1798527952913.jpeg",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Fotospor",
+      "title": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
+      "title_orig": "Yasin Özcan'a Süper Lig'den 2 talip! Kaderi Vincenzo İtaliano'ya bağlı...",
+      "sum": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
+      "link": "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -543,14 +543,14 @@
     "2026-12-29": {
       "reels": 3,
       "posts": 3,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T10:25:05.030447+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "NBA",
+  "last_source": "Fotospor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -637,25 +637,12 @@
       "story_mac|22:00|hapoel tel aviv|maccabi tel aviv",
       "story_mac|22:30|baskonia|valencia",
       "story_mac|22:45|partizan|zalgiris",
-      "story_mac|23:00|real madrid|dubai"
+      "story_mac|23:00|real madrid|dubai",
+      "matchday"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798442960.5944977,
-      "kw": [
-        "alperen",
-        "attığı",
-        "maçta",
-        "rockets",
-        "sayı",
-        "thunder",
-        "yenildi",
-        "şengün"
-      ],
-      "title": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi"
-    },
     {
       "ts": 1798444214.0824184,
       "kw": [
@@ -977,6 +964,20 @@
         "üste"
       ],
       "title": "NBA'de Boston Celtics durdurulamıyor! Üst üste 12. kez kazandılar"
+    },
+    {
+      "ts": 1798530403.264054,
+      "kw": [
+        "bağlı",
+        "kaderi",
+        "süper",
+        "taliano",
+        "talip",
+        "vincenzo",
+        "yasin",
+        "özcan"
+      ],
+      "title": "Yasin Özcan'a Süper Lig'den 2 talip! Kaderi Vincenzo İtaliano'ya bağlı..."
     }
   ],
   "posted_scores": [
@@ -1026,7 +1027,7 @@
     "1524": 1798471495.4308596,
     "breaking-16": 1798475060.7932987,
     "1642": 1798476177.6081223,
-    "0742": 1798443797.1404707,
+    "0742": 1798530169.6285117,
     "1727": 1798478871.9614477,
     "1827": 1798482468.673354,
     "0912": 1798449208.540928,
@@ -1061,10 +1062,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798357602.6,
-        "story"
-      ],
       [
         1798362937.1,
         "story"
@@ -1352,6 +1349,10 @@
       [
         1798529343.8,
         "feed"
+      ],
+      [
+        1798530403.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1493,12 +1494,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "İddia: Yunus Akgün'e Rusya'dan 30 milyon euroluk teklif. Galatasaray kararını verdi",
-      "s": "Zenit, Galatasaray forması giyen Yunus Akgün için 30 milyon euro teklif etti. Galatasaray yönetimi, 25 yaşındaki futbolcuyu bırakmaya sıcak bakmayarak teklifi geri çevirdi. Yunus Akgün de Rus ekibinin teklifine olumlu yaklaşmayarak kariyeri",
-      "c": "SÜPER LİG"
-    },
     {
       "d": "2026-12-27",
       "t": "İddia: Galatasaray, Fenerbahçe'nin teklifini reddeden Manchester United'lı Noussair Mazraoui'yi transfer adayları arasına aldı",
@@ -1840,6 +1835,13 @@
       "s": "Amerikan Basketbol Ligi'nde Boston Celtics, Cleveland Cavaliers'ı 134-120 mağlup ederek sezonun 24. ve üst üste 12. galibiyetini elde etti. Maçın en skorer ismi 28 sayıyla Boston Celtics'ten Payton Pritchard oldu. Günün diğer karşılaşmasınd",
       "c": "NBA",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
+      "s": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
+      "c": "SÜPER LİG",
+      "src": "Fotospor"
     }
   ],
   "meta_api_calls": {
@@ -1883,8 +1885,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 38,
-      "other": 20
+      "publish": 43,
+      "other": 21
     }
   },
   "video_specials": {
@@ -2505,7 +2507,7 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 10,
+        "onay": 11,
         "duzeltme": 1
       }
     },
@@ -2589,6 +2591,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
