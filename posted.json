@@ -277,18 +277,10 @@
     "https://www.ntvspor.net/futbol/galeri-iste-celta-vigonun-lukakuya-yaptigi-teklif-fenerbahceden-ayrilmak-icin-bunu-istiyor-435523",
     "https://www.aspor.com.tr/basketbol/2026/12/29/nbade-boston-celtics-durdurulamiyor-ust-uste-12-kez-kazandilar",
     "https://www.fotospor.com.tr/besiktas/yasin-ozcana-super-ligden-2-talip-kaderi-vincenzo-italianoya-bagli-720410",
-    "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274"
+    "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
+    "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Sabah Spor",
-      "title": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması",
-      "sum": "Beşiktaş Fuzul Erkek Basketbol Takımı'nın Körfez Basket ile oynadığı maçta sakatlanan Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve oyuncunun tedavi sürecine başlandı. Öte yandan, sakatlığı nedeniyle bir süredir oyna",
-      "link": "https://www.sabah.com.tr/spor/basketbol/2026/12/28/besiktastan-metecan-birsen-icin-sakatlik-aciklamasi",
-      "img": "https://iasbh.tmgrup.com.tr/32c6cf/1200/675/0/0/2048/1153?u=https://isbh.tmgrup.com.tr/sbh/2026/12/28/besiktastan-metecan-birsen-icin-sakatlik-aciklamasi-1798457209500.jpg",
-      "d": "2026-12-28"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -465,6 +457,16 @@
       "sum": "Beşiktaş Fuzul Erkek Basketbol Takımı, Avrupa Ligi'nin 20. haftasında yarın deplasmanda Almanya'nın Bayern Münih ekibiyle karşılaşacak. Münih'teki SAP Garden Arena'da oynanacak müsabaka Türkiye saati ile 22.00'de başlayacak. Ligde 19 maçta ",
       "link": "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir",
+      "title_orig": "Okan Buruk 750 dakika oynatmadı olanlar oldu! Galatasaray'da zorunlu ayrılık, mecbur kaldı",
+      "sum": "Galatasaray forması giyen 19 yaşındaki Arda Ünyay, sözleşmesindeki özel bir maddeye göre yeterli süre bulamazsa serbest kalma durumu nedeniyle takımdan ayrılabilir. Genç futbolcu bu sezon sarı-kırmızılı ekipte hiç resmi maça çıkmadı. 2028 y",
+      "link": "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
+      "img": "https://images.ntvspor.net/images/mn235n2n53-904068.jpg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -540,16 +542,16 @@
       "breaking": 4
     },
     "2026-12-29": {
-      "reels": 3,
+      "reels": 4,
       "posts": 3,
       "stories": 6,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-29T10:25:05.030447+03:00",
+  "last_post_iso": "2026-12-29T12:24:51.778139+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -642,21 +644,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798449474.743433,
-      "kw": [
-        "antrenmanda",
-        "ayrılık",
-        "bile",
-        "buruk",
-        "flaş",
-        "galatasaray",
-        "okan",
-        "vermiyor",
-        "yelek"
-      ],
-      "title": "Galatasaray'da flaş ayrılık: 'Okan Buruk antrenmanda yelek bile vermiyor'"
-    },
     {
       "ts": 1798453548.520937,
       "kw": [
@@ -982,6 +969,21 @@
         "yarın"
       ],
       "title": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak"
+    },
+    {
+      "ts": 1798536619.9951556,
+      "kw": [
+        "ayrılık",
+        "buruk",
+        "galatasaray",
+        "kaldı",
+        "mecbur",
+        "okan",
+        "olanlar",
+        "oynatmadı",
+        "zorunlu"
+      ],
+      "title": "Okan Buruk 750 dakika oynatmadı olanlar oldu! Galatasaray'da zorunlu ayrılık, mecbur kaldı"
     }
   ],
   "posted_scores": [
@@ -1042,7 +1044,7 @@
     "2117": 1798492775.6009266,
     "1313": 1798463638.3093646,
     "breaking-08": 1798532653.4274774,
-    "0924": 1798449900.021664,
+    "0924": 1798536291.7910707,
     "breaking-10": 1798453432.7121654,
     "1139": 1798458013.7594066,
     "breaking-12": 1798460633.9056396,
@@ -1066,10 +1068,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798363693.2,
-        "feed"
-      ],
       [
         1798368203.0,
         "story"
@@ -1357,6 +1355,10 @@
       [
         1798535778.8,
         "story"
+      ],
+      [
+        1798536612.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1371,24 +1373,16 @@
       "usage": 38,
       "total": 100
     },
-    "last_tagset": "55cff6b861",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798442960.3,
-        "6d9a72badf35a548"
-      ],
-      [
-        1798450117.4,
-        "97388691dd33affe"
-      ],
       [
         1798453548.2,
         "82e3b91deac752a7"
@@ -1464,6 +1458,10 @@
       [
         1798529343.8,
         "971550cd0363dd0f"
+      ],
+      [
+        1798536612.6,
+        "2855a648bc4af5f2"
       ]
     ],
     "cooldown_warmup": true,
@@ -1498,13 +1496,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Kasımpaşa son 11 sezonun en iyi 16 maçlık performansına imza attı",
-      "s": "Kasımpaşa, Trendyol Süper Lig'in ilk 16 haftasında 7 galibiyet, 7 beraberlik ve 2 yenilgi alarak 28 puan topladı ve ilk yarıyı 7. sırada tamamladı. Bu performansla takım, son 11 sezonun ilk 16 maçlık bölümündeki en iyi derecesine ulaştı. İs",
-      "c": "SÜPER LİG",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-27",
       "t": "Anadolu Efes, Jordan Loyd ile yollarını ayırdı",
@@ -1847,6 +1838,13 @@
       "s": "Beşiktaş Fuzul Erkek Basketbol Takımı, Avrupa Ligi'nin 20. haftasında yarın deplasmanda Almanya'nın Bayern Münih ekibiyle karşılaşacak. Münih'teki SAP Garden Arena'da oynanacak müsabaka Türkiye saati ile 22.00'de başlayacak. Ligde 19 maçta",
       "c": "BASKETBOL",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir",
+      "s": "Galatasaray forması giyen 19 yaşındaki Arda Ünyay, sözleşmesindeki özel bir maddeye göre yeterli süre bulamazsa serbest kalma durumu nedeniyle takımdan ayrılabilir. Genç futbolcu bu sezon sarı-kırmızılı ekipte hiç resmi maça çıkmadı. 2028 y",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1890,8 +1888,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 47,
-      "other": 23
+      "publish": 52,
+      "other": 24
     }
   },
   "video_specials": {
@@ -2512,9 +2510,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 12,
+        "onay": 13,
         "duzeltme": 1,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2613,6 +2611,11 @@
         "gun": "2026-12-29",
         "grup": "story",
         "baslik": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2645,6 +2648,10 @@
       [
         1798464566.3,
         "4722224554763504"
+      ],
+      [
+        1798536638.2,
+        "1399456382167904"
       ]
     ]
   },
@@ -2826,10 +2833,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798363736.2,
-        "ok"
-      ],
-      [
         1798371125.2,
         "ok"
       ],
@@ -2951,6 +2954,10 @@
       ],
       [
         1798529348.3,
+        "ok"
+      ],
+      [
+        1798536645.6,
         "ok"
       ]
     ],
