@@ -294,19 +294,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi",
     "https://www.sozcu.com.tr/acun-ilicali-fenerbahce-ye-baskan-adayi-olacak-mi-resmen-acikladi-p394722",
     "https://www.aa.com.tr/tr/spor/spor-dunyasinin-2026daki-unutulmaz-kayiplari/4174270",
-    "https://www.ntvspor.net/futbol/galeri-dejavu-galatasaray-hic-de-yabanci-olmadigi-bir-krizle-karsi-karsiya-435573"
+    "https://www.ntvspor.net/futbol/galeri-dejavu-galatasaray-hic-de-yabanci-olmadigi-bir-krizle-karsi-karsiya-435573",
+    "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü",
-      "title_orig": "Milli yıldızın ayrılığı Fenerbahçe’yi yakından ilgilendiriyor! Greenwood takımdan ayrılabilir",
-      "sum": "Juventus forması giyen Kenan Yıldız'ın PSG'ye transfer olması durumunda, İtalyan kulübünün Fenerbahçe'nin oyuncusu Mason Greenwood'u gündemine alabileceği iddia edildi. PSG'nin Kenan Yıldız için 100 milyon euroyu gözden çıkardığı belirtilir",
-      "link": "https://www.sozcu.com.tr/milli-yildizin-ayriligi-fenerbahce-yi-yakindan-ilgilendiriyor-greenwood-takimdan-ayrilabilir-p394467",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos18896247jpeg-ID_Jd2ava0W9OFMy5ek6Uw.jpeg",
-      "d": "2026-12-28"
-    },
     {
       "category": "TRANSFER",
       "source": "Fotomaç",
@@ -488,6 +479,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-dejavu-galatasaray-hic-de-yabanci-olmadigi-bir-krizle-karsi-karsiya-435573",
       "img": "https://images.ntvspor.net/images/bitshiabu2-552195.JPG",
       "d": "2026-12-29"
+    },
+    {
+      "category": "MİLLİ TAKIM",
+      "source": "AjansSpor",
+      "title": "Sabri Sarıoğlu'nun acı günü",
+      "title_orig": "Sabri Sarıoğlu'nun acı günü!",
+      "sum": "Eski futbolcu ve teknik direktör Sabri Sarıoğlu'nun babası Cemil Sarıoğlu hayatını kaybetti. Galatasaray Kulübü, eski kaptanı için taziye mesajı yayınladı. Cemil Sarıoğlu'nun cenazesi ikindi namazının ardından Yıldız Tabya Durak Camii'nden ",
+      "link": "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/24fadc3b-6782-47a2-8203-948622e9b3b3.jpg",
+      "d": "2026-12-29"
     }
   ],
   "daily_counts": {
@@ -565,14 +566,14 @@
     "2026-12-29": {
       "reels": 10,
       "posts": 7,
-      "stories": 13,
+      "stories": 14,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-29T20:46:42.117719+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "AjansSpor",
+  "last_category": "MİLLİ TAKIM",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -666,20 +667,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798482644.7066164,
-      "kw": [
-        "açıklama",
-        "beşiktaş",
-        "kararı",
-        "napoli",
-        "politano",
-        "resmi",
-        "rrahmani",
-        "verildi"
-      ],
-      "title": "Ve Napoli'den Beşiktaş için resmi açıklama geldi! Hem Politano hem de Rrahmani kararı verildi"
-    },
     {
       "ts": 1798487346.0087373,
       "kw": [
@@ -964,6 +951,15 @@
         "yabancı"
       ],
       "title": "Galatasaray yabancı olmadığı bir krizle karşı karşıya"
+    },
+    {
+      "ts": 1798569197.212611,
+      "kw": [
+        "günü",
+        "sabri",
+        "sarıoğlu"
+      ],
+      "title": "Sabri Sarıoğlu'nun acı günü!"
     }
   ],
   "posted_scores": [
@@ -1015,7 +1011,7 @@
     "1642": 1798562603.2104166,
     "0742": 1798530169.6285117,
     "1727": 1798565302.8537557,
-    "1827": 1798482468.673354,
+    "1827": 1798568882.4489236,
     "0912": 1798535574.8926349,
     "1942": 1798486971.1511486,
     "1039": 1798540793.1228635,
@@ -1049,10 +1045,6 @@
   "daily_report_sent": "2026-12-28",
   "account_guard": {
     "log": [
-      [
-        1798396286.8,
-        "story"
-      ],
       [
         1798396911.9,
         "feed"
@@ -1336,6 +1328,10 @@
       [
         1798566984.9,
         "feed"
+      ],
+      [
+        1798569196.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1469,13 +1465,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-27",
-      "t": "Joao Pedro, Coventry karşısında fırtına gibi esti",
-      "s": "İngiltere Premier Lig'in 17. haftasında Chelsea, deplasmanda Coventry City'yi 3-1 yendi. Chelsea'nin gollerini 7, 56 ve 62. dakikalarda hat-trick yapan Joao Pedro attı. Coventry'nin tek golünü ise 76. dakikada Ephron Mason-Clark kaydetti. B",
-      "c": "AVRUPA",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-27",
       "t": "Melissa Vargas yılın kadın voleybolcusu seçildi",
@@ -1818,6 +1807,13 @@
       "s": "Galatasaray, sezon başında Leipzig'ten kiraladığı El Chadaille Bitshiabu'nun sözleşmesini ara transfer döneminde feshetmek istiyor ancak Alman ekibiyle henüz anlaşma sağlanamadı. Leipzig, sarı-kırmızılıların oyuncuya yeni bir takım bulmasın",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-29",
+      "t": "Sabri Sarıoğlu'nun acı günü",
+      "s": "Eski futbolcu ve teknik direktör Sabri Sarıoğlu'nun babası Cemil Sarıoğlu hayatını kaybetti. Galatasaray Kulübü, eski kaptanı için taziye mesajı yayınladı. Cemil Sarıoğlu'nun cenazesi ikindi namazının ardından Yıldız Tabya Durak Camii'nden",
+      "c": "MİLLİ TAKIM",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -1861,8 +1857,8 @@
       "other": 64
     },
     "2026-12-29": {
-      "publish": 124,
-      "other": 49
+      "publish": 129,
+      "other": 50
     }
   },
   "video_specials": {
@@ -2485,9 +2481,9 @@
         "engel": 3
       },
       "2026-12-29": {
-        "onay": 30,
+        "onay": 31,
         "duzeltme": 1,
-        "ikinci": 20,
+        "ikinci": 21,
         "engel": 3,
         "yeniden": {
           "try_video_special_reel|Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?": 1
@@ -2694,6 +2690,11 @@
         "gun": "2026-12-29",
         "grup": "akis",
         "baslik": "Süper Lig zirve yarışı: İlk 16 maçta kim öne geçti?"
+      },
+      {
+        "gun": "2026-12-29",
+        "grup": "story",
+        "baslik": "Sabri Sarıoğlu'nun acı günü"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
