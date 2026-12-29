@@ -564,6 +564,11 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
     if clean != caption:
         caption, notes = clean, ["açıklamadaki gömülü/yabancı metin silindi"]
     rules = rule_issues(kind, pics, caption)
+    # Haber hesabı spor paylaşmaz: akıştaki eleme kaçırırsa yayın kapısı da durdurur (spor botunda çalışmaz)
+    if handle == "@manset.otesi" and (current_article or {}).get("link"):
+        import selection_balance
+        if selection_balance.is_sports(current_article):
+            rules.append(f"spor haberi haber hesabında paylaşılmaz: {str(current_article.get('title'))[:60]}")
     if rules:
         errors = [{"tur": "kural", "yer": "", "alinti": "", "aciklama": r} for r in rules]
     else:
