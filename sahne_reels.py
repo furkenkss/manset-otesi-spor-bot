@@ -1,5 +1,6 @@
 """Kendi çizdiğimiz bilgi Reels'i: sahne başına üst etiket, büyük veri, başlık ve satırlar (iki repoda aynı dosya).
 
+Sahnede "source" varsa sağ altta küçük yazılır.
 Sığmayan metin ValueError verir: kesik kart yayınlanmaz. `logo` (PIL, saydam disk) verilirse etiketin sağına konur.
 """
 from __future__ import annotations
@@ -82,7 +83,8 @@ def render_reel(out_path, content, brand, duration, audio_path=None):
             "big": fit(s["big"], dr.CONTENT_W, 180 if len(rows) <= 3 else 140, 80, True, 1),
             "head": fit(s["head"], dr.CONTENT_W, 72 if len(rows) <= 3 else 60, 44, True, 3),
             "rows": [_row(fit, r, row_h) for r in rows],
-            "row_h": row_h, "logo": logo})
+            "row_h": row_h, "logo": logo,
+            "source": fit(s["source"], dr.CONTENT_W, 28, 20, False, 1) if s.get("source") else None})
 
     def progress(im, idx, frac):
         gap = 14
@@ -106,9 +108,11 @@ def render_reel(out_path, content, brand, duration, audio_path=None):
         top_h = max(ks * 1.9, logo.height if logo is not None else 0)
         rows_h = len(s["rows"]) * (row_h + ROW_GAP)
         total = top_h + 34 + bs * 1.2 + 24 + len(hl) * hs * 1.2 + 44 + rows_h
-        if total > dr.CONTENT_BOTTOM - 370:
+        source = s["source"]
+        bottom = dr.CONTENT_BOTTOM - (56 if source else 0)  # kaynak yazısının yeri
+        if total > bottom - 370:
             raise ValueError(f"Sahne {idx + 1} karta sığmadı")
-        y = 370 + (dr.CONTENT_BOTTOM - 370 - total) * 0.42
+        y = 370 + (bottom - 370 - total) * 0.42
         ky = y + (top_h - ks * 1.9) / 2
         dr._rr(im, dr.SAFE_X, ky, dr.SAFE_X + dr._tw(kf, kl[0]) + 56, ky + ks * 1.9, 18, accent)
         d.text((dr.SAFE_X + 28, ky + ks * 0.95), kl[0], font=kf, fill=dr.WHITE if accent[1] < 90 else dr._on_color(accent),
@@ -130,6 +134,13 @@ def render_reel(out_path, content, brand, duration, audio_path=None):
         if rects is not None:
             rects.append((left_x, head_top, right_x, int(y) + 14, "head"))
         y += 44
+        if source:
+            f, (line,), size = source
+            right = dr.SAFE_X + dr.CONTENT_W
+            d.text((right, dr.CONTENT_BOTTOM), line, font=f, fill=dr.GREY, anchor="rs")
+            if rects is not None:
+                rects.append((int(right - dr._tw(f, line)) - 8, dr.CONTENT_BOTTOM - size - 8, right,
+                              dr.CONTENT_BOTTOM + size // 2, "row"))
         for i, (lab, val, crests, sub) in enumerate(s["rows"]):
             a = dr._ease(dr._seg(t, 0.15 + i * 0.08, 0.3))
             if rects is not None:
