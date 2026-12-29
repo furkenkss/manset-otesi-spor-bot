@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:I;src:url(InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(InterDisplay-Black.otf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I}
+.a{position:absolute}
+#prog{left:0;bottom:0;height:12px;width:1080px;transform-origin:left;z-index:9}
+.hook{inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px;gap:36px;font-weight:900}
+.brand{left:60px;top:262px;height:76px;display:flex;align-items:center;gap:16px;background:rgba(7,11,22,.85);color:#fff;border-radius:40px;padding:0 30px 0 6px;z-index:5;font-weight:900;font-size:32px}
+.brand i{width:64px;height:64px;border-radius:50%;background:#facc15;color:#111;font-style:normal;font-size:28px;text-align:center;line-height:64px}
+
+#root{color:#0b1f14;background:#127a43}
+#pitch{inset:0}
+#prog{background:#facc15}
+.hook{background:#facc15;color:#0b1f14}
+.hook small{font-size:44px;background:#0b1f14;color:#facc15;border-radius:50px;padding:18px 40px}
+.hook b{font-size:112px;line-height:1.08}
+.dotp{width:64px;height:64px;border-radius:50%;border:8px solid #fff;background:#e11d48}
+#ttl{left:70px;width:940px;top:390px;height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:68px;line-height:1.12;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.45)}
+.card{left:60px;width:960px;top:700px;height:720px;background:#fff;border-radius:48px;padding:70px 60px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;gap:34px}
+.no{position:absolute;left:60px;top:-70px;width:150px;height:150px;border-radius:50%;background:#facc15;font-weight:900;font-size:80px;text-align:center;line-height:150px;border:10px solid #fff}
+.card h{display:block;font-weight:900;font-size:58px;line-height:1.15;color:#0f6b3a}
+.card p{font-weight:700;font-size:48px;line-height:1.36}
+.end{background:#0b1f14;color:#fff;text-align:center}
+.end h{color:#facc15;font-size:40px}
+.end p{font-size:56px;font-weight:900}
+.end q{display:block;quotes:none;font-weight:600;font-size:38px;color:#bbf7d0;line-height:1.35}
+#steps{left:0;width:1080px;top:1470px;display:flex;justify-content:center;gap:18px}
+#steps i{width:120px;height:18px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden}
+#steps b{display:block;height:100%;background:#facc15;transform-origin:left;transform:scaleX(0)}
+</style></head>
+<body>
+<div id="root" data-composition-id="v" data-start="0" data-width="1080" data-height="1920" data-duration="0">
+  <svg class="a" id="pitch" width="1080" height="1920" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="8"></svg>
+  <div id="dots"></div><div class="a" id="ttl"></div><div id="cards"></div><div class="a" id="steps"></div>
+  <div class="a hook"><div id="hookb" style="display:flex;flex-direction:column;align-items:center;gap:44px"><small></small><b></b></div></div>
+  <div class="a brand"><i>MÖ</i><span>MANŞET ÖTESİ SPOR</span></div>
+  <div class="a" id="prog"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const D=__DATA__, $=s=>document.querySelector(s), DUR=D.duration;
+$("#root").dataset.duration=DUR;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const el=h=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
+const add=(p,h)=>$(p).appendChild(el(h));
+const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
+tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:DUR,ease:"none"},0);
+const inn=(s,t,from,d=.5,ease="power3.out")=>tl.fromTo(s,Object.assign({opacity:0},from),{opacity:1,x:0,y:0,scale:1,duration:d,ease,immediateRender:true},t);
+const out=(s,t,to,d=.3)=>tl.to(s,Object.assign({opacity:0,duration:d,ease:"power2.in"},to),t);
+/* kanca ilk kareden dolu ekran, sonra yukarı kayar */
+tl.fromTo("#hookb",{scale:.92},{scale:1,duration:.35,ease:"back.out(3)"},0);
+tl.fromTo("#hookb",{scale:1},{scale:1.05,duration:D.hookSec-.7,ease:"none",immediateRender:false},.35);
+tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookSec-.35);
+if(D.basket){$("#root").style.background="#b45a1f"}
+$("#pitch").innerHTML=D.basket?'<rect x="40" y="40" width="1000" height="1840"/><line x1="40" y1="960" x2="1040" y2="960"/><circle cx="540" cy="960" r="180"/><rect x="340" y="40" width="400" height="520"/><circle cx="540" cy="560" r="160"/><rect x="340" y="1360" width="400" height="520"/><circle cx="540" cy="1360" r="160"/>':'<rect x="40" y="40" width="1000" height="1840"/><line x1="40" y1="960" x2="1040" y2="960"/><circle cx="540" cy="960" r="200"/><rect x="240" y="40" width="600" height="300"/><rect x="240" y="1580" width="600" height="300"/><rect x="390" y="40" width="300" height="110"/><rect x="390" y="1770" width="300" height="110"/>';
+$(".hook small").textContent=D.series; $(".hook b").textContent=D.hook; $("#ttl").textContent=D.title;
+[[150,620],[880,640],[120,1500],[900,1490],[520,1640],[300,180],[760,170]].forEach(([x,y],i)=>{add("#dots",`<div class="a dotp" style="left:${x}px;top:${y}px;${i%2?"background:#1d4ed8":""}"></div>`);
+ tl.fromTo(`#dots div:nth-child(${i+1})`,{x:0,y:0},{x:(i%2?-1:1)*(60+i*12),y:(i%3-1)*90,duration:DUR,ease:"none"},0)});
+const n=D.slides.length;
+D.slides.forEach((s,i)=>{add("#cards",`<div class="a card" id="c${i}"><div class="no">${i+1}</div><h>${esc(s.head)}</h><p>${esc(s.body)}</p></div>`);
+ add("#steps","<i><b></b></i>");
+ const t=i?D.times[i]:D.hookSec-.3;
+ inn("#c"+i,t,{x:1100},.55,"back.out(1.2)");out("#c"+i,D.times[i+1]-.3,{x:-1100});
+ tl.fromTo(`#steps i:nth-child(${i+1}) b`,{scaleX:0},{scaleX:1,duration:D.times[i+1]-D.times[i],ease:"none"},D.times[i])});
+add("#cards",`<div class="a card end" id="ce"><h>AKILDA KALSIN</h><p>${esc(D.takeaway)}</p>${D.cta?`<q>${esc(D.question)}</q>`:""}</div>`);
+inn("#ce",D.times[n],{scale:.5},.5,"back.out(1.8)");
+window.__timelines=window.__timelines||{};window.__timelines["v"]=tl;
+</script>
+</body></html>

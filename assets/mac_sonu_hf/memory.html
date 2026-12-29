@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(InterDisplay-SemiBold.otf);font-weight:600}
+@font-face{font-family:I;src:url(InterDisplay-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(InterDisplay-Black.otf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:I}
+.a{position:absolute}
+#prog{left:0;bottom:0;height:12px;width:1080px;transform-origin:left;z-index:9}
+.hook{inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px;gap:36px;font-weight:900}
+.brand{left:60px;top:262px;height:76px;display:flex;align-items:center;gap:16px;background:rgba(7,11,22,.85);color:#fff;border-radius:40px;padding:0 30px 0 6px;z-index:5;font-weight:900;font-size:32px}
+.brand i{width:64px;height:64px;border-radius:50%;background:#facc15;color:#111;font-style:normal;font-size:28px;text-align:center;line-height:64px}
+
+#root{color:#fff;background:linear-gradient(#3b0764,#12032b)}
+#prog{background:#22d3ee}
+.hook{background:#22d3ee;color:#12032b}
+.hook b{font-size:140px;line-height:1.02}.hook span{font-size:64px;line-height:1.2}
+#say{left:0;width:1080px;top:385px;text-align:center;font-weight:900;font-size:62px}
+.rnd{inset:0;opacity:0}
+.lbl{left:0;width:1080px;top:490px;text-align:center;font-weight:800;font-size:40px;color:#22d3ee}
+.c{width:290px;height:290px;border-radius:44px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #a855f7,0 16px 40px rgba(0,0,0,.4)}
+.c img{width:230px;height:230px}
+.c .q{font-weight:900;font-size:150px;color:#a855f7}
+.miss{background:rgba(255,255,255,.08);box-shadow:none;border:8px dashed #22d3ee}
+.miss .q{color:#22d3ee}
+.cover{left:60px;width:960px;top:580px;height:950px;border-radius:52px;background:#a855f7;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:220px}
+.cnt{left:465px;top:1440px;width:150px;height:150px;border-radius:50%;background:#22d3ee;color:#12032b;font-weight:900;font-size:84px;text-align:center;line-height:150px;opacity:0}
+.ans{left:80px;width:920px;top:1440px;height:130px;border-radius:44px;background:#facc15;color:#12032b;font-weight:900;font-size:62px;text-align:center;line-height:130px;white-space:nowrap}
+#end{left:0;width:1080px;top:800px;text-align:center;font-weight:900;font-size:110px;line-height:1.2;color:#facc15;opacity:0}
+</style></head>
+<body>
+<div id="root" data-composition-id="v" data-start="0" data-width="1080" data-height="1920" data-duration="0">
+  <div class="a" id="say"></div><div id="rounds"></div><div class="a" id="end"></div>
+  <div class="a hook"><div id="hookb" style="display:flex;flex-direction:column;gap:50px"><b>HAFIZA<br>TESTİ</b><span>Biri kaybolacak.<br>Fark edebilecek misin?</span></div></div>
+  <div class="a brand"><i>MÖ</i><span>MANŞET ÖTESİ SPOR</span></div>
+  <div class="a" id="prog"></div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const D=__DATA__, $=s=>document.querySelector(s), DUR=D.duration;
+$("#root").dataset.duration=DUR;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const el=h=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
+const add=(p,h)=>$(p).appendChild(el(h));
+const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
+tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:DUR,ease:"none"},0);
+const inn=(s,t,from,d=.5,ease="power3.out")=>tl.fromTo(s,Object.assign({opacity:0},from),{opacity:1,x:0,y:0,scale:1,duration:d,ease,immediateRender:true},t);
+const out=(s,t,to,d=.3)=>tl.to(s,Object.assign({opacity:0,duration:d,ease:"power2.in"},to),t);
+/* kanca ilk kareden dolu ekran, sonra yukarı kayar */
+tl.fromTo("#hookb",{scale:.92},{scale:1,duration:.35,ease:"back.out(3)"},0);
+tl.fromTo("#hookb",{scale:1},{scale:1.05,duration:D.hookSec-.7,ease:"none",immediateRender:false},.35);
+tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookSec-.35);
+const say=(t,x)=>tl.set("#say",{textContent:x},t);
+D.rounds.forEach((r,n)=>{const [t0,hide,ask,ans]=r.t,N=r.teams.length,cols=N==4?2:3,rows=Math.ceil(N/cols),id="#r"+n;
+ const pos=k=>({x:540-(cols*320-30)/2+(k%cols)*320,y:(rows==2?720:580)+Math.floor(k/cols)*320});
+ const card=(k,inner,cls,cid)=>{const p=pos(k);return `<div class="a c ${cls}" id="${cid}" style="left:${p.x}px;top:${p.y}px">${inner}</div>`};
+ add("#rounds",`<div class="a rnd" id="r${n}"><div class="a lbl">Tur ${n+1} / ${D.rounds.length}</div>
+ <div class="before">${r.teams.map((_,k)=>card(k,`<img src="r${n}_${k}.png">`,"",`b${n}_${k}`)).join("")}</div>
+ <div class="after" style="opacity:0">${r.after.map((i,k)=>i==r.gone?card(k,'<div class="q">?</div>',"miss",`g${n}`):card(k,`<img src="r${n}_${i}.png">`,"",`x${n}_${i}`)).join("")}</div>
+ <div class="a cover" style="opacity:0">?</div><div class="a cnt"></div><div class="a ans" style="opacity:0">${esc(r.teams[r.gone])}</div></div>`);
+ tl.set(id,{opacity:1},t0);say(Math.max(0,t0-.3),"AKLINDA TUT!");
+ r.teams.forEach((_,k)=>inn(`#b${n}_${k}`,t0+k*.06,{scale:0},.4,"back.out(2)"));
+ tl.set(id+" .before",{opacity:0},hide+.3);
+ inn(id+" .cover",hide,{y:900},.3);tl.to(id+" .cover",{opacity:0,y:-300,duration:.3},ask-.05);
+ tl.set(id+" .after",{opacity:1},ask-.1);say(ask,"HANGİSİ KAYBOLDU?");
+ [3,2,1].forEach((v,i)=>{tl.set(id+" .cnt",{opacity:1,textContent:String(v)},ask+i);tl.fromTo(id+" .cnt",{scale:1.4},{scale:1,duration:.35,immediateRender:false},ask+i)});
+ tl.set(id+" .cnt",{opacity:0},ans);
+ /* cevap: kayıp logo boş yerine döner */
+ tl.set("#g"+n,{innerHTML:`<img src="r${n}_${r.gone}.png">`,className:"a c",boxShadow:"0 0 0 12px #facc15"},ans);
+ tl.fromTo("#g"+n,{scale:.3},{scale:1.08,duration:.4,ease:"back.out(2)",immediateRender:false},ans);
+ inn(id+" .ans",ans+.1,{y:80},.4,"back.out(2)");
+ if(n<D.rounds.length-1) tl.set(id,{opacity:0},t0+(D.rounds[n+1].t[0]-t0));
+});
+const fin=D.rounds[D.rounds.length-1].t[3]+1.8;
+tl.set(["#rounds","#say"],{opacity:0},fin);
+$("#end").innerHTML="3'te kaç<br>yaptın?"+(D.cta?'<div style="font-size:52px;color:#fff;margin-top:60px">Skorunu yoruma yaz</div>':"");
+tl.set("#end",{opacity:1},fin);tl.fromTo("#end",{scale:.4},{scale:1,duration:.45,ease:"back.out(2)",immediateRender:false},fin);
+window.__timelines=window.__timelines||{};window.__timelines["v"]=tl;
+</script>
+</body></html>

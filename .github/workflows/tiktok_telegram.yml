@@ -63,6 +63,10 @@ jobs:
         with:
           python-version: '3.11'
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'  # HyperFrames sahneleri
+
       - name: Gerekli paketleri kur
         run: |
           bash .github/scripts/kurulum.sh  # takılan indirmeyi kesip yeniden dener

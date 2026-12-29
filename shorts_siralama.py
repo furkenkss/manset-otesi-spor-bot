@@ -1,8 +1,6 @@
-"""YouTube karışım denemesi (furkan 24.12.2026: "youtube a sadece yarışma atıyoruz" → 25-31.12.2026 arası 1 hafta).
+"""Zamanlı Shorts turlarının tür planı ve sıralama videosu.
 
-Zamanlı 5 turun dağılımı: 13:07 sıralama, 15:23 quiz, 17:37 oyun, 19:23 kariyer, 21:07 büyük kulüp/milli takım
-haberi (yoksa oyun). Maç sonu videosu (youtube_mac_sonu) ve bu hafta maket gol videosu maç oldukça ayrıca gider.
-Süre dolunca eski dağılım kendiliğinden döner.
+Plan (SLOT_PLAN) kalıcıdır ve gün gün dönüşür. Maç sonu videosu (youtube_mac_sonu) maç oldukça ayrıca gider.
 
 Sıralama videosu: puan durumu, gol krallığı (haftalik_siralama) ya da en değerli takımlar (deger_siralamasi) kule
 animasyonu. Haftalık Instagram serisinden bağımsız: yeni hafta şartı yok, aynı tablo YouTube'a iki kez çıkmaz.
@@ -21,16 +19,19 @@ TRIAL_FIRST, TRIAL_LAST = date(2026, 12, 25), date(2026, 12, 31)
 # (tablo türü, lig): hiç çıkmayan önce bu sırayla, sonra en uzun süredir çıkmayan
 BOARDS = (("puan", "tur.1"), ("gol", "tur.1"), ("deger", "dunya"), ("puan", "eng.1"), ("gol", "esp.1"), ("puan", "ita.1"),
           ("gol", "eng.1"), ("puan", "esp.1"), ("gol", "ger.1"), ("puan", "ger.1"), ("gol", "ita.1"))
-# Zamanlı turun UTC slotu (13:07, 17:37, 21:07 TSİ) → deneme haftasındaki tür
-SLOT_MODES = {"1007": "siralama", "1437": "oyun_turu", "1807": "yildiz"}
+# Kalıcı karışım (furkan 29.12.2026: "sürekli benzeri içerik"): zamanlı turun UTC slotu → gün gün dönüşen türler
+# (13:07, 15:23, 17:37, 19:23, 21:07 TSİ). Aynı gün iki tur aynı türü istemez; "oyun_turu" en uzun süredir çıkmayan oyundur.
+SLOT_PLAN = {"1007": ("rules", "siralama"), "1223": ("memory", "quiz"), "1437": ("blind", "oyun_turu"),
+             "1623": ("kariyer",), "1807": ("yildiz",)}
 
 
 def trial_active(now_tr: datetime) -> bool:
+    """25-31.12.2026: maket gol videosu da YouTube'a gider."""
     return TRIAL_FIRST <= now_tr.date() <= TRIAL_LAST
 
 
-def trial_mode(mode: str, slot_key: str, now_tr: datetime) -> str:
-    """Zamanlı turda (slot_key 'slot:GÜN:HHMM') deneme haftasının türü; elle çalıştırmada verilen tür aynen kalır."""
+def slot_mode(mode: str, slot_key: str) -> str:
+    """Zamanlı turda (slot_key 'slot:GÜN:HHMM') planın türü; elle çalıştırmada verilen tür aynen kalır."""
     parts = (slot_key or "").split(":")
     if len(parts) != 3:
         return mode
@@ -38,7 +39,8 @@ def trial_mode(mode: str, slot_key: str, now_tr: datetime) -> str:
         day = date.fromisoformat(parts[1])  # gece yarısını aşan gecikmede de slotun kendi günü sayılır
     except ValueError:
         return mode
-    return SLOT_MODES.get(parts[2], mode) if TRIAL_FIRST <= day <= TRIAL_LAST else mode
+    plan = SLOT_PLAN.get(parts[2])
+    return plan[day.toordinal() % len(plan)] if plan else mode
 
 
 def _order(history) -> list:

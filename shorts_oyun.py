@@ -54,7 +54,8 @@ def _days_since(history, prefix: str, suffix: str, now_tr: datetime) -> float:
     return best
 
 
-GAMES = ("career", "common", "value", "sim", "logoquiz", "race")
+# "value" (hangisi daha pahalı) rotasyondan çıktı: TikTok'ta 130-180 izlenmede kaldı (furkan 29.12.2026)
+GAMES = ("career", "common", "sim", "logoquiz", "race", "rules", "blind", "memory")
 
 
 def game_order(history) -> list:
@@ -252,6 +253,7 @@ def pick_game(history, now_tr: datetime, get=requests.get, derbies=None, kinds=N
     derbies: önümüzdeki günlerin derbileri; verilmezse sıra simülasyona gelince oyun_reels.game_derbies okur.
     kinds: yalnız bu türler (TikTok logo bilmecesini kullanmaz); verilmezse hepsi."""
     import shorts_oyun_ek  # o modül bunu içe aktarıyor
+    import shorts_oyun_yeni
 
     def sim():
         if derbies is None:
@@ -259,7 +261,9 @@ def pick_game(history, now_tr: datetime, get=requests.get, derbies=None, kinds=N
             return pick_derby_sim(history, now_tr, oyun_reels.game_derbies(now_tr, get))
         return pick_derby_sim(history, now_tr, derbies)
     pickers = {k: (lambda f=f: f(history, now_tr)) for k, f in shorts_oyun_ek.PICKERS.items()}
-    pickers |= {"career": lambda: pick_career(history), "sim": sim, "race": lambda: pick_race(history, now_tr, get)}
+    pickers |= {k: (lambda f=f: f(history, now_tr)) for k, f in shorts_oyun_yeni.PICKERS.items()}
+    pickers |= {"career": lambda: pick_career(history), "sim": sim, "race": lambda: pick_race(history, now_tr, get),
+                "blind": lambda: shorts_oyun_yeni.pick_blind(history, now_tr, get)}
     for kind in game_order(history):
         if kinds is not None and kind not in kinds:
             continue
@@ -856,5 +860,8 @@ SCENES = {"career": career_scene, "sim": sim_scene, "race": race_scene}
 def build(item: dict, out_path, comment_cta: bool = True) -> str:
     """pick_* çıktısından sesli mp4 üretir, yolu döner. comment_cta=False yorum çağrısını kaldırır (Instagram)."""
     import shorts_oyun_ek
+    import shorts_oyun_yeni
+    if item["type"] in shorts_oyun_yeni.TYPES:  # HyperFrames sahnesi
+        return shorts_oyun_yeni.render({**item, "comment_cta": comment_cta}, out_path)
     frame, audio = (SCENES | shorts_oyun_ek.SCENES)[item["type"]]({**item, "comment_cta": comment_cta})
     return _encode(frame, audio, out_path)

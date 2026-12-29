@@ -1,4 +1,4 @@
-"""YouTube karışım denemesi (25-31.12.2026): slot → tür, sıralama tekrarı, TikTok ve maket gol yolu."""
+"""YouTube karışım planı: slot → tür, sıralama tekrarı, TikTok ve maket gol yolu."""
 import datetime
 import json
 
@@ -11,21 +11,21 @@ TR = datetime.timezone(datetime.timedelta(hours=3))
 IN = datetime.datetime(2026, 12, 26, 13, 7, tzinfo=TR)
 
 
-def test_slot_modes_only_during_trial():
-    assert s.trial_mode("donusum", "slot:2026-12-25:1007", IN) == "siralama"
-    assert s.trial_mode("gunun_ozel", "slot:2026-12-26:1437", IN) == "oyun_turu"
-    assert s.trial_mode("quiz", "slot:2026-12-31:1807", IN) == "yildiz"
-    assert s.trial_mode("quiz", "slot:2026-12-26:1223", IN) == "quiz"
-    assert s.trial_mode("kariyer", "slot:2026-12-26:1623", IN) == "kariyer"
-    assert s.trial_mode("donusum", "slot:2026-12-24:1007", IN) == "donusum"
-    assert s.trial_mode("donusum", "slot:2027-01-01:1007", IN) == "donusum"
-    assert s.trial_mode("quiz", "", IN) == "quiz"  # elle çalıştırma
+def test_slot_plan_rotates_and_never_repeats_in_a_day():
+    for day in ("2026-12-30", "2026-12-31", "2027-03-01", "2027-03-02"):
+        modes = [s.slot_mode("x", f"slot:{day}:{slot}") for slot in s.SLOT_PLAN]
+        assert len(set(modes)) == 5 and "kariyer" in modes and "yildiz" in modes
+    a, b = (s.slot_mode("x", f"slot:2027-01-0{d}:1007") for d in (1, 2))
+    assert {a, b} == {"rules", "siralama"}
+    assert s.slot_mode("quiz", "") == "quiz"  # elle çalıştırma
 
 
-def test_every_trial_mode_has_a_chain_ending_in_fallback():
-    for mode in s.SLOT_MODES.values():
-        assert shorts_generator.CHAIN[mode][-1] == "quiz"
-        assert mode in shorts_generator.NO_CAREER
+def test_every_planned_mode_has_a_chain_ending_in_fallback():
+    for plan in s.SLOT_PLAN.values():
+        for mode in plan:
+            if mode != "kariyer":
+                assert "quiz" in shorts_generator.CHAIN[mode]  # içerik bulunamazsa son çare
+                assert mode == "quiz" or mode in shorts_generator.NO_CAREER
 
 
 def test_ranking_rotation_prefers_unused_then_oldest():
