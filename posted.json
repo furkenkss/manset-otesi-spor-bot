@@ -336,19 +336,10 @@
     "https://ajansspor.com/haber/fenerbahce-tarfin-nesibe-aydin-okullari-64-65-mac-sonucu-yazili-ozet-742560",
     "https://ajansspor.com/haber/galatasarayin-yildizi-sampiyonlar-liginde-en-iyi-ilk-5te-742562",
     "https://www.aspor.com.tr/basketbol/2026/12/30/bayern-munih-besiktas-fuzul-canli-euroleague-20-hafta",
-    "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028"
+    "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
+    "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Metin Öztürk'ten verilen cezaya ilişkin açıklama",
-      "title_orig": "Verilen ceza sonrası Metin Öztürk'ten flaş tepki",
-      "sum": "Galatasaray'ın eski ikinci başkanı Metin Öztürk, kendisine verilen ihtar cezasına sosyal medya hesabından tepki gösterdi. Öztürk açıklamasında, \"İsimler geçicidir, Galatasaray'ın değerleri kalıcıdır. Yönetim kurulu toplantısında ölmüş annem",
-      "link": "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
-      "img": "https://images.ntvspor.net/images/metin-ozturk-898670.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "FORMULA 1",
       "source": "Sözcü Spor",
@@ -516,6 +507,16 @@
       "link": "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202612304349496243494949anadoluefesbarcelonajpg-Gsd7M-iRPkyABTogyGfwsQ.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
+      "title_orig": "Beşiktaş'tan stopere sürpriz hamle: Galatasaray'ın da listesinde yer alıyor",
+      "sum": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530 ",
+      "link": "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
+      "img": "https://images.ntvspor.net/images/94678-243804.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -597,16 +598,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 13,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T22:12:54.920109+03:00",
+  "last_post_iso": "2026-12-30T23:39:55.861338+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1013,6 +1014,19 @@
         "paramparça"
       ],
       "title": "Anadolu Efes, Barcelona'yı paramparça etti"
+    },
+    {
+      "ts": 1798663488.8016021,
+      "kw": [
+        "alıyor",
+        "beşiktaş",
+        "galatasaray",
+        "hamle",
+        "listesinde",
+        "stopere",
+        "sürpriz"
+      ],
+      "title": "Beşiktaş'tan stopere sürpriz hamle: Galatasaray'ın da listesinde yer alıyor"
     }
   ],
   "posted_scores": [
@@ -1070,7 +1084,7 @@
     "1942": 1798659808.509391,
     "1039": 1798627209.654823,
     "1127": 1798630068.1381443,
-    "2039": 1798576796.524712,
+    "2039": 1798663196.6338327,
     "2117": 1798579068.7976952,
     "1313": 1798636449.982398,
     "breaking-08": 1798619056.7815912,
@@ -1361,6 +1375,10 @@
       [
         1798659996.3,
         "story"
+      ],
+      [
+        1798663481.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1371,24 +1389,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798658987.9,
+      "ts": 1798663196.6,
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "5e63d0a9a2",
+    "last_tagset": "d6bdc87b74",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798577018.6,
-        "cd61e9d284d09c74"
-      ],
       [
         1798580653.4,
         "1594f25aa4fb1b66"
@@ -1456,6 +1470,10 @@
       [
         1798658224.1,
         "43ca50e73516f171"
+      ],
+      [
+        1798663481.3,
+        "547f660607d8f203"
       ]
     ],
     "cooldown_warmup": true,
@@ -1488,15 +1506,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız",
-      "s": "Galatasaray Kulübü Başkanı Dursun Özbek, \"Kadın basketbolda bu sene çok iddialıyız. Nitekim Türkiye Kupası'nı da bu sene müzemize götürdük\" dedi. 1905 Galatasaraylı Yönetici ve İş İnsanları Derneği'nin (1905 GSYİAD) İstanbul'da düzenlediği",
-      "c": "KADIN BASKETBOLU",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-29",
       "t": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü",
@@ -1839,6 +1850,13 @@
       "s": "Basketbol EuroLeague'in 20. haftasında Anadolu Efes, Barcelona'yı 101-75 yendi. Turkcell Basketbol Gelişim Merkezi'ndeki maçta üstün bir oyun sergileyen Anadolu Efes, EuroLeague'deki 8. galibiyetini aldı. Barcelona ise bu sonuçla 11. kez sa",
       "c": "BASKETBOL",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
+      "s": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1886,8 +1904,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 132,
-      "other": 53
+      "publish": 136,
+      "other": 55
     }
   },
   "video_specials": {
@@ -2510,10 +2528,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 31,
+        "onay": 32,
         "engel": 5,
-        "duzeltme": 1,
-        "ikinci": 23
+        "duzeltme": 2,
+        "ikinci": 24
       }
     },
     "listeler": [
@@ -2737,6 +2755,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "Anadolu Efes, Barcelona'yı paramparça etti"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3311,6 +3334,12 @@
         "id": "iddiagundengunetalipleriartiyorcabralicintrabzonsporunkapisinicaldilar",
         "t": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
         "s": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
+        "d": "2026-12-30"
+      },
+      {
+        "id": "iddiabesiktaslilleformasigiyenstoperalexsandroileilgileniyor",
+        "t": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
+        "s": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530 ",
         "d": "2026-12-30"
       }
     ],
