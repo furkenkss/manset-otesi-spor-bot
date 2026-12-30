@@ -318,19 +318,12 @@
     "https://www.aa.com.tr/tr/spor/israilli-futbol-taraftarlari-arap-milletvekilini-ve-filistinlileri-hedef-aldi/4175650",
     "https://www.sozcu.com.tr/trabzonspor-da-stadyumun-adi-degisti-anlasma-resmen-aciklandi-p394929",
     "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
-    "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443"
+    "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
+    "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
+    "https://www.sozcu.com.tr/galatasaray-besiktas-in-eski-yildizini-aliyor-p394949",
+    "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "AjansSpor",
-      "title": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı",
-      "title_orig": "Emre Belözoğlu'ndan Marco Asensio açıklaması",
-      "sum": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumu hakkında açıklama yaptı. Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumunun birk",
-      "link": "https://ajansspor.com/haber/sozlesmesi-dondurulacakti-emre-belozoglundan-marco-asensio-aciklamasi-742436",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/e4fd5ea8-8dc2-4290-8710-6a70b522b879.jpg",
-      "d": "2026-12-29"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -504,6 +497,16 @@
       "sum": "Dubai'de düzenlenen Globe Soccer Awards etkinliğinde bir araya gelen Cristiano Ronaldo ve Kylian Mbappe, birbirlerinden hangi özelliği almak isteyecekleri sorusunu yanıtladı. Kylian Mbappe, Ronaldo'nun her yıl koruduğu \"açlığını\" ve kazanma",
       "link": "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Cristiano Ronaldo'nun eski koruması Cláudio Miguel Vaz'ın maaşını Galatasaray'ın karşıladığı iddia edildi",
+      "title_orig": "Cristiano Ronaldo'nun en yakını Galatasaray'da! Maaşı bile ilan edildi",
+      "sum": "Cristiano Ronaldo'nun Al-Nassr'daki özel koruması Cláudio Miguel Vaz'ın, Rafael Leao'nun güvenliğinden sorumlu olduğu belirtildi. Radio Marca kaynaklı iddiaya göre, Vaz'ın yıllık 650 bin dolarlık maaşını Galatasaray karşılıyor. Vaz ve Leao ",
+      "link": "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
+      "img": "https://images.ntvspor.net/images/7845115-447917.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -585,16 +588,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 4,
+      "reels": 5,
       "posts": 5,
       "stories": 7,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T15:13:06.902625+03:00",
+  "last_post_iso": "2026-12-30T15:43:13.061713+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "FUTBOL",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1004,6 +1007,20 @@
         "özellikleri"
       ],
       "title": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı"
+    },
+    {
+      "ts": 1798634901.4428225,
+      "kw": [
+        "bile",
+        "cristiano",
+        "edildi",
+        "galatasaray",
+        "ilan",
+        "maaşı",
+        "ronaldo",
+        "yakını"
+      ],
+      "title": "Cristiano Ronaldo'nun en yakını Galatasaray'da! Maaşı bile ilan edildi"
     }
   ],
   "posted_scores": [
@@ -1049,7 +1066,7 @@
     "1912": 1798571609.5885885,
     "0542": 1798609372.474799,
     "0612": 1798611175.2284806,
-    "1242": 1798548172.7932115,
+    "1242": 1798634593.0635958,
     "1512": 1798557183.8393931,
     "1524": 1798557900.285287,
     "breaking-16": 1798561435.7046363,
@@ -1090,14 +1107,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798460981.0,
-        "story"
-      ],
-      [
-        1798462075.9,
-        "feed"
-      ],
       [
         1798463856.6,
         "story"
@@ -1365,6 +1374,10 @@
       [
         1798633131.5,
         "feed"
+      ],
+      [
+        1798634894.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1379,14 +1392,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1464,6 +1477,10 @@
       [
         1798633131.5,
         "202d0106d3e05f0e"
+      ],
+      [
+        1798634894.9,
+        "305a3487d7be21a3"
       ]
     ],
     "cooldown_warmup": true,
@@ -1498,13 +1515,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması",
-      "s": "Beşiktaş Fuzul Erkek Basketbol Takımı'nın Körfez Basket ile oynadığı maçta sakatlanan Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve oyuncunun tedavi sürecine başlandı. Öte yandan, sakatlığı nedeniyle bir süredir oyna",
-      "c": "BASKETBOL",
-      "src": "Sabah Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Khabib Nurmagomedov, Arda Güler ile olan fotoğrafını \"Kardeş\" notuyla paylaştı",
@@ -1847,6 +1857,13 @@
       "s": "Dubai'de düzenlenen Globe Soccer Awards etkinliğinde bir araya gelen Cristiano Ronaldo ve Kylian Mbappe, birbirlerinden hangi özelliği almak isteyecekleri sorusunu yanıtladı. Kylian Mbappe, Ronaldo'nun her yıl koruduğu \"açlığını\" ve kazanma",
       "c": "FUTBOL",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Cristiano Ronaldo'nun eski koruması Cláudio Miguel Vaz'ın maaşını Galatasaray'ın karşıladığı iddia edildi",
+      "s": "Cristiano Ronaldo'nun Al-Nassr'daki özel koruması Cláudio Miguel Vaz'ın, Rafael Leao'nun güvenliğinden sorumlu olduğu belirtildi. Radio Marca kaynaklı iddiaya göre, Vaz'ın yıllık 650 bin dolarlık maaşını Galatasaray karşılıyor. Vaz ve Leao",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1894,8 +1911,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 74,
-      "other": 33
+      "publish": 78,
+      "other": 34
     }
   },
   "video_specials": {
@@ -2518,10 +2535,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 17,
+        "onay": 18,
         "engel": 4,
         "duzeltme": 1,
-        "ikinci": 9
+        "ikinci": 10
       }
     },
     "listeler": [
@@ -2658,6 +2675,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Cristiano Ronaldo'nun eski koruması Cláudio Miguel Vaz'ın maaşını Galatasaray'ın karşıladığı iddia edildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2690,6 +2712,10 @@
       [
         1798633164.9,
         "1457467886595175"
+      ],
+      [
+        1798634918.6,
+        "1197477829805590"
       ]
     ]
   },
@@ -2987,6 +3013,10 @@
       ],
       [
         1798633167.7,
+        "ok"
+      ],
+      [
+        1798634926.0,
         "ok"
       ]
     ],
