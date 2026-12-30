@@ -321,19 +321,10 @@
     "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
     "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
     "https://www.sozcu.com.tr/galatasaray-besiktas-in-eski-yildizini-aliyor-p394949",
-    "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621"
+    "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
+    "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: İngiltere Premier Lig ekibi Crystal Palace, Galatasaraylı Barış Alper Yılmaz ile ilgileniyor",
-      "title_orig": "Premier Lig ekibinden Galatasaray'ın yıldızına transfer kancası!",
-      "sum": "İngiltere Premier Lig takımlarından Crystal Palace, Galatasaray'ın milli futbolcusu Barış Alper Yılmaz'ı transfer etmekle ilgileniyor. Londra temsilcisinin ocak ayındaki ara transfer döneminde kadrosunu güçlendirmek için harekete geçmeye ha",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi",
-      "img": "https://iaaspr.tmgrup.com.tr/881583/1200/1200/0/0/0/0?u=https://iaspr.tmgrup.com.tr/2026/12/29/premier-lig-ekibinden-galatasarayin-yildizina-transfer-kancasi-1798557887082.jpeg",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -507,6 +498,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
       "img": "https://images.ntvspor.net/images/7845115-447917.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "A Spor",
+      "title": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti",
+      "title_orig": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti!",
+      "sum": "Brezilya Ligi takımlarından Santos'un 25 yaşındaki kalecisi Diogenes, geçirdiği tekne kazasında yaşamını yitirdi. Brezilya'nın Armação dos Búzios kentinde tatilde olduğu sırada meydana gelen kazada, kaleci Diogenes ile birlikte annesi, 11 a",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
+      "img": "https://iaaspr.tmgrup.com.tr/d1e5a2/1200/1200/199/0/817/617?u=https://iaspr.tmgrup.com.tr/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti-1798634354642.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -590,14 +591,14 @@
     "2026-12-30": {
       "reels": 5,
       "posts": 5,
-      "stories": 7,
+      "stories": 8,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T15:43:13.061713+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -710,37 +711,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798548519.1611323,
-      "kw": [
-        "ismi",
-        "muhammed",
-        "salah",
-        "sokağa",
-        "trabzonspor",
-        "verildi",
-        "yaşadığı",
-        "yıldızı"
-      ],
-      "title": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi"
-    },
-    {
-      "ts": 1798550265.303199,
-      "kw": [
-        "bizi",
-        "efsanesi",
-        "gary",
-        "keane",
-        "manchester",
-        "neville",
-        "paul",
-        "pogba",
-        "sert",
-        "tepki",
-        "öldürdünüz"
-      ],
-      "title": "Paul Pogba'dan Manchester efsanesi Roy Keane ve Gary Neville'e çok sert tepki! \"Bizi öldürdünüz\""
-    },
     {
       "ts": 1798551102.9539714,
       "kw": [
@@ -1021,6 +991,21 @@
         "yakını"
       ],
       "title": "Cristiano Ronaldo'nun en yakını Galatasaray'da! Maaşı bile ilan edildi"
+    },
+    {
+      "ts": 1798636693.4453738,
+      "kw": [
+        "brezilya",
+        "diogenes",
+        "hayatını",
+        "kalecisi",
+        "kaybetti",
+        "kazasında",
+        "santos",
+        "takımlarından",
+        "tekne"
+      ],
+      "title": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti!"
     }
   ],
   "posted_scores": [
@@ -1080,7 +1065,7 @@
     "1127": 1798630068.1381443,
     "2039": 1798576796.524712,
     "2117": 1798579068.7976952,
-    "1313": 1798550035.28914,
+    "1313": 1798636449.982398,
     "breaking-08": 1798619056.7815912,
     "0924": 1798622688.548762,
     "breaking-10": 1798626263.1752343,
@@ -1107,10 +1092,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798463856.6,
-        "story"
-      ],
       [
         1798464526.1,
         "feed"
@@ -1378,6 +1359,10 @@
       [
         1798634894.9,
         "feed"
+      ],
+      [
+        1798636693.1,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1515,13 +1500,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Khabib Nurmagomedov, Arda Güler ile olan fotoğrafını \"Kardeş\" notuyla paylaştı",
-      "s": "Eski UFC şampiyonu Khabib Nurmagomedov, Real Madrid'de forma giyen Arda Güler ile çekildiği fotoğrafı Instagram hesabından “Kardeş” notuyla paylaştı. İkilinin bu pozu sosyal medyada büyük yankı uyandırarak gündem oldu.",
-      "c": "AVRUPA",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Beşiktaş, Sporting Lizbon forması giyen Eduardo Quaresma ile ilgileniyor",
@@ -1864,6 +1842,13 @@
       "s": "Cristiano Ronaldo'nun Al-Nassr'daki özel koruması Cláudio Miguel Vaz'ın, Rafael Leao'nun güvenliğinden sorumlu olduğu belirtildi. Radio Marca kaynaklı iddiaya göre, Vaz'ın yıllık 650 bin dolarlık maaşını Galatasaray karşılıyor. Vaz ve Leao",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti",
+      "s": "Brezilya Ligi takımlarından Santos'un 25 yaşındaki kalecisi Diogenes, geçirdiği tekne kazasında yaşamını yitirdi. Brezilya'nın Armação dos Búzios kentinde tatilde olduğu sırada meydana gelen kazada, kaleci Diogenes ile birlikte annesi, 11 a",
+      "c": "FUTBOL",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1911,8 +1896,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 78,
-      "other": 34
+      "publish": 82,
+      "other": 35
     }
   },
   "video_specials": {
@@ -2535,10 +2520,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 18,
+        "onay": 19,
         "engel": 4,
         "duzeltme": 1,
-        "ikinci": 10
+        "ikinci": 11
       }
     },
     "listeler": [
@@ -2680,6 +2665,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Cristiano Ronaldo'nun eski koruması Cláudio Miguel Vaz'ın maaşını Galatasaray'ın karşıladığı iddia edildi"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
