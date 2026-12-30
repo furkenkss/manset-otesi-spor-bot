@@ -310,18 +310,12 @@
     "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
     "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895",
     "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609",
-    "https://www.fotospor.com.tr/galatasaray/disiplin-cezalari-belli-oldu-metin-ozturkten-karara-tepki-geldi-720500"
+    "https://www.fotospor.com.tr/galatasaray/disiplin-cezalari-belli-oldu-metin-ozturkten-karara-tepki-geldi-720500",
+    "https://www.aa.com.tr/tr/spor/turk-basketbolunda-2026-yili-boyle-gecti/4175458",
+    "https://www.fotospor.com.tr/basketbol/alperenin-28-sayisi-houstona-lakers-karsisinda-yetmedi-720496",
+    "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Fotospor",
-      "title": "Paul Pogba'dan Manchester efsanesi Roy Keane ve Gary Neville'e çok sert tepki. \"Bizi öldürdünüz\"",
-      "title_orig": "Paul Pogba'dan Manchester efsanesi Roy Keane ve Gary Neville'e çok sert tepki! \"Bizi öldürdünüz\"",
-      "sum": "Manchester United'ın eski futbolcusu Paul Pogba, takımın şu anki durumu nedeniyle kendilerini eleştiren eski kulüp efsaneleri Roy Keane ve Gary Neville'e tepki gösterdi. Pogba, bu isimlerin futbolcuları eleştirerek takımı zor durumda bırakt",
-      "link": "https://www.fotospor.com.tr/avrupadan-futbol/paul-pogbadan-manchester-efsanesi-roy-keane-ve-gary-nevillee-cok-sert-tepki-bizi-oldurdunuz-720437",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -500,6 +494,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609",
       "img": "https://images.ntvspor.net/images/hakan-calhanoglu-930021.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız",
+      "sum": "Trabzonspor Başkanı Ertuğrul Doğan, kulüp dergisindeki yazısında Turkcell ile stadyum isim hakkı ve forma göğüs sponsorluğu konusunda mutabakata varıldığını duyurdu. İstanbul Kartal'daki gayrimenkul projesinin hukuki süreçlerinin devam etti",
+      "link": "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -583,14 +585,14 @@
     "2026-12-30": {
       "reels": 3,
       "posts": 4,
-      "stories": 5,
+      "stories": 6,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T12:24:48.547283+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "TRANSFER",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -703,19 +705,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798541001.5302465,
-      "kw": [
-        "dünyanın",
-        "giriyor",
-        "insanı",
-        "kulübü",
-        "kurtaracak",
-        "premier",
-        "zengin"
-      ],
-      "title": "Dünyanın en zengin insanı Premier Lig'e mi giriyor? Dev kulübü kurtaracak"
-    },
     {
       "ts": 1798543973.4749813,
       "kw": [
@@ -994,6 +983,19 @@
         "çalhanoğlu"
       ],
       "title": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı"
+    },
+    {
+      "ts": 1798627652.4376023,
+      "kw": [
+        "doğan",
+        "düşünmek",
+        "ertuğrul",
+        "trabzonspor",
+        "yılını",
+        "zorundayız",
+        "önümüzdeki"
+      ],
+      "title": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız"
     }
   ],
   "posted_scores": [
@@ -1049,7 +1051,7 @@
     "1827": 1798568882.4489236,
     "0912": 1798621973.066364,
     "1942": 1798573368.302035,
-    "1039": 1798540793.1228635,
+    "1039": 1798627209.654823,
     "1127": 1798543668.926978,
     "2039": 1798576796.524712,
     "2117": 1798579068.7976952,
@@ -1080,18 +1082,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798453548.2,
-        "feed"
-      ],
-      [
-        1798454327.5,
-        "story"
-      ],
-      [
-        1798454524.6,
-        "feed"
-      ],
       [
         1798455112.8,
         "story"
@@ -1367,6 +1357,10 @@
       [
         1798622968.1,
         "feed"
+      ],
+      [
+        1798627652.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1504,13 +1498,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Fenerbahçe'nin Antalya kampı kadrosu açıklandı",
-      "s": "Fenerbahçe, sezonun ikinci yarısı öncesi 28 Aralık - 3 Ocak tarihleri arasında Antalya'da kamp yapacak. Tedavi süreçleri devam eden Marco Asensio, Alaettin Ekici ve Amara Diouf ile teknik heyetin planlaması doğrultusunda Ognjen Mimovic kamp",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Beşiktaş'ta Metecan Birsen'in sakatlandığı, Lonnie Walker'ın ise iyileştiği açıklandı",
@@ -1853,6 +1840,13 @@
       "s": "Hakan Çalhanoğlu, sezon sonunda sözleşmesi bitecek olan kulübü Inter ile yeni kontrat konusunda anlaşmaya vardı. İtalyan basınında yer alan bilgilere göre, milli futbolcunun sözleşmesi bir yıllık uzatma opsiyonuyla 2030 yılına kadar geçerli",
       "c": "TRANSFER",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız",
+      "s": "Trabzonspor Başkanı Ertuğrul Doğan, kulüp dergisindeki yazısında Turkcell ile stadyum isim hakkı ve forma göğüs sponsorluğu konusunda mutabakata varıldığını duyurdu. İstanbul Kartal'daki gayrimenkul projesinin hukuki süreçlerinin devam etti",
+      "c": "SÜPER LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1900,8 +1894,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 54,
-      "other": 24
+      "publish": 60,
+      "other": 25
     }
   },
   "video_specials": {
@@ -2524,10 +2518,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 13,
-        "engel": 1,
+        "onay": 14,
+        "engel": 3,
         "duzeltme": 1,
-        "ikinci": 3
+        "ikinci": 6
       }
     },
     "listeler": [
@@ -2644,6 +2638,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2822,11 +2821,6 @@
     }
   },
   "hikaye_ayna": [
-    [
-      "18145899691731790",
-      "18184887202440394",
-      1798454327.5
-    ],
     [
       "18197290300408556",
       "18150643648587479",
