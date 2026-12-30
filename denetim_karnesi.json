@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2026-12-30",
-  "toplam": 4,
+  "toplam": 10,
   "guclu": 2
  },
  "bakilan": {
@@ -144,6 +144,24 @@
   "18126781453980109": {
    "gun": "2026-12-30",
    "sorun": []
+  },
+  "18248778604315803": {
+   "gun": "2026-12-30",
+   "sorun": []
+  },
+  "18150250627595138": {
+   "gun": "2026-12-30",
+   "sorun": [
+    "bilgi_yok"
+   ]
+  },
+  "18139626085759316": {
+   "gun": "2026-12-29",
+   "sorun": []
+  },
+  "18100234340586822": {
+   "gun": "2026-12-29",
+   "sorun": []
   }
  },
  "gunler": {
@@ -185,16 +203,18 @@
    "turler": {}
   },
   "2026-12-29": {
-   "denetlenen": 6,
+   "denetlenen": 8,
    "kacan": 2,
    "turler": {
     "ilgisiz_gorsel": 2
    }
   },
   "2026-12-30": {
-   "denetlenen": 4,
-   "kacan": 0,
-   "turler": {}
+   "denetlenen": 6,
+   "kacan": 1,
+   "turler": {
+    "bilgi_yok": 1
+   }
   }
  },
  "dersler": [
@@ -232,6 +252,11 @@
    "gun": "2026-12-29",
    "tur": "ilgisiz_gorsel",
    "ne": "Haber bir transfer iddiası hakkındayken görselde milli takım forması giyen oyuncuların maç anı kullanılmış."
+  },
+  {
+   "gun": "2026-12-30",
+   "tur": "bilgi_yok",
+   "ne": "Haberin içeriği başlıkta zaten verilmiş, açıklama kısmında yeni bir somut bilgi sunulmuyor."
   }
  ],
  "rapor_gunu": "2026-12-30"
