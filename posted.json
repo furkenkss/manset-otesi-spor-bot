@@ -591,13 +591,13 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 7,
+      "reels": 8,
       "posts": 7,
       "stories": 10,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T19:05:38.018738+03:00",
+  "last_post_iso": "2026-12-30T19:43:30.975417+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
   "last_source": "A Spor",
   "last_category": "SÜPER LİG",
@@ -1071,7 +1071,7 @@
     "1512": 1798643576.8332498,
     "1524": 1798644291.574493,
     "breaking-16": 1798647825.3966022,
-    "1642": 1798562603.2104166,
+    "1642": 1798649010.9770908,
     "0742": 1798616566.0615175,
     "1727": 1798565302.8537557,
     "1827": 1798568882.4489236,
@@ -1108,10 +1108,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798476358.3,
-        "feed"
-      ],
       [
         1798479423.9,
         "story"
@@ -1371,6 +1367,10 @@
       [
         1798647021.0,
         "feed"
+      ],
+      [
+        1798649330.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1385,14 +1385,14 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "df772c82a2",
+    "last_tagset": "08a93afb72",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1470,6 +1470,10 @@
       [
         1798647021.0,
         "4882f1649ea81ab7"
+      ],
+      [
+        1798649330.8,
+        "93da359b21981971"
       ]
     ],
     "cooldown_warmup": true,
@@ -1900,8 +1904,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 107,
-      "other": 44
+      "publish": 112,
+      "other": 45
     }
   },
   "video_specials": {
@@ -2524,10 +2528,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 25,
+        "onay": 26,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 17
+        "ikinci": 18
       }
     },
     "listeler": [
@@ -2715,6 +2719,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "3 soruda spor bilgini dene"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2751,7 +2760,7 @@
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-29",
+    "tried": "2026-12-30",
     "last": "2026-12-29",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
@@ -2764,7 +2773,8 @@
       "career": "2026-12-24",
       "logoquiz": "2026-12-25",
       "sim": "2026-12-28",
-      "race": "2026-12-29"
+      "race": "2026-12-29",
+      "quiz": "2026-12-30"
     }
   },
   "gol_maket": {
@@ -2817,11 +2827,14 @@
   },
   "quiz_reels": {
     "tried": "2026-12-23",
-    "last": "2026-12-23",
+    "last": "2026-12-30",
     "used": [
       "bolt09-sure",
       "gs-1989-yari-final",
-      "cl2025-psg"
+      "cl2025-psg",
+      "gs-1989-ceyrek",
+      "euro2008-hirvatistan",
+      "el12-mvp"
     ]
   },
   "yollar_ayrildi": {
@@ -2921,10 +2934,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798476374.0,
-        "ok"
-      ],
       [
         1798494110.7,
         "ok"
@@ -3043,6 +3052,10 @@
       ],
       [
         1798647026.7,
+        "ok"
+      ],
+      [
+        1798649349.7,
         "ok"
       ]
     ],
