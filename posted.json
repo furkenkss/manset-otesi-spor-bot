@@ -334,19 +334,11 @@
     "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590",
     "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634",
     "https://ajansspor.com/haber/fenerbahce-tarfin-nesibe-aydin-okullari-64-65-mac-sonucu-yazili-ozet-742560",
-    "https://ajansspor.com/haber/galatasarayin-yildizi-sampiyonlar-liginde-en-iyi-ilk-5te-742562"
+    "https://ajansspor.com/haber/galatasarayin-yildizi-sampiyonlar-liginde-en-iyi-ilk-5te-742562",
+    "https://www.aspor.com.tr/basketbol/2026/12/30/bayern-munih-besiktas-fuzul-canli-euroleague-20-hafta",
+    "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "A Spor",
-      "title": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan",
-      "title_orig": "Manchester City, Everton deplasmanında takıldı! Zirve yarışında fark 3 puan",
-      "sum": "İngiltere Premier Lig'in 18. haftasında Manchester City, deplasmanda Everton ile 0-0 berabere kaldı. Bu sonuçla puanını 35'e çıkaran Manchester City, lider Arsenal ile arasındaki puan farkını 3'e indirdi. Puanını 19 yapan Everton'ın galibiy",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
-      "img": "https://iaaspr.tmgrup.com.tr/f44c89/1200/1200/105/0/638/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan-1798582515656.jpeg",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -515,6 +507,15 @@
       "sum": "FIBA Şampiyonlar Ligi normal sezonunun en iyi 5 oyuncusu açıklandı. Galatasaray MCT Technic forması giyen Chimezie Metu, normal sezonu 15,8 sayı, 6,7 ribaunt ve 20,3 verimlilik puanı ortalamalarıyla tamamlayarak en iyi 5'e girdi. Metu'nun y",
       "d": "2026-12-30",
       "seri": true
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Sözcü Spor",
+      "title": "Anadolu Efes, Barcelona'yı paramparça etti",
+      "sum": "Basketbol EuroLeague'in 20. haftasında Anadolu Efes, Barcelona'yı 101-75 yendi. Turkcell Basketbol Gelişim Merkezi'ndeki maçta üstün bir oyun sergileyen Anadolu Efes, EuroLeague'deki 8. galibiyetini aldı. Barcelona ise bu sonuçla 11. kez sa",
+      "link": "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202612304349496243494949anadoluefesbarcelonajpg-Gsd7M-iRPkyABTogyGfwsQ.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -598,14 +599,14 @@
     "2026-12-30": {
       "reels": 10,
       "posts": 7,
-      "stories": 12,
+      "stories": 13,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T22:12:54.920109+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -719,22 +720,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798573546.6387088,
-      "kw": [
-        "alperen",
-        "başarı",
-        "büyük",
-        "bıraktı",
-        "durant",
-        "geride",
-        "jokic",
-        "star",
-        "yarışında",
-        "şengün"
-      ],
-      "title": "Alperen Şengün'den All-Star yarışında büyük başarı! Durant ve Jokic'i geride bıraktı"
-    },
     {
       "ts": 1798580660.7525878,
       "kw": [
@@ -1017,6 +1002,17 @@
         "çaldılar"
       ],
       "title": "Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar"
+    },
+    {
+      "ts": 1798659996.4039505,
+      "kw": [
+        "anadolu",
+        "barcelona",
+        "efes",
+        "etti",
+        "paramparça"
+      ],
+      "title": "Anadolu Efes, Barcelona'yı paramparça etti"
     }
   ],
   "posted_scores": [
@@ -1071,7 +1067,7 @@
     "1727": 1798651675.024061,
     "1827": 1798655306.5202355,
     "0912": 1798621973.066364,
-    "1942": 1798573368.302035,
+    "1942": 1798659808.509391,
     "1039": 1798627209.654823,
     "1127": 1798630068.1381443,
     "2039": 1798576796.524712,
@@ -1096,17 +1092,12 @@
     "breaking-20": 1798575999.8327975,
     "1739": 1798652385.071456,
     "breaking-22": 1798583461.0839515,
-    "breaking-19": 1798486916.604288,
     "breaking-13": 1798550333.224022,
     "breaking-21": 1798580706.6895359
   },
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798485434.2,
-        "feed"
-      ],
       [
         1798487345.9,
         "story"
@@ -1370,6 +1361,10 @@
       [
         1798658224.1,
         "feed"
+      ],
+      [
+        1798659996.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1499,13 +1494,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Türkiye Kupası'nda son 16 turu heyecanı 12 Ocak'ta başlayacak",
-      "s": "Ziraat Türkiye Kupası'nda son 16 turu maçlarının programı açıklandı. Türkiye Futbol Federasyonunun açıklamasına göre bu turdaki karşılaşmalar 12, 13 ve 14 Ocak 2027 tarihlerinde oynanacak. Maçların başlama saatleri ve eşleşmeleri de duyurul",
-      "c": "TÜRKİYE KUPASI",
-      "src": "TRT Haber"
-    },
     {
       "d": "2026-12-28",
       "t": "Galatasaray Kulübü Başkanı Özbek: Kadın basketbolda bu sene çok iddialıyız",
@@ -1848,6 +1836,13 @@
       "s": "FIBA Şampiyonlar Ligi normal sezonunun en iyi 5 oyuncusu açıklandı. Galatasaray MCT Technic forması giyen Chimezie Metu, normal sezonu 15,8 sayı, 6,7 ribaunt ve 20,3 verimlilik puanı ortalamalarıyla tamamlayarak en iyi 5'e girdi. Metu'nun y",
       "c": "AVRUPA",
       "src": "AjansSpor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Anadolu Efes, Barcelona'yı paramparça etti",
+      "s": "Basketbol EuroLeague'in 20. haftasında Anadolu Efes, Barcelona'yı 101-75 yendi. Turkcell Basketbol Gelişim Merkezi'ndeki maçta üstün bir oyun sergileyen Anadolu Efes, EuroLeague'deki 8. galibiyetini aldı. Barcelona ise bu sonuçla 11. kez sa",
+      "c": "BASKETBOL",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1895,8 +1890,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 128,
-      "other": 52
+      "publish": 132,
+      "other": 53
     }
   },
   "video_specials": {
@@ -2519,10 +2514,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 30,
+        "onay": 31,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 22
+        "ikinci": 23
       }
     },
     "listeler": [
@@ -2582,6 +2577,12 @@
           "phoenixsunsphiladelphia76ersphoenixsunsphiladelphia76ers",
           "torontoraptorswashingtonwizardstorontoraptorswashingtonwizards",
           "utahjazznewyorkknicksutahjazznewyorkknicks"
+        ]
+      },
+      {
+        "gun": "2026-12-30",
+        "maclar": [
+          "anadoluefes10175barcelonaanadoluefes10175barcelona"
         ]
       }
     ],
@@ -2735,6 +2736,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "1. Nesibe Aydın Okulları deplasmanda Fenerbahçe Tarfin'i 65-64 yendi. Fenerbahçe Tarfin bu sonuçla ligdeki üçüncü mağlubiyetini aldı."
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "Anadolu Efes, Barcelona'yı paramparça etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
