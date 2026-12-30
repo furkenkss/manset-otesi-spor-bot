@@ -607,8 +607,8 @@
     },
     "2026-12-31": {
       "reels": 1,
-      "posts": 0,
-      "stories": 1,
+      "posts": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -724,22 +724,13 @@
       "story_mac|23:15|ipswich town|chelsea",
       "matchday",
       "daily_fixture_noon",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "daily_scores",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798580660.7525878,
-      "kw": [
-        "euroleague",
-        "fenerbahçe",
-        "geçti",
-        "panathinaikos",
-        "tarfin"
-      ],
-      "title": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti"
-    },
     {
       "ts": 1798609703.959711,
       "kw": [
@@ -1130,17 +1121,13 @@
     "1433": 1798641230.3121073,
     "breaking-20": 1798660852.1324022,
     "1739": 1798652385.071456,
-    "breaking-22": 1798583461.0839515,
+    "breaking-22": 1798669432.034451,
     "breaking-13": 1798550333.224022,
     "breaking-21": 1798580706.6895359
   },
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798496885.8,
-        "feed"
-      ],
       [
         1798520818.6,
         "story"
@@ -1400,6 +1387,14 @@
       [
         1798666941.2,
         "feed"
+      ],
+      [
+        1798669530.3,
+        "feed"
+      ],
+      [
+        1798669711.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1414,20 +1409,16 @@
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "18b3a1eeb7",
+    "last_tagset": "facfe71f0c",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798580653.4,
-        "1594f25aa4fb1b66"
-      ],
       [
         1798583241.3,
         "5d55d9f2b8ab539a"
@@ -1499,6 +1490,10 @@
       [
         1798666941.2,
         "cb8b8dbd5570f8a9"
+      ],
+      [
+        1798669530.3,
+        "352172435963fdb3"
       ]
     ],
     "cooldown_warmup": true,
@@ -1933,8 +1928,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 6,
-      "other": 4
+      "publish": 13,
+      "other": 6
     }
   },
   "video_specials": {
@@ -2561,7 +2556,8 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 2
+        "onay": 4,
+        "duzeltme": 1
       }
     },
     "listeler": [
@@ -2569,6 +2565,23 @@
         "gun": "2026-12-31",
         "maclar": [
           "fenerbahçetarfin6465nesibeaydınokullarıfenerbahçetarfin6465nesibeaydınokulları"
+        ]
+      },
+      {
+        "gun": "2026-12-31",
+        "maclar": [
+          "anadoluefes10175fcbarcelonaanadoluefes10175fcbarcelona",
+          "astonvilla25liverpoolastonvilla25liverpool",
+          "bayernmunich7274besiktasbayernmunich7274besiktas",
+          "coventry13brentfordcoventry13brentford",
+          "crystalpalace02bournemouthcrystalpalace02bournemouth",
+          "fulham12arsenalfulham12arsenal",
+          "ldlcasvel83109olympiacosldlcasvel83109olympiacos",
+          "manunited20sunderlandmanunited20sunderland",
+          "newcastle22notforestnewcastle22notforest",
+          "paris7380crvenazvezdaparis7380crvenazvezda",
+          "virtusbologna84100milanvirtusbologna84100milan",
+          "ıpswichtown04chelseaipswichtown04chelsea"
         ]
       }
     ],
@@ -2582,6 +2595,16 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları: 30 Aralık Çarşamba"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2779,6 +2802,11 @@
       "18248778604315803",
       "17922526482259730",
       1798583416.8
+    ],
+    [
+      "18492562390118745",
+      "17925999762494116",
+      1798669711.3
     ]
   ],
   "yarin": {
@@ -2792,10 +2820,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798496896.9,
-        "ok"
-      ],
       [
         1798523286.7,
         "ok"
@@ -2918,6 +2942,10 @@
       ],
       [
         1798666957.6,
+        "ok"
+      ],
+      [
+        1798669715.0,
         "ok"
       ]
     ],
