@@ -302,19 +302,11 @@
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-ilk-ayrilik-bir-adim-uzakta-kulup-ve-oyuncu-arasinda-gorusmeler-basladi-435582",
     "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-fenerbahceden-transfer-aciklamasi-435590",
-    "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve"
+    "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve",
+    "https://www.aa.com.tr/tr/spor/nba-all-star-oylamasinda-ilk-sonuclar-aciklandi/4175040",
+    "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir",
-      "title_orig": "Okan Buruk 750 dakika oynatmadı olanlar oldu! Galatasaray'da zorunlu ayrılık, mecbur kaldı",
-      "sum": "Galatasaray forması giyen 19 yaşındaki Arda Ünyay, sözleşmesindeki özel bir maddeye göre yeterli süre bulamazsa serbest kalma durumu nedeniyle takımdan ayrılabilir. Genç futbolcu bu sezon sarı-kırmızılı ekipte hiç resmi maça çıkmadı. 2028 y",
-      "link": "https://www.ntvspor.net/futbol/galeri-okan-buruk-750-dakika-oynatmadi-olanlar-oldu-galatasarayda-zorunlu-ayrilik-mecbur-kaldi-435555",
-      "img": "https://images.ntvspor.net/images/mn235n2n53-904068.jpg",
-      "d": "2026-12-29"
-    },
     {
       "category": "AVRUPA",
       "source": "Sözcü Spor",
@@ -493,6 +485,16 @@
       "link": "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve",
       "img": "https://iaaspr.tmgrup.com.tr/d20c30/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/29/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve-1798573992871.jpeg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Fotomaç",
+      "title": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
+      "title_orig": "Fenerbahçe'ye 1.95'lik dev santrafor! Sarı-lacivertliler transfer için kesenin ağzını açtı",
+      "sum": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
+      "link": "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
+      "img": "https://iaftm.tmgrup.com.tr/1a3ca0/1200/675/0/69/1155/720?u=https://iftm.tmgrup.com.tr/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti-1798578485407.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -575,15 +577,15 @@
     },
     "2026-12-30": {
       "reels": 2,
-      "posts": 1,
+      "posts": 2,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-30T08:42:51.959699+03:00",
+  "last_post_iso": "2026-12-30T09:12:55.218191+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotomaç",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -947,6 +949,20 @@
         "özen"
       ],
       "title": "Beşiktaş'tan Vaclav Cerny kararı! Önder Özen ile görüştü ve..."
+    },
+    {
+      "ts": 1798611439.4481533,
+      "kw": [
+        "açtı",
+        "ağzını",
+        "fenerbahçe",
+        "kesenin",
+        "lacivertliler",
+        "santrafor",
+        "sarı",
+        "transfer"
+      ],
+      "title": "Fenerbahçe'ye 1.95'lik dev santrafor! Sarı-lacivertliler transfer için kesenin ağzını açtı"
     }
   ],
   "posted_scores": [
@@ -991,7 +1007,7 @@
     "1427": 1798554497.0298555,
     "1912": 1798571609.5885885,
     "0542": 1798609372.474799,
-    "0612": 1798524774.6168694,
+    "0612": 1798611175.2284806,
     "1242": 1798548172.7932115,
     "1512": 1798557183.8393931,
     "1524": 1798557900.285287,
@@ -1034,10 +1050,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798438632.7,
-        "feed"
-      ],
       [
         1798438804.3,
         "story"
@@ -1321,6 +1333,10 @@
       [
         1798609698.1,
         "feed"
+      ],
+      [
+        1798611439.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1335,20 +1351,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "d6bdc87b74",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798524945.6,
-        "e42772ec17cb08c6"
-      ],
       [
         1798526305.8,
         "358ddfc4d6d9638e"
@@ -1420,6 +1432,10 @@
       [
         1798609698.1,
         "15dab611d00e95ed"
+      ],
+      [
+        1798611439.2,
+        "0f019658604f28ab"
       ]
     ],
     "cooldown_warmup": true,
@@ -1454,13 +1470,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Real Madridli futbolcu Yan Diomande, Fildişi Sahili'ndeki bir konserde saldırıya uğradı",
-      "s": "Real Madrid forması giyen 20 yaşındaki futbolcu Yan Diomande, ülkesi Fildişi Sahili'nin Abidjan kentindeki bir konserde güvenlik zafiyeti nedeniyle zor anlar yaşadı. VIP bölümüne giren kişiler Diomande'nin tişörtünü yırttı ve kolyesini çalm",
-      "c": "AVRUPA",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi",
@@ -1803,6 +1812,13 @@
       "s": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
+      "s": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
+      "c": "TRANSFER",
+      "src": "Fotomaç"
     }
   ],
   "meta_api_calls": {
@@ -1850,8 +1866,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 24,
-      "other": 14
+      "publish": 28,
+      "other": 15
     }
   },
   "video_specials": {
@@ -2474,7 +2490,7 @@
         }
       },
       "2026-12-30": {
-        "onay": 6,
+        "onay": 7,
         "engel": 1,
         "duzeltme": 1
       }
@@ -2541,6 +2557,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2889,6 +2910,10 @@
       [
         1798609730.5,
         "ok"
+      ],
+      [
+        1798611442.9,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3102,6 +3127,12 @@
         "id": "iddiabesiktasyabancikontenjaniniacmakicinvaclavcernydenkendisinekulupbulmasiniis",
         "t": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
         "s": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
+        "d": "2026-12-30"
+      },
+      {
+        "id": "iddiafenerbahcenintransferlistesindekidionbeljoicindinamozagreb40milyoneuroistiy",
+        "t": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
+        "s": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
         "d": "2026-12-30"
       }
     ],
