@@ -324,19 +324,10 @@
     "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
     "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
     "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200",
-    "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434"
+    "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi"
   ],
   "today_items": [
-    {
-      "category": "MİLLİ TAKIM",
-      "source": "AjansSpor",
-      "title": "Sabri Sarıoğlu'nun acı günü",
-      "title_orig": "Sabri Sarıoğlu'nun acı günü!",
-      "sum": "Eski futbolcu ve teknik direktör Sabri Sarıoğlu'nun babası Cemil Sarıoğlu hayatını kaybetti. Galatasaray Kulübü, eski kaptanı için taziye mesajı yayınladı. Cemil Sarıoğlu'nun cenazesi ikindi namazının ardından Yıldız Tabya Durak Camii'nden ",
-      "link": "https://ajansspor.com/haber/sabri-sarioglunun-aci-gunu-742442",
-      "img": "https://cdn.ajansspor.com/ajansspor/photo/2026/12/24fadc3b-6782-47a2-8203-948622e9b3b3.jpg",
-      "d": "2026-12-29"
-    },
     {
       "category": "NBA",
       "source": "A Spor",
@@ -507,6 +498,16 @@
       "sum": "A Milli Kadın Voleybol Takımı, FIVB Milletler Ligi ve Avrupa Şampiyonası'nda altın madalya kazandı. Daniele Santarelli'nin çalıştırdığı milliler, Milletler Ligi finallerinde Brezilya'yı 3-1 yenerek organizasyonda ikinci kez şampiyon oldu. A",
       "link": "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
+      "title_orig": "Trabzonspor'dan Joe Willock hamlesi! Beşiktaş ile yarışa girdi",
+      "sum": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
+      "link": "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi",
+      "img": "https://iaaspr.tmgrup.com.tr/9709d4/1200/1200/147/0/680/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi-1798641309119.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -589,15 +590,15 @@
     },
     "2026-12-30": {
       "reels": 6,
-      "posts": 5,
+      "posts": 6,
       "stories": 9,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T16:24:58.256545+03:00",
+  "last_post_iso": "2026-12-30T17:33:50.310552+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "KADIN VOLEYBOLU",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -710,17 +711,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798554870.7429152,
-      "kw": [
-        "alanyaspor",
-        "metehan",
-        "mimaroğlu",
-        "resmen",
-        "transferini"
-      ],
-      "title": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu!"
-    },
     {
       "ts": 1798555532.0356858,
       "kw": [
@@ -1020,6 +1010,18 @@
         "yılında"
       ],
       "title": "2026 yılında dünya voleyboluna Türkiye damgası"
+    },
+    {
+      "ts": 1798641776.7996233,
+      "kw": [
+        "beşiktaş",
+        "girdi",
+        "hamlesi",
+        "trabzonspor",
+        "willock",
+        "yarışa"
+      ],
+      "title": "Trabzonspor'dan Joe Willock hamlesi! Beşiktaş ile yarışa girdi"
     }
   ],
   "posted_scores": [
@@ -1095,7 +1097,7 @@
     "0724": 1798615498.354707,
     "1212": 1798632786.904248,
     "1603": 1798560233.2684958,
-    "1433": 1798554904.394946,
+    "1433": 1798641230.3121073,
     "breaking-20": 1798575999.8327975,
     "1739": 1798566402.1298432,
     "breaking-22": 1798583461.0839515,
@@ -1106,10 +1108,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798468754.4,
-        "story"
-      ],
       [
         1798469421.7,
         "feed"
@@ -1377,6 +1375,10 @@
       [
         1798641131.3,
         "story"
+      ],
+      [
+        1798641776.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1391,20 +1393,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "7b5f600300",
+    "last_tagset": "6cde572b1e",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798551095.0,
-        "1cbfedd7bc2e047a"
-      ],
       [
         1798555531.7,
         "0c80604216789242"
@@ -1480,6 +1478,10 @@
       [
         1798637380.3,
         "71f5ef13e91fc943"
+      ],
+      [
+        1798641776.7,
+        "87cbf4641a755dd6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1514,13 +1516,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Kayserispor'da Ömer Erdoğan imzayı attı",
-      "s": "Trendyol 1. Lig ekiplerinden Metro Holding Kayserispor, teknik direktör Ömer Erdoğan ile 1,5 yıllık anlaşmaya vardı. Kulüpten yapılan açıklamada, \"Hedefimiz belli, inancımız tamdır, bu şehre şampiyonluk yaşatmak\" ifadeleri kullanıldı. Yönet",
-      "c": "SÜPER LİG",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Gaziantep FK, boşta olan Mauro Icardi ile transfer görüşmesi yapıyor",
@@ -1863,6 +1858,13 @@
       "s": "A Milli Kadın Voleybol Takımı, FIVB Milletler Ligi ve Avrupa Şampiyonası'nda altın madalya kazandı. Daniele Santarelli'nin çalıştırdığı milliler, Milletler Ligi finallerinde Brezilya'yı 3-1 yenerek organizasyonda ikinci kez şampiyon oldu. A",
       "c": "KADIN VOLEYBOLU",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
+      "s": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1910,8 +1912,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 91,
-      "other": 38
+      "publish": 95,
+      "other": 39
     }
   },
   "video_specials": {
@@ -2534,10 +2536,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 21,
+        "onay": 22,
         "engel": 4,
         "duzeltme": 1,
-        "ikinci": 13
+        "ikinci": 14
       }
     },
     "listeler": [
@@ -2694,6 +2696,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "2026 yılında dünya voleyboluna Türkiye damgası"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2703,10 +2710,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798551135.8,
-        "1874859727059773"
-      ],
       [
         1798555551.1,
         "2342124213236049"
@@ -2730,6 +2733,10 @@
       [
         1798637419.9,
         "3612237132270680"
+      ],
+      [
+        1798641809.4,
+        "1465733768878171"
       ]
     ]
   },
@@ -3032,6 +3039,10 @@
       [
         1798637427.8,
         "ok"
+      ],
+      [
+        1798641816.9,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3257,6 +3268,12 @@
         "id": "iddiagalatasaraynewcastleunitedvecrystalpalaceinistedigibarisalperyilmazidevrear",
         "t": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
         "s": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
+        "d": "2026-12-30"
+      },
+      {
+        "id": "iddiatrabzonspordanjoewillockhamlesibesiktasileyarisagirdi",
+        "t": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
+        "s": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
         "d": "2026-12-30"
       }
     ],
