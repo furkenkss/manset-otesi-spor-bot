@@ -323,19 +323,10 @@
     "https://www.sozcu.com.tr/galatasaray-besiktas-in-eski-yildizini-aliyor-p394949",
     "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
     "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
-    "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200"
+    "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200",
+    "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Galatasaray, sözleşmesini feshetmek istediği El Chadaille Bitshiabu için Leipzig ile anlaşamadı",
-      "title_orig": "Galatasaray yabancı olmadığı bir krizle karşı karşıya",
-      "sum": "Galatasaray, sezon başında Leipzig'ten kiraladığı El Chadaille Bitshiabu'nun sözleşmesini ara transfer döneminde feshetmek istiyor ancak Alman ekibiyle henüz anlaşma sağlanamadı. Leipzig, sarı-kırmızılıların oyuncuya yeni bir takım bulmasın",
-      "link": "https://www.ntvspor.net/futbol/galeri-dejavu-galatasaray-hic-de-yabanci-olmadigi-bir-krizle-karsi-karsiya-435573",
-      "img": "https://images.ntvspor.net/images/bitshiabu2-552195.JPG",
-      "d": "2026-12-29"
-    },
     {
       "category": "MİLLİ TAKIM",
       "source": "AjansSpor",
@@ -508,6 +499,14 @@
       "sum": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
       "link": "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200",
       "d": "2026-12-30"
+    },
+    {
+      "category": "KADIN VOLEYBOLU",
+      "source": "Anadolu Ajansı",
+      "title": "2026 yılında dünya voleyboluna Türkiye damgası",
+      "sum": "A Milli Kadın Voleybol Takımı, FIVB Milletler Ligi ve Avrupa Şampiyonası'nda altın madalya kazandı. Daniele Santarelli'nin çalıştırdığı milliler, Milletler Ligi finallerinde Brezilya'yı 3-1 yenerek organizasyonda ikinci kez şampiyon oldu. A",
+      "link": "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -591,14 +590,14 @@
     "2026-12-30": {
       "reels": 6,
       "posts": 5,
-      "stories": 8,
+      "stories": 9,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T16:24:58.256545+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "KADIN VOLEYBOLU",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1009,6 +1008,18 @@
         "yılmaz"
       ],
       "title": "Barış Alper Yılmaz, Ada radarında! Galatasaray kararını verdi"
+    },
+    {
+      "ts": 1798641131.476143,
+      "kw": [
+        "2026",
+        "damgası",
+        "dünya",
+        "türkiye",
+        "voleyboluna",
+        "yılında"
+      ],
+      "title": "2026 yılında dünya voleyboluna Türkiye damgası"
     }
   ],
   "posted_scores": [
@@ -1050,7 +1061,7 @@
     "breaking-06": 1798611827.7040274,
     "1324": 1798637098.2585022,
     "breaking-14": 1798640625.5802417,
-    "1427": 1798554497.0298555,
+    "1427": 1798640869.6137857,
     "1912": 1798571609.5885885,
     "0542": 1798609372.474799,
     "0612": 1798611175.2284806,
@@ -1095,10 +1106,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798468038.0,
-        "story"
-      ],
       [
         1798468754.4,
         "story"
@@ -1366,6 +1373,10 @@
       [
         1798637380.3,
         "feed"
+      ],
+      [
+        1798641131.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1503,13 +1514,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "İddia: Galatasaray'da Barış Alper Yılmaz'a Napoli kancası. Noa Lang takası gündemde",
-      "s": "İtalyan basınında yer alan haberlere göre Napoli, Galatasaray'da forma giyen Barış Alper Yılmaz'ı kadrosuna katmak için harekete geçti. Napoli'nin bu transfer için Noa Lang'i takas formülüne dahil edebileceği ve Hollandalı futbolcuyu bonser",
-      "c": "SÜPER LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Kayserispor'da Ömer Erdoğan imzayı attı",
@@ -1852,6 +1856,13 @@
       "s": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "2026 yılında dünya voleyboluna Türkiye damgası",
+      "s": "A Milli Kadın Voleybol Takımı, FIVB Milletler Ligi ve Avrupa Şampiyonası'nda altın madalya kazandı. Daniele Santarelli'nin çalıştırdığı milliler, Milletler Ligi finallerinde Brezilya'yı 3-1 yenerek organizasyonda ikinci kez şampiyon oldu. A",
+      "c": "KADIN VOLEYBOLU",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1899,8 +1910,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 86,
-      "other": 37
+      "publish": 91,
+      "other": 38
     }
   },
   "video_specials": {
@@ -2523,10 +2534,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 20,
+        "onay": 21,
         "engel": 4,
         "duzeltme": 1,
-        "ikinci": 12
+        "ikinci": 13
       }
     },
     "listeler": [
@@ -2678,6 +2689,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "2026 yılında dünya voleyboluna Türkiye damgası"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
