@@ -307,19 +307,10 @@
     "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
     "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
     "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
-    "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604"
+    "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
+    "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı",
-      "title_orig": "\"Takım dağılabilir\" demişti, korktuğu başına geliyor",
-      "sum": "Antalyaspor Başkanı Mustafa Ergün, kulübün toplam borcunun 105 milyon euroya ulaştığını ve aylık 1 milyon euroya ihtiyaç duyduklarını açıkladı. Ergün, \"Ocak ayında bir ödeme yapmazsak takım dağılacak\" dedi. Alacaklarını tahsil edemeyen 19 f",
-      "link": "https://www.ntvspor.net/futbol/galeri-baskanin-korktugu-basina-geliyor-takim-dagilabilir-demisti-2-futbolcu-idmana-cikmadi-435565",
-      "img": "https://images.ntvspor.net/images/mustafa-ergun-674499",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Anadolu Ajansı",
@@ -497,6 +488,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
       "img": "https://images.ntvspor.net/images/metin-ozturk-898670.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "FORMULA 1",
+      "source": "Sözcü Spor",
+      "title": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu",
+      "sum": "Uluslararası Otomobil Federasyonu (FIA) Başkanı Mohammed Ben Sulayem, Türkiye Grand Prix'sinin Formula 1 takvimine yeniden dahil edilmesiyle Cumhurbaşkanı Recep Tayyip Erdoğan'a verdiği sözü yerine getirdiğini belirtti. Ben Sulayem, Türkiye",
+      "link": "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19286294jpg-rsv_B6lOr0y6o0btDLNojA.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -580,14 +580,14 @@
     "2026-12-30": {
       "reels": 2,
       "posts": 4,
-      "stories": 4,
+      "stories": 5,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T10:24:57.788623+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "FORMULA 1",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -694,27 +694,12 @@
       "story_mac|22:30|virtus bologna|olimpia milano",
       "story_mac|22:45|paris basket|kizilyildiz",
       "story_mac|23:15|ipswich town|chelsea",
-      "matchday"
+      "matchday",
+      "daily_fixture_noon"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798535778.988036,
-      "kw": [
-        "avrupa",
-        "basketbol",
-        "bayern",
-        "beşiktaş",
-        "fuzul",
-        "konuk",
-        "ligi",
-        "münih",
-        "olacak",
-        "yarın"
-      ],
-      "title": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak"
-    },
     {
       "ts": 1798536619.9951556,
       "kw": [
@@ -993,6 +978,18 @@
         "öztürk"
       ],
       "title": "Verilen ceza sonrası Metin Öztürk'ten flaş tepki"
+    },
+    {
+      "ts": 1798622181.9344568,
+      "kw": [
+        "başkanı",
+        "formula",
+        "sulayem",
+        "sözünü",
+        "tuttu",
+        "verdiği"
+      ],
+      "title": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu"
     }
   ],
   "posted_scores": [
@@ -1046,7 +1043,7 @@
     "0742": 1798616566.0615175,
     "1727": 1798565302.8537557,
     "1827": 1798568882.4489236,
-    "0912": 1798535574.8926349,
+    "0912": 1798621973.066364,
     "1942": 1798573368.302035,
     "1039": 1798540793.1228635,
     "1127": 1798543668.926978,
@@ -1366,6 +1363,10 @@
       [
         1798619202.3,
         "story"
+      ],
+      [
+        1798622181.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1376,8 +1377,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798615498.4,
-      "usage": 33,
+      "ts": 1798621973.0,
+      "usage": 34,
       "total": 100
     },
     "last_tagset": "8169ce7157",
@@ -1499,13 +1500,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
-      "s": "Galatasaray Daikin Kadın Voleybol Takımımız, transfer çalışmaları kapsamında Sarah Franklin’i kadrosuna kattı. Kulübümüz, 2002 doğumlu Amerikalı smaçör ile sezonun kalanında sözleşme imzaladı. Profesyonel voleybol kariyerine LOVB Madison’da",
-      "c": "VOLEYBOL",
-      "src": "Galatasaray"
-    },
     {
       "d": "2026-12-28",
       "t": "Kocaelispor'da defans oyuncusu Uğur Kaan Yıldız'ın sözleşmesi uzatıldı",
@@ -1848,6 +1842,13 @@
       "s": "Galatasaray'ın eski ikinci başkanı Metin Öztürk, kendisine verilen ihtar cezasına sosyal medya hesabından tepki gösterdi. Öztürk açıklamasında, \"İsimler geçicidir, Galatasaray'ın değerleri kalıcıdır. Yönetim kurulu toplantısında ölmüş annem",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu",
+      "s": "Uluslararası Otomobil Federasyonu (FIA) Başkanı Mohammed Ben Sulayem, Türkiye Grand Prix'sinin Formula 1 takvimine yeniden dahil edilmesiyle Cumhurbaşkanı Recep Tayyip Erdoğan'a verdiği sözü yerine getirdiğini belirtti. Ben Sulayem, Türkiye",
+      "c": "FORMULA 1",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1895,8 +1896,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 46,
-      "other": 20
+      "publish": 50,
+      "other": 22
     }
   },
   "video_specials": {
@@ -2519,10 +2520,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 11,
+        "onay": 12,
         "engel": 1,
         "duzeltme": 1,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2629,6 +2630,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "Metin Öztürk'ten verilen cezaya ilişkin açıklama"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
