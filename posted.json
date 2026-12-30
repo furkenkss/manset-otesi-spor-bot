@@ -329,17 +329,11 @@
     "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
     "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
     "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji",
-    "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134"
+    "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134",
+    "https://www.aspor.com.tr/basketbol/2026/12/30/anadolu-efes-barcelona-canli-euroleague-20-hafta",
+    "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "CNN Türk Spor",
-      "title": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti",
-      "sum": "EuroLeague’in 20. haftasında Fenerbahçe Tarfin, evinde ağırladığı Panathinaikos’u 76-72 yendi. Sarunas Jasıkevıcıus yönetimindeki sarı-lacivertliler, bu sezon Avrupa’da iç sahada 12’de 12 yaparak toplamdaki 15’inci galibiyetini elde etti. K",
-      "link": "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -512,6 +506,14 @@
       "sum": "Gençlerbirliği, 31 yaşındaki Norveçli orta saha oyuncusu Morten Bjorlo'yu kadrosuna kattı. Kulüp, Bjorlo ile 1 yılı opsiyonlu olmak üzere 2,5 yıllık sözleşme imzaladı. Bjorlo, 2026-27 sezonunun ilk yarısında Tromso IL formasıyla çıktığı 14 ",
       "link": "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134",
       "d": "2026-12-30"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "CNN Türk Spor",
+      "title": "Javier Bardem'den Arda Güler övgüsü",
+      "sum": "Oscar ödüllü oyuncu Javier Bardem, Barbaros Tapan'a verdiği röportajda milli futbolcumuz Arda Güler hakkında \"Harika bir oyuncu\" ifadelerini kullandı. Atletico Madrid taraftarı olduğunu belirten Bardem, ailesindeki herkesin Real Madrid'i tu",
+      "link": "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -593,16 +595,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 8,
+      "reels": 9,
       "posts": 7,
       "stories": 11,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T19:43:30.975417+03:00",
+  "last_post_iso": "2026-12-30T20:39:45.069265+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "TRANSFER",
+  "last_source": "CNN Türk Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -716,18 +718,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798566362.9937658,
-      "kw": [
-        "galatasaray",
-        "karşı",
-        "karşıya",
-        "krizle",
-        "olmadığı",
-        "yabancı"
-      ],
-      "title": "Galatasaray yabancı olmadığı bir krizle karşı karşıya"
-    },
     {
       "ts": 1798569197.212611,
       "kw": [
@@ -1010,6 +1000,17 @@
         "transfer"
       ],
       "title": "Gençlerbirliği'nden orta sahaya transfer"
+    },
+    {
+      "ts": 1798652929.0965927,
+      "kw": [
+        "arda",
+        "bardem",
+        "güler",
+        "javier",
+        "övgüsü"
+      ],
+      "title": "Javier Bardem'den Arda Güler övgüsü"
     }
   ],
   "posted_scores": [
@@ -1087,7 +1088,7 @@
     "1603": 1798646738.020646,
     "1433": 1798641230.3121073,
     "breaking-20": 1798575999.8327975,
-    "1739": 1798566402.1298432,
+    "1739": 1798652385.071456,
     "breaking-22": 1798583461.0839515,
     "breaking-19": 1798486916.604288,
     "breaking-13": 1798550333.224022,
@@ -1096,10 +1097,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798480027.4,
-        "feed"
-      ],
       [
         1798482644.3,
         "story"
@@ -1359,6 +1356,10 @@
       [
         1798652224.8,
         "story"
+      ],
+      [
+        1798652921.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1373,24 +1374,16 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "08a93afb72",
+    "last_tagset": "2641508ce1",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798563007.0,
-        "4843295151d6e3f7"
-      ],
-      [
-        1798565575.4,
-        "d8d5950aa4366b9a"
-      ],
       [
         1798566984.9,
         "ac6832245460c989"
@@ -1462,6 +1455,10 @@
       [
         1798649330.8,
         "93da359b21981971"
+      ],
+      [
+        1798652921.6,
+        "47297ba5f873bee9"
       ]
     ],
     "cooldown_warmup": true,
@@ -1496,13 +1493,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Ve Orban için Amedspor'dan beklenen transfer açıklaması sonunda geldi",
-      "s": "Amedspor forması giyen Gift Orban'ın takımdan ayrılacağına yönelik transfer iddialarına yönetimden yanıt geldi. Yeşil-kırmızılı kulüp, Nijeryalı futbolcuyu göndermeye niyetlerinin olmadığını belirterek ayrılık iddialarını doğrulamadı. 24 ya",
-      "c": "TRANSFER",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Serkan Emrecan Terzi, Sarıyer’de",
@@ -1845,6 +1835,13 @@
       "s": "Gençlerbirliği, 31 yaşındaki Norveçli orta saha oyuncusu Morten Bjorlo'yu kadrosuna kattı. Kulüp, Bjorlo ile 1 yılı opsiyonlu olmak üzere 2,5 yıllık sözleşme imzaladı. Bjorlo, 2026-27 sezonunun ilk yarısında Tromso IL formasıyla çıktığı 14",
       "c": "TRANSFER",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Javier Bardem'den Arda Güler övgüsü",
+      "s": "Oscar ödüllü oyuncu Javier Bardem, Barbaros Tapan'a verdiği röportajda milli futbolcumuz Arda Güler hakkında \"Harika bir oyuncu\" ifadelerini kullandı. Atletico Madrid taraftarı olduğunu belirten Bardem, ailesindeki herkesin Real Madrid'i tu",
+      "c": "AVRUPA",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1892,8 +1889,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 116,
-      "other": 47
+      "publish": 120,
+      "other": 48
     }
   },
   "video_specials": {
@@ -2516,10 +2513,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 27,
+        "onay": 28,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 19
+        "ikinci": 20
       }
     },
     "listeler": [
@@ -2717,6 +2714,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Javier Bardem'den Arda Güler övgüsü"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3049,6 +3051,10 @@
       ],
       [
         1798649349.7,
+        "ok"
+      ],
+      [
+        1798652936.9,
         "ok"
       ]
     ],
