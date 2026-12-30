@@ -337,18 +337,10 @@
     "https://ajansspor.com/haber/galatasarayin-yildizi-sampiyonlar-liginde-en-iyi-ilk-5te-742562",
     "https://www.aspor.com.tr/basketbol/2026/12/30/bayern-munih-besiktas-fuzul-canli-euroleague-20-hafta",
     "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
-    "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643"
+    "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
+    "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi"
   ],
   "today_items": [
-    {
-      "category": "FORMULA 1",
-      "source": "Sözcü Spor",
-      "title": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu",
-      "sum": "Uluslararası Otomobil Federasyonu (FIA) Başkanı Mohammed Ben Sulayem, Türkiye Grand Prix'sinin Formula 1 takvimine yeniden dahil edilmesiyle Cumhurbaşkanı Recep Tayyip Erdoğan'a verdiği sözü yerine getirdiğini belirtti. Ben Sulayem, Türkiye",
-      "link": "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19286294jpg-rsv_B6lOr0y6o0btDLNojA.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "TRANSFER",
       "source": "NTV Spor",
@@ -517,6 +509,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
       "img": "https://images.ntvspor.net/images/94678-243804.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "A Spor",
+      "title": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi",
+      "title_orig": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş! Bayern Münih'i deplasmanda devirdi",
+      "sum": "EuroLeague'in 20. haftasında Beşiktaş Fuzul, deplasmanda karşılaştığı Bayern Münih'i 74-72 yendi. Üçüncü periyodu 10 sayı geride kapatan Beşiktaş, Anthony Brown'ın son saniye basketiyle maçı kazandı. Beşiktaş'ta Scottie Wilbekin 14 sayıyla ",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
+      "img": "https://iaaspr.tmgrup.com.tr/6567ab/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2026/12/31/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi-1798665028108.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -604,16 +606,16 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-30T23:39:55.861338+03:00",
+  "last_post_iso": "2026-12-31T00:37:43.620133+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1033,6 +1035,22 @@
         "sürpriz"
       ],
       "title": "Beşiktaş'tan stopere sürpriz hamle: Galatasaray'ın da listesinde yer alıyor"
+    },
+    {
+      "ts": 1798666947.2105412,
+      "kw": [
+        "bayern",
+        "beşiktaş",
+        "deplasmanda",
+        "devirdi",
+        "dönüş",
+        "fuzul",
+        "geri",
+        "münih",
+        "müthiş",
+        "saniyede"
+      ],
+      "title": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş! Bayern Münih'i deplasmanda devirdi"
     }
   ],
   "posted_scores": [
@@ -1103,7 +1121,7 @@
     "breaking-18": 1798655025.0321238,
     "1834": 1798655689.960906,
     "2022": 1798662210.1025524,
-    "2137": 1798580279.6685164,
+    "2137": 1798666663.6215262,
     "2223": 1798583041.2648017,
     "0633": 1798612429.696763,
     "0724": 1798615498.354707,
@@ -1119,14 +1137,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798492867.5,
-        "story"
-      ],
-      [
-        1798494090.4,
-        "feed"
-      ],
       [
         1798496885.8,
         "feed"
@@ -1386,6 +1396,10 @@
       [
         1798665580.4,
         "story"
+      ],
+      [
+        1798666941.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1400,14 +1414,14 @@
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "d6bdc87b74",
+    "last_tagset": "18b3a1eeb7",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
       [
@@ -1481,6 +1495,10 @@
       [
         1798663481.3,
         "547f660607d8f203"
+      ],
+      [
+        1798666941.2,
+        "cb8b8dbd5570f8a9"
       ]
     ],
     "cooldown_warmup": true,
@@ -1513,15 +1531,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Juventus'un Kenan Yıldız'ı satması halinde Fenerbahçeli Mason Greenwood'u transfer edeceği öne sürüldü",
-      "s": "Juventus forması giyen Kenan Yıldız'ın PSG'ye transfer olması durumunda, İtalyan kulübünün Fenerbahçe'nin oyuncusu Mason Greenwood'u gündemine alabileceği iddia edildi. PSG'nin Kenan Yıldız için 100 milyon euroyu gözden çıkardığı belirtilir",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor",
@@ -1864,6 +1875,13 @@
       "s": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi",
+      "s": "EuroLeague'in 20. haftasında Beşiktaş Fuzul, deplasmanda karşılaştığı Bayern Münih'i 74-72 yendi. Üçüncü periyodu 10 sayı geride kapatan Beşiktaş, Anthony Brown'ın son saniye basketiyle maçı kazandı. Beşiktaş'ta Scottie Wilbekin 14 sayıyla",
+      "c": "BASKETBOL",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1915,14 +1933,11 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 3,
-      "other": 2
+      "publish": 6,
+      "other": 3
     }
   },
   "video_specials": {
-    "2026-12-22": [
-      "standings"
-    ],
     "2026-12-23": [],
     "2026-12-24": [
       "siralama_gol"
@@ -1934,7 +1949,8 @@
     "2026-12-29": [
       "siralama_puan"
     ],
-    "2026-12-30": []
+    "2026-12-30": [],
+    "2026-12-31": []
   },
   "media_licenses": [
     {
@@ -2545,7 +2561,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 1
+        "onay": 2
       }
     },
     "listeler": [
@@ -2561,6 +2577,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Günün özeti"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2772,10 +2793,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798494110.7,
-        "ok"
-      ],
-      [
         1798496896.9,
         "ok"
       ],
@@ -2898,27 +2915,31 @@
       [
         1798652936.9,
         "ok"
+      ],
+      [
+        1798666957.6,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
     "channel": "6b2f8ecf01be4a856c054f69",
     "handle": "mansetotesispor",
     "analiz": {
-      "date": "2026-12-30",
-      "notes": "1. Metne doğrudan haberin öznesi veya en kritik gelişmeyle başlayın; giriş cümlesini gereksiz bağlaçlardan ve dolaylı anlatımdan arındırın.\n\n2. Cümleleri 20 kelimeyi geçmeyecek şekilde kısa tutun; tek bir tweet içinde en fazla iki ana bilgiye yer vererek okurun odaklanmasını kolaylaştırın.\n\n3. Yorum veya tahmin yerine yalnızca somut veriye (skor, istatistik, resmi açıklama) odaklanın; okurun \"ne oldu?\" sorusuna yanıt veren en güncel detayı ilk cümlede vurgulayın.\n\n4. Okurun bugün spora ve canlı sonuçlara yönelik yoğun ilgisini göz önünde bulundurarak, metinlerde \"sonuç\" ve \"program\" gibi pratik bilgileri, uzun analizlerin önüne geçirin.",
+      "date": "2026-12-31",
+      "notes": "1. Metne doğrudan haberin öznesi veya en kritik verisiyle başlayın; giriş cümlesini okurun merakını giderecek net bir bilgiyle kurun.\n\n2. Cümleleri kısa ve yalın tutun; bir tweet içerisinde tek bir ana fikre odaklanarak okurun bilgiyi saniyeler içinde tüketmesini sağlayın.\n\n3. Okurun bugün en çok aradığı güncel verileri (puan durumu, maç saati, resmi sonuç) ön plana çıkarın; yorum veya süslü ifadeler yerine doğrudan rakamsal gerçeklere yer verin.\n\n4. Haberin kaynağına sadık kalın; veride bulunmayan bir tahminde bulunmayın, olayları olduğu gibi aktarın ve metni gereksiz detaylardan arındırın.",
       "trends": [
-        "anne yarısı 14. bölüm (200+)",
-        "west ham (100+)",
-        "swansea city (100+)",
-        "tv 8 canlı izle (200+)",
-        "championship (100+)",
-        "benfica (2000+)",
-        "pl (200+)",
-        "altay sk (200+)",
-        "eurocup (100+)",
-        "everton (500+)"
+        "resmi gazete (2000+)",
+        "ingiltere ligi (200+)",
+        "euroleague puan durumu (2000+)",
+        "florian thauvin (200+)",
+        "masterchef bahar nereli (100+)",
+        "premier lig (2000+)",
+        "new year's eve (500+)",
+        "إيبسويتش تاون ضد تشيلسي (100+)",
+        "rangers (100+)",
+        "tv 8 canli (100+)"
       ],
-      "measured": 16
+      "measured": 13
     }
   },
   "weekly_quiz": {
