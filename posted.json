@@ -308,17 +308,10 @@
     "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
     "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
     "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
-    "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895"
+    "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895",
+    "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi",
-      "sum": "Trabzon'un Yomra ilçesi Kaşüstü Mahallesi'ndeki Selvi Sokak'ın ismi, belediye meclisi kararıyla Mohamed Salah Caddesi olarak değiştirildi. Caddeye Salah'ın 10 numaralı Trabzonspor formalı portresi, imzası ve kulüp logolarının yer aldığı pan",
-      "link": "https://www.aa.com.tr/tr/spor/trabzonsporun-yildizi-muhammed-salahin-ismi-yasadigi-sokaga-verildi/4174641",
-      "d": "2026-12-29"
-    },
     {
       "category": "AVRUPA",
       "source": "Fotospor",
@@ -497,6 +490,15 @@
       "link": "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19286294jpg-rsv_B6lOr0y6o0btDLNojA.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "NTV Spor",
+      "title": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı",
+      "sum": "Hakan Çalhanoğlu, sezon sonunda sözleşmesi bitecek olan kulübü Inter ile yeni kontrat konusunda anlaşmaya vardı. İtalyan basınında yer alan bilgilere göre, milli futbolcunun sözleşmesi bir yıllık uzatma opsiyonuyla 2030 yılına kadar geçerli",
+      "link": "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609",
+      "img": "https://images.ntvspor.net/images/hakan-calhanoglu-930021.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -578,16 +580,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 2,
+      "reels": 3,
       "posts": 4,
       "stories": 5,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T10:24:57.788623+03:00",
+  "last_post_iso": "2026-12-30T12:24:48.547283+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "FORMULA 1",
+  "last_source": "NTV Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -990,6 +992,22 @@
         "verdiği"
       ],
       "title": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu"
+    },
+    {
+      "ts": 1798622974.6827219,
+      "kw": [
+        "artık",
+        "duyuru",
+        "evet",
+        "hakan",
+        "hazırlandı",
+        "kaldı",
+        "resmi",
+        "sadece",
+        "sözleşmesi",
+        "çalhanoğlu"
+      ],
+      "title": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı"
     }
   ],
   "posted_scores": [
@@ -1051,7 +1069,7 @@
     "2117": 1798579068.7976952,
     "1313": 1798550035.28914,
     "breaking-08": 1798619056.7815912,
-    "0924": 1798536291.7910707,
+    "0924": 1798622688.548762,
     "breaking-10": 1798539862.585172,
     "1139": 1798544383.903727,
     "breaking-12": 1798547030.3366117,
@@ -1076,14 +1094,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798449474.6,
-        "story"
-      ],
-      [
-        1798450117.4,
-        "feed"
-      ],
       [
         1798453548.2,
         "feed"
@@ -1367,6 +1377,10 @@
       [
         1798622181.7,
         "story"
+      ],
+      [
+        1798622968.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1381,14 +1395,14 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "8a08320daa",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1466,6 +1480,10 @@
       [
         1798615747.6,
         "058fea55651dc5b2"
+      ],
+      [
+        1798622968.1,
+        "6336bc046c11409f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1500,13 +1518,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Kocaelispor'da defans oyuncusu Uğur Kaan Yıldız'ın sözleşmesi uzatıldı",
-      "s": "Kocaelispor, kulübün X hesabından yaptığı açıklamada, \"Futbolcumuzun sözleşmesi, 2028-2029 sezonunun sonuna kadar uzatılmıştır. Birlikte nice başarılara Uğur Kaan.\" ifadesine yer verdi. 24 yaşındaki futbolcu ile imzalanan sözleşmede yer ala",
-      "c": "TRANSFER",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-28",
       "t": "Fenerbahçe'nin Antalya kampı kadrosu açıklandı",
@@ -1849,6 +1860,13 @@
       "s": "Uluslararası Otomobil Federasyonu (FIA) Başkanı Mohammed Ben Sulayem, Türkiye Grand Prix'sinin Formula 1 takvimine yeniden dahil edilmesiyle Cumhurbaşkanı Recep Tayyip Erdoğan'a verdiği sözü yerine getirdiğini belirtti. Ben Sulayem, Türkiye",
       "c": "FORMULA 1",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı",
+      "s": "Hakan Çalhanoğlu, sezon sonunda sözleşmesi bitecek olan kulübü Inter ile yeni kontrat konusunda anlaşmaya vardı. İtalyan basınında yer alan bilgilere göre, milli futbolcunun sözleşmesi bir yıllık uzatma opsiyonuyla 2030 yılına kadar geçerli",
+      "c": "TRANSFER",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1896,8 +1914,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 50,
-      "other": 22
+      "publish": 54,
+      "other": 23
     }
   },
   "video_specials": {
@@ -2520,10 +2538,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 12,
+        "onay": 13,
         "engel": 1,
         "duzeltme": 1,
-        "ikinci": 2
+        "ikinci": 3
       }
     },
     "listeler": [
@@ -2635,6 +2653,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2667,6 +2690,10 @@
       [
         1798555551.1,
         "2342124213236049"
+      ],
+      [
+        1798623007.3,
+        "1723593286147984"
       ]
     ]
   },
@@ -2852,14 +2879,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798442966.6,
-        "ok"
-      ],
-      [
-        1798450123.9,
-        "ok"
-      ],
-      [
         1798453584.5,
         "ok"
       ],
@@ -2981,6 +3000,10 @@
       ],
       [
         1798615751.1,
+        "ok"
+      ],
+      [
+        1798623014.8,
         "ok"
       ]
     ],
