@@ -501,7 +501,7 @@ def _answer_currency(article: dict, title: str) -> bool:
 
 def valid_summary(new: str, text: str) -> str:
     """Gemini'nin açıklamasından yayınlanabilecek kısım: metinde olmayan sayı/özel ad taşıyan ve dolgu cümleler atılır.
-    Kalan çok kısaysa ""."""
+    Kalan çok kısaysa ya da atılan İLK cümleyse "" (eski özet kalır): sonrakiler öznesini ilk cümleden alır (30.12.2026)."""
     if _nh._MOJIBAKE_RE.search(new):
         return ""
     low = _nh._tr_lower(text)
@@ -511,6 +511,8 @@ def valid_summary(new: str, text: str) -> str:
                    if len(w) >= 3 and w[0].isupper() and not _nh._stem_in(w, low, w.isupper())]
         if unknown or _FILLER_RE.search(sentence) or not _nh._numbers(sentence) <= _nh._numbers(text):
             print(f"[ANLAŞILIRLIK] açıklama cümlesi atıldı ({', '.join(unknown) or 'sayı/dolgu'}): {sentence[:90]}")
+            if not kept:
+                return ""
             continue
         kept.append(sentence)
     out = " ".join(kept).strip()

@@ -10,7 +10,7 @@ import isimsiz  # noqa: E402
 TEXT = ('Başkan, sosyal medya hesabından açıklama yaptı. Yıldırım, "Hatalarımızı düzelteceğiz. Eksiklerimizi '
         'biliyoruz ve çalışıyoruz" ifadelerini kullandı. Samsunspor 14 puanla 12. sırada yer alıyor.')
 for limit in (1100, 280, 150):
-    out = bot.fit_clean_summary(TEXT, max_chars=limit, wrap_width=42, max_lines=30, prefer_facts=True)
+    out = bot.fit_clean_summary(TEXT, max_chars=limit, wrap_width=42, max_lines=30)
     assert out and out.count('"') % 2 == 0, (limit, out)
     assert "Eksiklerimizi" not in out or 'Yıldırım, "Hatalarımızı' in out, (limit, out)
 assert bot.split_turkish_sentences('Kulüp duyurdu. Hoca, "Yarım kalan söz. Devamı yok') == ["Kulüp duyurdu."]
