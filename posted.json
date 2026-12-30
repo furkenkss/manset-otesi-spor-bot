@@ -578,7 +578,7 @@
     "2026-12-30": {
       "reels": 2,
       "posts": 4,
-      "stories": 3,
+      "stories": 4,
       "breaking": 0
     }
   },
@@ -679,7 +679,20 @@
       "daily_scores_story"
     ],
     "2026-12-30": [
-      "nba_results"
+      "nba_results",
+      "story_mac|20:30|anadolu efes|barcelona",
+      "story_mac|22:00|bayern munih|besiktas fuzul",
+      "story_mac|22:30|coventry city|brentford",
+      "story_mac|22:30|crystal palace|afc bournemouth",
+      "story_mac|22:30|fulham|arsenal",
+      "story_mac|22:30|man united|sunderland",
+      "story_mac|22:30|newcastle united|nott forest",
+      "story_mac|23:15|aston villa|liverpool",
+      "story_mac|22:00|asvel|olympiakos",
+      "story_mac|22:30|virtus bologna|olimpia milano",
+      "story_mac|22:45|paris basket|kizilyildiz",
+      "story_mac|23:15|ipswich town|chelsea",
+      "matchday"
     ]
   },
   "used_legends": [],
@@ -1029,7 +1042,7 @@
     "1524": 1798557900.285287,
     "breaking-16": 1798561435.7046363,
     "1642": 1798562603.2104166,
-    "0742": 1798530169.6285117,
+    "0742": 1798616566.0615175,
     "1727": 1798565302.8537557,
     "1827": 1798568882.4489236,
     "0912": 1798535574.8926349,
@@ -1059,17 +1072,12 @@
     "1739": 1798566402.1298432,
     "breaking-22": 1798583461.0839515,
     "breaking-19": 1798486916.604288,
-    "breaking-07": 1798443602.9902928,
     "breaking-13": 1798550333.224022,
     "breaking-21": 1798580706.6895359
   },
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798442960.3,
-        "feed"
-      ],
       [
         1798444213.9,
         "story"
@@ -1353,6 +1361,10 @@
       [
         1798615747.6,
         "feed"
+      ],
+      [
+        1798616743.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1882,8 +1894,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 38,
-      "other": 18
+      "publish": 42,
+      "other": 19
     }
   },
   "video_specials": {
@@ -2506,7 +2518,7 @@
         }
       },
       "2026-12-30": {
-        "onay": 9,
+        "onay": 10,
         "engel": 1,
         "duzeltme": 1
       }
@@ -2540,6 +2552,23 @@
           "mavericks11599heatmavericks11599heat",
           "pacers120118clipperspacers120118clippers",
           "thunder116104bucksthunder116104bucks"
+        ]
+      },
+      {
+        "gun": "2026-12-30",
+        "maclar": [
+          "anadoluefesbarcelonaanadoluefesbarcelona",
+          "astonvillaliverpoolastonvillaliverpool",
+          "asvelolympiakosasvelolympiakos",
+          "bayernmünihbeşiktaşfuzulbayernmünihbeşiktaşfuzul",
+          "coventrycitybrentfordcoventrycitybrentford",
+          "crystalpalaceafcbournemouthcrystalpalaceafcbournemouth",
+          "fulhamarsenalfulhamarsenal",
+          "manunitedsunderlandmanunitedsunderland",
+          "newcastleunitednottforestnewcastleunitednottforest",
+          "parisbasketkızılyıldızparisbasketkızılyıldız",
+          "virtusbolognaolimpiamilanovirtusbolognaolimpiamilano",
+          "ıpswichtownchelseaipswichtownchelsea"
         ]
       }
     ],
@@ -2588,6 +2617,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
