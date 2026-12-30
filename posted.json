@@ -325,19 +325,11 @@
     "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
     "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200",
     "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434",
-    "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi"
+    "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi",
+    "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
+    "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "A Spor",
-      "title": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı",
-      "title_orig": "Alperen Şengün'den All-Star yarışında büyük başarı! Durant ve Jokic'i geride bıraktı",
-      "sum": "NBA All-Star 2027 oylamasının ilk sonuçları açıklandı. Houston Rockets forması giyen milli basketbolcu Alperen Şengün, 518 bin 560 oyla Batı Konferansı'nda 7. sırada yer alarak Kevin Durant ve Nikola Jokic'i geride bıraktı. Batı'da en çok o",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti",
-      "img": "https://iaaspr.tmgrup.com.tr/97670f/1200/1200/124/0/657/533?u=https://iaspr.tmgrup.com.tr/2026/12/29/alperen-sengunden-all-star-yarisinda-buyuk-basari-durant-ve-jokici-geride-birakti-1798571291080.jpeg",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -508,6 +500,14 @@
       "link": "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi",
       "img": "https://iaaspr.tmgrup.com.tr/9709d4/1200/1200/147/0/680/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi-1798641309119.jpeg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "CNN Türk Spor",
+      "title": "Efecan Karaca, Erciyes 38 FK'de",
+      "sum": "Erciyes 38 FK, SMS Grup Sarıyer'den ayrılan Efecan Karaca ile 1,5 yıllık anlaşmaya vardı. 37 yaşındaki sağ kanat oyuncusunun 2 Ocak'ta Antalya kampına katılarak resmi sözleşme imzalaması ve antrenmanlara başlaması bekleniyor. 3. Lig 3. Grup",
+      "link": "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -589,16 +589,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 6,
+      "reels": 7,
       "posts": 6,
       "stories": 9,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T17:33:50.310552+03:00",
+  "last_post_iso": "2026-12-30T18:12:56.830855+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -711,19 +711,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798555532.0356858,
-      "kw": [
-        "antalya",
-        "açıklaması",
-        "greenwood",
-        "kampında",
-        "konuştu",
-        "kupa",
-        "süper"
-      ],
-      "title": "Greenwood'dan Süper Kupa açıklaması! Antalya kampında konuştu"
-    },
     {
       "ts": 1798558167.8780434,
       "kw": [
@@ -1022,6 +1009,15 @@
         "yarışa"
       ],
       "title": "Trabzonspor'dan Joe Willock hamlesi! Beşiktaş ile yarışa girdi"
+    },
+    {
+      "ts": 1798643944.5339165,
+      "kw": [
+        "efecan",
+        "erciyes",
+        "karaca"
+      ],
+      "title": "Efecan Karaca, Erciyes 38 FK'de"
     }
   ],
   "posted_scores": [
@@ -1068,7 +1064,7 @@
     "0542": 1798609372.474799,
     "0612": 1798611175.2284806,
     "1242": 1798634593.0635958,
-    "1512": 1798557183.8393931,
+    "1512": 1798643576.8332498,
     "1524": 1798557900.285287,
     "breaking-16": 1798561435.7046363,
     "1642": 1798562603.2104166,
@@ -1108,14 +1104,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798469421.7,
-        "feed"
-      ],
-      [
-        1798471083.1,
-        "feed"
-      ],
       [
         1798471825.4,
         "story"
@@ -1379,6 +1367,10 @@
       [
         1798641776.7,
         "feed"
+      ],
+      [
+        1798643936.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1393,24 +1385,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "6cde572b1e",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798555531.7,
-        "0c80604216789242"
-      ],
-      [
-        1798557404.5,
-        "9f281056736c855b"
-      ],
       [
         1798560397.0,
         "45ab0b7af2d8dfb8"
@@ -1482,6 +1466,10 @@
       [
         1798641776.7,
         "87cbf4641a755dd6"
+      ],
+      [
+        1798643936.7,
+        "258ed4b81f07e2cd"
       ]
     ],
     "cooldown_warmup": true,
@@ -1516,13 +1504,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "İddia: Gaziantep FK, boşta olan Mauro Icardi ile transfer görüşmesi yapıyor",
-      "s": "Galatasaray ile sözleşmesi sona eren ve temmuz ayından beri boşta olan Mauro Icardi'nin, Süper Lig ekiplerinden Gaziantep FK ile transfer görüşmesi yaptığı öne sürüldü. A Spor yorumcusu Güvenç Kurtar, bütün şehrin oyuncuyu getirmek istediği",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi",
@@ -1865,6 +1846,13 @@
       "s": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Efecan Karaca, Erciyes 38 FK'de",
+      "s": "Erciyes 38 FK, SMS Grup Sarıyer'den ayrılan Efecan Karaca ile 1,5 yıllık anlaşmaya vardı. 37 yaşındaki sağ kanat oyuncusunun 2 Ocak'ta Antalya kampına katılarak resmi sözleşme imzalaması ve antrenmanlara başlaması bekleniyor. 3. Lig 3. Grup",
+      "c": "FUTBOL",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1912,8 +1900,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 95,
-      "other": 39
+      "publish": 99,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2536,10 +2524,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 22,
-        "engel": 4,
+        "onay": 23,
+        "engel": 5,
         "duzeltme": 1,
-        "ikinci": 14
+        "ikinci": 15
       }
     },
     "listeler": [
@@ -2701,6 +2689,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Efecan Karaca, Erciyes 38 FK'de"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2710,10 +2703,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798555551.1,
-        "2342124213236049"
-      ],
       [
         1798623007.3,
         "1723593286147984"
@@ -2917,14 +2906,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798469430.7,
-        "ok"
-      ],
-      [
-        1798471099.5,
-        "ok"
-      ],
-      [
         1798474132.3,
         "ok"
       ],
@@ -3042,6 +3023,10 @@
       ],
       [
         1798641816.9,
+        "ok"
+      ],
+      [
+        1798643971.1,
         "ok"
       ]
     ],
