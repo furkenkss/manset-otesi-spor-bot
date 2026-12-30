@@ -1613,6 +1613,7 @@ def save_posted(data: dict):
         print(f"Lisans kaydı atlandı: {_le}")
     insights_weekly.stamp_items(data, datetime.now(TR_TZ))  # today_items gün damgası (yayın kanalı özeti için)
     iddia_karnesi.harvest(data, datetime.now(TR_TZ))  # today_items kırpılmadan önce
+    transfer_panosu.harvest(data, datetime.now(TR_TZ))
     data["urls"] = data["urls"][-500:]
     data["today_items"] = data["today_items"][-20:]
     try:
@@ -1808,6 +1809,7 @@ def fetch_candidate_news(posted_urls: set):
                 category = classify_sport_category(title, summary)
                 if is_completed_transfer(title, summary):
                     iddia_karnesi.see(title, summary, src["source"])
+                transfer_panosu.see(title, summary, src["source"], pub_ts, link, src.get("tier", 2))
                 raw_items.append({
                     "source": src["source"],
                     "tier": src.get("tier", 2),
@@ -7098,6 +7100,7 @@ import yarin
 import yil_ozeti
 import ilk11
 import iddia_karnesi
+import transfer_panosu
 import shorts_oyun_ek
 import deger_siralamasi
 import haftalik_siralama
@@ -8085,6 +8088,32 @@ def try_claim_report_reel(now_tr: datetime, data: dict, demo: bool = False) -> b
     return True
 
 
+def try_transfer_board_reel(now_tr: datetime, data: dict, demo: bool = False) -> bool:
+    """Devre arası transfer panosu (transfer_panosu.py): yeni resmi hareket varsa bir Reels turunun yerine, günde bir."""
+    if not demo and not transfer_panosu.due(data, now_tr):
+        return False
+    fetch_candidate_news(set())  # kanıt toplar (transfer_panosu.see); paylaşılmış haberler de sayılır
+    transfer_panosu.see_official(data, now_tr)
+    transfer_panosu.harvest(data, now_tr)
+    transfer_panosu.extract(data, generate_content)
+    rows = transfer_panosu.moves(data)
+    content = None
+    if demo or transfer_panosu.new_moves(data, rows):
+        content = transfer_panosu.content(rows, lambda club, size: takim_logo.ready(takim_logo.get(club), size))
+    if not content:
+        print(f"[TRANSFER PANOSU] Yeni resmi hareket yok ya da pano kurulamadı ({len(rows)} kayıt).")
+        save_posted(data)
+        return False
+    transfer_panosu.note_try(data, now_tr)
+    if not _publish_scene_reel(content, now_tr, data, "transfer panosu"):
+        save_posted(data)
+        return False
+    transfer_panosu.mark_done(data, now_tr, rows)
+    save_posted(data)
+    write_step_summary("REEL - TRANSFER PANOSU", f"{len(rows)} resmi hareket", "transfer_panosu")
+    return True
+
+
 def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     """Reels turunda sırayla: bugün biten büyük kulüp maçının akış animasyonu (gol dakikaları) > haftalık
     puan durumu / gol krallığı serisi > gece günün spor manşetleri geri sayımı. Toplam günde en çok 3."""
@@ -8093,6 +8122,8 @@ def try_video_special_reel(now_tr: datetime, data: dict, date_str: str) -> bool:
     for k in [k for k in vs if k < (now_tr - timedelta(days=8)).strftime("%Y-%m-%d")]:
         vs.pop(k, None)
     done = vs.setdefault(day, [])
+    if try_transfer_board_reel(now_tr, data):
+        return True
     if try_year_summary_reel(now_tr, data) or try_claim_report_reel(now_tr, data) or try_lineup_reel(now_tr, data):
         return True
     # Deneme haftası: akşam oyun videosu maç akışından, maket golden ve günlük özel video sınırından önce gelir
@@ -8651,6 +8682,12 @@ def main():
             print(f"::error::{FORCE_MODE} modu yalnız deneme modunda (dry_run) çalışır.")
         elif not (try_year_summary_reel if FORCE_MODE == "yil_ozeti" else try_tomorrow_reel)(now_tr, data, demo=True):
             print(f"::warning::Deneme: {FORCE_MODE} videosu üretilemedi.")
+        return
+    if FORCE_MODE == "transfer_panosu":  # yalnız deneme modu
+        if not DRY_RUN:
+            print("::error::transfer_panosu modu yalnız deneme modunda (dry_run) çalışır.")
+        elif not try_transfer_board_reel(now_tr, data, demo=True):
+            print("::warning::Deneme: transfer panosu üretilemedi (resmi hareket yok olabilir).")
         return
     if FORCE_MODE == "kulup_duyuru":  # yalnız deneme modu
         if not DRY_RUN:
