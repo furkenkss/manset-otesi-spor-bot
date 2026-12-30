@@ -591,7 +591,7 @@
     "2026-12-30": {
       "reels": 7,
       "posts": 6,
-      "stories": 9,
+      "stories": 10,
       "breaking": 1
     }
   },
@@ -706,7 +706,8 @@
       "story_mac|22:45|paris basket|kizilyildiz",
       "story_mac|23:15|ipswich town|chelsea",
       "matchday",
-      "daily_fixture_noon"
+      "daily_fixture_noon",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
@@ -1065,7 +1066,7 @@
     "0612": 1798611175.2284806,
     "1242": 1798634593.0635958,
     "1512": 1798643576.8332498,
-    "1524": 1798557900.285287,
+    "1524": 1798644291.574493,
     "breaking-16": 1798561435.7046363,
     "1642": 1798562603.2104166,
     "0742": 1798616566.0615175,
@@ -1371,6 +1372,10 @@
       [
         1798643936.7,
         "feed"
+      ],
+      [
+        1798644535.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1900,8 +1905,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 99,
-      "other": 41
+      "publish": 103,
+      "other": 42
     }
   },
   "video_specials": {
@@ -2524,10 +2529,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 23,
+        "onay": 24,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 15
+        "ikinci": 16
       }
     },
     "listeler": [
@@ -2576,6 +2581,17 @@
           "parisbasketkızılyıldızparisbasketkızılyıldız",
           "virtusbolognaolimpiamilanovirtusbolognaolimpiamilano",
           "ıpswichtownchelseaipswichtownchelsea"
+        ]
+      },
+      {
+        "gun": "2026-12-30",
+        "maclar": [
+          "chicagobullsbostoncelticschicagobullsbostonceltics",
+          "detroitpistonsneworleanspelicansdetroitpistonsneworleanspelicans",
+          "goldenstatewarriorshoustonrocketsgoldenstatewarriorshoustonrockets",
+          "phoenixsunsphiladelphia76ersphoenixsunsphiladelphia76ers",
+          "torontoraptorswashingtonwizardstorontoraptorswashingtonwizards",
+          "utahjazznewyorkknicksutahjazznewyorkknicks"
         ]
       }
     ],
@@ -2694,6 +2710,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Efecan Karaca, Erciyes 38 FK'de"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
