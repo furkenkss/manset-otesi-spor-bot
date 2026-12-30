@@ -322,19 +322,10 @@
     "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
     "https://www.sozcu.com.tr/galatasaray-besiktas-in-eski-yildizini-aliyor-p394949",
     "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
-    "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti"
+    "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
+    "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Acun Ilıcalı Fenerbahçe yönetimiyle ilgili çalışma yapacağını açıkladı",
-      "title_orig": "Acun Ilıcalı Fenerbahçe'ye başkan adayı olacak mı? Resmen açıkladı",
-      "sum": "Acun Ilıcalı, Fenerbahçe'nin mevcut yönetimini yeterli bulmadığını ve gelecekte bu konuda çalışma yapacağını açıkladı. Ali Koç'un Fenerbahçe başkanlığı döneminde yöneticilik yapan Acun Ilıcalı, başkanlık konusunda dikkat çeken açıklamalarda",
-      "link": "https://www.sozcu.com.tr/acun-ilicali-fenerbahce-ye-baskan-adayi-olacak-mi-resmen-acikladi-p394722",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/11/acunpng-HJunexOGOUm0Qha_NEOTAg.png",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -508,6 +499,15 @@
       "link": "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
       "img": "https://iaaspr.tmgrup.com.tr/d1e5a2/1200/1200/199/0/817/617?u=https://iaspr.tmgrup.com.tr/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti-1798634354642.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
+      "title_orig": "Barış Alper Yılmaz, Ada radarında! Galatasaray kararını verdi",
+      "sum": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
+      "link": "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -589,16 +589,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 5,
+      "reels": 6,
       "posts": 5,
       "stories": 8,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T15:43:13.061713+03:00",
+  "last_post_iso": "2026-12-30T16:24:58.256545+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "FUTBOL",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1006,6 +1006,19 @@
         "tekne"
       ],
       "title": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti!"
+    },
+    {
+      "ts": 1798637386.6020026,
+      "kw": [
+        "alper",
+        "barış",
+        "galatasaray",
+        "kararını",
+        "radarında",
+        "verdi",
+        "yılmaz"
+      ],
+      "title": "Barış Alper Yılmaz, Ada radarında! Galatasaray kararını verdi"
     }
   ],
   "posted_scores": [
@@ -1045,7 +1058,7 @@
     "breaking-04": 1798604621.5827103,
     "0504": 1798607103.865778,
     "breaking-06": 1798611827.7040274,
-    "1324": 1798550887.054833,
+    "1324": 1798637098.2585022,
     "breaking-14": 1798554243.3510315,
     "1427": 1798554497.0298555,
     "1912": 1798571609.5885885,
@@ -1092,10 +1105,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798464526.1,
-        "feed"
-      ],
       [
         1798468038.0,
         "story"
@@ -1363,6 +1372,10 @@
       [
         1798636693.1,
         "story"
+      ],
+      [
+        1798637380.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1377,20 +1390,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "7b5f600300",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798548513.8,
-        "7b936cf6ad2b8b94"
-      ],
       [
         1798551095.0,
         "1cbfedd7bc2e047a"
@@ -1466,6 +1475,10 @@
       [
         1798634894.9,
         "305a3487d7be21a3"
+      ],
+      [
+        1798637380.3,
+        "71f5ef13e91fc943"
       ]
     ],
     "cooldown_warmup": true,
@@ -1500,13 +1513,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "İddia: Beşiktaş, Sporting Lizbon forması giyen Eduardo Quaresma ile ilgileniyor",
-      "s": "Beşiktaş, stoper Emmanuel Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için arayışlarını sürdürüyor. Portekiz basınında yer alan iddialara göre siyah-beyazlılar, Sporting Lizbon'un 24 yaşındaki stoperi Eduardo Quaresma'yı günd",
-      "c": "TRANSFER",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Galatasaray'da Barış Alper Yılmaz'a Napoli kancası. Noa Lang takası gündemde",
@@ -1849,6 +1855,13 @@
       "s": "Brezilya Ligi takımlarından Santos'un 25 yaşındaki kalecisi Diogenes, geçirdiği tekne kazasında yaşamını yitirdi. Brezilya'nın Armação dos Búzios kentinde tatilde olduğu sırada meydana gelen kazada, kaleci Diogenes ile birlikte annesi, 11 a",
       "c": "FUTBOL",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
+      "s": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
+      "c": "SÜPER LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1896,8 +1909,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 82,
-      "other": 35
+      "publish": 86,
+      "other": 36
     }
   },
   "video_specials": {
@@ -2520,10 +2533,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 19,
+        "onay": 20,
         "engel": 4,
         "duzeltme": 1,
-        "ikinci": 11
+        "ikinci": 12
       }
     },
     "listeler": [
@@ -2670,6 +2683,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2679,10 +2697,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798548556.4,
-        "2198131417759261"
-      ],
       [
         1798551135.8,
         "1874859727059773"
@@ -2706,6 +2720,10 @@
       [
         1798634918.6,
         "1197477829805590"
+      ],
+      [
+        1798637419.9,
+        "3612237132270680"
       ]
     ]
   },
@@ -2886,10 +2904,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798462126.5,
-        "ok"
-      ],
-      [
         1798469430.7,
         "ok"
       ],
@@ -3007,6 +3021,10 @@
       ],
       [
         1798634926.0,
+        "ok"
+      ],
+      [
+        1798637427.8,
         "ok"
       ]
     ],
@@ -3227,6 +3245,12 @@
         "id": "iddiafenerbahcenintransferlistesindekidionbeljoicindinamozagreb40milyoneuroistiy",
         "t": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
         "s": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
+        "d": "2026-12-30"
+      },
+      {
+        "id": "iddiagalatasaraynewcastleunitedvecrystalpalaceinistedigibarisalperyilmazidevrear",
+        "t": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
+        "s": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
         "d": "2026-12-30"
       }
     ],
