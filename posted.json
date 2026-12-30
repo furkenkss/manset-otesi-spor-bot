@@ -300,17 +300,11 @@
     "https://www.aspor.com.tr/tff-birinci-lig/2026/12/29/bursasporda-hedef-super-lige-borcsuz-cikmak",
     "https://www.fotospor.com.tr/basketbol/turk-telekom-london-lions-92-69-mac-sonucu-720475",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-ilk-ayrilik-bir-adim-uzakta-kulup-ve-oyuncu-arasinda-gorusmeler-basladi-435582",
-    "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361"
+    "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361",
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-fenerbahceden-transfer-aciklamasi-435590",
+    "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Anadolu Ajansı",
-      "title": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak",
-      "sum": "Beşiktaş Fuzul Erkek Basketbol Takımı, Avrupa Ligi'nin 20. haftasında yarın deplasmanda Almanya'nın Bayern Münih ekibiyle karşılaşacak. Münih'teki SAP Garden Arena'da oynanacak müsabaka Türkiye saati ile 22.00'de başlayacak. Ligde 19 maçta ",
-      "link": "https://www.aa.com.tr/tr/spor/besiktas-fuzul-basketbol-avrupa-liginde-yarin-bayern-munihe-konuk-olacak/4174274",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -489,6 +483,16 @@
       "sum": "EuroLeague’in 20. haftasında Fenerbahçe Tarfin, evinde ağırladığı Panathinaikos’u 76-72 yendi. Sarunas Jasıkevıcıus yönetimindeki sarı-lacivertliler, bu sezon Avrupa’da iç sahada 12’de 12 yaparak toplamdaki 15’inci galibiyetini elde etti. K",
       "link": "https://www.cnnturk.com/spor/basketbol/fenerbahce-tarfin-euroleaguede-panathinaikosu-da-gecti-3516361",
       "d": "2026-12-29"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
+      "title_orig": "Beşiktaş'tan Vaclav Cerny kararı! Önder Özen ile görüştü ve...",
+      "sum": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
+      "link": "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve",
+      "img": "https://iaaspr.tmgrup.com.tr/d20c30/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/29/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve-1798573992871.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -570,16 +574,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-30T00:37:59.654352+03:00",
+  "last_post_iso": "2026-12-30T08:42:51.959699+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -678,21 +682,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798523279.28404,
-      "kw": [
-        "ayrılmak",
-        "bunu",
-        "celta",
-        "fenerbahçe",
-        "istiyor",
-        "lukaku",
-        "teklif",
-        "vigo",
-        "yaptığı"
-      ],
-      "title": "İşte Celta Vigo'nun Lukaku'ya yaptığı teklif! Fenerbahçe'den ayrılmak için bunu istiyor"
-    },
     {
       "ts": 1798529344.0611424,
       "kw": [
@@ -945,6 +934,19 @@
         "tarfin"
       ],
       "title": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti"
+    },
+    {
+      "ts": 1798609703.959711,
+      "kw": [
+        "beşiktaş",
+        "cerny",
+        "görüştü",
+        "kararı",
+        "vaclav",
+        "önder",
+        "özen"
+      ],
+      "title": "Beşiktaş'tan Vaclav Cerny kararı! Önder Özen ile görüştü ve..."
     }
   ],
   "posted_scores": [
@@ -988,7 +990,7 @@
     "breaking-14": 1798554243.3510315,
     "1427": 1798554497.0298555,
     "1912": 1798571609.5885885,
-    "0542": 1798522970.4765432,
+    "0542": 1798609372.474799,
     "0612": 1798524774.6168694,
     "1242": 1798548172.7932115,
     "1512": 1798557183.8393931,
@@ -1032,14 +1034,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798434576.2,
-        "story"
-      ],
-      [
-        1798436837.9,
-        "feed"
-      ],
       [
         1798438632.7,
         "feed"
@@ -1323,6 +1317,10 @@
       [
         1798607314.2,
         "story"
+      ],
+      [
+        1798609698.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1333,28 +1331,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798604621.6,
+      "ts": 1798609372.5,
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "facfe71f0c",
+    "last_tagset": "d6bdc87b74",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798496885.8,
-        "ffe590d82a92f98c"
-      ],
-      [
-        1798523273.4,
-        "0c4eb48878d43760"
-      ],
       [
         1798524945.6,
         "e42772ec17cb08c6"
@@ -1426,6 +1416,10 @@
       [
         1798583241.3,
         "5d55d9f2b8ab539a"
+      ],
+      [
+        1798609698.1,
+        "15dab611d00e95ed"
       ]
     ],
     "cooldown_warmup": true,
@@ -1460,13 +1454,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "İddia: Fenerbahçe, Cruzeiro forması giyen Kaio Jorge'yi transfer etmek istiyor",
-      "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırmaya hazırlanırken forvet arayışları kapsamında Cruzeiro forması giyen 24 yaşındaki Kaio Jorge'yi gündemine aldı. Sarı-lacivertli yönetimin oyuncu için 25-30 milyon euroluk bir bütçe ayırması bekl",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Real Madridli futbolcu Yan Diomande, Fildişi Sahili'ndeki bir konserde saldırıya uğradı",
@@ -1809,6 +1796,13 @@
       "s": "EuroLeague’in 20. haftasında Fenerbahçe Tarfin, evinde ağırladığı Panathinaikos’u 76-72 yendi. Sarunas Jasıkevıcıus yönetimindeki sarı-lacivertliler, bu sezon Avrupa’da iç sahada 12’de 12 yaparak toplamdaki 15’inci galibiyetini elde etti. K",
       "c": "BASKETBOL",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
+      "s": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1856,8 +1850,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 19,
-      "other": 12
+      "publish": 24,
+      "other": 14
     }
   },
   "video_specials": {
@@ -2480,7 +2474,7 @@
         }
       },
       "2026-12-30": {
-        "onay": 5,
+        "onay": 6,
         "engel": 1,
         "duzeltme": 1
       }
@@ -2542,6 +2536,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2764,10 +2763,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798436849.1,
-        "ok"
-      ],
-      [
         1798438809.0,
         "ok"
       ],
@@ -2889,6 +2884,10 @@
       ],
       [
         1798583420.0,
+        "ok"
+      ],
+      [
+        1798609730.5,
         "ok"
       ]
     ],
@@ -3098,6 +3097,12 @@
         "t": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
         "s": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
         "d": "2026-12-29"
+      },
+      {
+        "id": "iddiabesiktasyabancikontenjaniniacmakicinvaclavcernydenkendisinekulupbulmasiniis",
+        "t": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
+        "s": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
+        "d": "2026-12-30"
       }
     ],
     "tohum": true,
