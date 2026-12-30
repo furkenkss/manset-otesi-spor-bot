@@ -328,17 +328,10 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi",
     "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
     "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji",
+    "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Fotospor",
-      "title": "Türk Telekom-London Lions: 92-69",
-      "sum": "Türk Telekom Erkek Basketbol Takımı, BKT Avrupa Kupası B Grubu'ndaki 12. maçında sahasında İngiliz kulübü London Lions'ı 92-69 yendi.",
-      "d": "2026-12-29",
-      "seri": true
-    },
     {
       "category": "BASKETBOL",
       "source": "CNN Türk Spor",
@@ -510,6 +503,15 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji",
       "img": "https://iaaspr.tmgrup.com.tr/4f94b7/1200/1200/299/0/833/535?u=https://iaspr.tmgrup.com.tr/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji-1798643008657.jpeg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Anadolu Ajansı",
+      "title": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı",
+      "title_orig": "Gençlerbirliği'nden orta sahaya transfer",
+      "sum": "Gençlerbirliği, 31 yaşındaki Norveçli orta saha oyuncusu Morten Bjorlo'yu kadrosuna kattı. Kulüp, Bjorlo ile 1 yılı opsiyonlu olmak üzere 2,5 yıllık sözleşme imzaladı. Bjorlo, 2026-27 sezonunun ilk yarısında Tromso IL formasıyla çıktığı 14 ",
+      "link": "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -593,14 +595,14 @@
     "2026-12-30": {
       "reels": 8,
       "posts": 7,
-      "stories": 10,
+      "stories": 11,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T19:43:30.975417+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -714,19 +716,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798565575.5539446,
-      "kw": [
-        "acun",
-        "adayı",
-        "başkan",
-        "fenerbahçe",
-        "ilıcalı",
-        "olacak",
-        "resmen"
-      ],
-      "title": "Acun Ilıcalı Fenerbahçe'ye başkan adayı olacak mı? Resmen açıkladı"
-    },
     {
       "ts": 1798566362.9937658,
       "kw": [
@@ -1010,6 +999,17 @@
         "öncesi"
       ],
       "title": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı"
+    },
+    {
+      "ts": 1798652225.004037,
+      "kw": [
+        "gençlerbirliği",
+        "nden",
+        "orta",
+        "sahaya",
+        "transfer"
+      ],
+      "title": "Gençlerbirliği'nden orta sahaya transfer"
     }
   ],
   "posted_scores": [
@@ -1075,7 +1075,7 @@
     "breaking-10": 1798626263.1752343,
     "1139": 1798630789.8619578,
     "breaking-12": 1798633442.6696222,
-    "1732": 1798565638.4241343,
+    "1732": 1798651970.6015837,
     "breaking-18": 1798568649.0261128,
     "1834": 1798569291.646411,
     "2022": 1798575793.9502249,
@@ -1096,10 +1096,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798479423.9,
-        "story"
-      ],
       [
         1798480027.4,
         "feed"
@@ -1359,6 +1355,10 @@
       [
         1798649330.8,
         "feed"
+      ],
+      [
+        1798652224.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1496,13 +1496,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Kaya Çilingiroğlu, Galatasaraylı futbolcu Victor Osimhen'in transferini ve maaşını eleştirdi",
-      "s": "TRT Spor yorumcusu Kaya Çilingiroğlu, Galatasaray'ın Nijeryalı oyuncusu Victor Osimhen hakkında sert eleştirilerde bulundu. Çilingiroğlu, \"Bütün dünyada hiçbir takım niye istemiyor? Sadece para için mi Galatasaray'a geldi? Külahıma anlat. B",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Ve Orban için Amedspor'dan beklenen transfer açıklaması sonunda geldi",
@@ -1845,6 +1838,13 @@
       "s": "Ligin ikinci kısmında çok daha iyisini ortaya koymak istiyoruz.' sözlerini sarf etti. 'ÜST ÜSTE GALİBİYETLER ELDE ETMEMİZ GEREKİYOR' Sarı-lacivertli ekibin çıkış yakalayabilmesi için galibiyet serisine ihtiyacı olduğunu vurgulayan Guendouzi",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı",
+      "s": "Gençlerbirliği, 31 yaşındaki Norveçli orta saha oyuncusu Morten Bjorlo'yu kadrosuna kattı. Kulüp, Bjorlo ile 1 yılı opsiyonlu olmak üzere 2,5 yıllık sözleşme imzaladı. Bjorlo, 2026-27 sezonunun ilk yarısında Tromso IL formasıyla çıktığı 14",
+      "c": "TRANSFER",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1892,8 +1892,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 112,
-      "other": 46
+      "publish": 116,
+      "other": 47
     }
   },
   "video_specials": {
@@ -2516,10 +2516,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 26,
+        "onay": 27,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 18
+        "ikinci": 19
       }
     },
     "listeler": [
@@ -2712,6 +2712,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "3 soruda spor bilgini dene"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
