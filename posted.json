@@ -304,19 +304,10 @@
     "https://www.ntvspor.net/futbol/galeri-son-dakika-fenerbahceden-transfer-aciklamasi-435590",
     "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve",
     "https://www.aa.com.tr/tr/spor/nba-all-star-oylamasinda-ilk-sonuclar-aciklandi/4175040",
-    "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti"
+    "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
+    "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Sözcü Spor",
-      "title": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi",
-      "title_orig": "Dünyanın en zengin insanı Premier Lig'e mi giriyor? Dev kulübü kurtaracak",
-      "sum": "İngiliz basınına yansıyan iddialara göre, dünyanın en zengin insanı Elon Musk, Manchester United'ın azınlık hisselerini satın almak için bir yatırım grubuna katılmayı hedefliyor. Kulübü tek başına almayı düşünmeyen Musk'ın, daha önce de çoc",
-      "link": "https://www.sozcu.com.tr/dunyanin-en-zengin-insani-premier-lig-e-mi-giriyor-dev-kulubu-kurtaracak-p394635",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19247609jpg-au46gziCzkW_tsoXkWi45A.jpg",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -495,6 +486,14 @@
       "link": "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
       "img": "https://iaftm.tmgrup.com.tr/1a3ca0/1200/675/0/69/1155/720?u=https://iftm.tmgrup.com.tr/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti-1798578485407.jpeg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Anadolu Ajansı",
+      "title": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi",
+      "sum": "Eyüpspor'un yeni sportif direktörü Zafer Turan oldu. Kulüp, Zafer Turan'ın takımın yeniden yapılandırılması sürecinde teknik heyet ve scout ekibiyle koordineli çalışacağını açıkladı. Eyüpspor, Süper Lig'in 16 hafta süren ilk bölümünü 4 puan",
+      "link": "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -577,15 +576,15 @@
     },
     "2026-12-30": {
       "reels": 2,
-      "posts": 2,
+      "posts": 3,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-30T09:12:55.218191+03:00",
+  "last_post_iso": "2026-12-30T09:33:49.695014+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Fotomaç",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -963,6 +962,18 @@
         "transfer"
       ],
       "title": "Fenerbahçe'ye 1.95'lik dev santrafor! Sarı-lacivertliler transfer için kesenin ağzını açtı"
+    },
+    {
+      "ts": 1798612792.503168,
+      "kw": [
+        "direktörlüğe",
+        "eyüpspor",
+        "getirildi",
+        "sportif",
+        "turan",
+        "zafer"
+      ],
+      "title": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi"
     }
   ],
   "posted_scores": [
@@ -1034,7 +1045,7 @@
     "2022": 1798575793.9502249,
     "2137": 1798580279.6685164,
     "2223": 1798583041.2648017,
-    "0633": 1798526040.1766162,
+    "0633": 1798612429.696763,
     "0724": 1798529105.4538693,
     "1212": 1798546368.077166,
     "1603": 1798560233.2684958,
@@ -1050,10 +1061,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798439850.7,
-        "feed"
-      ],
       [
         1798442960.3,
         "feed"
@@ -1333,6 +1340,10 @@
       [
         1798611439.2,
         "feed"
+      ],
+      [
+        1798612792.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1347,20 +1358,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "2077d0d602",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798526305.8,
-        "358ddfc4d6d9638e"
-      ],
       [
         1798529343.8,
         "971550cd0363dd0f"
@@ -1432,6 +1439,10 @@
       [
         1798611439.2,
         "0f019658604f28ab"
+      ],
+      [
+        1798612792.1,
+        "76a1eb43128adc9e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1466,13 +1477,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "NBA'de Rockets, Alperen Şengün'ün 36 sayı attığı maçta Thunder'a yenildi",
-      "s": "Maçta yaklaşık 40 dakika süre alan Alperen Şengün, 36 sayı, 18 ribaunt, 4 asist, 2 top çalma ve 2 blokla oynayarak çift haneli istatistik üretti. Öte yandan Adem Bona'nın forma giydiği Philadelphia 76ers, deplasmanda Los Angeles Clippers'ı",
-      "c": "NBA",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-28",
       "t": "Fenerbahçe yarın Avrupa sınavı verecek",
@@ -1815,6 +1819,13 @@
       "s": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
       "c": "TRANSFER",
       "src": "Fotomaç"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi",
+      "s": "Eyüpspor'un yeni sportif direktörü Zafer Turan oldu. Kulüp, Zafer Turan'ın takımın yeniden yapılandırılması sürecinde teknik heyet ve scout ekibiyle koordineli çalışacağını açıkladı. Eyüpspor, Süper Lig'in 16 hafta süren ilk bölümünü 4 puan",
+      "c": "SÜPER LİG",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1862,8 +1873,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 28,
-      "other": 15
+      "publish": 34,
+      "other": 16
     }
   },
   "video_specials": {
@@ -2486,7 +2497,7 @@
         }
       },
       "2026-12-30": {
-        "onay": 7,
+        "onay": 8,
         "engel": 1,
         "duzeltme": 1
       }
@@ -2558,6 +2569,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2775,14 +2791,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798438809.0,
-        "ok"
-      ],
-      [
-        1798439873.0,
-        "ok"
-      ],
-      [
         1798442966.6,
         "ok"
       ],
@@ -2904,6 +2912,10 @@
       ],
       [
         1798611442.9,
+        "ok"
+      ],
+      [
+        1798612795.7,
         "ok"
       ]
     ],
