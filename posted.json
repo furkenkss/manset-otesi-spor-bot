@@ -331,19 +331,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji",
     "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134",
     "https://www.aspor.com.tr/basketbol/2026/12/30/anadolu-efes-barcelona-canli-euroleague-20-hafta",
-    "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590"
+    "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590",
+    "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
-      "title_orig": "Beşiktaş'tan Vaclav Cerny kararı! Önder Özen ile görüştü ve...",
-      "sum": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
-      "link": "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve",
-      "img": "https://iaaspr.tmgrup.com.tr/d20c30/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/29/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve-1798573992871.jpeg",
-      "d": "2026-12-30"
-    },
     {
       "category": "TRANSFER",
       "source": "Fotomaç",
@@ -514,6 +505,16 @@
       "sum": "Oscar ödüllü oyuncu Javier Bardem, Barbaros Tapan'a verdiği röportajda milli futbolcumuz Arda Güler hakkında \"Harika bir oyuncu\" ifadelerini kullandı. Atletico Madrid taraftarı olduğunu belirten Bardem, ailesindeki herkesin Real Madrid'i tu",
       "link": "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
+      "title_orig": "Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
+      "sum": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
+      "link": "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634",
+      "img": "https://images.ntvspor.net/images/546546565-771670.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -597,14 +598,14 @@
     "2026-12-30": {
       "reels": 9,
       "posts": 7,
-      "stories": 11,
+      "stories": 12,
       "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T20:39:45.069265+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "AVRUPA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1011,6 +1012,20 @@
         "övgüsü"
       ],
       "title": "Javier Bardem'den Arda Güler övgüsü"
+    },
+    {
+      "ts": 1798655539.0140245,
+      "kw": [
+        "artıyor",
+        "cabral",
+        "günden",
+        "güne",
+        "kapısını",
+        "talipleri",
+        "trabzonspor",
+        "çaldılar"
+      ],
+      "title": "Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar"
     }
   ],
   "posted_scores": [
@@ -1063,7 +1078,7 @@
     "1642": 1798649010.9770908,
     "0742": 1798616566.0615175,
     "1727": 1798651675.024061,
-    "1827": 1798568882.4489236,
+    "1827": 1798655306.5202355,
     "0912": 1798621973.066364,
     "1942": 1798573368.302035,
     "1039": 1798627209.654823,
@@ -1097,10 +1112,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798482644.3,
-        "story"
-      ],
       [
         1798485434.2,
         "feed"
@@ -1360,6 +1371,10 @@
       [
         1798652921.6,
         "feed"
+      ],
+      [
+        1798655538.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1370,8 +1385,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798651675.0,
-      "usage": 33,
+      "ts": 1798655306.5,
+      "usage": 32,
       "total": 100
     },
     "last_tagset": "2641508ce1",
@@ -1493,13 +1508,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Serkan Emrecan Terzi, Sarıyer’de",
-      "s": "Trendyol 1. Lig takımlarından SMS Grup Sarıyer, Iğdır FK'den 22 yaşındaki sol bek Serkan Emrecan Terzi'yi sezon sonuna kadar kiraladı. Kulüp, yeni transferine lacivert-beyazlı formayla başarılar diledi.",
-      "c": "1. LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Ve Napoli'den Beşiktaş için resmi açıklama geldi. Hem Politano hem de Rrahmani kararı verildi",
@@ -1842,6 +1850,13 @@
       "s": "Oscar ödüllü oyuncu Javier Bardem, Barbaros Tapan'a verdiği röportajda milli futbolcumuz Arda Güler hakkında \"Harika bir oyuncu\" ifadelerini kullandı. Atletico Madrid taraftarı olduğunu belirten Bardem, ailesindeki herkesin Real Madrid'i tu",
       "c": "AVRUPA",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
+      "s": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1889,8 +1904,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 120,
-      "other": 48
+      "publish": 124,
+      "other": 50
     }
   },
   "video_specials": {
@@ -2513,10 +2528,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 28,
+        "onay": 29,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 20
+        "ikinci": 21
       }
     },
     "listeler": [
@@ -2719,6 +2734,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Javier Bardem'den Arda Güler övgüsü"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3287,6 +3307,12 @@
         "id": "iddiatrabzonspordanjoewillockhamlesibesiktasileyarisagirdi",
         "t": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
         "s": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
+        "d": "2026-12-30"
+      },
+      {
+        "id": "iddiagundengunetalipleriartiyorcabralicintrabzonsporunkapisinicaldilar",
+        "t": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
+        "s": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
         "d": "2026-12-30"
       }
     ],
