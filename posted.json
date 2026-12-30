@@ -306,18 +306,10 @@
     "https://www.aa.com.tr/tr/spor/nba-all-star-oylamasinda-ilk-sonuclar-aciklandi/4175040",
     "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
     "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
-    "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan"
+    "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
+    "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı",
-      "sum": "Galatasaray'ın forvet oyuncusu Victor Osimhen'e, Nijerya'nın Lagos kentindeki evinde 28. doğum günü için sürpriz bir parti düzenlendi. Partide bir yakınının çocukluk yıllarındaki zorlukları ve hayatını kaybeden babasını anlattığı konuşma sı",
-      "link": "https://www.sozcu.com.tr/osimhen-gozyaslarini-tutamadi-hungur-hungur-agladi-p394650",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/gozyaslari-ve-altin-isiklar-arasindapng-Ci5KLLaOX0mJ8_HdUnMDdw.png",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -495,6 +487,16 @@
       "link": "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
       "img": "https://iaaspr.tmgrup.com.tr/f44c89/1200/1200/105/0/638/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan-1798582515656.jpeg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Metin Öztürk'ten verilen cezaya ilişkin açıklama",
+      "title_orig": "Verilen ceza sonrası Metin Öztürk'ten flaş tepki",
+      "sum": "Galatasaray'ın eski ikinci başkanı Metin Öztürk, kendisine verilen ihtar cezasına sosyal medya hesabından tepki gösterdi. Öztürk açıklamasında, \"İsimler geçicidir, Galatasaray'ın değerleri kalıcıdır. Yönetim kurulu toplantısında ölmüş annem",
+      "link": "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
+      "img": "https://images.ntvspor.net/images/metin-ozturk-898670.jpg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -579,13 +581,13 @@
       "reels": 2,
       "posts": 4,
       "stories": 4,
-      "breaking": 0
+      "breaking": 1
     }
   },
   "last_post_iso": "2026-12-30T10:24:57.788623+03:00",
-  "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -697,20 +699,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798530403.264054,
-      "kw": [
-        "bağlı",
-        "kaderi",
-        "süper",
-        "taliano",
-        "talip",
-        "vincenzo",
-        "yasin",
-        "özcan"
-      ],
-      "title": "Yasin Özcan'a Süper Lig'den 2 talip! Kaderi Vincenzo İtaliano'ya bağlı..."
-    },
     {
       "ts": 1798535778.988036,
       "kw": [
@@ -992,6 +980,19 @@
         "zirve"
       ],
       "title": "Manchester City, Everton deplasmanında takıldı! Zirve yarışında fark 3 puan"
+    },
+    {
+      "ts": 1798619202.5419672,
+      "kw": [
+        "ceza",
+        "flaş",
+        "metin",
+        "sonrası",
+        "tepki",
+        "verilen",
+        "öztürk"
+      ],
+      "title": "Verilen ceza sonrası Metin Öztürk'ten flaş tepki"
     }
   ],
   "posted_scores": [
@@ -1052,7 +1053,7 @@
     "2039": 1798576796.524712,
     "2117": 1798579068.7976952,
     "1313": 1798550035.28914,
-    "breaking-08": 1798532653.4274774,
+    "breaking-08": 1798619056.7815912,
     "0924": 1798536291.7910707,
     "breaking-10": 1798539862.585172,
     "1139": 1798544383.903727,
@@ -1078,10 +1079,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798444213.9,
-        "story"
-      ],
       [
         1798449474.6,
         "story"
@@ -1365,6 +1362,10 @@
       [
         1798616743.6,
         "story"
+      ],
+      [
+        1798619202.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1498,13 +1499,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor",
-      "s": "Galatasaray'da forma şansı bulmakta zorlanan sol bek Kazımcan Karataş'n takımdan ayrılması bekleniyor. Bu sezon 5 maçta toplam 128 dakika süre alan genç futbolcuyla Trabzonspor, Başakşehir ve Avrupa'dan bir kulüP ilgileniyor. Karataş'n Gala",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
@@ -1847,6 +1841,13 @@
       "s": "İngiltere Premier Lig'in 18. haftasında Manchester City, deplasmanda Everton ile 0-0 berabere kaldı. Bu sonuçla puanını 35'e çıkaran Manchester City, lider Arsenal ile arasındaki puan farkını 3'e indirdi. Puanını 19 yapan Everton'ın galibiy",
       "c": "AVRUPA",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Metin Öztürk'ten verilen cezaya ilişkin açıklama",
+      "s": "Galatasaray'ın eski ikinci başkanı Metin Öztürk, kendisine verilen ihtar cezasına sosyal medya hesabından tepki gösterdi. Öztürk açıklamasında, \"İsimler geçicidir, Galatasaray'ın değerleri kalıcıdır. Yönetim kurulu toplantısında ölmüş annem",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1894,8 +1895,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 42,
-      "other": 19
+      "publish": 46,
+      "other": 20
     }
   },
   "video_specials": {
@@ -2518,9 +2519,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 10,
+        "onay": 11,
         "engel": 1,
-        "duzeltme": 1
+        "duzeltme": 1,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2622,6 +2624,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "story",
+        "baslik": "Metin Öztürk'ten verilen cezaya ilişkin açıklama"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
