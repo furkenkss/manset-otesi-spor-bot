@@ -338,18 +338,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/30/bayern-munih-besiktas-fuzul-canli-euroleague-20-hafta",
     "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
     "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
-    "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi"
+    "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
+    "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "NTV Spor",
-      "title": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı",
-      "sum": "Hakan Çalhanoğlu, sezon sonunda sözleşmesi bitecek olan kulübü Inter ile yeni kontrat konusunda anlaşmaya vardı. İtalyan basınında yer alan bilgilere göre, milli futbolcunun sözleşmesi bir yıllık uzatma opsiyonuyla 2030 yılına kadar geçerli",
-      "link": "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609",
-      "img": "https://images.ntvspor.net/images/hakan-calhanoglu-930021.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -519,6 +511,15 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
       "img": "https://iaaspr.tmgrup.com.tr/6567ab/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2026/12/31/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi-1798665028108.jpeg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
+      "title_orig": "Fenerbahçe’de rota, yeniden Alexander Sörloth",
+      "sum": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
+      "link": "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -606,16 +607,16 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 2,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-31T00:37:43.620133+03:00",
+  "last_post_iso": "2026-12-31T01:29:18.662385+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "BASKETBOL",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1042,6 +1043,17 @@
         "saniyede"
       ],
       "title": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş! Bayern Münih'i deplasmanda devirdi"
+    },
+    {
+      "ts": 1798670402.3034232,
+      "kw": [
+        "alexander",
+        "fenerbahçe",
+        "rota",
+        "sörloth",
+        "yeniden"
+      ],
+      "title": "Fenerbahçe’de rota, yeniden Alexander Sörloth"
     }
   ],
   "posted_scores": [
@@ -1113,7 +1125,7 @@
     "1834": 1798655689.960906,
     "2022": 1798662210.1025524,
     "2137": 1798666663.6215262,
-    "2223": 1798583041.2648017,
+    "2223": 1798669758.6640675,
     "0633": 1798612429.696763,
     "0724": 1798615498.354707,
     "1212": 1798632786.904248,
@@ -1395,6 +1407,10 @@
       [
         1798669711.3,
         "story"
+      ],
+      [
+        1798670395.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1409,20 +1425,16 @@
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "facfe71f0c",
+    "last_tagset": "1d6be600ed",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798583241.3,
-        "5d55d9f2b8ab539a"
-      ],
       [
         1798609698.1,
         "15dab611d00e95ed"
@@ -1494,6 +1506,10 @@
       [
         1798669530.3,
         "352172435963fdb3"
+      ],
+      [
+        1798670395.1,
+        "0c0d9b6820a8c1c6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1528,13 +1544,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "İddia: Beşiktaş, sağ kanat transferi için Florian Thauvin ile ilgileniyor",
-      "s": "Beşiktaş, sağ kanat transferi için tecrübeli futbolcu Florian Thauvin ile ilgileniyor.",
-      "c": "TRANSFER",
-      "src": "Fotomaç"
-    },
     {
       "d": "2026-12-29",
       "t": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor",
@@ -1877,6 +1886,13 @@
       "s": "EuroLeague'in 20. haftasında Beşiktaş Fuzul, deplasmanda karşılaştığı Bayern Münih'i 74-72 yendi. Üçüncü periyodu 10 sayı geride kapatan Beşiktaş, Anthony Brown'ın son saniye basketiyle maçı kazandı. Beşiktaş'ta Scottie Wilbekin 14 sayıyla",
       "c": "BASKETBOL",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
+      "s": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
+      "c": "SÜPER LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1928,8 +1944,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 13,
-      "other": 6
+      "publish": 17,
+      "other": 7
     }
   },
   "video_specials": {
@@ -2556,7 +2572,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 4,
+        "onay": 5,
         "duzeltme": 1
       }
     },
@@ -2605,6 +2621,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2947,6 +2968,10 @@
       [
         1798669715.0,
         "ok"
+      ],
+      [
+        1798670411.5,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3190,6 +3215,12 @@
         "id": "iddiabesiktaslilleformasigiyenstoperalexsandroileilgileniyor",
         "t": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
         "s": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530 ",
+        "d": "2026-12-30"
+      },
+      {
+        "id": "iddiafenerbahcederotayenidenalexandersorloth",
+        "t": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
+        "s": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
         "d": "2026-12-30"
       }
     ],
