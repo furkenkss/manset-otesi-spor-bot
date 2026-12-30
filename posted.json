@@ -309,7 +309,8 @@
     "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
     "https://www.ntvspor.net/futbol/galeri-galatasarayin-verdigi-ceza-sonrasi-metin-ozturkten-flas-tepki-435604",
     "https://www.sozcu.com.tr/fia-baskani-ben-sulayem-verdigi-formula-1-sozunu-tuttu-p394895",
-    "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609"
+    "https://www.ntvspor.net/futbol/galeri-ve-hakan-calhanoglu-evet-dedi-sozlesmesi-hazirlandi-artik-sadece-resmi-duyuru-kaldi-435609",
+    "https://www.fotospor.com.tr/galatasaray/disiplin-cezalari-belli-oldu-metin-ozturkten-karara-tepki-geldi-720500"
   ],
   "today_items": [
     {
@@ -703,21 +704,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798536619.9951556,
-      "kw": [
-        "ayrılık",
-        "buruk",
-        "galatasaray",
-        "kaldı",
-        "mecbur",
-        "okan",
-        "olanlar",
-        "oynatmadı",
-        "zorunlu"
-      ],
-      "title": "Okan Buruk 750 dakika oynatmadı olanlar oldu! Galatasaray'da zorunlu ayrılık, mecbur kaldı"
-    },
-    {
       "ts": 1798541001.5302465,
       "kw": [
         "dünyanın",
@@ -1070,7 +1056,7 @@
     "1313": 1798550035.28914,
     "breaking-08": 1798619056.7815912,
     "0924": 1798622688.548762,
-    "breaking-10": 1798539862.585172,
+    "breaking-10": 1798626263.1752343,
     "1139": 1798544383.903727,
     "breaking-12": 1798547030.3366117,
     "1732": 1798565638.4241343,
@@ -1391,7 +1377,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798621973.0,
+      "ts": 1798626263.2,
       "usage": 34,
       "total": 100
     },
@@ -1915,7 +1901,7 @@
     },
     "2026-12-30": {
       "publish": 54,
-      "other": 23
+      "other": 24
     }
   },
   "video_specials": {
