@@ -316,19 +316,11 @@
     "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344",
     "https://www.aspor.com.tr/besiktas/2026/12/30/transfer-haberi-besiktasta-dusan-vlahovice-dev-talip-fransiz-basini-duyurdu",
     "https://www.aa.com.tr/tr/spor/israilli-futbol-taraftarlari-arap-milletvekilini-ve-filistinlileri-hedef-aldi/4175650",
-    "https://www.sozcu.com.tr/trabzonspor-da-stadyumun-adi-degisti-anlasma-resmen-aciklandi-p394929"
+    "https://www.sozcu.com.tr/trabzonspor-da-stadyumun-adi-degisti-anlasma-resmen-aciklandi-p394929",
+    "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
+    "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu",
-      "title_orig": "Greenwood'dan Süper Kupa açıklaması! Antalya kampında konuştu",
-      "sum": "Fenerbahçeli futbolcu Mason Greenwood, takımının Antalya kampında açıklamalarda bulundu. Greenwood, Trabzonspor ile oynayacakları Süper Kupa maçı için çok heyecanlı olduklarını ve sezonun erken döneminde kupa kazanmak istediklerini söyledi.",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/29/greenwooddan-super-kupa-aciklamasi-antalya-kampinda-konustu",
-      "img": "https://iaaspr.tmgrup.com.tr/5722f6/1200/1200/135/0/515/379?u=https://iaspr.tmgrup.com.tr/2026/12/29/mason-greenwooddan-emre-belozoglu-aciklamasi-umarim-kendisiyle-basarilar-elde-ederiz-1798554794593.jpeg",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "AjansSpor",
@@ -504,6 +496,14 @@
       "sum": "Beitar Jerusalem taraftarları, Batı Kudüs'teki Teddy Stadyumu'nda oynanan ve 2-0 kazandıkları maçta Arap milletvekili Ahmed Tıybi'yi ve Filistinlileri hedef aldı. Maç başlangıcında \"Ahmed Tıybi öldü\" sloganları atıldı ve kefiye sarılı maket",
       "link": "https://www.aa.com.tr/tr/spor/israilli-futbol-taraftarlari-arap-milletvekilini-ve-filistinlileri-hedef-aldi/4175650",
       "d": "2026-12-30"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "CNN Türk Spor",
+      "title": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı",
+      "sum": "Dubai'de düzenlenen Globe Soccer Awards etkinliğinde bir araya gelen Cristiano Ronaldo ve Kylian Mbappe, birbirlerinden hangi özelliği almak isteyecekleri sorusunu yanıtladı. Kylian Mbappe, Ronaldo'nun her yıl koruduğu \"açlığını\" ve kazanma",
+      "link": "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -586,14 +586,14 @@
     },
     "2026-12-30": {
       "reels": 4,
-      "posts": 4,
+      "posts": 5,
       "stories": 7,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T14:27:47.894730+03:00",
+  "last_post_iso": "2026-12-30T15:13:06.902625+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Anadolu Ajansı",
+  "last_source": "CNN Türk Spor",
   "last_category": "FUTBOL",
   "special_days": {
     "2026-12-18": [
@@ -707,18 +707,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798546641.1998827,
-      "kw": [
-        "başına",
-        "dağılabilir",
-        "demişti",
-        "geliyor",
-        "korktuğu",
-        "takım"
-      ],
-      "title": "\"Takım dağılabilir\" demişti, korktuğu başına geliyor"
-    },
     {
       "ts": 1798548519.1611323,
       "kw": [
@@ -1004,6 +992,18 @@
         "taraftarları"
       ],
       "title": "İsrailli futbol taraftarları, Arap milletvekilini ve Filistinlileri hedef aldı"
+    },
+    {
+      "ts": 1798633131.6008859,
+      "kw": [
+        "birbirlerine",
+        "hayran",
+        "mbappe",
+        "oldukları",
+        "ronaldo",
+        "özellikleri"
+      ],
+      "title": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı"
     }
   ],
   "posted_scores": [
@@ -1077,7 +1077,7 @@
     "2223": 1798583041.2648017,
     "0633": 1798612429.696763,
     "0724": 1798615498.354707,
-    "1212": 1798546368.077166,
+    "1212": 1798632786.904248,
     "1603": 1798560233.2684958,
     "1433": 1798554904.394946,
     "breaking-20": 1798575999.8327975,
@@ -1090,14 +1090,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798458270.6,
-        "story"
-      ],
-      [
-        1798460166.7,
-        "feed"
-      ],
       [
         1798460981.0,
         "story"
@@ -1369,6 +1361,10 @@
       [
         1798631045.4,
         "story"
+      ],
+      [
+        1798633131.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1383,24 +1379,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "2afb81508e",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798543964.4,
-        "ef1cd66a49e74232"
-      ],
-      [
-        1798546641.0,
-        "abca6a3b286b4a9e"
-      ],
       [
         1798548513.8,
         "7b936cf6ad2b8b94"
@@ -1472,6 +1460,10 @@
       [
         1798630300.8,
         "b61e8ef0bc7c3844"
+      ],
+      [
+        1798633131.5,
+        "202d0106d3e05f0e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1506,13 +1498,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Samsunspor Başkanı Yüksel Yıldırım'dan transfer sözleri",
-      "s": "Samsunspor Başkanı Yüksel Yıldırım, sosyal medya hesabından yaptığı açıklamada takımın mevcut durumundan duyduğu üzüntüyü dile getirerek taraftarlara umutsuzluğa kapılmama çağrısı yaptı. Yıldırım, \"Hatalarımızı düzelteceğiz. Eksiklerimizi b",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Beşiktaş'tan Metecan Birsen için sakatlık açıklaması",
@@ -1855,6 +1840,13 @@
       "s": "Beitar Jerusalem taraftarları, Batı Kudüs'teki Teddy Stadyumu'nda oynanan ve 2-0 kazandıkları maçta Arap milletvekili Ahmed Tıybi'yi ve Filistinlileri hedef aldı. Maç başlangıcında \"Ahmed Tıybi öldü\" sloganları atıldı ve kefiye sarılı maket",
       "c": "FUTBOL",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı",
+      "s": "Dubai'de düzenlenen Globe Soccer Awards etkinliğinde bir araya gelen Cristiano Ronaldo ve Kylian Mbappe, birbirlerinden hangi özelliği almak isteyecekleri sorusunu yanıtladı. Kylian Mbappe, Ronaldo'nun her yıl koruduğu \"açlığını\" ve kazanma",
+      "c": "FUTBOL",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1902,8 +1894,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 69,
-      "other": 28
+      "publish": 74,
+      "other": 32
     }
   },
   "video_specials": {
@@ -2526,10 +2518,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 16,
-        "engel": 3,
+        "onay": 17,
+        "engel": 4,
         "duzeltme": 1,
-        "ikinci": 8
+        "ikinci": 9
       }
     },
     "listeler": [
@@ -2661,6 +2653,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "İsrailli futbol taraftarları, Arap milletvekilini ve Filistinlileri hedef aldı"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2670,14 +2667,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798544006.1,
-        "1671957850670293"
-      ],
-      [
-        1798546658.8,
-        "3314711752297214"
-      ],
       [
         1798548556.4,
         "2198131417759261"
@@ -2697,6 +2686,10 @@
       [
         1798630341.8,
         "1173071495555095"
+      ],
+      [
+        1798633164.9,
+        "1457467886595175"
       ]
     ]
   },
@@ -2877,14 +2870,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798457581.1,
-        "ok"
-      ],
-      [
-        1798460207.4,
-        "ok"
-      ],
-      [
         1798462126.5,
         "ok"
       ],
@@ -2998,6 +2983,10 @@
       ],
       [
         1798630349.3,
+        "ok"
+      ],
+      [
+        1798633167.7,
         "ok"
       ]
     ],
