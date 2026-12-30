@@ -313,19 +313,10 @@
     "https://www.fotospor.com.tr/galatasaray/disiplin-cezalari-belli-oldu-metin-ozturkten-karara-tepki-geldi-720500",
     "https://www.aa.com.tr/tr/spor/turk-basketbolunda-2026-yili-boyle-gecti/4175458",
     "https://www.fotospor.com.tr/basketbol/alperenin-28-sayisi-houstona-lakers-karsisinda-yetmedi-720496",
-    "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344"
+    "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344",
+    "https://www.aspor.com.tr/besiktas/2026/12/30/transfer-haberi-besiktasta-dusan-vlahovice-dev-talip-fransiz-basini-duyurdu"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Wayne Rooney, Marcus Rashford'ın Galatasaray'a gönderilip Victor Osimhen'in Manchester United'a kiralanmasını önerdi",
-      "title_orig": "Galatasaray'a o yıldızı teklif etti",
-      "sum": "İngiliz futbolunun efsane isimlerinden Wayne Rooney, Manchester United'ın kadro yapısını değiştirmesi gerektiğini belirterek Galatasaray'ın golcüsü Victor Osimhen için bir takas formülü önerdi. Rooney, \"Rashford'ı diğer tarafa gönderip Osim",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti",
-      "img": "https://iaaspr.tmgrup.com.tr/cca0f8/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2026/12/29/osimhen-icin-bomba-takas-onerisi-galatasaraya-o-yildizi-teklif-etti-1798549389263.jpeg",
-      "d": "2026-12-29"
-    },
     {
       "category": "RESMİ TRANSFER",
       "source": "Fotospor",
@@ -502,6 +493,16 @@
       "sum": "Trabzonspor Başkanı Ertuğrul Doğan, kulüp dergisindeki yazısında Turkcell ile stadyum isim hakkı ve forma göğüs sponsorluğu konusunda mutabakata varıldığını duyurdu. İstanbul Kartal'daki gayrimenkul projesinin hukuki süreçlerinin devam etti",
       "link": "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344",
       "d": "2026-12-30"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip. Fransız basını duyurdu",
+      "title_orig": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip! Fransız basını duyurdu",
+      "sum": "Paris Saint-Germain, hücum hattındaki sakatlıklar nedeniyle ara transfer döneminde Beşiktaş'ın Sırp golcüsü Dusan Vlahovic'i kadrosuna katmak için inceleme yapıyor. Bayern Münih, Manchester United ve Chelsea'nin de yıldız futbolcuyla ilgile",
+      "link": "https://www.aspor.com.tr/besiktas/2026/12/30/transfer-haberi-besiktasta-dusan-vlahovice-dev-talip-fransiz-basini-duyurdu",
+      "img": "https://iaaspr.tmgrup.com.tr/dd9c2e/1200/1200/105/0/638/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/1798625490493.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -583,16 +584,16 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 3,
+      "reels": 4,
       "posts": 4,
       "stories": 6,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T12:24:48.547283+03:00",
+  "last_post_iso": "2026-12-30T14:27:47.894730+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -996,6 +997,20 @@
         "önümüzdeki"
       ],
       "title": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız"
+    },
+    {
+      "ts": 1798630307.7801788,
+      "kw": [
+        "basını",
+        "beşiktaş",
+        "dusan",
+        "fransız",
+        "haberi",
+        "talip",
+        "transfer",
+        "vlahovic"
+      ],
+      "title": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip! Fransız basını duyurdu"
     }
   ],
   "posted_scores": [
@@ -1052,7 +1067,7 @@
     "0912": 1798621973.066364,
     "1942": 1798573368.302035,
     "1039": 1798627209.654823,
-    "1127": 1798543668.926978,
+    "1127": 1798630068.1381443,
     "2039": 1798576796.524712,
     "2117": 1798579068.7976952,
     "1313": 1798550035.28914,
@@ -1082,10 +1097,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798455112.8,
-        "story"
-      ],
       [
         1798457514.0,
         "feed"
@@ -1361,6 +1372,10 @@
       [
         1798627652.3,
         "story"
+      ],
+      [
+        1798630300.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1371,24 +1386,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798626263.2,
+      "ts": 1798630068.1,
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "8a08320daa",
+    "last_tagset": "2afb81508e",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798536612.6,
-        "2855a648bc4af5f2"
-      ],
       [
         1798543964.4,
         "ef1cd66a49e74232"
@@ -1464,6 +1475,10 @@
       [
         1798622968.1,
         "6336bc046c11409f"
+      ],
+      [
+        1798630300.8,
+        "b61e8ef0bc7c3844"
       ]
     ],
     "cooldown_warmup": true,
@@ -1498,13 +1513,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Beşiktaş'ta Metecan Birsen'in sakatlandığı, Lonnie Walker'ın ise iyileştiği açıklandı",
-      "s": "Beşiktaş Fuzul Erkek Basketbol Takımı'nda sakatlıkları bulunan iki oyuncunun sağlık durumu açıklandı. Metecan Birsen'in sol ayak bileğinde bağ yaralanması tespit edildi ve tedavi sürecine başlandı. Sakatlığı biten Lonnie Walker IV'ün ise bu",
-      "c": "BASKETBOL",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Galatasaray, Al-Hilal forması giyen eski Fenerbahçeli Yusuf Akçiçek'i transfer etmek istiyor",
@@ -1847,6 +1855,13 @@
       "s": "Trabzonspor Başkanı Ertuğrul Doğan, kulüp dergisindeki yazısında Turkcell ile stadyum isim hakkı ve forma göğüs sponsorluğu konusunda mutabakata varıldığını duyurdu. İstanbul Kartal'daki gayrimenkul projesinin hukuki süreçlerinin devam etti",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip. Fransız basını duyurdu",
+      "s": "Paris Saint-Germain, hücum hattındaki sakatlıklar nedeniyle ara transfer döneminde Beşiktaş'ın Sırp golcüsü Dusan Vlahovic'i kadrosuna katmak için inceleme yapıyor. Bayern Münih, Manchester United ve Chelsea'nin de yıldız futbolcuyla ilgile",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1894,8 +1909,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 60,
-      "other": 25
+      "publish": 65,
+      "other": 27
     }
   },
   "video_specials": {
@@ -2518,10 +2533,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 14,
+        "onay": 15,
         "engel": 3,
         "duzeltme": 1,
-        "ikinci": 6
+        "ikinci": 7
       }
     },
     "listeler": [
@@ -2643,6 +2658,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip. Fransız basını duyurdu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2652,10 +2672,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798536638.2,
-        "1399456382167904"
-      ],
       [
         1798544006.1,
         "1671957850670293"
@@ -2679,6 +2695,10 @@
       [
         1798623007.3,
         "1723593286147984"
+      ],
+      [
+        1798630341.8,
+        "1173071495555095"
       ]
     ]
   },
@@ -2859,14 +2879,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798453584.5,
-        "ok"
-      ],
-      [
-        1798454548.0,
-        "ok"
-      ],
-      [
         1798457581.1,
         "ok"
       ],
@@ -2984,6 +2996,10 @@
       ],
       [
         1798623014.8,
+        "ok"
+      ],
+      [
+        1798630349.3,
         "ok"
       ]
     ],
