@@ -305,19 +305,10 @@
     "https://www.aspor.com.tr/besiktas/2026/12/30/besiktastan-vaclav-cerny-karari-onder-ozen-ile-gorustu-ve",
     "https://www.aa.com.tr/tr/spor/nba-all-star-oylamasinda-ilk-sonuclar-aciklandi/4175040",
     "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
-    "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088"
+    "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
+    "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı",
-      "title_orig": "Dün gecenin ardından Gençlerbirliği'nden açıklama",
-      "sum": "Gençlerbirliği kulübü, sosyal medya hesaplarından yaptığı paylaşımda \"Bu hikayenin ilk sayfasında kırmızı-kara var. Globe Soccer Awards'da iki ödülle onurlandırılan altyapımızın yetiştirdiği Arda Güler'i tebrik ediyoruz\" ifadelerini kulland",
-      "link": "https://www.ntvspor.net/futbol/galeri-genclerbirliginden-dun-gece-yasanan-tarihi-olaylarin-ardindan-arda-guler-aciklamasi-geldi-435562",
-      "img": "https://images.ntvspor.net/images/arad-guler-1-825414.jpg",
-      "d": "2026-12-29"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -494,6 +485,16 @@
       "sum": "Eyüpspor'un yeni sportif direktörü Zafer Turan oldu. Kulüp, Zafer Turan'ın takımın yeniden yapılandırılması sürecinde teknik heyet ve scout ekibiyle koordineli çalışacağını açıkladı. Eyüpspor, Süper Lig'in 16 hafta süren ilk bölümünü 4 puan",
       "link": "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
       "d": "2026-12-30"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan",
+      "title_orig": "Manchester City, Everton deplasmanında takıldı! Zirve yarışında fark 3 puan",
+      "sum": "İngiltere Premier Lig'in 18. haftasında Manchester City, deplasmanda Everton ile 0-0 berabere kaldı. Bu sonuçla puanını 35'e çıkaran Manchester City, lider Arsenal ile arasındaki puan farkını 3'e indirdi. Puanını 19 yapan Everton'ın galibiy",
+      "link": "https://www.aspor.com.tr/futbol/2026/12/29/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan",
+      "img": "https://iaaspr.tmgrup.com.tr/f44c89/1200/1200/105/0/638/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/manchester-city-everton-deplasmaninda-takildi-zirve-yarisinda-fark-3-puan-1798582515656.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -576,15 +577,15 @@
     },
     "2026-12-30": {
       "reels": 2,
-      "posts": 3,
+      "posts": 4,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-30T09:33:49.695014+03:00",
+  "last_post_iso": "2026-12-30T10:24:57.788623+03:00",
   "last_breaking_iso": "2026-12-28T17:23:56.042862+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -683,17 +684,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798529344.0611424,
-      "kw": [
-        "boston",
-        "celtics",
-        "durdurulamıyor",
-        "kazandılar",
-        "üste"
-      ],
-      "title": "NBA'de Boston Celtics durdurulamıyor! Üst üste 12. kez kazandılar"
-    },
     {
       "ts": 1798530403.264054,
       "kw": [
@@ -974,6 +964,21 @@
         "zafer"
       ],
       "title": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi"
+    },
+    {
+      "ts": 1798615747.9278698,
+      "kw": [
+        "city",
+        "deplasmanında",
+        "everton",
+        "fark",
+        "manchester",
+        "puan",
+        "takıldı",
+        "yarışında",
+        "zirve"
+      ],
+      "title": "Manchester City, Everton deplasmanında takıldı! Zirve yarışında fark 3 puan"
     }
   ],
   "posted_scores": [
@@ -1046,7 +1051,7 @@
     "2137": 1798580279.6685164,
     "2223": 1798583041.2648017,
     "0633": 1798612429.696763,
-    "0724": 1798529105.4538693,
+    "0724": 1798615498.354707,
     "1212": 1798546368.077166,
     "1603": 1798560233.2684958,
     "1433": 1798554904.394946,
@@ -1344,6 +1349,10 @@
       [
         1798612792.1,
         "feed"
+      ],
+      [
+        1798615747.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1354,24 +1363,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798609372.5,
-      "usage": 35,
+      "ts": 1798615498.4,
+      "usage": 33,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798529343.8,
-        "971550cd0363dd0f"
-      ],
       [
         1798536612.6,
         "2855a648bc4af5f2"
@@ -1443,6 +1448,10 @@
       [
         1798612792.1,
         "76a1eb43128adc9e"
+      ],
+      [
+        1798615747.6,
+        "058fea55651dc5b2"
       ]
     ],
     "cooldown_warmup": true,
@@ -1477,13 +1486,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Fenerbahçe yarın Avrupa sınavı verecek",
-      "s": "Basketbol Avrupa Ligi'nin 20. haftasinda Fenerbahce Tarfin, yarin Yunanistan temsilcisi Panathinaikos AKTOR ile karsilasacak. Musabaka Fenerbahçe'nin ev sahipliginde oynanacak.",
-      "c": "BASKETBOL",
-      "src": "Fotospor"
-    },
     {
       "d": "2026-12-28",
       "t": "İddia: Galatasaray'dan ayrılması beklenen Kazımcan Karataş'la Trabzonspor ve Başakşehir ilgileniyor",
@@ -1826,6 +1828,13 @@
       "s": "Eyüpspor'un yeni sportif direktörü Zafer Turan oldu. Kulüp, Zafer Turan'ın takımın yeniden yapılandırılması sürecinde teknik heyet ve scout ekibiyle koordineli çalışacağını açıkladı. Eyüpspor, Süper Lig'in 16 hafta süren ilk bölümünü 4 puan",
       "c": "SÜPER LİG",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan",
+      "s": "İngiltere Premier Lig'in 18. haftasında Manchester City, deplasmanda Everton ile 0-0 berabere kaldı. Bu sonuçla puanını 35'e çıkaran Manchester City, lider Arsenal ile arasındaki puan farkını 3'e indirdi. Puanını 19 yapan Everton'ın galibiy",
+      "c": "AVRUPA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1873,8 +1882,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 34,
-      "other": 16
+      "publish": 38,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2497,7 +2506,7 @@
         }
       },
       "2026-12-30": {
-        "onay": 8,
+        "onay": 9,
         "engel": 1,
         "duzeltme": 1
       }
@@ -2574,6 +2583,11 @@
         "gun": "2026-12-30",
         "grup": "akis",
         "baslik": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2916,6 +2930,10 @@
       ],
       [
         1798612795.7,
+        "ok"
+      ],
+      [
+        1798615751.1,
         "ok"
       ]
     ],
