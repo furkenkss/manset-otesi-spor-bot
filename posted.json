@@ -332,27 +332,11 @@
     "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134",
     "https://www.aspor.com.tr/basketbol/2026/12/30/anadolu-efes-barcelona-canli-euroleague-20-hafta",
     "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590",
-    "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634"
+    "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634",
+    "https://ajansspor.com/haber/fenerbahce-tarfin-nesibe-aydin-okullari-64-65-mac-sonucu-yazili-ozet-742560",
+    "https://ajansspor.com/haber/galatasarayin-yildizi-sampiyonlar-liginde-en-iyi-ilk-5te-742562"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Fotomaç",
-      "title": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
-      "title_orig": "Fenerbahçe'ye 1.95'lik dev santrafor! Sarı-lacivertliler transfer için kesenin ağzını açtı",
-      "sum": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
-      "link": "https://www.fotomac.com.tr/fenerbahce/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti",
-      "img": "https://iaftm.tmgrup.com.tr/1a3ca0/1200/675/0/69/1155/720?u=https://iftm.tmgrup.com.tr/2026/12/30/fenerbahceye-195lik-dev-santrafor-sari-lacivertliler-transfer-icin-kesenin-agzini-acti-1798578485407.jpeg",
-      "d": "2026-12-30"
-    },
-    {
-      "category": "SÜPER LİG",
-      "source": "Anadolu Ajansı",
-      "title": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi",
-      "sum": "Eyüpspor'un yeni sportif direktörü Zafer Turan oldu. Kulüp, Zafer Turan'ın takımın yeniden yapılandırılması sürecinde teknik heyet ve scout ekibiyle koordineli çalışacağını açıkladı. Eyüpspor, Süper Lig'in 16 hafta süren ilk bölümünü 4 puan",
-      "link": "https://www.aa.com.tr/tr/spor/eyupsporda-sportif-direktorluge-zafer-turan-getirildi/4175088",
-      "d": "2026-12-30"
-    },
     {
       "category": "AVRUPA",
       "source": "A Spor",
@@ -515,6 +499,22 @@
       "link": "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634",
       "img": "https://images.ntvspor.net/images/546546565-771670.jpg",
       "d": "2026-12-30"
+    },
+    {
+      "category": "KADIN BASKETBOLU",
+      "source": "AjansSpor",
+      "title": "Fenerbahçe Tarfin: - Nesibe Aydın Okulları: 64-65 (Maç sonucu-yazılı özet)",
+      "sum": "Halkbank Kadınlar Basketbol Süper Ligi'nin 13. haftasında Nesibe Aydın Okulları, deplasmanda Fenerbahçe Tarfin'i 65-64 mağlup etti. Fenerbahçe Tarfin bu sonuçla ligdeki üçüncü mağlubiyetini aldı.",
+      "d": "2026-12-30",
+      "seri": true
+    },
+    {
+      "category": "AVRUPA",
+      "source": "AjansSpor",
+      "title": "Galatasaray'ın yıldızı Şampiyonlar Ligi'nde en iyi ilk 5'te",
+      "sum": "FIBA Şampiyonlar Ligi normal sezonunun en iyi 5 oyuncusu açıklandı. Galatasaray MCT Technic forması giyen Chimezie Metu, normal sezonu 15,8 sayı, 6,7 ribaunt ve 20,3 verimlilik puanı ortalamalarıyla tamamlayarak en iyi 5'e girdi. Metu'nun y",
+      "d": "2026-12-30",
+      "seri": true
     }
   ],
   "daily_counts": {
@@ -596,13 +596,13 @@
       "breaking": 0
     },
     "2026-12-30": {
-      "reels": 9,
+      "reels": 10,
       "posts": 7,
       "stories": 12,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T20:39:45.069265+03:00",
+  "last_post_iso": "2026-12-30T22:12:54.920109+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
   "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
@@ -1059,7 +1059,7 @@
     "1324": 1798637098.2585022,
     "breaking-14": 1798640625.5802417,
     "1427": 1798640869.6137857,
-    "1912": 1798571609.5885885,
+    "1912": 1798657974.9224803,
     "0542": 1798609372.474799,
     "0612": 1798611175.2284806,
     "1242": 1798634593.0635958,
@@ -1366,6 +1366,10 @@
       [
         1798655538.8,
         "story"
+      ],
+      [
+        1798658224.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1380,7 +1384,7 @@
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "2641508ce1",
+    "last_tagset": "5e63d0a9a2",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
@@ -1390,14 +1394,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798566984.9,
-        "ac6832245460c989"
-      ],
-      [
-        1798571820.1,
-        "11cf8406f0a04591"
-      ],
       [
         1798577018.6,
         "cd61e9d284d09c74"
@@ -1465,6 +1461,10 @@
       [
         1798652921.6,
         "47297ba5f873bee9"
+      ],
+      [
+        1798658224.1,
+        "43ca50e73516f171"
       ]
     ],
     "cooldown_warmup": true,
@@ -1499,20 +1499,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "İddia: Ve Napoli'den Beşiktaş için resmi açıklama geldi. Hem Politano hem de Rrahmani kararı verildi",
-      "s": "Napoli Sportif Direktörü Giovanni Manna, Beşiktaş'ın transfer listesinde yer alan Amir Rrahmani ve Matteo Politano için henüz resmi bir teklif almadıklarını ancak görüşmelerden haberdar olduklarını belirtti. Manna, stoper Rrahmani için 10 m",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
-    {
-      "d": "2026-12-28",
-      "t": "Bursaspor Basketbol - Aliağa Petkimspor maç sonucu: 84-81",
-      "s": "Türkiye Sigorta Basketbol Süper Ligi'nin 13. haftasında Bursaspor Basketbol, TOFAŞ Spor Salonu'nda ağırladığı Aliağa Petkimspor'u normal süresi 71-71 biten maçın uzatma bölümü sonucunda 84-81 mağlup etti. Bursaspor'da Brandon Taylor 23 sayı",
-      "c": "BASKETBOL",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-28",
       "t": "Türkiye Kupası'nda son 16 turu heyecanı 12 Ocak'ta başlayacak",
@@ -1848,6 +1834,20 @@
       "s": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Fenerbahçe Tarfin: - Nesibe Aydın Okulları: 64-65 (Maç sonucu-yazılı özet)",
+      "s": "Halkbank Kadınlar Basketbol Süper Ligi'nin 13. haftasında Nesibe Aydın Okulları, deplasmanda Fenerbahçe Tarfin'i 65-64 mağlup etti. Fenerbahçe Tarfin bu sonuçla ligdeki üçüncü mağlubiyetini aldı.",
+      "c": "KADIN BASKETBOLU",
+      "src": "AjansSpor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Galatasaray'ın yıldızı Şampiyonlar Ligi'nde en iyi ilk 5'te",
+      "s": "FIBA Şampiyonlar Ligi normal sezonunun en iyi 5 oyuncusu açıklandı. Galatasaray MCT Technic forması giyen Chimezie Metu, normal sezonu 15,8 sayı, 6,7 ribaunt ve 20,3 verimlilik puanı ortalamalarıyla tamamlayarak en iyi 5'e girdi. Metu'nun y",
+      "c": "AVRUPA",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -1895,8 +1895,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 124,
-      "other": 50
+      "publish": 128,
+      "other": 51
     }
   },
   "video_specials": {
@@ -2519,10 +2519,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 29,
+        "onay": 30,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 21
+        "ikinci": 22
       }
     },
     "listeler": [
@@ -2730,6 +2730,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar"
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "1. Nesibe Aydın Okulları deplasmanda Fenerbahçe Tarfin'i 65-64 yendi. Fenerbahçe Tarfin bu sonuçla ligdeki üçüncü mağlubiyetini aldı."
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2803,14 +2808,11 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-29": 1
+      "2026-12-30": 1
     },
-    "no": 8,
-    "last": "2026-12-29",
+    "no": 9,
+    "last": "2026-12-30",
     "recent": [
-      "Aston Villa, Fenerbahçe'nin istediği Emiliano Buendia ile sözleşme uzattı",
-      "Galatasaray Çağdaş Faktoring - BOTAŞ: 77-56 (MAÇ SONUCU)",
-      "Kulüpler Birliği Başkanı Ertuğrul Doğan, yabancı kuralıyla ilgili itirazların TFF'ye sunulacağını açıkladı",
       "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)",
       "Konyaspor Genel Sekreteri ve Basın Sözcüsü Cengiz Yönet görevlerinden istifa etti",
       "NBA'de Adem Bona ve LeBron James'li Philadelphia 76ers, deplasmanda Los Angeles Lakers'ı devirdi",
@@ -2822,7 +2824,10 @@
       "Galatasaray: Galatasaray Daikin'e hoş geldin Sarah Franklin",
       "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
       "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
-      "Türk Telekom-London Lions: 92-69"
+      "Türk Telekom-London Lions: 92-69",
+      "Fenerbahçe Tarfin: - Nesibe Aydın Okulları: 64-65 (Maç sonucu-yazılı özet)",
+      "Metin Öztürk'ten verilen cezaya ilişkin açıklama",
+      "Galatasaray'ın yıldızı Şampiyonlar Ligi'nde en iyi ilk 5'te"
     ]
   },
   "deger_siralamasi": {
