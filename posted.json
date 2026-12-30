@@ -327,17 +327,10 @@
     "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434",
     "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi",
     "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
-    "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465"
+    "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
-      "sum": "Bursaspor Kulübü Başkanı Enes Çelik, Divan Kurulu Toplantısı'nda yaptığı açıklamada geçmişten kalan 2 milyar lira borcu 400 milyon lira seviyesine indirdiklerini belirtti. 18 Ocak'ta çıkaracakları kombine biletlerin gelirleriyle kalan tüm b",
-      "d": "2026-12-29",
-      "seri": true
-    },
     {
       "category": "BASKETBOL",
       "source": "Fotospor",
@@ -508,6 +501,15 @@
       "sum": "Erciyes 38 FK, SMS Grup Sarıyer'den ayrılan Efecan Karaca ile 1,5 yıllık anlaşmaya vardı. 37 yaşındaki sağ kanat oyuncusunun 2 Ocak'ta Antalya kampına katılarak resmi sözleşme imzalaması ve antrenmanlara başlaması bekleniyor. 3. Lig 3. Grup",
       "link": "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
       "d": "2026-12-30"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı",
+      "sum": "Ligin ikinci kısmında çok daha iyisini ortaya koymak istiyoruz.' sözlerini sarf etti. 'ÜST ÜSTE GALİBİYETLER ELDE ETMEMİZ GEREKİYOR' Sarı-lacivertli ekibin çıkış yakalayabilmesi için galibiyet serisine ihtiyacı olduğunu vurgulayan Guendouzi",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji",
+      "img": "https://iaaspr.tmgrup.com.tr/4f94b7/1200/1200/299/0/833/535?u=https://iaspr.tmgrup.com.tr/2026/12/30/matteo-guendouziden-trabzonspor-maci-oncesi-kupa-mesaji-1798643008657.jpeg",
+      "d": "2026-12-30"
     }
   ],
   "daily_counts": {
@@ -590,15 +592,15 @@
     },
     "2026-12-30": {
       "reels": 7,
-      "posts": 6,
+      "posts": 7,
       "stories": 10,
       "breaking": 1
     }
   },
-  "last_post_iso": "2026-12-30T18:12:56.830855+03:00",
+  "last_post_iso": "2026-12-30T19:05:38.018738+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "FUTBOL",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -712,18 +714,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798558167.8780434,
-      "kw": [
-        "asensio",
-        "açıklaması",
-        "belözoğlu",
-        "emre",
-        "marco",
-        "ndan"
-      ],
-      "title": "Emre Belözoğlu'ndan Marco Asensio açıklaması"
-    },
     {
       "ts": 1798563013.922928,
       "kw": [
@@ -1019,6 +1009,19 @@
         "karaca"
       ],
       "title": "Efecan Karaca, Erciyes 38 FK'de"
+    },
+    {
+      "ts": 1798647021.1531415,
+      "kw": [
+        "guendouzi",
+        "kupa",
+        "matteo",
+        "maçı",
+        "mesajı",
+        "trabzonspor",
+        "öncesi"
+      ],
+      "title": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı"
     }
   ],
   "posted_scores": [
@@ -1093,7 +1096,7 @@
     "0633": 1798612429.696763,
     "0724": 1798615498.354707,
     "1212": 1798632786.904248,
-    "1603": 1798560233.2684958,
+    "1603": 1798646738.020646,
     "1433": 1798641230.3121073,
     "breaking-20": 1798575999.8327975,
     "1739": 1798566402.1298432,
@@ -1105,18 +1108,6 @@
   "daily_report_sent": "2026-12-29",
   "account_guard": {
     "log": [
-      [
-        1798471825.4,
-        "story"
-      ],
-      [
-        1798473963.1,
-        "feed"
-      ],
-      [
-        1798474114.8,
-        "story"
-      ],
       [
         1798476358.3,
         "feed"
@@ -1376,6 +1367,10 @@
       [
         1798644535.5,
         "story"
+      ],
+      [
+        1798647021.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1390,20 +1385,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798560397.0,
-        "45ab0b7af2d8dfb8"
-      ],
       [
         1798563007.0,
         "4843295151d6e3f7"
@@ -1475,6 +1466,10 @@
       [
         1798643936.7,
         "258ed4b81f07e2cd"
+      ],
+      [
+        1798647021.0,
+        "4882f1649ea81ab7"
       ]
     ],
     "cooldown_warmup": true,
@@ -1509,13 +1504,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-28",
-      "t": "Süper Lig'in 17. haftasında 4 maçın günü değiştirildi",
-      "s": "Türkiye Futbol Federasyonu, Süper Lig'in 17. haftasındaki 4 maçın oynanacağı günleri güncelledi. Yapılan değişiklikle Çaykur Rizespor - Gençlerbirliği maçı 17 Ocak Pazar gününe alındı. Kocaelispor - Kasımpaşa ile Alanyaspor - Başakşehir kar",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-28",
       "t": "Kaya Çilingiroğlu, Galatasaraylı futbolcu Victor Osimhen'in transferini ve maaşını eleştirdi",
@@ -1858,6 +1846,13 @@
       "s": "Erciyes 38 FK, SMS Grup Sarıyer'den ayrılan Efecan Karaca ile 1,5 yıllık anlaşmaya vardı. 37 yaşındaki sağ kanat oyuncusunun 2 Ocak'ta Antalya kampına katılarak resmi sözleşme imzalaması ve antrenmanlara başlaması bekleniyor. 3. Lig 3. Grup",
       "c": "FUTBOL",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-30",
+      "t": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı",
+      "s": "Ligin ikinci kısmında çok daha iyisini ortaya koymak istiyoruz.' sözlerini sarf etti. 'ÜST ÜSTE GALİBİYETLER ELDE ETMEMİZ GEREKİYOR' Sarı-lacivertli ekibin çıkış yakalayabilmesi için galibiyet serisine ihtiyacı olduğunu vurgulayan Guendouzi",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1905,8 +1900,8 @@
       "other": 55
     },
     "2026-12-30": {
-      "publish": 103,
-      "other": 42
+      "publish": 107,
+      "other": 43
     }
   },
   "video_specials": {
@@ -2529,10 +2524,10 @@
         }
       },
       "2026-12-30": {
-        "onay": 24,
+        "onay": 25,
         "engel": 5,
         "duzeltme": 1,
-        "ikinci": 16
+        "ikinci": 17
       }
     },
     "listeler": [
@@ -2715,6 +2710,11 @@
         "gun": "2026-12-30",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-30",
+        "grup": "akis",
+        "baslik": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2890,11 +2890,6 @@
   },
   "hikaye_ayna": [
     [
-      "18197290300408556",
-      "18150643648587479",
-      1798474114.8
-    ],
-    [
       "18357709594283986",
       "18140412764509442",
       1798525134.5
@@ -2926,10 +2921,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798474132.3,
-        "ok"
-      ],
       [
         1798476374.0,
         "ok"
@@ -3048,6 +3039,10 @@
       ],
       [
         1798643971.1,
+        "ok"
+      ],
+      [
+        1798647026.7,
         "ok"
       ]
     ],
