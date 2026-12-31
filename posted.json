@@ -367,19 +367,11 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
     "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678",
     "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301",
-    "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582"
+    "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582",
+    "https://www.aspor.com.tr/futbol/2026/12/31/super-lig-ekiplerinin-gundemindeki-endrickten-kotu-haber-5-ay-sahalardan-uzak-kalabilir",
+    "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
-      "title_orig": "Amir Rrahmani Kartal oluyor! İşte sözleşme süresi",
-      "sum": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
-      "link": "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
-      "img": "https://iaaspr.tmgrup.com.tr/44fc48/1200/1200/182/0/715/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi-1798658798536.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -553,6 +545,16 @@
       "sum": "Trabzonspor, Ziraat Türkiye Kupası finalinde TÜMOSAN Konyaspor'u Antalya'da 2-1 yenerek şampiyon oldu. Karadeniz ekibi, 18. finalinde 10. kez kupa sevinci yaşarken bu başarıyı 5 sezon aradan sonra teknik direktör Fatih Tekke yönetiminde eld",
       "link": "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
+      "title_orig": "Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
+      "sum": "Beşiktaş'tan ayrılmaya sıcak bakan Vaclav Cerny, kendisiyle ilgilenen Alman ekibi Schalke 04'e transferi için kulübünden sözleşmesinin kalan 1,5 yıllık süresindeki maaşının tamamını istedi. 29 yaşındaki kanat oyuncusu, bu şartın kabul edilm",
+      "link": "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709",
+      "img": "https://images.ntvspor.net/images/9654654-861675.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -642,15 +644,15 @@
     "2026-12-31": {
       "reels": 11,
       "posts": 7,
-      "stories": 13,
+      "stories": 14,
       "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T22:12:41.664203+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "TÜRKİYE KUPASI",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1086,6 +1088,20 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor 2026'yı kupayla kapatıyor"
+    },
+    {
+      "ts": 1798746287.0049822,
+      "kw": [
+        "ayrılığa",
+        "cerny",
+        "evet",
+        "hesaplar",
+        "karıştı",
+        "koştu",
+        "vaclav",
+        "şart"
+      ],
+      "title": "Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı"
     }
   ],
   "posted_scores": [
@@ -1141,7 +1157,7 @@
     "1727": 1798738062.7472317,
     "1827": 1798741701.7742813,
     "0912": 1798708381.3171866,
-    "1942": 1798659808.509391,
+    "1942": 1798746165.4888663,
     "1039": 1798713615.6402814,
     "1127": 1798716487.61515,
     "2039": 1798663196.6338327,
@@ -1438,6 +1454,10 @@
       [
         1798744976.7,
         "feed"
+      ],
+      [
+        1798746286.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1571,13 +1591,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Türk Telekom-London Lions: 92-69",
-      "s": "Türk Telekom Erkek Basketbol Takımı, BKT Avrupa Kupası B Grubu'ndaki 12. maçında sahasında İngiliz kulübü London Lions'ı 92-69 yendi.",
-      "c": "BASKETBOL",
-      "src": "Fotospor"
-    },
     {
       "d": "2026-12-30",
       "t": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti",
@@ -1920,6 +1933,13 @@
       "s": "Trabzonspor, Ziraat Türkiye Kupası finalinde TÜMOSAN Konyaspor'u Antalya'da 2-1 yenerek şampiyon oldu. Karadeniz ekibi, 18. finalinde 10. kez kupa sevinci yaşarken bu başarıyı 5 sezon aradan sonra teknik direktör Fatih Tekke yönetiminde eld",
       "c": "TÜRKİYE KUPASI",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
+      "s": "Beşiktaş'tan ayrılmaya sıcak bakan Vaclav Cerny, kendisiyle ilgilenen Alman ekibi Schalke 04'e transferi için kulübünden sözleşmesinin kalan 1,5 yıllık süresindeki maaşının tamamını istedi. 29 yaşındaki kanat oyuncusu, bu şartın kabul edilm",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1971,8 +1991,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 129,
-      "other": 51
+      "publish": 132,
+      "other": 52
     }
   },
   "video_specials": {
@@ -2603,10 +2623,10 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 33,
+        "onay": 34,
         "duzeltme": 1,
-        "ikinci": 24,
-        "engel": 4,
+        "ikinci": 26,
+        "engel": 5,
         "yeniden": {
           "try_video_special_reel|1. Real Madrid kalecisi Thibaut Courtois sakatlandı ve 3 ": 1
         }
@@ -2827,6 +2847,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Trabzonspor 2026'yı kupayla kapatıyor"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3466,6 +3491,12 @@
         "id": "iddiagalatasarayintransferlistesindekiwinsleyboteliicinsion30milyoneurobonservis",
         "t": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
         "s": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiavaclavcernyayriligaevetdeditekbirsartkostuhesaplarkaristi",
+        "t": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
+        "s": "Beşiktaş'tan ayrılmaya sıcak bakan Vaclav Cerny, kendisiyle ilgilenen Alman ekibi Schalke 04'e transferi için kulübünden sözleşmesinin kalan 1,5 yıllık süresindeki maaşının tamamını istedi. 29 yaşındaki kanat oyuncusu, bu şartın kabul edilm",
         "d": "2026-12-31"
       }
     ],
