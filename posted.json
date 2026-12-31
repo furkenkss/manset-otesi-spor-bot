@@ -759,18 +759,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798633131.6008859,
-      "kw": [
-        "birbirlerine",
-        "hayran",
-        "mbappe",
-        "oldukları",
-        "ronaldo",
-        "özellikleri"
-      ],
-      "title": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı"
-    },
-    {
       "ts": 1798634901.4428225,
       "kw": [
         "bile",
@@ -1132,7 +1120,7 @@
     "0924": 1798709089.53962,
     "breaking-10": 1798711530.6288588,
     "1139": 1798717195.2667215,
-    "breaking-12": 1798633442.6696222,
+    "breaking-12": 1798719831.710853,
     "1732": 1798651970.6015837,
     "breaking-18": 1798655025.0321238,
     "1834": 1798655689.960906,
@@ -1153,10 +1141,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798546641.0,
-        "feed"
-      ],
       [
         1798548513.8,
         "feed"
