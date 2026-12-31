@@ -45,3 +45,11 @@ for action in ("sync", "refresh"):
     if action == "refresh":
         assert [u.rsplit("/", 1)[1] for m, u in calls if m == "PATCH"] == ["20"], calls
     print("OK ", action, "2 çift + 1 fazla silindi, oluşturma yok")
+
+# tek seferlik hata mail üretmez: slot işi 2, 5 dakikalık tarama 6 art arda hatada bildirir
+slot = {"cron": "3 13 * * *", "minute": 3, "hours": [13], "mode": "post", "slot": "1303"}
+job, = cs.build_jobs([slot], "o/r", "x.yml", "t").values()
+scan, = cs.build_scan_job("o/r", "t", Path(__file__).resolve().parent.parent / ".github/workflows").values()
+assert job["notification"]["onFailureCount"] == 2 and scan["notification"]["onFailureCount"] == 6
+assert job["notification"]["onFailure"] and scan["notification"]["onDisable"]
+print("OK  hata bildirimi eşiği")

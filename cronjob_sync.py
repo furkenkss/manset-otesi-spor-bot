@@ -73,6 +73,12 @@ def parse_workflow(path: Path) -> list[dict]:
     return out
 
 
+def notify(failures: int) -> dict:
+    """Hata maili yalnız art arda `failures` başarısızlıktan sonra: GitHub'ın arada bir verdiği 500 mail üretmesin
+    (31.12.2026). Kalıcı hata (ör. token süresi) yine bildirilir; iş kapatılırsa hemen."""
+    return {"onFailure": True, "onFailureCount": failures, "onSuccess": False, "onDisable": True}
+
+
 def build_jobs(slots: list[dict], repo: str, workflow_file: str, gh_token: str, branch: str = "main") -> dict[str, dict]:
     repo_name = repo.split("/")[-1]
     url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_file}/dispatches"
@@ -95,7 +101,7 @@ def build_jobs(slots: list[dict], repo: str, workflow_file: str, gh_token: str, 
                 "months": [-1],
                 "wdays": [-1],
             },
-            "notification": {"onFailure": True, "onSuccess": False, "onDisable": True},
+            "notification": notify(2),
             "extendedData": {
                 "headers": {
                     "Accept": "application/vnd.github+json",
@@ -140,7 +146,7 @@ def build_scan_job(repo: str, gh_token: str, wf_dir: Path = Path(".github/workfl
         "requestMethod": 1,  # POST
         "schedule": {"timezone": "UTC", "expiresAt": 0, "hours": expand(hour_s), "minutes": expand(minute_s),
                      "mdays": [-1], "months": [-1], "wdays": [-1]},
-        "notification": {"onFailure": True, "onSuccess": False, "onDisable": True},
+        "notification": notify(6),
         "extendedData": {
             "headers": {
                 "Accept": "application/vnd.github+json",
