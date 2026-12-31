@@ -610,9 +610,10 @@
     },
     "2026-12-31": {
       "reels": 3,
-      "posts": 1,
-      "stories": 3,
-      "breaking": 0
+      "posts": 2,
+      "stories": 4,
+      "breaking": 0,
+      "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T08:42:53.692768+03:00",
@@ -731,37 +732,12 @@
       "daily_scores",
       "daily_scores_story"
     ],
-    "2026-12-31": []
+    "2026-12-31": [
+      "original_am"
+    ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798609703.959711,
-      "kw": [
-        "beşiktaş",
-        "cerny",
-        "görüştü",
-        "kararı",
-        "vaclav",
-        "önder",
-        "özen"
-      ],
-      "title": "Beşiktaş'tan Vaclav Cerny kararı! Önder Özen ile görüştü ve..."
-    },
-    {
-      "ts": 1798611439.4481533,
-      "kw": [
-        "açtı",
-        "ağzını",
-        "fenerbahçe",
-        "kesenin",
-        "lacivertliler",
-        "santrafor",
-        "sarı",
-        "transfer"
-      ],
-      "title": "Fenerbahçe'ye 1.95'lik dev santrafor! Sarı-lacivertliler transfer için kesenin ağzını açtı"
-    },
     {
       "ts": 1798612792.503168,
       "kw": [
@@ -1124,7 +1100,7 @@
     "1427": 1798640869.6137857,
     "1912": 1798657974.9224803,
     "0542": 1798695774.1917775,
-    "0612": 1798611175.2284806,
+    "0612": 1798697589.6179404,
     "1242": 1798634593.0635958,
     "1512": 1798643576.8332498,
     "1524": 1798644291.574493,
@@ -1165,18 +1141,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798523273.4,
-        "feed"
-      ],
-      [
-        1798524945.6,
-        "feed"
-      ],
-      [
-        1798525134.5,
-        "story"
-      ],
       [
         1798526305.8,
         "feed"
@@ -1440,6 +1404,14 @@
       [
         1798696049.5,
         "feed"
+      ],
+      [
+        1798697919.9,
+        "feed"
+      ],
+      [
+        1798698019.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1454,7 +1426,7 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "0f97b0ad24",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
@@ -1464,14 +1436,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798609698.1,
-        "15dab611d00e95ed"
-      ],
-      [
-        1798611439.2,
-        "0f019658604f28ab"
-      ],
       [
         1798612792.1,
         "76a1eb43128adc9e"
@@ -1543,6 +1507,10 @@
       [
         1798696049.5,
         "283fe5679c7ca536"
+      ],
+      [
+        1798697919.9,
+        "44715362ce2bad1d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1977,8 +1945,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 24,
-      "other": 14
+      "publish": 42,
+      "other": 17
     }
   },
   "video_specials": {
@@ -2408,10 +2376,12 @@
       "taktik-gegenpress",
       "antrenman-toparlanma",
       "nasil-transfer-donemleri",
-      "sdy-basket-cemberden-sayi"
+      "sdy-basket-cemberden-sayi",
+      "miz-topa-sahip-olma"
     ],
-    "last_series": "DOĞRU MU YANLIŞ MI?",
-    "last_category": "BASKETBOL"
+    "last_series": "MAÇ İZLEME REHBERİ",
+    "last_category": "FUTBOL",
+    "last_card": "2026-12-31"
   },
   "ai_illustrations": {
     "2026-12-21": 16,
@@ -2605,7 +2575,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 7,
+        "onay": 9,
         "duzeltme": 1
       }
     },
@@ -2669,6 +2639,16 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Başakşehir, Hamza Güreler ile nikâh tazeledi"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Topa sahip olma yüzdesi maçı kazandırır mı?"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2848,11 +2828,6 @@
   },
   "hikaye_ayna": [
     [
-      "18357709594283986",
-      "18140412764509442",
-      1798525134.5
-    ],
-    [
       "17963332836322799",
       "18386280685245998",
       1798526480.0
@@ -2871,6 +2846,11 @@
       "18492562390118745",
       "17925999762494116",
       1798669711.3
+    ],
+    [
+      "18126454004331074",
+      "18072069866619987",
+      1798698019.3
     ]
   ],
   "yarin": {
@@ -2884,14 +2864,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798523286.7,
-        "ok"
-      ],
-      [
-        1798525137.2,
-        "ok"
-      ],
       [
         1798526486.8,
         "ok"
@@ -3018,6 +2990,10 @@
       ],
       [
         1798696065.7,
+        "ok"
+      ],
+      [
+        1798698024.3,
         "ok"
       ]
     ],
