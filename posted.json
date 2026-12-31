@@ -343,19 +343,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
     "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
     "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
-    "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138"
+    "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138",
+    "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Cristiano Ronaldo'nun eski koruması Cláudio Miguel Vaz'ın maaşını Galatasaray'ın karşıladığı iddia edildi",
-      "title_orig": "Cristiano Ronaldo'nun en yakını Galatasaray'da! Maaşı bile ilan edildi",
-      "sum": "Cristiano Ronaldo'nun Al-Nassr'daki özel koruması Cláudio Miguel Vaz'ın, Rafael Leao'nun güvenliğinden sorumlu olduğu belirtildi. Radio Marca kaynaklı iddiaya göre, Vaz'ın yıllık 650 bin dolarlık maaşını Galatasaray karşılıyor. Vaz ve Leao ",
-      "link": "https://www.ntvspor.net/futbol/galeri-cristiano-ronaldonun-en-yakini-galatasarayda-maasi-bile-ilan-edildi-435621",
-      "img": "https://images.ntvspor.net/images/7845115-447917.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "FUTBOL",
       "source": "A Spor",
@@ -528,6 +519,16 @@
       "link": "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/290jpg-v3oOZO_c0UuMyjYDbAhiUA.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "NBA",
+      "source": "A Spor",
+      "title": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı",
+      "title_orig": "Alperen Şengün'den Warriors karşısında double double! Adem Bona 2 sayı, 6 ribaund ile oynadı",
+      "sum": "NBA'de oynanan maçlarda Golden State Warriors, Houston Rockets'ı 106-105 mağlup etti. Milli basketbolcu Alperen Şengün 17 sayı, 11 ribaund ve 9 asistle mücadele etti. Phoenix Suns ise Philadelphia 76ers'ı 123-117 yenerken, milli basketbolcu",
+      "link": "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi",
+      "img": "https://iaaspr.tmgrup.com.tr/ae2f04/1200/1200/102/0/712/609?u=https://iaspr.tmgrup.com.tr/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi-1798698731828.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -617,15 +618,15 @@
     "2026-12-31": {
       "reels": 3,
       "posts": 4,
-      "stories": 5,
+      "stories": 6,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T10:25:09.216831+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -745,19 +746,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798619202.5419672,
-      "kw": [
-        "ceza",
-        "flaş",
-        "metin",
-        "sonrası",
-        "tepki",
-        "verilen",
-        "öztürk"
-      ],
-      "title": "Verilen ceza sonrası Metin Öztürk'ten flaş tepki"
-    },
     {
       "ts": 1798622181.9344568,
       "kw": [
@@ -1062,6 +1050,22 @@
         "yüzüne"
       ],
       "title": "Fenerbahçe yüzüne bile bakmadı, Avrupa kulüpleri o futbolcu için sıraya girdi"
+    },
+    {
+      "ts": 1798708568.603848,
+      "kw": [
+        "adem",
+        "alperen",
+        "bona",
+        "double",
+        "karşısında",
+        "oynadı",
+        "ribaund",
+        "sayı",
+        "warriors",
+        "şengün"
+      ],
+      "title": "Alperen Şengün'den Warriors karşısında double double! Adem Bona 2 sayı, 6 ribaund ile oynadı"
     }
   ],
   "posted_scores": [
@@ -1116,7 +1120,7 @@
     "0742": 1798702980.070822,
     "1727": 1798651675.024061,
     "1827": 1798655306.5202355,
-    "0912": 1798621973.066364,
+    "0912": 1798708381.3171866,
     "1942": 1798659808.509391,
     "1039": 1798627209.654823,
     "1127": 1798630068.1381443,
@@ -1415,6 +1419,10 @@
       [
         1798703200.2,
         "story"
+      ],
+      [
+        1798708568.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1548,13 +1556,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir",
-      "s": "Galatasaray forması giyen 19 yaşındaki Arda Ünyay, sözleşmesindeki özel bir maddeye göre yeterli süre bulamazsa serbest kalma durumu nedeniyle takımdan ayrılabilir. Genç futbolcu bu sezon sarı-kırmızılı ekipte hiç resmi maça çıkmadı. 2028 y",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi",
@@ -1897,6 +1898,13 @@
       "s": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı",
+      "s": "NBA'de oynanan maçlarda Golden State Warriors, Houston Rockets'ı 106-105 mağlup etti. Milli basketbolcu Alperen Şengün 17 sayı, 11 ribaund ve 9 asistle mücadele etti. Phoenix Suns ise Philadelphia 76ers'ı 123-117 yenerken, milli basketbolcu",
+      "c": "NBA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1948,8 +1956,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 54,
-      "other": 22
+      "publish": 57,
+      "other": 23
     }
   },
   "video_specials": {
@@ -2578,8 +2586,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 12,
-        "duzeltme": 1
+        "onay": 13,
+        "duzeltme": 1,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2678,6 +2687,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
