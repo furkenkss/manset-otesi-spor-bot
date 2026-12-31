@@ -342,17 +342,10 @@
     "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
     "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
     "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
-    "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi"
+    "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
+    "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "CNN Türk Spor",
-      "title": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı",
-      "sum": "Dubai'de düzenlenen Globe Soccer Awards etkinliğinde bir araya gelen Cristiano Ronaldo ve Kylian Mbappe, birbirlerinden hangi özelliği almak isteyecekleri sorusunu yanıtladı. Kylian Mbappe, Ronaldo'nun her yıl koruduğu \"açlığını\" ve kazanma",
-      "link": "https://www.cnnturk.com/video/spor/futbol/ronaldo-ve-mbappe-birbirlerine-hayran-olduklari-ozellikleri-acikladi-3517443",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -525,6 +518,16 @@
       "link": "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
       "img": "https://iaaspr.tmgrup.com.tr/44fc48/1200/1200/182/0/715/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi-1798658798536.jpeg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
+      "title_orig": "Fenerbahçe yüzüne bile bakmadı, Avrupa kulüpleri o futbolcu için sıraya girdi",
+      "sum": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna ",
+      "link": "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/290jpg-v3oOZO_c0UuMyjYDbAhiUA.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -613,16 +616,16 @@
     },
     "2026-12-31": {
       "reels": 3,
-      "posts": 3,
+      "posts": 4,
       "stories": 4,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T09:33:49.398856+03:00",
+  "last_post_iso": "2026-12-31T10:25:09.216831+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -741,33 +744,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798612792.503168,
-      "kw": [
-        "direktörlüğe",
-        "eyüpspor",
-        "getirildi",
-        "sportif",
-        "turan",
-        "zafer"
-      ],
-      "title": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi"
-    },
-    {
-      "ts": 1798615747.9278698,
-      "kw": [
-        "city",
-        "deplasmanında",
-        "everton",
-        "fark",
-        "manchester",
-        "puan",
-        "takıldı",
-        "yarışında",
-        "zirve"
-      ],
-      "title": "Manchester City, Everton deplasmanında takıldı! Zirve yarışında fark 3 puan"
-    },
     {
       "ts": 1798619202.5419672,
       "kw": [
@@ -1070,6 +1046,21 @@
         "süresi"
       ],
       "title": "Amir Rrahmani Kartal oluyor! İşte sözleşme süresi"
+    },
+    {
+      "ts": 1798702168.9618368,
+      "kw": [
+        "avrupa",
+        "bakmadı",
+        "bile",
+        "fenerbahçe",
+        "futbolcu",
+        "girdi",
+        "kulüpleri",
+        "sıraya",
+        "yüzüne"
+      ],
+      "title": "Fenerbahçe yüzüne bile bakmadı, Avrupa kulüpleri o futbolcu için sıraya girdi"
     }
   ],
   "posted_scores": [
@@ -1143,7 +1134,7 @@
     "2137": 1798666663.6215262,
     "2223": 1798669758.6640675,
     "0633": 1798698829.4009807,
-    "0724": 1798615498.354707,
+    "0724": 1798701909.8069944,
     "1212": 1798632786.904248,
     "1603": 1798646738.020646,
     "1433": 1798641230.3121073,
@@ -1156,18 +1147,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798526305.8,
-        "feed"
-      ],
-      [
-        1798526480.0,
-        "story"
-      ],
-      [
-        1798529343.8,
-        "feed"
-      ],
       [
         1798530403.1,
         "story"
@@ -1431,6 +1410,10 @@
       [
         1798699064.9,
         "feed"
+      ],
+      [
+        1798702168.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1441,28 +1424,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798695774.2,
-      "usage": 33,
+      "ts": 1798701909.8,
+      "usage": 34,
       "total": 100
     },
-    "last_tagset": "91f23b84a6",
+    "last_tagset": "1d6be600ed",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798612792.1,
-        "76a1eb43128adc9e"
-      ],
-      [
-        1798615747.6,
-        "058fea55651dc5b2"
-      ],
       [
         1798622968.1,
         "6336bc046c11409f"
@@ -1534,6 +1509,10 @@
       [
         1798699064.9,
         "42e85ba781855ee5"
+      ],
+      [
+        1798702168.7,
+        "f8647d0458a0f91b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1568,13 +1547,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak",
-      "s": "Beşiktaş Fuzul Erkek Basketbol Takımı, Avrupa Ligi'nin 20. haftasında yarın deplasmanda Almanya'nın Bayern Münih ekibiyle karşılaşacak. Münih'teki SAP Garden Arena'da oynanacak müsabaka Türkiye saati ile 22.00'de başlayacak. Ligde 19 maçta",
-      "c": "BASKETBOL",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-29",
       "t": "İddia: Galatasaraylı Arda Ünyay sözleşmesindeki madde nedeniyle ayrılabilir",
@@ -1917,6 +1889,13 @@
       "s": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
+      "s": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1968,8 +1947,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 46,
-      "other": 18
+      "publish": 50,
+      "other": 20
     }
   },
   "video_specials": {
@@ -2598,7 +2577,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 10,
+        "onay": 11,
         "duzeltme": 1
       }
     },
@@ -2677,6 +2656,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2856,11 +2840,6 @@
   },
   "hikaye_ayna": [
     [
-      "17963332836322799",
-      "18386280685245998",
-      1798526480.0
-    ],
-    [
       "18164455306520322",
       "17904965496417467",
       1798560556.7
@@ -2892,14 +2871,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798526486.8,
-        "ok"
-      ],
-      [
-        1798529348.3,
-        "ok"
-      ],
       [
         1798536645.6,
         "ok"
@@ -3026,6 +2997,10 @@
       ],
       [
         1798699067.8,
+        "ok"
+      ],
+      [
+        1798702172.1,
         "ok"
       ]
     ],
@@ -3288,6 +3263,12 @@
         "id": "iddiaamirrrahmanikartaloluyoristesozlesmesuresi",
         "t": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
         "s": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiafenerbahceninkadrodisibiraktigiognjenmimoviciucavrupakulubukiralamakistiyor",
+        "t": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
+        "s": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna ",
         "d": "2026-12-31"
       }
     ],
