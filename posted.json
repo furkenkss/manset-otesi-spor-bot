@@ -344,19 +344,10 @@
     "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
     "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
     "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138",
-    "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi"
+    "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi",
+    "https://www.ntvspor.net/futbol/galeri-besiktas-isi-bitirmek-uzere-hadj-moussada-5-milyon-euronun-uzerinde-indirime-gidildi-435667"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "A Spor",
-      "title": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti",
-      "title_orig": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti!",
-      "sum": "Brezilya Ligi takımlarından Santos'un 25 yaşındaki kalecisi Diogenes, geçirdiği tekne kazasında yaşamını yitirdi. Brezilya'nın Armação dos Búzios kentinde tatilde olduğu sırada meydana gelen kazada, kaleci Diogenes ile birlikte annesi, 11 a",
-      "link": "https://www.aspor.com.tr/futbol/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti",
-      "img": "https://iaaspr.tmgrup.com.tr/d1e5a2/1200/1200/199/0/817/617?u=https://iaspr.tmgrup.com.tr/2026/12/30/brezilya-takimlarindan-santosun-kalecisi-diogenes-tekne-kazasinda-hayatini-kaybetti-1798634354642.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -529,6 +520,16 @@
       "link": "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi",
       "img": "https://iaaspr.tmgrup.com.tr/ae2f04/1200/1200/102/0/712/609?u=https://iaspr.tmgrup.com.tr/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi-1798698731828.jpeg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "MİLLİ TAKIM",
+      "source": "NTV Spor",
+      "title": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
+      "title_orig": "Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
+      "sum": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
+      "link": "https://www.ntvspor.net/futbol/galeri-besiktas-isi-bitirmek-uzere-hadj-moussada-5-milyon-euronun-uzerinde-indirime-gidildi-435667",
+      "img": "https://images.ntvspor.net/images/n2135423-499707.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -616,17 +617,17 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 3,
+      "reels": 4,
       "posts": 4,
       "stories": 6,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T10:25:09.216831+03:00",
+  "last_post_iso": "2026-12-31T12:24:49.537402+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "NBA",
+  "last_source": "NTV Spor",
+  "last_category": "MİLLİ TAKIM",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -746,34 +747,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798622181.9344568,
-      "kw": [
-        "başkanı",
-        "formula",
-        "sulayem",
-        "sözünü",
-        "tuttu",
-        "verdiği"
-      ],
-      "title": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu"
-    },
-    {
-      "ts": 1798622974.6827219,
-      "kw": [
-        "artık",
-        "duyuru",
-        "evet",
-        "hakan",
-        "hazırlandı",
-        "kaldı",
-        "resmi",
-        "sadece",
-        "sözleşmesi",
-        "çalhanoğlu"
-      ],
-      "title": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı"
-    },
     {
       "ts": 1798627652.4376023,
       "kw": [
@@ -1066,6 +1039,19 @@
         "şengün"
       ],
       "title": "Alperen Şengün'den Warriors karşısında double double! Adem Bona 2 sayı, 6 ribaund ile oynadı"
+    },
+    {
+      "ts": 1798709383.3738143,
+      "kw": [
+        "euronun",
+        "gidildi",
+        "hadj",
+        "indirime",
+        "milyon",
+        "moussa",
+        "üzerinde"
+      ],
+      "title": "Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi"
     }
   ],
   "posted_scores": [
@@ -1128,7 +1114,7 @@
     "2117": 1798665471.4016016,
     "1313": 1798636449.982398,
     "breaking-08": 1798705530.5975084,
-    "0924": 1798622688.548762,
+    "0924": 1798709089.53962,
     "breaking-10": 1798626263.1752343,
     "1139": 1798630789.8619578,
     "breaking-12": 1798633442.6696222,
@@ -1152,10 +1138,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798535778.8,
-        "story"
-      ],
       [
         1798536612.6,
         "feed"
@@ -1423,6 +1405,10 @@
       [
         1798708568.4,
         "story"
+      ],
+      [
+        1798709373.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1437,20 +1423,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "1d6be600ed",
+    "last_tagset": "04ed8d77c0",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798622968.1,
-        "6336bc046c11409f"
-      ],
       [
         1798630300.8,
         "b61e8ef0bc7c3844"
@@ -1522,6 +1504,10 @@
       [
         1798702168.7,
         "f8647d0458a0f91b"
+      ],
+      [
+        1798709373.8,
+        "8b32a423f88a74dd"
       ]
     ],
     "cooldown_warmup": true,
@@ -1554,15 +1540,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Elon Musk'ın Manchester United'ın azınlık hisselerini almak için yatırım grubuna dahil olacağı iddia edildi",
-      "s": "İngiliz basınına yansıyan iddialara göre, dünyanın en zengin insanı Elon Musk, Manchester United'ın azınlık hisselerini satın almak için bir yatırım grubuna katılmayı hedefliyor. Kulübü tek başına almayı düşünmeyen Musk'ın, daha önce de çoc",
-      "c": "AVRUPA",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı",
@@ -1905,6 +1884,13 @@
       "s": "NBA'de oynanan maçlarda Golden State Warriors, Houston Rockets'ı 106-105 mağlup etti. Milli basketbolcu Alperen Şengün 17 sayı, 11 ribaund ve 9 asistle mücadele etti. Phoenix Suns ise Philadelphia 76ers'ı 123-117 yenerken, milli basketbolcu",
       "c": "NBA",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
+      "s": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
+      "c": "MİLLİ TAKIM",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1956,8 +1942,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 57,
-      "other": 23
+      "publish": 61,
+      "other": 24
     }
   },
   "video_specials": {
@@ -2586,9 +2572,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 13,
+        "onay": 14,
         "duzeltme": 1,
-        "ikinci": 1
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2692,6 +2678,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2724,6 +2715,10 @@
       [
         1798641809.4,
         "1465733768878171"
+      ],
+      [
+        1798709403.3,
+        "1455177093365592"
       ]
     ]
   },
@@ -3033,6 +3028,10 @@
       [
         1798702172.1,
         "ok"
+      ],
+      [
+        1798709416.2,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3300,6 +3299,12 @@
         "id": "iddiafenerbahceninkadrodisibiraktigiognjenmimoviciucavrupakulubukiralamakistiyor",
         "t": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
         "s": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna ",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiahadjmoussada5milyoneuronunuzerindeindirimegidildi",
+        "t": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
+        "s": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
         "d": "2026-12-31"
       }
     ],
