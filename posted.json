@@ -351,19 +351,11 @@
     "https://www.aspor.com.tr/trabzonspor/2026/12/31/firtina-yeni-yildizina-kavusuyor-iste-trabzona-gelis-saati",
     "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi",
     "https://www.ntvspor.net/futbol/galeri-sonunda-gustavo-varela-fenerbahce-kararini-verip-kulube-bildirdi-rekor-bonservis-435673",
-    "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588"
+    "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588",
+    "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaray-baskani-dursun-ozbekten-yeni-yil-mesaji",
+    "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
-      "title_orig": "Trabzonspor'dan Joe Willock hamlesi! Beşiktaş ile yarışa girdi",
-      "sum": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
-      "link": "https://www.aspor.com.tr/trabzonspor/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi",
-      "img": "https://iaaspr.tmgrup.com.tr/9709d4/1200/1200/147/0/680/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/trabzonspordan-joe-willock-hamlesi-besiktas-ile-yarisa-girdi-1798641309119.jpeg",
-      "d": "2026-12-30"
-    },
     {
       "category": "FUTBOL",
       "source": "CNN Türk Spor",
@@ -536,6 +528,16 @@
       "sum": "Başakşehir Kulübü, Trendyol Süper Lig ve Ziraat Türkiye Kupası'nda sezon sonuna kadar 'YKT Filo Başakşehir' adıyla mücadele edeceğini duyurdu.",
       "link": "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
+      "title_orig": "Fenerbahçe'de bir dönem böyle kapanacak",
+      "sum": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
+      "link": "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678",
+      "img": "https://images.ntvspor.net/images/m235n3n125-229380.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -625,15 +627,15 @@
     "2026-12-31": {
       "reels": 5,
       "posts": 4,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T14:28:06.947154+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Fotospor",
-  "last_category": "TÜRKİYE KUPASI",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -753,20 +755,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798631045.5773757,
-      "kw": [
-        "aldı",
-        "arap",
-        "filistinlileri",
-        "futbol",
-        "hedef",
-        "milletvekilini",
-        "srailli",
-        "taraftarları"
-      ],
-      "title": "İsrailli futbol taraftarları, Arap milletvekilini ve Filistinlileri hedef aldı"
-    },
     {
       "ts": 1798633131.6008859,
       "kw": [
@@ -1052,6 +1040,16 @@
         "sponsoru"
       ],
       "title": "Başakşehir'in yeni isim sponsoru YKT Filo oldu"
+    },
+    {
+      "ts": 1798717501.2316015,
+      "kw": [
+        "böyle",
+        "dönem",
+        "fenerbahçe",
+        "kapanacak"
+      ],
+      "title": "Fenerbahçe'de bir dönem böyle kapanacak"
     }
   ],
   "posted_scores": [
@@ -1116,7 +1114,7 @@
     "breaking-08": 1798705530.5975084,
     "0924": 1798709089.53962,
     "breaking-10": 1798711530.6288588,
-    "1139": 1798630789.8619578,
+    "1139": 1798717195.2667215,
     "breaking-12": 1798633442.6696222,
     "1732": 1798651970.6015837,
     "breaking-18": 1798655025.0321238,
@@ -1138,10 +1136,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798544643.7,
-        "story"
-      ],
       [
         1798546641.0,
         "feed"
@@ -1405,6 +1399,10 @@
       [
         1798716926.1,
         "feed"
+      ],
+      [
+        1798717500.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1538,13 +1536,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı",
-      "s": "Antalyaspor Başkanı Mustafa Ergün, kulübün toplam borcunun 105 milyon euroya ulaştığını ve aylık 1 milyon euroya ihtiyaç duyduklarını açıkladı. Ergün, \"Ocak ayında bir ödeme yapmazsak takım dağılacak\" dedi. Alacaklarını tahsil edemeyen 19 f",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi",
@@ -1887,6 +1878,13 @@
       "s": "Başakşehir Kulübü, Trendyol Süper Lig ve Ziraat Türkiye Kupası'nda sezon sonuna kadar 'YKT Filo Başakşehir' adıyla mücadele edeceğini duyurdu.",
       "c": "TÜRKİYE KUPASI",
       "src": "Fotospor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
+      "s": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1938,8 +1936,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 68,
-      "other": 28
+      "publish": 71,
+      "other": 29
     }
   },
   "video_specials": {
@@ -2568,9 +2566,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 16,
+        "onay": 17,
         "duzeltme": 1,
-        "ikinci": 6,
+        "ikinci": 7,
         "engel": 3
       }
     },
@@ -2690,6 +2688,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Başakşehir'in yeni isim sponsoru YKT Filo oldu"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3304,6 +3307,12 @@
         "id": "iddiahadjmoussada5milyoneuronunuzerindeindirimegidildi",
         "t": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
         "s": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiarealbetisfenerbahcelimarcoasensioyukadrosunakatmayiplanliyor",
+        "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
+        "s": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
         "d": "2026-12-31"
       }
     ],
