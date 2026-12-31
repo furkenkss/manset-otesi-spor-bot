@@ -1588,6 +1588,10 @@ def load_posted() -> dict:
             data.setdefault("posted_scores", [])
             data.setdefault("posted_matchdays", [])
             data.setdefault("prev_standings", {})
+            for key, field in (("today_items", "title"), ("weekly_pool", "t")):  # haber olmayanlar özetlere girmesin
+                if key in data:
+                    data[key] = [x for x in data[key]
+                                 if not isimsiz.is_not_news(x.get(field), x.get("sum") or x.get("s"))]
             return data
         except Exception:
             pass
@@ -1813,6 +1817,8 @@ def fetch_candidate_news(posted_urls: set):
                 if is_completed_transfer(title, summary):
                     iddia_karnesi.see(title, summary, src["source"])
                 transfer_panosu.see(title, summary, src["source"], pub_ts, link, src.get("tier", 2))
+                if isimsiz.is_not_news(title, summary, link):
+                    continue  # başka yayının seçkisi, yıl dökümü, köşe
                 raw_items.append({
                     "source": src["source"],
                     "tier": src.get("tier", 2),
