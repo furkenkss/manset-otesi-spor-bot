@@ -345,18 +345,13 @@
     "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
     "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138",
     "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi",
-    "https://www.ntvspor.net/futbol/galeri-besiktas-isi-bitirmek-uzere-hadj-moussada-5-milyon-euronun-uzerinde-indirime-gidildi-435667"
+    "https://www.ntvspor.net/futbol/galeri-besiktas-isi-bitirmek-uzere-hadj-moussada-5-milyon-euronun-uzerinde-indirime-gidildi-435667",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-baskani-aziz-yildirimdan-yeni-yil-mesaji",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/31/firtina-yeni-yildizina-kavusuyor-iste-trabzona-gelis-saati",
+    "https://www.aspor.com.tr/trabzonspor/2026/12/31/firtina-yeni-yildizina-kavusuyor-iste-trabzona-gelis-saati",
+    "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
-      "title_orig": "Barış Alper Yılmaz, Ada radarında! Galatasaray kararını verdi",
-      "sum": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
-      "link": "https://www.cnnturk.com/spor/futbol/baris-alper-yilmaz-ada-radarinda-galatasaray-kararini-verdi-3517200",
-      "d": "2026-12-30"
-    },
     {
       "category": "KADIN VOLEYBOLU",
       "source": "Anadolu Ajansı",
@@ -530,6 +525,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-besiktas-isi-bitirmek-uzere-hadj-moussada-5-milyon-euronun-uzerinde-indirime-gidildi-435667",
       "img": "https://images.ntvspor.net/images/n2135423-499707.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı",
+      "sum": "Kocaelispor, sol bek Muharrem Cinan ile sözleşmesini karşılıklı olarak feshetti. Yapılan açıklamaya göre Muharrem Cinan kulübe net 4 milyon TL fesih bedeli ödeyecek. Futbolcu ayrıca 3 milyon 500 bin TL tutarındaki maaş ve maç başı alacaklar",
+      "link": "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi",
+      "img": "https://iaaspr.tmgrup.com.tr/970633/1200/1200/131/0/580/450?u=https://iaspr.tmgrup.com.tr/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi-1798712279080.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -619,15 +623,15 @@
     "2026-12-31": {
       "reels": 4,
       "posts": 4,
-      "stories": 6,
+      "stories": 7,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T12:24:49.537402+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "MİLLİ TAKIM",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -747,19 +751,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798627652.4376023,
-      "kw": [
-        "doğan",
-        "düşünmek",
-        "ertuğrul",
-        "trabzonspor",
-        "yılını",
-        "zorundayız",
-        "önümüzdeki"
-      ],
-      "title": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız"
-    },
     {
       "ts": 1798630307.7801788,
       "kw": [
@@ -1052,6 +1043,17 @@
         "üzerinde"
       ],
       "title": "Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi"
+    },
+    {
+      "ts": 1798714077.3482845,
+      "kw": [
+        "ayırdı",
+        "cinan",
+        "kocaelispor",
+        "muharrem",
+        "yollarını"
+      ],
+      "title": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı"
     }
   ],
   "posted_scores": [
@@ -1108,7 +1110,7 @@
     "1827": 1798655306.5202355,
     "0912": 1798708381.3171866,
     "1942": 1798659808.509391,
-    "1039": 1798627209.654823,
+    "1039": 1798713615.6402814,
     "1127": 1798630068.1381443,
     "2039": 1798663196.6338327,
     "2117": 1798665471.4016016,
@@ -1138,10 +1140,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798541001.3,
-        "story"
-      ],
       [
         1798543964.4,
         "feed"
@@ -1405,6 +1403,10 @@
       [
         1798709373.8,
         "feed"
+      ],
+      [
+        1798714077.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1538,13 +1540,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Gençlerbirliği, Globe Soccer Awards'da iki ödül kazanan eski altyapı oyuncusu Arda Güler'i kutladı",
-      "s": "Gençlerbirliği kulübü, sosyal medya hesaplarından yaptığı paylaşımda \"Bu hikayenin ilk sayfasında kırmızı-kara var. Globe Soccer Awards'da iki ödülle onurlandırılan altyapımızın yetiştirdiği Arda Güler'i tebrik ediyoruz\" ifadelerini kulland",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı",
@@ -1887,6 +1882,13 @@
       "s": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
       "c": "MİLLİ TAKIM",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı",
+      "s": "Kocaelispor, sol bek Muharrem Cinan ile sözleşmesini karşılıklı olarak feshetti. Yapılan açıklamaya göre Muharrem Cinan kulübe net 4 milyon TL fesih bedeli ödeyecek. Futbolcu ayrıca 3 milyon 500 bin TL tutarındaki maaş ve maç başı alacaklar",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1938,8 +1940,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 61,
-      "other": 25
+      "publish": 64,
+      "other": 26
     }
   },
   "video_specials": {
@@ -2568,9 +2570,10 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 14,
+        "onay": 15,
         "duzeltme": 1,
-        "ikinci": 2
+        "ikinci": 4,
+        "engel": 2
       }
     },
     "listeler": [
@@ -2679,6 +2682,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2800,7 +2808,7 @@
     "son": {
       "cerceve": "2026-12-26T17:24:43.327765+03:00",
       "kesim": "2026-12-27T17:11:17.338067+03:00",
-      "poster": "2026-12-25T23:24:22.802254+03:00"
+      "poster": "2026-12-31T13:43:06.507644+03:00"
     }
   },
   "kulup_duyuru": {
