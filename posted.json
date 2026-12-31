@@ -353,17 +353,10 @@
     "https://www.ntvspor.net/futbol/galeri-sonunda-gustavo-varela-fenerbahce-kararini-verip-kulube-bildirdi-rekor-bonservis-435673",
     "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588",
     "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaray-baskani-dursun-ozbekten-yeni-yil-mesaji",
-    "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678"
+    "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "CNN Türk Spor",
-      "title": "Efecan Karaca, Erciyes 38 FK'de",
-      "sum": "Erciyes 38 FK, SMS Grup Sarıyer'den ayrılan Efecan Karaca ile 1,5 yıllık anlaşmaya vardı. 37 yaşındaki sağ kanat oyuncusunun 2 Ocak'ta Antalya kampına katılarak resmi sözleşme imzalaması ve antrenmanlara başlaması bekleniyor. 3. Lig 3. Grup",
-      "link": "https://www.cnnturk.com/spor/futbol/transfer-efecan-karaca-erciyes-38-fkde-3517465",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -538,6 +531,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678",
       "img": "https://images.ntvspor.net/images/m235n3n125-229380.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
+      "title_orig": "Fenerbahçe'nin yıldızına ülkesinden flaş talip! Transferde kiralık formülü",
+      "sum": "La Liga ekiplerinden Real Betis, Fenerbahçe forması giyen Marco Asensio'yu kadrosuna katmak istiyor. İspanyol kulübünün 30 yaşındaki futbolcuyu kiralama formülüyle transfer etmek istediği, ancak oyuncunun geçirdiği ameliyat ve maaşının karş",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu",
+      "img": "https://iaaspr.tmgrup.com.tr/0c8c49/1200/1200/87/0/513/426?u=https://iaspr.tmgrup.com.tr/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu-1798715047345.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -626,16 +629,16 @@
     },
     "2026-12-31": {
       "reels": 5,
-      "posts": 4,
+      "posts": 5,
       "stories": 8,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T14:28:06.947154+03:00",
+  "last_post_iso": "2026-12-31T15:12:56.814324+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1050,6 +1053,20 @@
         "kapanacak"
       ],
       "title": "Fenerbahçe'de bir dönem böyle kapanacak"
+    },
+    {
+      "ts": 1798719413.9320784,
+      "kw": [
+        "fenerbahçe",
+        "flaş",
+        "formülü",
+        "kiralık",
+        "talip",
+        "transferde",
+        "yıldızına",
+        "ülkesinden"
+      ],
+      "title": "Fenerbahçe'nin yıldızına ülkesinden flaş talip! Transferde kiralık formülü"
     }
   ],
   "posted_scores": [
@@ -1124,7 +1141,7 @@
     "2223": 1798669758.6640675,
     "0633": 1798698829.4009807,
     "0724": 1798701909.8069944,
-    "1212": 1798632786.904248,
+    "1212": 1798719176.8158095,
     "1603": 1798646738.020646,
     "1433": 1798641230.3121073,
     "breaking-20": 1798660852.1324022,
@@ -1403,6 +1420,10 @@
       [
         1798717500.7,
         "story"
+      ],
+      [
+        1798719412.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1417,14 +1438,14 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "3f743dcc8f",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1502,6 +1523,10 @@
       [
         1798716926.1,
         "717efa3dfb3f2032"
+      ],
+      [
+        1798719412.9,
+        "9e2f47c011ce3e5a"
       ]
     ],
     "cooldown_warmup": true,
@@ -1536,13 +1561,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Trabzonspor'un yıldızı Muhammed Salah'ın ismi yaşadığı sokağa verildi",
-      "s": "Trabzon'un Yomra ilçesi Kaşüstü Mahallesi'ndeki Selvi Sokak'ın ismi, belediye meclisi kararıyla Mohamed Salah Caddesi olarak değiştirildi. Caddeye Salah'ın 10 numaralı Trabzonspor formalı portresi, imzası ve kulüp logolarının yer aldığı pan",
-      "c": "SÜPER LİG",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-29",
       "t": "Paul Pogba'dan Manchester efsanesi Roy Keane ve Gary Neville'e çok sert tepki. \"Bizi öldürdünüz\"",
@@ -1885,6 +1903,13 @@
       "s": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
+      "s": "La Liga ekiplerinden Real Betis, Fenerbahçe forması giyen Marco Asensio'yu kadrosuna katmak istiyor. İspanyol kulübünün 30 yaşındaki futbolcuyu kiralama formülüyle transfer etmek istediği, ancak oyuncunun geçirdiği ameliyat ve maaşının karş",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1936,8 +1961,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 71,
-      "other": 29
+      "publish": 75,
+      "other": 30
     }
   },
   "video_specials": {
@@ -2566,9 +2591,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 17,
+        "onay": 18,
         "duzeltme": 1,
-        "ikinci": 7,
+        "ikinci": 8,
         "engel": 3
       }
     },
@@ -2693,6 +2718,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2725,6 +2755,10 @@
       [
         1798716966.9,
         "1211754421195731"
+      ],
+      [
+        1798719430.1,
+        "1547180447303310"
       ]
     ]
   },
@@ -3034,6 +3068,10 @@
       [
         1798716974.8,
         "ok"
+      ],
+      [
+        1798719433.1,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3313,6 +3351,12 @@
         "id": "iddiarealbetisfenerbahcelimarcoasensioyukadrosunakatmayiplanliyor",
         "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
         "s": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiarealbetisfenerbahcelimarcoasensioyukiralamakistiyor",
+        "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
+        "s": "La Liga ekiplerinden Real Betis, Fenerbahçe forması giyen Marco Asensio'yu kadrosuna katmak istiyor. İspanyol kulübünün 30 yaşındaki futbolcuyu kiralama formülüyle transfer etmek istediği, ancak oyuncunun geçirdiği ameliyat ve maaşının karş",
         "d": "2026-12-31"
       }
     ],
