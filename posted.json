@@ -617,7 +617,7 @@
     "2026-12-31": {
       "reels": 3,
       "posts": 4,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0,
       "originals": 1
     }
@@ -739,7 +739,8 @@
       "daily_scores_story"
     ],
     "2026-12-31": [
-      "original_am"
+      "original_am",
+      "nba_results"
     ]
   },
   "used_legends": [],
@@ -1112,7 +1113,7 @@
     "1524": 1798644291.574493,
     "breaking-16": 1798647825.3966022,
     "1642": 1798649010.9770908,
-    "0742": 1798616566.0615175,
+    "0742": 1798702980.070822,
     "1727": 1798651675.024061,
     "1827": 1798655306.5202355,
     "0912": 1798621973.066364,
@@ -1414,6 +1415,10 @@
       [
         1798702168.7,
         "feed"
+      ],
+      [
+        1798703200.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1947,8 +1952,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 50,
-      "other": 20
+      "publish": 54,
+      "other": 21
     }
   },
   "video_specials": {
@@ -2577,7 +2582,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 11,
+        "onay": 12,
         "duzeltme": 1
       }
     },
@@ -2603,6 +2608,17 @@
           "paris7380crvenazvezdaparis7380crvenazvezda",
           "virtusbologna84100milanvirtusbologna84100milan",
           "ıpswichtown04chelseaipswichtown04chelsea"
+        ]
+      },
+      {
+        "gun": "2026-12-31",
+        "maclar": [
+          "76ers117123suns76ers117123suns",
+          "celtics115100bullsceltics115100bulls",
+          "knicks115111jazzknicks115111jazz",
+          "pelicans97115pistonspelicans97115pistons",
+          "rockets105106warriorsrockets105106warriors",
+          "wizards100113raptorswizards100113raptors"
         ]
       }
     ],
@@ -2661,6 +2677,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
