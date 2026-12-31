@@ -638,14 +638,14 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 8,
+      "reels": 9,
       "posts": 7,
       "stories": 11,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T19:04:10.807007+03:00",
+  "last_post_iso": "2026-12-31T19:42:52.291284+03:00",
   "last_breaking_iso": "2026-12-31T17:56:56.873802+03:00",
   "last_source": "Sözcü Spor",
   "last_category": "RESMİ TRANSFER",
@@ -769,19 +769,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798647021.1531415,
-      "kw": [
-        "guendouzi",
-        "kupa",
-        "matteo",
-        "maçı",
-        "mesajı",
-        "trabzonspor",
-        "öncesi"
-      ],
-      "title": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı"
-    },
     {
       "ts": 1798652225.004037,
       "kw": [
@@ -1122,7 +1109,7 @@
     "1512": 1798729966.191546,
     "1524": 1798730697.2029917,
     "breaking-16": 1798647825.3966022,
-    "1642": 1798649010.9770908,
+    "1642": 1798735373.3919046,
     "0742": 1798702980.070822,
     "1727": 1798651675.024061,
     "1827": 1798655306.5202355,
@@ -1157,10 +1144,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798560556.7,
-        "story"
-      ],
       [
         1798563007.0,
         "feed"
@@ -1428,6 +1411,10 @@
       [
         1798733350.7,
         "feed"
+      ],
+      [
+        1798735666.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1438,24 +1425,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798730954.2,
+      "ts": 1798735373.4,
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "0afc3beba3",
+    "last_tagset": "feb68f064d",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798647021.0,
-        "4882f1649ea81ab7"
-      ],
       [
         1798649330.8,
         "93da359b21981971"
@@ -1531,6 +1514,10 @@
       [
         1798733350.7,
         "25242bbf73363e09"
+      ],
+      [
+        1798735666.2,
+        "de28c62c561132a2"
       ]
     ],
     "cooldown_warmup": true,
@@ -1965,8 +1952,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 108,
-      "other": 42
+      "publish": 112,
+      "other": 44
     }
   },
   "video_specials": {
@@ -2597,9 +2584,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 27,
+        "onay": 28,
         "duzeltme": 1,
-        "ikinci": 17,
+        "ikinci": 18,
         "engel": 3
       }
     },
@@ -2788,6 +2775,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "River Plate, Parma, Lazio... Bu futbolcu kim?"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2824,17 +2816,18 @@
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-30",
-    "last": "2026-12-29",
+    "tried": "2026-12-31",
+    "last": "2026-12-31",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
       "career:etoo",
       "logoquiz:2026-12-25:barcelona+marsilya+milan+tottenham",
       "sim:2026-12-28:celtic-rangers",
-      "race:2026-12-29:tur.1:16"
+      "race:2026-12-29:tur.1:16",
+      "career:crespo"
     ],
     "kinds": {
-      "career": "2026-12-24",
+      "career": "2026-12-31",
       "logoquiz": "2026-12-25",
       "sim": "2026-12-28",
       "race": "2026-12-29",
@@ -2982,11 +2975,6 @@
   },
   "hikaye_ayna": [
     [
-      "18164455306520322",
-      "17904965496417467",
-      1798560556.7
-    ],
-    [
       "18248778604315803",
       "17922526482259730",
       1798583416.8
@@ -3013,10 +3001,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798560562.1,
-        "ok"
-      ],
       [
         1798563041.4,
         "ok"
@@ -3147,6 +3131,10 @@
       ],
       [
         1798733358.4,
+        "ok"
+      ],
+      [
+        1798735682.4,
         "ok"
       ]
     ],
