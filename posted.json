@@ -356,17 +356,10 @@
     "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678",
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu",
     "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020",
-    "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689"
+    "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
+    "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "CNN Türk Spor",
-      "title": "Javier Bardem'den Arda Güler övgüsü",
-      "sum": "Oscar ödüllü oyuncu Javier Bardem, Barbaros Tapan'a verdiği röportajda milli futbolcumuz Arda Güler hakkında \"Harika bir oyuncu\" ifadelerini kullandı. Atletico Madrid taraftarı olduğunu belirten Bardem, ailesindeki herkesin Real Madrid'i tu",
-      "link": "https://www.cnnturk.com/video/spor/futbol/javier-bardemden-arda-guler-ovgusu-3517590",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -543,6 +536,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
       "img": "https://images.ntvspor.net/images/dursun-ozbek-okan-buruk-3m32-842972.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "NBA",
+      "source": "Anadolu Ajansı",
+      "title": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta",
+      "sum": "Yunan ekibinden yapılan açıklamada, \"Ömer Yurtseven ile 2028-29 sezonuna kadar geçerli bir sözleşme imzaladığımızı duyurmaktan mutluluk duyarız.\" denildi. Açıklamada, 28 yaşındaki milli basketbolcunun bu sezonun başında NBA G Ligi'nde Rio G",
+      "link": "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -630,17 +631,17 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 6,
+      "reels": 7,
       "posts": 5,
       "stories": 9,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T15:42:50.851727+03:00",
+  "last_post_iso": "2026-12-31T16:25:19.052943+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -760,34 +761,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798636693.4453738,
-      "kw": [
-        "brezilya",
-        "diogenes",
-        "hayatını",
-        "kalecisi",
-        "kaybetti",
-        "kazasında",
-        "santos",
-        "takımlarından",
-        "tekne"
-      ],
-      "title": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti!"
-    },
-    {
-      "ts": 1798637386.6020026,
-      "kw": [
-        "alper",
-        "barış",
-        "galatasaray",
-        "kararını",
-        "radarında",
-        "verdi",
-        "yılmaz"
-      ],
-      "title": "Barış Alper Yılmaz, Ada radarında! Galatasaray kararını verdi"
-    },
     {
       "ts": 1798641131.476143,
       "kw": [
@@ -1066,6 +1039,19 @@
         "milyon"
       ],
       "title": "Buruk \"Alalım\" dedi, kapıyı 30 milyon eurodan açtılar"
+    },
+    {
+      "ts": 1798724069.7351406,
+      "kw": [
+        "2029",
+        "basketbolcu",
+        "faruk",
+        "milli",
+        "paok",
+        "yurtseven",
+        "ömer"
+      ],
+      "title": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta"
     }
   ],
   "posted_scores": [
@@ -1106,7 +1092,7 @@
     "breaking-04": 1798691041.7875006,
     "0504": 1798693506.6431706,
     "breaking-06": 1798698229.5940323,
-    "1324": 1798637098.2585022,
+    "1324": 1798723519.054619,
     "breaking-14": 1798640625.5802417,
     "1427": 1798640869.6137857,
     "1912": 1798657974.9224803,
@@ -1146,20 +1132,11 @@
     "breaking-20": 1798660852.1324022,
     "1739": 1798652385.071456,
     "breaking-22": 1798669432.034451,
-    "breaking-13": 1798550333.224022,
     "breaking-21": 1798580706.6895359
   },
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798550265.1,
-        "story"
-      ],
-      [
-        1798551095.0,
-        "feed"
-      ],
       [
         1798554870.3,
         "story"
@@ -1423,6 +1400,10 @@
       [
         1798723038.3,
         "story"
+      ],
+      [
+        1798724063.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1437,20 +1418,16 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "ea4c68b1d9",
+    "last_tagset": "55cff6b861",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798637380.3,
-        "71f5ef13e91fc943"
-      ],
       [
         1798641776.7,
         "87cbf4641a755dd6"
@@ -1522,6 +1499,10 @@
       [
         1798721476.2,
         "1db36b096f4d027e"
+      ],
+      [
+        1798724063.3,
+        "044d475aa7614690"
       ]
     ],
     "cooldown_warmup": true,
@@ -1556,13 +1537,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu",
-      "s": "Trendyol Süper Lig ekiplerinden Alanyaspor, Trabzonspor'dan ayrılan Metehan Mimaroğlu'nu kadrosuna kattığını duyurdu. Transfer haberi kulübün sosyal medya hesabından paylaşıldı.",
-      "c": "RESMİ TRANSFER",
-      "src": "Fotospor"
-    },
     {
       "d": "2026-12-29",
       "t": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu",
@@ -1905,6 +1879,13 @@
       "s": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta",
+      "s": "Yunan ekibinden yapılan açıklamada, \"Ömer Yurtseven ile 2028-29 sezonuna kadar geçerli bir sözleşme imzaladığımızı duyurmaktan mutluluk duyarız.\" denildi. Açıklamada, 28 yaşındaki milli basketbolcunun bu sezonun başında NBA G Ligi'nde Rio G",
+      "c": "NBA",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1956,8 +1937,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 82,
-      "other": 33
+      "publish": 86,
+      "other": 34
     }
   },
   "video_specials": {
@@ -2586,9 +2567,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 20,
+        "onay": 21,
         "duzeltme": 1,
-        "ikinci": 10,
+        "ikinci": 11,
         "engel": 3
       }
     },
@@ -2728,6 +2709,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2737,10 +2723,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798637419.9,
-        "3612237132270680"
-      ],
       [
         1798641809.4,
         "1465733768878171"
@@ -2760,6 +2742,10 @@
       [
         1798721518.9,
         "2764955160588582"
+      ],
+      [
+        1798724089.8,
+        "41568968646050485"
       ]
     ]
   },
@@ -2939,10 +2925,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798551162.2,
-        "ok"
-      ],
-      [
         1798555554.3,
         "ok"
       ],
@@ -3068,6 +3050,10 @@
       ],
       [
         1798721526.6,
+        "ok"
+      ],
+      [
+        1798724098.1,
         "ok"
       ]
     ],
@@ -3364,6 +3350,13 @@
       }
     ],
     "tohum": true,
-    "resmi": []
+    "resmi": [
+      {
+        "t": "Premier Lig'in rekor kıran çocuğu imzayı attı!",
+        "s": "Arsenal, 17 yaşına giren genç yıldızı Max Dowman ile uzun vadeli sözleşme imzaladı. Rekorları altüst eden yetenek takımda kalıyor!",
+        "src": "AjansSpor",
+        "d": "2026-12-31"
+      }
+    ]
   }
 }
