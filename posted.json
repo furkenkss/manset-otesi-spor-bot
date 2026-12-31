@@ -358,17 +358,10 @@
     "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020",
     "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
     "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu",
+    "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme"
   ],
   "today_items": [
-    {
-      "category": "KADIN BASKETBOLU",
-      "source": "AjansSpor",
-      "title": "Fenerbahçe Tarfin: - Nesibe Aydın Okulları: 64-65 (Maç sonucu-yazılı özet)",
-      "sum": "Halkbank Kadınlar Basketbol Süper Ligi'nin 13. haftasında Nesibe Aydın Okulları, deplasmanda Fenerbahçe Tarfin'i 65-64 mağlup etti. Fenerbahçe Tarfin bu sonuçla ligdeki üçüncü mağlubiyetini aldı.",
-      "d": "2026-12-30",
-      "seri": true
-    },
     {
       "category": "AVRUPA",
       "source": "AjansSpor",
@@ -544,6 +537,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu",
       "img": "https://iaaspr.tmgrup.com.tr/f121bd/1200/1200/267/0/800/533?u=https://iaspr.tmgrup.com.tr/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu-1798724152991.jpeg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Sabah Spor",
+      "title": "Arsenal'den Max Dowman'a uzun süreli sözleşme",
+      "title_orig": "Arsenal'den Max Dowman'a uzun süreli sözleşme!",
+      "sum": "İngiltere Premier Lig ekibi Arsenal, altyapısından yetişen 17 yaşındaki sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı. Kulüpten yapılan açıklamada bu gelişmeden duyulan memnuniyet dile getirildi. Genç futbolcu,",
+      "link": "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme",
+      "img": "https://iasbh.tmgrup.com.tr/030b8a/1200/675/0/0/800/449?u=https://isbh.tmgrup.com.tr/sbh/2026/12/31/arsenalden-17-yasina-giren-max-dowman-ile-uzun-sureli-sozlesme-1798725913924.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -632,16 +635,16 @@
     },
     "2026-12-31": {
       "reels": 7,
-      "posts": 5,
+      "posts": 6,
       "stories": 10,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T16:25:19.052943+03:00",
+  "last_post_iso": "2026-12-31T17:33:53.340354+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sabah Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -761,18 +764,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798641131.476143,
-      "kw": [
-        "2026",
-        "damgası",
-        "dünya",
-        "türkiye",
-        "voleyboluna",
-        "yılında"
-      ],
-      "title": "2026 yılında dünya voleyboluna Türkiye damgası"
-    },
     {
       "ts": 1798641776.7996233,
       "kw": [
@@ -1063,6 +1054,17 @@
         "sürdürdü"
       ],
       "title": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü"
+    },
+    {
+      "ts": 1798728062.5059452,
+      "kw": [
+        "arsenal",
+        "dowman",
+        "sözleşme",
+        "süreli",
+        "uzun"
+      ],
+      "title": "Arsenal'den Max Dowman'a uzun süreli sözleşme!"
     }
   ],
   "posted_scores": [
@@ -1139,7 +1141,7 @@
     "0724": 1798701909.8069944,
     "1212": 1798719176.8158095,
     "1603": 1798646738.020646,
-    "1433": 1798641230.3121073,
+    "1433": 1798727633.342791,
     "breaking-20": 1798660852.1324022,
     "1739": 1798652385.071456,
     "breaking-22": 1798669432.034451,
@@ -1148,10 +1150,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798554870.3,
-        "story"
-      ],
       [
         1798555531.7,
         "feed"
@@ -1419,6 +1417,10 @@
       [
         1798727406.3,
         "story"
+      ],
+      [
+        1798728062.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1433,14 +1435,14 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "55cff6b861",
+    "last_tagset": "567409b209",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1518,6 +1520,10 @@
       [
         1798724063.3,
         "044d475aa7614690"
+      ],
+      [
+        1798728062.4,
+        "e77f299ed2e1160b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1552,13 +1558,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı",
-      "s": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumu hakkında açıklama yaptı. Fenerbahçe Teknik Direktörü Emre Belözoğlu, sözleşmesi dondurulacağı konuşulan Marco Asensio'nun durumunun birk",
-      "c": "SÜPER LİG",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-29",
       "t": "İddia: İngiltere Premier Lig ekibi Crystal Palace, Galatasaraylı Barış Alper Yılmaz ile ilgileniyor",
@@ -1901,6 +1900,13 @@
       "s": "Fenerbahçe, Trendyol Süper Lig'e verilen arada hazırlıklarına Antalya'da devam etti. Teknik direktör Emre Belözoğlu yönetimindeki antrenman; koşu, ısınma, çabukluk, pas ve bireysel çalışmalarla tamamlandı. Takım, hazırlıklarına yarın devam",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Arsenal'den Max Dowman'a uzun süreli sözleşme",
+      "s": "İngiltere Premier Lig ekibi Arsenal, altyapısından yetişen 17 yaşındaki sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı. Kulüpten yapılan açıklamada bu gelişmeden duyulan memnuniyet dile getirildi. Genç futbolcu,",
+      "c": "TRANSFER",
+      "src": "Sabah Spor"
     }
   ],
   "meta_api_calls": {
@@ -1952,8 +1958,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 89,
-      "other": 36
+      "publish": 93,
+      "other": 37
     }
   },
   "video_specials": {
@@ -2582,9 +2588,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 22,
+        "onay": 23,
         "duzeltme": 1,
-        "ikinci": 12,
+        "ikinci": 13,
         "engel": 3
       }
     },
@@ -2734,6 +2740,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Arsenal'den Max Dowman'a uzun süreli sözleşme"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2766,6 +2777,10 @@
       [
         1798724089.8,
         "41568968646050485"
+      ],
+      [
+        1798728094.8,
+        "1534632985536450"
       ]
     ]
   },
@@ -3074,6 +3089,10 @@
       ],
       [
         1798724098.1,
+        "ok"
+      ],
+      [
+        1798728099.8,
         "ok"
       ]
     ],
