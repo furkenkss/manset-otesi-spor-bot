@@ -340,19 +340,10 @@
     "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
     "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
     "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
-    "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor"
+    "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
+    "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip. Fransız basını duyurdu",
-      "title_orig": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip! Fransız basını duyurdu",
-      "sum": "Paris Saint-Germain, hücum hattındaki sakatlıklar nedeniyle ara transfer döneminde Beşiktaş'ın Sırp golcüsü Dusan Vlahovic'i kadrosuna katmak için inceleme yapıyor. Bayern Münih, Manchester United ve Chelsea'nin de yıldız futbolcuyla ilgile",
-      "link": "https://www.aspor.com.tr/besiktas/2026/12/30/transfer-haberi-besiktasta-dusan-vlahovice-dev-talip-fransiz-basini-duyurdu",
-      "img": "https://iaaspr.tmgrup.com.tr/dd9c2e/1200/1200/105/0/638/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/1798625490493.jpeg",
-      "d": "2026-12-30"
-    },
     {
       "category": "FUTBOL",
       "source": "Anadolu Ajansı",
@@ -523,6 +514,14 @@
       "link": "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
       "img": "https://iaaspr.tmgrup.com.tr/8cd700/1200/1200/142/0/648/506?u=https://iaspr.tmgrup.com.tr/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor-1798666874937.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "Başakşehir, Hamza Güreler ile nikâh tazeledi",
+      "sum": "Başakşehir, futbolcusu Hamza Güreler'in sözleşmesini 2029-2030 sezonu sonuna kadar uzattı. Başkan Göksel Gümüşdağ'ın da katılımıyla imza töreni düzenlendi.",
+      "link": "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -610,16 +609,16 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 2,
+      "reels": 3,
       "posts": 1,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-31T01:29:18.662385+03:00",
+  "last_post_iso": "2026-12-31T08:42:53.692768+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1070,6 +1069,16 @@
         "transfer"
       ],
       "title": "Galatasaray'dan savunmaya Süper Lig'den takviye! Transfer için gün sayıyor"
+    },
+    {
+      "ts": 1798696057.8806536,
+      "kw": [
+        "başakşehir",
+        "güreler",
+        "hamza",
+        "tazeledi"
+      ],
+      "title": "Başakşehir, Hamza Güreler ile nikâh tazeledi"
     }
   ],
   "posted_scores": [
@@ -1114,7 +1123,7 @@
     "breaking-14": 1798640625.5802417,
     "1427": 1798640869.6137857,
     "1912": 1798657974.9224803,
-    "0542": 1798609372.474799,
+    "0542": 1798695774.1917775,
     "0612": 1798611175.2284806,
     "1242": 1798634593.0635958,
     "1512": 1798643576.8332498,
@@ -1156,10 +1165,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798520818.6,
-        "story"
-      ],
       [
         1798523273.4,
         "feed"
@@ -1431,6 +1436,10 @@
       [
         1798693611.5,
         "story"
+      ],
+      [
+        1798696049.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1441,18 +1450,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798691041.8,
+      "ts": 1798695774.2,
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "1d6be600ed",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1530,6 +1539,10 @@
       [
         1798670395.1,
         "0c0d9b6820a8c1c6"
+      ],
+      [
+        1798696049.5,
+        "283fe5679c7ca536"
       ]
     ],
     "cooldown_warmup": true,
@@ -1564,13 +1577,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
-      "s": "Amerikan Basketbol Ligi'nde Boston Celtics, Cleveland Cavaliers'ı 134-120 mağlup ederek sezonun 24. ve üst üste 12. galibiyetini elde etti. Maçın en skorer ismi 28 sayıyla Boston Celtics'ten Payton Pritchard oldu. Günün diğer karşılaşmasınd",
-      "c": "NBA",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
@@ -1913,6 +1919,13 @@
       "s": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Başakşehir, Hamza Güreler ile nikâh tazeledi",
+      "s": "Başakşehir, futbolcusu Hamza Güreler'in sözleşmesini 2029-2030 sezonu sonuna kadar uzattı. Başkan Göksel Gümüşdağ'ın da katılımıyla imza töreni düzenlendi.",
+      "c": "SÜPER LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1964,8 +1977,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 20,
-      "other": 12
+      "publish": 24,
+      "other": 14
     }
   },
   "video_specials": {
@@ -2592,7 +2605,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 6,
+        "onay": 7,
         "duzeltme": 1
       }
     },
@@ -2651,6 +2664,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Başakşehir, Hamza Güreler ile nikâh tazeledi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2996,6 +3014,10 @@
       ],
       [
         1798670411.5,
+        "ok"
+      ],
+      [
+        1798696065.7,
         "ok"
       ]
     ],
