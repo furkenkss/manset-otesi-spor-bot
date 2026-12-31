@@ -363,19 +363,10 @@
     "https://www.ntvspor.net/futbol/galeri-son-dakika-tff-super-lig-kuluplerinin-harcama-limitlerini-acikladi-435700",
     "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977",
     "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
-    "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290"
+    "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "A Spor",
-      "title": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi",
-      "title_orig": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş! Bayern Münih'i deplasmanda devirdi",
-      "sum": "EuroLeague'in 20. haftasında Beşiktaş Fuzul, deplasmanda karşılaştığı Bayern Münih'i 74-72 yendi. Üçüncü periyodu 10 sayı geride kapatan Beşiktaş, Anthony Brown'ın son saniye basketiyle maçı kazandı. Beşiktaş'ta Scottie Wilbekin 14 sayıyla ",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
-      "img": "https://iaaspr.tmgrup.com.tr/6567ab/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2026/12/31/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi-1798665028108.jpeg",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -552,6 +543,15 @@
       "link": "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19322084jpg-cPaBj44rDEGqhiQgSdi9YA.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı",
+      "sum": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, yayımladığı mesajda \"Fenerbahçe gibi büyük bir camianın mensubu olmanın sorumluluğunu ve gururunu yaşarken, siz değerli basın mensuplarıyla kurduğumuz iletişimin karşılıklı saygı, anlayış ve samim",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
+      "img": "https://iaaspr.tmgrup.com.tr/1f9734/1200/1200/0/0/533/532?u=https://iaspr.tmgrup.com.tr/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi-1798737930355.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -641,15 +641,15 @@
     "2026-12-31": {
       "reels": 9,
       "posts": 7,
-      "stories": 11,
+      "stories": 12,
       "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T19:42:52.291284+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1073,6 +1073,18 @@
         "thibaut"
       ],
       "title": "Real Madrid'de beklenmeyen sakatlık! Thibaut Courtois 3 hafta yok"
+    },
+    {
+      "ts": 1798738546.1855867,
+      "kw": [
+        "basın",
+        "belözoğlu",
+        "emre",
+        "kutladı",
+        "mensuplarının",
+        "yılını"
+      ],
+      "title": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı"
     }
   ],
   "posted_scores": [
@@ -1139,7 +1151,7 @@
     "breaking-10": 1798711530.6288588,
     "1139": 1798717195.2667215,
     "breaking-12": 1798719831.710853,
-    "1732": 1798651970.6015837,
+    "1732": 1798738379.5939398,
     "breaking-18": 1798655025.0321238,
     "1834": 1798655689.960906,
     "2022": 1798662210.1025524,
@@ -1158,10 +1170,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798565575.4,
-        "feed"
-      ],
       [
         1798566362.8,
         "story"
@@ -1429,6 +1437,10 @@
       [
         1798736338.2,
         "story"
+      ],
+      [
+        1798738545.9,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1566,13 +1578,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Galatasaray, sözleşmesini feshetmek istediği El Chadaille Bitshiabu için Leipzig ile anlaşamadı",
-      "s": "Galatasaray, sezon başında Leipzig'ten kiraladığı El Chadaille Bitshiabu'nun sözleşmesini ara transfer döneminde feshetmek istiyor ancak Alman ekibiyle henüz anlaşma sağlanamadı. Leipzig, sarı-kırmızılıların oyuncuya yeni bir takım bulmasın",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Sabri Sarıoğlu'nun acı günü",
@@ -1915,6 +1920,13 @@
       "s": "Real Madrid'in kalecisi Thibaut Courtois, sağ ayak bileğinde meydana gelen burkulma nedeniyle yaklaşık üç hafta forma giyemeyecek. Kulüp tarafından yapılan açıklamada, 34 yaşındaki oyuncunun sağlık kontrollerinin tamamlandığı belirtildi.",
       "c": "AVRUPA",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı",
+      "s": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, yayımladığı mesajda \"Fenerbahçe gibi büyük bir camianın mensubu olmanın sorumluluğunu ve gururunu yaşarken, siz değerli basın mensuplarıyla kurduğumuz iletişimin karşılıklı saygı, anlayış ve samim",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1966,8 +1978,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 115,
-      "other": 45
+      "publish": 118,
+      "other": 46
     }
   },
   "video_specials": {
@@ -2598,9 +2610,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 29,
+        "onay": 30,
         "duzeltme": 1,
-        "ikinci": 19,
+        "ikinci": 20,
         "engel": 3
       }
     },
@@ -2799,6 +2811,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
