@@ -357,19 +357,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu",
     "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020",
     "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
-    "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074"
+    "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074",
+    "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
-      "title_orig": "Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
-      "sum": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
-      "link": "https://www.ntvspor.net/futbol/galeri-gunden-gune-talipleri-artiyor-cabral-icin-trabzonsporun-kapisini-caldilar-435634",
-      "img": "https://images.ntvspor.net/images/546546565-771670.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "KADIN BASKETBOLU",
       "source": "AjansSpor",
@@ -544,6 +535,15 @@
       "sum": "Yunan ekibinden yapılan açıklamada, \"Ömer Yurtseven ile 2028-29 sezonuna kadar geçerli bir sözleşme imzaladığımızı duyurmaktan mutluluk duyarız.\" denildi. Açıklamada, 28 yaşındaki milli basketbolcunun bu sezonun başında NBA G Ligi'nde Rio G",
       "link": "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü",
+      "sum": "Fenerbahçe, Trendyol Süper Lig'e verilen arada hazırlıklarına Antalya'da devam etti. Teknik direktör Emre Belözoğlu yönetimindeki antrenman; koşu, ısınma, çabukluk, pas ve bireysel çalışmalarla tamamlandı. Takım, hazırlıklarına yarın devam ",
+      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu",
+      "img": "https://iaaspr.tmgrup.com.tr/f121bd/1200/1200/267/0/800/533?u=https://iaspr.tmgrup.com.tr/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu-1798724152991.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -633,15 +633,15 @@
     "2026-12-31": {
       "reels": 7,
       "posts": 5,
-      "stories": 9,
+      "stories": 10,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T16:25:19.052943+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "NBA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1052,6 +1052,17 @@
         "ömer"
       ],
       "title": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta"
+    },
+    {
+      "ts": 1798727406.5188456,
+      "kw": [
+        "antalya",
+        "fenerbahçe",
+        "hazırlıklarını",
+        "kampında",
+        "sürdürdü"
+      ],
+      "title": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü"
     }
   ],
   "posted_scores": [
@@ -1094,7 +1105,7 @@
     "breaking-06": 1798698229.5940323,
     "1324": 1798723519.054619,
     "breaking-14": 1798640625.5802417,
-    "1427": 1798640869.6137857,
+    "1427": 1798727264.2669108,
     "1912": 1798657974.9224803,
     "0542": 1798695774.1917775,
     "0612": 1798697589.6179404,
@@ -1404,6 +1415,10 @@
       [
         1798724063.3,
         "feed"
+      ],
+      [
+        1798727406.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1414,7 +1429,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798720971.2,
+      "ts": 1798727264.3,
       "usage": 33,
       "total": 100
     },
@@ -1537,13 +1552,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Greenwood'dan Süper Kupa açıklaması. Antalya kampında konuştu",
-      "s": "Fenerbahçeli futbolcu Mason Greenwood, takımının Antalya kampında açıklamalarda bulundu. Greenwood, Trabzonspor ile oynayacakları Süper Kupa maçı için çok heyecanlı olduklarını ve sezonun erken döneminde kupa kazanmak istediklerini söyledi.",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Emre Belözoğlu, Marco Asensio'nun sözleşme durumunun birkaç gün içinde netleşeceğini açıkladı",
@@ -1886,6 +1894,13 @@
       "s": "Yunan ekibinden yapılan açıklamada, \"Ömer Yurtseven ile 2028-29 sezonuna kadar geçerli bir sözleşme imzaladığımızı duyurmaktan mutluluk duyarız.\" denildi. Açıklamada, 28 yaşındaki milli basketbolcunun bu sezonun başında NBA G Ligi'nde Rio G",
       "c": "NBA",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü",
+      "s": "Fenerbahçe, Trendyol Süper Lig'e verilen arada hazırlıklarına Antalya'da devam etti. Teknik direktör Emre Belözoğlu yönetimindeki antrenman; koşu, ısınma, çabukluk, pas ve bireysel çalışmalarla tamamlandı. Takım, hazırlıklarına yarın devam",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1937,8 +1952,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 86,
-      "other": 34
+      "publish": 89,
+      "other": 36
     }
   },
   "video_specials": {
@@ -2567,9 +2582,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 21,
+        "onay": 22,
         "duzeltme": 1,
-        "ikinci": 11,
+        "ikinci": 12,
         "engel": 3
       }
     },
@@ -2714,6 +2729,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3355,6 +3375,12 @@
         "t": "Premier Lig'in rekor kıran çocuğu imzayı attı!",
         "s": "Arsenal, 17 yaşına giren genç yıldızı Max Dowman ile uzun vadeli sözleşme imzaladı. Rekorları altüst eden yetenek takımda kalıyor!",
         "src": "AjansSpor",
+        "d": "2026-12-31"
+      },
+      {
+        "t": "Arsenal genç yıldızı Max Dowman ile sözleşme imzaladı",
+        "s": "İngiltere Premier Lig ekiplerinden Arsenal, bugün 17 yaşına giren İngiliz sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı.",
+        "src": "Hürriyet Spor",
         "d": "2026-12-31"
       }
     ]
