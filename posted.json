@@ -361,18 +361,10 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu",
     "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-tff-super-lig-kuluplerinin-harcama-limitlerini-acikladi-435700",
-    "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977"
+    "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977",
+    "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Sözcü Spor",
-      "title": "Anadolu Efes, Barcelona'yı paramparça etti",
-      "sum": "Basketbol EuroLeague'in 20. haftasında Anadolu Efes, Barcelona'yı 101-75 yendi. Turkcell Basketbol Gelişim Merkezi'ndeki maçta üstün bir oyun sergileyen Anadolu Efes, EuroLeague'deki 8. galibiyetini aldı. Barcelona ise bu sonuçla 11. kez sa",
-      "link": "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202612304349496243494949anadoluefesbarcelonajpg-Gsd7M-iRPkyABTogyGfwsQ.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -549,6 +541,16 @@
       "sum": "Trendyol Süper Lig'de 2026-2027 sezonu kış transfer ve tescil dönemi öncesinde kulüplerin harcama limitleri yeniden belirlendi. Güncellenen Türk lirası cinsinden takım harcama limitleri açıklandı.",
       "link": "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977",
       "d": "2026-12-31"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "Sözcü Spor",
+      "title": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu",
+      "title_orig": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
+      "sum": "Trabzonspor, futbolcusu Umut Nayir'in Gençlerbirliği'ne kesin transfer olduğunu duyurdu. KAP'a yapılan açıklamaya göre Gençlerbirliği, sözleşme fesih bedeli olarak KDV dahil 19.800.000 TL ödeme yapacak. Umut Nayir, Trabzonspor formasıyla çı",
+      "link": "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271231-174425png-SO4iI2lRN0OQ5BR9sKepaA.png",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -637,16 +639,16 @@
     },
     "2026-12-31": {
       "reels": 8,
-      "posts": 6,
+      "posts": 7,
       "stories": 11,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T18:12:46.187012+03:00",
+  "last_post_iso": "2026-12-31T19:04:10.807007+03:00",
   "last_breaking_iso": "2026-12-31T17:56:56.873802+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1057,6 +1059,19 @@
         "süper"
       ],
       "title": "Süper Lig harcama limitleri güncellendi"
+    },
+    {
+      "ts": 1798733351.0175526,
+      "kw": [
+        "belli",
+        "nayir",
+        "resmen",
+        "takımı",
+        "trabzonspor",
+        "transferi",
+        "umut"
+      ],
+      "title": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu"
     }
   ],
   "posted_scores": [
@@ -1132,7 +1147,7 @@
     "0633": 1798698829.4009807,
     "0724": 1798701909.8069944,
     "1212": 1798719176.8158095,
-    "1603": 1798646738.020646,
+    "1603": 1798733050.811378,
     "1433": 1798727633.342791,
     "breaking-20": 1798660852.1324022,
     "1739": 1798652385.071456,
@@ -1142,14 +1157,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798558167.7,
-        "story"
-      ],
-      [
-        1798560397.0,
-        "feed"
-      ],
       [
         1798560556.7,
         "story"
@@ -1417,6 +1424,10 @@
       [
         1798730848.0,
         "story"
+      ],
+      [
+        1798733350.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1431,20 +1442,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "b062598b00",
+    "last_tagset": "0afc3beba3",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798643936.7,
-        "258ed4b81f07e2cd"
-      ],
       [
         1798647021.0,
         "4882f1649ea81ab7"
@@ -1520,6 +1527,10 @@
       [
         1798730174.2,
         "f41fdac1ed879ee6"
+      ],
+      [
+        1798733350.7,
+        "25242bbf73363e09"
       ]
     ],
     "cooldown_warmup": true,
@@ -1554,13 +1565,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "İddia: İngiltere Premier Lig ekibi Crystal Palace, Galatasaraylı Barış Alper Yılmaz ile ilgileniyor",
-      "s": "İngiltere Premier Lig takımlarından Crystal Palace, Galatasaray'ın milli futbolcusu Barış Alper Yılmaz'ı transfer etmekle ilgileniyor. Londra temsilcisinin ocak ayındaki ara transfer döneminde kadrosunu güçlendirmek için harekete geçmeye ha",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Acun Ilıcalı Fenerbahçe yönetimiyle ilgili çalışma yapacağını açıkladı",
@@ -1903,6 +1907,13 @@
       "s": "Trendyol Süper Lig'de 2026-2027 sezonu kış transfer ve tescil dönemi öncesinde kulüplerin harcama limitleri yeniden belirlendi. Güncellenen Türk lirası cinsinden takım harcama limitleri açıklandı.",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu",
+      "s": "Trabzonspor, futbolcusu Umut Nayir'in Gençlerbirliği'ne kesin transfer olduğunu duyurdu. KAP'a yapılan açıklamaya göre Gençlerbirliği, sözleşme fesih bedeli olarak KDV dahil 19.800.000 TL ödeme yapacak. Umut Nayir, Trabzonspor formasıyla çı",
+      "c": "RESMİ TRANSFER",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1954,8 +1965,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 104,
-      "other": 41
+      "publish": 108,
+      "other": 42
     }
   },
   "video_specials": {
@@ -2586,9 +2597,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 26,
+        "onay": 27,
         "duzeltme": 1,
-        "ikinci": 16,
+        "ikinci": 17,
         "engel": 3
       }
     },
@@ -2772,6 +2783,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2781,10 +2797,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798641809.4,
-        "1465733768878171"
-      ],
       [
         1798709403.3,
         "1455177093365592"
@@ -3002,10 +3014,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798557424.2,
-        "ok"
-      ],
-      [
         1798560562.1,
         "ok"
       ],
@@ -3135,6 +3143,10 @@
       ],
       [
         1798730196.1,
+        "ok"
+      ],
+      [
+        1798733358.4,
         "ok"
       ]
     ],
@@ -3449,6 +3461,12 @@
         "s": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
         "src": "Sözcü Spor",
         "d": "2026-12-31"
+      },
+      {
+        "t": "Fenerbahçe de peşindeydi! De Laurentiis transferi resmen açıkladı",
+        "s": "Fenerbahçe ile de anılan 20 yaşındaki Brezilyalı André, 13 milyon euroluk anlaşmayla Napoli'ye imza attı. Genç yıldızla 5,5 yıllık sözleşme yapıldı.",
+        "src": "AjansSpor",
+        "d": "2026-12-31"
       }
     ]
   },
@@ -3476,6 +3494,14 @@
         "src": "Hürriyet Spor",
         "tier": 2,
         "url": "https://www.hurriyet.com.tr/sporarena/trabzonspor-umut-nayirin-sozlesmesini-feshetti-43433537",
+        "d": "2026-12-31"
+      },
+      {
+        "t": "Trabzonspor, Umut Nayir'in transferini açıkladı! İşte bonservis ücreti...",
+        "s": "Trabzonspor, 33 yaşındaki Umut Nayir'in Gençlerbirliği'ne transfer olduğunu açıkladı. Bordo-mavili kulüp, kesin transfer konusunda anlaşmaya varıldığını belirtti. Devamı için tıklayınız",
+        "src": "Sabah Spor",
+        "tier": 2,
+        "url": "https://www.sabah.com.tr/spor/futbol/2026/12/31/trabzonspor-umut-nayirin-transferini-acikladi-iste-bonservis-ucreti",
         "d": "2026-12-31"
       }
     ]
