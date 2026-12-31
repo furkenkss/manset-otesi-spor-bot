@@ -42,8 +42,8 @@ PAGES = {
         "accent": (239, 68, 68),
         "extra_tags": ["#bilgi", "#gündem"],
         "follow_lines": [
-            "Her gün bir konuyu 1 dakikada anlatıyoruz. Seriyi kaçırmamak için @manset.otesi'yi takip et.",
-            "Lazım olduğunda bulmak için kaydet; yeni açıklayıcı kartlar için @manset.otesi'yi takip et.",
+            "Kısa bilgi serimizde her hafta bir konuyu anlatıyoruz. Seriyi kaçırmamak için @manset.otesi'ni takip et.",
+            "Lazım olduğunda bulmak için kaydet; yeni açıklayıcı kartlar için @manset.otesi'ni takip et.",
             "Gündemi anlaşılır takip etmek için @manset.otesi.",
         ],
     },
@@ -56,7 +56,7 @@ PAGES = {
         "bank": "sport.json",
         "extra_tags": ["#spor", "#futbolbilgisi"],
         "follow_lines": [
-            "Her gün bir kuralı ya da taktiği 1 dakikada anlatıyoruz. Seriyi kaçırmamak için @mansetotesispor'u takip et.",
+            "Kısa bilgi serimizde her hafta bir konuyu anlatıyoruz. Seriyi kaçırmamak için @mansetotesispor'u takip et.",
             "Maç izlerken lazım olacak; kaydet. Yeni kartlar için @mansetotesispor'u takip et.",
             "Skorlar ve spor bilgisi için @mansetotesispor.",
         ],
@@ -491,7 +491,9 @@ def build_original_caption(item: dict, page_kind: str, variant: int = 0) -> str:
             tags.append(t)
     def _join(head: str, body: str) -> str:
         head = head.strip()
-        return f"{head} {body}" if head.endswith(("?", "!", ".")) else f"{head}: {body}"
+        if head.endswith(("?", "!", ".")):
+            return f"{head} {body}"
+        return f"{head}. {body}" if ":" in head else f"{head}: {body}"  # "Kısa cevap: Yanlış: ..." olmasın
 
     lines = [item["hook"], f"{item['series']} • {item['title']}", ""]
     for n, s in enumerate(item["slides"], 1):
@@ -512,9 +514,9 @@ def build_original_caption(item: dict, page_kind: str, variant: int = 0) -> str:
 
 FOLLOW_CTAS = {
     "news": (
-        "Gündemi sade ve hızlı takip etmek için @manset.otesi'yi takip et.",
-        "Önemli gelişmeleri kaçırmamak için @manset.otesi'yi takip et, gönderiyi kaydet.",
-        "Günün özeti için @manset.otesi'yi takip et.",
+        "Gündemi sade ve hızlı takip etmek için @manset.otesi'ni takip et.",
+        "Önemli gelişmeleri kaçırmamak için @manset.otesi'ni takip et, gönderiyi kaydet.",
+        "Günün özeti için @manset.otesi'ni takip et.",
     ),
     "sport": (
         "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
