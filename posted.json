@@ -341,17 +341,10 @@
     "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
     "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
     "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
-    "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612"
+    "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
+    "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "Anadolu Ajansı",
-      "title": "İsrailli futbol taraftarları, Arap milletvekilini ve Filistinlileri hedef aldı",
-      "sum": "Beitar Jerusalem taraftarları, Batı Kudüs'teki Teddy Stadyumu'nda oynanan ve 2-0 kazandıkları maçta Arap milletvekili Ahmed Tıybi'yi ve Filistinlileri hedef aldı. Maç başlangıcında \"Ahmed Tıybi öldü\" sloganları atıldı ve kefiye sarılı maket",
-      "link": "https://www.aa.com.tr/tr/spor/israilli-futbol-taraftarlari-arap-milletvekilini-ve-filistinlileri-hedef-aldi/4175650",
-      "d": "2026-12-30"
-    },
     {
       "category": "FUTBOL",
       "source": "CNN Türk Spor",
@@ -522,6 +515,16 @@
       "sum": "Başakşehir, futbolcusu Hamza Güreler'in sözleşmesini 2029-2030 sezonu sonuna kadar uzattı. Başkan Göksel Gümüşdağ'ın da katılımıyla imza töreni düzenlendi.",
       "link": "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
       "d": "2026-12-31"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
+      "title_orig": "Amir Rrahmani Kartal oluyor! İşte sözleşme süresi",
+      "sum": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
+      "link": "https://www.aspor.com.tr/besiktas/2026/12/31/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi",
+      "img": "https://iaaspr.tmgrup.com.tr/44fc48/1200/1200/182/0/715/533?u=https://iaspr.tmgrup.com.tr/2026/12/30/amir-rrahmani-kartal-oluyor-iste-sozlesme-suresi-1798658798536.jpeg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -610,16 +613,16 @@
     },
     "2026-12-31": {
       "reels": 3,
-      "posts": 2,
+      "posts": 3,
       "stories": 4,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T08:42:53.692768+03:00",
+  "last_post_iso": "2026-12-31T09:33:49.398856+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1055,6 +1058,18 @@
         "tazeledi"
       ],
       "title": "Başakşehir, Hamza Güreler ile nikâh tazeledi"
+    },
+    {
+      "ts": 1798699065.0318696,
+      "kw": [
+        "amir",
+        "kartal",
+        "oluyor",
+        "rrahmani",
+        "sözleşme",
+        "süresi"
+      ],
+      "title": "Amir Rrahmani Kartal oluyor! İşte sözleşme süresi"
     }
   ],
   "posted_scores": [
@@ -1127,7 +1142,7 @@
     "2022": 1798662210.1025524,
     "2137": 1798666663.6215262,
     "2223": 1798669758.6640675,
-    "0633": 1798612429.696763,
+    "0633": 1798698829.4009807,
     "0724": 1798615498.354707,
     "1212": 1798632786.904248,
     "1603": 1798646738.020646,
@@ -1412,6 +1427,10 @@
       [
         1798698019.3,
         "story"
+      ],
+      [
+        1798699064.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1426,14 +1445,14 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "0f97b0ad24",
+    "last_tagset": "91f23b84a6",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1511,6 +1530,10 @@
       [
         1798697919.9,
         "44715362ce2bad1d"
+      ],
+      [
+        1798699064.9,
+        "42e85ba781855ee5"
       ]
     ],
     "cooldown_warmup": true,
@@ -1545,13 +1568,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "İddia: Yasin Özcan'a Süper Lig'den Amedspor ve Çorum FK talip oldu",
-      "s": "Beşiktaş'ta bu sezon forma şansı bulmakta zorlanan Yasin Özcan'ı, Süper Lig ekiplerinden Amedspor ve Çorum FK kadrosuna katmak istiyor. Oyuncunun geleceğinin nasıl şekilleneceği merak ediliyor.",
-      "c": "SÜPER LİG",
-      "src": "Fotospor"
-    },
     {
       "d": "2026-12-29",
       "t": "Beşiktaş Fuzul, Basketbol Avrupa Ligi'nde yarın Bayern Münih'e konuk olacak",
@@ -1894,6 +1910,13 @@
       "s": "Başakşehir, futbolcusu Hamza Güreler'in sözleşmesini 2029-2030 sezonu sonuna kadar uzattı. Başkan Göksel Gümüşdağ'ın da katılımıyla imza töreni düzenlendi.",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
+      "s": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1945,8 +1968,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 42,
-      "other": 17
+      "publish": 46,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2575,7 +2598,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 9,
+        "onay": 10,
         "duzeltme": 1
       }
     },
@@ -2649,6 +2672,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2995,6 +3023,10 @@
       [
         1798698024.3,
         "ok"
+      ],
+      [
+        1798699067.8,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3250,6 +3282,12 @@
         "id": "iddiagalatasaraygoztepeninsavunmaoyuncusumalcombokeleyitransferetmekistiyor",
         "t": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
         "s": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiaamirrrahmanikartaloluyoristesozlesmesuresi",
+        "t": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
+        "s": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
         "d": "2026-12-31"
       }
     ],
