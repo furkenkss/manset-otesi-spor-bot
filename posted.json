@@ -365,19 +365,10 @@
     "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
     "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
-    "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678"
+    "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678",
+    "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
-      "title_orig": "Galatasaray'dan savunmaya Süper Lig'den takviye! Transfer için gün sayıyor",
-      "sum": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
-      "link": "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
-      "img": "https://iaaspr.tmgrup.com.tr/8cd700/1200/1200/142/0/648/506?u=https://iaspr.tmgrup.com.tr/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor-1798666874937.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -552,6 +543,15 @@
       "sum": "Basketbol Süper Ligi'nde 14. hafta karşılaşmalarının programı açıklandı. Haftanın açılış maçında yarın Biotekno Körfez Basket, Pizzabulls Bordo Bandırma'yı ağırlayacak. Mücadele Şehit Polis Recep Topaloğlu Spor Salonu'nda saat 19.00'da başl",
       "link": "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'",
+      "sum": "Beşiktaş Kulübü Başkanı Serdal Adalı, yeni yıl dolayısıyla yayınladığı mesajda, \"Eski heyecanı, eski ruhu, eski birlik beraberliği görmeye başladığımız Beşiktaş, yeni yılda özlediğimiz başarıları da inşallah yakalayacak. Ben 2027 yılında Be",
+      "link": "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202501063667251136672508besiktastabaskanligasecilenserdaladaliveyonetimimazbatalarinialdijpg-I7JZad5hgEieLQxFvP3D_A.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -641,15 +641,15 @@
     "2026-12-31": {
       "reels": 10,
       "posts": 7,
-      "stories": 12,
+      "stories": 13,
       "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T20:39:45.679383+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1076,6 +1076,19 @@
         "yarın"
       ],
       "title": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak"
+    },
+    {
+      "ts": 1798741867.5684998,
+      "kw": [
+        "2027",
+        "adalı",
+        "bekliyor",
+        "beşiktaşlıları",
+        "günler",
+        "güzel",
+        "serdal"
+      ],
+      "title": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'"
     }
   ],
   "posted_scores": [
@@ -1129,7 +1142,7 @@
     "1642": 1798735373.3919046,
     "0742": 1798702980.070822,
     "1727": 1798738062.7472317,
-    "1827": 1798655306.5202355,
+    "1827": 1798741701.7742813,
     "0912": 1798708381.3171866,
     "1942": 1798659808.509391,
     "1039": 1798713615.6402814,
@@ -1428,6 +1441,10 @@
       [
         1798739632.2,
         "feed"
+      ],
+      [
+        1798741867.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1561,13 +1578,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı",
-      "s": "NBA All-Star 2027 oylamasının ilk sonuçları açıklandı. Houston Rockets forması giyen milli basketbolcu Alperen Şengün, 518 bin 560 oyla Batı Konferansı'nda 7. sırada yer alarak Kevin Durant ve Nikola Jokic'i geride bıraktı. Batı'da en çok o",
-      "c": "NBA",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
@@ -1910,6 +1920,13 @@
       "s": "Basketbol Süper Ligi'nde 14. hafta karşılaşmalarının programı açıklandı. Haftanın açılış maçında yarın Biotekno Körfez Basket, Pizzabulls Bordo Bandırma'yı ağırlayacak. Mücadele Şehit Polis Recep Topaloğlu Spor Salonu'nda saat 19.00'da başl",
       "c": "BASKETBOL",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'",
+      "s": "Beşiktaş Kulübü Başkanı Serdal Adalı, yeni yıl dolayısıyla yayınladığı mesajda, \"Eski heyecanı, eski ruhu, eski birlik beraberliği görmeye başladığımız Beşiktaş, yeni yılda özlediğimiz başarıları da inşallah yakalayacak. Ben 2027 yılında Be",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1961,8 +1978,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 122,
-      "other": 48
+      "publish": 125,
+      "other": 49
     }
   },
   "video_specials": {
@@ -2593,9 +2610,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 31,
+        "onay": 32,
         "duzeltme": 1,
-        "ikinci": 21,
+        "ikinci": 22,
         "engel": 3
       }
     },
@@ -2804,6 +2821,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
