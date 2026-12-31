@@ -364,18 +364,10 @@
     "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977",
     "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
     "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
-    "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi"
+    "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
+    "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
-      "title_orig": "Fenerbahçe’de rota, yeniden Alexander Sörloth",
-      "sum": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
-      "link": "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
-      "d": "2026-12-30"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -552,6 +544,14 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
       "img": "https://iaaspr.tmgrup.com.tr/1f9734/1200/1200/0/0/533/532?u=https://iaspr.tmgrup.com.tr/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi-1798737930355.jpeg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak",
+      "sum": "Basketbol Süper Ligi'nde 14. hafta karşılaşmalarının programı açıklandı. Haftanın açılış maçında yarın Biotekno Körfez Basket, Pizzabulls Bordo Bandırma'yı ağırlayacak. Mücadele Şehit Polis Recep Topaloğlu Spor Salonu'nda saat 19.00'da başl",
+      "link": "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -639,17 +639,17 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 9,
+      "reels": 10,
       "posts": 7,
       "stories": 12,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T19:42:52.291284+03:00",
+  "last_post_iso": "2026-12-31T20:39:45.679383+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -770,28 +770,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798652225.004037,
-      "kw": [
-        "gençlerbirliği",
-        "nden",
-        "orta",
-        "sahaya",
-        "transfer"
-      ],
-      "title": "Gençlerbirliği'nden orta sahaya transfer"
-    },
-    {
-      "ts": 1798652929.0965927,
-      "kw": [
-        "arda",
-        "bardem",
-        "güler",
-        "javier",
-        "övgüsü"
-      ],
-      "title": "Javier Bardem'den Arda Güler övgüsü"
-    },
     {
       "ts": 1798655539.0140245,
       "kw": [
@@ -1085,6 +1063,19 @@
         "yılını"
       ],
       "title": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı"
+    },
+    {
+      "ts": 1798739641.2602806,
+      "kw": [
+        "açılacak",
+        "basketbol",
+        "haftanın",
+        "ligi",
+        "perdesi",
+        "süper",
+        "yarın"
+      ],
+      "title": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak"
     }
   ],
   "posted_scores": [
@@ -1163,17 +1154,13 @@
     "1603": 1798733050.811378,
     "1433": 1798727633.342791,
     "breaking-20": 1798660852.1324022,
-    "1739": 1798652385.071456,
+    "1739": 1798738785.6846945,
     "breaking-22": 1798669432.034451,
     "breaking-21": 1798580706.6895359
   },
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798566362.8,
-        "story"
-      ],
       [
         1798566984.9,
         "feed"
@@ -1441,6 +1428,10 @@
       [
         1798738545.9,
         "story"
+      ],
+      [
+        1798739632.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1455,7 +1446,7 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "feb68f064d",
+    "last_tagset": "545e56d6a0",
     "recent_ctas": [
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
@@ -1465,14 +1456,6 @@
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798649330.8,
-        "93da359b21981971"
-      ],
-      [
-        1798652921.6,
-        "47297ba5f873bee9"
-      ],
       [
         1798658224.1,
         "43ca50e73516f171"
@@ -1544,6 +1527,10 @@
       [
         1798735666.2,
         "de28c62c561132a2"
+      ],
+      [
+        1798739632.2,
+        "072523ae0d3f6845"
       ]
     ],
     "cooldown_warmup": true,
@@ -1578,13 +1565,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Sabri Sarıoğlu'nun acı günü",
-      "s": "Eski futbolcu ve teknik direktör Sabri Sarıoğlu'nun babası Cemil Sarıoğlu hayatını kaybetti. Galatasaray Kulübü, eski kaptanı için taziye mesajı yayınladı. Cemil Sarıoğlu'nun cenazesi ikindi namazının ardından Yıldız Tabya Durak Camii'nden",
-      "c": "MİLLİ TAKIM",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-29",
       "t": "Alperen Şengün'den All-Star yarışında büyük başarı. Durant ve Jokic'i geride bıraktı",
@@ -1927,6 +1907,13 @@
       "s": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, yayımladığı mesajda \"Fenerbahçe gibi büyük bir camianın mensubu olmanın sorumluluğunu ve gururunu yaşarken, siz değerli basın mensuplarıyla kurduğumuz iletişimin karşılıklı saygı, anlayış ve samim",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak",
+      "s": "Basketbol Süper Ligi'nde 14. hafta karşılaşmalarının programı açıklandı. Haftanın açılış maçında yarın Biotekno Körfez Basket, Pizzabulls Bordo Bandırma'yı ağırlayacak. Mücadele Şehit Polis Recep Topaloğlu Spor Salonu'nda saat 19.00'da başl",
+      "c": "BASKETBOL",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1978,8 +1965,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 118,
-      "other": 46
+      "publish": 122,
+      "other": 47
     }
   },
   "video_specials": {
@@ -2610,9 +2597,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 30,
+        "onay": 31,
         "duzeltme": 1,
-        "ikinci": 20,
+        "ikinci": 21,
         "engel": 3
       }
     },
@@ -2816,6 +2803,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3037,14 +3029,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798563041.4,
-        "ok"
-      ],
-      [
-        1798565598.1,
-        "ok"
-      ],
       [
         1798580670.3,
         "ok"
