@@ -362,19 +362,10 @@
     "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme",
     "https://www.ntvspor.net/futbol/galeri-son-dakika-tff-super-lig-kuluplerinin-harcama-limitlerini-acikladi-435700",
     "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977",
-    "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273"
+    "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
+    "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
-      "title_orig": "Beşiktaş'tan stopere sürpriz hamle: Galatasaray'ın da listesinde yer alıyor",
-      "sum": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530 ",
-      "link": "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
-      "img": "https://images.ntvspor.net/images/94678-243804.jpg",
-      "d": "2026-12-30"
-    },
     {
       "category": "BASKETBOL",
       "source": "A Spor",
@@ -551,6 +542,16 @@
       "link": "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271231-174425png-SO4iI2lRN0OQ5BR9sKepaA.png",
       "d": "2026-12-31"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Sözcü Spor",
+      "title": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok",
+      "title_orig": "Real Madrid'de beklenmeyen sakatlık! Thibaut Courtois 3 hafta yok",
+      "sum": "Real Madrid'in kalecisi Thibaut Courtois, sağ ayak bileğinde meydana gelen burkulma nedeniyle yaklaşık üç hafta forma giyemeyecek. Kulüp tarafından yapılan açıklamada, 34 yaşındaki oyuncunun sağlık kontrollerinin tamamlandığı belirtildi.",
+      "link": "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19322084jpg-cPaBj44rDEGqhiQgSdi9YA.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -641,14 +642,14 @@
       "reels": 9,
       "posts": 7,
       "stories": 11,
-      "breaking": 1,
+      "breaking": 2,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T19:42:52.291284+03:00",
-  "last_breaking_iso": "2026-12-31T17:56:56.873802+03:00",
+  "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
   "last_source": "Sözcü Spor",
-  "last_category": "RESMİ TRANSFER",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1059,6 +1060,19 @@
         "umut"
       ],
       "title": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu"
+    },
+    {
+      "ts": 1798736338.4327557,
+      "kw": [
+        "beklenmeyen",
+        "courtois",
+        "hafta",
+        "madrid",
+        "real",
+        "sakatlık",
+        "thibaut"
+      ],
+      "title": "Real Madrid'de beklenmeyen sakatlık! Thibaut Courtois 3 hafta yok"
     }
   ],
   "posted_scores": [
@@ -1108,7 +1122,7 @@
     "1242": 1798720971.238859,
     "1512": 1798729966.191546,
     "1524": 1798730697.2029917,
-    "breaking-16": 1798647825.3966022,
+    "breaking-16": 1798736210.3209524,
     "1642": 1798735373.3919046,
     "0742": 1798702980.070822,
     "1727": 1798651675.024061,
@@ -1144,10 +1158,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798563007.0,
-        "feed"
-      ],
       [
         1798565575.4,
         "feed"
@@ -1415,6 +1425,10 @@
       [
         1798735666.2,
         "feed"
+      ],
+      [
+        1798736338.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1552,13 +1566,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Acun Ilıcalı Fenerbahçe yönetimiyle ilgili çalışma yapacağını açıkladı",
-      "s": "Acun Ilıcalı, Fenerbahçe'nin mevcut yönetimini yeterli bulmadığını ve gelecekte bu konuda çalışma yapacağını açıkladı. Ali Koç'un Fenerbahçe başkanlığı döneminde yöneticilik yapan Acun Ilıcalı, başkanlık konusunda dikkat çeken açıklamalarda",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Galatasaray, sözleşmesini feshetmek istediği El Chadaille Bitshiabu için Leipzig ile anlaşamadı",
@@ -1901,6 +1908,13 @@
       "s": "Trabzonspor, futbolcusu Umut Nayir'in Gençlerbirliği'ne kesin transfer olduğunu duyurdu. KAP'a yapılan açıklamaya göre Gençlerbirliği, sözleşme fesih bedeli olarak KDV dahil 19.800.000 TL ödeme yapacak. Umut Nayir, Trabzonspor formasıyla çı",
       "c": "RESMİ TRANSFER",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok",
+      "s": "Real Madrid'in kalecisi Thibaut Courtois, sağ ayak bileğinde meydana gelen burkulma nedeniyle yaklaşık üç hafta forma giyemeyecek. Kulüp tarafından yapılan açıklamada, 34 yaşındaki oyuncunun sağlık kontrollerinin tamamlandığı belirtildi.",
+      "c": "AVRUPA",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1952,8 +1966,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 112,
-      "other": 44
+      "publish": 115,
+      "other": 45
     }
   },
   "video_specials": {
@@ -2584,9 +2598,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 28,
+        "onay": 29,
         "duzeltme": 1,
-        "ikinci": 18,
+        "ikinci": 19,
         "engel": 3
       }
     },
@@ -2780,6 +2794,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "River Plate, Parma, Lazio... Bu futbolcu kim?"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
