@@ -339,17 +339,10 @@
     "https://www.sozcu.com.tr/anadolu-efes-barcelona-yi-paramparca-etti-p395028",
     "https://www.ntvspor.net/futbol/galeri-besiktastan-stopere-surpriz-hamle-galatasarayin-da-listesinde-yer-aliyor-435643",
     "https://www.aspor.com.tr/basketbol/2026/12/30/besiktas-fuzulden-son-saniyede-muthis-geri-donus-bayern-munihi-deplasmanda-devirdi",
-    "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543"
+    "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
+    "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız",
-      "sum": "Trabzonspor Başkanı Ertuğrul Doğan, kulüp dergisindeki yazısında Turkcell ile stadyum isim hakkı ve forma göğüs sponsorluğu konusunda mutabakata varıldığını duyurdu. İstanbul Kartal'daki gayrimenkul projesinin hukuki süreçlerinin devam etti",
-      "link": "https://www.cnnturk.com/spor/futbol/ertugrul-dogan-trabzonsporun-onumuzdeki-50-yilini-dusunmek-zorundayiz-3517344",
-      "d": "2026-12-30"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -520,6 +513,16 @@
       "sum": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
       "link": "https://www.cnnturk.com/spor/futbol/transfer-haberi-fenerbahcede-rota-yeniden-alexander-sorloth-3517543",
       "d": "2026-12-30"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
+      "title_orig": "Galatasaray'dan savunmaya Süper Lig'den takviye! Transfer için gün sayıyor",
+      "sum": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
+      "link": "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor",
+      "img": "https://iaaspr.tmgrup.com.tr/8cd700/1200/1200/142/0/648/506?u=https://iaspr.tmgrup.com.tr/2026/12/31/galatasaraydan-savunmaya-super-ligden-takviye-transfer-icin-gun-sayiyor-1798666874937.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -609,14 +612,14 @@
     "2026-12-31": {
       "reels": 2,
       "posts": 1,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
   "last_post_iso": "2026-12-31T01:29:18.662385+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -728,7 +731,8 @@
       "nba_fixture_night",
       "daily_scores",
       "daily_scores_story"
-    ]
+    ],
+    "2026-12-31": []
   },
   "used_legends": [],
   "recent_topics": [
@@ -1054,6 +1058,18 @@
         "yeniden"
       ],
       "title": "Fenerbahçe’de rota, yeniden Alexander Sörloth"
+    },
+    {
+      "ts": 1798693611.7444909,
+      "kw": [
+        "galatasaray",
+        "savunmaya",
+        "sayıyor",
+        "süper",
+        "takviye",
+        "transfer"
+      ],
+      "title": "Galatasaray'dan savunmaya Süper Lig'den takviye! Transfer için gün sayıyor"
     }
   ],
   "posted_scores": [
@@ -1092,7 +1108,7 @@
   },
   "run_slots": {
     "breaking-04": 1798691041.7875006,
-    "0504": 1798607103.865778,
+    "0504": 1798693506.6431706,
     "breaking-06": 1798611827.7040274,
     "1324": 1798637098.2585022,
     "breaking-14": 1798640625.5802417,
@@ -1411,6 +1427,10 @@
       [
         1798670395.1,
         "feed"
+      ],
+      [
+        1798693611.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1544,13 +1564,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "İddia: İşte Celta Vigo'nun Lukaku'ya yaptığı teklif. Fenerbahçe'den ayrılmak için bunu istiyor",
-      "s": "İspanya LaLiga takımı Celta Vigo, Fenerbahçeli futbolcu Romelu Lukaku'ya 1.5 yıllık sözleşme ve yıllık 2.5 milyon euro teklif etti. Lukaku ise Fenerbahçe'den olan 4.5 milyon euro alacağının 3 milyon 250 bin eurosunu talep etti. Sezon başınd",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "NBA'de Boston Celtics durdurulamıyor. Üst üste 12. kez kazandılar",
@@ -1893,6 +1906,13 @@
       "s": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
+      "s": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1944,8 +1964,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 17,
-      "other": 11
+      "publish": 20,
+      "other": 12
     }
   },
   "video_specials": {
@@ -2355,7 +2375,7 @@
   },
   "channel_summary_sent": "2026-12-30",
   "sports_history": {
-    "day": "2026-12-30",
+    "day": "2026-12-31",
     "plan": [],
     "done": [],
     "used": {
@@ -2572,7 +2592,7 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 5,
+        "onay": 6,
         "duzeltme": 1
       }
     },
@@ -2626,6 +2646,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3222,6 +3247,12 @@
         "t": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
         "s": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
         "d": "2026-12-30"
+      },
+      {
+        "id": "iddiagalatasaraygoztepeninsavunmaoyuncusumalcombokeleyitransferetmekistiyor",
+        "t": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
+        "s": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
+        "d": "2026-12-31"
       }
     ],
     "tohum": true,
