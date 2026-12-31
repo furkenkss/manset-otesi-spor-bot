@@ -349,17 +349,11 @@
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-baskani-aziz-yildirimdan-yeni-yil-mesaji",
     "https://www.aspor.com.tr/trabzonspor/2026/12/31/firtina-yeni-yildizina-kavusuyor-iste-trabzona-gelis-saati",
     "https://www.aspor.com.tr/trabzonspor/2026/12/31/firtina-yeni-yildizina-kavusuyor-iste-trabzona-gelis-saati",
-    "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi"
+    "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi",
+    "https://www.ntvspor.net/futbol/galeri-sonunda-gustavo-varela-fenerbahce-kararini-verip-kulube-bildirdi-rekor-bonservis-435673",
+    "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588"
   ],
   "today_items": [
-    {
-      "category": "KADIN VOLEYBOLU",
-      "source": "Anadolu Ajansı",
-      "title": "2026 yılında dünya voleyboluna Türkiye damgası",
-      "sum": "A Milli Kadın Voleybol Takımı, FIVB Milletler Ligi ve Avrupa Şampiyonası'nda altın madalya kazandı. Daniele Santarelli'nin çalıştırdığı milliler, Milletler Ligi finallerinde Brezilya'yı 3-1 yenerek organizasyonda ikinci kez şampiyon oldu. A",
-      "link": "https://www.aa.com.tr/tr/spor/2026-yilinda-dunya-voleyboluna-turkiye-damgasi/4175434",
-      "d": "2026-12-30"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -534,6 +528,14 @@
       "link": "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi",
       "img": "https://iaaspr.tmgrup.com.tr/970633/1200/1200/131/0/580/450?u=https://iaspr.tmgrup.com.tr/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi-1798712279080.jpeg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "TÜRKİYE KUPASI",
+      "source": "Fotospor",
+      "title": "Başakşehir'in yeni isim sponsoru YKT Filo oldu",
+      "sum": "Başakşehir Kulübü, Trendyol Süper Lig ve Ziraat Türkiye Kupası'nda sezon sonuna kadar 'YKT Filo Başakşehir' adıyla mücadele edeceğini duyurdu.",
+      "link": "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -621,17 +623,17 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 4,
+      "reels": 5,
       "posts": 4,
       "stories": 7,
       "breaking": 0,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T12:24:49.537402+03:00",
+  "last_post_iso": "2026-12-31T14:28:06.947154+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotospor",
+  "last_category": "TÜRKİYE KUPASI",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -751,20 +753,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798630307.7801788,
-      "kw": [
-        "basını",
-        "beşiktaş",
-        "dusan",
-        "fransız",
-        "haberi",
-        "talip",
-        "transfer",
-        "vlahovic"
-      ],
-      "title": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip! Fransız basını duyurdu"
-    },
     {
       "ts": 1798631045.5773757,
       "kw": [
@@ -1054,6 +1042,16 @@
         "yollarını"
       ],
       "title": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı"
+    },
+    {
+      "ts": 1798716931.4322512,
+      "kw": [
+        "başakşehir",
+        "filo",
+        "isim",
+        "sponsoru"
+      ],
+      "title": "Başakşehir'in yeni isim sponsoru YKT Filo oldu"
     }
   ],
   "posted_scores": [
@@ -1111,7 +1109,7 @@
     "0912": 1798708381.3171866,
     "1942": 1798659808.509391,
     "1039": 1798713615.6402814,
-    "1127": 1798630068.1381443,
+    "1127": 1798716487.61515,
     "2039": 1798663196.6338327,
     "2117": 1798665471.4016016,
     "1313": 1798636449.982398,
@@ -1140,10 +1138,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798543964.4,
-        "feed"
-      ],
       [
         1798544643.7,
         "story"
@@ -1407,6 +1401,10 @@
       [
         1798714077.2,
         "story"
+      ],
+      [
+        1798716926.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1417,24 +1415,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798711530.6,
+      "ts": 1798716487.6,
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "04ed8d77c0",
+    "last_tagset": "3f743dcc8f",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798630300.8,
-        "b61e8ef0bc7c3844"
-      ],
       [
         1798633131.5,
         "202d0106d3e05f0e"
@@ -1506,6 +1500,10 @@
       [
         1798709373.8,
         "8b32a423f88a74dd"
+      ],
+      [
+        1798716926.1,
+        "717efa3dfb3f2032"
       ]
     ],
     "cooldown_warmup": true,
@@ -1540,13 +1538,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Osimhen gözyaşlarını tutamadı: Hüngür hüngür ağladı",
-      "s": "Galatasaray'ın forvet oyuncusu Victor Osimhen'e, Nijerya'nın Lagos kentindeki evinde 28. doğum günü için sürpriz bir parti düzenlendi. Partide bir yakınının çocukluk yıllarındaki zorlukları ve hayatını kaybeden babasını anlattığı konuşma sı",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Antalyaspor Başkanı Mustafa Ergün kulübün 105 milyon euro borcu olduğunu ve takımın dağılma riski taşıdığını açıkladı",
@@ -1889,6 +1880,13 @@
       "s": "Kocaelispor, sol bek Muharrem Cinan ile sözleşmesini karşılıklı olarak feshetti. Yapılan açıklamaya göre Muharrem Cinan kulübe net 4 milyon TL fesih bedeli ödeyecek. Futbolcu ayrıca 3 milyon 500 bin TL tutarındaki maaş ve maç başı alacaklar",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Başakşehir'in yeni isim sponsoru YKT Filo oldu",
+      "s": "Başakşehir Kulübü, Trendyol Süper Lig ve Ziraat Türkiye Kupası'nda sezon sonuna kadar 'YKT Filo Başakşehir' adıyla mücadele edeceğini duyurdu.",
+      "c": "TÜRKİYE KUPASI",
+      "src": "Fotospor"
     }
   ],
   "meta_api_calls": {
@@ -1940,8 +1938,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 64,
-      "other": 26
+      "publish": 68,
+      "other": 28
     }
   },
   "video_specials": {
@@ -2570,10 +2568,10 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 15,
+        "onay": 16,
         "duzeltme": 1,
-        "ikinci": 4,
-        "engel": 2
+        "ikinci": 6,
+        "engel": 3
       }
     },
     "listeler": [
@@ -2687,6 +2685,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Başakşehir'in yeni isim sponsoru YKT Filo oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2696,14 +2699,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798623007.3,
-        "1723593286147984"
-      ],
-      [
-        1798630341.8,
-        "1173071495555095"
-      ],
       [
         1798633164.9,
         "1457467886595175"
@@ -2723,6 +2718,10 @@
       [
         1798709403.3,
         "1455177093365592"
+      ],
+      [
+        1798716966.9,
+        "1211754421195731"
       ]
     ]
   },
@@ -2902,14 +2901,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798536645.6,
-        "ok"
-      ],
-      [
-        1798544013.2,
-        "ok"
-      ],
-      [
         1798546662.3,
         "ok"
       ],
@@ -3035,6 +3026,10 @@
       ],
       [
         1798709416.2,
+        "ok"
+      ],
+      [
+        1798716974.8,
         "ok"
       ]
     ],
