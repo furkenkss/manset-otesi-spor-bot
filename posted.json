@@ -369,19 +369,10 @@
     "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301",
     "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582",
     "https://www.aspor.com.tr/futbol/2026/12/31/super-lig-ekiplerinin-gundemindeki-endrickten-kotu-haber-5-ay-sahalardan-uzak-kalabilir",
-    "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709"
+    "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709",
+    "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
-      "title_orig": "Fenerbahçe yüzüne bile bakmadı, Avrupa kulüpleri o futbolcu için sıraya girdi",
-      "sum": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna ",
-      "link": "https://www.sozcu.com.tr/fenerbahce-yuzune-bile-bakmadi-avrupa-kulupleri-o-futbolcu-icin-siraya-girdi-p395138",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/290jpg-v3oOZO_c0UuMyjYDbAhiUA.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "NBA",
       "source": "A Spor",
@@ -555,6 +546,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709",
       "img": "https://images.ntvspor.net/images/9654654-861675.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "Fotomaç",
+      "title": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor",
+      "title_orig": "Beşiktaş ve Fenerbahçe'den çifte transfer operasyonu! Nicolo Cambiaghi ve Riccardo Orsolini…",
+      "sum": "Beşiktaş ve Fenerbahçe, İtalya'nın Bologna kulübünde forma giyen kanat oyuncuları Nicolo Cambiaghi ve Riccardo Orsolini ile ilgileniyor. İtalyan basınında yer alan iddiaya göre sarı-lacivertliler 26 yaşındaki Cambiaghi'yi kadrosuna katmak i",
+      "link": "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini",
+      "img": "https://iaftm.tmgrup.com.tr/12ee7a/1200/675/0/0/659/370?u=https://iftm.tmgrup.com.tr/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini-1798740562590.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -643,16 +644,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 0,
       "breaking": 0
     }
   },
-  "last_post_iso": "2026-12-31T23:39:42.400290+03:00",
+  "last_post_iso": "2027-01-01T00:38:00.388441+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Fotomaç",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -773,22 +774,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798666947.2105412,
-      "kw": [
-        "bayern",
-        "beşiktaş",
-        "deplasmanda",
-        "devirdi",
-        "dönüş",
-        "fuzul",
-        "geri",
-        "münih",
-        "müthiş",
-        "saniyede"
-      ],
-      "title": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş! Bayern Münih'i deplasmanda devirdi"
-    },
     {
       "ts": 1798670402.3034232,
       "kw": [
@@ -1078,6 +1063,21 @@
         "şart"
       ],
       "title": "Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı"
+    },
+    {
+      "ts": 1798753602.7360485,
+      "kw": [
+        "beşiktaş",
+        "cambiaghi",
+        "fenerbahçe",
+        "nicolo",
+        "operasyonu",
+        "orsolini",
+        "riccardo",
+        "transfer",
+        "çifte"
+      ],
+      "title": "Beşiktaş ve Fenerbahçe'den çifte transfer operasyonu! Nicolo Cambiaghi ve Riccardo Orsolini…"
     }
   ],
   "posted_scores": [
@@ -1148,7 +1148,7 @@
     "breaking-18": 1798741367.620989,
     "1834": 1798742098.5102758,
     "2022": 1798748564.4067898,
-    "2137": 1798666663.6215262,
+    "2137": 1798753080.3940773,
     "2223": 1798669758.6640675,
     "0633": 1798698829.4009807,
     "0724": 1798701909.8069944,
@@ -1163,14 +1163,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798579211.2,
-        "story"
-      ],
-      [
-        1798580653.4,
-        "feed"
-      ],
       [
         1798583241.3,
         "feed"
@@ -1430,6 +1422,10 @@
       [
         1798750175.3,
         "feed"
+      ],
+      [
+        1798753593.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1444,20 +1440,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "46f2936d57",
+    "last_tagset": "cc56cc8c2d",
     "recent_ctas": [
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798666941.2,
-        "cb8b8dbd5570f8a9"
-      ],
       [
         1798669530.3,
         "352172435963fdb3"
@@ -1529,6 +1521,10 @@
       [
         1798750175.3,
         "c1db75226f534c6b"
+      ],
+      [
+        1798753593.0,
+        "5bf4051e9369360c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1563,13 +1559,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Fenerbahçe Tarfin, EuroLeague’de Panathinaikos’u da geçti",
-      "s": "EuroLeague’in 20. haftasında Fenerbahçe Tarfin, evinde ağırladığı Panathinaikos’u 76-72 yendi. Sarunas Jasıkevıcıus yönetimindeki sarı-lacivertliler, bu sezon Avrupa’da iç sahada 12’de 12 yaparak toplamdaki 15’inci galibiyetini elde etti. K",
-      "c": "BASKETBOL",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
@@ -1912,6 +1901,13 @@
       "s": "Beşiktaş'tan ayrılmaya sıcak bakan Vaclav Cerny, kendisiyle ilgilenen Alman ekibi Schalke 04'e transferi için kulübünden sözleşmesinin kalan 1,5 yıllık süresindeki maaşının tamamını istedi. 29 yaşındaki kanat oyuncusu, bu şartın kabul edilm",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor",
+      "s": "Beşiktaş ve Fenerbahçe, İtalya'nın Bologna kulübünde forma giyen kanat oyuncuları Nicolo Cambiaghi ve Riccardo Orsolini ile ilgileniyor. İtalyan basınında yer alan iddiaya göre sarı-lacivertliler 26 yaşındaki Cambiaghi'yi kadrosuna katmak i",
+      "c": "TRANSFER",
+      "src": "Fotomaç"
     }
   ],
   "meta_api_calls": {
@@ -1967,12 +1963,11 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 0,
-      "other": 2
+      "publish": 5,
+      "other": 3
     }
   },
   "video_specials": {
-    "2026-12-23": [],
     "2026-12-24": [
       "siralama_gol"
     ],
@@ -1986,6 +1981,9 @@
     "2026-12-30": [],
     "2026-12-31": [
       "siralama_gol",
+      "day_list"
+    ],
+    "2027-01-01": [
       "day_list"
     ]
   },
@@ -2609,7 +2607,8 @@
         }
       },
       "2027-01-01": {
-        "engel": 3
+        "engel": 3,
+        "onay": 1
       }
     },
     "listeler": [
@@ -2664,179 +2663,9 @@
     ],
     "yayinlar": [
       {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Günün özeti"
-      },
-      {
-        "gun": "2026-12-31",
+        "gun": "2027-01-01",
         "grup": "akis",
-        "baslik": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Gecenin sonuçları: 30 Aralık Çarşamba"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Başakşehir, Hamza Güreler ile nikâh tazeledi"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Topa sahip olma yüzdesi maçı kazandırır mı?"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Başakşehir'in yeni isim sponsoru YKT Filo oldu"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Fenerbahçeli basketbolcu Emma Meesseman, üç ay ABD'de oynayacak"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Arsenal'den Max Dowman'a uzun süreli sözleşme"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Süper Lig harcama limitleri güncellendi"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "La Liga gol krallığı (31 Aralık itibarıyla): Raphinha 24 golle zirvede."
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "River Plate, Parma, Lazio... Bu futbolcu kim?"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "Trabzonspor 2026'yı kupayla kapatıyor"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "story",
-        "baslik": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı"
-      },
-      {
-        "gun": "2026-12-31",
-        "grup": "akis",
-        "baslik": "GÜNÜN SPOR GÜNDEMİ"
+        "baslik": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3059,10 +2888,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798580670.3,
-        "ok"
-      ],
-      [
         1798583420.0,
         "ok"
       ],
@@ -3185,27 +3010,31 @@
       [
         1798735682.4,
         "ok"
+      ],
+      [
+        1798753612.4,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
     "channel": "6b2f8ecf01be4a856c054f69",
     "handle": "mansetotesispor",
     "analiz": {
-      "date": "2026-12-31",
-      "notes": "1. Metne doğrudan haberin öznesi veya en kritik verisiyle başlayın; giriş cümlesini okurun merakını giderecek net bir bilgiyle kurun.\n\n2. Cümleleri kısa ve yalın tutun; bir tweet içerisinde tek bir ana fikre odaklanarak okurun bilgiyi saniyeler içinde tüketmesini sağlayın.\n\n3. Okurun bugün en çok aradığı güncel verileri (puan durumu, maç saati, resmi sonuç) ön plana çıkarın; yorum veya süslü ifadeler yerine doğrudan rakamsal gerçeklere yer verin.\n\n4. Haberin kaynağına sadık kalın; veride bulunmayan bir tahminde bulunmayın, olayları olduğu gibi aktarın ve metni gereksiz detaylardan arındırın.",
+      "date": "2027-01-01",
+      "notes": "1. Metinlere doğrudan haberin öznesi veya en kritik gelişme ile başlayın; okuru oyalayacak giriş cümlelerinden kaçının.\n2. Cümleleri tek bir yargı bildirecek şekilde kısa tutun; karmaşık yan cümleler yerine net ve anlaşılır bir dil kullanın.\n3. Okurun arama eğilimlerine odaklanarak, verideki somut rakamları, skorları ve isimleri metnin merkezine yerleştirin; yorumdan kaçının.\n4. Bilgi aktarımında sadece eldeki veriye sadık kalın; veride yer almayan tahmin, beklenti veya sonuç çıkarımlarını metne dahil etmeyin.",
       "trends": [
-        "resmi gazete (2000+)",
-        "ingiltere ligi (200+)",
-        "euroleague puan durumu (2000+)",
-        "florian thauvin (200+)",
-        "masterchef bahar nereli (100+)",
-        "premier lig (2000+)",
-        "new year's eve (500+)",
-        "إيبسويتش تاون ضد تشيلسي (100+)",
-        "rangers (100+)",
-        "tv 8 canli (100+)"
+        "burak sevinç nereli (200+)",
+        "katy perry (200+)",
+        "hakan (2000+)",
+        "birce akalay (5000+)",
+        "hakan kurtaş kaç yaşında (1000+)",
+        "new year's day (1000+)",
+        "oktay kaynarca kaç yaşında (500+)",
+        "serenay sarıkaya (500+)",
+        "timberwolves - nuggets (200+)",
+        "muharrem cinan (200+)"
       ],
-      "measured": 13
+      "measured": 6
     }
   },
   "weekly_quiz": {
@@ -3482,6 +3311,12 @@
         "id": "iddiavaclavcernyayriligaevetdeditekbirsartkostuhesaplarkaristi",
         "t": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
         "s": "Beşiktaş'tan ayrılmaya sıcak bakan Vaclav Cerny, kendisiyle ilgilenen Alman ekibi Schalke 04'e transferi için kulübünden sözleşmesinin kalan 1,5 yıllık süresindeki maaşının tamamını istedi. 29 yaşındaki kanat oyuncusu, bu şartın kabul edilm",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiafenerbahcenicolocambiaghibesiktasisericcardoorsoliniileilgileniyor",
+        "t": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor",
+        "s": "Beşiktaş ve Fenerbahçe, İtalya'nın Bologna kulübünde forma giyen kanat oyuncuları Nicolo Cambiaghi ve Riccardo Orsolini ile ilgileniyor. İtalyan basınında yer alan iddiaya göre sarı-lacivertliler 26 yaşındaki Cambiaghi'yi kadrosuna katmak i",
         "d": "2026-12-31"
       }
     ],
