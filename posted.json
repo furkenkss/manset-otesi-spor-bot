@@ -636,14 +636,14 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 7,
+      "reels": 8,
       "posts": 6,
       "stories": 10,
       "breaking": 1,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T17:33:53.340354+03:00",
+  "last_post_iso": "2026-12-31T18:12:46.187012+03:00",
   "last_breaking_iso": "2026-12-31T17:56:56.873802+03:00",
   "last_source": "CNN Türk Spor",
   "last_category": "SÜPER LİG",
@@ -1112,7 +1112,7 @@
     "0542": 1798695774.1917775,
     "0612": 1798697589.6179404,
     "1242": 1798720971.238859,
-    "1512": 1798643576.8332498,
+    "1512": 1798729966.191546,
     "1524": 1798644291.574493,
     "breaking-16": 1798647825.3966022,
     "1642": 1798649010.9770908,
@@ -1421,6 +1421,10 @@
       [
         1798729069.8,
         "story"
+      ],
+      [
+        1798730174.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1435,20 +1439,16 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "567409b209",
+    "last_tagset": "b062598b00",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798641776.7,
-        "87cbf4641a755dd6"
-      ],
       [
         1798643936.7,
         "258ed4b81f07e2cd"
@@ -1524,6 +1524,10 @@
       [
         1798728062.4,
         "e77f299ed2e1160b"
+      ],
+      [
+        1798730174.2,
+        "f41fdac1ed879ee6"
       ]
     ],
     "cooldown_warmup": true,
@@ -1958,8 +1962,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 96,
-      "other": 38
+      "publish": 100,
+      "other": 39
     }
   },
   "video_specials": {
@@ -1975,7 +1979,9 @@
       "siralama_puan"
     ],
     "2026-12-30": [],
-    "2026-12-31": []
+    "2026-12-31": [
+      "siralama_gol"
+    ]
   },
   "media_licenses": [
     {
@@ -2588,9 +2594,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 24,
+        "onay": 25,
         "duzeltme": 1,
-        "ikinci": 14,
+        "ikinci": 15,
         "engel": 3
       }
     },
@@ -2750,6 +2756,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Süper Lig harcama limitleri güncellendi"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "La Liga gol krallığı (31 Aralık itibarıyla): Raphinha 24 golle zirvede."
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2895,13 +2906,17 @@
   "haftalik_siralama": {
     "gol": {
       "tries": {
-        "2026-12-24": 1
+        "2026-12-31": 1
       },
-      "last": "2026-12-24",
+      "last": "2026-12-31",
       "ligler": {
         "tur.1": {
           "mac": 288,
           "gun": "2026-12-24"
+        },
+        "esp.1": {
+          "mac": 344,
+          "gun": "2026-12-31"
         }
       }
     },
@@ -2916,7 +2931,18 @@
       "297074": "Göztepe",
       "240209": "Fenerbahçe",
       "168385": "Amed SFK",
-      "82009": "Çorum FK"
+      "82009": "Çorum FK",
+      "231050": "Barcelona",
+      "231388": "Real Madrid",
+      "390389": "Racing Santander",
+      "362150": "Barcelona",
+      "354334": "Barcelona",
+      "207288": "Osasuna",
+      "373542": "Málaga",
+      "318773": "Espanyol",
+      "207236": "Alavés",
+      "166396": "Atlético Madrid",
+      "300002": "Villarreal"
     },
     "puan": {
       "tries": {
@@ -2964,10 +2990,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798555554.3,
-        "ok"
-      ],
       [
         1798557424.2,
         "ok"
@@ -3098,6 +3120,10 @@
       ],
       [
         1798728099.8,
+        "ok"
+      ],
+      [
+        1798730196.1,
         "ok"
       ]
     ],
