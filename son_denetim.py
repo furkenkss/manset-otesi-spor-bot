@@ -569,6 +569,11 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
         import selection_balance
         if selection_balance.is_sports(current_article):
             rules.append(f"spor haberi haber hesabında paylaşılmaz: {str(current_article.get('title'))[:60]}")
+    if current_article:  # okuma ve seçim kaçırırsa yayın kapısı da durdurur
+        import isimsiz
+        art = current_article
+        if any(isimsiz.is_not_news(art.get(k), art.get("summary"), art.get("link")) for k in ("title", "title_orig")):
+            rules.append(f"haber değil (seçki/yıl dökümü/köşe): {str(art.get('title'))[:60]}")
     if rules:
         errors = [{"tur": "kural", "yer": "", "alinti": "", "aciklama": r} for r in rules]
     else:
