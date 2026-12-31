@@ -355,18 +355,10 @@
     "https://www.aspor.com.tr/galatasaray/2026/12/31/galatasaray-baskani-dursun-ozbekten-yeni-yil-mesaji",
     "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678",
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu",
-    "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020"
+    "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020",
+    "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Anadolu Ajansı",
-      "title": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı",
-      "title_orig": "Gençlerbirliği'nden orta sahaya transfer",
-      "sum": "Gençlerbirliği, 31 yaşındaki Norveçli orta saha oyuncusu Morten Bjorlo'yu kadrosuna kattı. Kulüp, Bjorlo ile 1 yılı opsiyonlu olmak üzere 2,5 yıllık sözleşme imzaladı. Bjorlo, 2026-27 sezonunun ilk yarısında Tromso IL formasıyla çıktığı 14 ",
-      "link": "https://www.aa.com.tr/tr/spor/genclerbirliginden-orta-sahaya-transfer/4176134",
-      "d": "2026-12-30"
-    },
     {
       "category": "AVRUPA",
       "source": "CNN Türk Spor",
@@ -541,6 +533,16 @@
       "sum": "Fenerbahçe Tarfin Kadın Basketbol Takımı'nın oyuncusu Emma Meesseman, babasının sağlık durumu nedeniyle kulüpten izin alarak sözleşmesindeki Project B projesi kapsamında önümüzdeki üç ay boyunca ABD'de forma giyecek. Meesseman, sezonun fina",
       "link": "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
+      "title_orig": "Buruk \"Alalım\" dedi, kapıyı 30 milyon eurodan açtılar",
+      "sum": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
+      "link": "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
+      "img": "https://images.ntvspor.net/images/dursun-ozbek-okan-buruk-3m32-842972.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -630,15 +632,15 @@
     "2026-12-31": {
       "reels": 6,
       "posts": 5,
-      "stories": 8,
+      "stories": 9,
       "breaking": 0,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T15:42:50.851727+03:00",
   "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "KADIN BASKETBOLU",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1052,6 +1054,18 @@
         "oynayacak"
       ],
       "title": "Fenerbahçeli basketbolcu Emma Meesseman, üç ay ABD'de oynayacak"
+    },
+    {
+      "ts": 1798723038.4694524,
+      "kw": [
+        "alalım",
+        "açtılar",
+        "buruk",
+        "eurodan",
+        "kapıyı",
+        "milyon"
+      ],
+      "title": "Buruk \"Alalım\" dedi, kapıyı 30 milyon eurodan açtılar"
     }
   ],
   "posted_scores": [
@@ -1112,7 +1126,7 @@
     "1127": 1798716487.61515,
     "2039": 1798663196.6338327,
     "2117": 1798665471.4016016,
-    "1313": 1798636449.982398,
+    "1313": 1798722853.8762867,
     "breaking-08": 1798705530.5975084,
     "0924": 1798709089.53962,
     "breaking-10": 1798711530.6288588,
@@ -1405,6 +1419,10 @@
       [
         1798721476.2,
         "feed"
+      ],
+      [
+        1798723038.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1538,13 +1556,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "İddia: Wayne Rooney, Marcus Rashford'ın Galatasaray'a gönderilip Victor Osimhen'in Manchester United'a kiralanmasını önerdi",
-      "s": "İngiliz futbolunun efsane isimlerinden Wayne Rooney, Manchester United'ın kadro yapısını değiştirmesi gerektiğini belirterek Galatasaray'ın golcüsü Victor Osimhen için bir takas formülü önerdi. Rooney, \"Rashford'ı diğer tarafa gönderip Osim",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Alanyaspor Metehan Mimaroğlu'nun transferini resmen duyurdu",
@@ -1887,6 +1898,13 @@
       "s": "Fenerbahçe Tarfin Kadın Basketbol Takımı'nın oyuncusu Emma Meesseman, babasının sağlık durumu nedeniyle kulüpten izin alarak sözleşmesindeki Project B projesi kapsamında önümüzdeki üç ay boyunca ABD'de forma giyecek. Meesseman, sezonun fina",
       "c": "KADIN BASKETBOLU",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
+      "s": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1938,8 +1956,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 79,
-      "other": 32
+      "publish": 82,
+      "other": 33
     }
   },
   "video_specials": {
@@ -2568,9 +2586,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 19,
+        "onay": 20,
         "duzeltme": 1,
-        "ikinci": 9,
+        "ikinci": 10,
         "engel": 3
       }
     },
@@ -2705,6 +2723,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Fenerbahçeli basketbolcu Emma Meesseman, üç ay ABD'de oynayacak"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3331,6 +3354,12 @@
         "id": "iddiarealbetisfenerbahcelimarcoasensioyukiralamakistiyor",
         "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
         "s": "La Liga ekiplerinden Real Betis, Fenerbahçe forması giyen Marco Asensio'yu kadrosuna katmak istiyor. İspanyol kulübünün 30 yaşındaki futbolcuyu kiralama formülüyle transfer etmek istediği, ancak oyuncunun geçirdiği ameliyat ve maaşının karş",
+        "d": "2026-12-31"
+      },
+      {
+        "id": "iddiagalatasarayintransferlistesindekiwinsleyboteliicinsion30milyoneurobonservis",
+        "t": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
+        "s": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
         "d": "2026-12-31"
       }
     ],
