@@ -143,6 +143,17 @@ def summary_line(sections: list) -> str:
     return f"{n} maç" + (f"  •  {len(sections)} {kind}" if len(sections) > 1 else f"  •  {sections[0][0]}")
 
 
+# Basketbol programı bazı kulüpleri aksansız verir (30.12.2026: "Bayern Munich 72-74 Besiktas")
+_TR_NAMES = {"Besiktas": "Beşiktaş", "Bayern Munich": "Bayern Münih", "Fenerbahce": "Fenerbahçe"}
+_TAGS = {"SÜPER LİG": "#süperlig", "PREMIER LİG": "#premierleague", "LALİGA": "#laliga", "LA LİGA": "#laliga",
+         "SERİE A": "#seriea", "BUNDESLİGA": "#bundesliga", "EUROLEAGUE": "#euroleague", "NBA": "#nba"}
+
+
+def hashtags(sections: list) -> str:
+    """Yalnız listede olan liglerin etiketi (30.12.2026: La Liga maçı yokken #laliga)."""
+    return " ".join(["#maçsonuçları"] + [_TAGS[t] for t, _ms in sections if t in _TAGS][:4])
+
+
 def caption_lines(sections: list, max_chars: int = 1500) -> str:
     """Lig lig bütün skorlar; açıklama sınırına sığmayan maçlar kesilmez, sayısı yazılır (hepsi kartlarda)."""
     out, used, left = [], 0, 0
@@ -150,7 +161,7 @@ def caption_lines(sections: list, max_chars: int = 1500) -> str:
         block = []
         for m in ms:
             pen = re.search(r"(\d+-\d+)$", m.get("note") or "")
-            line = f"{m['home']} {m['home_score']}-{m['away_score']} {m['away']}" + (f" (pen. {pen.group(1)})" if pen else "")
+            line = f"{_TR_NAMES.get(m['home'], m['home'])} {m['home_score']}-{m['away_score']} {_TR_NAMES.get(m['away'], m['away'])}" + (f" (pen. {pen.group(1)})" if pen else "")
             if left or used + len(line) + len(title) + 3 > max_chars:
                 left += 1
                 continue

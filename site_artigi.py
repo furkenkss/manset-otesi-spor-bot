@@ -82,7 +82,7 @@ def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
     text = _cut_repeated_title(_COPYRIGHT_RE.sub("", text), title)
-    text = re.sub(r" {2,}", " ", _SUBHEAD_RE.sub(_drop_subhead, _INTERVIEW_RE.sub("", text))).strip()
+    text = re.sub(r" {2,}", " ", _SUBHEAD_RE.sub(_drop_subhead, _QUOTE_HEAD_RE.sub("", _ORPHAN_QUOTE_RE.sub("", _INTERVIEW_RE.sub("", text))))).strip()
     out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", _PROMO_RE.sub(" ", text))).strip())
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
@@ -106,8 +106,14 @@ def strip_site_header(text: str, title: str = "") -> str:
 
 
 # Başlık artıkları (26.12.2026: "Beşiktaş Fuzul-Körfez Basket:101-87 (MAÇ SONUCU)" kartta aynen çıktı)
-_TITLE_TAG = r"(?:MA[ÇçC]\s+(?:SONUCU|[ÖöO]ZET[İIiı])|[ÖöO]ZET(?:\s+[İIiı]ZLE)?)"
+_TITLE_TAG = r"(?:MA[ÇçC]\s+(?:SONUCU(?:\s*[-–—]\s*YAZILI\s+[ÖöO]ZET)?|[ÖöO]ZET[İIiı])|[ÖöO]ZET(?:\s+[İIiı]ZLE)?)"
 _TITLE_TAG_RE = re.compile(rf"\s*\(\s*{_TITLE_TAG}\s*\)|\s*[|–—-]\s*{_TITLE_TAG}\s*$|^\s*{_TITLE_TAG}\s*[|:–—-]\s*", re.I)
+# Kesme işareti düşmüş kurum adı (30.12.2026: "TÜBİTAKtan Görünmezlik Pelerini")
+_ACRONYM_RE = re.compile(r"\b(TÜBİTAK|TÜİK|TBMM|BDDK|TCMB|AFAD|SGK|MEB|SPK|TDK|TOKİ|YÖK|ÖSYM)(?=(?:t[ae]n?|d[ae]n?|n[ıiuü]n|y[ae])\b)")
+# Alıntının ortasından başlayan metin ve tırnak içinde büyük harfli ara başlık (30.12.2026:
+# "...ortaya koymak istiyoruz.' sözlerini sarf etti. 'ÜST ÜSTE GALİBİYETLER ELDE ETMEMİZ GEREKİYOR' Sarı...")
+_ORPHAN_QUOTE_RE = re.compile(r"^[^'‘“\"]{0,300}?[.!?…]['’”\"]\s*(?:sözlerini|ifadelerini|dedi|diye)\b[^.!?…]*[.!?…]\s*")
+_QUOTE_HEAD_RE = re.compile(r"['‘“\"](?:[A-ZÇĞİÖŞÜÂÎÛ0-9,\-]+\s+){3,}[A-ZÇĞİÖŞÜÂÎÛ0-9,\-]+['’”\"]\s+")
 _GLUED_COLON_RE = re.compile(r"(?<=[^\W\d_]):(?=[^\s/:])")
 
 
@@ -117,5 +123,5 @@ _QUAKE_KM_RE = re.compile(r"\[\s*\d+(?:[.,]\d+)?\s*km\s*\]\s*")  # AFAD ham baş
 def clean_title(title: str) -> str:
     """Başlıktaki "(MAÇ SONUCU)" gibi site etiketini siler, iki noktadan sonraki eksik boşluğu koyar."""
     t = str(title or "")
-    out = _GLUED_COLON_RE.sub(": ", _TITLE_TAG_RE.sub("", _QUAKE_KM_RE.sub("", t))).strip()
+    out = _ACRONYM_RE.sub(r"\1'", _GLUED_COLON_RE.sub(": ", _TITLE_TAG_RE.sub("", _QUAKE_KM_RE.sub("", t)))).strip()
     return out or t

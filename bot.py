@@ -416,6 +416,9 @@ def put_reel_follow_line(caption: str, seed: str = "") -> str:
     if not caption or "takip et" in caption[:300].lower():
         return caption
     first, sep, rest = caption.partition("\n\n")
+    if re.match(r"1[.)]\s", first):  # numaralı listede takip satırı maddelerin arasına girmesin
+        body, _, tail = caption.rpartition("\n\n")
+        return f"{body}\n\n{reel_follow_line(seed or first)}\n\n{tail}" if body else caption
     return f"{first}\n\n{reel_follow_line(seed or first)}" + (f"\n\n{rest}" if sep else "")
 
 BREAKING_KEYWORDS = [
@@ -4122,7 +4125,7 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
             f"Gecenin sonuçları: {label}\n\n" + gecenin_sonuclari.caption_lines(sections)
             + "\n\nGünün en dikkat çeken sonucu hangisiydi? Yorumlarda paylaşın.\n"
             + random.choice(SHARE_CTAS)
-            + "\n@mansetotesispor\n#maçsonuçları #süperlig #futbol #premierleague #laliga")
+            + "\n@mansetotesispor\n" + gecenin_sonuclari.hashtags(sections))
         urls = [upload_to_imgbb(p) for p in cards + ([standings_path] if standings_path else [])]
         _arm_special(data, done, "daily_scores")
         if len(urls) >= 2:
