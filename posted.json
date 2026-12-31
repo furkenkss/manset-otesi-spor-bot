@@ -370,19 +370,10 @@
     "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582",
     "https://www.aspor.com.tr/futbol/2026/12/31/super-lig-ekiplerinin-gundemindeki-endrickten-kotu-haber-5-ay-sahalardan-uzak-kalabilir",
     "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709",
-    "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini"
+    "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini",
+    "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "A Spor",
-      "title": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı",
-      "title_orig": "Alperen Şengün'den Warriors karşısında double double! Adem Bona 2 sayı, 6 ribaund ile oynadı",
-      "sum": "NBA'de oynanan maçlarda Golden State Warriors, Houston Rockets'ı 106-105 mağlup etti. Milli basketbolcu Alperen Şengün 17 sayı, 11 ribaund ve 9 asistle mücadele etti. Phoenix Suns ise Philadelphia 76ers'ı 123-117 yenerken, milli basketbolcu",
-      "link": "https://www.aspor.com.tr/basketbol/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi",
-      "img": "https://iaaspr.tmgrup.com.tr/ae2f04/1200/1200/102/0/712/609?u=https://iaspr.tmgrup.com.tr/2026/12/31/alperen-sengunden-warriors-karsisinda-double-double-adem-bona-2-sayi-6-ribaund-ile-oynadi-1798698731828.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "MİLLİ TAKIM",
       "source": "NTV Spor",
@@ -556,6 +547,15 @@
       "link": "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini",
       "img": "https://iaftm.tmgrup.com.tr/12ee7a/1200/675/0/0/659/370?u=https://iftm.tmgrup.com.tr/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini-1798740562590.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı",
+      "sum": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan, \"En büyük arzum, 2027 yılının hedeflerimize ulaştığımız, camiamızın hak ettiği büyük sevinçleri hep birlikte yaşadığımız bir yıl olmasıdır\" dedi. Doğan, yayımladığı yeni yıl mesajında şartlar ne ol",
+      "link": "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202411153620446936204466trabzonsporkulububaskanidogantrabzonbuyuksehirbelediyemeclisitoplantisinda-CQMll-cjzUWA7EM6yec0Wg.jpg",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -644,16 +644,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 1,
+      "reels": 2,
       "posts": 0,
       "stories": 0,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T00:38:00.388441+03:00",
+  "last_post_iso": "2027-01-01T01:23:52.106859+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Fotomaç",
-  "last_category": "TRANSFER",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1078,6 +1078,18 @@
         "çifte"
       ],
       "title": "Beşiktaş ve Fenerbahçe'den çifte transfer operasyonu! Nicolo Cambiaghi ve Riccardo Orsolini…"
+    },
+    {
+      "ts": 1798756119.824225,
+      "kw": [
+        "başkanı",
+        "doğan",
+        "ertuğrul",
+        "kulübü",
+        "mesajı",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı"
     }
   ],
   "posted_scores": [
@@ -1149,7 +1161,7 @@
     "1834": 1798742098.5102758,
     "2022": 1798748564.4067898,
     "2137": 1798753080.3940773,
-    "2223": 1798669758.6640675,
+    "2223": 1798755832.5996206,
     "0633": 1798698829.4009807,
     "0724": 1798701909.8069944,
     "1212": 1798719176.8158095,
@@ -1157,16 +1169,11 @@
     "1433": 1798727633.342791,
     "breaking-20": 1798750615.2425377,
     "1739": 1798738785.6846945,
-    "breaking-22": 1798669432.034451,
-    "breaking-21": 1798580706.6895359
+    "breaking-22": 1798669432.034451
   },
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798583241.3,
-        "feed"
-      ],
       [
         1798583416.8,
         "story"
@@ -1426,6 +1433,10 @@
       [
         1798753593.0,
         "feed"
+      ],
+      [
+        1798756114.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1436,24 +1447,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798751863.0,
-      "usage": 35,
+      "ts": 1798755832.6,
+      "usage": 34,
       "total": 100
     },
-    "last_tagset": "cc56cc8c2d",
+    "last_tagset": "df772c82a2",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798669530.3,
-        "352172435963fdb3"
-      ],
       [
         1798670395.1,
         "0c0d9b6820a8c1c6"
@@ -1525,6 +1532,10 @@
       [
         1798753593.0,
         "5bf4051e9369360c"
+      ],
+      [
+        1798756114.9,
+        "30197d03429724e0"
       ]
     ],
     "cooldown_warmup": true,
@@ -1559,13 +1570,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İddia: Beşiktaş, yabancı kontenjanını açmak için Vaclav Cerny'den kendisine kulüp bulmasını istedi",
-      "s": "Ara transfer döneminde sağ kanada takviye yapmak isteyen Beşiktaş, diğer yandan yabancı oyuncu kontenjanında yer açmak için çalışmalarını sürdürüyor. siyah-beyazlılar, bu bölgeye yeni bir transfer yapılmasının ardından Vaclav Cerny ile yoll",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
@@ -1908,6 +1912,13 @@
       "s": "Beşiktaş ve Fenerbahçe, İtalya'nın Bologna kulübünde forma giyen kanat oyuncuları Nicolo Cambiaghi ve Riccardo Orsolini ile ilgileniyor. İtalyan basınında yer alan iddiaya göre sarı-lacivertliler 26 yaşındaki Cambiaghi'yi kadrosuna katmak i",
       "c": "TRANSFER",
       "src": "Fotomaç"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı",
+      "s": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan, \"En büyük arzum, 2027 yılının hedeflerimize ulaştığımız, camiamızın hak ettiği büyük sevinçleri hep birlikte yaşadığımız bir yıl olmasıdır\" dedi. Doğan, yayımladığı yeni yıl mesajında şartlar ne ol",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1963,8 +1974,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 5,
-      "other": 3
+      "publish": 9,
+      "other": 5
     }
   },
   "video_specials": {
@@ -2608,7 +2619,7 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 1
+        "onay": 2
       }
     },
     "listeler": [
@@ -2666,6 +2677,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3013,6 +3029,10 @@
       ],
       [
         1798753612.4,
+        "ok"
+      ],
+      [
+        1798756127.4,
         "ok"
       ]
     ],
