@@ -366,17 +366,10 @@
     "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
     "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678",
-    "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301"
+    "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301",
+    "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "Başakşehir, Hamza Güreler ile nikâh tazeledi",
-      "sum": "Başakşehir, futbolcusu Hamza Güreler'in sözleşmesini 2029-2030 sezonu sonuna kadar uzattı. Başkan Göksel Gümüşdağ'ın da katılımıyla imza töreni düzenlendi.",
-      "link": "https://www.cnnturk.com/spor/futbol/basaksehir-hamza-gureler-ile-nikah-tazeledi-3517612",
-      "d": "2026-12-31"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -552,6 +545,14 @@
       "link": "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202501063667251136672508besiktastabaskanligasecilenserdaladaliveyonetimimazbatalarinialdijpg-I7JZad5hgEieLQxFvP3D_A.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "TÜRKİYE KUPASI",
+      "source": "Anadolu Ajansı",
+      "title": "Trabzonspor 2026'yı kupayla kapatıyor",
+      "sum": "Trabzonspor, Ziraat Türkiye Kupası finalinde TÜMOSAN Konyaspor'u Antalya'da 2-1 yenerek şampiyon oldu. Karadeniz ekibi, 18. finalinde 10. kez kupa sevinci yaşarken bu başarıyı 5 sezon aradan sonra teknik direktör Fatih Tekke yönetiminde eld",
+      "link": "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -639,17 +640,17 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 13,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T20:39:45.679383+03:00",
+  "last_post_iso": "2026-12-31T22:12:41.664203+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "TÜRKİYE KUPASI",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -1075,6 +1076,16 @@
         "serdal"
       ],
       "title": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'"
+    },
+    {
+      "ts": 1798744983.653801,
+      "kw": [
+        "2026",
+        "kapatıyor",
+        "kupayla",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor 2026'yı kupayla kapatıyor"
     }
   ],
   "posted_scores": [
@@ -1118,7 +1129,7 @@
     "1324": 1798723519.054619,
     "breaking-14": 1798729016.878483,
     "1427": 1798727264.2669108,
-    "1912": 1798657974.9224803,
+    "1912": 1798744362.0526907,
     "0542": 1798695774.1917775,
     "0612": 1798697589.6179404,
     "1242": 1798720971.238859,
@@ -1160,10 +1171,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798571820.1,
-        "feed"
-      ],
       [
         1798573546.5,
         "story"
@@ -1427,6 +1434,10 @@
       [
         1798741867.4,
         "story"
+      ],
+      [
+        1798744976.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1437,24 +1448,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798740697.4,
+      "ts": 1798744362.0,
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "545e56d6a0",
+    "last_tagset": "03f25be68d",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798658224.1,
-        "43ca50e73516f171"
-      ],
       [
         1798663481.3,
         "547f660607d8f203"
@@ -1526,6 +1533,10 @@
       [
         1798739632.2,
         "072523ae0d3f6845"
+      ],
+      [
+        1798744976.7,
+        "5d4a70203df420a2"
       ]
     ],
     "cooldown_warmup": true,
@@ -1560,13 +1571,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-29",
-      "t": "Bursaspor'da hedef, Süper Lig'e \"borçsuz\" çıkmak",
-      "s": "Bursaspor Kulübü Başkanı Enes Çelik, Divan Kurulu Toplantısı'nda yaptığı açıklamada geçmişten kalan 2 milyar lira borcu 400 milyon lira seviyesine indirdiklerini belirtti. 18 Ocak'ta çıkaracakları kombine biletlerin gelirleriyle kalan tüm b",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-29",
       "t": "Türk Telekom-London Lions: 92-69",
@@ -1909,6 +1913,13 @@
       "s": "Beşiktaş Kulübü Başkanı Serdal Adalı, yeni yıl dolayısıyla yayınladığı mesajda, \"Eski heyecanı, eski ruhu, eski birlik beraberliği görmeye başladığımız Beşiktaş, yeni yılda özlediğimiz başarıları da inşallah yakalayacak. Ben 2027 yılında Be",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Trabzonspor 2026'yı kupayla kapatıyor",
+      "s": "Trabzonspor, Ziraat Türkiye Kupası finalinde TÜMOSAN Konyaspor'u Antalya'da 2-1 yenerek şampiyon oldu. Karadeniz ekibi, 18. finalinde 10. kez kupa sevinci yaşarken bu başarıyı 5 sezon aradan sonra teknik direktör Fatih Tekke yönetiminde eld",
+      "c": "TÜRKİYE KUPASI",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1960,8 +1971,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 125,
-      "other": 49
+      "publish": 129,
+      "other": 51
     }
   },
   "video_specials": {
@@ -2592,10 +2603,13 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 32,
+        "onay": 33,
         "duzeltme": 1,
-        "ikinci": 22,
-        "engel": 3
+        "ikinci": 24,
+        "engel": 4,
+        "yeniden": {
+          "try_video_special_reel|1. Real Madrid kalecisi Thibaut Courtois sakatlandı ve 3 ": 1
+        }
       }
     },
     "listeler": [
@@ -2808,6 +2822,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "Trabzonspor 2026'yı kupayla kapatıyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
