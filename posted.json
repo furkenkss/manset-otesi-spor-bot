@@ -642,14 +642,14 @@
       "breaking": 1
     },
     "2026-12-31": {
-      "reels": 11,
+      "reels": 12,
       "posts": 7,
       "stories": 14,
       "breaking": 2,
       "originals": 1
     }
   },
-  "last_post_iso": "2026-12-31T22:12:41.664203+03:00",
+  "last_post_iso": "2026-12-31T23:39:42.400290+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
   "last_source": "NTV Spor",
   "last_category": "SÜPER LİG",
@@ -773,19 +773,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798663488.8016021,
-      "kw": [
-        "alıyor",
-        "beşiktaş",
-        "galatasaray",
-        "hamle",
-        "listesinde",
-        "stopere",
-        "sürpriz"
-      ],
-      "title": "Beşiktaş'tan stopere sürpriz hamle: Galatasaray'ın da listesinde yer alıyor"
-    },
     {
       "ts": 1798666947.2105412,
       "kw": [
@@ -1149,7 +1136,7 @@
     "1942": 1798746165.4888663,
     "1039": 1798713615.6402814,
     "1127": 1798716487.61515,
-    "2039": 1798663196.6338327,
+    "2039": 1798749582.4031734,
     "2117": 1798665471.4016016,
     "1313": 1798722853.8762867,
     "breaking-08": 1798705530.5975084,
@@ -1176,10 +1163,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798577018.6,
-        "feed"
-      ],
       [
         1798579211.2,
         "story"
@@ -1443,6 +1426,10 @@
       [
         1798746286.7,
         "story"
+      ],
+      [
+        1798750175.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1457,20 +1444,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "03f25be68d",
+    "last_tagset": "46f2936d57",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798663481.3,
-        "547f660607d8f203"
-      ],
       [
         1798666941.2,
         "cb8b8dbd5570f8a9"
@@ -1542,6 +1525,10 @@
       [
         1798744976.7,
         "5d4a70203df420a2"
+      ],
+      [
+        1798750175.3,
+        "c1db75226f534c6b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1976,8 +1963,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 132,
-      "other": 53
+      "publish": 136,
+      "other": 54
     }
   },
   "video_specials": {
@@ -1994,7 +1981,8 @@
     ],
     "2026-12-30": [],
     "2026-12-31": [
-      "siralama_gol"
+      "siralama_gol",
+      "day_list"
     ]
   },
   "media_licenses": [
@@ -2608,10 +2596,10 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 34,
+        "onay": 35,
         "duzeltme": 1,
-        "ikinci": 26,
-        "engel": 5,
+        "ikinci": 29,
+        "engel": 7,
         "yeniden": {
           "try_video_special_reel|1. Real Madrid kalecisi Thibaut Courtois sakatlandı ve 3 ": 1
         }
@@ -2837,6 +2825,11 @@
         "gun": "2026-12-31",
         "grup": "story",
         "baslik": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "akis",
+        "baslik": "GÜNÜN SPOR GÜNDEMİ"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2911,7 +2904,7 @@
   },
   "gunluk_seri": {
     "tries": {
-      "2026-12-30": 1
+      "2026-12-31": 2
     },
     "no": 9,
     "last": "2026-12-30",
