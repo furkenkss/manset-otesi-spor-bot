@@ -359,17 +359,11 @@
     "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
     "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074",
     "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu",
-    "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme"
+    "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme",
+    "https://www.ntvspor.net/futbol/galeri-son-dakika-tff-super-lig-kuluplerinin-harcama-limitlerini-acikladi-435700",
+    "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "AjansSpor",
-      "title": "Galatasaray'ın yıldızı Şampiyonlar Ligi'nde en iyi ilk 5'te",
-      "sum": "FIBA Şampiyonlar Ligi normal sezonunun en iyi 5 oyuncusu açıklandı. Galatasaray MCT Technic forması giyen Chimezie Metu, normal sezonu 15,8 sayı, 6,7 ribaunt ve 20,3 verimlilik puanı ortalamalarıyla tamamlayarak en iyi 5'e girdi. Metu'nun y",
-      "d": "2026-12-30",
-      "seri": true
-    },
     {
       "category": "BASKETBOL",
       "source": "Sözcü Spor",
@@ -547,6 +541,14 @@
       "link": "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme",
       "img": "https://iasbh.tmgrup.com.tr/030b8a/1200/675/0/0/800/449?u=https://isbh.tmgrup.com.tr/sbh/2026/12/31/arsenalden-17-yasina-giren-max-dowman-ile-uzun-sureli-sozlesme-1798725913924.jpeg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "Süper Lig harcama limitleri güncellendi",
+      "sum": "Trendyol Süper Lig'de 2026-2027 sezonu kış transfer ve tescil dönemi öncesinde kulüplerin harcama limitleri yeniden belirlendi. Güncellenen Türk lirası cinsinden takım harcama limitleri açıklandı.",
+      "link": "https://www.cnnturk.com/spor/futbol/son-dakika-super-lig-harcama-limitleri-guncellendi-3517977",
+      "d": "2026-12-31"
     }
   ],
   "daily_counts": {
@@ -637,14 +639,14 @@
       "reels": 7,
       "posts": 6,
       "stories": 10,
-      "breaking": 0,
+      "breaking": 1,
       "originals": 1
     }
   },
   "last_post_iso": "2026-12-31T17:33:53.340354+03:00",
-  "last_breaking_iso": "2026-12-30T11:24:16.780032+03:00",
-  "last_source": "Sabah Spor",
-  "last_category": "TRANSFER",
+  "last_breaking_iso": "2026-12-31T17:56:56.873802+03:00",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-18": [
       "weekend_guide"
@@ -764,18 +766,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798641776.7996233,
-      "kw": [
-        "beşiktaş",
-        "girdi",
-        "hamlesi",
-        "trabzonspor",
-        "willock",
-        "yarışa"
-      ],
-      "title": "Trabzonspor'dan Joe Willock hamlesi! Beşiktaş ile yarışa girdi"
-    },
     {
       "ts": 1798643944.5339165,
       "kw": [
@@ -1065,6 +1055,16 @@
         "uzun"
       ],
       "title": "Arsenal'den Max Dowman'a uzun süreli sözleşme!"
+    },
+    {
+      "ts": 1798729070.147688,
+      "kw": [
+        "güncellendi",
+        "harcama",
+        "limitleri",
+        "süper"
+      ],
+      "title": "Süper Lig harcama limitleri güncellendi"
     }
   ],
   "posted_scores": [
@@ -1106,7 +1106,7 @@
     "0504": 1798693506.6431706,
     "breaking-06": 1798698229.5940323,
     "1324": 1798723519.054619,
-    "breaking-14": 1798640625.5802417,
+    "breaking-14": 1798729016.878483,
     "1427": 1798727264.2669108,
     "1912": 1798657974.9224803,
     "0542": 1798695774.1917775,
@@ -1150,10 +1150,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798555531.7,
-        "feed"
-      ],
       [
         1798557404.5,
         "feed"
@@ -1421,6 +1417,10 @@
       [
         1798728062.4,
         "feed"
+      ],
+      [
+        1798729069.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1714,13 +1714,6 @@
     },
     {
       "d": "2026-12-30",
-      "t": "2026 yılında dünya voleyboluna Türkiye damgası",
-      "s": "A Milli Kadın Voleybol Takımı, FIVB Milletler Ligi ve Avrupa Şampiyonası'nda altın madalya kazandı. Daniele Santarelli'nin çalıştırdığı milliler, Milletler Ligi finallerinde Brezilya'yı 3-1 yenerek organizasyonda ikinci kez şampiyon oldu. A",
-      "c": "KADIN VOLEYBOLU",
-      "src": "Anadolu Ajansı"
-    },
-    {
-      "d": "2026-12-30",
       "t": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
       "s": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
       "c": "SÜPER LİG",
@@ -1907,6 +1900,13 @@
       "s": "İngiltere Premier Lig ekibi Arsenal, altyapısından yetişen 17 yaşındaki sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı. Kulüpten yapılan açıklamada bu gelişmeden duyulan memnuniyet dile getirildi. Genç futbolcu,",
       "c": "TRANSFER",
       "src": "Sabah Spor"
+    },
+    {
+      "d": "2026-12-31",
+      "t": "Süper Lig harcama limitleri güncellendi",
+      "s": "Trendyol Süper Lig'de 2026-2027 sezonu kış transfer ve tescil dönemi öncesinde kulüplerin harcama limitleri yeniden belirlendi. Güncellenen Türk lirası cinsinden takım harcama limitleri açıklandı.",
+      "c": "SÜPER LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1958,8 +1958,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 93,
-      "other": 37
+      "publish": 96,
+      "other": 38
     }
   },
   "video_specials": {
@@ -2588,9 +2588,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 23,
+        "onay": 24,
         "duzeltme": 1,
-        "ikinci": 13,
+        "ikinci": 14,
         "engel": 3
       }
     },
@@ -2745,6 +2745,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "Arsenal'den Max Dowman'a uzun süreli sözleşme"
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": "Süper Lig harcama limitleri güncellendi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3400,6 +3405,40 @@
         "t": "Arsenal genç yıldızı Max Dowman ile sözleşme imzaladı",
         "s": "İngiltere Premier Lig ekiplerinden Arsenal, bugün 17 yaşına giren İngiliz sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı.",
         "src": "Hürriyet Spor",
+        "d": "2026-12-31"
+      },
+      {
+        "t": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
+        "s": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
+        "src": "Sözcü Spor",
+        "d": "2026-12-31"
+      }
+    ]
+  },
+  "transfer_panosu": {
+    "kanit": [
+      {
+        "t": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
+        "s": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
+        "src": "Sözcü Spor",
+        "tier": 1,
+        "url": "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
+        "d": "2026-12-31"
+      },
+      {
+        "t": "Trabzonspor ayrılığı resmen açıkladı! Umut Nayir...",
+        "s": "Trabzonspor, Umut Nayir'in Gençlerbirliği'ne transferini resmen açıkladı. İşte bordo-mavili ekibin 33 yaşındaki oyuncunun transferinden elde edeceği rakam... Devamı için tıklayınız",
+        "src": "Fotomaç",
+        "tier": 2,
+        "url": "https://www.fotomac.com.tr/trabzonspor/2026/12/31/trabzonspor-ayriligi-resmen-acikladi-umut-nayir",
+        "d": "2026-12-31"
+      },
+      {
+        "t": "Trabzonspor, Umut Nayir'in sözleşmesini feshetti",
+        "s": "Trabzonspor, Umut Nayir'in sözleşmesinin feshedildiğini resmen açıkladı.",
+        "src": "Hürriyet Spor",
+        "tier": 2,
+        "url": "https://www.hurriyet.com.tr/sporarena/trabzonspor-umut-nayirin-sozlesmesini-feshetti-43433537",
         "d": "2026-12-31"
       }
     ]
