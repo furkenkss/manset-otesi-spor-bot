@@ -638,7 +638,7 @@
     "2026-12-31": {
       "reels": 8,
       "posts": 6,
-      "stories": 10,
+      "stories": 11,
       "breaking": 1,
       "originals": 1
     }
@@ -761,20 +761,12 @@
     ],
     "2026-12-31": [
       "original_am",
-      "nba_results"
+      "nba_results",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798643944.5339165,
-      "kw": [
-        "efecan",
-        "erciyes",
-        "karaca"
-      ],
-      "title": "Efecan Karaca, Erciyes 38 FK'de"
-    },
     {
       "ts": 1798647021.1531415,
       "kw": [
@@ -1113,7 +1105,7 @@
     "0612": 1798697589.6179404,
     "1242": 1798720971.238859,
     "1512": 1798729966.191546,
-    "1524": 1798644291.574493,
+    "1524": 1798730697.2029917,
     "breaking-16": 1798647825.3966022,
     "1642": 1798649010.9770908,
     "0742": 1798702980.070822,
@@ -1150,10 +1142,6 @@
   "daily_report_sent": "2026-12-30",
   "account_guard": {
     "log": [
-      [
-        1798557404.5,
-        "feed"
-      ],
       [
         1798558167.7,
         "story"
@@ -1425,6 +1413,10 @@
       [
         1798730174.2,
         "feed"
+      ],
+      [
+        1798730848.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1962,8 +1954,8 @@
       "other": 55
     },
     "2026-12-31": {
-      "publish": 100,
-      "other": 39
+      "publish": 104,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2594,9 +2586,9 @@
         "ikinci": 24
       },
       "2026-12-31": {
-        "onay": 25,
+        "onay": 26,
         "duzeltme": 1,
-        "ikinci": 15,
+        "ikinci": 16,
         "engel": 3
       }
     },
@@ -2633,6 +2625,20 @@
           "pelicans97115pistonspelicans97115pistons",
           "rockets105106warriorsrockets105106warriors",
           "wizards100113raptorswizards100113raptors"
+        ]
+      },
+      {
+        "gun": "2026-12-31",
+        "maclar": [
+          "atlantahawks2300milwaukeebucksatlantahawks2300milwaukeebucks",
+          "charlottehornets2100sanantoniospurscharlottehornets2100sanantoniospurs",
+          "clevelandcavaliers2300laclippersclevelandcavaliers2300laclippers",
+          "minnesotatimberwolves0000denvernuggetsminnesotatimberwolves0000denvernuggets",
+          "neworleanspelicans0400losangeleslakersneworleanspelicans0400losangeleslakers",
+          "oklahomacitythunder0400miamiheatoklahomacitythunder0400miamiheat",
+          "phoenixsuns0500newyorkknicksphoenixsuns0500newyorkknicks",
+          "sacramentokings0200brooklynnetssacramentokings0200brooklynnets",
+          "ındianapacers2300orlandomagicindianapacers2300orlandomagic"
         ]
       }
     ],
@@ -2761,6 +2767,11 @@
         "gun": "2026-12-31",
         "grup": "akis",
         "baslik": "La Liga gol krallığı (31 Aralık itibarıyla): Raphinha 24 golle zirvede."
+      },
+      {
+        "gun": "2026-12-31",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
