@@ -397,18 +397,11 @@
     "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513",
     "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671",
     "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi",
-    "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523"
+    "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523",
+    "https://www.cnnturk.com/spor/futbol/transfer-haberi-alejandro-garnachoya-super-ligden-talip-var-3519868",
+    "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı",
-      "sum": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan, \"En büyük arzum, 2027 yılının hedeflerimize ulaştığımız, camiamızın hak ettiği büyük sevinçleri hep birlikte yaşadığımız bir yıl olmasıdır\" dedi. Doğan, yayımladığı yeni yıl mesajında şartlar ne ol",
-      "link": "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202411153620446936204466trabzonsporkulububaskanidogantrabzonbuyuksehirbelediyemeclisitoplantisinda-CQMll-cjzUWA7EM6yec0Wg.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -587,6 +580,16 @@
       "link": "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/depophotos19287635jpg-tsWgdT_2U0CRxhszDWEnag.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor",
+      "title_orig": "Trabzonspor'dan flaş Ernest Muçi kararı! İtalyan ekibi o rakamı gözden çıkarmıştı",
+      "sum": "Trabzonspor ile 30 Haziran 2029'a kadar sözleşmesi bulunan Ernest Muçi için İtalyan ekibi Lazio teklifini 15 milyon euro barajının üzerine çıkardı. Bu sezon 20 maçta 4 gol ve 7 asistlik katkı sağlayan 25 yaşındaki oyuncuyu transfer etmek is",
+      "link": "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti",
+      "img": "https://iaaspr.tmgrup.com.tr/d0b90d/1200/1200/99/0/633/534?u=https://iaspr.tmgrup.com.tr/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti-1798809638709.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -677,14 +680,14 @@
     "2027-01-01": {
       "reels": 10,
       "posts": 6,
-      "stories": 10,
+      "stories": 11,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T20:43:07.494276+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -810,19 +813,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798739641.2602806,
-      "kw": [
-        "açılacak",
-        "basketbol",
-        "haftanın",
-        "ligi",
-        "perdesi",
-        "süper",
-        "yarın"
-      ],
-      "title": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak"
-    },
     {
       "ts": 1798741867.5684998,
       "kw": [
@@ -1134,6 +1124,22 @@
         "çöllere"
       ],
       "title": "Arda Güler’i isyan ettiren olay! ‘Çöllere getirdiler, internet yok’"
+    },
+    {
+      "ts": 1798828195.8365166,
+      "kw": [
+        "ekibi",
+        "ernest",
+        "flaş",
+        "gözden",
+        "kararı",
+        "muçi",
+        "rakamı",
+        "talyan",
+        "trabzonspor",
+        "çıkarmıştı"
+      ],
+      "title": "Trabzonspor'dan flaş Ernest Muçi kararı! İtalyan ekibi o rakamı gözden çıkarmıştı"
     }
   ],
   "posted_scores": [
@@ -1187,7 +1193,7 @@
     "1642": 1798821771.5855277,
     "0742": 1798789389.9720454,
     "1727": 1798824461.5949998,
-    "1827": 1798741701.7742813,
+    "1827": 1798828062.934467,
     "0912": 1798794763.03067,
     "1942": 1798746165.4888663,
     "1039": 1798799984.6739612,
@@ -1479,6 +1485,10 @@
       [
         1798825996.0,
         "feed"
+      ],
+      [
+        1798828195.6,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1489,7 +1499,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798822611.2,
+      "ts": 1798828062.9,
       "usage": 30,
       "total": 100
     },
@@ -1612,13 +1622,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Fenerbahçe Tarfin: - Nesibe Aydın Okulları: 64-65 (Maç sonucu-yazılı özet)",
-      "s": "Halkbank Kadınlar Basketbol Süper Ligi'nin 13. haftasında Nesibe Aydın Okulları, deplasmanda Fenerbahçe Tarfin'i 65-64 mağlup etti. Fenerbahçe Tarfin bu sonuçla ligdeki üçüncü mağlubiyetini aldı.",
-      "c": "KADIN BASKETBOLU",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-30",
       "t": "Galatasaray'ın yıldızı Şampiyonlar Ligi'nde en iyi ilk 5'te",
@@ -1961,6 +1964,13 @@
       "s": "Real Madrid forması giyen Arda Güler, Candaş Tolga Işık'ın sunduğu KAFA Sports'taki yeni yıl programına gecikmesini esprili bir dille açıkladı. Programda \"Çöllere getirdiler ya, internet yok, bir şey yok\" ifadelerini kullanan Güler, arkasın",
       "c": "AVRUPA",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor",
+      "s": "Trabzonspor ile 30 Haziran 2029'a kadar sözleşmesi bulunan Ernest Muçi için İtalyan ekibi Lazio teklifini 15 milyon euro barajının üzerine çıkardı. Bu sezon 20 maçta 4 gol ve 7 asistlik katkı sağlayan 25 yaşındaki oyuncuyu transfer etmek is",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2016,8 +2026,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 102,
-      "other": 42
+      "publish": 105,
+      "other": 44
     }
   },
   "video_specials": {
@@ -2660,9 +2670,9 @@
         }
       },
       "2027-01-01": {
-        "engel": 8,
-        "onay": 26,
-        "ikinci": 23,
+        "engel": 9,
+        "onay": 27,
+        "ikinci": 25,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 2
@@ -2840,6 +2850,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Yarın ne var? 2 Ocak Cumartesi maç programı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3509,6 +3524,12 @@
         "id": "iddiafenerbahcecanuzunicin25milyoneuroteklifetti",
         "t": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti",
         "s": "Fenerbahçe, 10 numara pozisyonu için transfer listesinde yer alan Eintracht Frankfurt'un 21 yaşındaki oyuncusu Can Uzun'u kadrosuna katmak istiyor. Alman ekibi genç futbolcu için 35 milyon euro bonservis bedeli isterken, sarı-lacivertli yön",
+        "d": "2027-01-01"
+      },
+      {
+        "id": "iddiatrabzonsporyonetimilazionunteklifiniyukselttigiernestmuciyisatmayidusunmuyo",
+        "t": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor",
+        "s": "Trabzonspor ile 30 Haziran 2029'a kadar sözleşmesi bulunan Ernest Muçi için İtalyan ekibi Lazio teklifini 15 milyon euro barajının üzerine çıkardı. Bu sezon 20 maçta 4 gol ve 7 asistlik katkı sağlayan 25 yaşındaki oyuncuyu transfer etmek is",
         "d": "2027-01-01"
       }
     ],
