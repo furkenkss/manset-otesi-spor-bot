@@ -399,19 +399,10 @@
     "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi",
     "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523",
     "https://www.cnnturk.com/spor/futbol/transfer-haberi-alejandro-garnachoya-super-ligden-talip-var-3519868",
-    "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti"
+    "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti",
+    "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor",
-      "title_orig": "Galatasaray'da yılın ilk çileği Marcus Rashford! Dursun Özbek devrede",
-      "sum": "Galatasaray, Manchester United'dan ayrılmaya hazırlanan Marcus Rashford'u transfer etmek için harekete geçti. Yönetim, 29 yaşındaki İngiliz futbolcuyu yeni yılda zorunlu satın alma opsiyonuyla kadroya katmayı planlıyor.",
-      "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
-      "img": "https://iaaspr.tmgrup.com.tr/973516/1200/1200/129/0/662/532?u=https://iaspr.tmgrup.com.tr/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede-1798754804756.jpeg",
-      "d": "2027-01-01"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -590,6 +581,16 @@
       "link": "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti",
       "img": "https://iaaspr.tmgrup.com.tr/d0b90d/1200/1200/99/0/633/534?u=https://iaspr.tmgrup.com.tr/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti-1798809638709.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Mauro Icardi sevgilisi China Suarez'e evlilik teklif etti",
+      "title_orig": "Herkes sahalara dönmesini bekliyordu! Icardi’den büyük sürpriz: Evleniyor",
+      "sum": "Galatasaray'dan ayrıldıktan sonra kulüpsüz kalan Mauro Icardi, sevgilisi China Suarez'e evlilik teklifinde bulundu. Teklife evet yanıtını alan Icardi, o anları sosyal medya hesabından paylaştı. Arjantinli futbolcu, Wanda Nara ile 10 yıllık ",
+      "link": "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/ekran-resmi-20270101-211835png-tOxjTCVS-Em_3wh0HR8zwQ.png",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -679,14 +680,14 @@
     },
     "2027-01-01": {
       "reels": 10,
-      "posts": 6,
+      "posts": 7,
       "stories": 11,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T20:43:07.494276+03:00",
+  "last_post_iso": "2027-01-01T21:34:43.795341+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
+  "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
@@ -813,19 +814,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798741867.5684998,
-      "kw": [
-        "2027",
-        "adalı",
-        "bekliyor",
-        "beşiktaşlıları",
-        "günler",
-        "güzel",
-        "serdal"
-      ],
-      "title": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'"
-    },
     {
       "ts": 1798744983.653801,
       "kw": [
@@ -1140,6 +1128,20 @@
         "çıkarmıştı"
       ],
       "title": "Trabzonspor'dan flaş Ernest Muçi kararı! İtalyan ekibi o rakamı gözden çıkarmıştı"
+    },
+    {
+      "ts": 1798828823.4801154,
+      "kw": [
+        "bekliyordu",
+        "büyük",
+        "dönmesini",
+        "evleniyor",
+        "herkes",
+        "icardi",
+        "sahalara",
+        "sürpriz"
+      ],
+      "title": "Herkes sahalara dönmesini bekliyordu! Icardi’den büyük sürpriz: Evleniyor"
     }
   ],
   "posted_scores": [
@@ -1208,7 +1210,7 @@
     "breaking-12": 1798808224.1107783,
     "1732": 1798824776.810392,
     "breaking-18": 1798741367.620989,
-    "1834": 1798742098.5102758,
+    "1834": 1798828483.8050992,
     "2022": 1798748564.4067898,
     "2137": 1798753080.3940773,
     "2223": 1798755832.5996206,
@@ -1226,10 +1228,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798655538.8,
-        "story"
-      ],
       [
         1798658224.1,
         "feed"
@@ -1489,6 +1487,10 @@
       [
         1798828195.6,
         "story"
+      ],
+      [
+        1798828823.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1503,20 +1505,16 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "faee23c1c0",
+    "last_tagset": "5800e3340d",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798739632.2,
-        "072523ae0d3f6845"
-      ],
       [
         1798744976.7,
         "5d4a70203df420a2"
@@ -1588,6 +1586,10 @@
       [
         1798825996.0,
         "401fb90281a05d1f"
+      ],
+      [
+        1798828823.4,
+        "f70d0a99d1c991a5"
       ]
     ],
     "cooldown_warmup": true,
@@ -1622,13 +1624,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Galatasaray'ın yıldızı Şampiyonlar Ligi'nde en iyi ilk 5'te",
-      "s": "FIBA Şampiyonlar Ligi normal sezonunun en iyi 5 oyuncusu açıklandı. Galatasaray MCT Technic forması giyen Chimezie Metu, normal sezonu 15,8 sayı, 6,7 ribaunt ve 20,3 verimlilik puanı ortalamalarıyla tamamlayarak en iyi 5'e girdi. Metu'nun y",
-      "c": "AVRUPA",
-      "src": "AjansSpor"
-    },
     {
       "d": "2026-12-30",
       "t": "Anadolu Efes, Barcelona'yı paramparça etti",
@@ -1971,6 +1966,13 @@
       "s": "Trabzonspor ile 30 Haziran 2029'a kadar sözleşmesi bulunan Ernest Muçi için İtalyan ekibi Lazio teklifini 15 milyon euro barajının üzerine çıkardı. Bu sezon 20 maçta 4 gol ve 7 asistlik katkı sağlayan 25 yaşındaki oyuncuyu transfer etmek is",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Mauro Icardi sevgilisi China Suarez'e evlilik teklif etti",
+      "s": "Galatasaray'dan ayrıldıktan sonra kulüpsüz kalan Mauro Icardi, sevgilisi China Suarez'e evlilik teklifinde bulundu. Teklife evet yanıtını alan Icardi, o anları sosyal medya hesabından paylaştı. Arjantinli futbolcu, Wanda Nara ile 10 yıllık",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -2026,8 +2028,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 105,
-      "other": 44
+      "publish": 109,
+      "other": 45
     }
   },
   "video_specials": {
@@ -2671,8 +2673,8 @@
       },
       "2027-01-01": {
         "engel": 9,
-        "onay": 27,
-        "ikinci": 25,
+        "onay": 28,
+        "ikinci": 26,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 2
@@ -2855,6 +2857,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Mauro Icardi sevgilisi China Suarez'e evlilik teklif etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
