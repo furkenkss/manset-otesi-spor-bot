@@ -404,18 +404,10 @@
     "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasaraya-tarihi-ceza",
     "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
-    "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743"
+    "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
+    "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "A Spor",
-      "title": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı",
-      "sum": "San Antonio Spurs, deplasmanda Charlotte Hornets'i 115-93 yenerek art arda 7. galibiyetini aldı. Victor Wembanyama 31 sayı ve 13 ribaundla, Stephon Castle ise 28 sayı ve 14 asistle oynadı.",
-      "link": "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
-      "img": "https://iaaspr.tmgrup.com.tr/136b1d/1200/1200/201/0/734/533?u=https://iaspr.tmgrup.com.tr/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi-1798793080492.jpeg",
-      "d": "2027-01-01"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -594,6 +586,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
       "img": "https://images.ntvspor.net/images/54654765-749940.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "A Spor",
+      "title": "Fenerbahçe Tarfin'de yardımcı antrenör Kazys Maksvytis ile yollar ayrıldı",
+      "sum": "Fenerbahçe erkek basketbol takımı yardımcı antrenörü Kazys Maksvytis ile yollar ayrıldı. Kulüpten yapılan açıklamada Maksvytis'in kariyerine başantrenör olarak devam etmek istemesi nedeniyle takımdan ayrıldığı belirtildi.",
+      "link": "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi",
+      "img": "https://iaaspr.tmgrup.com.tr/fa5fa0/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2027/01/01/1798832162613.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -682,16 +683,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 11,
+      "reels": 12,
       "posts": 7,
       "stories": 12,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T22:12:48.919924+03:00",
+  "last_post_iso": "2027-01-01T23:39:41.452165+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "FUTBOL",
+  "last_source": "A Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1148,6 +1149,20 @@
         "yine"
       ],
       "title": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü! Musaba yine konuşuluyor"
+    },
+    {
+      "ts": 1798836284.2091029,
+      "kw": [
+        "antrenör",
+        "ayrıldı",
+        "fenerbahçe",
+        "kazys",
+        "maksvytis",
+        "tarfin",
+        "yardımcı",
+        "yollar"
+      ],
+      "title": "Fenerbahçe Tarfin'de yardımcı antrenör Kazys Maksvytis ile yollar ayrıldı"
     }
   ],
   "posted_scores": [
@@ -1206,7 +1221,7 @@
     "1942": 1798832565.8411396,
     "1039": 1798799984.6739612,
     "1127": 1798802858.1353977,
-    "2039": 1798749582.4031734,
+    "2039": 1798835981.4559784,
     "2117": 1798751862.964531,
     "1313": 1798809250.796995,
     "breaking-08": 1798793836.4371028,
@@ -1234,10 +1249,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798663481.3,
-        "feed"
-      ],
       [
         1798665580.4,
         "story"
@@ -1497,6 +1508,10 @@
       [
         1798832851.0,
         "story"
+      ],
+      [
+        1798836284.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1511,20 +1526,16 @@
       "usage": 31,
       "total": 100
     },
-    "last_tagset": "5829a159d7",
+    "last_tagset": "0cedd69438",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798744976.7,
-        "5d4a70203df420a2"
-      ],
       [
         1798750175.3,
         "c1db75226f534c6b"
@@ -1600,6 +1611,10 @@
       [
         1798830993.0,
         "1c01d11c57c4d83c"
+      ],
+      [
+        1798836284.1,
+        "ce3df06ad73876a2"
       ]
     ],
     "cooldown_warmup": true,
@@ -1634,13 +1649,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi",
-      "s": "EuroLeague'in 20. haftasında Beşiktaş Fuzul, deplasmanda karşılaştığı Bayern Münih'i 74-72 yendi. Üçüncü periyodu 10 sayı geride kapatan Beşiktaş, Anthony Brown'ın son saniye basketiyle maçı kazandı. Beşiktaş'ta Scottie Wilbekin 14 sayıyla",
-      "c": "BASKETBOL",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
@@ -1983,6 +1991,13 @@
       "s": "Fenerbahçe'den İngiltere Championship ekibi Norwich City'ye kiralanan Anthony Musaba, Lincoln City maçında 1 gol atıp 1 asist yaparak galibiyette başrol oynadı. Bu sezon ligde 23 maça çıkan 26 yaşındaki futbolcu, toplam 8 gol ve 5 asiste ul",
       "c": "FUTBOL",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Fenerbahçe Tarfin'de yardımcı antrenör Kazys Maksvytis ile yollar ayrıldı",
+      "s": "Fenerbahçe erkek basketbol takımı yardımcı antrenörü Kazys Maksvytis ile yollar ayrıldı. Kulüpten yapılan açıklamada Maksvytis'in kariyerine başantrenör olarak devam etmek istemesi nedeniyle takımdan ayrıldığı belirtildi.",
+      "c": "BASKETBOL",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2038,8 +2053,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 119,
-      "other": 48
+      "publish": 124,
+      "other": 49
     }
   },
   "video_specials": {
@@ -2683,7 +2698,7 @@
       },
       "2027-01-01": {
         "engel": 15,
-        "onay": 30,
+        "onay": 31,
         "ikinci": 30,
         "duzeltme": 1,
         "yeniden": {
@@ -2886,6 +2901,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü. Musaba yine konuşuluyor"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Fenerbahçe Tarfin'de yardımcı antrenör Kazys Maksvytis ile yollar ayrıldı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3002,7 +3022,7 @@
   },
   "yollar_ayrildi": {
     "son": {
-      "cerceve": "2026-12-26T17:24:43.327765+03:00",
+      "cerceve": "2027-01-01T23:41:53.658712+03:00",
       "kesim": "2026-12-27T17:11:17.338067+03:00",
       "poster": "2026-12-31T13:43:06.507644+03:00"
     }
