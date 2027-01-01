@@ -13,6 +13,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
+import kart_anim
 import sports_cards as sc
 import tr_names
 from contrast import readable_on_dark, text_on
@@ -455,6 +456,7 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
 
     # Takımlar + saat
     y += 74
+    head_top = y
     r = int(74 * k)
     cy = y + r
     for cx, logo, col, name in ((X0 + 150, home_logo, cols[0], home), (X1 - 150, away_logo, cols[1], away)):
@@ -498,8 +500,10 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
     extra = max(0.0, bottom - y - 8 - gap * (len(secs) - 1) - sum(heights)) / (len(secs) + 1)
     y += 8 + extra
     gap += extra
+    boxes = [(40, head_top - 6, W - 40, int(y - gap / 2))]  # kart_anim: başlık, sonra bölümler sırayla gelir
     for (fn, _b, _w), h in zip(secs, heights):
         fn(img, y, h, k, stats, names, cols, crests)
+        boxes.append((X0 - 2, int(y), X1 + 2, int(y + h) + 2))
         y += h + gap
 
     d = ImageDraw.Draw(img)
@@ -507,5 +511,5 @@ def build_card(ev: dict, home: str, away: str, league_label: str, venue: str, da
     d.text((X0, fy), "Senin skor tahminin ne?", font=sc._font(27, True), fill=AMBER, anchor="lm")
     if not is_story:
         d.text((X1, fy), sc.HANDLE, font=sc._font(27, True), fill=sc.WHITE, anchor="rm")
-    img.save(out_path, format="JPEG", **kalite.JPEG)
+    img.save(out_path, format="JPEG", comment=kart_anim.comment(boxes), **kalite.JPEG)
     return True

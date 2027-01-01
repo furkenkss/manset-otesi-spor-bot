@@ -118,11 +118,29 @@ def _logo_pair(logo_fn, g: dict) -> tuple | None:
     return (a, h) if a is not None and h is not None else None
 
 
+def _highlight_box(d, highlight: dict, top: int) -> None:
+    hc = _hex_to_rgb(highlight.get("color", ""), GOLD)
+    d.rounded_rectangle([(64, top), (W - 64, top + 150)], radius=20, fill=(30, 27, 20), outline=GOLD, width=3)
+    d.text((96, top + 26), "★ " + highlight.get("label", "TÜRK OYUNCU"), font=_font(22, True), fill=GOLD)
+    nm, nf = _fit(d, highlight.get("name", ""), 40, 520)
+    d.text((96, top + 62), nm, font=nf, fill=WHITE)
+    d.text((96, top + 112), highlight.get("team", ""), font=_font(22), fill=MUTED)
+    d.text((W - 96, top + 90), highlight.get("line", ""), font=_font(34, True), fill=hc, anchor="rm")
+
+
 def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, subtitle: str,
                            highlight: dict | None = None, page: str = "", logo_fn=None) -> Path:
     """games: [{away_abbr, away_name, away_score, away_color, home_abbr, home_name, home_score, home_color}]
     En fazla 6 maç sığar (vurgu kutusu varsa 5). Kazanan skor beyaz-kalın, kaybeden soluk."""
     img, d, y = _base(NBA_BLUE, "NBA", date_str, "GECENİN SONUÇLARI", subtitle + (f"  •  {page}" if page else ""))
+    if len(games) == 1:
+        boxes = _single_result(img, y + 10, H - 130 - (180 if highlight else 0), games[0], logo_fn)
+        d = ImageDraw.Draw(img)
+        if highlight:
+            _highlight_box(d, highlight, H - 130 - 160)
+        _footer(d, NBA_BLUE, "")
+        img.save(out_path, format="JPEG", comment=kart_anim.comment(boxes), **kalite.JPEG)
+        return out_path
     d.text((64, y + 6), "DEPLASMAN", font=_font(20, True), fill=DIM)
     d.text((W - 64, y + 6), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
     y += 44
@@ -169,17 +187,23 @@ def build_nba_results_card(games: list[dict], out_path: Path, date_str: str, sub
 
     if highlight:
         top = y + len(games) * (row_h + gap) + 8
-        hc = _hex_to_rgb(highlight.get("color", ""), GOLD)
         rows_boxes.append((64, top, W - 63, top + 151))
-        d.rounded_rectangle([(64, top), (W - 64, top + 150)], radius=20, fill=(30, 27, 20), outline=GOLD, width=3)
-        d.text((96, top + 26), "★ " + highlight.get("label", "TÜRK OYUNCU"), font=_font(22, True), fill=GOLD)
-        nm, nf = _fit(d, highlight.get("name", ""), 40, 520)
-        d.text((96, top + 62), nm, font=nf, fill=WHITE)
-        d.text((96, top + 112), highlight.get("team", ""), font=_font(22), fill=MUTED)
-        d.text((W - 96, top + 90), highlight.get("line", ""), font=_font(34, True), fill=hc, anchor="rm")
+        _highlight_box(d, highlight, top)
     _footer(d, NBA_BLUE, "")
     img.save(out_path, format="JPEG", comment=kart_anim.comment(rows_boxes), **kalite.JPEG)
     return out_path
+
+
+def _single_result(img, top: int, bottom: int, g: dict, logo_fn) -> list:
+    """Tek NBA maçı: dev logolar ve büyük skor."""
+    import tek_mac   # tek_mac bu modülü kullanır
+    logos = tuple(logo_fn(g.get(f"{s}_full") or g.get(f"{s}_name") or g.get(s, "")) if logo_fn else None
+                  for s in ("away", "home"))
+    return tek_mac.draw(img, top, bottom, g.get("away_name") or g.get("away_abbr", ""),
+                        g.get("home_name") or g.get("home_abbr", ""),
+                        f"{g.get('away_score', '')} - {g.get('home_score', '')}", g.get("note") or "Maç sonucu",
+                        lines=(["Deplasman"], ["Ev sahibi"]), logos=logos,
+                        colors=(_hex_to_rgb(g.get("away_color", "")), _hex_to_rgb(g.get("home_color", ""))))
 
 
 def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, subtitle: str,
@@ -211,8 +235,12 @@ def build_nba_results_story(games: list[dict], out_path: Path, date_str: str, su
     gap = 12 if n <= 10 else 8
     row_h = int(min(150, (area_bot - area_top - 36 - gap * (n - 1)) / n))
     y0 = area_top + max(0, (area_bot - area_top - 36 - n * row_h - gap * (n - 1)) // 2)
-    d.text((64, y0), "DEPLASMAN", font=_font(20, True), fill=DIM)
-    d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
+    if len(games) == 1:
+        _single_result(img, area_top, area_bot, games[0], logo_fn)
+        d, games = ImageDraw.Draw(img), []
+    else:
+        d.text((64, y0), "DEPLASMAN", font=_font(20, True), fill=DIM)
+        d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
     y0 += 36
     name_sz, score_sz = int(min(40, max(28, row_h * 0.36))), int(min(58, max(36, row_h * 0.52)))
     sf_w, sf_l = _font(score_sz, True), _font(score_sz, False)
@@ -576,12 +604,25 @@ def build_nba_fixture_card(games: list[dict], out_path: Path, date_str: str, sub
     block_h = 40 + n * row_h + gap * (n - 1)
     y0 = area_top + max(0, (area_bot - area_top - block_h) // 2)
 
-    d.text((64, y0), "DEPLASMAN", font=_font(20, True), fill=DIM)
-    d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
-    y = y0 + 40
+    if len(shown) > 1:
+        d.text((64, y0), "DEPLASMAN", font=_font(20, True), fill=DIM)
+        d.text((W - 64, y0), "EV SAHİBİ", font=_font(20, True), fill=DIM, anchor="ra")
+    y = area_top if len(shown) == 1 else y0 + 40
     k = row_h / 120.0  # yazı ölçeği
     rows_boxes = []
-    for i, g in enumerate(shown):
+    if len(shown) == 1:   # tek maç: satır yerine büyük görünüm
+        import tek_mac
+        g = shown[0]
+        logos = tuple(logo_fn(g.get(f"{s}_full") or g.get(s, "")) if logo_fn else None for s in ("away", "home"))
+        rows_boxes = tek_mac.draw(img, y, area_bot, g.get("away_full") or g.get("away", ""),
+                                  g.get("home_full") or g.get("home", ""), g.get("tr_time", ""), "Türkiye saati",
+                                  lines=(["Deplasman"], ["Ev sahibi"]), logos=logos,
+                                  colors=(_hex_to_rgb(g.get("away_color", "")), _hex_to_rgb(g.get("home_color", ""))))
+        d = ImageDraw.Draw(img)
+        shown_rows = []
+    else:
+        shown_rows = shown
+    for i, g in enumerate(shown_rows):
         top = y + i * (row_h + gap)
         rows_boxes.append((64, top, W - 63, top + row_h + 1))
         hl = any(term in f"{g.get('home_full', '')} {g.get('away_full', '')} {g.get('home', '')} {g.get('away', '')}".lower()
