@@ -35,6 +35,7 @@ import bas_denetci
 import category_desks
 import isimsiz
 import kalite
+import site_artigi
 from gemini_client import generate_content
 
 STATE_KEY = "son_denetim"
@@ -401,7 +402,8 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
 - kesik_metin: yazı kutudan/kenardan taşmış, sözcük ya da cümle ortasında kesilmiş
 - ust_uste: yazılar üst üste binmiş ya da okunmuyor
 - bozuk_karakter: Ã¼, &#039;, boş kutu gibi bozuk harf
-- artik: site menüsü, gömülü tweet, "devamı için tıklayın", muhabir/editör satırı, bağlantı, "güncellenecektir / sayfayı tekrar ziyaret edin" notu
+- artik: site menüsü, gömülü tweet, "devamı için tıklayın", muhabir/editör satırı, bağlantı, "güncellenecektir / sayfayı tekrar ziyaret edin" notu,
+  habere ait olmayan başka habere davet cümlesi ("Galatasaray işi bitirdi, anlaşma tamam!" gibi slogan)
 - yabanci_dil: Türkçe olmayan cümle (özel ad, marka, lig, film adı ve fotoğraftaki forma/tabela/pankart yazısı hata DEĞİL)
 - yer_tutucu: None, nan, {{isim}}, boş kalmış satır ya da başlığı olup verisi olmayan bölüm
 - bozuk_gorsel: boş, yırtık, mor/yeşil piksel bozulmalı görsel
@@ -577,8 +579,11 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
         art = current_article
         if any(isimsiz.is_not_news(art.get(k), art.get("summary"), art.get("link")) for k in ("title", "title_orig")):
             rules.append(f"haber değil (seçki/yıl dökümü/köşe): {str(art.get('title'))[:60]}")
-    if rules:
+    art = current_article or {}
+    slogans = site_artigi.slogans(str(art.get("title") or caption.split("\n")[0]), f"{art.get('summary') or ''}\n{caption}")
+    if rules or slogans:  # alinti: repair_article cümleyi özetten çıkarıp haberi yeniden dener
         errors = [{"tur": "kural", "yer": "", "alinti": "", "aciklama": r} for r in rules]
+        errors += [{"tur": "kural", "yer": "", "alinti": s[:200], "aciklama": "slogan cümlesi (işi bitirdi / anlaşma tamam)"} for s in slogans]
     else:
         what = {"post": "görsel", "story": "Story görseli", "carousel": f"{len(pics)} sayfalık kaydırmalı gönderi", "reel": "video"}[kind]
         frames = _FRAMES_NOTE if kind == "reel" else ""

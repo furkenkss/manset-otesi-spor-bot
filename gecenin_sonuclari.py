@@ -19,6 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 import sports_cards as sc
+import tek_mac
 import kart_anim
 import takim_logo
 from contrast import readable_on_dark, text_on
@@ -176,6 +177,15 @@ def caption_lines(sections: list, max_chars: int = 1500) -> str:
 
 
 # ---------------------------------------------------------------- çizim
+def _single(img, top: int, bottom: int, title: str, m: dict, logo_fn) -> list:
+    """Gecede tek maç: dev logolar, büyük skor, altında gol atanlar."""
+    lines = tuple(sc._wrap_px(ImageDraw.Draw(img), sc._merge_scorers(m["goals"], side), sc._font(30), 470, 6)
+                  for side in ("home", "away"))
+    logos = tuple(logo_fn(m.get(f"{s}_logo")) if logo_fn and m.get(f"{s}_logo") else None for s in ("home", "away"))
+    return tek_mac.draw(img, top, bottom, _TR_NAMES.get(m["home"], m["home"]), _TR_NAMES.get(m["away"], m["away"]),
+                        f"{m['home_score']} - {m['away_score']}", m.get("note") or "Maç sonucu", chips=(title,),
+                        lines=lines, logos=logos)
+
 def _paste_logo(img, logo, cx: int, cy: int, size: int) -> None:
     lg = logo.convert("RGBA")
     d = ImageDraw.Draw(img)
@@ -312,13 +322,17 @@ def build_cards(sections: list, out_prefix: str, label: str, logo_fn=None, max_s
     for pi, page in enumerate(pages):
         sub = summary_line(sections) + (f"  •  {pi + 1}/{len(pages)}" if len(pages) > 1 else "")
         img, d, _y = sc._base(ACCENT, "MAÇ SONUÇLARI", label, "GECENİN SONUÇLARI", sub)
+        if sum(len(ms) for _t, ms in sections) == 1:
+            boxes = _single(img, y_start, y_end, page[0][0], page[0][1][0][0], logo_fn)
+            d, page = ImageDraw.Draw(img), []
         n = sum(len(rows) for _t, rows in page)
         used = sum(HEAD_H + sum(r[2] + ROW_GAP for r in rows) for _t, rows in page)
         pad = max(0, min(70, (cap - used) // max(1, n)))           # az maçta satırlar büyür
         k = 1 + pad / 170
         y = y_start + max(0, (cap - used - pad * n) // 2)          # kalan boşluk üste ve alta eşit
         i = 0
-        boxes = []
+        if page:
+            boxes = []
         for title, rows in page:
             _league_header(d, title, 64, W - 64, y, 28)
             boxes.append((64, y, W - 63, y + HEAD_H))
@@ -405,6 +419,9 @@ def build_story(sections: list, out_path: Path, label: str, logo_fn=None, post_l
         hidden += 1
         shown = [s for s in shown if s[1]]
     xs = [(64, W // 2 - 10), (W // 2 + 10, W - 64)] if two else [(64, W - 64)]
+    if total == 1:
+        _single(img, top, bot, shown[0][0], shown[0][1][0], logo_fn)
+        d, cols = ImageDraw.Draw(img), []
     name_sz = int(min(24, row_h * 0.46)) if two else int(min(36, row_h * 0.36))
     score_sz = int(min(32, row_h * 0.56)) if two else int(min(52, row_h * 0.5))
     y_off = max(0, int((bot - top - units * row_h) / 2))
