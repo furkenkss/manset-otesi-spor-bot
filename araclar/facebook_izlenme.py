@@ -44,7 +44,37 @@ def main() -> int:
                     print(f"ÖLÇÜM: okunamadı (code {exc.code}/{exc.subcode})")
     except fb.FacebookError as exc:
         print(f"Okunamadı: code {exc.code}/{exc.subcode}, adım: {exc.step}")
+    ig_dokum()
     return 0  # teşhis aracı: hata e-postası üretmesin
+
+
+if __name__ == "__main__":
+    pass
+
+
+def ig_dokum():  # GEÇİCİ ölçüm, geri alınacak
+    try:
+        import time, requests, insights_weekly as iw, graph_config
+        data = json.load(open("posted.json", encoding="utf-8"))
+        if iw._cooling(data, time.time()):
+            print("IG soğumada, istek yok"); return
+        url = f"{graph_config.GRAPH_BASE}/{os.environ['IG_USER_ID']}/media"
+        params = {"fields": "id,media_product_type,timestamp,caption,like_count,insights.metric(views,reach,saved,shares,ig_reels_avg_watch_time,reels_skip_rate)",
+                  "limit": 50, "access_token": os.environ["IG_ACCESS_TOKEN"]}
+        n = 0
+        while url and n < 200:
+            r = requests.get(url, params=params, timeout=30)
+            if r.status_code != 200:
+                print("IG hata", r.status_code, (r.json().get("error") or {}).get("code")); return
+            b = r.json()
+            for m in b.get("data") or []:
+                n += 1
+                ins = {i["name"]: i["values"][0]["value"] for i in (m.get("insights") or {}).get("data", [])}
+                print("IGM", json.dumps({"id": m["id"], "p": m.get("media_product_type"), "t": m["timestamp"],
+                                         "c": (m.get("caption") or "")[:400], "like": m.get("like_count"), **ins}, ensure_ascii=False))
+            url, params = (b.get("paging") or {}).get("next"), None
+    except Exception as exc:
+        print("IG dökümü olmadı", type(exc).__name__)
 
 
 if __name__ == "__main__":
