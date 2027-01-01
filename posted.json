@@ -375,17 +375,10 @@
     "https://www.fotospor.com.tr/basketbol/hidayet-turkoglundan-yeni-yil-mesaji-720639",
     "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahcede-yaprak-dokumu-4-futbolcuyla-daha-yollar-ayriliyor",
     "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
-    "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716"
+    "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
+    "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380"
   ],
   "today_items": [
-    {
-      "category": "TÜRKİYE KUPASI",
-      "source": "Fotospor",
-      "title": "Başakşehir'in yeni isim sponsoru YKT Filo oldu",
-      "sum": "Başakşehir Kulübü, Trendyol Süper Lig ve Ziraat Türkiye Kupası'nda sezon sonuna kadar 'YKT Filo Başakşehir' adıyla mücadele edeceğini duyurdu.",
-      "link": "https://www.fotospor.com.tr/spor-toto-super-lig/basaksehirin-yeni-isim-sponsoru-ykt-filo-oldu-720588",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -561,6 +554,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
       "img": "https://images.ntvspor.net/images/jj-gabriel-809303.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "CNN Türk Spor",
+      "title": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele",
+      "title_orig": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele!",
+      "sum": "Galatasaray Teknik Direktörü Okan Buruk, Türkiye Gençlik Vakfı öncülüğünde Filistin'e destek amacıyla Galata Köprüsü'nde düzenlenen yürüyüşe katıldı. Gazze'de yaşananların yalnızca dini değil insani bir mesele olduğunu belirten Buruk, \"Elim",
+      "link": "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -650,15 +652,15 @@
     },
     "2027-01-01": {
       "reels": 3,
-      "posts": 1,
+      "posts": 2,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T09:33:46.533416+03:00",
+  "last_post_iso": "2027-01-01T10:24:45.788945+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "CNN Türk Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1074,6 +1076,22 @@
         "yeteneğin"
       ],
       "title": "İngiliz yeteneğin yeni adresi belli oldu"
+    },
+    {
+      "ts": 1798788568.9040751,
+      "kw": [
+        "buruk",
+        "değil",
+        "dünyaya",
+        "gazze",
+        "insani",
+        "mesele",
+        "okan",
+        "sadece",
+        "slami",
+        "çağrı"
+      ],
+      "title": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele!"
     }
   ],
   "posted_scores": [
@@ -1147,7 +1165,7 @@
     "2137": 1798753080.3940773,
     "2223": 1798755832.5996206,
     "0633": 1798785226.5384407,
-    "0724": 1798701909.8069944,
+    "0724": 1798788286.8949273,
     "1212": 1798719176.8158095,
     "1603": 1798733050.811378,
     "1433": 1798727633.342791,
@@ -1158,10 +1176,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798615747.6,
-        "feed"
-      ],
       [
         1798616743.6,
         "story"
@@ -1413,6 +1427,10 @@
       [
         1798785431.2,
         "feed"
+      ],
+      [
+        1798788568.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1423,11 +1441,11 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798783968.5,
-      "usage": 32,
+      "ts": 1798788286.9,
+      "usage": 30,
       "total": 100
     },
-    "last_tagset": "e895b8d589",
+    "last_tagset": "6d626e3ba9",
     "recent_ctas": [
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
@@ -1437,10 +1455,6 @@
       "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798699064.9,
-        "42e85ba781855ee5"
-      ],
       [
         1798702168.7,
         "f8647d0458a0f91b"
@@ -1508,6 +1522,10 @@
       [
         1798785431.2,
         "cd10494b3c096c77"
+      ],
+      [
+        1798788568.7,
+        "f9601e821fe1839e"
       ]
     ],
     "cooldown_warmup": true,
@@ -1542,13 +1560,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan",
-      "s": "İngiltere Premier Lig'in 18. haftasında Manchester City, deplasmanda Everton ile 0-0 berabere kaldı. Bu sonuçla puanını 35'e çıkaran Manchester City, lider Arsenal ile arasındaki puan farkını 3'e indirdi. Puanını 19 yapan Everton'ın galibiy",
-      "c": "AVRUPA",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Metin Öztürk'ten verilen cezaya ilişkin açıklama",
@@ -1891,6 +1902,13 @@
       "s": "Manchester United altyapısında oynayan 16 yaşındaki JJ Gabriel, Kırmızı Şeytanlar'a veda videosu ile gündeme gelmişti. Geçen sezondan beri İngiliz ekibinden ayrılma planları yapan genç futbolcu sonunda isteğini gerçekleştirdi. Real Madrid,",
       "c": "AVRUPA",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele",
+      "s": "Galatasaray Teknik Direktörü Okan Buruk, Türkiye Gençlik Vakfı öncülüğünde Filistin'e destek amacıyla Galata Köprüsü'nde düzenlenen yürüyüşe katıldı. Gazze'de yaşananların yalnızca dini değil insani bir mesele olduğunu belirten Buruk, \"Elim",
+      "c": "FUTBOL",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1946,8 +1964,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 21,
-      "other": 13
+      "publish": 25,
+      "other": 15
     }
   },
   "video_specials": {
@@ -2591,7 +2609,7 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 5
+        "onay": 6
       }
     },
     "listeler": [
@@ -2635,6 +2653,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Manchester United'dan ayrılan JJ Gabriel Real Madrid'e transfer oldu"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2852,14 +2875,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798612795.7,
-        "ok"
-      ],
-      [
-        1798615751.1,
-        "ok"
-      ],
-      [
         1798623014.8,
         "ok"
       ],
@@ -2977,6 +2992,10 @@
       ],
       [
         1798785434.6,
+        "ok"
+      ],
+      [
+        1798788571.7,
         "ok"
       ]
     ],
