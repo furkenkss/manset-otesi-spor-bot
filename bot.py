@@ -1721,6 +1721,10 @@ HIGH_INTEREST_KEYWORDS = [
     "maç sonucu", "puan durumu", "dedi", "açıkladı",
 ]
 
+# Facebook ölçümü (1.01.2027, 72 video): dört büyük + transfer ortanca ~530 izlenme, diğerleri ~260
+_BIG_NAME_RE = re.compile(r"galatasaray|fenerbahçe|beşiktaş|trabzonspor|arda güler|kenan yıldız|osimhen|icardi|asensio")
+_HOT_NEWS_RE = re.compile(r"transfer|teklif|bonservis|kiralı|kiralama|imza|sözleşme|kadrosuna|talip|sakat|ameliyat")
+
 LOW_INTEREST_KEYWORDS = [
     "ziyaret etti", "kabul etti", "bir araya geldi", "plaket",
     "tebrik etti", "mesaj yayımladı", "başsağlığı", "açılışını yaptı",
@@ -1764,6 +1768,13 @@ def score_article(article: dict, now_ts: float) -> int:
 
     low_hits = sum(1 for kw in LOW_INTEREST_KEYWORDS if kw in text)
     score -= low_hits * 28
+
+    # Büyük kulüp/isim transfer ve sakatlık haberi öne, sponsorluk anlaşması geriye
+    title = article["title"].lower()
+    if "sponsor" in title:
+        score -= 30
+    elif _BIG_NAME_RE.search(title) and _HOT_NEWS_RE.search(title):
+        score += 25
 
     return score
 
