@@ -393,18 +393,10 @@
     "https://www.ntvspor.net/futbol/galeri-asensionun-yerine-kimsenin-tahmin-edemeyecegi-futbolcu-bulundu-21-macta-15-gole-katkisi-var-435727",
     "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719",
     "https://www.aspor.com.tr/basketbol/2027/01/01/barcelonada-paolo-galbiati-donemi-tarihe-gecen-anlasma-imzalandi",
-    "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121"
+    "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
+    "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'",
-      "sum": "Beşiktaş Kulübü Başkanı Serdal Adalı, yeni yıl dolayısıyla yayınladığı mesajda, \"Eski heyecanı, eski ruhu, eski birlik beraberliği görmeye başladığımız Beşiktaş, yeni yılda özlediğimiz başarıları da inşallah yakalayacak. Ben 2027 yılında Be",
-      "link": "https://www.sozcu.com.tr/serdal-adali-2027-de-besiktaslilari-guzel-gunler-bekliyor-p395301",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202501063667251136672508besiktastabaskanligasecilenserdaladaliveyonetimimazbatalarinialdijpg-I7JZad5hgEieLQxFvP3D_A.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "TÜRKİYE KUPASI",
       "source": "Anadolu Ajansı",
@@ -582,6 +574,16 @@
       "sum": "Barcelona Erkek Basketbol Takımı, başantrenörlük görevine İtalyan çalıştırıcı Paolo Galbiati'yi getirdi. Kulüp, 42 yaşındaki başantrenör ile 30 Haziran 2029'a kadar sözleşme imzaladı. Galbiati, Barcelona tarihinde görev alan ilk İtalyan baş",
       "link": "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Kojo Oppong’dan Süper Kupa açıklaması ‘Trabzonspor maçı zor olacak’",
+      "title_orig": "Kojo Oppong’dan Süper Kupa açıklaması! ‘Trabzonspor maçı zor olacak’",
+      "sum": "Fenerbahçeli futbolcu Kojo Oppong, Antalya kampında Fenerbahçe Televizyonu'na açıklamalarda bulundu. Oppong, Süper Kupa yarı finalinde karşılaşacakları Trabzonspor'un iyi bir takım olduğunu ve maçın zor geçeceğini belirtti. Bu yıl da Süper ",
+      "link": "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/ekran-resmi-20270101-174238png-y6YT_35LgUKqxErxjPbdNg.png",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -672,14 +674,14 @@
     "2027-01-01": {
       "reels": 8,
       "posts": 4,
-      "stories": 7,
+      "stories": 8,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T18:13:13.204884+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "BASKETBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1111,6 +1113,20 @@
         "paolo"
       ],
       "title": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi"
+    },
+    {
+      "ts": 1798817505.8989549,
+      "kw": [
+        "açıklaması",
+        "kojo",
+        "kupa",
+        "maçı",
+        "olacak",
+        "oppong",
+        "süper",
+        "trabzonspor"
+      ],
+      "title": "Kojo Oppong’dan Süper Kupa açıklaması! ‘Trabzonspor maçı zor olacak’"
     }
   ],
   "posted_scores": [
@@ -1159,7 +1175,7 @@
     "0612": 1798783968.5556939,
     "1242": 1798807401.997425,
     "1512": 1798816393.2094653,
-    "1524": 1798730697.2029917,
+    "1524": 1798817088.158957,
     "breaking-16": 1798736210.3209524,
     "1642": 1798735373.3919046,
     "0742": 1798789389.9720454,
@@ -1196,10 +1212,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798644535.5,
-        "story"
-      ],
       [
         1798647021.0,
         "feed"
@@ -1447,6 +1459,10 @@
       [
         1798816900.9,
         "feed"
+      ],
+      [
+        1798817505.7,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1572,13 +1588,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı",
-      "s": "Ligin ikinci kısmında çok daha iyisini ortaya koymak istiyoruz.' sözlerini sarf etti. 'ÜST ÜSTE GALİBİYETLER ELDE ETMEMİZ GEREKİYOR' Sarı-lacivertli ekibin çıkış yakalayabilmesi için galibiyet serisine ihtiyacı olduğunu vurgulayan Guendouzi",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı",
@@ -1921,6 +1930,13 @@
       "s": "Barcelona Erkek Basketbol Takımı, başantrenörlük görevine İtalyan çalıştırıcı Paolo Galbiati'yi getirdi. Kulüp, 42 yaşındaki başantrenör ile 30 Haziran 2029'a kadar sözleşme imzaladı. Galbiati, Barcelona tarihinde görev alan ilk İtalyan baş",
       "c": "BASKETBOL",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Kojo Oppong’dan Süper Kupa açıklaması ‘Trabzonspor maçı zor olacak’",
+      "s": "Fenerbahçeli futbolcu Kojo Oppong, Antalya kampında Fenerbahçe Televizyonu'na açıklamalarda bulundu. Oppong, Süper Kupa yarı finalinde karşılaşacakları Trabzonspor'un iyi bir takım olduğunu ve maçın zor geçeceğini belirtti. Bu yıl da Süper",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1976,8 +1992,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 75,
-      "other": 33
+      "publish": 78,
+      "other": 34
     }
   },
   "video_specials": {
@@ -2620,10 +2636,13 @@
         }
       },
       "2027-01-01": {
-        "engel": 6,
-        "onay": 19,
-        "ikinci": 14,
-        "duzeltme": 1
+        "engel": 7,
+        "onay": 20,
+        "ikinci": 16,
+        "duzeltme": 1,
+        "yeniden": {
+          "try_special_post_or_story|": 1
+        }
       }
     },
     "listeler": [
@@ -2749,6 +2768,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "Kojo Oppong’dan Süper Kupa açıklaması ‘Trabzonspor maçı zor olacak’"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
