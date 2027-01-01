@@ -56,8 +56,8 @@ def dikey(kart) -> Path | None:
 
 
 def slayt_modu() -> bool:
-    """Carousel'lar şu an slayt gösterisi Reels'i olarak mı çıkacak (akış duraklatması sürüyor mu)?"""
-    return os.environ.get("DRY_RUN", "0").strip() != "1" and account_guard.feed_paused()
+    """Carousel'lar slayt gösterisi Reels'i olarak mı çıkacak? Her zaman: carousel erişimi ~3, Reels ~110 (1.01.2027)."""
+    return True
 
 
 def kaydir(normal: str, video: str) -> str:

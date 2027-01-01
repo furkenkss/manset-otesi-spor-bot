@@ -1758,6 +1758,10 @@ def score_article(article: dict, now_ts: float) -> int:
     if article.get("corroborations", 1) >= 2:
         score += 25
 
+    # Basketbol/voleybol Reels'i 3 haftada hiç 400 izlenmeyi geçmedi (1.01.2027): futbol varken geriye düşer
+    if re.search(r"basketbol|voleybol|\bnba\b|euroleague", text):
+        score -= 20
+
     low_hits = sum(1 for kw in LOW_INTEREST_KEYWORDS if kw in text)
     score -= low_hits * 28
 
@@ -4188,7 +4192,7 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
         urls = [upload_to_imgbb(p) for p in cards + ([standings_path] if standings_path else [])]
         _arm_special(data, done, "daily_scores")
         if len(urls) >= 2:
-            post_ok = bool(publish_carousel_post(urls, caption, review_image=cards[0], as_reel=True))
+            post_ok = bool(publish_carousel_post(urls, caption, review_image=cards[0]))
         else:
             import shutil
             shutil.copyfile(cards[0], POST_IMAGE)  # kurul denetimi POST_IMAGE'ı okur
@@ -6625,9 +6629,9 @@ def publish_feed_post(image_url: str, caption: str):
 
 
 
-def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None, as_reel: bool = False):
+def publish_carousel_post(image_urls: list[str], caption: str, review_image: Path | None = None):
     """Birden fazla görseli Instagram Carousel (çoklu fotoğraf) gönderisi olarak yayınlar.
-    as_reel: maç listeleri (fikstür, sonuçlar) sayfa sayfa animasyonlu Reels olarak çıkar; video üretilemezse carousel."""
+    Sayfalar animasyonlu Reels olarak çıkar (carousel erişimi ~3); video üretilemezse ve akış açıksa carousel."""
     # Yönetim Kurulu carousel'ı da denetler (ilk slayt + açıklama); reddederse yayın yapılmaz
     try:
         _cboard = run_management_board_review(
@@ -6651,17 +6655,13 @@ def publish_carousel_post(image_urls: list[str], caption: str, review_image: Pat
         print("::warning::Bu turda yayın doğrulamasıyla Meta hatası görüldü; ek yayın yapılmıyor (Carousel).")
         return ""
     image_urls = [_tema_url(u, caption) for u in image_urls]
-    if as_reel:
-        _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
-        if _reels is not None:
-            return "reels" if _reels else ""
-    if _feed_paused():
-        # Akış duraklatılmış: carousel atlanmaz, slaytlar sırayla gösterilen Reels olarak çıkar
-        _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
-        if _reels is None:
-            print("Akış duraklatıldı ve slayt videosu üretilemedi; carousel atlanıyor.")
-            _skip_feed_turn()
+    _reels = _kart_reels("carousel", image_urls[:10], sanitize_and_validate_caption(caption))
+    if _reels is not None:
         return "reels" if _reels else ""
+    if _feed_paused():
+        print("Akış duraklatıldı ve slayt videosu üretilemedi; carousel atlanıyor.")
+        _skip_feed_turn()
+        return ""
     caption = _guard_caption(sanitize_and_validate_caption(caption), "Carousel")
     if caption is not None:
         caption = _final_gate("carousel", caption, image_urls[:10], review_image)
