@@ -376,19 +376,10 @@
     "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahcede-yaprak-dokumu-4-futbolcuyla-daha-yollar-ayriliyor",
     "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
     "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
-    "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380"
+    "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
+    "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
-      "title_orig": "Fenerbahçe'de bir dönem böyle kapanacak",
-      "sum": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
-      "link": "https://www.ntvspor.net/futbol/galeri-ve-asensio-duyuruldu-fenerbahcede-bir-donem-boyle-kapanacak-435678",
-      "img": "https://images.ntvspor.net/images/m235n3n125-229380.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -563,6 +554,15 @@
       "sum": "Galatasaray Teknik Direktörü Okan Buruk, Türkiye Gençlik Vakfı öncülüğünde Filistin'e destek amacıyla Galata Köprüsü'nde düzenlenen yürüyüşe katıldı. Gazze'de yaşananların yalnızca dini değil insani bir mesele olduğunu belirten Buruk, \"Elim",
       "link": "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
       "d": "2027-01-01"
+    },
+    {
+      "category": "NBA",
+      "source": "A Spor",
+      "title": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı",
+      "sum": "San Antonio Spurs, deplasmanda Charlotte Hornets'i 115-93 yenerek art arda 7. galibiyetini aldı. Victor Wembanyama 31 sayı ve 13 ribaundla, Stephon Castle ise 28 sayı ve 14 asistle oynadı.",
+      "link": "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
+      "img": "https://iaaspr.tmgrup.com.tr/136b1d/1200/1200/201/0/734/533?u=https://iaspr.tmgrup.com.tr/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi-1798793080492.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -653,14 +653,14 @@
     "2027-01-01": {
       "reels": 3,
       "posts": 2,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T10:24:45.788945+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "FUTBOL",
+  "last_source": "A Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -778,7 +778,8 @@
     "2027-01-01": [
       "nba_results",
       "story_mac|23:00|leeds united|everton",
-      "matchday"
+      "matchday",
+      "daily_fixture_noon"
     ]
   },
   "used_legends": [],
@@ -1079,6 +1080,19 @@
         "çağrı"
       ],
       "title": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele!"
+    },
+    {
+      "ts": 1798794920.74349,
+      "kw": [
+        "antonio",
+        "double",
+        "galibiyet",
+        "serisini",
+        "victor",
+        "wembanyama",
+        "çıkardı"
+      ],
+      "title": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı"
     }
   ],
   "posted_scores": [
@@ -1133,7 +1147,7 @@
     "0742": 1798789389.9720454,
     "1727": 1798738062.7472317,
     "1827": 1798741701.7742813,
-    "0912": 1798708381.3171866,
+    "0912": 1798794763.03067,
     "1942": 1798746165.4888663,
     "1039": 1798713615.6402814,
     "1127": 1798716487.61515,
@@ -1415,6 +1429,10 @@
       [
         1798789590.0,
         "story"
+      ],
+      [
+        1798794920.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1544,13 +1562,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Metin Öztürk'ten verilen cezaya ilişkin açıklama",
-      "s": "Galatasaray'ın eski ikinci başkanı Metin Öztürk, kendisine verilen ihtar cezasına sosyal medya hesabından tepki gösterdi. Öztürk açıklamasında, \"İsimler geçicidir, Galatasaray'ın değerleri kalıcıdır. Yönetim kurulu toplantısında ölmüş annem",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu",
@@ -1893,6 +1904,13 @@
       "s": "Galatasaray Teknik Direktörü Okan Buruk, Türkiye Gençlik Vakfı öncülüğünde Filistin'e destek amacıyla Galata Köprüsü'nde düzenlenen yürüyüşe katıldı. Gazze'de yaşananların yalnızca dini değil insani bir mesele olduğunu belirten Buruk, \"Elim",
       "c": "FUTBOL",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı",
+      "s": "San Antonio Spurs, deplasmanda Charlotte Hornets'i 115-93 yenerek art arda 7. galibiyetini aldı. Victor Wembanyama 31 sayı ve 13 ribaundla, Stephon Castle ise 28 sayı ve 14 asistle oynadı.",
+      "c": "NBA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1948,8 +1966,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 29,
-      "other": 17
+      "publish": 32,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2593,7 +2611,8 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 7
+        "onay": 8,
+        "ikinci": 1
       }
     },
     "listeler": [
@@ -2615,6 +2634,12 @@
         "gun": "2027-01-01",
         "maclar": [
           "leedsunitedevertonleedsunitedeverton"
+        ]
+      },
+      {
+        "gun": "2027-01-01",
+        "maclar": [
+          "sanantonio11593charlottesanantonio11593charlotte"
         ]
       }
     ],
@@ -2653,6 +2678,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
