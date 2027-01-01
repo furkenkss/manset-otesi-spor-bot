@@ -598,12 +598,6 @@
     }
   ],
   "daily_counts": {
-    "2026-12-19": {
-      "reels": 12,
-      "posts": 8,
-      "stories": 12,
-      "breaking": 1
-    },
     "2026-12-20": {
       "reels": 4,
       "posts": 1,
@@ -687,6 +681,12 @@
       "posts": 7,
       "stories": 12,
       "breaking": 1
+    },
+    "2027-01-02": {
+      "reels": 0,
+      "posts": 0,
+      "stories": 1,
+      "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T23:39:41.452165+03:00",
@@ -1193,7 +1193,7 @@
     "2026-12-19|tur.1|Galatasaray|Alanyaspor",
     "2026-12-21|tur.1|Trabzonspor|Kocaelispor"
   ],
-  "token_check_date": "2027-01-01",
+  "token_check_date": "2027-01-02",
   "daily_summary_posted_dates": [
     "2026-12-19",
     "2026-12-20",
@@ -1204,7 +1204,8 @@
     "2026-12-26",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2027-01-01"
   ],
   "score_retries": {
     "2026-12-24|gecenin_sonuclari": 1
@@ -1232,7 +1233,7 @@
     "1039": 1798799984.6739612,
     "1127": 1798802858.1353977,
     "2039": 1798835981.4559784,
-    "2117": 1798751862.964531,
+    "2117": 1798838296.7620347,
     "1313": 1798809250.796995,
     "breaking-08": 1798793836.4371028,
     "0924": 1798795513.0336986,
@@ -1259,10 +1260,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798665580.4,
-        "story"
-      ],
       [
         1798666941.2,
         "feed"
@@ -1525,6 +1522,10 @@
       ],
       [
         1798837204.8,
+        "story"
+      ],
+      [
+        1798838413.7,
         "story"
       ]
     ],
@@ -2071,8 +2072,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 6,
-      "other": 1
+      "publish": 9,
+      "other": 3
     }
   },
   "video_specials": {
@@ -2485,7 +2486,7 @@
       "followers_delta": 19
     }
   },
-  "channel_summary_sent": "2026-12-31",
+  "channel_summary_sent": "2027-01-01",
   "sports_history": {
     "day": "2027-01-01",
     "plan": [],
@@ -2726,54 +2727,22 @@
           "https://www.aspor.com.tr/basketbol/2027/01/01/tbfden-galatasaray-cagdas-faktorin": 1,
           "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasa": 2
         }
+      },
+      "2027-01-02": {
+        "onay": 1
       }
     },
-    "listeler": [
-      {
-        "gun": "2027-01-01",
-        "maclar": [
-          "cavaliers135123clipperscavaliers135123clippers",
-          "hawks128111buckshawks128111bucks",
-          "hornets93115spurshornets93115spurs",
-          "kings105129netskings105129nets",
-          "pacers110135magicpacers110135magic",
-          "pelicans111116lakerspelicans111116lakers",
-          "suns121102knickssuns121102knicks",
-          "thunder114109heatthunder114109heat",
-          "timberwolves114123nuggetstimberwolves114123nuggets"
-        ]
-      },
-      {
-        "gun": "2027-01-01",
-        "maclar": [
-          "leedsunitedevertonleedsunitedeverton"
-        ]
-      },
-      {
-        "gun": "2027-01-01",
-        "maclar": [
-          "sanantonio11593charlottesanantonio11593charlotte"
-        ]
-      },
-      {
-        "gun": "2027-01-01",
-        "maclar": [
-          "arsenalıpswichtownarsenalipswichtown",
-          "brentfordcrystalpalacebrentfordcrystalpalace",
-          "brightonhovemanunitedbrightonhovemanunited",
-          "liverpoolcoventrycityliverpoolcoventrycity",
-          "nottforestfulhamnottforestfulham",
-          "rangerscelticrangersceltic",
-          "rayovallecanoatléticomadridrayovallecanoatléticomadrid",
-          "sunderlandhullcitysunderlandhullcity"
-        ]
-      }
-    ],
+    "listeler": [],
     "yayinlar": [
       {
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "TBF'den Fenerbahçe ve Galatasaray'a ağır ceza"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "Günün özeti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
