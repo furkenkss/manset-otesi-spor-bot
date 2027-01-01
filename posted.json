@@ -378,17 +378,10 @@
     "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
     "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
     "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
-    "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722"
+    "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
+    "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html"
   ],
   "today_items": [
-    {
-      "category": "KADIN BASKETBOLU",
-      "source": "Anadolu Ajansı",
-      "title": "Fenerbahçeli basketbolcu Emma Meesseman, üç ay ABD'de oynayacak",
-      "sum": "Fenerbahçe Tarfin Kadın Basketbol Takımı'nın oyuncusu Emma Meesseman, babasının sağlık durumu nedeniyle kulüpten izin alarak sözleşmesindeki Project B projesi kapsamında önümüzdeki üç ay boyunca ABD'de forma giyecek. Meesseman, sezonun fina",
-      "link": "https://www.aa.com.tr/tr/spor/fenerbahceli-basketbolcu-emma-meesseman-uc-ay-abdde-oynayacak/4177020",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -564,6 +557,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
       "img": "https://images.ntvspor.net/images/richarlison-1-475085.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "TRT Haber",
+      "title": "Futbolda ara transfer dönemi başladı",
+      "sum": "Türkiye Futbol Federasyonu Yönetim Kurulunun aldığı karara göre 2026-2027 sezonu ikinci transfer ve tescil dönemi bugün başladı. Ara transfer dönemi 5 Şubat Cuma günü tamamlanacak. Sezonun birinci transfer ve tescil dönemi 22 Haziran ile 4 ",
+      "link": "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
+      "img": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2168000/futbol-topu-trt-spor-2169936.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -654,14 +656,14 @@
     "2027-01-01": {
       "reels": 4,
       "posts": 2,
-      "stories": 3,
+      "stories": 4,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T12:25:13.030162+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "TRT Haber",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1075,6 +1077,16 @@
         "saati"
       ],
       "title": "İşte geliş saati ve forma numarası"
+    },
+    {
+      "ts": 1798800176.8254046,
+      "kw": [
+        "başladı",
+        "dönemi",
+        "futbolda",
+        "transfer"
+      ],
+      "title": "Futbolda ara transfer dönemi başladı"
     }
   ],
   "posted_scores": [
@@ -1131,7 +1143,7 @@
     "1827": 1798741701.7742813,
     "0912": 1798794763.03067,
     "1942": 1798746165.4888663,
-    "1039": 1798713615.6402814,
+    "1039": 1798799984.6739612,
     "1127": 1798716487.61515,
     "2039": 1798749582.4031734,
     "2117": 1798751862.964531,
@@ -1411,6 +1423,10 @@
       [
         1798795827.7,
         "feed"
+      ],
+      [
+        1798800176.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1421,7 +1437,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798793836.4,
+      "ts": 1798799984.7,
       "usage": 30,
       "total": 100
     },
@@ -1536,13 +1552,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı",
-      "s": "Hakan Çalhanoğlu, sezon sonunda sözleşmesi bitecek olan kulübü Inter ile yeni kontrat konusunda anlaşmaya vardı. İtalyan basınında yer alan bilgilere göre, milli futbolcunun sözleşmesi bir yıllık uzatma opsiyonuyla 2030 yılına kadar geçerli",
-      "c": "TRANSFER",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız",
@@ -1885,6 +1894,13 @@
       "s": "Trabzonspor'un yeni transferi Richarlison bugün saat 14.30'da Trabzon'a iniş yapacak. Brezilyalı futbolcu bordo-mavili takımda 22 numaralı formayı giyecek. Kulüp daha önce oyuncuyla 2,5+1 yıllık anlaşma sağlandığını ve Tottenham'a 8 milyon",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Futbolda ara transfer dönemi başladı",
+      "s": "Türkiye Futbol Federasyonu Yönetim Kurulunun aldığı karara göre 2026-2027 sezonu ikinci transfer ve tescil dönemi bugün başladı. Ara transfer dönemi 5 Şubat Cuma günü tamamlanacak. Sezonun birinci transfer ve tescil dönemi 22 Haziran ile 4",
+      "c": "TRANSFER",
+      "src": "TRT Haber"
     }
   ],
   "meta_api_calls": {
@@ -1940,8 +1956,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 36,
-      "other": 19
+      "publish": 39,
+      "other": 21
     }
   },
   "video_specials": {
@@ -2585,8 +2601,8 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 9,
-        "ikinci": 2
+        "onay": 10,
+        "ikinci": 3
       }
     },
     "listeler": [
@@ -2662,6 +2678,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Trabzonspor'un yeni transferi Richarlison bugün 14.30'da Trabzon'a gelecek ve 22 numaralı formayı giyecek"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "Futbolda ara transfer dönemi başladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
