@@ -43,7 +43,8 @@ UA = "MansetOtesiBot/1.0 (GitHub Actions; telifsiz video arayici)"
 WORK_DIR = Path("video_work")
 MUSIC_DIR = Path("music")
 SFX_DIR = Path(__file__).parent / "assets" / "sfx"
-_SPOKEN = re.compile(r"\b(vocals?|voice|speech|spoken|talk(ing)?|sing(ing|er)?|acapella|rap)\b", re.I)
+_SPOKEN = re.compile(r"\b(vocals?|voices?|speech|spoken|talk(ing)?|sing(ing|er)?|a[ck]?ap+el+a|choir|rap|beatbox|scream\w*|"
+                     r"shout\w*|laugh\w*|eerie|creepy|scary|horror|dark|sad)\b", re.I)  # söz ve habere uymayan hava
 MAX_CLIP_BYTES = 45 * 1024 * 1024
 
 # Lisans metinleri (kayıt ve açıklama satırı için)

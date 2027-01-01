@@ -28,7 +28,7 @@ def track(i, **kw):
 
 
 def test_openverse_uygunsuz_parcalari_eler():
-    bad = [track("ses", tags=[{"name": "voice"}]), track("kisa", duration=3000), track("cc-by", license="by"),
+    bad = [track("ses", tags=[{"name": "voice"}]), track("korku", title="eerie acappella looped instrumental"), track("kisa", duration=3000), track("cc-by", license="by"),
            track("baska-site", url="https://example.com/a.mp3"), track("kullanildi")]
     with tempfile.TemporaryDirectory() as d, mock.patch.object(v, "probe_media", return_value={"audio": True}), \
             mock.patch.object(v.requests, "get", side_effect=[R(bad + [track("iyi")]), R()]):
