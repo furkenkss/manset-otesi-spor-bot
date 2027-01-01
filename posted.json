@@ -391,17 +391,11 @@
     "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495",
     "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek",
     "https://www.ntvspor.net/futbol/galeri-asensionun-yerine-kimsenin-tahmin-edemeyecegi-futbolcu-bulundu-21-macta-15-gole-katkisi-var-435727",
-    "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719"
+    "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719",
+    "https://www.aspor.com.tr/basketbol/2027/01/01/barcelonada-paolo-galbiati-donemi-tarihe-gecen-anlasma-imzalandi",
+    "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Anadolu Ajansı",
-      "title": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak",
-      "sum": "Basketbol Süper Ligi'nde 14. hafta karşılaşmalarının programı açıklandı. Haftanın açılış maçında yarın Biotekno Körfez Basket, Pizzabulls Bordo Bandırma'yı ağırlayacak. Mücadele Şehit Polis Recep Topaloğlu Spor Salonu'nda saat 19.00'da başl",
-      "link": "https://www.aa.com.tr/tr/spor/basketbol-super-liginde-14-haftanin-perdesi-yarin-acilacak/4176678",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -580,6 +574,14 @@
       "link": "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719",
       "img": "https://images.ntvspor.net/images/hadj-moussa-110744.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi",
+      "sum": "Barcelona Erkek Basketbol Takımı, başantrenörlük görevine İtalyan çalıştırıcı Paolo Galbiati'yi getirdi. Kulüp, 42 yaşındaki başantrenör ile 30 Haziran 2029'a kadar sözleşme imzaladı. Galbiati, Barcelona tarihinde görev alan ilk İtalyan baş",
+      "link": "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -668,16 +670,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 7,
+      "reels": 8,
       "posts": 4,
       "stories": 7,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T17:33:47.330878+03:00",
+  "last_post_iso": "2027-01-01T18:13:13.204884+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -801,16 +803,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798729070.147688,
-      "kw": [
-        "güncellendi",
-        "harcama",
-        "limitleri",
-        "süper"
-      ],
-      "title": "Süper Lig harcama limitleri güncellendi"
-    },
     {
       "ts": 1798733351.0175526,
       "kw": [
@@ -1108,6 +1100,17 @@
         "çıkacak"
       ],
       "title": "Ve Hadj Moussa'da işlem tamam! Beşiktaş Feyenoord'la da el sıkıştı, kasadan çıkacak rakam belli oldu"
+    },
+    {
+      "ts": 1798816907.299634,
+      "kw": [
+        "barcelona",
+        "başantrenörlüğe",
+        "galbiati",
+        "getirildi",
+        "paolo"
+      ],
+      "title": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi"
     }
   ],
   "posted_scores": [
@@ -1155,7 +1158,7 @@
     "0542": 1798782165.2515075,
     "0612": 1798783968.5556939,
     "1242": 1798807401.997425,
-    "1512": 1798729966.191546,
+    "1512": 1798816393.2094653,
     "1524": 1798730697.2029917,
     "breaking-16": 1798736210.3209524,
     "1642": 1798735373.3919046,
@@ -1193,10 +1196,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798643936.7,
-        "feed"
-      ],
       [
         1798644535.5,
         "story"
@@ -1444,6 +1443,10 @@
       [
         1798814633.9,
         "feed"
+      ],
+      [
+        1798816900.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1458,20 +1461,16 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "2afb81508e",
+    "last_tagset": "545e56d6a0",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798730174.2,
-        "f41fdac1ed879ee6"
-      ],
       [
         1798733350.7,
         "25242bbf73363e09"
@@ -1535,6 +1534,10 @@
       [
         1798814633.9,
         "b3cddde42fa63edd"
+      ],
+      [
+        1798816900.9,
+        "2bda21ed7f7d2a1b"
       ]
     ],
     "cooldown_warmup": true,
@@ -1569,13 +1572,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Efecan Karaca, Erciyes 38 FK'de",
-      "s": "Erciyes 38 FK, SMS Grup Sarıyer'den ayrılan Efecan Karaca ile 1,5 yıllık anlaşmaya vardı. 37 yaşındaki sağ kanat oyuncusunun 2 Ocak'ta Antalya kampına katılarak resmi sözleşme imzalaması ve antrenmanlara başlaması bekleniyor. 3. Lig 3. Grup",
-      "c": "FUTBOL",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Matteo Guendouzi'den Trabzonspor maçı öncesi kupa mesajı",
@@ -1918,6 +1914,13 @@
       "s": "Beşiktaş, Feyenoord forması giyen Hadj Moussa'nın transferi için Hollanda kulübüyle 28 milyon euro karşılığında büyük oranda anlaştı. Görüşmeler ödenecek peşinat ve taksitler üzerinden devam ediyor. Feyenoord'un çarşamba günü devre arası ka",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi",
+      "s": "Barcelona Erkek Basketbol Takımı, başantrenörlük görevine İtalyan çalıştırıcı Paolo Galbiati'yi getirdi. Kulüp, 42 yaşındaki başantrenör ile 30 Haziran 2029'a kadar sözleşme imzaladı. Galbiati, Barcelona tarihinde görev alan ilk İtalyan baş",
+      "c": "BASKETBOL",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -1973,8 +1976,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 71,
-      "other": 32
+      "publish": 75,
+      "other": 33
     }
   },
   "video_specials": {
@@ -2618,8 +2621,8 @@
       },
       "2027-01-01": {
         "engel": 6,
-        "onay": 18,
-        "ikinci": 13,
+        "onay": 19,
+        "ikinci": 14,
         "duzeltme": 1
       }
     },
@@ -2741,6 +2744,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Beşiktaş, Hadj Moussa transferi için Feyenoord ile anlaşma sağladı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2958,10 +2966,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798643971.1,
-        "ok"
-      ],
-      [
         1798647026.7,
         "ok"
       ],
@@ -3079,6 +3083,10 @@
       ],
       [
         1798814671.0,
+        "ok"
+      ],
+      [
+        1798816916.1,
         "ok"
       ]
     ],
