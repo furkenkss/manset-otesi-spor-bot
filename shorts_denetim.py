@@ -21,6 +21,7 @@ from PIL import Image, ImageChops, ImageStat
 import kayit
 import shorts_oyun
 import shorts_siralama
+import site_artigi
 from cizim_denetcisi import _ask, _img_part
 
 FRAMES = 6
@@ -49,6 +50,8 @@ def check_text(meta: dict, item: dict, history=()) -> list:
         out.append("bahis dili")
     if _BAIT_RE.search(title):
         out.append("tık tuzağı başlık")
+    if site_artigi.slogans(title, desc):
+        out.append("slogan cümlesi (işi bitirdi / anlaşma tamam)")
     if len(re.findall(r"#\w+", desc)) > 8:
         out.append("çok fazla etiket")
     if not meta.get("key"):
