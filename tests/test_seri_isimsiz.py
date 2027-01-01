@@ -5,6 +5,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import os
+os.environ["GUNLUK_SERI"] = "1"  # akışta kapalı; kod yolu yine denenir
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gunluk_seri as gs  # noqa: E402
 import isimsiz  # noqa: E402

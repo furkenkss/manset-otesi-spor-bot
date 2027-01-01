@@ -1,5 +1,6 @@
 """Günlük Reels serisi testleri (ağ yok). Çalıştır: python3 tests/test_gunluk_seri.py"""
 import json, os, re, sys
+os.environ["GUNLUK_SERI"] = "1"  # akışta kapalı; kod yolu yine denenir
 from datetime import datetime, timedelta
 from pathlib import Path
 

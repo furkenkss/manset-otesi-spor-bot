@@ -743,7 +743,9 @@ def apply(article: dict, generate=None, fetch_text=full_text) -> bool:
         article["summary"] = new
     if not (_require_words(article, full) and _require_provinces(article, full) and _require_items(article, res, text)):
         return False
-    hook = valid_hook(str(res.get("kanca") or ""), text, str(article.get("title", "")))
+    raw = str(res.get("kanca") or "")
+    hook = valid_hook(raw, text, str(article.get("title", "")))
+    print(f"[KANCA] {hook or 'yok, başlığın tamamı çıkacak'} (yapay zekânın önerisi: {raw[:60]!r})")
     if hook:
         HOOKS[_hook_key(article.get("title", ""))] = hook
     return True

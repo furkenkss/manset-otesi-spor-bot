@@ -122,6 +122,9 @@ def reel(card, music: Path, out_mp4: Path, duration: float, fps: int = 30) -> bo
         if not render(sahne, silent, duration, fps):
             return False
         _mux(silent, music, out_mp4, duration)
+    if sahne.get("theme") is not None:  # özel gün çerçevesi hareketli videonun tamamına
+        import tema
+        tema.video(out_mp4, sahne["theme"])
     return True
 
 
