@@ -168,6 +168,7 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
     if own_music and synth_wav_fn is not None:
         music, rec = work / "kart_sentez.wav", None
         synth_wav_fn(music, total)
+        video_reels.add_sfx(music)
     else:
         music = work / "kart_muzik.m4a"
         rec = video_reels.prepare_music(music, total, synth_wav_fn=synth_wav_fn, data=data, profile=profile)
