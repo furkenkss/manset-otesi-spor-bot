@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2027-01-01",
-  "toplam": 5,
+  "toplam": 10,
   "guclu": 2
  },
  "bakilan": {
@@ -146,6 +146,20 @@
   "18142497328642089": {
    "gun": "2027-01-01",
    "sorun": []
+  },
+  "18133771645852600": {
+   "gun": "2026-12-31",
+   "sorun": []
+  },
+  "18147879997723017": {
+   "gun": "2026-12-31",
+   "sorun": [
+    "bozuk"
+   ]
+  },
+  "18138813991665922": {
+   "gun": "2026-12-31",
+   "sorun": []
   }
  },
  "gunler": {
@@ -201,9 +215,11 @@
    }
   },
   "2026-12-31": {
-   "denetlenen": 8,
-   "kacan": 0,
-   "turler": {}
+   "denetlenen": 11,
+   "kacan": 1,
+   "turler": {
+    "bozuk": 1
+   }
   },
   "2027-01-01": {
    "denetlenen": 4,
@@ -251,6 +267,11 @@
    "gun": "2026-12-30",
    "tur": "bilgi_yok",
    "ne": "Haberin içeriği başlıkta zaten verilmiş, açıklama kısmında yeni bir somut bilgi sunulmuyor."
+  },
+  {
+   "gun": "2026-12-31",
+   "tur": "bozuk",
+   "ne": "Görselin alt kısmındaki metin kutusunda 'ZİRAAT TÜRKİYE KUPASI ŞAMPİYONU - FIN' ifadesi kesik ve yarım kalmış."
   }
  ],
  "rapor_gunu": "2027-01-01"
