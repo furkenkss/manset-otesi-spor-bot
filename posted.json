@@ -809,19 +809,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798736338.4327557,
-      "kw": [
-        "beklenmeyen",
-        "courtois",
-        "hafta",
-        "madrid",
-        "real",
-        "sakatlık",
-        "thibaut"
-      ],
-      "title": "Real Madrid'de beklenmeyen sakatlık! Thibaut Courtois 3 hafta yok"
-    },
-    {
       "ts": 1798738546.1855867,
       "kw": [
         "basın",
@@ -1210,7 +1197,8 @@
     "breaking-20": 1798750615.2425377,
     "1739": 1798738785.6846945,
     "breaking-22": 1798757826.167114,
-    "breaking-07": 1798789823.6186435
+    "breaking-07": 1798789823.6186435,
+    "breaking-17": 1798823055.8497078
   },
   "daily_report_sent": "2026-12-31",
   "account_guard": {
