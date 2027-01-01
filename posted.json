@@ -394,17 +394,10 @@
     "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719",
     "https://www.aspor.com.tr/basketbol/2027/01/01/barcelonada-paolo-galbiati-donemi-tarihe-gecen-anlasma-imzalandi",
     "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
-    "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513"
+    "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513",
+    "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671"
   ],
   "today_items": [
-    {
-      "category": "TÜRKİYE KUPASI",
-      "source": "Anadolu Ajansı",
-      "title": "Trabzonspor 2026'yı kupayla kapatıyor",
-      "sum": "Trabzonspor, Ziraat Türkiye Kupası finalinde TÜMOSAN Konyaspor'u Antalya'da 2-1 yenerek şampiyon oldu. Karadeniz ekibi, 18. finalinde 10. kez kupa sevinci yaşarken bu başarıyı 5 sezon aradan sonra teknik direktör Fatih Tekke yönetiminde eld",
-      "link": "https://www.aa.com.tr/tr/spor/trabzonspor-2026yi-kupayla-kapatiyor/4176582",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -584,6 +577,15 @@
       "link": "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/ekran-resmi-20270101-174238png-y6YT_35LgUKqxErxjPbdNg.png",
       "d": "2027-01-01"
+    },
+    {
+      "category": "NBA",
+      "source": "CNN Türk Spor",
+      "title": "NBA'de yılın takası: Anthony Davis, Golden State Warriors'ta",
+      "title_orig": "NBA'de yılın takası! Anthony Davis, Golden State Warriors'ta",
+      "sum": "Amerikan Basketbol Ligi'nde Golden State Warriors ile Washington Wizards arasında takas gerçekleşti. Golden State Warriors, 33 yaşındaki Anthony Davis'i kadrosuna kattı. Washington Wizards ise Draymond Green, Kristaps Porzingis ve Moses Moo",
+      "link": "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -672,16 +674,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 8,
+      "reels": 9,
       "posts": 5,
       "stories": 9,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T18:13:13.204884+03:00",
+  "last_post_iso": "2027-01-01T19:42:51.580974+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1115,6 +1117,19 @@
         "trabzonspor"
       ],
       "title": "Kojo Oppong’dan Süper Kupa açıklaması! ‘Trabzonspor maçı zor olacak’"
+    },
+    {
+      "ts": 1798822164.4411364,
+      "kw": [
+        "anthony",
+        "davis",
+        "golden",
+        "state",
+        "takası",
+        "warriors",
+        "yılın"
+      ],
+      "title": "NBA'de yılın takası! Anthony Davis, Golden State Warriors'ta"
     }
   ],
   "posted_scores": [
@@ -1165,7 +1180,7 @@
     "1512": 1798816393.2094653,
     "1524": 1798817088.158957,
     "breaking-16": 1798736210.3209524,
-    "1642": 1798735373.3919046,
+    "1642": 1798821771.5855277,
     "0742": 1798789389.9720454,
     "1727": 1798738062.7472317,
     "1827": 1798741701.7742813,
@@ -1200,14 +1215,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798647021.0,
-        "feed"
-      ],
-      [
-        1798649330.8,
-        "feed"
-      ],
       [
         1798652224.8,
         "story"
@@ -1459,6 +1466,10 @@
       [
         1798819812.5,
         "story"
+      ],
+      [
+        1798822157.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1473,24 +1484,16 @@
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "e51d90495a",
+    "last_tagset": "55cff6b861",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798733350.7,
-        "25242bbf73363e09"
-      ],
-      [
-        1798735666.2,
-        "de28c62c561132a2"
-      ],
       [
         1798739632.2,
         "072523ae0d3f6845"
@@ -1554,6 +1557,10 @@
       [
         1798819706.5,
         "358abb412137b095"
+      ],
+      [
+        1798822157.4,
+        "53090bb8f702fc92"
       ]
     ],
     "cooldown_warmup": true,
@@ -1588,13 +1595,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Gençlerbirliği, orta saha oyuncusu Morten Bjorlo ile 2,5 yıllık sözleşme imzaladı",
-      "s": "Gençlerbirliği, 31 yaşındaki Norveçli orta saha oyuncusu Morten Bjorlo'yu kadrosuna kattı. Kulüp, Bjorlo ile 1 yılı opsiyonlu olmak üzere 2,5 yıllık sözleşme imzaladı. Bjorlo, 2026-27 sezonunun ilk yarısında Tromso IL formasıyla çıktığı 14",
-      "c": "TRANSFER",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-30",
       "t": "Javier Bardem'den Arda Güler övgüsü",
@@ -1937,6 +1937,13 @@
       "s": "Fenerbahçeli futbolcu Kojo Oppong, Antalya kampında Fenerbahçe Televizyonu'na açıklamalarda bulundu. Oppong, Süper Kupa yarı finalinde karşılaşacakları Trabzonspor'un iyi bir takım olduğunu ve maçın zor geçeceğini belirtti. Bu yıl da Süper",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "NBA'de yılın takası: Anthony Davis, Golden State Warriors'ta",
+      "s": "Amerikan Basketbol Ligi'nde Golden State Warriors ile Washington Wizards arasında takas gerçekleşti. Golden State Warriors, 33 yaşındaki Anthony Davis'i kadrosuna kattı. Washington Wizards ise Draymond Green, Kristaps Porzingis ve Moses Moo",
+      "c": "NBA",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1992,8 +1999,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 85,
-      "other": 37
+      "publish": 91,
+      "other": 38
     }
   },
   "video_specials": {
@@ -2637,8 +2644,8 @@
       },
       "2027-01-01": {
         "engel": 7,
-        "onay": 22,
-        "ikinci": 18,
+        "onay": 23,
+        "ikinci": 19,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 1
@@ -2796,6 +2803,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "NBA'de yılın takası: Anthony Davis, Golden State Warriors'ta"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3018,14 +3030,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798647026.7,
-        "ok"
-      ],
-      [
-        1798649349.7,
-        "ok"
-      ],
-      [
         1798652936.9,
         "ok"
       ],
@@ -3143,6 +3147,10 @@
       ],
       [
         1798819816.3,
+        "ok"
+      ],
+      [
+        1798822173.3,
         "ok"
       ]
     ],
