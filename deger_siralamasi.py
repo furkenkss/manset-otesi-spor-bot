@@ -30,7 +30,8 @@ GROUND, MAX_H = 1370, 800         # kulelerin tabanı ve en yüksek kule (sıfı
 SLOT, TOWER, LOGO = 262, 222, 176
 FOCUS_X = 640                      # sıradaki kulenin ekrandaki yeri
 HOOK = 2.0
-TABLE_LEN = 7.0
+# Studio ölçümü (2.01.2027): izleyicinin yarıya yakını zirve belli olup liste gelince çıkıyor; kapanış kısa tutulur
+PEAK_HOLD, TABLE_LEN = 1.7, 3.5
 
 
 def load(path=DATA_PATH) -> dict:
@@ -89,7 +90,7 @@ def clock(count: int = COUNT) -> tuple[list, float, float]:
         times.append(t)
         rank = count - k
         t += .5 if rank > 11 else .72 if rank > 4 else 1.2
-    table = times[-1] + 2.9
+    table = times[-1] + PEAK_HOLD
     return times, table, table + TABLE_LEN
 
 
