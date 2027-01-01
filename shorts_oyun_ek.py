@@ -124,7 +124,7 @@ def pick_logoquiz(history, now_tr: datetime) -> dict | None:
 # ---------------------------------------------------------------- logo bilmece: sahne
 CREAM, INK = (246, 240, 226), (28, 30, 46)
 _LEVELS = (("KOLAY", (34, 160, 90)), ("ORTA", (235, 160, 20)), ("ZOR", (232, 98, 36)), ("EFSANE", (196, 38, 70)))
-_INTRO, _ASK, _SHOW, _OUTRO, CARD = .5, 5.0, 1.7, 3.0, 720
+_INTRO, _ASK, _SHOW, _OUTRO, CARD = .3, 4.0, 1.2, 2.6, 720
 
 
 def _veils(logo, level: int) -> list:
@@ -216,7 +216,7 @@ def logoquiz_scene(item: dict) -> tuple:
             d.rounded_rectangle([60, 1200, 1020, 1330], 40, fill=color)
             o._text(d, 540, 1265, teams[r], 84, maxw=880)
         else:
-            step = min(4, int(u))
+            step = min(4, int(u * 5 / _ASK))
             img.paste(veils[r][step], (left, top))
             if u >= _ASK - 3:
                 left_s = _ASK - u
@@ -236,7 +236,7 @@ def logoquiz_scene(item: dict) -> tuple:
         t0 = _INTRO + r * round_len
         root = (262, 294, 330, 349)[r]
         for n in range(5):  # her netleşme adımı bir nota yükselir
-            a.tone(t0 + n, root * 2 ** (n * 2 / 12), .4, .2, 9, .15)
+            a.tone(t0 + n * _ASK / 5, root * 2 ** (n * 2 / 12), .4, .2, 9, .15)
         for n in range(int(_ASK * 2)):  # saat tıkırtısı
             _noise(a, t0 + n * .5, .035, .12 if n % 2 else .08, 2 if n % 2 else 5, 11, False)
         for n in range(3):
@@ -248,7 +248,7 @@ def logoquiz_scene(item: dict) -> tuple:
 
 
 # ---------------------------------------------------------------- ortak kulüp: içerik (furkan 27.12.2026: yeni türler)
-COMMON_ROUNDS, _C_NAMES, _C_THINK, _C_SHOW = 3, 1.0, 4.0, 2.0
+COMMON_ROUNDS, _C_NAMES, _C_THINK, _C_SHOW = 3, .6, 3.0, 1.5
 CLUB_DAYS = 30
 
 
@@ -332,7 +332,7 @@ def common_scene(item: dict) -> tuple:
         o._text(d, 540, 272, f"Soru {n + 1} / {len(rounds)}", 44, YELLOW, "Bold")
         for i, name in enumerate(r["players"]):
             y = 370 + 190 * i
-            k = o._back((u - i * _C_NAMES) / .3) if u >= i * _C_NAMES else 0
+            k = o._back((u - i * _C_NAMES + .3) / .3) if u >= i * _C_NAMES else 0  # ilk isim ilk karede
             if k <= 0:
                 d.rounded_rectangle([60, y, 1020, y + 160], 34, outline=(40, 90, 105), width=4)
                 continue
@@ -351,7 +351,7 @@ def common_scene(item: dict) -> tuple:
             o._text(d, 540, 1385, r["club"], 80, DARK, maxw=900)
         return img
 
-    a = o._Audio(end + 3.2)
+    a = o._Audio(end + 2.6)
     for n in range(len(rounds)):
         t0 = n * length
         for i in range(3):
@@ -367,7 +367,7 @@ def common_scene(item: dict) -> tuple:
 
 
 # ---------------------------------------------------------------- hangisi daha değerli: içerik
-VALUE_ROUNDS, _V_ASK, _V_SHOW = 5, 3.2, 2.0
+VALUE_ROUNDS, _V_ASK, _V_SHOW = 5, 3.0, 1.6
 _MIN_GAP = 1.06  # bundan yakın değerler sorulmaz: güncellemede sıra değişebilir
 
 
@@ -456,7 +456,7 @@ def value_scene(item: dict) -> tuple:
             o._text(d, 540, 1540, f"Kaynak: {item['source']}", 30, o.MUTED, "SemiBold")
         return img
 
-    a = o._Audio(end + 3.2)
+    a = o._Audio(end + 2.6)
     for n in range(len(rounds)):
         t0 = n * length
         a.whoosh(t0, .35)

@@ -59,7 +59,7 @@ k.add_hook(video, "game", item)
 
 def pixel(t):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(t), "-i", str(video), "-frames:v", "1", str(tmp / "f.png")], check=True)
-    return Image.open(tmp / "f.png").convert("RGB").getpixel((60, 960))
+    return Image.open(tmp / "f.png").convert("RGB").getpixel((60, 1300))
 
 
 check(pixel(0)[0] > 150 and pixel(2)[0] < 40, "kanca ilk karede görünür, sonra kalkar")
