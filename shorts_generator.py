@@ -56,7 +56,7 @@ WIDTH = 1080
 HEIGHT = 1920
 FPS = 24
 SAFE_BOTTOM = 1560  # altı YouTube Shorts arayüzü (başlık, kanal adı) kapatır
-COUNTDOWN_SECONDS = max(4, int(os.environ.get("SHORTS_QUIZ_SECONDS", "6")))
+COUNTDOWN_SECONDS = max(4, int(os.environ.get("SHORTS_QUIZ_SECONDS", "4")))
 EDGE_VOICE = os.environ.get("SHORTS_TTS_VOICE", "tr-TR-AhmetNeural")
 GEMINI_TTS_VOICE = os.environ.get("SHORTS_GEMINI_TTS_VOICE", "Orus")
 # gemini-2.5-flash-preview-tts 17.11.2026'da kapandı
@@ -818,7 +818,7 @@ def build_quiz_short(
         opt_speech = ", ".join(f"{letters[i]} {o}" for i, o in enumerate(options[:4]))
         q_audio, a_audio = _voice_all([
             f"{question} Şıklar: {opt_speech}.",
-            f"Doğru cevap: {letters[correct_index]} şıkkı, {options[correct_index]}. {fact} Kaç saniyede bildin, yorumlara yaz!",
+            f"Doğru cevap: {letters[correct_index]} şıkkı, {options[correct_index]}. {fact}",
         ], tmp_dir)
 
         q_dur = _probe_duration(q_audio) if q_audio else 3.5

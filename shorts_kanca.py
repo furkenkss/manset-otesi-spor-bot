@@ -44,7 +44,7 @@ def texts(kind: str, item: dict) -> tuple:
             return f"{item['home']} - {item['away']}: TARAFINI SEÇ!", "TOP SİMÜLASYONU"
         return "TAKIMIN KAÇINCI SIRADA?", f"{kapak.tr_upper(item.get('league', ''))} ZİRVE YARIŞI"
     if kind == "quiz":
-        return "6 SANİYEN VAR!", "SPOR QUİZİ"
+        return "4 SANİYEN VAR!", "SPOR QUİZİ"
     if kind == "ranking":
         return {"puan": "TAKIMIN KAÇINCI SIRADA?", "gol": "GOL KRALI KİM?"}.get(item.get("board"), "ZİRVEDE KİM VAR?"), "SIRALAMA"
     return {"match": ("SENCE KİM KAZANIR?", "BÜYÜK MAÇ"), "history": ("BUNU HATIRLIYOR MUSUN?", "TARİHTE BUGÜN"),
@@ -81,8 +81,10 @@ def _banner(headline: str, chip: str) -> Image.Image:
     return img
 
 
-def add_hook(video, kind: str, item: dict, center: int = 960) -> None:
+def add_hook(video, kind: str, item: dict, center: int = 0) -> None:
     """Videonun başına kanca bandını bindirir; olmazsa video olduğu gibi kalır."""
+    # Oyun ve quizde bant aşağıda durur: ilk karede görünen kulüp, isim ve şıkları örtmesin
+    center = center or (1300 if kind in ("game", "quiz") else 960)
     if kind == "game" and item.get("type") in ("rules", "blind", "memory"):
         return  # bu sahneler kendi dolu ekran kancasıyla açılır
     try:
