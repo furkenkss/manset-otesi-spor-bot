@@ -374,18 +374,10 @@
     "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312",
     "https://www.fotospor.com.tr/basketbol/hidayet-turkoglundan-yeni-yil-mesaji-720639",
     "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahcede-yaprak-dokumu-4-futbolcuyla-daha-yollar-ayriliyor",
-    "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede"
+    "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
+    "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı",
-      "sum": "Kocaelispor, sol bek Muharrem Cinan ile sözleşmesini karşılıklı olarak feshetti. Yapılan açıklamaya göre Muharrem Cinan kulübe net 4 milyon TL fesih bedeli ödeyecek. Futbolcu ayrıca 3 milyon 500 bin TL tutarındaki maaş ve maç başı alacaklar",
-      "link": "https://www.aspor.com.tr/kocaelispor/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi",
-      "img": "https://iaaspr.tmgrup.com.tr/970633/1200/1200/131/0/580/450?u=https://iaspr.tmgrup.com.tr/2026/12/31/kocaelispor-muharrem-cinan-ile-yollarini-ayirdi-1798712279080.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "TÜRKİYE KUPASI",
       "source": "Fotospor",
@@ -559,6 +551,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
       "img": "https://iaaspr.tmgrup.com.tr/973516/1200/1200/129/0/662/532?u=https://iaspr.tmgrup.com.tr/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede-1798754804756.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Manchester United'dan ayrılan JJ Gabriel Real Madrid'e transfer oldu",
+      "title_orig": "İngiliz yeteneğin yeni adresi belli oldu",
+      "sum": "Manchester United altyapısında oynayan 16 yaşındaki JJ Gabriel, Kırmızı Şeytanlar'a veda videosu ile gündeme gelmişti. Geçen sezondan beri İngiliz ekibinden ayrılma planları yapan genç futbolcu sonunda isteğini gerçekleştirdi. Real Madrid, ",
+      "link": "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
+      "img": "https://images.ntvspor.net/images/jj-gabriel-809303.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -648,15 +650,15 @@
     },
     "2027-01-01": {
       "reels": 3,
-      "posts": 0,
+      "posts": 1,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T08:42:45.248015+03:00",
+  "last_post_iso": "2027-01-01T09:33:46.533416+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1074,6 +1076,16 @@
         "özbek"
       ],
       "title": "Galatasaray'da yılın ilk çileği Marcus Rashford! Dursun Özbek devrede"
+    },
+    {
+      "ts": 1798785431.529938,
+      "kw": [
+        "adresi",
+        "belli",
+        "ngiliz",
+        "yeteneğin"
+      ],
+      "title": "İngiliz yeteneğin yeni adresi belli oldu"
     }
   ],
   "posted_scores": [
@@ -1146,7 +1158,7 @@
     "2022": 1798748564.4067898,
     "2137": 1798753080.3940773,
     "2223": 1798755832.5996206,
-    "0633": 1798698829.4009807,
+    "0633": 1798785226.5384407,
     "0724": 1798701909.8069944,
     "1212": 1798719176.8158095,
     "1603": 1798733050.811378,
@@ -1158,10 +1170,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798611439.2,
-        "feed"
-      ],
       [
         1798612792.1,
         "feed"
@@ -1417,6 +1425,10 @@
       [
         1798782403.3,
         "feed"
+      ],
+      [
+        1798785431.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1431,24 +1443,16 @@
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "e895b8d589",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798696049.5,
-        "283fe5679c7ca536"
-      ],
-      [
-        1798697919.9,
-        "44715362ce2bad1d"
-      ],
       [
         1798699064.9,
         "42e85ba781855ee5"
@@ -1516,6 +1520,10 @@
       [
         1798782403.3,
         "f61a38cf5cde06fb"
+      ],
+      [
+        1798785431.2,
+        "cd10494b3c096c77"
       ]
     ],
     "cooldown_warmup": true,
@@ -1550,13 +1558,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi",
-      "s": "Eyüpspor'un yeni sportif direktörü Zafer Turan oldu. Kulüp, Zafer Turan'ın takımın yeniden yapılandırılması sürecinde teknik heyet ve scout ekibiyle koordineli çalışacağını açıkladı. Eyüpspor, Süper Lig'in 16 hafta süren ilk bölümünü 4 puan",
-      "c": "SÜPER LİG",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-30",
       "t": "Manchester City, Everton deplasmanında takıldı. Zirve yarışında fark 3 puan",
@@ -1899,6 +1900,13 @@
       "s": "Galatasaray, Manchester United'dan ayrılmaya hazırlanan Marcus Rashford'u transfer etmek için harekete geçti. Yönetim, 29 yaşındaki İngiliz futbolcuyu yeni yılda zorunlu satın alma opsiyonuyla kadroya katmayı planlıyor.",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Manchester United'dan ayrılan JJ Gabriel Real Madrid'e transfer oldu",
+      "s": "Manchester United altyapısında oynayan 16 yaşındaki JJ Gabriel, Kırmızı Şeytanlar'a veda videosu ile gündeme gelmişti. Geçen sezondan beri İngiliz ekibinden ayrılma planları yapan genç futbolcu sonunda isteğini gerçekleştirdi. Real Madrid,",
+      "c": "AVRUPA",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1954,8 +1962,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 17,
-      "other": 12
+      "publish": 21,
+      "other": 13
     }
   },
   "video_specials": {
@@ -2599,7 +2607,7 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 4
+        "onay": 5
       }
     },
     "listeler": [
@@ -2638,6 +2646,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Manchester United'dan ayrılan JJ Gabriel Real Madrid'e transfer oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2855,14 +2868,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798609730.5,
-        "ok"
-      ],
-      [
-        1798611442.9,
-        "ok"
-      ],
-      [
         1798612795.7,
         "ok"
       ],
@@ -2984,6 +2989,10 @@
       ],
       [
         1798782417.3,
+        "ok"
+      ],
+      [
+        1798785434.6,
         "ok"
       ]
     ],
