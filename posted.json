@@ -396,19 +396,10 @@
     "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
     "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513",
     "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671",
-    "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi"
+    "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi",
+    "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Fotomaç",
-      "title": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor",
-      "title_orig": "Beşiktaş ve Fenerbahçe'den çifte transfer operasyonu! Nicolo Cambiaghi ve Riccardo Orsolini…",
-      "sum": "Beşiktaş ve Fenerbahçe, İtalya'nın Bologna kulübünde forma giyen kanat oyuncuları Nicolo Cambiaghi ve Riccardo Orsolini ile ilgileniyor. İtalyan basınında yer alan iddiaya göre sarı-lacivertliler 26 yaşındaki Cambiaghi'yi kadrosuna katmak i",
-      "link": "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini",
-      "img": "https://iaftm.tmgrup.com.tr/12ee7a/1200/675/0/0/659/370?u=https://iftm.tmgrup.com.tr/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini-1798740562590.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -586,6 +577,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi",
       "img": "https://iaaspr.tmgrup.com.tr/afe6ca/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi-1798822732765.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "Sözcü Spor",
+      "title": "Arda Güler’i isyan ettiren olay ‘Çöllere getirdiler, internet yok’",
+      "title_orig": "Arda Güler’i isyan ettiren olay! ‘Çöllere getirdiler, internet yok’",
+      "sum": "Real Madrid forması giyen Arda Güler, Candaş Tolga Işık'ın sunduğu KAFA Sports'taki yeni yıl programına gecikmesini esprili bir dille açıkladı. Programda \"Çöllere getirdiler ya, internet yok, bir şey yok\" ifadelerini kullanan Güler, arkasın",
+      "link": "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/depophotos19287635jpg-tsWgdT_2U0CRxhszDWEnag.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -676,14 +677,14 @@
     "2027-01-01": {
       "reels": 9,
       "posts": 6,
-      "stories": 9,
+      "stories": 10,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T20:27:41.590930+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Sözcü Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -803,23 +804,12 @@
       "story_mac|23:00|leeds united|everton",
       "matchday",
       "daily_fixture_noon",
-      "weekend_guide"
+      "weekend_guide",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798738546.1855867,
-      "kw": [
-        "basın",
-        "belözoğlu",
-        "emre",
-        "kutladı",
-        "mensuplarının",
-        "yılını"
-      ],
-      "title": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı"
-    },
     {
       "ts": 1798739641.2602806,
       "kw": [
@@ -1130,6 +1120,20 @@
         "yıllar"
       ],
       "title": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı"
+    },
+    {
+      "ts": 1798825328.391937,
+      "kw": [
+        "arda",
+        "ettiren",
+        "getirdiler",
+        "güler",
+        "internet",
+        "isyan",
+        "olay",
+        "çöllere"
+      ],
+      "title": "Arda Güler’i isyan ettiren olay! ‘Çöllere getirdiler, internet yok’"
     }
   ],
   "posted_scores": [
@@ -1196,7 +1200,7 @@
     "breaking-10": 1798801009.1500435,
     "1139": 1798803584.6994545,
     "breaking-12": 1798808224.1107783,
-    "1732": 1798738379.5939398,
+    "1732": 1798824776.810392,
     "breaking-18": 1798741367.620989,
     "1834": 1798742098.5102758,
     "2022": 1798748564.4067898,
@@ -1216,10 +1220,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798652224.8,
-        "story"
-      ],
       [
         1798652921.6,
         "feed"
@@ -1475,6 +1475,10 @@
       [
         1798824729.5,
         "feed"
+      ],
+      [
+        1798825327.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1604,13 +1608,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
-      "s": "İspanya LaLiga ekiplerinden Sevilla, Trabzonspor forması giyen Sidny Lopes Cabral ile ilgileniyor ve transfer için bordo-mavililerle ilk teması kurdu. Sevilla, sol bek ve sağ bekte oynayabilen 24 yaşındaki futbolcuyu kiralık istiyor. Trabzo",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Fenerbahçe Tarfin: - Nesibe Aydın Okulları: 64-65 (Maç sonucu-yazılı özet)",
@@ -1953,6 +1950,13 @@
       "s": "Galatasaray'ın kalecisi Fernando Muslera, bir internet programında Türkiye'ye transfer sürecini ve Fenerbahçe derbilerinde yaşadıklarını anlattı. Muslera, sarı-kırmızılı takıma transfer olurken o dönem Fenerbahçe'de oynayan Diego Lugano'yu",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Arda Güler’i isyan ettiren olay ‘Çöllere getirdiler, internet yok’",
+      "s": "Real Madrid forması giyen Arda Güler, Candaş Tolga Işık'ın sunduğu KAFA Sports'taki yeni yıl programına gecikmesini esprili bir dille açıkladı. Programda \"Çöllere getirdiler ya, internet yok, bir şey yok\" ifadelerini kullanan Güler, arkasın",
+      "c": "AVRUPA",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -2008,8 +2012,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 95,
-      "other": 40
+      "publish": 98,
+      "other": 41
     }
   },
   "video_specials": {
@@ -2652,12 +2656,12 @@
         }
       },
       "2027-01-01": {
-        "engel": 7,
-        "onay": 24,
-        "ikinci": 20,
+        "engel": 8,
+        "onay": 25,
+        "ikinci": 22,
         "duzeltme": 1,
         "yeniden": {
-          "try_special_post_or_story|": 1
+          "try_special_post_or_story|": 2
         }
       }
     },
@@ -2822,6 +2826,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "Arda Güler’i isyan ettiren olay ‘Çöllere getirdiler, internet yok’"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
