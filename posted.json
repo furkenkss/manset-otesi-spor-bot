@@ -653,7 +653,7 @@
     "2027-01-01": {
       "reels": 3,
       "posts": 2,
-      "stories": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -776,26 +776,13 @@
       "nba_fixture_night"
     ],
     "2027-01-01": [
-      "nba_results"
+      "nba_results",
+      "story_mac|23:00|leeds united|everton",
+      "matchday"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798702168.9618368,
-      "kw": [
-        "avrupa",
-        "bakmadı",
-        "bile",
-        "fenerbahçe",
-        "futbolcu",
-        "girdi",
-        "kulüpleri",
-        "sıraya",
-        "yüzüne"
-      ],
-      "title": "Fenerbahçe yüzüne bile bakmadı, Avrupa kulüpleri o futbolcu için sıraya girdi"
-    },
     {
       "ts": 1798708568.603848,
       "kw": [
@@ -1143,7 +1130,7 @@
     "1524": 1798730697.2029917,
     "breaking-16": 1798736210.3209524,
     "1642": 1798735373.3919046,
-    "0742": 1798702980.070822,
+    "0742": 1798789389.9720454,
     "1727": 1798738062.7472317,
     "1827": 1798741701.7742813,
     "0912": 1798708381.3171866,
@@ -1176,10 +1163,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798616743.6,
-        "story"
-      ],
       [
         1798619202.3,
         "story"
@@ -1431,6 +1414,10 @@
       [
         1798788568.7,
         "feed"
+      ],
+      [
+        1798789590.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1964,8 +1951,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 25,
-      "other": 15
+      "publish": 29,
+      "other": 16
     }
   },
   "video_specials": {
@@ -2609,7 +2596,7 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 6
+        "onay": 7
       }
     },
     "listeler": [
@@ -2625,6 +2612,12 @@
           "suns121102knickssuns121102knicks",
           "thunder114109heatthunder114109heat",
           "timberwolves114123nuggetstimberwolves114123nuggets"
+        ]
+      },
+      {
+        "gun": "2027-01-01",
+        "maclar": [
+          "leedsunitedevertonleedsunitedeverton"
         ]
       }
     ],
@@ -2658,6 +2651,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
