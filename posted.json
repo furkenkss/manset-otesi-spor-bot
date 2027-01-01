@@ -387,19 +387,10 @@
     "https://www.fotospor.com.tr/spor-toto-super-lig/resmi-aciklama-geldi-nicky-hayen-kasimpasa-icin-istanbula-geliyor-720659",
     "https://www.ntvspor.net/futbol/galeri-hull-citynin-futbolcusu-2-haftadir-sirra-kadem-basti-jakirovic-didik-didik-onu-ariyor-435733",
     "https://www.aa.com.tr/tr/spor/antalyada-kis-doneminde-1650-futbol-takiminin-kamp-yapmasi-bekleniyor/4177762",
-    "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806"
+    "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806",
+    "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495"
   ],
   "today_items": [
-    {
-      "category": "RESMİ TRANSFER",
-      "source": "Sözcü Spor",
-      "title": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu",
-      "title_orig": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu",
-      "sum": "Trabzonspor, futbolcusu Umut Nayir'in Gençlerbirliği'ne kesin transfer olduğunu duyurdu. KAP'a yapılan açıklamaya göre Gençlerbirliği, sözleşme fesih bedeli olarak KDV dahil 19.800.000 TL ödeme yapacak. Umut Nayir, Trabzonspor formasıyla çı",
-      "link": "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/ekran-resmi-20271231-174425png-SO4iI2lRN0OQ5BR9sKepaA.png",
-      "d": "2026-12-31"
-    },
     {
       "category": "AVRUPA",
       "source": "Sözcü Spor",
@@ -575,6 +566,16 @@
       "sum": "Childress, AA muhabirine eski takım arkadaşı TBF Başkanı Hidayet Türkoğlu, Türk basketbolu ve milli basketbolcu Alperen Şengün hakkındaki görüşlerini paylaştı. NBA ekiplerinden Phoenix Suns'ta Hidayet Türkoğlu ile takım arkadaşlığı yapan Ch",
       "link": "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Trabzonspor Chibuike Nwaiwu için gelen 40 milyon euroluk transfer teklifini reddetti",
+      "title_orig": "Trabzonspor Türk futbol tarihine geçecek dev teklifi reddetti! Yıldız futbolcu için servet önerdiler",
+      "sum": "Trabzonspor, oyuncusu Chibuike Nwaiwu için bonuslarla birlikte yapılan 40 milyon euroluk transfer teklifini kabul etmedi. Bordo-mavili kulüp, oyuncuyla yola devam etmek istediği için ayrılığa onay vermedi. Fulham başta olmak üzere Premier L",
+      "link": "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/trabzonsporreisilekayipsizilerliyor486133media3jpg-VTsaw7klSEejJOTFZnGc9g.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -663,16 +664,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 6,
+      "reels": 7,
       "posts": 3,
       "stories": 6,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T15:43:21.993897+03:00",
+  "last_post_iso": "2027-01-01T16:24:48.872932+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "NBA",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1093,6 +1094,23 @@
         "övgü"
       ],
       "title": "ABD'li eski basketbolcu Josh Childress'tan Hidayet Türkoğlu'na övgü"
+    },
+    {
+      "ts": 1798810324.0380845,
+      "kw": [
+        "futbol",
+        "futbolcu",
+        "geçecek",
+        "reddetti",
+        "servet",
+        "tarihine",
+        "teklifi",
+        "trabzonspor",
+        "türk",
+        "yıldız",
+        "önerdiler"
+      ],
+      "title": "Trabzonspor Türk futbol tarihine geçecek dev teklifi reddetti! Yıldız futbolcu için servet önerdiler"
     }
   ],
   "posted_scores": [
@@ -1133,7 +1151,7 @@
     "breaking-04": 1798779402.918189,
     "0504": 1798779899.803117,
     "breaking-06": 1798786612.392782,
-    "1324": 1798723519.054619,
+    "1324": 1798809888.8779798,
     "breaking-14": 1798729016.878483,
     "1427": 1798727264.2669108,
     "1912": 1798744362.0526907,
@@ -1178,10 +1196,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798637380.3,
-        "feed"
-      ],
       [
         1798641131.3,
         "story"
@@ -1429,6 +1443,10 @@
       [
         1798809556.2,
         "story"
+      ],
+      [
+        1798810313.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1443,20 +1461,16 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "b51114298f",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798721476.2,
-        "1db36b096f4d027e"
-      ],
       [
         1798724063.3,
         "044d475aa7614690"
@@ -1524,6 +1538,10 @@
       [
         1798807700.8,
         "d7ce2eb437c7f9b2"
+      ],
+      [
+        1798810313.7,
+        "7158720bb31e47a5"
       ]
     ],
     "cooldown_warmup": true,
@@ -1556,15 +1574,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_out",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Brezilya takımlarından Santos'un kalecisi Diogenes, tekne kazasında hayatını kaybetti",
-      "s": "Brezilya Ligi takımlarından Santos'un 25 yaşındaki kalecisi Diogenes, geçirdiği tekne kazasında yaşamını yitirdi. Brezilya'nın Armação dos Búzios kentinde tatilde olduğu sırada meydana gelen kazada, kaleci Diogenes ile birlikte annesi, 11 a",
-      "c": "FUTBOL",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
@@ -1907,6 +1918,13 @@
       "s": "Childress, AA muhabirine eski takım arkadaşı TBF Başkanı Hidayet Türkoğlu, Türk basketbolu ve milli basketbolcu Alperen Şengün hakkındaki görüşlerini paylaştı. NBA ekiplerinden Phoenix Suns'ta Hidayet Türkoğlu ile takım arkadaşlığı yapan Ch",
       "c": "NBA",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Trabzonspor Chibuike Nwaiwu için gelen 40 milyon euroluk transfer teklifini reddetti",
+      "s": "Trabzonspor, oyuncusu Chibuike Nwaiwu için bonuslarla birlikte yapılan 40 milyon euroluk transfer teklifini kabul etmedi. Bordo-mavili kulüp, oyuncuyla yola devam etmek istediği için ayrılığa onay vermedi. Fulham başta olmak üzere Premier L",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -1962,8 +1980,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 58,
-      "other": 28
+      "publish": 62,
+      "other": 29
     }
   },
   "video_specials": {
@@ -2607,8 +2625,8 @@
       },
       "2027-01-01": {
         "engel": 5,
-        "onay": 15,
-        "ikinci": 9,
+        "onay": 16,
+        "ikinci": 10,
         "duzeltme": 1
       }
     },
@@ -2715,6 +2733,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "ABD'li eski basketbolcu Josh Childress'tan Hidayet Türkoğlu'na övgü"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Trabzonspor Chibuike Nwaiwu için gelen 40 milyon euroluk transfer teklifini reddetti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2724,10 +2747,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798721518.9,
-        "2764955160588582"
-      ],
       [
         1798724089.8,
         "41568968646050485"
@@ -2751,6 +2770,10 @@
       [
         1798807740.9,
         "2640335573120272"
+      ],
+      [
+        1798810359.3,
+        "1728010935694180"
       ]
     ]
   },
@@ -2936,10 +2959,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798637427.8,
-        "ok"
-      ],
-      [
         1798641816.9,
         "ok"
       ],
@@ -3057,6 +3076,10 @@
       ],
       [
         1798807748.4,
+        "ok"
+      ],
+      [
+        1798810367.5,
         "ok"
       ]
     ],
