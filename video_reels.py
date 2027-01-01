@@ -7,7 +7,7 @@ Ne yapar:
   görsele not yazılmaz (atfı şart olan kaynak açıklamada).
 - Liste videosu: "Günün 5 manşeti" gibi hızlı geçişli geri sayım; her madde ayrı klip üstünde.
 - Müzik: önce repodaki `music/manifest.json` kütüphanesi (Pixabay Music gibi telifsiz parçalar), sonra
-  Freesound CC0 (FREESOUND_API_KEY varsa), en son botun kendi ürettiği sentez müzik.
+  Freesound CC0 (FREESOUND_API_KEY varsa) ya da Openverse CC0 (anahtarsız), en son botun kendi ürettiği sentez müzik.
 - Lisans kaydı: her klip ve müzik için sağlayıcı, id, sayfa, sahip, lisans `posted.json` içinde
   `media_licenses` listesine yazılır (son 400 kayıt). Kullanılan klipler `video_clips_used` ile tekrar edilmez.
 - Veri: AFAD (yedek USGS) depremleri, Avrupa Merkez Bankası (Frankfurter) döviz geçmişi.
@@ -42,6 +42,8 @@ FPS = 30
 UA = "MansetOtesiBot/1.0 (GitHub Actions; telifsiz video arayici)"
 WORK_DIR = Path("video_work")
 MUSIC_DIR = Path("music")
+SFX_DIR = Path(__file__).parent / "assets" / "sfx"
+_SPOKEN = re.compile(r"\b(vocals?|voice|speech|spoken|talk(ing)?|sing(ing|er)?|acapella|rap)\b", re.I)
 MAX_CLIP_BYTES = 45 * 1024 * 1024
 
 # Lisans metinleri (kayıt ve açıklama satırı için)
@@ -652,15 +654,73 @@ def _music_from_freesound(out_dir: Path, profile: str, used: set) -> tuple[Path,
     return None
 
 
+def _music_from_openverse(out_dir: Path, profile: str, used: set) -> tuple[Path, dict] | None:
+    """Openverse (anahtarsız): Freesound'daki CC0 parçalar. Anonim arama kotası IP başına dar (günde ~10);
+    429 ya da hata olursa sentez müziğe dönülür."""
+    query = random.choice(["news background music", "electronic music loop", "ambient beat loop"]
+                          if profile == "news" else
+                          ["energetic music loop", "drum beat loop", "rock music loop"])
+    try:
+        r = requests.get("https://api.openverse.org/v1/audio/", params={
+            "q": query, "license": "cc0", "source": "freesound", "page_size": 20,
+        }, headers={"User-Agent": UA}, timeout=15)
+        if r.status_code != 200:
+            print(f"Openverse uyarısı: HTTP {r.status_code}")
+            return None
+        res = []
+        for x in r.json().get("results", []) or []:
+            words = " ".join([str(x.get("title") or "")] + [str(t.get("name")) for t in x.get("tags") or []])
+            # Openverse süreyi milisaniye verir; konuşma/şarkı sesi haberin altında kullanılmaz
+            if (x.get("license") != "cc0" or str(x.get("id")) in used or _SPOKEN.search(words)
+                    or not 12_000 <= (x.get("duration") or 0) <= 180_000
+                    or not str(x.get("url", "")).startswith("https://cdn.freesound.org/")):
+                continue
+            res.append(x)
+        random.shuffle(res)
+        for x in res[:4]:
+            d = requests.get(x["url"], headers={"User-Agent": UA}, timeout=30)
+            if d.status_code != 200 or len(d.content) < 30_000:
+                continue
+            dest = _ensure_dir(out_dir) / "openverse.mp3"
+            dest.write_bytes(d.content)
+            if not probe_media(dest).get("audio"):
+                continue
+            lic, lic_url = LICENSES["freesound"]
+            return dest, {"provider": "openverse", "id": str(x.get("id")), "page_url": x.get("foreign_landing_url", ""),
+                          "author": x.get("creator", ""), "license": lic, "license_url": lic_url,
+                          "title": x.get("title", "")}
+    except Exception as exc:
+        print(f"Openverse uyarısı: {exc}")
+    return None
+
+
+def add_sfx(audio: Path) -> None:
+    """Videonun sesine kanca efektlerini ekler: açılışta vuruş, büyük yazı kalkarken (1,9 sn) geçiş sesi.
+    Efektler assets/sfx/ içinde (earshot ile üretildi, atıf istemez). Hata olursa ses olduğu gibi kalır."""
+    audio = Path(audio)
+    out = audio.with_name("sfx_" + audio.name)
+    try:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio),
+                        "-i", str(SFX_DIR / "vurus.wav"), "-i", str(SFX_DIR / "gecis.wav"), "-filter_complex",
+                        "[1:a]volume=0.8[h];[2:a]volume=0.6,adelay=1820:all=1[w];"
+                        "[0:a][h][w]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95:level=0[a]",
+                        "-map", "[a]", "-ac", "2", "-ar", "44100", *(["-b:a", "128k"] if audio.suffix == ".m4a" else []),
+                        str(out)], check=True, timeout=60)
+        out.replace(audio)
+    except Exception as exc:
+        print(f"Ses efekti eklenemedi: {exc}")
+
+
 def prepare_music(out_m4a: Path, duration: float, synth_wav_fn=None, data: dict | None = None,
                   profile: str = "news", out_dir: Path = WORK_DIR) -> dict | None:
-    """Reels müziğini hazırlar (m4a). Sıra: repo kütüphanesi > Freesound CC0 > botun sentez müziği.
+    """Reels müziğini hazırlar (m4a). Sıra: repo kütüphanesi > Freesound CC0 > Openverse CC0 > botun sentez müziği.
     Dönen lisans kaydı sentez müzikte None'dır (kendi üretimimiz)."""
     data = data if data is not None else {}
     last = data.get("last_music_file", "")
     used = set(data.get("music_used", [])[-30:])
     src, rec = None, None
-    picked = _music_from_library(profile, last) or _music_from_freesound(out_dir, profile, used)
+    picked = (_music_from_library(profile, last) or _music_from_freesound(out_dir, profile, used)
+              or _music_from_openverse(out_dir, profile, used))
     if picked:
         src, rec = picked
     elif synth_wav_fn is not None:
@@ -678,9 +738,10 @@ def prepare_music(out_m4a: Path, duration: float, synth_wav_fn=None, data: dict 
     subprocess.run(["ffmpeg", "-y", "-v", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{duration:.2f}",
                     "-af", f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_st:.2f}:d=1.2,volume=0.9",
                     "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "44100", str(out_m4a)], check=True)
+    add_sfx(out_m4a)
     if rec:
         data["last_music_file"] = rec.get("id", "")
-        if rec["provider"] == "freesound":
+        if rec["provider"] in ("freesound", "openverse"):
             data["music_used"] = (data.get("music_used", []) + [rec["id"]])[-60:]
         print(f"Müzik: {rec['provider']} • {rec.get('title', '')} • {rec['license']}")
     else:
@@ -841,7 +902,7 @@ def record_licenses(data: dict, records: list[dict], context: str) -> None:
 def credit_line(records: list[dict]) -> str:
     """Açıklamaya eklenecek atıf satırı; yalnızca atfı şart olan kaynaklar. CC BY'de sahibin adı zorunlu yazılır."""
     names = {"pexels": "Pexels", "pixabay": "Pixabay", "nasa": "NASA", "wikimedia": "Wikimedia Commons",
-             "freesound": "Freesound", "library": "Müzik", "unsplash": "Unsplash",
+             "freesound": "Freesound", "openverse": "Openverse", "library": "Müzik", "unsplash": "Unsplash",
              "coverr": "Videos by Coverr (coverr.co)"}
     vids, music = [], []
     for r in records:
@@ -858,7 +919,7 @@ def credit_line(records: list[dict]) -> str:
         # Unsplash (API kuralı), Wikimedia CC BY ve NASA kayıtları yazılır; lisans kaydı yine posted.json'da.
         if p in ("pexels", "pixabay"):
             continue
-        if p in ("freesound", "library"):
+        if p in ("freesound", "openverse", "library"):
             lic = r.get("license", "")
             t = r.get("title") or ""
             needs_by = "by" in lic.lower() and "cc0" not in lic.lower()
