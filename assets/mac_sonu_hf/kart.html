@@ -33,7 +33,9 @@ let late=0;
 const KANCA=D.intro?1.9:0; // büyük başlığın ekranda kaldığı süre
 if(D.intro){
   $("#kanca").innerHTML='<img id="intro" class="a" src="intro.png">';
-  tl.fromTo("#intro",{scale:1.07,transformOrigin:"50% 62%"},{scale:1,duration:.35,ease:"power3.out"},0);
+  // ilk karede yazı tam görünür (opaklık geçişi yok), büyükten yerine oturur ve bir kez daha vurur
+  tl.fromTo("#intro",{scale:1.16,transformOrigin:"50% 61%"},{scale:1,duration:.22,ease:"power4.out"},0);
+  tl.to("#intro",{scale:1.05,duration:.14,yoyo:true,repeat:1,ease:"power2.out"},.75);
   tl.to("#intro",{opacity:0,y:-60,duration:.3,ease:"power2.in"},KANCA-.15);
 }
 D.layers.forEach(([src,x,y],i)=>{

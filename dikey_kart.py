@@ -12,7 +12,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
-from datetime import datetime, timedelta, timezone
+import isimsiz
+
 import hf_kart
 
 W, H = 1080, 1920
@@ -119,37 +120,35 @@ def keywords(words: list) -> list:
     return [w for w in words if any(c.isdigit() for c in w)] or words[start:start + 2]
 
 
-def intro(title: str) -> Image.Image:
-    """Videonun ilk 2 saniyesi (kanca; furkan 29.12.2026: izleyenlerin üçte ikisi ilk 3 saniyede geçiyor): başlık ekranı
-    dolduran punto ile, sayılar (yoksa ilk iki sözcük) sarı. Üstü saydam: fotoğraf ve rozet görünür."""
+def intro(title: str, panel: bool = True) -> Image.Image:
+    """Videonun ilk 2 saniyesi (kanca; furkan 29.12.2026: izleyenlerin üçte ikisi ilk 3 saniyede geçiyor, 1.01.2027:
+    "kancaya aşırı önem ver"): en çok 3 satır dev yazı, sarı ve kırmızı kutularda. isimsiz.py kısa kanca yazdıysa o,
+    yoksa başlığın tamamı. panel: kartta alttaki yazıları kapatan koyu zemin; video üstünde yok, görüntü görünür."""
     img = Image.new("RGBA", (W, H), BG + (0,))
-    ramp = Image.new("L", (1, H), 255)
-    for y in range(900):
-        ramp.putpixel((0, y), 0 if y < 640 else int(255 * (y - 640) / 260))
-    img.putalpha(ramp.resize((W, H)))
+    if panel:
+        ramp = Image.new("L", (1, H), 255)
+        for y in range(900):
+            ramp.putpixel((0, y), 0 if y < 640 else int(255 * (y - 640) / 260))
+        img.putalpha(ramp.resize((W, H)))
     draw = ImageDraw.Draw(img)
-    words = str(title or "").split()
-    keys = keywords(words)
-    for size in range(132, 40, -4):
-        font, step = _font(size, True), int(size * 1.18)
-        lines = wrap(draw, title, font, 940)
-        if len(lines) * step <= 660 and all(w in " ".join(lines).split() for w in words):
+    hook = isimsiz.hook_for(title)
+    text = hook.replace("i", "İ").replace("ı", "I").upper() if hook else str(title or "")
+    words = text.split()
+    for size in range(190, 40, -4):
+        font, step = _font(size, True), int(size * 1.36)
+        lines = wrap(draw, text, font, 860)
+        fits = len(lines) * step <= 700 and (len(lines) <= 3 or not hook)
+        if fits and all(w in " ".join(lines).split() for w in words):
             break
-    y = 1190 - len(lines) * step // 2
-    for line in lines:
-        x = (W - draw.textlength(line, font=font)) / 2
-        for word in line.split():
-            draw.text((x, y), word, font=font, fill=(255, 214, 0) if word in keys else WHITE)
-            x += draw.textlength(word + " ", font=font)
+    y = 1180 - len(lines) * step // 2
+    for i, line in enumerate(lines):
+        fill, ink = ((255, 214, 0), (10, 10, 10)) if i == 0 else ((214, 31, 38), WHITE)
+        width = draw.textlength(line, font=font)
+        x = (W - width) / 2
+        draw.rectangle((x - 30, y, x + width + 30, y + step - 12), fill=fill)
+        draw.text((W / 2, y + (step - 12) / 2), line, font=font, fill=ink, anchor="mm")
         y += step
     return img
-
-
-def kanca_acik() -> bool:
-    """Açılış karşılaştırması (1.01.2027): büyük başlık kancası yalnız çift TSİ saatlerinde. 29.12'de eklenen kanca
-    "ilk 3 sn'de geçen" oranını düşürmedi; yayın saati Instagram ölçümünde göründüğü için ayrı kayıt gerekmez.
-    kestirme: ~8.01'de iki grubu karşılaştır, kazananı kalıcı yap ve bu işlevi sil."""
-    return datetime.now(timezone(timedelta(hours=3))).hour % 2 == 0
 
 
 def layout(draw, title: str, summary: str) -> tuple:
@@ -255,6 +254,6 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
     img.save(out, format="JPEG", **(save_opts or {"quality": 96, "subsampling": 0}))
     shadow = Image.new("RGBA", (W, H), BG + (0,))
     shadow.putalpha(shade)
-    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late, "intro": intro(title) if kanca_acik() else None,
+    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late, "intro": intro(title),
                            "layers": _layers(img, base, cuts + [H])})
     return Path(out)

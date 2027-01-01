@@ -15,15 +15,23 @@ const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
 const img=(src,y,id)=>{const im=document.createElement("img"); im.className="a"; im.id=id; im.src=src; im.style.top=y+"px"; root.appendChild(im);};
 if(D.base) img("zemin.png",0,"z");
 let n=0;
+const KANCA=D.intro?1.9:0; // büyük kısa yazı ekrandayken alttaki yazılar bekler
 D.layers.forEach(([src,y],i)=>{
   img(src,y,"k"+i);
   // ilk karede her yazı okunur (kanca): dilimler yalnız kayıp vurgu yapar; üstteki degradeli marka şeridi durur
   if(y>=200){
-    const t=.12*n++;
+    const t=KANCA+.12*n++;
+    if(KANCA) tl.fromTo("#k"+i,{opacity:0},{opacity:1,duration:.2},t);
     tl.fromTo("#k"+i,{x:-55},{x:0,duration:.5,ease:"back.out(1.8)"},t);
     tl.fromTo("#k"+i,{scale:1,transformOrigin:"70px 50%"},{scale:1.06,duration:.2,yoyo:true,repeat:1,immediateRender:false,ease:"power2.out"},.7+t);
   }
 });
+if(D.intro){
+  img("intro.png",0,"intro");
+  tl.fromTo("#intro",{scale:1.16,transformOrigin:"50% 61%"},{scale:1,duration:.22,ease:"power4.out"},0);
+  tl.to("#intro",{scale:1.05,duration:.14,yoyo:true,repeat:1,ease:"power2.out"},.75);
+  tl.to("#intro",{opacity:0,y:-60,duration:.3,ease:"power2.in"},KANCA-.15);
+}
 window.__timelines=window.__timelines||{};window.__timelines["v"]=tl;
 </script>
 </body></html>
