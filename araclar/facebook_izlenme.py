@@ -15,12 +15,11 @@ def ig_dokum() -> None:
     """GEÇİCİ: Instagram izlenme ölçümü (yalnız GET). İş bitince geri alınır."""
     import time
     import requests
-    import bas_denetci as bd
     import insights_weekly as iw
     from graph_config import GRAPH_BASE
     token, uid = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("IG_USER_ID", "")
     posted = json.loads(Path("posted.json").read_text(encoding="utf-8"))
-    if bd.meta_paused(posted, time.time()):
+    if iw._cooling(posted, time.time()):
         print("IG: soğuma var, istek atılmadı")
         return
     r = requests.get(f"{GRAPH_BASE}/{uid}", params={"fields": "followers_count,media_count", "access_token": token}, timeout=30)
@@ -46,7 +45,7 @@ def main() -> int:
     try:
         ig_dokum()
     except Exception as exc:
-        print(f"IG: {type(exc).__name__}")
+        print(f"IG: {type(exc).__name__} {getattr(exc, 'name', '')}")
     try:
         page_id, token = fb.resolve_page(os.environ.get("FB_PAGE_TOKEN", "").strip(),
                                          os.environ.get("IG_USER_ID", "").strip())
