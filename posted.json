@@ -381,18 +381,10 @@
     "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
     "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
     "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694",
-    "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730"
+    "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730",
+    "https://www.ntvspor.net/futbol/galeri-psgnin-kenan-yildiza-sundugu-maasi-goren-donup-bir-daha-bakiyor-elit-kategoriye-girecek-435731"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü",
-      "sum": "Fenerbahçe, Trendyol Süper Lig'e verilen arada hazırlıklarına Antalya'da devam etti. Teknik direktör Emre Belözoğlu yönetimindeki antrenman; koşu, ısınma, çabukluk, pas ve bireysel çalışmalarla tamamlandı. Takım, hazırlıklarına yarın devam ",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu",
-      "img": "https://iaaspr.tmgrup.com.tr/f121bd/1200/1200/267/0/800/533?u=https://iaspr.tmgrup.com.tr/2026/12/31/fenerbahce-antalya-kampinda-hazirliklarini-surdurdu-1798724152991.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "TRANSFER",
       "source": "Sabah Spor",
@@ -568,6 +560,16 @@
       "link": "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730",
       "img": "https://images.ntvspor.net/images/melissa-vargas-714016.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "İddia: PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor. Elit kategoriye girecek",
+      "title_orig": "PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor! Elit kategoriye girecek",
+      "sum": "Paris Saint-Germain, Juventus forması giyen milli futbolcu Kenan Yıldız'ı kadrosuna katmak istiyor. Fransız ekibinin milli oyuncuya sezonluk 10 milyon euro maaş ve 10 milyon euro imza bonusu önermeyi düşündüğü belirtildi. Kenan Yıldız şu an",
+      "link": "https://www.ntvspor.net/futbol/galeri-psgnin-kenan-yildiza-sundugu-maasi-goren-donup-bir-daha-bakiyor-elit-kategoriye-girecek-435731",
+      "img": "https://images.ntvspor.net/images/25235-214723.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -657,15 +659,15 @@
     },
     "2027-01-01": {
       "reels": 5,
-      "posts": 2,
+      "posts": 3,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T14:27:38.130859+03:00",
+  "last_post_iso": "2027-01-01T15:12:41.399397+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
   "last_source": "NTV Spor",
-  "last_category": "KADIN VOLEYBOLU",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -789,16 +791,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798717501.2316015,
-      "kw": [
-        "böyle",
-        "dönem",
-        "fenerbahçe",
-        "kapanacak"
-      ],
-      "title": "Fenerbahçe'de bir dönem böyle kapanacak"
-    },
     {
       "ts": 1798719413.9320784,
       "kw": [
@@ -1091,6 +1083,23 @@
         "vargas"
       ],
       "title": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu"
+    },
+    {
+      "ts": 1798805789.2627401,
+      "kw": [
+        "bakıyor",
+        "daha",
+        "dönüp",
+        "elit",
+        "girecek",
+        "gören",
+        "kategoriye",
+        "kenan",
+        "maaşı",
+        "sunduğu",
+        "yıldız"
+      ],
+      "title": "PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor! Elit kategoriye girecek"
     }
   ],
   "posted_scores": [
@@ -1165,7 +1174,7 @@
     "2223": 1798755832.5996206,
     "0633": 1798785226.5384407,
     "0724": 1798788286.8949273,
-    "1212": 1798719176.8158095,
+    "1212": 1798805561.7863986,
     "1603": 1798733050.811378,
     "1433": 1798727633.342791,
     "breaking-20": 1798750615.2425377,
@@ -1176,10 +1185,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798631045.4,
-        "story"
-      ],
       [
         1798633131.5,
         "feed"
@@ -1431,6 +1436,10 @@
       [
         1798803743.4,
         "story"
+      ],
+      [
+        1798805789.1,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1441,24 +1450,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798799984.7,
+      "ts": 1798805561.8,
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "8b899ba748",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798716926.1,
-        "717efa3dfb3f2032"
-      ],
       [
         1798719412.9,
         "9e2f47c011ce3e5a"
@@ -1526,6 +1531,10 @@
       [
         1798803160.2,
         "08c3bbe88b2f9f11"
+      ],
+      [
+        1798805789.1,
+        "c0c00dd3ed3ef160"
       ]
     ],
     "cooldown_warmup": true,
@@ -1560,13 +1569,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İsrailli futbol taraftarları, Arap milletvekilini ve Filistinlileri hedef aldı",
-      "s": "Beitar Jerusalem taraftarları, Batı Kudüs'teki Teddy Stadyumu'nda oynanan ve 2-0 kazandıkları maçta Arap milletvekili Ahmed Tıybi'yi ve Filistinlileri hedef aldı. Maç başlangıcında \"Ahmed Tıybi öldü\" sloganları atıldı ve kefiye sarılı maket",
-      "c": "FUTBOL",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-30",
       "t": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı",
@@ -1909,6 +1911,13 @@
       "s": "Volleyball World tarafından 2026'nın en iyi kadın voleybolcusu seçilen Melissa Vargas, NTV'ye konuk oldu. Vargas, Fenerbahçe'yle üç yıllık daha sözleşme imzaladığını ve kulübü aile gibi gördüğünü belirtti. Dünyanın en iyi oyuncusu seçilmesi",
       "c": "KADIN VOLEYBOLU",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "İddia: PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor. Elit kategoriye girecek",
+      "s": "Paris Saint-Germain, Juventus forması giyen milli futbolcu Kenan Yıldız'ı kadrosuna katmak istiyor. Fransız ekibinin milli oyuncuya sezonluk 10 milyon euro maaş ve 10 milyon euro imza bonusu önermeyi düşündüğü belirtildi. Kenan Yıldız şu an",
+      "c": "AVRUPA",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1964,8 +1973,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 47,
-      "other": 23
+      "publish": 51,
+      "other": 25
     }
   },
   "video_specials": {
@@ -2609,8 +2618,8 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 12,
-        "ikinci": 5
+        "onay": 13,
+        "ikinci": 6
       }
     },
     "listeler": [
@@ -2701,6 +2710,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "İddia: PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor. Elit kategoriye girecek"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2710,10 +2724,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798716966.9,
-        "1211754421195731"
-      ],
       [
         1798719430.1,
         "1547180447303310"
@@ -2737,6 +2747,10 @@
       [
         1798803205.3,
         "1228782033055549"
+      ],
+      [
+        1798805821.9,
+        "3969967923141173"
       ]
     ]
   },
@@ -3043,6 +3057,10 @@
       ],
       [
         1798803212.2,
+        "ok"
+      ],
+      [
+        1798805826.4,
         "ok"
       ]
     ],
