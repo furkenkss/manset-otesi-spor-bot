@@ -401,19 +401,10 @@
     "https://www.cnnturk.com/spor/futbol/transfer-haberi-alejandro-garnachoya-super-ligden-talip-var-3519868",
     "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti",
     "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537",
-    "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasaraya-tarihi-ceza"
+    "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasaraya-tarihi-ceza",
+    "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "Manchester United'dan ayrılan JJ Gabriel Real Madrid'e transfer oldu",
-      "title_orig": "İngiliz yeteneğin yeni adresi belli oldu",
-      "sum": "Manchester United altyapısında oynayan 16 yaşındaki JJ Gabriel, Kırmızı Şeytanlar'a veda videosu ile gündeme gelmişti. Geçen sezondan beri İngiliz ekibinden ayrılma planları yapan genç futbolcu sonunda isteğini gerçekleştirdi. Real Madrid, ",
-      "link": "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
-      "img": "https://images.ntvspor.net/images/jj-gabriel-809303.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "FUTBOL",
       "source": "CNN Türk Spor",
@@ -592,6 +583,14 @@
       "link": "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/ekran-resmi-20270101-211835png-tOxjTCVS-Em_3wh0HR8zwQ.png",
       "d": "2027-01-01"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "CNN Türk Spor",
+      "title": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti",
+      "sum": "Güney Afrika ekibi Mamelodi Sundowns'da forma giyen Arthur Sales, 19 Aralık'taki antrenmanda takım arkadaşıyla çarpışarak başından ağır yaralandı. Hastanede iki ameliyat geçiren ve yoğun bakımda 13 gün tedavi gören 24 yaşındaki futbolcu yaş",
+      "link": "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -680,16 +679,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 10,
+      "reels": 11,
       "posts": 7,
       "stories": 11,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T21:34:43.795341+03:00",
+  "last_post_iso": "2027-01-01T22:12:48.919924+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1143,6 +1142,18 @@
         "sürpriz"
       ],
       "title": "Herkes sahalara dönmesini bekliyordu! Icardi’den büyük sürpriz: Evleniyor"
+    },
+    {
+      "ts": 1798830997.183471,
+      "kw": [
+        "arthur",
+        "brezilyalı",
+        "futbolcu",
+        "hayatını",
+        "kaybetti",
+        "sales"
+      ],
+      "title": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti"
     }
   ],
   "posted_scores": [
@@ -1186,7 +1197,7 @@
     "1324": 1798809888.8779798,
     "breaking-14": 1798815410.7790043,
     "1427": 1798813660.4011264,
-    "1912": 1798744362.0526907,
+    "1912": 1798830768.922724,
     "0542": 1798782165.2515075,
     "0612": 1798783968.5556939,
     "1242": 1798807401.997425,
@@ -1492,6 +1503,10 @@
       [
         1798828823.4,
         "feed"
+      ],
+      [
+        1798830993.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1506,7 +1521,7 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "5800e3340d",
+    "last_tagset": "5829a159d7",
     "recent_ctas": [
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
@@ -1591,6 +1606,10 @@
       [
         1798828823.4,
         "f70d0a99d1c991a5"
+      ],
+      [
+        1798830993.0,
+        "1c01d11c57c4d83c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1625,13 +1644,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Anadolu Efes, Barcelona'yı paramparça etti",
-      "s": "Basketbol EuroLeague'in 20. haftasında Anadolu Efes, Barcelona'yı 101-75 yendi. Turkcell Basketbol Gelişim Merkezi'ndeki maçta üstün bir oyun sergileyen Anadolu Efes, EuroLeague'deki 8. galibiyetini aldı. Barcelona ise bu sonuçla 11. kez sa",
-      "c": "BASKETBOL",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
@@ -1974,6 +1986,13 @@
       "s": "Galatasaray'dan ayrıldıktan sonra kulüpsüz kalan Mauro Icardi, sevgilisi China Suarez'e evlilik teklifinde bulundu. Teklife evet yanıtını alan Icardi, o anları sosyal medya hesabından paylaştı. Arjantinli futbolcu, Wanda Nara ile 10 yıllık",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti",
+      "s": "Güney Afrika ekibi Mamelodi Sundowns'da forma giyen Arthur Sales, 19 Aralık'taki antrenmanda takım arkadaşıyla çarpışarak başından ağır yaralandı. Hastanede iki ameliyat geçiren ve yoğun bakımda 13 gün tedavi gören 24 yaşındaki futbolcu yaş",
+      "c": "FUTBOL",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -2029,8 +2048,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 109,
-      "other": 45
+      "publish": 113,
+      "other": 46
     }
   },
   "video_specials": {
@@ -2674,8 +2693,8 @@
       },
       "2027-01-01": {
         "engel": 14,
-        "onay": 28,
-        "ikinci": 29,
+        "onay": 29,
+        "ikinci": 30,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 2,
@@ -2867,6 +2886,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Mauro Icardi sevgilisi China Suarez'e evlilik teklif etti"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
