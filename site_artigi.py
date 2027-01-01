@@ -82,7 +82,7 @@ def strip_site_header(text: str, title: str = "") -> str:
     if not text:
         return text or ""
     text = _cut_repeated_title(_COPYRIGHT_RE.sub("", text), title)
-    text = re.sub(r" {2,}", " ", _SUBHEAD_RE.sub(_drop_subhead, _QUOTE_HEAD_RE.sub("", _ORPHAN_QUOTE_RE.sub("", _INTERVIEW_RE.sub("", _TEASER_TAIL_RE.sub("", text)))))).strip()
+    text = re.sub(r" {2,}", " ", _SUBHEAD_RE.sub(_drop_subhead, _QUOTE_HEAD_RE.sub("", _ORPHAN_QUOTE_RE.sub("", _INTERVIEW_RE.sub("", _TEASER_RE.sub("", text)))))).strip()
     out = _IMG_ALT_RE.sub("", _BYLINE_RE.sub("", _TAIL_RE.sub(" ", _PROMO_RE.sub(" ", text))).strip())
     no_credit = _CREDIT_RE.sub("", out)
     if len(no_credit) >= _MIN_REST and not _AGENCY_SUBJECT_RE.search(re.split(r"[.!?]\s", no_credit)[0]):
@@ -114,14 +114,25 @@ _ACRONYM_RE = re.compile(r"\b(TÜBİTAK|TÜİK|TBMM|BDDK|TCMB|AFAD|SGK|MEB|SPK|T
 # "...ortaya koymak istiyoruz.' sözlerini sarf etti. 'ÜST ÜSTE GALİBİYETLER ELDE ETMEMİZ GEREKİYOR' Sarı...")
 _ORPHAN_QUOTE_RE = re.compile(r"^[^'‘“\"]{0,300}?[.!?…]['’”\"]\s*(?:sözlerini|ifadelerini|dedi|diye)\b[^.!?…]*[.!?…]\s*")
 _QUOTE_HEAD_RE = re.compile(r"['‘“\"](?:[A-ZÇĞİÖŞÜÂÎÛ0-9,\-]+\s+){3,}[A-ZÇĞİÖŞÜÂÎÛ0-9,\-]+['’”\"]\s+(?=[A-ZÇĞİÖŞÜ][a-zçğıöşü])")  # ardından yeni cümle: tırnaklı pankart yazısı kalır
-# Ters açılış tırnağı (31.12.2026: "kadar geldi: ’Seni her yerde...") ve haber sonuna eklenen başka haber tanıtımı
-# (31.12.2026: Real Madrid haberinin sonunda "Galatasaray işi bitirdi, anlaşma tamam!")
+# Ters açılış tırnağı (31.12.2026: "kadar geldi: ’Seni her yerde...")
 _OPEN_QUOTE_RE = re.compile(r"(^|[\s(:])’(?=[A-ZÇĞİÖŞÜ])")
-_TEASER_TAIL_RE = re.compile(r"(?<=[.!?…])\s+[^.!?…]{0,80}(?:anlaşma tamam|işi bitirdi(?:ler)?)[^.!?…]{0,40}!\s*$", re.I)
+# Başka habere davet eden slogan (31.12.2026: Real Madrid haberinin sonunda "Galatasaray işi bitirdi, anlaşma tamam!";
+# furkan 1.01.2027: paylaşmadan önce denetle ve engelle)
+_SLOGAN = r"(?:(?:anlaşma|imza)(?:lar)? tamam(?!lan)|işi(?:ni)? bitir(?:di(?:ler)?|iyor(?:lar)?)\b)"
+_SLOGAN_RE = re.compile(_SLOGAN, re.I)
+_TEASER_RE = re.compile(rf"(?<=[.!?…])\s+[^.!?…]{{0,80}}{_SLOGAN}[^.!?…]{{0,40}}!['’”\"]?", re.I)
 _GLUED_COLON_RE = re.compile(r"(?<=[^\W\d_]):(?=[^\s/:])")
 
 
 _QUAKE_KM_RE = re.compile(r"\[\s*\d+(?:[.,]\d+)?\s*km\s*\]\s*")  # AFAD ham başlığındaki "[173.73 km]"
+
+
+def slogans(headline: str, text: str = "") -> list:
+    """Yayından önce engellenecek slogan cümleleri: başlıktaki her "işi bitirdi / anlaşma tamam", metinde yalnız ünlemlisi
+    (ünlemsiz "maçta işi bitirdi" haber cümlesidir)."""
+    out = [headline.strip()] if _SLOGAN_RE.search(headline or "") else []
+    return out + [s.strip() for s in re.findall(r"[^.!?…\n]+[.!?…]*", text or "")
+                  if s.rstrip().endswith("!") and _SLOGAN_RE.search(s) and s.strip() not in out]
 
 
 def clean_title(title: str) -> str:
