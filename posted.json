@@ -380,17 +380,10 @@
     "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
     "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
     "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
-    "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694"
+    "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694",
+    "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "Anadolu Ajansı",
-      "title": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta",
-      "sum": "Yunan ekibinden yapılan açıklamada, \"Ömer Yurtseven ile 2028-29 sezonuna kadar geçerli bir sözleşme imzaladığımızı duyurmaktan mutluluk duyarız.\" denildi. Açıklamada, 28 yaşındaki milli basketbolcunun bu sezonun başında NBA G Ligi'nde Rio G",
-      "link": "https://www.aa.com.tr/tr/spor/milli-basketbolcu-omer-faruk-yurtseven-2029a-kadar-paokta/4177074",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -566,6 +559,15 @@
       "sum": "Kasımpaşa, futbol A takımı teknik direktörlüğü görevi için Belçikalı çalıştırıcı Nicky Hayen ile resmi görüşmelere başlandığını duyurdu. Kulüpten yapılan açıklamaya göre Hayen, nihai anlaşmaya varılması amacıyla gerçekleştirilecek son görüş",
       "link": "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694",
       "d": "2027-01-01"
+    },
+    {
+      "category": "KADIN VOLEYBOLU",
+      "source": "NTV Spor",
+      "title": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu",
+      "sum": "Volleyball World tarafından 2026'nın en iyi kadın voleybolcusu seçilen Melissa Vargas, NTV'ye konuk oldu. Vargas, Fenerbahçe'yle üç yıllık daha sözleşme imzaladığını ve kulübü aile gibi gördüğünü belirtti. Dünyanın en iyi oyuncusu seçilmesi",
+      "link": "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730",
+      "img": "https://images.ntvspor.net/images/melissa-vargas-714016.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -656,14 +658,14 @@
     "2027-01-01": {
       "reels": 5,
       "posts": 2,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T14:27:38.130859+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "KADIN VOLEYBOLU",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -787,16 +789,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798716931.4322512,
-      "kw": [
-        "başakşehir",
-        "filo",
-        "isim",
-        "sponsoru"
-      ],
-      "title": "Başakşehir'in yeni isim sponsoru YKT Filo oldu"
-    },
     {
       "ts": 1798717501.2316015,
       "kw": [
@@ -1088,6 +1080,17 @@
         "sesleri"
       ],
       "title": "Kasımpaşa'da Nicky Hayen sesleri! Resmi açıklama geldi"
+    },
+    {
+      "ts": 1798803743.6415186,
+      "kw": [
+        "dünya",
+        "konuştu",
+        "melissa",
+        "numarası",
+        "vargas"
+      ],
+      "title": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu"
     }
   ],
   "posted_scores": [
@@ -1152,7 +1155,7 @@
     "breaking-08": 1798793836.4371028,
     "0924": 1798795513.0336986,
     "breaking-10": 1798801009.1500435,
-    "1139": 1798717195.2667215,
+    "1139": 1798803584.6994545,
     "breaking-12": 1798719831.710853,
     "1732": 1798738379.5939398,
     "breaking-18": 1798741367.620989,
@@ -1424,6 +1427,10 @@
       [
         1798803160.2,
         "feed"
+      ],
+      [
+        1798803743.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1553,13 +1560,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip. Fransız basını duyurdu",
-      "s": "Paris Saint-Germain, hücum hattındaki sakatlıklar nedeniyle ara transfer döneminde Beşiktaş'ın Sırp golcüsü Dusan Vlahovic'i kadrosuna katmak için inceleme yapıyor. Bayern Münih, Manchester United ve Chelsea'nin de yıldız futbolcuyla ilgile",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İsrailli futbol taraftarları, Arap milletvekilini ve Filistinlileri hedef aldı",
@@ -1902,6 +1902,13 @@
       "s": "Kasımpaşa, futbol A takımı teknik direktörlüğü görevi için Belçikalı çalıştırıcı Nicky Hayen ile resmi görüşmelere başlandığını duyurdu. Kulüpten yapılan açıklamaya göre Hayen, nihai anlaşmaya varılması amacıyla gerçekleştirilecek son görüş",
       "c": "SÜPER LİG",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu",
+      "s": "Volleyball World tarafından 2026'nın en iyi kadın voleybolcusu seçilen Melissa Vargas, NTV'ye konuk oldu. Vargas, Fenerbahçe'yle üç yıllık daha sözleşme imzaladığını ve kulübü aile gibi gördüğünü belirtti. Dünyanın en iyi oyuncusu seçilmesi",
+      "c": "KADIN VOLEYBOLU",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1957,8 +1964,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 44,
-      "other": 22
+      "publish": 47,
+      "other": 23
     }
   },
   "video_specials": {
@@ -2602,8 +2609,8 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 11,
-        "ikinci": 4
+        "onay": 12,
+        "ikinci": 5
       }
     },
     "listeler": [
@@ -2689,6 +2696,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Kasımpaşa, teknik direktörlük için Nicky Hayen ile görüşmelere başlandığını açıkladı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
