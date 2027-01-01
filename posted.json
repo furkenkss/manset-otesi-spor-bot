@@ -685,8 +685,8 @@
     },
     "2027-01-02": {
       "reels": 1,
-      "posts": 0,
-      "stories": 1,
+      "posts": 1,
+      "stories": 2,
       "breaking": 0
     }
   },
@@ -814,38 +814,13 @@
       "matchday",
       "daily_fixture_noon",
       "weekend_guide",
-      "nba_fixture_night"
+      "nba_fixture_night",
+      "daily_scores",
+      "daily_scores_story"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798753602.7360485,
-      "kw": [
-        "beşiktaş",
-        "cambiaghi",
-        "fenerbahçe",
-        "nicolo",
-        "operasyonu",
-        "orsolini",
-        "riccardo",
-        "transfer",
-        "çifte"
-      ],
-      "title": "Beşiktaş ve Fenerbahçe'den çifte transfer operasyonu! Nicolo Cambiaghi ve Riccardo Orsolini…"
-    },
-    {
-      "ts": 1798756119.824225,
-      "kw": [
-        "başkanı",
-        "doğan",
-        "ertuğrul",
-        "kulübü",
-        "mesajı",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı"
-    },
     {
       "ts": 1798782409.914373,
       "kw": [
@@ -1258,7 +1233,7 @@
     "1834": 1798828483.8050992,
     "2022": 1798834998.9306874,
     "2137": 1798839489.2996967,
-    "2223": 1798755832.5996206,
+    "2223": 1798842223.6994364,
     "0633": 1798785226.5384407,
     "0724": 1798788286.8949273,
     "1212": 1798805561.7863986,
@@ -1273,18 +1248,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798666941.2,
-        "feed"
-      ],
-      [
-        1798669530.3,
-        "feed"
-      ],
-      [
-        1798669711.3,
-        "story"
-      ],
       [
         1798670395.1,
         "feed"
@@ -1544,6 +1507,14 @@
       [
         1798839721.2,
         "feed"
+      ],
+      [
+        1798842380.4,
+        "feed"
+      ],
+      [
+        1798842555.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1558,20 +1529,16 @@
       "usage": 33,
       "total": 100
     },
-    "last_tagset": "04ed8d77c0",
+    "last_tagset": "0842854d23",
     "recent_ctas": [
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798753593.0,
-        "5bf4051e9369360c"
-      ],
       [
         1798756114.9,
         "30197d03429724e0"
@@ -1647,6 +1614,10 @@
       [
         1798839721.2,
         "00d8a7e6624dccbb"
+      ],
+      [
+        1798842380.5,
+        "0b695eacefe79e55"
       ]
     ],
     "cooldown_warmup": true,
@@ -2089,8 +2060,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 13,
-      "other": 5
+      "publish": 21,
+      "other": 7
     }
   },
   "video_specials": {
@@ -2744,10 +2715,17 @@
         }
       },
       "2027-01-02": {
-        "onay": 2
+        "onay": 4
       }
     },
-    "listeler": [],
+    "listeler": [
+      {
+        "gun": "2027-01-02",
+        "maclar": [
+          "leedsunited31evertonleedsunited31everton"
+        ]
+      }
+    ],
     "yayinlar": [
       {
         "gun": "2027-01-02",
@@ -2763,6 +2741,16 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Gecenin sonuçları: 1 Ocak Cuma"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2958,11 +2946,6 @@
   },
   "hikaye_ayna": [
     [
-      "18492562390118745",
-      "17925999762494116",
-      1798669711.3
-    ],
-    [
       "18126454004331074",
       "18072069866619987",
       1798698019.3
@@ -2971,6 +2954,11 @@
       "17924385720559768",
       "18119327735242476",
       1798819812.5
+    ],
+    [
+      "18004942398046656",
+      "18138797719744167",
+      1798842555.0
     ]
   ],
   "yarin": {
@@ -2984,14 +2972,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798666957.6,
-        "ok"
-      ],
-      [
-        1798669715.0,
-        "ok"
-      ],
       [
         1798670411.5,
         "ok"
@@ -3114,6 +3094,10 @@
       ],
       [
         1798839737.4,
+        "ok"
+      ],
+      [
+        1798842559.0,
         "ok"
       ]
     ],
