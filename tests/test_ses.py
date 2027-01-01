@@ -63,6 +63,18 @@ def test_efektler_acilisa_ve_kanca_sonuna_eklenir():
         assert _rms(p, 1.0, 1.7) < 20 and _rms(p, 3.0, 4.9) < 20  # arası ve sonrası dokunulmamış
 
 
+def test_sentez_yedek_kalir_ve_efekt_eklenir():
+    with tempfile.TemporaryDirectory() as d, mock.patch.object(v, "_music_from_library", return_value=None), \
+            mock.patch.object(v, "_music_from_freesound", return_value=None), \
+            mock.patch.object(v, "_music_from_openverse", return_value=None), \
+            mock.patch.object(v, "WORK_DIR", Path(d)), mock.patch.object(v, "add_sfx") as sfx:
+        m4a = Path(d) / "muzik.m4a"
+        v.subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=f=220:d=6", "-c:a", "aac",
+                          str(m4a)], check=True)
+        v.real_music(m4a, 6.0, {})
+        assert v.probe_media(m4a)["audio"] and sfx.called
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

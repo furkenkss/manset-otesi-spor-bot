@@ -751,6 +751,13 @@ def prepare_music(out_m4a: Path, duration: float, synth_wav_fn=None, data: dict 
 
 # ==========================================================
 # Kompozisyon
+def real_music(m4a: Path, duration: float, data: dict | None = None, profile: str = "news") -> None:
+    """bot.py'nin hazırladığı sentez müziğin (m4a) yerine gerçek CC0 parça koyar, bulunamazsa sentez kalır;
+    iki durumda da kanca efektleri eklenir."""
+    # kestirme: lisans kaydı tutulmaz (Openverse/Freesound CC0); music/ kütüphanesine atıf isteyen parça eklenirse tutulmalı
+    prepare_music(Path(m4a), duration, lambda out, _: shutil.copyfile(m4a, out), data, profile)
+
+
 # ==========================================================
 def _shade_layer() -> Image.Image:
     """Videonun üst ve alt yazı alanlarını okunur yapan koyu degrade (stok klip ne kadar parlak olursa olsun)."""

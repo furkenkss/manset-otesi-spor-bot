@@ -4600,6 +4600,7 @@ def build_match_drawing_reel(ev: dict, home_tr: str, away_tr: str, goals: list, 
             "-af", "acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st=13.00:d=1.0",
             "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
         ], check=True)
+        video_reels.real_music(MUSIC_M4A, 14.0, data, "sport")
         ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, 14.0, MUSIC_M4A,
                                         brand_text="MAÇ SONU", accent=accent, work_dir=work,
                                         final_image=final_card if final_card and Path(final_card).exists() else None,
@@ -4663,6 +4664,7 @@ def _render_match_video(ev: dict, competition: str, home_tr: str, away_tr: str, 
         try:
             wav = video_reels.WORK_DIR / "mac_sonu_sentez.wav"
             _video_synth_wav(wav, duration)
+            video_reels.add_sfx(wav)
             video_reels.mux_music(video_reels.WORK_DIR / "data_silent.mp4", wav, MATCH_STORY_VIDEO, duration)
             _match_story_ready = True
         except Exception as exc:
@@ -5289,6 +5291,7 @@ def build_reel_video(article: dict, date_str: str, backup_articles: list | None 
         "-c:a", "aac", "-b:a", "128k",
         str(MUSIC_M4A),
     ], check=True)
+    video_reels.real_music(MUSIC_M4A, REEL_DURATION_SEC, data, "sport")
 
     accent = get_dynamic_accent(article["category"], article["title"])
     accent_hex = rgb_to_ffmpeg_hex(accent)
@@ -7438,6 +7441,7 @@ def build_publisher_video_reel(article: dict, date_str: str, candidates: list, d
             "-af", f"acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st={fade_out_start:.2f}:d=1.0",
             "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
         ], check=True)
+        video_reels.real_music(MUSIC_M4A, REEL_DURATION_SEC, data, "sport")
         create_reel_overlay_png(article["category"], article["title"], article["summary"], article["source"],
                                 date_str, OVERLAY_PNG, accent=accent)
         video_reels.compose_segments_reel([{"clip": framed, "probe_duration": REEL_DURATION_SEC + 0.5}], OUTPUT_REEL,
@@ -7492,6 +7496,7 @@ def build_photo_montage_reel(article: dict, date_str: str, candidates: list, dat
             "-af", f"acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st={fade_out_start:.2f}:d=1.0",
             "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
         ], check=True)
+        video_reels.real_music(MUSIC_M4A, REEL_DURATION_SEC, data, "sport")
         create_reel_overlay_png(article["category"], article["title"], article["summary"], article["source"],
                                 date_str, OVERLAY_PNG, accent=accent)
         video_reels.compose_segments_reel(segs, OUTPUT_REEL, MUSIC_M4A, REEL_DURATION_SEC, accent_hex,
@@ -7533,6 +7538,7 @@ def build_illustration_reel(article: dict, date_str: str, data: dict) -> bool:
             "-af", f"acompressor=threshold=-16dB:ratio=3,volume=0.95,afade=t=in:ss=0:d=0.4,afade=t=out:st={fade_out_start:.2f}:d=1.0",
             "-c:a", "aac", "-b:a", "128k", str(MUSIC_M4A),
         ], check=True)
+        video_reels.real_music(MUSIC_M4A, REEL_DURATION_SEC, data, "sport")
         accent = get_dynamic_accent(article["category"], article["title"])
         brand = str(article.get("category", "") or "")
         ai_illustration.build_grid_reel(imgs, caps, OUTPUT_REEL, REEL_DURATION_SEC, MUSIC_M4A,
