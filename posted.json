@@ -388,19 +388,10 @@
     "https://www.ntvspor.net/futbol/galeri-hull-citynin-futbolcusu-2-haftadir-sirra-kadem-basti-jakirovic-didik-didik-onu-ariyor-435733",
     "https://www.aa.com.tr/tr/spor/antalyada-kis-doneminde-1650-futbol-takiminin-kamp-yapmasi-bekleniyor/4177762",
     "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806",
-    "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495"
+    "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495",
+    "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "Sözcü Spor",
-      "title": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok",
-      "title_orig": "Real Madrid'de beklenmeyen sakatlık! Thibaut Courtois 3 hafta yok",
-      "sum": "Real Madrid'in kalecisi Thibaut Courtois, sağ ayak bileğinde meydana gelen burkulma nedeniyle yaklaşık üç hafta forma giyemeyecek. Kulüp tarafından yapılan açıklamada, 34 yaşındaki oyuncunun sağlık kontrollerinin tamamlandığı belirtildi.",
-      "link": "https://www.sozcu.com.tr/real-madrid-de-beklenmeyen-sakatlik-thibaut-courtois-3-hafta-yok-p395290",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/depophotos19322084jpg-cPaBj44rDEGqhiQgSdi9YA.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -576,6 +567,16 @@
       "link": "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/trabzonsporreisilekayipsizilerliyor486133media3jpg-VTsaw7klSEejJOTFZnGc9g.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti",
+      "title_orig": "Aziz Yıldırım transferi böyle bitirecek",
+      "sum": "Fenerbahçe, 10 numara pozisyonu için transfer listesinde yer alan Eintracht Frankfurt'un 21 yaşındaki oyuncusu Can Uzun'u kadrosuna katmak istiyor. Alman ekibi genç futbolcu için 35 milyon euro bonservis bedeli isterken, sarı-lacivertli yön",
+      "link": "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek",
+      "img": "https://iaaspr.tmgrup.com.tr/9f91eb/1200/1200/104/0/697/594?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek-1798796430245.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -666,14 +667,14 @@
     "2027-01-01": {
       "reels": 7,
       "posts": 3,
-      "stories": 6,
+      "stories": 7,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T16:24:48.872932+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -797,30 +798,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798724069.7351406,
-      "kw": [
-        "2029",
-        "basketbolcu",
-        "faruk",
-        "milli",
-        "paok",
-        "yurtseven",
-        "ömer"
-      ],
-      "title": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta"
-    },
-    {
-      "ts": 1798727406.5188456,
-      "kw": [
-        "antalya",
-        "fenerbahçe",
-        "hazırlıklarını",
-        "kampında",
-        "sürdürdü"
-      ],
-      "title": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü"
-    },
     {
       "ts": 1798728062.5059452,
       "kw": [
@@ -1111,6 +1088,17 @@
         "önerdiler"
       ],
       "title": "Trabzonspor Türk futbol tarihine geçecek dev teklifi reddetti! Yıldız futbolcu için servet önerdiler"
+    },
+    {
+      "ts": 1798813817.151843,
+      "kw": [
+        "aziz",
+        "bitirecek",
+        "böyle",
+        "transferi",
+        "yıldırım"
+      ],
+      "title": "Aziz Yıldırım transferi böyle bitirecek"
     }
   ],
   "posted_scores": [
@@ -1153,7 +1141,7 @@
     "breaking-06": 1798786612.392782,
     "1324": 1798809888.8779798,
     "breaking-14": 1798729016.878483,
-    "1427": 1798727264.2669108,
+    "1427": 1798813660.4011264,
     "1912": 1798744362.0526907,
     "0542": 1798782165.2515075,
     "0612": 1798783968.5556939,
@@ -1447,6 +1435,10 @@
       [
         1798810313.7,
         "feed"
+      ],
+      [
+        1798813817.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1457,7 +1449,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798809250.8,
+      "ts": 1798813660.4,
       "usage": 30,
       "total": 100
     },
@@ -1576,13 +1568,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İddia: Galatasaray, Newcastle United ve Crystal Palace'ın istediği Barış Alper Yılmaz'ı devre arasında satmayacak",
-      "s": "Galatasaray yönetimi, İngiltere Premier Lig ekipleri Newcastle United ve Crystal Palace'ın transfer listesinde yer alan Barış Alper Yılmaz'ı sezonun ikinci yarısında takımda tutma kararı aldı. Oyuncunun temsilcisi İngiltere'de görüşmeler ya",
-      "c": "SÜPER LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
@@ -1925,6 +1910,13 @@
       "s": "Trabzonspor, oyuncusu Chibuike Nwaiwu için bonuslarla birlikte yapılan 40 milyon euroluk transfer teklifini kabul etmedi. Bordo-mavili kulüp, oyuncuyla yola devam etmek istediği için ayrılığa onay vermedi. Fulham başta olmak üzere Premier L",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti",
+      "s": "Fenerbahçe, 10 numara pozisyonu için transfer listesinde yer alan Eintracht Frankfurt'un 21 yaşındaki oyuncusu Can Uzun'u kadrosuna katmak istiyor. Alman ekibi genç futbolcu için 35 milyon euro bonservis bedeli isterken, sarı-lacivertli yön",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1980,8 +1972,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 62,
-      "other": 29
+      "publish": 65,
+      "other": 31
     }
   },
   "video_specials": {
@@ -2625,8 +2617,8 @@
       },
       "2027-01-01": {
         "engel": 5,
-        "onay": 16,
-        "ikinci": 10,
+        "onay": 17,
+        "ikinci": 11,
         "duzeltme": 1
       }
     },
@@ -2738,6 +2730,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Trabzonspor Chibuike Nwaiwu için gelen 40 milyon euroluk transfer teklifini reddetti"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3396,6 +3393,12 @@
         "id": "iddiagalatasarayamenajerleraraciligiylarosenborgungolcusuaminchiakhaonerildi",
         "t": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi",
         "s": "Galatasaray'a menajerler aracılığıyla Rosenborg'un 20 yaşındaki golcüsü Amin Chiakha önerildi. Sarı-kırmızılı yönetimin, teknik direktör Okan Buruk ile yapacağı görüşmenin ardından oyuncu hakkında son kararı vermesi bekleniyor. Daha önce Fe",
+        "d": "2027-01-01"
+      },
+      {
+        "id": "iddiafenerbahcecanuzunicin25milyoneuroteklifetti",
+        "t": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti",
+        "s": "Fenerbahçe, 10 numara pozisyonu için transfer listesinde yer alan Eintracht Frankfurt'un 21 yaşındaki oyuncusu Can Uzun'u kadrosuna katmak istiyor. Alman ekibi genç futbolcu için 35 milyon euro bonservis bedeli isterken, sarı-lacivertli yön",
         "d": "2027-01-01"
       }
     ],
