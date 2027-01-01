@@ -673,8 +673,8 @@
     },
     "2027-01-01": {
       "reels": 8,
-      "posts": 4,
-      "stories": 8,
+      "posts": 5,
+      "stories": 9,
       "breaking": 0
     }
   },
@@ -800,24 +800,12 @@
       "nba_results",
       "story_mac|23:00|leeds united|everton",
       "matchday",
-      "daily_fixture_noon"
+      "daily_fixture_noon",
+      "weekend_guide"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798733351.0175526,
-      "kw": [
-        "belli",
-        "nayir",
-        "resmen",
-        "takımı",
-        "trabzonspor",
-        "transferi",
-        "umut"
-      ],
-      "title": "Trabzonspor transferi resmen duyurdu! Umut Nayir'in yeni takımı belli oldu"
-    },
     {
       "ts": 1798736338.4327557,
       "kw": [
@@ -1202,7 +1190,7 @@
     "0633": 1798785226.5384407,
     "0724": 1798788286.8949273,
     "1212": 1798805561.7863986,
-    "1603": 1798733050.811378,
+    "1603": 1798819453.3006625,
     "1433": 1798814027.3352144,
     "breaking-20": 1798750615.2425377,
     "1739": 1798738785.6846945,
@@ -1463,6 +1451,14 @@
       [
         1798817505.7,
         "story"
+      ],
+      [
+        1798819706.5,
+        "feed"
+      ],
+      [
+        1798819812.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1477,7 +1473,7 @@
       "usage": 29,
       "total": 100
     },
-    "last_tagset": "545e56d6a0",
+    "last_tagset": "e51d90495a",
     "recent_ctas": [
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
@@ -1554,6 +1550,10 @@
       [
         1798816900.9,
         "2bda21ed7f7d2a1b"
+      ],
+      [
+        1798819706.5,
+        "358abb412137b095"
       ]
     ],
     "cooldown_warmup": true,
@@ -1992,8 +1992,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 78,
-      "other": 35
+      "publish": 85,
+      "other": 37
     }
   },
   "video_specials": {
@@ -2637,8 +2637,8 @@
       },
       "2027-01-01": {
         "engel": 7,
-        "onay": 20,
-        "ikinci": 16,
+        "onay": 22,
+        "ikinci": 18,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 1
@@ -2670,6 +2670,19 @@
         "gun": "2027-01-01",
         "maclar": [
           "sanantonio11593charlottesanantonio11593charlotte"
+        ]
+      },
+      {
+        "gun": "2027-01-01",
+        "maclar": [
+          "arsenalıpswichtownarsenalipswichtown",
+          "brentfordcrystalpalacebrentfordcrystalpalace",
+          "brightonhovemanunitedbrightonhovemanunited",
+          "liverpoolcoventrycityliverpoolcoventrycity",
+          "nottforestfulhamnottforestfulham",
+          "rangerscelticrangersceltic",
+          "rayovallecanoatléticomadridrayovallecanoatléticomadrid",
+          "sunderlandhullcitysunderlandhullcity"
         ]
       }
     ],
@@ -2773,6 +2786,16 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "Kojo Oppong’dan Süper Kupa açıklaması ‘Trabzonspor maçı zor olacak’"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "02.01 - 03.01 Maç Programı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2976,6 +2999,11 @@
       "18126454004331074",
       "18072069866619987",
       1798698019.3
+    ],
+    [
+      "17924385720559768",
+      "18119327735242476",
+      1798819812.5
     ]
   ],
   "yarin": {
@@ -3111,6 +3139,10 @@
       ],
       [
         1798816916.1,
+        "ok"
+      ],
+      [
+        1798819816.3,
         "ok"
       ]
     ],
