@@ -400,7 +400,8 @@
     "https://www.sozcu.com.tr/arda-guler-i-isyan-ettiren-olay-collere-getirdiler-internet-yok-p395523",
     "https://www.cnnturk.com/spor/futbol/transfer-haberi-alejandro-garnachoya-super-ligden-talip-var-3519868",
     "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti",
-    "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537"
+    "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537",
+    "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasaraya-tarihi-ceza"
   ],
   "today_items": [
     {
@@ -1209,7 +1210,7 @@
     "1139": 1798803584.6994545,
     "breaking-12": 1798808224.1107783,
     "1732": 1798824776.810392,
-    "breaking-18": 1798741367.620989,
+    "breaking-18": 1798829837.4943047,
     "1834": 1798828483.8050992,
     "2022": 1798748564.4067898,
     "2137": 1798753080.3940773,
@@ -2672,12 +2673,16 @@
         }
       },
       "2027-01-01": {
-        "engel": 9,
+        "engel": 14,
         "onay": 28,
-        "ikinci": 26,
+        "ikinci": 29,
         "duzeltme": 1,
         "yeniden": {
-          "try_special_post_or_story|": 2
+          "try_special_post_or_story|": 2,
+          "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-f": 1,
+          "https://ajansspor.com/haber/tbf-kararini-verdi-galatasaray-ve-fenerbahceye-ceza-": 1,
+          "https://www.aspor.com.tr/basketbol/2027/01/01/tbfden-galatasaray-cagdas-faktorin": 1,
+          "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasa": 2
         }
       }
     },
