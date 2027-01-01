@@ -5,6 +5,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import os
+os.environ["YARIN_REELS"] = "1"  # akışta kapalı; kod yolu yine denenir
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import yarin  # noqa: E402
 import yil_ozeti  # noqa: E402

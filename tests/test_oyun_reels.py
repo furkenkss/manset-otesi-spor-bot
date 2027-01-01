@@ -1,5 +1,6 @@
 """Oyun Reels'i sıklık ve tekrar testleri (ağ yok). Çalıştır: python3 tests/test_oyun_reels.py"""
 import os, re, sys
+os.environ["GUNLUK_SERI"] = "1"  # akışta kapalı; kod yolu yine denenir
 from datetime import datetime, timedelta
 from pathlib import Path
 

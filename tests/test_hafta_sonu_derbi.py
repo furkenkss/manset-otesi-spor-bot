@@ -44,7 +44,7 @@ bot.write_step_summary = lambda *a, **k: None
 def run():
     cards.clear()
     data: dict = {"urls": []}
-    out = bot.try_special_post_or_story("post", NOW, data, "25.12.2026")
+    out = bot.try_special_post_or_story("story", NOW, data, "25.12.2026")
     return out, data["special_days"]["2026-12-25"]
 
 

@@ -1,5 +1,6 @@
 """Oyuncak maket gol Reels'i testleri (ağ ve tarayıcı yok). Çalıştır: python3 tests/test_gol_maket.py"""
 import json, os, re, sys, tempfile
+os.environ["GUNLUK_SERI"] = "1"  # akışta kapalı; kod yolu yine denenir
 from datetime import datetime, timedelta
 from pathlib import Path
 

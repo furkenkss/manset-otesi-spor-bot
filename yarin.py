@@ -4,6 +4,7 @@ Yarının maçları Maçkolik programından, saat ve kanalla. Dört büyüklerde
 """
 from __future__ import annotations
 
+import os
 from datetime import datetime, timedelta
 
 STATE_KEY = "yarin"
@@ -20,6 +21,9 @@ DAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "P
 
 
 def due(data: dict, now_tr: datetime) -> bool:
+    # 1.01.2027: ilk 3 sn'de geçen %88-91, en çok 120 izlenme; sıra habere kalır
+    if os.environ.get("YARIN_REELS") != "1":
+        return False
     st = data.get(STATE_KEY) or {}
     day = now_tr.strftime("%Y-%m-%d")
     return now_tr.hour in HOURS and st.get("last") != day and int((st.get("tries") or {}).get(day, 0)) < MAX_TRIES

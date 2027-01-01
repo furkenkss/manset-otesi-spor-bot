@@ -13,6 +13,7 @@ Instagram kurallarına karşı sınırlar (22.12.2026 kontrolü):
 """
 from __future__ import annotations
 
+import os
 import json
 import re
 from datetime import datetime, timedelta
@@ -133,6 +134,9 @@ def series_day(now_tr: datetime) -> str:
 
 
 def due(data: dict, now_tr: datetime, kind: str) -> bool:
+    # 1.01.2027: seri videolarında ilk 3 sn'de geçen %78-89, hiçbiri 150 izlenmeyi aşmadı; sıra habere kalır
+    if os.environ.get("GUNLUK_SERI") != "1":
+        return False
     st = data.get(STATE_KEY) or {}
     day = series_day(now_tr)
     tries = st.get("tries") or {}

@@ -4010,9 +4010,10 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             )
             return True
 
-    # 2A. CUMA AKŞAMI HAFTA SONU MAÇ REHBERİ POST + STORY AYNA (20 TSİ)
-    # Yalnız o hafta sonu derbi varsa (furkan 25.12.2026: aynı maçlar çok kez paylaşılıyordu)
-    if mode == "post" and day.weekday() == 4 and 18 <= h <= 23 and "weekend_guide" not in done_specials:
+    # 2A. CUMA AKŞAMI HAFTA SONU MAÇ REHBERİ STORY (20 TSİ)
+    # Yalnız o hafta sonu derbi varsa (furkan 25.12.2026: aynı maçlar çok kez paylaşılıyordu).
+    # Program listeleri akışa gitmez (liste videoları izlenmiyor, 1.01.2027)
+    if mode == "story" and day.weekday() == 4 and 18 <= h <= 23 and "weekend_guide" not in done_specials:
         sat_dt = now_tr + timedelta(days=1)
         sun_dt = now_tr + timedelta(days=2)
         sat_espn, sun_espn = sat_dt.strftime("%Y%m%d"), sun_dt.strftime("%Y%m%d")
@@ -4047,30 +4048,16 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             print("Hafta sonu rehberi atlandı: bu hafta sonu derbi yok.")
         if selected_wk and has_derby:
             rows = [m[3] for m in selected_wk]
-            caption = (
-                f"[HAFTA SONU REHBERİ] {sat_dt.strftime('%d.%m')} - {sun_dt.strftime('%d.%m')} Maç Programı\n\n"
-                + country_caption(rows)
-                + "\n\nHafta sonunun en çok beklediğiniz maçı hangisi?\n\n"
-                "@mansetotesispor\n#HaftaSonuRehberi #SüperLig #MaçProgramı #Futbol #ManşetÖtesiSpor"
-            )
             qa_ok, qa_data, qa_reason = qa_auditor_assistant(
                 "Hafta Sonu Rehberi", title="HAFTA SONU HANGİ MAÇLAR VAR?",
-                caption=caption, rows=rows, footer_note="", is_house_card=True
+                caption="", rows=rows, footer_note="", is_house_card=True
             )
             if not qa_ok:
                 print(f"Hafta sonu rehberi QA tarafından durduruldu: {qa_reason}")
                 return False
             rows = qa_data["rows"]
-            caption = qa_data["caption"]
             build_table_card_image(
-                "HAFTA SONU REHBERİ", "HAFTA SONU HANGİ MAÇLAR VAR?", "Cumartesi & Pazar • Saatler TSİ",
-                rows, "", date_str, POST_IMAGE, is_story=False, accent=(56, 189, 248), by_country=True
-            )
-            _arm_special(data, done_specials, "weekend_guide")
-            _p_ok = publish_feed_post(upload_to_imgbb(POST_IMAGE), sanitize_and_validate_caption(caption))
-            _special_post_done(data, done_specials, "weekend_guide", count_key, _p_ok)
-            build_table_card_image(
-                "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Yeni post yayında • Saatler TSİ" if _p_ok else "Saatler TSİ",
+                "HAFTA SONU REHBERİ", "HAFTA SONUNUN DEV MAÇLARI", "Saatler TSİ",
                 rows, "", date_str, STORY_IMAGE, is_story=True, accent=(56, 189, 248), by_country=True
             )
             _s_ok = publish_story(upload_to_imgbb(STORY_IMAGE))
@@ -4079,7 +4066,7 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
             if _s_ok:
                 data["daily_counts"][count_key]["stories"] = data["daily_counts"][count_key].get("stories", 0) + 1
             save_posted(data)
-            write_step_summary("POST+STORY - HAFTA SONU REHBERİ", "Hafta Sonu Maç Rehberi", f"{len(rows)} maç")
+            write_step_summary("STORY - HAFTA SONU REHBERİ", "Hafta Sonu Maç Rehberi", f"{len(rows)} maç")
             return True
 
     # 2. Pazartesi puan durumu kartı kaldırıldı (23.12.2026): tablo salı günü animasyonlu seri olarak çıkar (haftalik_siralama.py)
@@ -6542,11 +6529,14 @@ def _tema_url(url: str, caption: str = "", default: Path | None = None) -> str:
     if not local or not tema.current(text):
         return url
     twin = post_reels.dikey(local)
+    sahne = hf_kart.scene(twin or local)  # çerçeve kartı yeniden yazar; sahne kaybolursa video kancasız ve sabit kalır
     if not tema.image(local, text) and not tema.done(local):
         return url
     if twin:
         tema.image(twin, text)
         post_reels.dikey_kaydet(local, twin)
+    if sahne:
+        hf_kart.register(twin or local, {**sahne, "theme": text})  # videoya çerçeveyi hf_kart.reel ekler
     try:
         return upload_to_imgbb(Path(local))
     except Exception as exc:  # tema yayını düşürmez

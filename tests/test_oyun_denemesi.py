@@ -1,5 +1,6 @@
 """Deneme haftası (24-31.12.2026): her akşam bir oyun videosu (ağ yok). Çalıştır: python3 tests/test_oyun_denemesi.py"""
 import copy, os, re, sys
+os.environ["GUNLUK_SERI"] = "1"  # akışta kapalı; kod yolu yine denenir
 from datetime import datetime, timedelta
 from pathlib import Path
 
