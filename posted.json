@@ -675,13 +675,13 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 9,
+      "reels": 10,
       "posts": 6,
       "stories": 10,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T20:27:41.590930+03:00",
+  "last_post_iso": "2027-01-01T20:43:07.494276+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
   "last_source": "Sözcü Spor",
   "last_category": "AVRUPA",
@@ -1212,7 +1212,7 @@
     "1603": 1798819453.3006625,
     "1433": 1798814027.3352144,
     "breaking-20": 1798750615.2425377,
-    "1739": 1798738785.6846945,
+    "1739": 1798825387.5000756,
     "breaking-22": 1798757826.167114,
     "breaking-07": 1798789823.6186435,
     "breaking-17": 1798823055.8497078
@@ -1220,10 +1220,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798652921.6,
-        "feed"
-      ],
       [
         1798655538.8,
         "story"
@@ -1479,6 +1475,10 @@
       [
         1798825327.8,
         "story"
+      ],
+      [
+        1798825996.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1493,14 +1493,14 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "cac566d554",
+    "last_tagset": "faee23c1c0",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1574,6 +1574,10 @@
       [
         1798824729.5,
         "059d25c4c294275c"
+      ],
+      [
+        1798825996.0,
+        "401fb90281a05d1f"
       ]
     ],
     "cooldown_warmup": true,
@@ -2012,8 +2016,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 98,
-      "other": 41
+      "publish": 102,
+      "other": 42
     }
   },
   "video_specials": {
@@ -2657,8 +2661,8 @@
       },
       "2027-01-01": {
         "engel": 8,
-        "onay": 25,
-        "ikinci": 22,
+        "onay": 26,
+        "ikinci": 23,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 2
@@ -2831,6 +2835,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "Arda Güler’i isyan ettiren olay ‘Çöllere getirdiler, internet yok’"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Yarın ne var? 2 Ocak Cumartesi maç programı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3043,19 +3052,15 @@
   ],
   "yarin": {
     "tries": {
-      "2026-12-29": 1
+      "2027-01-01": 1
     },
-    "last": "2026-12-29"
+    "last": "2027-01-01"
   },
   "x_paylasim": {
     "token_fp": "d2945c53fe6a",
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798652936.9,
-        "ok"
-      ],
       [
         1798666957.6,
         "ok"
@@ -3178,6 +3183,10 @@
       ],
       [
         1798824733.4,
+        "ok"
+      ],
+      [
+        1798826002.6,
         "ok"
       ]
     ],
