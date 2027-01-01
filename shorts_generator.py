@@ -807,7 +807,7 @@ def build_quiz_short(
         slides: List[Tuple[str, float]] = []
         # Phase 1: hold while reading question
         p_read = os.path.join(tmp_dir, "read.png")
-        _render_quiz_frame(question, options, correct_index, COUNTDOWN_SECONDS, False, fact, clubs=clubs,
+        _render_quiz_frame(question, options, correct_index, None, False, fact, clubs=clubs,
                            option_logos=option_logos).save(p_read)
         slides.append((p_read, q_dur))
 
