@@ -96,5 +96,7 @@
  "rules:2027-01-01:taktik-sahte-9",
  "slot:2027-01-01:1007",
  "memory:2027-01-01:arsenal+realmadrid+konyaspor",
- "slot:2027-01-01:1223"
+ "slot:2027-01-01:1223",
+ "blind:2027-01-01:tur.1:besiktas+galatasaray+goztepe+kocaelispor+konyaspor",
+ "slot:2027-01-01:1437"
 ]
