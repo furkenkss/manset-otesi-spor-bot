@@ -102,6 +102,7 @@ import shorts_kanca
 import shorts_siralama
 import sports_history
 import match_day_card
+import tek_mac
 import gecenin_sonuclari
 import match_preview
 import ai_illustration
@@ -2717,6 +2718,28 @@ def country_caption(rows: list) -> str:
                        for hdr, grp in group_rows_by_country(rows))
 
 
+def _single_match_stats_card(tm: str, home: str, away: str, lg: str, date_str: str, out_path: Path, is_story: bool) -> bool:
+    """Tek maçlık listede ESPN verisi varsa istatistikli Maç Günü kartı (puan grafiği, form, karşılaştırma)."""
+    base, _ch = split_league_label(lg)
+    code = next((c for c, label, _t in FIXTURE_COMPETITIONS if label == base), "")
+    day = re.match(r"(\d{2})\.(\d{2})\.(\d{4})", date_str or "")
+    if not code or not day:
+        return False
+    try:
+        ev = next((e for e in fetch_espn_scoreboard("soccer", code, day.group(3) + day.group(2) + day.group(1))
+                   if e["tr_time"] == tm and _same_team(_card_team(e["home"]), home) and _same_team(_card_team(e["away"]), away)), None)
+        if not ev:
+            return False
+        return match_day_card.build_card(
+            ev, home, away, FIXTURE_TITLES.get(base, base), ev.get("venue", ""), date_str,
+            match_day_card.fetch_stats(ev, code), out_path, home_logo=_cached_team_logo(ev.get("home_logo", "")),
+            away_logo=_cached_team_logo(ev.get("away_logo", "")), logo_fn=_cached_team_logo,
+            tv=get_league_tv_channel(lg), is_story=is_story)
+    except Exception as exc:
+        print(f"Tek maç istatistik kartı çizilemedi, büyük maç görünümüne dönülüyor: {exc}")
+        return False
+
+
 def build_table_card_image(
     badge: str,
     title: str,
@@ -2789,6 +2812,24 @@ def build_table_card_image(
         if len({x for x in row_headers if x}) < 2:
             row_headers = [""] * len(display_rows)
 
+    # Tek maç: satır yerine bütün sayfayı dolduran görünüm (furkan 1.01.2027)
+    hero_boxes = []
+    one = _LIST_ROW_RE.match(display_rows[0]) if len(display_rows) == 1 else None
+    if one:
+        home_n, away_n = takim_logo.split_match(one.group(2))
+        if home_n and away_n:
+            day_name = _row_day_name(display_rows[0])
+            full = re.search(r"\(([^()]*)\)\s*$", display_rows[0])
+            lg = full.group(1) if full else ""
+            if not day_name and _single_match_stats_card(one.group(1), home_n, away_n, lg, date_str, out_path, is_story):
+                return
+            base = split_league_label(lg)[0]
+            hero_boxes = tek_mac.draw(canvas, y, 1650 if is_story else 1190, home_n, away_n, one.group(1),
+                                      f"{day_name} • Türkiye saati" if day_name else "Türkiye saati",
+                                      chips=(FIXTURE_TITLES.get(base, base.upper()), get_league_tv_channel(lg)))
+            draw = ImageDraw.Draw(canvas)
+            display_rows, row_headers = [], []
+
     avail_h = (1650 if is_story else 1170) - y
     hdr_count = len({x for x in row_headers if x})
     hdr_h = 44 if is_story else 36
@@ -2801,7 +2842,7 @@ def build_table_card_image(
                  min(114 if is_story else 88, (avail_h - total_overhead) // max(len(display_rows), 1)))
 
     last_hdr = ""
-    row_boxes = []
+    row_boxes = hero_boxes
     for idx, row_text in enumerate(display_rows):
         lbl = row_headers[idx]
         if lbl and lbl != last_hdr:
@@ -3602,6 +3643,16 @@ def build_superlig_fixture_reel(rows: list, now_tr: datetime, data: dict, out_pa
     if not items:
         return None  # tek lig: "TÜRKİYE" başlığı gereksiz
     n = len(items)
+    if n == 1:   # tek maç: satır sahnesi boş kalıyor, tek maçlık büyük kart videoya çevrilir
+        card = POST_IMAGE
+        build_table_card_image("SÜPER LİG", "BUGÜNÜN MAÇI", "Saatler TSİ", rows, "", now_tr.strftime("%d.%m.%Y"), card,
+                               is_story=True)
+        try:
+            rec = post_reels.render([card], out_path or OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav)
+        except Exception as exc:
+            print(f"::warning::Tek maç videosu üretilemedi: {str(exc)[:160]}")
+            return None
+        return {"credit": video_reels.credit_line([rec] if rec else []), "records": [rec] if rec else []}
     return video_reels.render_data_reel(
         hf_sahne.render_fixture, out_path or OUTPUT_REEL, data=data, profile="sport", synth_wav_fn=_video_synth_wav,
         duration=hf_sahne.fixture_duration(n), rows=items, title="SÜPER LİG FİKSTÜRÜ",
