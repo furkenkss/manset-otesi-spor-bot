@@ -780,18 +780,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798699065.0318696,
-      "kw": [
-        "amir",
-        "kartal",
-        "oluyor",
-        "rrahmani",
-        "sözleşme",
-        "süresi"
-      ],
-      "title": "Amir Rrahmani Kartal oluyor! İşte sözleşme süresi"
-    },
-    {
       "ts": 1798702168.9618368,
       "kw": [
         "avrupa",
@@ -1125,7 +1113,7 @@
   "run_slots": {
     "breaking-04": 1798779402.918189,
     "0504": 1798779899.803117,
-    "breaking-06": 1798698229.5940323,
+    "breaking-06": 1798786612.392782,
     "1324": 1798723519.054619,
     "breaking-14": 1798729016.878483,
     "1427": 1798727264.2669108,
@@ -1170,10 +1158,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798612792.1,
-        "feed"
-      ],
       [
         1798615747.6,
         "feed"
