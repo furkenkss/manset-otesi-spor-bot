@@ -379,19 +379,10 @@
     "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
     "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
     "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
-    "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html"
+    "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
+    "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
-      "title_orig": "Buruk \"Alalım\" dedi, kapıyı 30 milyon eurodan açtılar",
-      "sum": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
-      "link": "https://www.ntvspor.net/futbol/galeri-okan-buruk-alalim-dedi-kapiyi-30-milyon-eurodan-actilar-2-isim-icin-de-kiralama-formulu-435689",
-      "img": "https://images.ntvspor.net/images/dursun-ozbek-okan-buruk-3m32-842972.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "NBA",
       "source": "Anadolu Ajansı",
@@ -566,6 +557,15 @@
       "link": "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
       "img": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2168000/futbol-topu-trt-spor-2169936.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "CNN Türk Spor",
+      "title": "Kasımpaşa, teknik direktörlük için Nicky Hayen ile görüşmelere başlandığını açıkladı",
+      "title_orig": "Kasımpaşa'da Nicky Hayen sesleri! Resmi açıklama geldi",
+      "sum": "Kasımpaşa, futbol A takımı teknik direktörlüğü görevi için Belçikalı çalıştırıcı Nicky Hayen ile resmi görüşmelere başlandığını duyurdu. Kulüpten yapılan açıklamaya göre Hayen, nihai anlaşmaya varılması amacıyla gerçekleştirilecek son görüş",
+      "link": "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -654,16 +654,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 4,
+      "reels": 5,
       "posts": 2,
       "stories": 4,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T12:25:13.030162+03:00",
+  "last_post_iso": "2027-01-01T14:27:38.130859+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "TRT Haber",
-  "last_category": "TRANSFER",
+  "last_source": "CNN Türk Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1076,6 +1076,18 @@
         "transfer"
       ],
       "title": "Futbolda ara transfer dönemi başladı"
+    },
+    {
+      "ts": 1798803168.3219004,
+      "kw": [
+        "açıklama",
+        "hayen",
+        "kasımpaşa",
+        "nicky",
+        "resmi",
+        "sesleri"
+      ],
+      "title": "Kasımpaşa'da Nicky Hayen sesleri! Resmi açıklama geldi"
     }
   ],
   "posted_scores": [
@@ -1133,7 +1145,7 @@
     "0912": 1798794763.03067,
     "1942": 1798746165.4888663,
     "1039": 1798799984.6739612,
-    "1127": 1798716487.61515,
+    "1127": 1798802858.1353977,
     "2039": 1798749582.4031734,
     "2117": 1798751862.964531,
     "1313": 1798722853.8762867,
@@ -1161,10 +1173,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798630300.8,
-        "feed"
-      ],
       [
         1798631045.4,
         "story"
@@ -1412,6 +1420,10 @@
       [
         1798800176.5,
         "story"
+      ],
+      [
+        1798803160.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1426,14 +1438,14 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "b51114298f",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
       [
@@ -1503,6 +1515,10 @@
       [
         1798795827.7,
         "deab41e93f34a0fe"
+      ],
+      [
+        1798803160.2,
+        "08c3bbe88b2f9f11"
       ]
     ],
     "cooldown_warmup": true,
@@ -1537,13 +1553,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Ertuğrul Doğan: Trabzonspor'un önümüzdeki 50 yılını düşünmek zorundayız",
-      "s": "Trabzonspor Başkanı Ertuğrul Doğan, kulüp dergisindeki yazısında Turkcell ile stadyum isim hakkı ve forma göğüs sponsorluğu konusunda mutabakata varıldığını duyurdu. İstanbul Kartal'daki gayrimenkul projesinin hukuki süreçlerinin devam etti",
-      "c": "SÜPER LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "TRANSFER HABERİ: Beşiktaş'ta Dusan Vlahovic'e dev talip. Fransız basını duyurdu",
@@ -1886,6 +1895,13 @@
       "s": "Türkiye Futbol Federasyonu Yönetim Kurulunun aldığı karara göre 2026-2027 sezonu ikinci transfer ve tescil dönemi bugün başladı. Ara transfer dönemi 5 Şubat Cuma günü tamamlanacak. Sezonun birinci transfer ve tescil dönemi 22 Haziran ile 4",
       "c": "TRANSFER",
       "src": "TRT Haber"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Kasımpaşa, teknik direktörlük için Nicky Hayen ile görüşmelere başlandığını açıkladı",
+      "s": "Kasımpaşa, futbol A takımı teknik direktörlüğü görevi için Belçikalı çalıştırıcı Nicky Hayen ile resmi görüşmelere başlandığını duyurdu. Kulüpten yapılan açıklamaya göre Hayen, nihai anlaşmaya varılması amacıyla gerçekleştirilecek son görüş",
+      "c": "SÜPER LİG",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -1941,8 +1957,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 39,
-      "other": 21
+      "publish": 44,
+      "other": 22
     }
   },
   "video_specials": {
@@ -2586,8 +2602,8 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 10,
-        "ikinci": 3
+        "onay": 11,
+        "ikinci": 4
       }
     },
     "listeler": [
@@ -2668,6 +2684,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "Futbolda ara transfer dönemi başladı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Kasımpaşa, teknik direktörlük için Nicky Hayen ile görüşmelere başlandığını açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2700,6 +2721,10 @@
       [
         1798795871.6,
         "1692590386239068"
+      ],
+      [
+        1798803205.3,
+        "1228782033055549"
       ]
     ]
   },
@@ -2885,10 +2910,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798630349.3,
-        "ok"
-      ],
-      [
         1798633167.7,
         "ok"
       ],
@@ -3006,6 +3027,10 @@
       ],
       [
         1798795880.3,
+        "ok"
+      ],
+      [
+        1798803212.2,
         "ok"
       ]
     ],
