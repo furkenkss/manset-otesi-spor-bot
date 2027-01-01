@@ -371,19 +371,12 @@
     "https://www.aspor.com.tr/futbol/2026/12/31/super-lig-ekiplerinin-gundemindeki-endrickten-kotu-haber-5-ay-sahalardan-uzak-kalabilir",
     "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709",
     "https://www.fotomac.com.tr/fenerbahce/2026/12/31/besiktas-ve-fenerbahceden-cifte-transfer-operasyonu-nicolo-cambiaghi-ve-riccardo-orsolini",
-    "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312"
+    "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312",
+    "https://www.fotospor.com.tr/basketbol/hidayet-turkoglundan-yeni-yil-mesaji-720639",
+    "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahcede-yaprak-dokumu-4-futbolcuyla-daha-yollar-ayriliyor",
+    "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede"
   ],
   "today_items": [
-    {
-      "category": "MİLLİ TAKIM",
-      "source": "NTV Spor",
-      "title": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
-      "title_orig": "Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
-      "sum": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
-      "link": "https://www.ntvspor.net/futbol/galeri-besiktas-isi-bitirmek-uzere-hadj-moussada-5-milyon-euronun-uzerinde-indirime-gidildi-435667",
-      "img": "https://images.ntvspor.net/images/n2135423-499707.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -556,6 +549,16 @@
       "link": "https://www.sozcu.com.tr/trabzonspor-kulubu-baskani-ertugrul-dogan-dan-yeni-yil-mesaji-p395312",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2026/12/aa202411153620446936204466trabzonsporkulububaskanidogantrabzonbuyuksehirbelediyemeclisitoplantisinda-CQMll-cjzUWA7EM6yec0Wg.jpg",
       "d": "2026-12-31"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor",
+      "title_orig": "Galatasaray'da yılın ilk çileği Marcus Rashford! Dursun Özbek devrede",
+      "sum": "Galatasaray, Manchester United'dan ayrılmaya hazırlanan Marcus Rashford'u transfer etmek için harekete geçti. Yönetim, 29 yaşındaki İngiliz futbolcuyu yeni yılda zorunlu satın alma opsiyonuyla kadroya katmayı planlıyor.",
+      "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
+      "img": "https://iaaspr.tmgrup.com.tr/973516/1200/1200/129/0/662/532?u=https://iaspr.tmgrup.com.tr/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede-1798754804756.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -644,15 +647,15 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 2,
+      "reels": 3,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T01:23:52.106859+03:00",
+  "last_post_iso": "2027-01-01T08:42:45.248015+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "Sözcü Spor",
+  "last_source": "A Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
@@ -1067,6 +1070,20 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı"
+    },
+    {
+      "ts": 1798782409.914373,
+      "kw": [
+        "devrede",
+        "dursun",
+        "galatasaray",
+        "marcus",
+        "rashford",
+        "yılın",
+        "çileği",
+        "özbek"
+      ],
+      "title": "Galatasaray'da yılın ilk çileği Marcus Rashford! Dursun Özbek devrede"
     }
   ],
   "posted_scores": [
@@ -1111,7 +1128,7 @@
     "breaking-14": 1798729016.878483,
     "1427": 1798727264.2669108,
     "1912": 1798744362.0526907,
-    "0542": 1798695774.1917775,
+    "0542": 1798782165.2515075,
     "0612": 1798697589.6179404,
     "1242": 1798720971.238859,
     "1512": 1798729966.191546,
@@ -1410,6 +1427,10 @@
       [
         1798780138.0,
         "story"
+      ],
+      [
+        1798782403.3,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1424,20 +1445,16 @@
       "usage": 32,
       "total": 100
     },
-    "last_tagset": "df772c82a2",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798670395.1,
-        "0c0d9b6820a8c1c6"
-      ],
       [
         1798696049.5,
         "283fe5679c7ca536"
@@ -1509,6 +1526,10 @@
       [
         1798756114.9,
         "30197d03429724e0"
+      ],
+      [
+        1798782403.3,
+        "f61a38cf5cde06fb"
       ]
     ],
     "cooldown_warmup": true,
@@ -1543,13 +1564,6 @@
   },
   "last_motion_style": "pan_left",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İddia: Fenerbahçe'nin transfer listesindeki Dion Beljo için Dinamo Zagreb 40 milyon euro istiyor",
-      "s": "Fenerbahçe, ocak ayında takımdan ayrılacak Romelu Lukaku'nun yerine Dinamo Zagreb forması giyen Dion Beljo'yu transfer etmek istiyor. Dinamo Zagreb, piyasa değeri 20 milyon euro olan 24 yaşındaki Hırvat santrfor için 40 milyon euro bonservi",
-      "c": "TRANSFER",
-      "src": "Fotomaç"
-    },
     {
       "d": "2026-12-30",
       "t": "Eyüpspor'da sportif direktörlüğe Zafer Turan getirildi",
@@ -1892,6 +1906,13 @@
       "s": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan, \"En büyük arzum, 2027 yılının hedeflerimize ulaştığımız, camiamızın hak ettiği büyük sevinçleri hep birlikte yaşadığımız bir yıl olmasıdır\" dedi. Doğan, yayımladığı yeni yıl mesajında şartlar ne ol",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor",
+      "s": "Galatasaray, Manchester United'dan ayrılmaya hazırlanan Marcus Rashford'u transfer etmek için harekete geçti. Yönetim, 29 yaşındaki İngiliz futbolcuyu yeni yılda zorunlu satın alma opsiyonuyla kadroya katmayı planlıyor.",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1947,8 +1968,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 13,
-      "other": 10
+      "publish": 17,
+      "other": 11
     }
   },
   "video_specials": {
@@ -2592,7 +2613,7 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 3
+        "onay": 4
       }
     },
     "listeler": [
@@ -2626,6 +2647,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2843,10 +2869,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798583420.0,
-        "ok"
-      ],
-      [
         1798609730.5,
         "ok"
       ],
@@ -2972,6 +2994,10 @@
       ],
       [
         1798756127.4,
+        "ok"
+      ],
+      [
+        1798782417.3,
         "ok"
       ]
     ],
@@ -3277,6 +3303,12 @@
         "t": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor",
         "s": "Beşiktaş ve Fenerbahçe, İtalya'nın Bologna kulübünde forma giyen kanat oyuncuları Nicolo Cambiaghi ve Riccardo Orsolini ile ilgileniyor. İtalyan basınında yer alan iddiaya göre sarı-lacivertliler 26 yaşındaki Cambiaghi'yi kadrosuna katmak i",
         "d": "2026-12-31"
+      },
+      {
+        "id": "iddiagalatasaraymanchesterunitedformasigiyenmarcusrashfordukadrosunakatmakistiyo",
+        "t": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor",
+        "s": "Galatasaray, Manchester United'dan ayrılmaya hazırlanan Marcus Rashford'u transfer etmek için harekete geçti. Yönetim, 29 yaşındaki İngiliz futbolcuyu yeni yılda zorunlu satın alma opsiyonuyla kadroya katmayı planlıyor.",
+        "d": "2027-01-01"
       }
     ],
     "tohum": true,
