@@ -144,7 +144,7 @@ def test_cizim():
     o._text = lambda d, x, y, text, size, *a, **k: (ys.append(y + size / 2), orig(d, x, y, text, size, *a, **k))[1]
     for item in items:
         frame, audio = o.SCENES[item["type"]](item)
-        assert 14 < audio.dur < 45
+        assert 10 < audio.dur < 45
         for t in (0, audio.dur * .4, audio.dur - .1):
             assert frame(t).size == (o.W, o.H)
     o._text = orig

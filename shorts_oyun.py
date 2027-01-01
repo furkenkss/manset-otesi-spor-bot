@@ -500,7 +500,8 @@ _STOP_COLORS = ((200, 45, 60), (225, 120, 30), (40, 150, 110), (45, 95, 205), (1
 
 
 def career_scene(item: dict) -> tuple:
-    stops, hook, step, wait = item["stops"], 1.2, 2.0, 3.0
+    # İlk kulüp ilk karede hazır, sonrası hızlı akar (furkan 1.01.2027: 900-1000 izlenmenin üstü için)
+    stops, hook, step, wait = item["stops"], -.4, 1.5, 3.0
     t1 = hook + step * len(stops)
     t2 = t1 + wait
     base = _background((30, 12, 60), (8, 16, 44), [(540, 300, 420, (120, 50, 190)), (900, 1500, 400, (20, 90, 160))])
@@ -559,12 +560,12 @@ def career_scene(item: dict) -> tuple:
             _text(d, 540, low + 72 if drawn and both else low, f"{item['cta']} Yoruma yaz", 50)
         return img
 
-    a = _Audio(t2 + 4.6)
+    a = _Audio(t2 + 3.0)
     a.whoosh(0)
     a.beat(0, t1, 104, .8)
     for i in range(len(stops)):
         a.whoosh(hook + i * step - .1)
-        a.tone(hook + i * step + .15, 392 * 2 ** (i / 6), .5, .18, 6)
+        a.tone(max(0, hook + i * step + .15), 392 * 2 ** (i / 6), .5, .18, 6)
     for i in range(3):
         a.kick(t1 + i, .4)
         a.tone(t1 + i, 880, .15, .15, 15)
