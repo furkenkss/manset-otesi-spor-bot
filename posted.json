@@ -402,18 +402,11 @@
     "https://www.aspor.com.tr/trabzonspor/2027/01/01/trabzonspordan-flas-ernest-muci-karari-italyan-ekibi-o-rakami-gozden-cikarmisti",
     "https://www.sozcu.com.tr/herkes-sahalara-donmesini-bekliyordu-icardi-den-buyuk-surpriz-evleniyor-p395537",
     "https://www.sabah.com.tr/spor/basketbol/2027/01/01/tbfden-fenerbahce-ve-galatasaraya-tarihi-ceza",
-    "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913"
+    "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913",
+    "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
+    "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743"
   ],
   "today_items": [
-    {
-      "category": "FUTBOL",
-      "source": "CNN Türk Spor",
-      "title": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele",
-      "title_orig": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele!",
-      "sum": "Galatasaray Teknik Direktörü Okan Buruk, Türkiye Gençlik Vakfı öncülüğünde Filistin'e destek amacıyla Galata Köprüsü'nde düzenlenen yürüyüşe katıldı. Gazze'de yaşananların yalnızca dini değil insani bir mesele olduğunu belirten Buruk, \"Elim",
-      "link": "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
-      "d": "2027-01-01"
-    },
     {
       "category": "NBA",
       "source": "A Spor",
@@ -591,6 +584,16 @@
       "sum": "Güney Afrika ekibi Mamelodi Sundowns'da forma giyen Arthur Sales, 19 Aralık'taki antrenmanda takım arkadaşıyla çarpışarak başından ağır yaralandı. Hastanede iki ameliyat geçiren ve yoğun bakımda 13 gün tedavi gören 24 yaşındaki futbolcu yaş",
       "link": "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913",
       "d": "2027-01-01"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "NTV Spor",
+      "title": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü. Musaba yine konuşuluyor",
+      "title_orig": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü! Musaba yine konuşuluyor",
+      "sum": "Fenerbahçe'den İngiltere Championship ekibi Norwich City'ye kiralanan Anthony Musaba, Lincoln City maçında 1 gol atıp 1 asist yaparak galibiyette başrol oynadı. Bu sezon ligde 23 maça çıkan 26 yaşındaki futbolcu, toplam 8 gol ve 5 asiste ul",
+      "link": "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
+      "img": "https://images.ntvspor.net/images/54654765-749940.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -681,13 +684,13 @@
     "2027-01-01": {
       "reels": 11,
       "posts": 7,
-      "stories": 11,
+      "stories": 12,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-01T22:12:48.919924+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "CNN Türk Spor",
+  "last_source": "NTV Spor",
   "last_category": "FUTBOL",
   "special_days": {
     "2026-12-19": [
@@ -814,30 +817,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798744983.653801,
-      "kw": [
-        "2026",
-        "kapatıyor",
-        "kupayla",
-        "trabzonspor"
-      ],
-      "title": "Trabzonspor 2026'yı kupayla kapatıyor"
-    },
-    {
-      "ts": 1798746287.0049822,
-      "kw": [
-        "ayrılığa",
-        "cerny",
-        "evet",
-        "hesaplar",
-        "karıştı",
-        "koştu",
-        "vaclav",
-        "şart"
-      ],
-      "title": "Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı"
-    },
     {
       "ts": 1798753602.7360485,
       "kw": [
@@ -1154,6 +1133,21 @@
         "sales"
       ],
       "title": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti"
+    },
+    {
+      "ts": 1798832851.163762,
+      "kw": [
+        "bambaşka",
+        "birine",
+        "dönüştü",
+        "fenerbahçe",
+        "konuşuluyor",
+        "musaba",
+        "ngiltere",
+        "olmamıştı",
+        "yine"
+      ],
+      "title": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü! Musaba yine konuşuluyor"
     }
   ],
   "posted_scores": [
@@ -1209,7 +1203,7 @@
     "1727": 1798824461.5949998,
     "1827": 1798828062.934467,
     "0912": 1798794763.03067,
-    "1942": 1798746165.4888663,
+    "1942": 1798832565.8411396,
     "1039": 1798799984.6739612,
     "1127": 1798802858.1353977,
     "2039": 1798749582.4031734,
@@ -1240,14 +1234,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798658224.1,
-        "feed"
-      ],
-      [
-        1798659996.3,
-        "story"
-      ],
       [
         1798663481.3,
         "feed"
@@ -1507,6 +1493,10 @@
       [
         1798830993.0,
         "feed"
+      ],
+      [
+        1798832851.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1517,8 +1507,8 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798828062.9,
-      "usage": 30,
+      "ts": 1798832565.8,
+      "usage": 31,
       "total": 100
     },
     "last_tagset": "5829a159d7",
@@ -1644,13 +1634,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İddia: Beşiktaş, Lille forması giyen stoper Alexsandro ile ilgileniyor",
-      "s": "Beşiktaş, sakatlık yaşayan Emmanuel Agbadou'nun ardından stoper transferi için Fransa Ligue 1 takımı Lille'de oynayan Alexsandro'yu gündemine aldı. 27 yaşındaki Brezilyalı futbolcunun adı Galatasaray ile de anılıyor. Bu sezon 17 maçta 1530",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Beşiktaş Fuzul'den son saniyede müthiş geri dönüş. Bayern Münih'i deplasmanda devirdi",
@@ -1993,6 +1976,13 @@
       "s": "Güney Afrika ekibi Mamelodi Sundowns'da forma giyen Arthur Sales, 19 Aralık'taki antrenmanda takım arkadaşıyla çarpışarak başından ağır yaralandı. Hastanede iki ameliyat geçiren ve yoğun bakımda 13 gün tedavi gören 24 yaşındaki futbolcu yaş",
       "c": "FUTBOL",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü. Musaba yine konuşuluyor",
+      "s": "Fenerbahçe'den İngiltere Championship ekibi Norwich City'ye kiralanan Anthony Musaba, Lincoln City maçında 1 gol atıp 1 asist yaparak galibiyette başrol oynadı. Bu sezon ligde 23 maça çıkan 26 yaşındaki futbolcu, toplam 8 gol ve 5 asiste ul",
+      "c": "FUTBOL",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2048,8 +2038,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 113,
-      "other": 46
+      "publish": 119,
+      "other": 48
     }
   },
   "video_specials": {
@@ -2692,8 +2682,8 @@
         }
       },
       "2027-01-01": {
-        "engel": 14,
-        "onay": 29,
+        "engel": 15,
+        "onay": 30,
         "ikinci": 30,
         "duzeltme": 1,
         "yeniden": {
@@ -2891,6 +2881,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü. Musaba yine konuşuluyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
