@@ -382,19 +382,10 @@
     "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
     "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694",
     "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730",
-    "https://www.ntvspor.net/futbol/galeri-psgnin-kenan-yildiza-sundugu-maasi-goren-donup-bir-daha-bakiyor-elit-kategoriye-girecek-435731"
+    "https://www.ntvspor.net/futbol/galeri-psgnin-kenan-yildiza-sundugu-maasi-goren-donup-bir-daha-bakiyor-elit-kategoriye-girecek-435731",
+    "https://www.aspor.com.tr/galatasaray/2027/01/01/fenerbahcenin-hedefindeydi-galatasaray-o-yildizi-listesine-ekledi"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "Sabah Spor",
-      "title": "Arsenal'den Max Dowman'a uzun süreli sözleşme",
-      "title_orig": "Arsenal'den Max Dowman'a uzun süreli sözleşme!",
-      "sum": "İngiltere Premier Lig ekibi Arsenal, altyapısından yetişen 17 yaşındaki sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı. Kulüpten yapılan açıklamada bu gelişmeden duyulan memnuniyet dile getirildi. Genç futbolcu,",
-      "link": "https://www.sabah.com.tr/spor/futbol/2026/12/31/arsenalden-max-dowmana-uzun-sureli-sozlesme",
-      "img": "https://iasbh.tmgrup.com.tr/030b8a/1200/675/0/0/800/449?u=https://isbh.tmgrup.com.tr/sbh/2026/12/31/arsenalden-17-yasina-giren-max-dowman-ile-uzun-sureli-sozlesme-1798725913924.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -570,6 +561,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-psgnin-kenan-yildiza-sundugu-maasi-goren-donup-bir-daha-bakiyor-elit-kategoriye-girecek-435731",
       "img": "https://images.ntvspor.net/images/25235-214723.jpg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi",
+      "title_orig": "Fenerbahçe'nin hedefindeydi Galatasaray o yıldızı listesine ekledi!",
+      "sum": "Galatasaray'a menajerler aracılığıyla Rosenborg'un 20 yaşındaki golcüsü Amin Chiakha önerildi. Sarı-kırmızılı yönetimin, teknik direktör Okan Buruk ile yapacağı görüşmenin ardından oyuncu hakkında son kararı vermesi bekleniyor. Daha önce Fe",
+      "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/fenerbahcenin-hedefindeydi-galatasaray-o-yildizi-listesine-ekledi",
+      "img": "https://iaaspr.tmgrup.com.tr/deb5b8/1200/1200/44/0/455/411?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahcenin-hedefindeydi-galatasaray-o-yildizi-listesine-ekledi-1798806038059.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -658,16 +659,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 5,
+      "reels": 6,
       "posts": 3,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T15:12:41.399397+03:00",
+  "last_post_iso": "2027-01-01T15:43:21.993897+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -791,20 +792,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798719413.9320784,
-      "kw": [
-        "fenerbahçe",
-        "flaş",
-        "formülü",
-        "kiralık",
-        "talip",
-        "transferde",
-        "yıldızına",
-        "ülkesinden"
-      ],
-      "title": "Fenerbahçe'nin yıldızına ülkesinden flaş talip! Transferde kiralık formülü"
-    },
     {
       "ts": 1798721482.643216,
       "kw": [
@@ -1100,6 +1087,18 @@
         "yıldız"
       ],
       "title": "PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor! Elit kategoriye girecek"
+    },
+    {
+      "ts": 1798807707.3120692,
+      "kw": [
+        "ekledi",
+        "fenerbahçe",
+        "galatasaray",
+        "hedefindeydi",
+        "listesine",
+        "yıldızı"
+      ],
+      "title": "Fenerbahçe'nin hedefindeydi Galatasaray o yıldızı listesine ekledi!"
     }
   ],
   "posted_scores": [
@@ -1146,7 +1145,7 @@
     "1912": 1798744362.0526907,
     "0542": 1798782165.2515075,
     "0612": 1798783968.5556939,
-    "1242": 1798720971.238859,
+    "1242": 1798807401.997425,
     "1512": 1798729966.191546,
     "1524": 1798730697.2029917,
     "breaking-16": 1798736210.3209524,
@@ -1185,14 +1184,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798633131.5,
-        "feed"
-      ],
-      [
-        1798634894.9,
-        "feed"
-      ],
       [
         1798636693.1,
         "story"
@@ -1440,6 +1431,10 @@
       [
         1798805789.1,
         "feed"
+      ],
+      [
+        1798807700.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1454,20 +1449,16 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "8b899ba748",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798719412.9,
-        "9e2f47c011ce3e5a"
-      ],
       [
         1798721476.2,
         "1db36b096f4d027e"
@@ -1535,6 +1526,10 @@
       [
         1798805789.1,
         "c0c00dd3ed3ef160"
+      ],
+      [
+        1798807700.8,
+        "d7ce2eb437c7f9b2"
       ]
     ],
     "cooldown_warmup": true,
@@ -1569,13 +1564,6 @@
   },
   "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Ronaldo ve Mbappe birbirlerine hayran oldukları özellikleri açıkladı",
-      "s": "Dubai'de düzenlenen Globe Soccer Awards etkinliğinde bir araya gelen Cristiano Ronaldo ve Kylian Mbappe, birbirlerinden hangi özelliği almak isteyecekleri sorusunu yanıtladı. Kylian Mbappe, Ronaldo'nun her yıl koruduğu \"açlığını\" ve kazanma",
-      "c": "FUTBOL",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Cristiano Ronaldo'nun eski koruması Cláudio Miguel Vaz'ın maaşını Galatasaray'ın karşıladığı iddia edildi",
@@ -1918,6 +1906,13 @@
       "s": "Paris Saint-Germain, Juventus forması giyen milli futbolcu Kenan Yıldız'ı kadrosuna katmak istiyor. Fransız ekibinin milli oyuncuya sezonluk 10 milyon euro maaş ve 10 milyon euro imza bonusu önermeyi düşündüğü belirtildi. Kenan Yıldız şu an",
       "c": "AVRUPA",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi",
+      "s": "Galatasaray'a menajerler aracılığıyla Rosenborg'un 20 yaşındaki golcüsü Amin Chiakha önerildi. Sarı-kırmızılı yönetimin, teknik direktör Okan Buruk ile yapacağı görüşmenin ardından oyuncu hakkında son kararı vermesi bekleniyor. Daha önce Fe",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1973,8 +1968,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 51,
-      "other": 25
+      "publish": 55,
+      "other": 26
     }
   },
   "video_specials": {
@@ -2618,8 +2613,9 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 13,
-        "ikinci": 6
+        "onay": 14,
+        "ikinci": 7,
+        "duzeltme": 1
       }
     },
     "listeler": [
@@ -2715,6 +2711,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "İddia: PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor. Elit kategoriye girecek"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2724,10 +2725,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798719430.1,
-        "1547180447303310"
-      ],
       [
         1798721518.9,
         "2764955160588582"
@@ -2751,6 +2748,10 @@
       [
         1798805821.9,
         "3969967923141173"
+      ],
+      [
+        1798807740.9,
+        "2640335573120272"
       ]
     ]
   },
@@ -2936,14 +2937,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798633167.7,
-        "ok"
-      ],
-      [
-        1798634926.0,
-        "ok"
-      ],
-      [
         1798637427.8,
         "ok"
       ],
@@ -3061,6 +3054,10 @@
       ],
       [
         1798805826.4,
+        "ok"
+      ],
+      [
+        1798807748.4,
         "ok"
       ]
     ],
@@ -3371,6 +3368,12 @@
         "id": "iddiagalatasaraymanchesterunitedformasigiyenmarcusrashfordukadrosunakatmakistiyo",
         "t": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor",
         "s": "Galatasaray, Manchester United'dan ayrılmaya hazırlanan Marcus Rashford'u transfer etmek için harekete geçti. Yönetim, 29 yaşındaki İngiliz futbolcuyu yeni yılda zorunlu satın alma opsiyonuyla kadroya katmayı planlıyor.",
+        "d": "2027-01-01"
+      },
+      {
+        "id": "iddiagalatasarayamenajerleraraciligiylarosenborgungolcusuaminchiakhaonerildi",
+        "t": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi",
+        "s": "Galatasaray'a menajerler aracılığıyla Rosenborg'un 20 yaşındaki golcüsü Amin Chiakha önerildi. Sarı-kırmızılı yönetimin, teknik direktör Okan Buruk ile yapacağı görüşmenin ardından oyuncu hakkında son kararı vermesi bekleniyor. Daha önce Fe",
         "d": "2027-01-01"
       }
     ],
