@@ -604,7 +604,7 @@ def classify_sport_category(title: str, summary: str) -> str:
     ):
         if women:
             return "KADIN BASKETBOLU"
-        if _SP_NBA_RE.search(tl) or (_SP_NBA_RE.search(al) and "euroleague" not in al):
+        if _SP_NBA_RE.search(tl) or (_SP_NBA_RE.search(al) and "euroleague" not in al and "g ligi" not in al):
             return "NBA"
         return "BASKETBOL"
     if women:
@@ -614,7 +614,7 @@ def classify_sport_category(title: str, summary: str) -> str:
     if any(k in tl for k in _national):
         return "MİLLİ TAKIM"
     if any(k in al for k in _national):
-        return "TRANSFER" if re.search(r"\bteklif|transfer|bonservis|sözleşme", tl) else "MİLLİ TAKIM"
+        return "TRANSFER" if re.search(r"\bteklif|transfer|bonservis|sözleşme|\bimza|\banlaş|\bindirim|^iddia:", tl) else "MİLLİ TAKIM"
     if re.search(r"\bf1\b|formula 1|verstappen|hamilton|leclerc|grand prix", tl):
         return "FORMULA 1"
     if any(k in tl for k in ("transfer", "bonservis", "kiralık", "sözleşme", "kadro dışı")):
@@ -1320,6 +1320,8 @@ def split_turkish_sentences(text: str) -> list[str]:
     """Türkçe sıra sayıları (16.) ve kısaltmaları (Prof., A.Ş.) bölmeden tam cümlelere ayırır."""
     protected = re.sub(r"\b(\d+)\.", r"\1__DOT__", text)
     protected = TR_ABBR_RE.sub(lambda m: m.group(0)[:-1] + "__DOT__", protected)
+    # Ad baş harfi cümle sonu değildir (31.12.2026: "Mahsun E. Yakalanarak tutuklandı")
+    protected = re.sub(r"\b([A-ZÇĞİÖŞÜ])\.(?=\s)", r"\1__DOT__", protected)
     parts = re.split(r"(?<=[.!?])\s+", protected)
     # Tırnak içindeki cümleler ayrılmaz (29.12.2026: açıklama 'Eksiklerimizi biliyoruz ..." ifadelerini' diye,
     # sözü söyleyen ve açılış tırnağı olmadan başladı). Kapanmayan tırnaklı kuyruk atılır.

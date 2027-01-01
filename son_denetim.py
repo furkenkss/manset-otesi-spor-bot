@@ -106,7 +106,9 @@ def _second_opinion(kind: str, handle: str, caption: str, pics: list, frames: st
             return ""
         _count("ikinci")
         group = "story" if kind == "story" else "akis"  # Post ile onu duyuran Story tekrar sayılmaz
-        earlier = [x["baslik"] for x in _data.get(STATE_KEY, {}).get("yayinlar", [])
+        # Numaralı derleme (gecenin 3 olayı, günün manşetleri) bugünkü haberleri yeniden anlatır: tekrar sayılmaz
+        recap = re.search(r"(?m)^1[.)]\s", caption) and re.search(r"(?m)^2[.)]\s", caption)
+        earlier = [] if recap else [x["baslik"] for x in _data.get(STATE_KEY, {}).get("yayinlar", [])
                    if x.get("gun") == _today() and x.get("grup") == group and x.get("baslik")][-20:]
         prompt = _SECOND.format(handle=handle, what=KINDS[kind], frames=frames, today=_today(), earlier="\n".join(earlier) or "(yok)",
                                 caption=caption or str((current_article or {}).get("title") or "(açıklama yok)"))
@@ -569,7 +571,8 @@ def gate(kind: str, images: list | None, caption: str, handle: str, video=None, 
         import selection_balance
         if selection_balance.is_sports(current_article):
             rules.append(f"spor haberi haber hesabında paylaşılmaz: {str(current_article.get('title'))[:60]}")
-    if current_article:  # okuma ve seçim kaçırırsa yayın kapısı da durdurur
+    # Bağlantısız kayıt kendi özet kartımızdır ("Günün özeti" Story'si 31.12.2026'da bu kurala takıldı)
+    if (current_article or {}).get("link"):
         import isimsiz
         art = current_article
         if any(isimsiz.is_not_news(art.get(k), art.get("summary"), art.get("link")) for k in ("title", "title_orig")):
