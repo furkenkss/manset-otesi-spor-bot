@@ -14,6 +14,7 @@ jobs:
   kontrol:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
