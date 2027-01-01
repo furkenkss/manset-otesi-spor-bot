@@ -405,19 +405,10 @@
     "https://www.cnnturk.com/spor/futbol/brezilyali-futbolcu-arthur-sales-hayatini-kaybetti-3519913",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
-    "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi"
+    "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi",
+    "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Trabzonspor'un yeni transferi Richarlison bugün 14.30'da Trabzon'a gelecek ve 22 numaralı formayı giyecek",
-      "title_orig": "İşte geliş saati ve forma numarası",
-      "sum": "Trabzonspor'un yeni transferi Richarlison bugün saat 14.30'da Trabzon'a iniş yapacak. Brezilyalı futbolcu bordo-mavili takımda 22 numaralı formayı giyecek. Kulüp daha önce oyuncuyla 2,5+1 yıllık anlaşma sağlandığını ve Tottenham'a 8 milyon ",
-      "link": "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
-      "img": "https://images.ntvspor.net/images/richarlison-1-475085.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "TRANSFER",
       "source": "TRT Haber",
@@ -595,6 +586,15 @@
       "link": "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi",
       "img": "https://iaaspr.tmgrup.com.tr/fa5fa0/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2027/01/01/1798832162613.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "TBF'den Fenerbahçe ve Galatasaray'a ağır ceza",
+      "sum": "Türkiye Basketbol Federasyonu, Halkbank Kadınlar Türkiye Kupası finalindeki olaylar nedeniyle Fenerbahçe ve Galatasaray'a beşer maç seyircisiz oynamak ve 4 milyon 525'er bin lira para cezası verdi. Ayrıca Galatasaray'dan Mecit Mert Çetinkay",
+      "link": "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745",
+      "img": "https://images.ntvspor.net/images/fenerbahce-galatasarayolay-922840.JPG",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -686,13 +686,13 @@
       "reels": 12,
       "posts": 7,
       "stories": 12,
-      "breaking": 0
+      "breaking": 1
     }
   },
   "last_post_iso": "2027-01-01T23:39:41.452165+03:00",
-  "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
-  "last_category": "BASKETBOL",
+  "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1163,6 +1163,16 @@
         "yollar"
       ],
       "title": "Fenerbahçe Tarfin'de yardımcı antrenör Kazys Maksvytis ile yollar ayrıldı"
+    },
+    {
+      "ts": 1798837204.9144983,
+      "kw": [
+        "ağır",
+        "ceza",
+        "fenerbahçe",
+        "galatasaray"
+      ],
+      "title": "TBF'den Fenerbahçe ve Galatasaray'a ağır ceza"
     }
   ],
   "posted_scores": [
@@ -1240,7 +1250,7 @@
     "1212": 1798805561.7863986,
     "1603": 1798819453.3006625,
     "1433": 1798814027.3352144,
-    "breaking-20": 1798750615.2425377,
+    "breaking-20": 1798837012.5029523,
     "1739": 1798825387.5000756,
     "breaking-22": 1798757826.167114,
     "breaking-07": 1798789823.6186435,
@@ -1512,6 +1522,10 @@
       [
         1798836284.1,
         "feed"
+      ],
+      [
+        1798837204.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1649,13 +1663,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Fenerbahçe’de rota, yeniden Alexander Sörloth",
-      "s": "Fenerbahçe, Celta Vigo ile anlaşan Alexander Sörloth'u gündemine aldı. Sarı-lacivertli kulüp, oyuncunun bonservisini elinde bulunduran Atletico Madrid ile resmi temaslara başladı. İspanyol ekibinin 31 yaşındaki Norveçli forvet için yaklaşık",
-      "c": "SÜPER LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
@@ -1998,6 +2005,13 @@
       "s": "Fenerbahçe erkek basketbol takımı yardımcı antrenörü Kazys Maksvytis ile yollar ayrıldı. Kulüpten yapılan açıklamada Maksvytis'in kariyerine başantrenör olarak devam etmek istemesi nedeniyle takımdan ayrıldığı belirtildi.",
       "c": "BASKETBOL",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "TBF'den Fenerbahçe ve Galatasaray'a ağır ceza",
+      "s": "Türkiye Basketbol Federasyonu, Halkbank Kadınlar Türkiye Kupası finalindeki olaylar nedeniyle Fenerbahçe ve Galatasaray'a beşer maç seyircisiz oynamak ve 4 milyon 525'er bin lira para cezası verdi. Ayrıca Galatasaray'dan Mecit Mert Çetinkay",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2055,6 +2069,10 @@
     "2027-01-01": {
       "publish": 124,
       "other": 50
+    },
+    "2027-01-02": {
+      "publish": 6,
+      "other": 1
     }
   },
   "video_specials": {
@@ -2698,7 +2716,7 @@
       },
       "2027-01-01": {
         "engel": 15,
-        "onay": 31,
+        "onay": 32,
         "ikinci": 30,
         "duzeltme": 1,
         "yeniden": {
@@ -2753,159 +2771,9 @@
     ],
     "yayinlar": [
       {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "İddia: Fenerbahçe Nicolo Cambiaghi, Beşiktaş ise Riccardo Orsolini ile ilgileniyor"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı"
-      },
-      {
-        "gun": "2027-01-01",
+        "gun": "2027-01-02",
         "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "İddia: Galatasaray, Manchester United forması giyen Marcus Rashford'u kadrosuna katmak istiyor"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Manchester United'dan ayrılan JJ Gabriel Real Madrid'e transfer oldu"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Trabzonspor'un yeni transferi Richarlison bugün 14.30'da Trabzon'a gelecek ve 22 numaralı formayı giyecek"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "Futbolda ara transfer dönemi başladı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Kasımpaşa, teknik direktörlük için Nicky Hayen ile görüşmelere başlandığını açıkladı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "İddia: PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor. Elit kategoriye girecek"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "ABD'li eski basketbolcu Josh Childress'tan Hidayet Türkoğlu'na övgü"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Trabzonspor Chibuike Nwaiwu için gelen 40 milyon euroluk transfer teklifini reddetti"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Beşiktaş, Hadj Moussa transferi için Feyenoord ile anlaşma sağladı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "Kojo Oppong’dan Süper Kupa açıklaması ‘Trabzonspor maçı zor olacak’"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "02.01 - 03.01 Maç Programı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": ""
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "NBA'de yılın takası: Anthony Davis, Golden State Warriors'ta"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "Arda Güler’i isyan ettiren olay ‘Çöllere getirdiler, internet yok’"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Yarın ne var? 2 Ocak Cumartesi maç programı"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Mauro Icardi sevgilisi China Suarez'e evlilik teklif etti"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Brezilyalı futbolcu Arthur Sales, hayatını kaybetti"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "story",
-        "baslik": "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü. Musaba yine konuşuluyor"
-      },
-      {
-        "gun": "2027-01-01",
-        "grup": "akis",
-        "baslik": "Fenerbahçe Tarfin'de yardımcı antrenör Kazys Maksvytis ile yollar ayrıldı"
+        "baslik": "TBF'den Fenerbahçe ve Galatasaray'a ağır ceza"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
