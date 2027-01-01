@@ -395,19 +395,10 @@
     "https://www.aspor.com.tr/basketbol/2027/01/01/barcelonada-paolo-galbiati-donemi-tarihe-gecen-anlasma-imzalandi",
     "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
     "https://www.sozcu.com.tr/kojo-oppong-dan-super-kupa-aciklamasi-trabzonspor-maci-zor-olacak-p395513",
-    "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671"
+    "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671",
+    "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "İddia: Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
-      "title_orig": "Vaclav Cerny ayrılığa 'evet' dedi: Tek bir şart koştu, hesaplar karıştı",
-      "sum": "Beşiktaş'tan ayrılmaya sıcak bakan Vaclav Cerny, kendisiyle ilgilenen Alman ekibi Schalke 04'e transferi için kulübünden sözleşmesinin kalan 1,5 yıllık süresindeki maaşının tamamını istedi. 29 yaşındaki kanat oyuncusu, bu şartın kabul edilm",
-      "link": "https://www.ntvspor.net/futbol/galeri-vaclav-cerny-ayriliga-evet-dedi-tek-bir-sart-kostu-hesaplar-karisti-435709",
-      "img": "https://images.ntvspor.net/images/9654654-861675.jpg",
-      "d": "2026-12-31"
-    },
     {
       "category": "TRANSFER",
       "source": "Fotomaç",
@@ -586,6 +577,15 @@
       "sum": "Amerikan Basketbol Ligi'nde Golden State Warriors ile Washington Wizards arasında takas gerçekleşti. Golden State Warriors, 33 yaşındaki Anthony Davis'i kadrosuna kattı. Washington Wizards ise Draymond Green, Kristaps Porzingis ve Moses Moo",
       "link": "https://www.cnnturk.com/spor/nba/nbade-yilin-takasi-anthony-davis-golden-state-warriorsta-3519671",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı",
+      "sum": "Galatasaray'ın kalecisi Fernando Muslera, bir internet programında Türkiye'ye transfer sürecini ve Fenerbahçe derbilerinde yaşadıklarını anlattı. Muslera, sarı-kırmızılı takıma transfer olurken o dönem Fenerbahçe'de oynayan Diego Lugano'yu ",
+      "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi",
+      "img": "https://iaaspr.tmgrup.com.tr/afe6ca/0/0/0/0/1500/999?u=https://iaspr.tmgrup.com.tr/2027/01/01/fernando-musleradan-yillar-sonra-gelen-fenerbahce-derbisi-itirafi-1798822732765.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -675,15 +675,15 @@
     },
     "2027-01-01": {
       "reels": 9,
-      "posts": 5,
+      "posts": 6,
       "stories": 9,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T19:42:51.580974+03:00",
+  "last_post_iso": "2027-01-01T20:27:41.590930+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "NBA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1117,6 +1117,19 @@
         "yılın"
       ],
       "title": "NBA'de yılın takası! Anthony Davis, Golden State Warriors'ta"
+    },
+    {
+      "ts": 1798824729.6906285,
+      "kw": [
+        "derbisi",
+        "fenerbahçe",
+        "fernando",
+        "gelen",
+        "itirafı",
+        "muslera",
+        "yıllar"
+      ],
+      "title": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı"
     }
   ],
   "posted_scores": [
@@ -1169,7 +1182,7 @@
     "breaking-16": 1798822611.2412853,
     "1642": 1798821771.5855277,
     "0742": 1798789389.9720454,
-    "1727": 1798738062.7472317,
+    "1727": 1798824461.5949998,
     "1827": 1798741701.7742813,
     "0912": 1798794763.03067,
     "1942": 1798746165.4888663,
@@ -1458,6 +1471,10 @@
       [
         1798822157.4,
         "feed"
+      ],
+      [
+        1798824729.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1472,14 +1489,14 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "55cff6b861",
+    "last_tagset": "cac566d554",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -1549,6 +1566,10 @@
       [
         1798822157.4,
         "53090bb8f702fc92"
+      ],
+      [
+        1798824729.5,
+        "059d25c4c294275c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1583,13 +1604,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "Javier Bardem'den Arda Güler övgüsü",
-      "s": "Oscar ödüllü oyuncu Javier Bardem, Barbaros Tapan'a verdiği röportajda milli futbolcumuz Arda Güler hakkında \"Harika bir oyuncu\" ifadelerini kullandı. Atletico Madrid taraftarı olduğunu belirten Bardem, ailesindeki herkesin Real Madrid'i tu",
-      "c": "AVRUPA",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "İddia: Günden güne talipleri artıyor: Cabral için Trabzonspor'un kapısını çaldılar",
@@ -1932,6 +1946,13 @@
       "s": "Amerikan Basketbol Ligi'nde Golden State Warriors ile Washington Wizards arasında takas gerçekleşti. Golden State Warriors, 33 yaşındaki Anthony Davis'i kadrosuna kattı. Washington Wizards ise Draymond Green, Kristaps Porzingis ve Moses Moo",
       "c": "NBA",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı",
+      "s": "Galatasaray'ın kalecisi Fernando Muslera, bir internet programında Türkiye'ye transfer sürecini ve Fenerbahçe derbilerinde yaşadıklarını anlattı. Muslera, sarı-kırmızılı takıma transfer olurken o dönem Fenerbahçe'de oynayan Diego Lugano'yu",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -1987,8 +2008,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 91,
-      "other": 39
+      "publish": 95,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2632,8 +2653,8 @@
       },
       "2027-01-01": {
         "engel": 7,
-        "onay": 23,
-        "ikinci": 19,
+        "onay": 24,
+        "ikinci": 20,
         "duzeltme": 1,
         "yeniden": {
           "try_special_post_or_story|": 1
@@ -2796,6 +2817,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "NBA'de yılın takası: Anthony Davis, Golden State Warriors'ta"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Fernando Muslera'dan yıllar sonra gelen Fenerbahçe derbisi itirafı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3139,6 +3165,10 @@
       ],
       [
         1798822173.3,
+        "ok"
+      ],
+      [
+        1798824733.4,
         "ok"
       ]
     ],
