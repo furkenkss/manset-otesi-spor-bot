@@ -132,8 +132,8 @@ def table_spec(label: str, table: list, when: str) -> dict:
     items = [{"ad": r["ad"], "deger": r["puan"], "renk": r["renk"], "sag": f"{r['puan']} puan", "kirmizi": r["dusme"],
               "ek": f"{r['mac']} maç  {_signed(r['av'])}"} for r in table]
     note = "Veri: ESPN"
-    return {"items": items, "parts": lambda v: (str(round(v)), "puan"), "kaide": 124, "hook": (label_up(label), "PUAN DURUMU"),
-            "hook_alt": when, "baslik": f"{label_up(label)} PUAN DURUMU", "alt": when, "kaynak": note,
+    return {"items": items, "parts": lambda v: (str(round(v)), "puan"), "kaide": 124,
+            "baslik": f"{label_up(label)} PUAN DURUMU", "alt": when, "kaynak": note,
             "liste_kaynak": "Kırmızı: düşme hattı  •  " + note if any(r["dusme"] for r in table) else note,
             "bilgi": (f"Zirve farkı: {gap} puan" if gap else "Zirvede puanlar eşit", f"En çok gol: {top['ad']} ({top['attigi']})")}
 
@@ -145,7 +145,7 @@ def scorer_spec(label: str, players: list, when: str) -> dict:
               "sira": p["sira"]} for p in players]
     ratio = f"{int(100 * best['gol'] / best['mac'] + .5) / 100:.2f}".replace(".", ",")
     return {"items": items, "parts": lambda v: (str(round(v)), "gol"), "kaide": 124, "top": True,
-            "hook": (label_up(label), "GOL KRALLIĞI"), "hook_alt": when, "baslik": f"{label_up(label)} GOL KRALLIĞI", "alt": when,
+            "soru": "GOL KRALI KİM?", "baslik": f"{label_up(label)} GOL KRALLIĞI", "alt": when,
             "kaynak": "Veri: ESPN",
             "bilgi": (f"Zirve farkı: {gap} gol" if gap else "Zirvede gol sayıları eşit", f"Maç başına {ratio}: {best['ad']}")}
 
