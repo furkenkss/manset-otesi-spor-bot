@@ -17,6 +17,7 @@ import hf_kart
 def main():
     tmp = Path(tempfile.mkdtemp())
     Image.new("RGB", (1200, 900), (90, 120, 80)).save(tmp / "foto.jpg")
+    dikey_kart.kanca_acik = lambda: True  # saat karşılaştırmasından bağımsız
     card = dikey_kart.draw_card(tmp / "kart.jpg", photo=tmp / "foto.jpg", badge="SON DAKİKA", badge_fill=(214, 31, 38),
                                 badge_text=(255, 255, 255), label_color=(255, 107, 114), category="GÜNDEM",
                                 title="Uzun bir haber başlığı iki üç satıra yayılır ve kesilmez", summary="Kısa özet.",

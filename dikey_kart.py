@@ -12,6 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
+from datetime import datetime, timedelta, timezone
 import hf_kart
 
 W, H = 1080, 1920
@@ -144,6 +145,13 @@ def intro(title: str) -> Image.Image:
     return img
 
 
+def kanca_acik() -> bool:
+    """Açılış karşılaştırması (1.01.2027): büyük başlık kancası yalnız çift TSİ saatlerinde. 29.12'de eklenen kanca
+    "ilk 3 sn'de geçen" oranını düşürmedi; yayın saati Instagram ölçümünde göründüğü için ayrı kayıt gerekmez.
+    kestirme: ~8.01'de iki grubu karşılaştır, kazananı kalıcı yap ve bu işlevi sil."""
+    return datetime.now(timezone(timedelta(hours=3))).hour % 2 == 0
+
+
 def layout(draw, title: str, summary: str) -> tuple:
     """(başlık yazısı, başlık satırları, özet yazısı, özet satırları): BOTTOM'a sığan en büyük boy."""
     room = BOTTOM - TEXT_Y
@@ -247,6 +255,6 @@ def draw_card(out: Path, *, photo: Path | None, badge: str, badge_fill: tuple, b
     img.save(out, format="JPEG", **(save_opts or {"quality": 96, "subsampling": 0}))
     shadow = Image.new("RGBA", (W, H), BG + (0,))
     shadow.putalpha(shade)
-    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late, "intro": intro(title),
+    hf_kart.register(out, {"photo": top if has_photo else None, "shade": shadow, "accent": badge_fill[:3], "late": late, "intro": intro(title) if kanca_acik() else None,
                            "layers": _layers(img, base, cuts + [H])})
     return Path(out)

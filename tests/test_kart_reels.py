@@ -123,7 +123,7 @@ def main():
 
     reset()
     bot.publish_carousel_post(URLS, cap())
-    check(any(d.get("media_type") == "CAROUSEL" for d in sent), "akış açıkken carousel aynen kalır")
+    check([d.get("media_type") for d in sent if d.get("media_type")] == ["REELS"], "akış açıkken de carousel video olur")
 
     # Satır kutusu taşıyan liste kartı: animasyonlu, 2 sayfa tek videoda
     import kart_anim
@@ -170,7 +170,7 @@ def main():
     reset(paused=True)
     check(post_reels.kaydir("Kaydır", "İzle") == "İzle", "duraklatmada kart metni 'kaydır' demez")
     reset()
-    check(post_reels.kaydir("Kaydır", "İzle") == "Kaydır", "akış açıkken metin aynı")
+    check(post_reels.kaydir("Kaydır", "İzle") == "İzle", "carousel hep video: kaydır yazmaz")
     print("TÜM TESTLER GEÇTİ")
 
 

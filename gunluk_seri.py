@@ -69,6 +69,8 @@ _HOOKS = {
     "İŞ İLANI": "İŞ ARIYORSAN BAK", "BORSA": "BORSADA PARAN VARSA BAK",
 }
 _HOOK_DEFAULT = "BU SENİ İLGİLENDİRİYOR"
+# Spor serisi: genel "GECENİN 3 OLAYI" kapağında izleyenlerin %90'ı ilk 3 sn'de geçti (1.01.2027); ilk olay hemen görünür
+_SPORT_HOOK = "SEN UYURKEN NE OLDU?"
 
 _B = r"(?<![\wçğıöşü])"
 # (etiket, desen, puan): sıra önemli, ilk eşleşen konu olur
@@ -762,7 +764,6 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
         return f, ls, s
 
     ep = f"BÖLÜM {no}  •  {date_str}"
-    name_font = min((fit(ln, dr.CONTENT_W, 148, 70, True, 1)[0] for ln in cfg["name"]), key=lambda f: f.size)
     logos = [list(x)[:2] for x in (logos or [])] + [[]] * ITEMS
     if any(logos):
         import takim_logo
@@ -778,23 +779,23 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
     def topic(it):
         return _SHOWN_TOPIC.get(it.get("topic"), it.get("topic")) or it.get("c") or ""
 
-    news = kind == "news"  # para serisinde açılış: kanca + ilk gelişme büyük + sıradaki ikisi
+    news = kind == "news"
     teasers = []
     for i, it in enumerate(items):
-        lead = news and i == 0
+        lead = i == 0  # açılış: kanca + ilk madde büyük + sıradaki ikisi
         # Büyük veri açılışta yalnız ilk maddede ve skorda: "300-500 TL FİYAT" neyin fiyatı olduğunu söylemiyordu (27.12.2026)
         big = fit_big(it.get("big"), dr.CONTENT_W - 92, 150, 60) if lead else \
             fit_big(it.get("big"), 330, 62, 30) if it.get("teams") else None
         label = it["head"]
         room = (500 if big and not lead else dr.CONTENT_W - 90) - 94 * len(tease_logos[i])
-        size, lines = (52, 3) if lead else (40, 2 if news else 3)
+        size, lines = (52, 3) if lead else (40, 2)
         try:
             lab = fit(label, room, size, 24, True, lines)
         except ValueError:  # logoyla sığmıyorsa açılışta logosuz; maddenin kendi sahnesinde logo yine var
             tease_logos[i] = []
             lab = fit(label, 500 if big and not lead else dr.CONTENT_W - 90, size, 24, True, lines)
         teasers.append((big, lab, topic(it)))
-    hook = fit(_HOOKS.get(items[0].get("topic"), _HOOK_DEFAULT), dr.CONTENT_W, 100, 64, True, 2) if news else None
+    hook = fit(_HOOKS.get(items[0].get("topic"), _HOOK_DEFAULT) if news else _SPORT_HOOK, dr.CONTENT_W, 100, 64, True, 2)
 
     def place_logos(big, body_h, n):
         """Sahnede logoların yeri: büyük verinin sağı > üstü > sığmazsa konu satırının sağ ucu. (yer, boy)"""
@@ -871,7 +872,7 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             d.text((tx, yy), ln, font=lf, fill=dr.WHITE, anchor="lm")
             yy += ls * 1.2
 
-    def news_intro(im, d, t):
+    def intro(im, d, t):
         dr._text(d, (dr.SAFE_X, 310), " ".join(cfg["name"]), dr._font(46, True), bright, 1)
         dr._text(d, (dr.SAFE_X, 372), ep, dr._font(30, True), dr.GREY, 1)
         hf, hl, hs = hook
@@ -903,25 +904,6 @@ def render_series_reel(out_path, kind, items, no, date_str, brand, duration=DURA
             if a > 0.01:
                 row(im, d, i, y, rh, a, teasers[i][2])
             y += rh + 16
-
-    def intro(im, d, t):
-        if news:
-            return news_intro(im, d, t)
-        y = 372
-        dr._text(d, (dr.SAFE_X, y), ep, dr._font(38, True), dr.GREY, 1)
-        block(y - 8, y + 66, "big")
-        y += 78
-        step = int(name_font.size * 1.12)
-        for i, ln in enumerate(cfg["name"]):
-            dx = (1 - dr._ease(dr._seg(t, 0.0 + i * 0.06, 0.3))) * -60
-            d.text((dr.SAFE_X + dx, y), ln, font=name_font, fill=bright if "3" in ln else dr.WHITE)
-            mark(dr.SAFE_X - 8, y, dr.SAFE_X + dr.CONTENT_W + 8, y + step, "big")
-            y += step
-        y = max(y + 40, 960)
-        for i in range(ITEMS):
-            a = dr._ease(dr._seg(t, 0.15 + i * 0.12, 0.3))
-            if a > 0.01:
-                row(im, d, i, y + i * 160, 140, a)
 
     def scene(im, d, idx, t):
         s = scenes[idx]

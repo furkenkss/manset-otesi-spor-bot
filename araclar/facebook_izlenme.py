@@ -11,41 +11,7 @@ import facebook_reels as fb  # noqa: E402
 FIELDS = "id,created_time,length,views,description,likes.limit(0).summary(true),comments.limit(0).summary(true)"
 
 
-def ig_dokum() -> None:
-    """GEÇİCİ: Instagram izlenme ölçümü (yalnız GET). İş bitince geri alınır."""
-    import time
-    import requests
-    import insights_weekly as iw
-    from graph_config import GRAPH_BASE
-    token, uid = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("IG_USER_ID", "")
-    posted = json.loads(Path("posted.json").read_text(encoding="utf-8"))
-    if iw._cooling(posted, time.time()):
-        print("IG: soğuma var, istek atılmadı")
-        return
-    r = requests.get(f"{GRAPH_BASE}/{uid}", params={"fields": "followers_count,media_count", "access_token": token}, timeout=30)
-    print("IGHESAP", json.dumps(r.json(), ensure_ascii=False))
-    url = f"{GRAPH_BASE}/{uid}/media"
-    params = {"fields": "id,media_product_type,media_type,timestamp,caption,permalink,insights.metric(" + ",".join(iw.FULL_METRICS) + ")",
-              "limit": 50, "access_token": token}
-    for _ in range(4):
-        r = requests.get(url, params=params, timeout=60)
-        if r.status_code != 200:
-            print("IG hata", r.status_code, (r.json().get("error") or {}).get("message", "")[:300])
-            return
-        body = r.json()
-        for m in body.get("data") or []:
-            print("IGM", json.dumps({"t": m.get("timestamp"), "k": iw._kind(m), "c": (m.get("caption") or "")[:90],
-                                     "u": m.get("permalink"), **{n: iw._insight_val(m, n) for n in iw.FULL_METRICS}}, ensure_ascii=False))
-        url, params = (body.get("paging") or {}).get("next"), None
-        if not url:
-            return
-
-
 def main() -> int:
-    try:
-        ig_dokum()
-    except Exception as exc:
-        print(f"IG: {type(exc).__name__} {getattr(exc, 'name', '')}")
     try:
         page_id, token = fb.resolve_page(os.environ.get("FB_PAGE_TOKEN", "").strip(),
                                          os.environ.get("IG_USER_ID", "").strip())
