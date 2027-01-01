@@ -646,7 +646,7 @@
     "2027-01-01": {
       "reels": 2,
       "posts": 0,
-      "stories": 0,
+      "stories": 1,
       "breaking": 0
     }
   },
@@ -655,9 +655,6 @@
   "last_source": "Sözcü Spor",
   "last_category": "SÜPER LİG",
   "special_days": {
-    "2026-12-18": [
-      "weekend_guide"
-    ],
     "2026-12-19": [
       "nba_results"
     ],
@@ -770,22 +767,13 @@
       "original_am",
       "nba_results",
       "nba_fixture_night"
+    ],
+    "2027-01-01": [
+      "nba_results"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798693611.7444909,
-      "kw": [
-        "galatasaray",
-        "savunmaya",
-        "sayıyor",
-        "süper",
-        "takviye",
-        "transfer"
-      ],
-      "title": "Galatasaray'dan savunmaya Süper Lig'den takviye! Transfer için gün sayıyor"
-    },
     {
       "ts": 1798696057.8806536,
       "kw": [
@@ -1117,7 +1105,7 @@
   },
   "run_slots": {
     "breaking-04": 1798779402.918189,
-    "0504": 1798693506.6431706,
+    "0504": 1798779899.803117,
     "breaking-06": 1798698229.5940323,
     "1324": 1798723519.054619,
     "breaking-14": 1798729016.878483,
@@ -1163,10 +1151,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798607314.2,
-        "story"
-      ],
       [
         1798609698.1,
         "feed"
@@ -1422,6 +1406,10 @@
       [
         1798756114.9,
         "feed"
+      ],
+      [
+        1798780138.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1959,8 +1947,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 9,
-      "other": 9
+      "publish": 13,
+      "other": 10
     }
   },
   "video_specials": {
@@ -2375,7 +2363,7 @@
   },
   "channel_summary_sent": "2026-12-31",
   "sports_history": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "plan": [],
     "done": [],
     "used": {
@@ -2604,56 +2592,22 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 2
+        "onay": 3
       }
     },
     "listeler": [
       {
-        "gun": "2026-12-31",
+        "gun": "2027-01-01",
         "maclar": [
-          "fenerbahçetarfin6465nesibeaydınokullarıfenerbahçetarfin6465nesibeaydınokulları"
-        ]
-      },
-      {
-        "gun": "2026-12-31",
-        "maclar": [
-          "anadoluefes10175fcbarcelonaanadoluefes10175fcbarcelona",
-          "astonvilla25liverpoolastonvilla25liverpool",
-          "bayernmunich7274besiktasbayernmunich7274besiktas",
-          "coventry13brentfordcoventry13brentford",
-          "crystalpalace02bournemouthcrystalpalace02bournemouth",
-          "fulham12arsenalfulham12arsenal",
-          "ldlcasvel83109olympiacosldlcasvel83109olympiacos",
-          "manunited20sunderlandmanunited20sunderland",
-          "newcastle22notforestnewcastle22notforest",
-          "paris7380crvenazvezdaparis7380crvenazvezda",
-          "virtusbologna84100milanvirtusbologna84100milan",
-          "ıpswichtown04chelseaipswichtown04chelsea"
-        ]
-      },
-      {
-        "gun": "2026-12-31",
-        "maclar": [
-          "76ers117123suns76ers117123suns",
-          "celtics115100bullsceltics115100bulls",
-          "knicks115111jazzknicks115111jazz",
-          "pelicans97115pistonspelicans97115pistons",
-          "rockets105106warriorsrockets105106warriors",
-          "wizards100113raptorswizards100113raptors"
-        ]
-      },
-      {
-        "gun": "2026-12-31",
-        "maclar": [
-          "atlantahawks2300milwaukeebucksatlantahawks2300milwaukeebucks",
-          "charlottehornets2100sanantoniospurscharlottehornets2100sanantoniospurs",
-          "clevelandcavaliers2300laclippersclevelandcavaliers2300laclippers",
-          "minnesotatimberwolves0000denvernuggetsminnesotatimberwolves0000denvernuggets",
-          "neworleanspelicans0400losangeleslakersneworleanspelicans0400losangeleslakers",
-          "oklahomacitythunder0400miamiheatoklahomacitythunder0400miamiheat",
-          "phoenixsuns0500newyorkknicksphoenixsuns0500newyorkknicks",
-          "sacramentokings0200brooklynnetssacramentokings0200brooklynnets",
-          "ındianapacers2300orlandomagicindianapacers2300orlandomagic"
+          "cavaliers135123clipperscavaliers135123clippers",
+          "hawks128111buckshawks128111bucks",
+          "hornets93115spurshornets93115spurs",
+          "kings105129netskings105129nets",
+          "pacers110135magicpacers110135magic",
+          "pelicans111116lakerspelicans111116lakers",
+          "suns121102knickssuns121102knicks",
+          "thunder114109heatthunder114109heat",
+          "timberwolves114123nuggetstimberwolves114123nuggets"
         ]
       }
     ],
@@ -2667,6 +2621,11 @@
         "gun": "2027-01-01",
         "grup": "akis",
         "baslik": "Trabzonspor Kulübü Başkanı Ertuğrul Doğan'dan yeni yıl mesajı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
