@@ -5242,6 +5242,7 @@ def create_reel_overlay_png(category: str, title: str, summary: str, source: str
     if source and "manset" not in source.lower() and "mö spor" not in source.lower() and should_show_source("news", {"source": source}):
         draw.text((70, y_cursor + 10), f"Kaynak: {source}", font=load_font(24, bold=False), fill=(180, 194, 214, 255))
     img.save(out_png, format="PNG")
+    hf_kart.register(out_png, {"intro": dikey_kart.intro(title, panel=False)})  # video üstünde kanca
 
 
 class ReelImageError(RuntimeError):

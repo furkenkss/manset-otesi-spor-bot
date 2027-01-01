@@ -417,6 +417,7 @@ Her görseldeki bütün yazıları ve açıklamayı oku. Yalnız okurun görece�
 HATA SAYILMAYANLAR: sayfanın logosu ve marka yazıları ("MÖ", "MÖ SPOR", "MANŞET ÖTESİ", "MANŞET ÖTESİ SPOR" doğru yazımdır), hesap adı, "TAKİP ET" düğmesi, tarih/saat damgası, haberle uyuşan kategori etiketi, tasarım zevki, boş alan;
 özetin kısa olması; açıklamada olup kartta olmayan bilgi; Türkçeleştirilmiş takım adı ve takım kısaltmaları (SA, NY, GS gibi); konuyla ilgili genel (temsili) stok ya da arşiv görüntüsü, kartın çevresindeki bulanık süs zemini, çizilmiş güzergâh haritası ve lejantı,
 fotoğraftaki stadyumun/şehrin/kişinin tam olarak neresi ya da kim olduğu;
+videonun ilk karelerinde dev punto renkli kutulardaki kısa giriş yazısı (başlığın özeti) ve onun kartın üstünü örtmesi;
 gece yarısından sonraki maç saatleri; henüz oynanmamış maçta skor olmaması.
 Maç sonucu kartında gollerin iki sütuna ayrılması (solda ev sahibi, sağda deplasman); toplam gol iki sütunun toplamıdır.
 Zirve yarışı animasyonunda sıralama değişirken iki takım satırının anlık üst üste gelmesi ve en alttaki satırın girip çıkarken

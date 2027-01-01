@@ -190,7 +190,10 @@ def moving(png: Path, duration: float, base=None, fps: int = 30) -> Path:
                     layers.append([f"k{i}.png", y])
             if base is not None:
                 base.save(work / "zemin.png")
-            data = {"duration": duration, "base": base is not None, "layers": layers}
+            intro = (scene(png) or {}).get("intro")
+            if intro is not None:
+                intro.save(work / "intro.png")
+            data = {"duration": duration, "base": base is not None, "layers": layers, "intro": intro is not None}
             html = (APP / "katman.html").read_text(encoding="utf-8")
             html = html.replace('data-duration="0"', f'data-duration="{duration}"')
             (work / "index.html").write_text(html.replace("__DATA__", json.dumps(data)), encoding="utf-8")
