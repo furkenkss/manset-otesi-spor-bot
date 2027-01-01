@@ -736,7 +736,8 @@ def prepare_music(out_m4a: Path, duration: float, synth_wav_fn=None, data: dict 
     fade_st = max(0.5, duration - 1.2)
     loop = ["-stream_loop", "-1"] if src_len < duration else []
     subprocess.run(["ffmpeg", "-y", "-v", "error", *loop, "-ss", f"{start:.2f}", "-i", str(src), "-t", f"{duration:.2f}",
-                    "-af", f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_st:.2f}:d=1.2,volume=0.9",
+                    "-af", ("loudnorm=I=-18:TP=-2," if rec else "") +  # hazır parçaların ses düzeyi çok farklı
+                    f"afade=t=in:st=0:d=0.5,afade=t=out:st={fade_st:.2f}:d=1.2,volume=0.9",
                     "-c:a", "aac", "-b:a", "128k", "-ac", "2", "-ar", "44100", str(out_m4a)], check=True)
     add_sfx(out_m4a)
     if rec:
