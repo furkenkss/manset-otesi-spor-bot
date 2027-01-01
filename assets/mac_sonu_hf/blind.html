@@ -16,9 +16,9 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 
 #root{color:#1c1e2e;background:#f6f0e2}
 #prog{background:#e11d48}
-.hook{background:#1c1e2e;color:#fff}
+.hook{inset:auto;left:40px;width:1000px;top:360px;height:738px;border-radius:52px;padding:0 50px;background:#1c1e2e;color:#fff}
 .hook b{font-size:150px;line-height:1.02;color:#facc15}
-.hook span{font-size:62px;line-height:1.2}
+.hook span{font-size:54px;line-height:1.2}
 #ttl{left:0;width:1080px;top:380px;text-align:center;font-weight:900;font-size:56px}
 .slot{left:60px;width:960px;height:132px;border-radius:34px;border:6px dashed #c9bda0;display:flex;align-items:center}
 .slot b{margin-left:28px;width:84px;height:84px;border-radius:50%;background:#1c1e2e;color:#fff;font-size:46px;text-align:center;line-height:84px}
@@ -34,7 +34,7 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 <div id="root" data-composition-id="v" data-start="0" data-width="1080" data-height="1920" data-duration="0">
   <div class="a" id="ttl"></div><div id="slots"></div><div id="teams"></div><div id="nows"></div>
   <div class="a" id="ask">NEREYE KOYARSIN?</div><div class="a" id="bar"></div>
-  <div class="a hook"><div id="hookb" style="display:flex;flex-direction:column;gap:50px"><b>KÖR<br>SIRALAMA</b><span></span></div></div>
+  <div class="a hook"><b>KÖR<br>SIRALAMA</b><span></span></div>
   <div class="a brand"><i>MÖ</i><span>MANŞET ÖTESİ SPOR</span></div>
   <div class="a" id="prog"></div>
 </div>
@@ -49,18 +49,17 @@ const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
 tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:DUR,ease:"none"},0);
 const inn=(s,t,from,d=.5,ease="power3.out")=>tl.fromTo(s,Object.assign({opacity:0},from),{opacity:1,x:0,y:0,scale:1,duration:d,ease,immediateRender:true},t);
 const out=(s,t,to,d=.3)=>tl.to(s,Object.assign({opacity:0,duration:d,ease:"power2.in"},to),t);
-/* kanca ilk kareden dolu ekran, sonra yukarı kayar */
-tl.fromTo("#hookb",{scale:.92},{scale:1,duration:.35,ease:"back.out(3)"},0);
-tl.fromTo("#hookb",{scale:1},{scale:1.05,duration:D.hookSec-.7,ease:"none",immediateRender:false},.35);
-tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookSec-.35);
+/* ilk karede içerik görünür; kanca kutusu onu örtmez (yalnız yazıyla açılan türler en az izlenenlerdi) */
+tl.fromTo(".hook",{scale:1.06},{scale:1,duration:.3,ease:"back.out(3)"},0);
+tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookOut-.35);
 $("#ttl").textContent=D.league+" puan durumu";
-$(".hook span").textContent="5 takım tek tek gelecek. Sıradakini görmeden yerini seç!";
+$(".hook span").textContent="Sıradakini görmeden yerini seç!";
 const slotY=i=>470+i*126;
 for(let i=0;i<5;i++) add("#slots",`<div class="a slot" style="top:${slotY(i)-6}px;height:118px"><b>${i+1}</b></div>`);
 /* gelen takım altta büyük durur; süre dolunca kapanır, cevapta basamağına uçar */
 D.teams.forEach((t,i)=>{const t0=D.hookSec+i*D.each;
  add("#nows",`<div class="a now" id="n${i}"><img src="t${i}.png"><span>${esc(t.ad)}</span></div>`);
- inn("#n"+i,i?t0:D.hookSec-.3,{y:500},.45,"back.out(1.6)");out("#n"+i,t0+D.each-.3,{scale:.3,y:200});
+ if(i)inn("#n"+i,t0,{y:500},.45,"back.out(1.6)");else tl.fromTo("#n0",{scale:1.08},{scale:1,duration:.3,ease:"back.out(2)"},0);out("#n"+i,t0+D.each-.3,{scale:.3,y:200});
  add("#nows",`<img class="a done" id="d${i}" src="t${i}.png" style="left:${205+i*140}px">`);
  inn("#d"+i,t0+D.each-.2,{scale:0},.35,"back.out(2.5)");
  tl.fromTo("#bar",{scaleX:1},{scaleX:0,duration:D.think,ease:"none",immediateRender:false},t0);

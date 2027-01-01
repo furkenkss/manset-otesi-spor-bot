@@ -16,8 +16,8 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 
 #root{color:#fff;background:linear-gradient(#3b0764,#12032b)}
 #prog{background:#22d3ee}
-.hook{background:#22d3ee;color:#12032b}
-.hook b{font-size:140px;line-height:1.02}.hook span{font-size:64px;line-height:1.2}
+.hook{inset:auto;left:50px;width:980px;top:1362px;height:236px;border-radius:52px;padding:0 40px;gap:14px;background:#22d3ee;color:#12032b}
+.hook b{font-size:92px;line-height:1.05;white-space:nowrap}.hook span{font-size:48px}
 #say{left:0;width:1080px;top:385px;text-align:center;font-weight:900;font-size:62px}
 .rnd{inset:0;opacity:0}
 .lbl{left:0;width:1080px;top:490px;text-align:center;font-weight:800;font-size:40px;color:#22d3ee}
@@ -34,7 +34,7 @@ html,body{width:1080px;height:1920px;overflow:hidden}
 <body>
 <div id="root" data-composition-id="v" data-start="0" data-width="1080" data-height="1920" data-duration="0">
   <div class="a" id="say"></div><div id="rounds"></div><div class="a" id="end"></div>
-  <div class="a hook"><div id="hookb" style="display:flex;flex-direction:column;gap:50px"><b>HAFIZA<br>TESTİ</b><span>Biri kaybolacak.<br>Fark edebilecek misin?</span></div></div>
+  <div class="a hook"><b>BİRİ KAYBOLACAK</b><span>Fark edebilecek misin?</span></div>
   <div class="a brand"><i>MÖ</i><span>MANŞET ÖTESİ SPOR</span></div>
   <div class="a" id="prog"></div>
 </div>
@@ -49,10 +49,9 @@ const tl=gsap.timeline({paused:true}); tl.to({},{duration:DUR},0);
 tl.fromTo("#prog",{scaleX:0},{scaleX:1,duration:DUR,ease:"none"},0);
 const inn=(s,t,from,d=.5,ease="power3.out")=>tl.fromTo(s,Object.assign({opacity:0},from),{opacity:1,x:0,y:0,scale:1,duration:d,ease,immediateRender:true},t);
 const out=(s,t,to,d=.3)=>tl.to(s,Object.assign({opacity:0,duration:d,ease:"power2.in"},to),t);
-/* kanca ilk kareden dolu ekran, sonra yukarı kayar */
-tl.fromTo("#hookb",{scale:.92},{scale:1,duration:.35,ease:"back.out(3)"},0);
-tl.fromTo("#hookb",{scale:1},{scale:1.05,duration:D.hookSec-.7,ease:"none",immediateRender:false},.35);
-tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookSec-.35);
+/* ilk karede içerik görünür; kanca kutusu onu örtmez (yalnız yazıyla açılan türler en az izlenenlerdi) */
+tl.fromTo(".hook",{scale:1.06},{scale:1,duration:.3,ease:"back.out(3)"},0);
+tl.to(".hook",{y:-1920,duration:.35,ease:"power3.in"},D.hookOut-.35);
 const say=(t,x)=>tl.set("#say",{textContent:x},t);
 D.rounds.forEach((r,n)=>{const [t0,hide,ask,ans]=r.t,N=r.teams.length,cols=N==4?2:3,rows=Math.ceil(N/cols),id="#r"+n;
  const pos=k=>({x:540-(cols*320-30)/2+(k%cols)*320,y:(rows==2?720:580)+Math.floor(k/cols)*320});
@@ -62,7 +61,7 @@ D.rounds.forEach((r,n)=>{const [t0,hide,ask,ans]=r.t,N=r.teams.length,cols=N==4?
  <div class="after" style="opacity:0">${r.after.map((i,k)=>i==r.gone?card(k,'<div class="q">?</div>',"miss",`g${n}`):card(k,`<img src="r${n}_${i}.png">`,"",`x${n}_${i}`)).join("")}</div>
  <div class="a cover" style="opacity:0">?</div><div class="a cnt"></div><div class="a ans" style="opacity:0">${esc(r.teams[r.gone])}</div></div>`);
  tl.set(id,{opacity:1},t0);say(Math.max(0,t0-.3),"AKLINDA TUT!");
- r.teams.forEach((_,k)=>inn(`#b${n}_${k}`,t0+k*.06,{scale:.6},.3,"power3.out"));
+ r.teams.forEach((_,k)=>n==0?tl.fromTo(`#b0_${k}`,{scale:1},{scale:1.06,duration:.18,yoyo:true,repeat:1,ease:"power1.inOut"},.3+k*.25):inn(`#b${n}_${k}`,t0+k*.06,{scale:.6},.3,"power3.out"));
  tl.set(id+" .before",{opacity:0},hide+.3);
  inn(id+" .cover",hide,{y:900},.3);tl.to(id+" .cover",{opacity:0,y:-300,duration:.3},ask-.05);
  tl.set(id+" .after",{opacity:1},ask-.1);say(ask,"HANGİSİ KAYBOLDU?");

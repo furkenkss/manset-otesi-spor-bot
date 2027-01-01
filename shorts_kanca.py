@@ -84,11 +84,11 @@ def _banner(headline: str, chip: str) -> Image.Image:
 def add_hook(video, kind: str, item: dict, center: int = 0) -> None:
     """Videonun başına kanca bandını bindirir; olmazsa video olduğu gibi kalır."""
     # Oyun ve quizde bant aşağıda durur: ilk karede görünen kulüp, isim ve şıkları örtmesin
-    center = center or (1300 if kind in ("game", "quiz") else 960)
+    center = center or {"game": 1300, "quiz": 1440}.get(kind, 960)
     if kind == "game" and item.get("type") in ("rules", "blind", "memory"):
-        return  # bu sahneler kendi dolu ekran kancasıyla açılır
-    if kind == "ranking":
-        return  # sıralama açılışı soruyu kendisi sorar; bant kuleleri örterdi
+        return  # bu sahnelerin kendi kanca kutusu var
+    if kind in ("ranking", "news", "match", "history"):
+        return  # açılışları kendi sorusunu/haberini tam ekran verir; bant örterdi
     try:
         with tempfile.TemporaryDirectory(prefix="kanca_") as tmp:
             png, out = os.path.join(tmp, "k.png"), os.path.join(tmp, "out.mp4")
