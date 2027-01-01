@@ -389,18 +389,11 @@
     "https://www.aa.com.tr/tr/spor/antalyada-kis-doneminde-1650-futbol-takiminin-kamp-yapmasi-bekleniyor/4177762",
     "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806",
     "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495",
-    "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek"
+    "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek",
+    "https://www.ntvspor.net/futbol/galeri-asensionun-yerine-kimsenin-tahmin-edemeyecegi-futbolcu-bulundu-21-macta-15-gole-katkisi-var-435727",
+    "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı",
-      "sum": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, yayımladığı mesajda \"Fenerbahçe gibi büyük bir camianın mensubu olmanın sorumluluğunu ve gururunu yaşarken, siz değerli basın mensuplarıyla kurduğumuz iletişimin karşılıklı saygı, anlayış ve samim",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi",
-      "img": "https://iaaspr.tmgrup.com.tr/1f9734/1200/1200/0/0/533/532?u=https://iaspr.tmgrup.com.tr/2026/12/31/emre-belozoglu-basin-mensuplarinin-yeni-yilini-kutladi-1798737930355.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -577,6 +570,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek",
       "img": "https://iaaspr.tmgrup.com.tr/9f91eb/1200/1200/104/0/697/594?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek-1798796430245.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Beşiktaş, Hadj Moussa transferi için Feyenoord ile anlaşma sağladı",
+      "title_orig": "Ve Hadj Moussa'da işlem tamam! Beşiktaş Feyenoord'la da el sıkıştı, kasadan çıkacak rakam belli oldu",
+      "sum": "Beşiktaş, Feyenoord forması giyen Hadj Moussa'nın transferi için Hollanda kulübüyle 28 milyon euro karşılığında büyük oranda anlaştı. Görüşmeler ödenecek peşinat ve taksitler üzerinden devam ediyor. Feyenoord'un çarşamba günü devre arası ka",
+      "link": "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719",
+      "img": "https://images.ntvspor.net/images/hadj-moussa-110744.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -666,15 +669,15 @@
     },
     "2027-01-01": {
       "reels": 7,
-      "posts": 3,
+      "posts": 4,
       "stories": 7,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T16:24:48.872932+03:00",
+  "last_post_iso": "2027-01-01T17:33:47.330878+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -798,17 +801,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798728062.5059452,
-      "kw": [
-        "arsenal",
-        "dowman",
-        "sözleşme",
-        "süreli",
-        "uzun"
-      ],
-      "title": "Arsenal'den Max Dowman'a uzun süreli sözleşme!"
-    },
     {
       "ts": 1798729070.147688,
       "kw": [
@@ -1099,6 +1091,23 @@
         "yıldırım"
       ],
       "title": "Aziz Yıldırım transferi böyle bitirecek"
+    },
+    {
+      "ts": 1798814634.1427507,
+      "kw": [
+        "belli",
+        "beşiktaş",
+        "feyenoord",
+        "hadj",
+        "işlem",
+        "kasadan",
+        "moussa",
+        "rakam",
+        "sıkıştı",
+        "tamam",
+        "çıkacak"
+      ],
+      "title": "Ve Hadj Moussa'da işlem tamam! Beşiktaş Feyenoord'la da el sıkıştı, kasadan çıkacak rakam belli oldu"
     }
   ],
   "posted_scores": [
@@ -1175,7 +1184,7 @@
     "0724": 1798788286.8949273,
     "1212": 1798805561.7863986,
     "1603": 1798733050.811378,
-    "1433": 1798727633.342791,
+    "1433": 1798814027.3352144,
     "breaking-20": 1798750615.2425377,
     "1739": 1798738785.6846945,
     "breaking-22": 1798757826.167114,
@@ -1184,14 +1193,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798641131.3,
-        "story"
-      ],
-      [
-        1798641776.7,
-        "feed"
-      ],
       [
         1798643936.7,
         "feed"
@@ -1439,6 +1440,10 @@
       [
         1798813817.0,
         "story"
+      ],
+      [
+        1798814633.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1453,24 +1458,16 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "b51114298f",
+    "last_tagset": "2afb81508e",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798724063.3,
-        "044d475aa7614690"
-      ],
-      [
-        1798728062.4,
-        "e77f299ed2e1160b"
-      ],
       [
         1798730174.2,
         "f41fdac1ed879ee6"
@@ -1534,6 +1531,10 @@
       [
         1798810313.7,
         "7158720bb31e47a5"
+      ],
+      [
+        1798814633.9,
+        "b3cddde42fa63edd"
       ]
     ],
     "cooldown_warmup": true,
@@ -1568,13 +1569,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "İddia: Trabzonspor'dan Joe Willock hamlesi. Beşiktaş ile yarışa girdi",
-      "s": "Ara transfer döneminde orta sahasını güçlendirmek isteyen Trabzonspor, Beşiktaş'ın da gündeminde yer alan Newcastle United'ın İngiliz futbolcusu Joe Willock'u transfer listesine aldı. 27 yaşındaki orta saha oyuncusu, bu sezon Newcastle Unit",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Efecan Karaca, Erciyes 38 FK'de",
@@ -1917,6 +1911,13 @@
       "s": "Fenerbahçe, 10 numara pozisyonu için transfer listesinde yer alan Eintracht Frankfurt'un 21 yaşındaki oyuncusu Can Uzun'u kadrosuna katmak istiyor. Alman ekibi genç futbolcu için 35 milyon euro bonservis bedeli isterken, sarı-lacivertli yön",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Beşiktaş, Hadj Moussa transferi için Feyenoord ile anlaşma sağladı",
+      "s": "Beşiktaş, Feyenoord forması giyen Hadj Moussa'nın transferi için Hollanda kulübüyle 28 milyon euro karşılığında büyük oranda anlaştı. Görüşmeler ödenecek peşinat ve taksitler üzerinden devam ediyor. Feyenoord'un çarşamba günü devre arası ka",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1972,8 +1973,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 65,
-      "other": 31
+      "publish": 71,
+      "other": 32
     }
   },
   "video_specials": {
@@ -2616,9 +2617,9 @@
         }
       },
       "2027-01-01": {
-        "engel": 5,
-        "onay": 17,
-        "ikinci": 11,
+        "engel": 6,
+        "onay": 18,
+        "ikinci": 13,
         "duzeltme": 1
       }
     },
@@ -2735,6 +2736,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Beşiktaş, Hadj Moussa transferi için Feyenoord ile anlaşma sağladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2744,14 +2750,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798724089.8,
-        "41568968646050485"
-      ],
-      [
-        1798728094.8,
-        "1534632985536450"
-      ],
       [
         1798795871.6,
         "1692590386239068"
@@ -2771,6 +2769,10 @@
       [
         1798810359.3,
         "1728010935694180"
+      ],
+      [
+        1798814667.9,
+        "1944144930362157"
       ]
     ]
   },
@@ -2956,10 +2958,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798641816.9,
-        "ok"
-      ],
-      [
         1798643971.1,
         "ok"
       ],
@@ -3077,6 +3075,10 @@
       ],
       [
         1798810367.5,
+        "ok"
+      ],
+      [
+        1798814671.0,
         "ok"
       ]
     ],
