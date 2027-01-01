@@ -406,18 +406,10 @@
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
     "https://www.ntvspor.net/futbol/galeri-fenerbahcede-olmamisti-ingilterede-bambaska-birine-donustu-musaba-yine-konusuluyor-435743",
     "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi",
-    "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745"
+    "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745",
+    "https://www.aspor.com.tr/futbol/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "TRT Haber",
-      "title": "Futbolda ara transfer dönemi başladı",
-      "sum": "Türkiye Futbol Federasyonu Yönetim Kurulunun aldığı karara göre 2026-2027 sezonu ikinci transfer ve tescil dönemi bugün başladı. Ara transfer dönemi 5 Şubat Cuma günü tamamlanacak. Sezonun birinci transfer ve tescil dönemi 22 Haziran ile 4 ",
-      "link": "https://www.trthaber.com/haber/spor/futbolda-ara-transfer-donemi-basladi-968741.html",
-      "img": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2168000/futbol-topu-trt-spor-2169936.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "SÜPER LİG",
       "source": "CNN Türk Spor",
@@ -595,6 +587,15 @@
       "link": "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745",
       "img": "https://images.ntvspor.net/images/fenerbahce-galatasarayolay-922840.JPG",
       "d": "2027-01-01"
+    },
+    {
+      "category": "MİLLİ TAKIM",
+      "source": "A Spor",
+      "title": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti",
+      "sum": "Eski A Millî Futbol Takımı teknik direktörlerinden Abdullah Avcı'nın babası Muhsin Avcı hayatını kaybetti. Türkiye Futbol Federasyonu yayınladığı taziye mesajıyla başsağlığı diledi.",
+      "link": "https://www.aspor.com.tr/futbol/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti",
+      "img": "https://iaaspr.tmgrup.com.tr/a3b9a5/0/0/0/0/1500/1104?u=https://iaspr.tmgrup.com.tr/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti-1798832357657.jpeg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -683,16 +684,16 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 0,
+      "reels": 1,
       "posts": 0,
       "stories": 1,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T23:39:41.452165+03:00",
+  "last_post_iso": "2027-01-02T00:38:09.296051+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "MİLLİ TAKIM",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -1173,6 +1174,18 @@
         "galatasaray"
       ],
       "title": "TBF'den Fenerbahçe ve Galatasaray'a ağır ceza"
+    },
+    {
+      "ts": 1798839727.9524553,
+      "kw": [
+        "abdullah",
+        "avcı",
+        "babası",
+        "etti",
+        "muhsin",
+        "vefat"
+      ],
+      "title": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti"
     }
   ],
   "posted_scores": [
@@ -1244,7 +1257,7 @@
     "breaking-18": 1798829837.4943047,
     "1834": 1798828483.8050992,
     "2022": 1798834998.9306874,
-    "2137": 1798753080.3940773,
+    "2137": 1798839489.2996967,
     "2223": 1798755832.5996206,
     "0633": 1798785226.5384407,
     "0724": 1798788286.8949273,
@@ -1527,6 +1540,10 @@
       [
         1798838413.7,
         "story"
+      ],
+      [
+        1798839721.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1541,7 +1558,7 @@
       "usage": 31,
       "total": 100
     },
-    "last_tagset": "0cedd69438",
+    "last_tagset": "04ed8d77c0",
     "recent_ctas": [
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
@@ -1551,10 +1568,6 @@
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798750175.3,
-        "c1db75226f534c6b"
-      ],
       [
         1798753593.0,
         "5bf4051e9369360c"
@@ -1630,6 +1643,10 @@
       [
         1798836284.1,
         "ce3df06ad73876a2"
+      ],
+      [
+        1798839721.2,
+        "00d8a7e6624dccbb"
       ]
     ],
     "cooldown_warmup": true,
@@ -1662,15 +1679,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_right",
+  "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Galatasaray Göztepe'nin savunma oyuncusu Malcom Bokele'yi transfer etmek istiyor",
-      "s": "Galatasaray, Göztepe'nin 26 yaşındaki Kamerunlu savunma oyuncusu Malcom Bokele'yi transfer etmek için temaslara başladı. 5 milyon euro değer biçilen ve sözleşmesinde 1 yıllık opsiyonu bulunan futbolcu için MLS ekibi FC Dallas da devrede bul",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Başakşehir, Hamza Güreler ile nikâh tazeledi",
@@ -2013,6 +2023,13 @@
       "s": "Türkiye Basketbol Federasyonu, Halkbank Kadınlar Türkiye Kupası finalindeki olaylar nedeniyle Fenerbahçe ve Galatasaray'a beşer maç seyircisiz oynamak ve 4 milyon 525'er bin lira para cezası verdi. Ayrıca Galatasaray'dan Mecit Mert Çetinkay",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti",
+      "s": "Eski A Millî Futbol Takımı teknik direktörlerinden Abdullah Avcı'nın babası Muhsin Avcı hayatını kaybetti. Türkiye Futbol Federasyonu yayınladığı taziye mesajıyla başsağlığı diledi.",
+      "c": "MİLLİ TAKIM",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2072,14 +2089,11 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 9,
-      "other": 3
+      "publish": 13,
+      "other": 4
     }
   },
   "video_specials": {
-    "2026-12-24": [
-      "siralama_gol"
-    ],
     "2026-12-25": [],
     "2026-12-26": [],
     "2026-12-27": [],
@@ -2094,7 +2108,8 @@
     ],
     "2027-01-01": [
       "day_list"
-    ]
+    ],
+    "2027-01-02": []
   },
   "media_licenses": [
     {
@@ -2729,7 +2744,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 1
+        "onay": 2
       }
     },
     "listeler": [],
@@ -2743,6 +2758,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "Günün özeti"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3091,27 +3111,31 @@
       [
         1798826002.6,
         "ok"
+      ],
+      [
+        1798839737.4,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
     "channel": "6b2f8ecf01be4a856c054f69",
     "handle": "mansetotesispor",
     "analiz": {
-      "date": "2027-01-01",
-      "notes": "1. Metinlere doğrudan haberin öznesi veya en kritik gelişme ile başlayın; okuru oyalayacak giriş cümlelerinden kaçının.\n2. Cümleleri tek bir yargı bildirecek şekilde kısa tutun; karmaşık yan cümleler yerine net ve anlaşılır bir dil kullanın.\n3. Okurun arama eğilimlerine odaklanarak, verideki somut rakamları, skorları ve isimleri metnin merkezine yerleştirin; yorumdan kaçının.\n4. Bilgi aktarımında sadece eldeki veriye sadık kalın; veride yer almayan tahmin, beklenti veya sonuç çıkarımlarını metne dahil etmeyin.",
+      "date": "2027-01-02",
+      "notes": "1. Metne doğrudan haberin öznesi veya gerçekleşen ana olayla başlayın; giriş cümlesini okurun merakını giderecek somut bir bilgiyle kurun.\n\n2. Cümleleri kısa ve yalın tutun; tek bir tweette en fazla iki temel bilgi vererek okuma hızını düşürmeyin.\n\n3. \"İddia\", \"söylenti\" veya \"tahmin\" gibi belirsiz ifadeler yerine, veriye dayalı kesin sonuçları veya güncel gelişmeleri öne çıkarın.\n\n4. Okurun bugün en çok aradığı konu başlıklarını (ekonomi, spor, güncel olaylar) doğrudan haberin merkezine yerleştirerek, bilginin güncelliğini vurgulayın.",
       "trends": [
-        "burak sevinç nereli (200+)",
-        "katy perry (200+)",
-        "hakan (2000+)",
-        "birce akalay (5000+)",
-        "hakan kurtaş kaç yaşında (1000+)",
-        "new year's day (1000+)",
-        "oktay kaynarca kaç yaşında (500+)",
-        "serenay sarıkaya (500+)",
-        "timberwolves - nuggets (200+)",
-        "muharrem cinan (200+)"
+        "eşref tek izle 1. bölüm izle (200+)",
+        "amir rrahmani (2000+)",
+        "fernando muslera (200+)",
+        "2 ocak (200+)",
+        "ليدز ضد إيفرتون (100+)",
+        "2027 kidem tazminat tavan (200+)",
+        "emine erdoğan (500+)",
+        "melek angun (100+)",
+        "leeds united (2000+)",
+        "göcek tüneli (2000+)"
       ],
-      "measured": 6
+      "measured": 3
     }
   },
   "weekly_quiz": {
