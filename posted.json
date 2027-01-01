@@ -377,19 +377,10 @@
     "https://www.aspor.com.tr/galatasaray/2027/01/01/galatasarayda-yilin-ilk-cilegi-marcus-rashford-dursun-ozbek-devrede",
     "https://www.ntvspor.net/futbol/galeri-transferi-yilan-hikayesine-donen-jj-gabrielin-yeni-takimi-belli-oldu-435716",
     "https://www.cnnturk.com/video/spor/futbol/okan-buruktan-gazze-icin-dunyaya-cagri-bu-sadece-islami-degil-insani-bir-mesele-3519380",
-    "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi"
+    "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
+    "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
-      "title_orig": "Fenerbahçe'nin yıldızına ülkesinden flaş talip! Transferde kiralık formülü",
-      "sum": "La Liga ekiplerinden Real Betis, Fenerbahçe forması giyen Marco Asensio'yu kadrosuna katmak istiyor. İspanyol kulübünün 30 yaşındaki futbolcuyu kiralama formülüyle transfer etmek istediği, ancak oyuncunun geçirdiği ameliyat ve maaşının karş",
-      "link": "https://www.aspor.com.tr/fenerbahce/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu",
-      "img": "https://iaaspr.tmgrup.com.tr/0c8c49/1200/1200/87/0/513/426?u=https://iaspr.tmgrup.com.tr/2026/12/31/fenerbahcenin-yildizina-ulkesinden-flas-talip-transferde-kiralik-formulu-1798715047345.jpeg",
-      "d": "2026-12-31"
-    },
     {
       "category": "KADIN BASKETBOLU",
       "source": "Anadolu Ajansı",
@@ -563,6 +554,16 @@
       "link": "https://www.aspor.com.tr/basketbol/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi",
       "img": "https://iaaspr.tmgrup.com.tr/136b1d/1200/1200/201/0/734/533?u=https://iaspr.tmgrup.com.tr/2027/01/01/victor-wembanyama-double-double-yapti-san-antonio-galibiyet-serisini-7ye-cikardi-1798793080492.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Trabzonspor'un yeni transferi Richarlison bugün 14.30'da Trabzon'a gelecek ve 22 numaralı formayı giyecek",
+      "title_orig": "İşte geliş saati ve forma numarası",
+      "sum": "Trabzonspor'un yeni transferi Richarlison bugün saat 14.30'da Trabzon'a iniş yapacak. Brezilyalı futbolcu bordo-mavili takımda 22 numaralı formayı giyecek. Kulüp daha önce oyuncuyla 2,5+1 yıllık anlaşma sağlandığını ve Tottenham'a 8 milyon ",
+      "link": "https://www.ntvspor.net/futbol/galeri-richarlisonda-ucaktan-ilk-fotograf-iste-gelis-saati-ve-giyecegi-forma-numarasi-435722",
+      "img": "https://images.ntvspor.net/images/richarlison-1-475085.jpg",
+      "d": "2027-01-01"
     }
   ],
   "daily_counts": {
@@ -651,16 +652,16 @@
       "originals": 1
     },
     "2027-01-01": {
-      "reels": 3,
+      "reels": 4,
       "posts": 2,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-01T10:24:45.788945+03:00",
+  "last_post_iso": "2027-01-01T12:25:13.030162+03:00",
   "last_breaking_iso": "2026-12-31T19:56:50.315696+03:00",
-  "last_source": "A Spor",
-  "last_category": "NBA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-19": [
       "nba_results"
@@ -784,35 +785,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798708568.603848,
-      "kw": [
-        "adem",
-        "alperen",
-        "bona",
-        "double",
-        "karşısında",
-        "oynadı",
-        "ribaund",
-        "sayı",
-        "warriors",
-        "şengün"
-      ],
-      "title": "Alperen Şengün'den Warriors karşısında double double! Adem Bona 2 sayı, 6 ribaund ile oynadı"
-    },
-    {
-      "ts": 1798709383.3738143,
-      "kw": [
-        "euronun",
-        "gidildi",
-        "hadj",
-        "indirime",
-        "milyon",
-        "moussa",
-        "üzerinde"
-      ],
-      "title": "Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi"
-    },
     {
       "ts": 1798714077.3482845,
       "kw": [
@@ -1093,6 +1065,16 @@
         "çıkardı"
       ],
       "title": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı"
+    },
+    {
+      "ts": 1798795834.9605155,
+      "kw": [
+        "forma",
+        "geliş",
+        "numarası",
+        "saati"
+      ],
+      "title": "İşte geliş saati ve forma numarası"
     }
   ],
   "posted_scores": [
@@ -1155,7 +1137,7 @@
     "2117": 1798751862.964531,
     "1313": 1798722853.8762867,
     "breaking-08": 1798793836.4371028,
-    "0924": 1798709089.53962,
+    "0924": 1798795513.0336986,
     "breaking-10": 1798711530.6288588,
     "1139": 1798717195.2667215,
     "breaking-12": 1798719831.710853,
@@ -1178,14 +1160,6 @@
   "daily_report_sent": "2026-12-31",
   "account_guard": {
     "log": [
-      [
-        1798622181.7,
-        "story"
-      ],
-      [
-        1798622968.1,
-        "feed"
-      ],
       [
         1798627652.3,
         "story"
@@ -1433,6 +1407,10 @@
       [
         1798794920.4,
         "story"
+      ],
+      [
+        1798795827.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1447,24 +1425,16 @@
       "usage": 30,
       "total": 100
     },
-    "last_tagset": "6d626e3ba9",
+    "last_tagset": "b51114298f",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798702168.7,
-        "f8647d0458a0f91b"
-      ],
-      [
-        1798709373.8,
-        "8b32a423f88a74dd"
-      ],
       [
         1798716926.1,
         "717efa3dfb3f2032"
@@ -1528,6 +1498,10 @@
       [
         1798788568.7,
         "f9601e821fe1839e"
+      ],
+      [
+        1798795827.7,
+        "deab41e93f34a0fe"
       ]
     ],
     "cooldown_warmup": true,
@@ -1560,15 +1534,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "pan_left",
+  "last_motion_style": "zoom_out",
   "weekly_pool": [
-    {
-      "d": "2026-12-30",
-      "t": "FIA Başkanı Ben Sulayem, verdiği Formula 1 sözünü tuttu",
-      "s": "Uluslararası Otomobil Federasyonu (FIA) Başkanı Mohammed Ben Sulayem, Türkiye Grand Prix'sinin Formula 1 takvimine yeniden dahil edilmesiyle Cumhurbaşkanı Recep Tayyip Erdoğan'a verdiği sözü yerine getirdiğini belirtti. Ben Sulayem, Türkiye",
-      "c": "FORMULA 1",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-30",
       "t": "Ve Hakan Çalhanoğlu ‘Evet’ dedi, sözleşmesi hazırlandı! Artık sadece resmi duyuru kaldı",
@@ -1911,6 +1878,13 @@
       "s": "San Antonio Spurs, deplasmanda Charlotte Hornets'i 115-93 yenerek art arda 7. galibiyetini aldı. Victor Wembanyama 31 sayı ve 13 ribaundla, Stephon Castle ise 28 sayı ve 14 asistle oynadı.",
       "c": "NBA",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "Trabzonspor'un yeni transferi Richarlison bugün 14.30'da Trabzon'a gelecek ve 22 numaralı formayı giyecek",
+      "s": "Trabzonspor'un yeni transferi Richarlison bugün saat 14.30'da Trabzon'a iniş yapacak. Brezilyalı futbolcu bordo-mavili takımda 22 numaralı formayı giyecek. Kulüp daha önce oyuncuyla 2,5+1 yıllık anlaşma sağlandığını ve Tottenham'a 8 milyon",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -1966,8 +1940,8 @@
       "other": 54
     },
     "2027-01-01": {
-      "publish": 32,
-      "other": 18
+      "publish": 36,
+      "other": 19
     }
   },
   "video_specials": {
@@ -2611,8 +2585,8 @@
       },
       "2027-01-01": {
         "engel": 3,
-        "onay": 8,
-        "ikinci": 1
+        "onay": 9,
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2683,6 +2657,11 @@
         "gun": "2027-01-01",
         "grup": "story",
         "baslik": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı"
+      },
+      {
+        "gun": "2027-01-01",
+        "grup": "akis",
+        "baslik": "Trabzonspor'un yeni transferi Richarlison bugün 14.30'da Trabzon'a gelecek ve 22 numaralı formayı giyecek"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2692,10 +2671,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798709403.3,
-        "1455177093365592"
-      ],
       [
         1798716966.9,
         "1211754421195731"
@@ -2715,6 +2690,10 @@
       [
         1798728094.8,
         "1534632985536450"
+      ],
+      [
+        1798795871.6,
+        "1692590386239068"
       ]
     ]
   },
@@ -2900,10 +2879,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798623014.8,
-        "ok"
-      ],
-      [
         1798630349.3,
         "ok"
       ],
@@ -3021,6 +2996,10 @@
       ],
       [
         1798788571.7,
+        "ok"
+      ],
+      [
+        1798795880.3,
         "ok"
       ]
     ],
@@ -3370,7 +3349,10 @@
         "src": "Sözcü Spor",
         "tier": 1,
         "url": "https://www.sozcu.com.tr/trabzonspor-transferi-resmen-duyurdu-umut-nayir-in-yeni-takimi-belli-oldu-p395273",
-        "d": "2026-12-31"
+        "d": "2026-12-31",
+        "oyuncular": [
+          "Umut Nayir"
+        ]
       },
       {
         "t": "Trabzonspor ayrılığı resmen açıkladı! Umut Nayir...",
@@ -3378,7 +3360,10 @@
         "src": "Fotomaç",
         "tier": 2,
         "url": "https://www.fotomac.com.tr/trabzonspor/2026/12/31/trabzonspor-ayriligi-resmen-acikladi-umut-nayir",
-        "d": "2026-12-31"
+        "d": "2026-12-31",
+        "oyuncular": [
+          "Umut Nayir"
+        ]
       },
       {
         "t": "Trabzonspor, Umut Nayir'in sözleşmesini feshetti",
@@ -3386,7 +3371,10 @@
         "src": "Hürriyet Spor",
         "tier": 2,
         "url": "https://www.hurriyet.com.tr/sporarena/trabzonspor-umut-nayirin-sozlesmesini-feshetti-43433537",
-        "d": "2026-12-31"
+        "d": "2026-12-31",
+        "oyuncular": [
+          "Umut Nayir"
+        ]
       },
       {
         "t": "Trabzonspor, Umut Nayir'in transferini açıkladı! İşte bonservis ücreti...",
@@ -3394,8 +3382,12 @@
         "src": "Sabah Spor",
         "tier": 2,
         "url": "https://www.sabah.com.tr/spor/futbol/2026/12/31/trabzonspor-umut-nayirin-transferini-acikladi-iste-bonservis-ucreti",
-        "d": "2026-12-31"
+        "d": "2026-12-31",
+        "oyuncular": [
+          "Umut Nayir"
+        ]
       }
-    ]
+    ],
+    "hareketler": []
   }
 }
