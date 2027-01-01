@@ -87,6 +87,8 @@ def add_hook(video, kind: str, item: dict, center: int = 0) -> None:
     center = center or (1300 if kind in ("game", "quiz") else 960)
     if kind == "game" and item.get("type") in ("rules", "blind", "memory"):
         return  # bu sahneler kendi dolu ekran kancasıyla açılır
+    if kind == "ranking":
+        return  # sıralama açılışı soruyu kendisi sorar; bant kuleleri örterdi
     try:
         with tempfile.TemporaryDirectory(prefix="kanca_") as tmp:
             png, out = os.path.join(tmp, "k.png"), os.path.join(tmp, "out.mp4")

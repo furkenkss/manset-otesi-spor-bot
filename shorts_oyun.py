@@ -773,7 +773,7 @@ def audit_times(item: dict, count: int, duration: float) -> list | None:
     """Denetçinin bakacağı anlar: puan yarışında sollamanın ortası değil, sıralamanın durulduğu anlar (diğer türlerde None).
     Sıralama kulelerinde sayılar büyürken ara değer görünür: açılış karesi ve tam liste denetlenir."""
     if item.get("type") == "ranking":
-        return [1.2] + [duration - 1.9 + .35 * i for i in range(count - 1)]
+        return [.6] + [duration - 1.9 + .35 * i for i in range(count - 1)]
     if item.get("type") in ("rules", "blind", "memory"):
         import shorts_oyun_yeni  # o modül bunu içe aktarıyor
         return shorts_oyun_yeni.audit_times(item)

@@ -29,7 +29,7 @@ MEDALS = ((255, 205, 70), (205, 214, 228), (222, 150, 92))
 GROUND, MAX_H = 1370, 800         # kulelerin tabanı ve en yüksek kule (sıfırdan başlar, oran doğru)
 SLOT, TOWER, LOGO = 262, 222, 176
 FOCUS_X = 640                      # sıradaki kulenin ekrandaki yeri
-HOOK = 2.0
+HOOK = 1.6
 # Studio ölçümü (2.01.2027): izleyicinin yarıya yakını zirve belli olup liste gelince çıkıyor; kapanış kısa tutulur
 PEAK_HOLD, TABLE_LEN = 1.7, 3.5
 
@@ -165,8 +165,7 @@ def value_spec(d: dict) -> dict:
     """En değerli takımlar videosu. `items` 1. sıradan başlar; `parts(değer)` sayaçta gösterilecek (sayı, birim)."""
     items = [{"ad": t["ad"], "deger": t["deger"], "renk": tuple(map(_rgb, t["renk"])), "sag": " ".join(value_parts(t["deger"]))}
              for t in d["takimlar"]]
-    return {"items": items, "parts": value_parts, "tavan": 1500, "hook": ("DÜNYANIN EN DEĞERLİ", "20 TAKIMI"),
-            "hook_alt": "Kadro değerine göre sıralama", "baslik": "EN DEĞERLİ 20 TAKIM", "alt": "Kadro değerine göre",
+    return {"items": items, "parts": value_parts, "tavan": 1500, "baslik": "EN DEĞERLİ 20 TAKIM", "alt": "Kadro değerine göre",
             "bilgi": facts(d["takimlar"]), "kaynak": f"Veri: {d['kaynak']}", "cizgi": (1000, "1 MİLYAR €")}
 
 
@@ -184,9 +183,6 @@ def scene(spec: dict, logos: list) -> tuple:
     cam = _camera(times, dur)
     towers = [_tower(items[i], medals[i], scale, plinth, spec.get("top", False)) for i in order]
     big = [takim_logo.crest(logos[i], LOGO) for i in order]
-    cols = 4 if count > 12 else 3
-    gsize = 148 if count > 12 else 180
-    grid = [takim_logo.crest(lg, gsize) for lg in logos]
 
     glows = [(120, 420, 460, (40, 60, 170)), (980, 1250, 500, (16, 120, 110))]
     base = so._background((8, 12, 32), (16, 24, 58), glows)
@@ -238,24 +234,40 @@ def scene(spec: dict, logos: list) -> tuple:
     confetti = [(rng.uniform(0, so.W), rng.uniform(-900, -20), rng.uniform(420, 760), rng.uniform(0, 6.3), rng.choice(
         (*MEDALS, so.WHITE, (108, 171, 221)))) for _ in range(110)]
 
+    # Açılış: 2. ve 3. belli, 1. kapalı. Studio (2.01.2027): izleyicinin %47,6'sı eski logo ızgarasında kaydırıp geçti
+    podium = []
+    for i, cx in ((1, 220), (2, 860), (0, 540)):
+        it = items[i] if i else {**items[0], "renk": (MEDALS[0], so.WHITE)}
+        podium.append((i, cx, _tower(it, medals[i], scale * .82, plinth, spec.get("top", False) and i > 0)))
+
     def hook(t: float) -> Image.Image:
         img = base.copy()
         dr = ImageDraw.Draw(img)
-        out = so._ease((t - HOOK + .35) / .35)
-        for j, (txt, size, fill) in enumerate(((spec["hook"][0], 88, so.WHITE), (spec["hook"][1], 168, so.YELLOW))):
-            so._text(dr, 540 - out * 1100 * (1 if j else -1), (330, 470)[j], txt, size, fill, maxw=940)
-        so._text(dr, 540, 600 - out * 900, spec["hook_alt"], 42, so.MUTED, "Bold")
-        for i, g in enumerate(grid):
-            z = so._back((t + .25 - i * .016) / .38) * (1 + .035 * np.sin(5 * t + i))
-            size = int(gsize * z)
-            if size < 8:
-                continue
-            g2 = g.resize((size, size), Image.Resampling.BILINEAR)
-            in_row = min(cols, count - i // cols * cols)  # eksik son sıra ortalanır
-            cx = 540 + (i % cols - (in_row - 1) / 2) * (206 if cols == 4 else 260)
-            cy = 750 + (i // cols) * (172 if cols == 4 else 206)
-            cy += so._ease((t - HOOK + .5 - (i % cols) * .03) / .5) * 1300
-            img.paste(g2, (int(cx - size / 2), int(cy - size / 2)), g2)
+        out = so._ease((t - HOOK + .3) / .3)
+        down = round(out * 1300)
+        so._text(dr, 540, 210 - out * 400, spec["baslik"], 60, maxw=980)
+        so._text(dr, 540, 320 - out * 500, spec.get("soru", "ZİRVEDE KİM VAR?"), 124, so.YELLOW, maxw=1000)
+        for i, cx, tw in podium:
+            y = GROUND - tw.height + down
+            size = LOGO if i else int((LOGO + 24) * (1 + .09 * np.sin(9 * t)))
+            ly = y - 16 - size
+            ink = tw.info["ink"]
+            img.paste(tw, (cx - TOWER // 2, y))
+            if plinth:
+                dr.rectangle([cx - TOWER // 2, GROUND - plinth + down, cx + TOWER // 2 - 1, GROUND + down], fill=(30, 38, 78))
+            so._text(dr, cx, GROUND - 62 + down, str(ranks[i]), 88, so.WHITE if plinth else ink)
+            dr.ellipse([cx - size // 2 - 9, ly - 9, cx + size // 2 + 9, ly + size + 9], fill=MEDALS[i])
+            if i:
+                img.paste(big[count - 1 - i], (cx - size // 2, ly), big[count - 1 - i])
+                num, unit = spec["parts"](items[i]["deger"])
+                tx, room = (cx + 24, TOWER - 84) if spec.get("top") else (cx, TOWER - 24)
+                so._text(dr, tx, y + 62, num, 74, ink, maxw=room)
+                so._text(dr, tx, y + 118, unit, 36, ink, "Bold", maxw=room)
+                for j, ln in enumerate(_name_lines(items[i]["ad"])):
+                    so._text(dr, cx, GROUND + 42 + j * 42 + down, ln, 38, so.WHITE, "ExtraBold", maxw=SLOT + 20)
+            else:
+                so._text(dr, cx, ly + size // 2, "?", size - 40, so.DARK)
+                so._text(dr, cx, y + 90, "?", 130, ink)
         return img
 
     def skyline(t: float) -> Image.Image:
