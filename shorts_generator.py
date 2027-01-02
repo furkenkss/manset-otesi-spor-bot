@@ -1173,6 +1173,7 @@ CHAIN = {
     # 17:37 turu: yalnız büyük maç varsa maç günü, yoksa oyun > tarihte bugün > quiz
     "gunun_ozel": ("match", "game", "history", "quiz"),
     # Kalıcı karışım (shorts_siralama.SLOT_PLAN)
+    "zirve": ("big_news", "race", "ranking", "quiz"),
     "rules": ("rules", "game", "quiz"),
     "memory": ("memory", "game", "quiz"),
     "blind": ("blind", "game", "quiz"),
@@ -1181,7 +1182,7 @@ CHAIN = {
     "yildiz": ("big_news", "game", "quiz"),
 }
 # Bu turlar kariyer futbolcularını harcamaz; futbolcu tekrar çıkmadığı için hepsi 19:23 turuna kalır
-NO_CAREER = ("donusum", "gunun_ozel", "siralama", "oyun_turu", "yildiz", "rules", "memory", "blind")
+NO_CAREER = ("donusum", "gunun_ozel", "siralama", "oyun_turu", "yildiz", "zirve", "rules", "memory", "blind")
 # shorts_telegram.py'nin tanıdığı tür adları
 _TELEGRAM_KIND = {"match": "derby", "news": "record", "history": "record", "comparison": "comparison", "quiz": "quiz",
                   "game": "quiz", "ranking": "standings"}
@@ -1218,9 +1219,9 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         elif kind == "ranking":
             item = shorts_siralama.pick(history, now_tr, _load_posted())
         elif kind == "game":
-            kinds = [k for k in shorts_oyun.GAMES if k != "career"] if mode in NO_CAREER else None
+            kinds = [k for k in shorts_oyun.GAMES if k not in ("career", "rules")] if mode in NO_CAREER else None
             item = shorts_oyun.pick_game(history, now_tr, kinds=kinds)
-        elif kind in ("rules", "memory", "blind"):
+        elif kind in ("rules", "memory", "blind", "race"):
             item = shorts_oyun.pick_game(history, now_tr, kinds=[kind])
         elif kind == "career":
             item = shorts_oyun.pick_career(history)
@@ -1233,7 +1234,7 @@ def pick_content(mode: str, history: list, now_tr: datetime.datetime) -> Tuple[s
         else:
             item = shorts_content.pick_quiz(history)
         if item:
-            return {"big_news": "news", "career": "game", "rules": "game", "memory": "game",
+            return {"big_news": "news", "career": "game", "rules": "game", "memory": "game", "race": "game",
                     "blind": "game"}.get(kind, kind), item
         print(f"Shorts: '{kind}' için uygun içerik yok, sıradaki türe geçiliyor.")
     raise RuntimeError("Hiçbir türde içerik bulunamadı.")

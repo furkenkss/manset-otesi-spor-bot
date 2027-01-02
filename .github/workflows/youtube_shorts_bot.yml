@@ -16,6 +16,7 @@ on:
           - game  # sıradaki oyun videosu
           - kariyer  # Kim bu futbolcu?
           - news
+          - zirve  # büyük kulüp haberi > lig zirve yarışı > sıralama
           - rules  # 30 saniyede kural/taktik
           - memory  # hangi takım kayboldu
           - blind  # kör sıralama
