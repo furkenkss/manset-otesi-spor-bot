@@ -428,7 +428,8 @@
     "https://www.ntvspor.net/futbol/galeri-mourinho-kara-haberi-verdi-galatasaray-icin-artik-ihtimal-kalmadi-435776",
     "https://www.sozcu.com.tr/yildiz-oyuncu-galatasaray-icin-gemileri-yakti-oyle-bir-paylasim-yapti-ki-p395664",
     "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar",
-    "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773"
+    "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773",
+    "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu"
   ],
   "today_items": [
     {
@@ -684,6 +685,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773",
       "img": "https://images.ntvspor.net/images/jose-mourinho-1-844932.jpg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: PSG, Victor Osimhen için 90 milyon euro teklif hazırlıyor",
+      "title_orig": "Dev kulüpten Osimhen'e rekor teklif! İtalyan basını duyurdu",
+      "sum": "İtalyan basınına göre Fransız kulübü PSG, Galatasaray'ın golcüsü Victor Osimhen için 90 milyon euro bütçe ayırmayı planlıyor. Oyuncu transfer halinde Türkiye'den en pahalıya yurt dışına transfer olan futbolcu olabilir.",
+      "link": "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu",
+      "img": "https://iaaspr.tmgrup.com.tr/74a5a6/1200/1200/134/0/667/532?u=https://iaspr.tmgrup.com.tr/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu-1798891229747.jpeg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -772,16 +783,16 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 4,
+      "reels": 5,
       "posts": 5,
       "stories": 7,
       "breaking": 1
     }
   },
-  "last_post_iso": "2027-01-02T15:12:45.681433+03:00",
+  "last_post_iso": "2027-01-02T15:43:17.791622+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1296,6 +1307,18 @@
         "karşısında"
       ],
       "title": "kararı kameralar karşısında açıkladı"
+    },
+    {
+      "ts": 1798894033.7371118,
+      "kw": [
+        "basını",
+        "kulüpten",
+        "osimhen",
+        "rekor",
+        "talyan",
+        "teklif"
+      ],
+      "title": "Dev kulüpten Osimhen'e rekor teklif! İtalyan basını duyurdu"
     }
   ],
   "posted_scores": [
@@ -1343,7 +1366,7 @@
     "1912": 1798830768.922724,
     "0542": 1798868571.1267023,
     "0612": 1798870377.5110848,
-    "1242": 1798807401.997425,
+    "1242": 1798893797.7959268,
     "1512": 1798816393.2094653,
     "1524": 1798817088.158957,
     "breaking-16": 1798822611.2412853,
@@ -1383,10 +1406,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798719412.9,
-        "feed"
-      ],
       [
         1798721476.2,
         "feed"
@@ -1650,6 +1669,10 @@
       [
         1798892193.9,
         "feed"
+      ],
+      [
+        1798894027.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1664,14 +1687,14 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "a2297e2459",
+    "last_tagset": "59ec5f1ec3",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1753,6 +1776,10 @@
       [
         1798892193.9,
         "7ca0d98fd7399c5f"
+      ],
+      [
+        1798894027.9,
+        "fe2cbb03aac1ce21"
       ]
     ],
     "cooldown_warmup": true,
@@ -1787,13 +1814,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta",
-      "s": "Yunan ekibinden yapılan açıklamada, \"Ömer Yurtseven ile 2028-29 sezonuna kadar geçerli bir sözleşme imzaladığımızı duyurmaktan mutluluk duyarız.\" denildi. Açıklamada, 28 yaşındaki milli basketbolcunun bu sezonun başında NBA G Ligi'nde Rio G",
-      "c": "NBA",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-31",
       "t": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü",
@@ -2136,6 +2156,13 @@
       "s": "Real Madrid Teknik Direktörü Jose Mourinho, sakatlığı bulunan Endrick'in sezonu kapattığını duyurdu. Mourinho, ara transfer dönemi için kulüpten herhangi bir talebi olmayacağını ve Real Madrid'in transfer penceresini kapattığını belirtti. Y",
       "c": "AVRUPA",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "İddia: PSG, Victor Osimhen için 90 milyon euro teklif hazırlıyor",
+      "s": "İtalyan basınına göre Fransız kulübü PSG, Galatasaray'ın golcüsü Victor Osimhen için 90 milyon euro bütçe ayırmayı planlıyor. Oyuncu transfer halinde Türkiye'den en pahalıya yurt dışına transfer olan futbolcu olabilir.",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2195,8 +2222,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 80,
-      "other": 29
+      "publish": 84,
+      "other": 30
     }
   },
   "video_specials": {
@@ -2880,9 +2907,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 17,
+        "onay": 18,
         "engel": 6,
-        "ikinci": 10
+        "ikinci": 11
       }
     },
     "listeler": [
@@ -3020,6 +3047,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Jose Mourinho Endrick'in sezonu kapattığını ve Real Madrid'in transfer yapmayacağını açıkladı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "İddia: PSG, Victor Osimhen için 90 milyon euro teklif hazırlıyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3029,10 +3061,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798805821.9,
-        "3969967923141173"
-      ],
       [
         1798807740.9,
         "2640335573120272"
@@ -3052,6 +3080,10 @@
       [
         1798892226.2,
         "2283038262642579"
+      ],
+      [
+        1798894069.9,
+        "2345057496285211"
       ]
     ]
   },
@@ -3237,10 +3269,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798719433.1,
-        "ok"
-      ],
-      [
         1798721526.6,
         "ok"
       ],
@@ -3362,6 +3390,10 @@
       ],
       [
         1798892228.7,
+        "ok"
+      ],
+      [
+        1798894076.9,
         "ok"
       ]
     ],
@@ -3715,6 +3747,12 @@
         "t": "İddia: Fenerbahçe, Alvyn Sanches için 15 milyon Euro ve bonus teklif etmeye hazırlanırken Young Boys 25 milyon Euro istiyor",
         "s": "Fenerbahçe, ara transfer döneminde kadrosunu güçlendirmek için Young Boys formasi giyen Alvyn Sanches'i gündemine aldı. Young Boys oyuncu için 25 milyon Euro bonservis talep ederken, sarı-lacivertlilerin 15 milyon Euro ve performansa bağlı ",
         "d": "2027-01-02"
+      },
+      {
+        "id": "iddiapsgvictorosimhenicin90milyoneuroteklifhazirliyor",
+        "t": "İddia: PSG, Victor Osimhen için 90 milyon euro teklif hazırlıyor",
+        "s": "İtalyan basınına göre Fransız kulübü PSG, Galatasaray'ın golcüsü Victor Osimhen için 90 milyon euro bütçe ayırmayı planlıyor. Oyuncu transfer halinde Türkiye'den en pahalıya yurt dışına transfer olan futbolcu olabilir.",
+        "d": "2027-01-02"
       }
     ],
     "tohum": true,
@@ -3835,7 +3873,7 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "03f397b3-1c63-4104-ab4b-7e00e614bbee",
+  "last_music_file": "59aa1a27-65de-47a0-9406-2f2e105126df",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
@@ -3845,6 +3883,7 @@
     "3f4d2a02-d89b-40ff-bfc3-6eb491c07d20",
     "ab226a2f-8313-4a59-a2f5-9bba7ac1189a",
     "5a84e563-c553-4710-8ab3-32828b4a6b90",
-    "03f397b3-1c63-4104-ab4b-7e00e614bbee"
+    "03f397b3-1c63-4104-ab4b-7e00e614bbee",
+    "59aa1a27-65de-47a0-9406-2f2e105126df"
   ]
 }
