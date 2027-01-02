@@ -140,6 +140,8 @@ check(titles.count(bot.country_title("İngiltere")) < 3, "fazlalık en kalabalı
 
 # 6) Süper Lig carousel'den ayrılır mı
 n9 = datetime(2026, 12, 23, 10, 24, tzinfo=TR)
+check(not bot.superlig_reel_takes_fixture([], datetime(2027, 1, 5, 9, 0, tzinfo=TR)), "deneme haftasında Süper Lig carousel'de")
+bot.deneme_haftasi.active = lambda now: False
 check(bot.superlig_reel_takes_fixture([], n9), "Reels henüz denenmediyse Süper Lig ayrı")
 check(bot.superlig_reel_takes_fixture([bot.SUPERLIG_FIXTURE_REEL_KEY], n9.replace(hour=16)), "Reels yayınlandıysa ayrı")
 check(not bot.superlig_reel_takes_fixture([bot.SUPERLIG_FIXTURE_REEL_FAIL], n9), "Reels üretilemediyse carousel'de")
