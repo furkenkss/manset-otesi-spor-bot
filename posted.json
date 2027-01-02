@@ -438,7 +438,8 @@
     "https://www.fotospor.com.tr/trabzonspor/trabzonsporda-richarlison-heyecani-imzayi-atiyor-720744",
     "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356",
     "https://www.aspor.com.tr/kasimpasa/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi",
-    "https://www.hurriyet.com.tr/sporarena/onuralp-bitim-bazen-kazanmaya-alismak-iyi-olmuyor-43435453"
+    "https://www.hurriyet.com.tr/sporarena/onuralp-bitim-bazen-kazanmaya-alismak-iyi-olmuyor-43435453",
+    "https://www.sozcu.com.tr/richarlison-imzayi-atti-trabzonspor-da-20-nci-isim-oldu-p395725"
   ],
   "today_items": [
     {
@@ -975,19 +976,6 @@
   "used_legends": [],
   "recent_topics": [
     {
-      "ts": 1798822164.4411364,
-      "kw": [
-        "anthony",
-        "davis",
-        "golden",
-        "state",
-        "takası",
-        "warriors",
-        "yılın"
-      ],
-      "title": "NBA'de yılın takası! Anthony Davis, Golden State Warriors'ta"
-    },
-    {
       "ts": 1798824729.6906285,
       "kw": [
         "derbisi",
@@ -1386,7 +1374,7 @@
     "1242": 1798893797.7959268,
     "1512": 1798902780.33144,
     "1524": 1798903492.3284504,
-    "breaking-16": 1798822611.2412853,
+    "breaking-16": 1798909035.7755232,
     "1642": 1798908167.6614614,
     "0742": 1798875779.9992204,
     "1727": 1798824461.5949998,
@@ -1424,10 +1412,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798735666.2,
-        "feed"
-      ],
       [
         1798736338.2,
         "story"
