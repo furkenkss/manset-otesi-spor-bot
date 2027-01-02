@@ -434,19 +434,11 @@
     "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
     "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
     "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709",
-    "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti"
+    "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti",
+    "https://www.fotospor.com.tr/trabzonspor/trabzonsporda-richarlison-heyecani-imzayi-atiyor-720744",
+    "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356"
   ],
   "today_items": [
-    {
-      "category": "TRANSFER",
-      "source": "A Spor",
-      "title": "İddia: Fenerbahçe, Can Uzun için 25 milyon euro teklif etti",
-      "title_orig": "Aziz Yıldırım transferi böyle bitirecek",
-      "sum": "Fenerbahçe, 10 numara pozisyonu için transfer listesinde yer alan Eintracht Frankfurt'un 21 yaşındaki oyuncusu Can Uzun'u kadrosuna katmak istiyor. Alman ekibi genç futbolcu için 35 milyon euro bonservis bedeli isterken, sarı-lacivertli yön",
-      "link": "https://www.aspor.com.tr/fenerbahce/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek",
-      "img": "https://iaaspr.tmgrup.com.tr/9f91eb/1200/1200/104/0/697/594?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahce-bombayi-patlatiyor-aziz-yildirim-transferi-boyle-bitirecek-1798796430245.jpeg",
-      "d": "2027-01-01"
-    },
     {
       "category": "SÜPER LİG",
       "source": "NTV Spor",
@@ -720,6 +712,16 @@
       "link": "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti",
       "img": "https://iaaspr.tmgrup.com.tr/107c76/1200/1200/84/0/641/557?u=https://iaspr.tmgrup.com.tr/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti-1798900045583.jpeg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "Hürriyet Spor",
+      "title": "Trabzonspor'da Richarlison imzayı attı",
+      "title_orig": "Trabzonspor'da Richarlison imzayı attı!",
+      "sum": "Trabzonspor, yeni transferi Richarlison için Turkcell Stadyumu'nda imza töreni düzenledi. Richarlison, \"Kulüp beni buraya getirerek bir yatırım yaptı, ben de kulübün bana olan inancına karşılık verebilmek ve bu formayla beraber büyük başarı",
+      "link": "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356",
+      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b38fa2b1b607ce7384f1062.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -811,13 +813,13 @@
       "reels": 6,
       "posts": 6,
       "stories": 9,
-      "breaking": 1
+      "breaking": 2
     }
   },
   "last_post_iso": "2027-01-02T17:33:46.054903+03:00",
-  "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "A Spor",
-  "last_category": "AVRUPA",
+  "last_breaking_iso": "2027-01-02T17:57:23.206089+03:00",
+  "last_source": "Hürriyet Spor",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -968,23 +970,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798814634.1427507,
-      "kw": [
-        "belli",
-        "beşiktaş",
-        "feyenoord",
-        "hadj",
-        "işlem",
-        "kasadan",
-        "moussa",
-        "rakam",
-        "sıkıştı",
-        "tamam",
-        "çıkacak"
-      ],
-      "title": "Ve Hadj Moussa'da işlem tamam! Beşiktaş Feyenoord'la da el sıkıştı, kasadan çıkacak rakam belli oldu"
-    },
     {
       "ts": 1798816907.299634,
       "kw": [
@@ -1340,6 +1325,16 @@
         "united"
       ],
       "title": "Brighton sahasında Manchester United'ı mağlup etti!"
+    },
+    {
+      "ts": 1798902119.6761975,
+      "kw": [
+        "attı",
+        "imzayı",
+        "richarlison",
+        "trabzonspor"
+      ],
+      "title": "Trabzonspor'da Richarlison imzayı attı!"
     }
   ],
   "posted_scores": [
@@ -1382,7 +1377,7 @@
     "0504": 1798866288.6927671,
     "breaking-06": 1798873006.986588,
     "1324": 1798896284.0526452,
-    "breaking-14": 1798815410.7790043,
+    "breaking-14": 1798901843.2104523,
     "1427": 1798900064.7472444,
     "1912": 1798830768.922724,
     "0542": 1798868571.1267023,
@@ -1427,10 +1422,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798729069.8,
-        "story"
-      ],
       [
         1798730174.2,
         "feed"
@@ -1690,6 +1681,10 @@
       [
         1798900947.5,
         "feed"
+      ],
+      [
+        1798902004.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1704,14 +1699,14 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "9637d9ef41",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1831,13 +1826,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok",
-      "s": "Real Madrid'in kalecisi Thibaut Courtois, sağ ayak bileğinde meydana gelen burkulma nedeniyle yaklaşık üç hafta forma giyemeyecek. Kulüp tarafından yapılan açıklamada, 34 yaşındaki oyuncunun sağlık kontrollerinin tamamlandığı belirtildi.",
-      "c": "AVRUPA",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı",
@@ -2180,6 +2168,13 @@
       "s": "İngiltere Premier Lig 19. hafta maçında Brighton sahasında Manchester United'ı 4-2 yendi. Brighton'ın gollerini Maxim De Cuyper, Maxim Hinshelwood, Diego Gomez ve Pascal Gross kaydetti. Manchester United'ın gollerini ise Pascal Struijk kend",
       "c": "AVRUPA",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Trabzonspor'da Richarlison imzayı attı",
+      "s": "Trabzonspor, yeni transferi Richarlison için Turkcell Stadyumu'nda imza töreni düzenledi. Richarlison, \"Kulüp beni buraya getirerek bir yatırım yaptı, ben de kulübün bana olan inancına karşılık verebilmek ve bu formayla beraber büyük başarı",
+      "c": "RESMİ TRANSFER",
+      "src": "Hürriyet Spor"
     }
   ],
   "meta_api_calls": {
@@ -2239,8 +2234,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 100,
-      "other": 36
+      "publish": 105,
+      "other": 37
     }
   },
   "video_specials": {
@@ -2934,9 +2929,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 22,
-        "engel": 7,
-        "ikinci": 15
+        "onay": 23,
+        "engel": 8,
+        "ikinci": 17
       }
     },
     "listeler": [
@@ -3099,6 +3094,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Brighton sahasında Manchester United'ı mağlup etti"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "Trabzonspor'da Richarlison imzayı attı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
