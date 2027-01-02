@@ -24,7 +24,7 @@ import shorts_oyun as o
 import shorts_oyun_ek as ek
 
 BANK = o.ROOT / "content_bank" / "sport.json"
-HOOK = 2.0
+HOOK = 2.0  # kanca kutusu; içerik ilk kareden görünür (2.01.2027, izleyicinin yarısı açılışta kaydırıyor)
 
 
 def _last_use(history, prefix: str) -> dict:
@@ -128,11 +128,11 @@ def rules_times(item: dict) -> list:
     return [round(HOOK + (t - HOOK) * scale, 2) for t in out]
 
 
-BLIND_EACH, BLIND_THINK = 3.6, 3.0
+BLIND_START, BLIND_EACH, BLIND_THINK = 1.4, 3.6, 3.0
 
 
 def blind_reveal() -> float:
-    return HOOK + 5 * BLIND_EACH
+    return BLIND_START + 5 * BLIND_EACH
 
 
 MEMORY_LOOK, MEMORY_HIDE, MEMORY_ASK, MEMORY_SHOW = (3.0, 4.0, 5.0), .8, 3.0, 1.8
@@ -140,7 +140,7 @@ MEMORY_LOOK, MEMORY_HIDE, MEMORY_ASK, MEMORY_SHOW = (3.0, 4.0, 5.0), .8, 3.0, 1.
 
 def memory_times() -> list:
     """Her turun (başlangıç, kapanış, soru, cevap) anları."""
-    out, t = [], HOOK
+    out, t = [], 0.0
     for look in MEMORY_LOOK:
         out.append((t, t + look, t + look + MEMORY_HIDE, t + look + MEMORY_HIDE + MEMORY_ASK))
         t += look + MEMORY_HIDE + MEMORY_ASK + MEMORY_SHOW
@@ -155,10 +155,10 @@ def audit_times(item: dict) -> list | None:
         mids = [(a + b) / 2 for a, b in zip(t, t[1:])]
         return [.6, *(mids + mids[-1:] * 4)[:4], t[-1] + 2.5]
     if kind == "blind":
-        return [.6, *(HOOK + i * BLIND_EACH + 1.8 for i in (0, 1, 2, 4)), blind_reveal() + 4.0]
+        return [.6, *(BLIND_START + i * BLIND_EACH + 1.8 for i in (0, 1, 2, 4)), blind_reveal() + 4.0]
     if kind == "memory":
         a, b, c = memory_times()
-        return [.6, a[0] + 2.0, a[3] + 1.0, b[2] + 1.0, c[0] + 2.0, c[3] + 1.2]
+        return [.6, a[2] + 1.0, a[3] + 1.0, b[2] + 1.0, c[0] + 2.0, c[3] + 1.2]
     return None
 
 
@@ -173,7 +173,7 @@ def _rules_scene(item: dict) -> tuple:
         a.tone(t, 523, .35, .16, 8)
     a.beat(HOOK, times[-1], bpm=92, vol=.45)
     a.fanfare(times[-1], .16)
-    data = {"duration": round(duration, 2), "hookSec": HOOK, "times": times, "hook": item["hook"],
+    data = {"duration": round(duration, 2), "hookOut": HOOK, "times": times, "hook": item["hook"],
             "title": item["heading"], "series": item["series"], "basket": item["sport"] != "FUTBOL",
             "slides": item["slides"], "takeaway": item["takeaway"], "question": item["cta"]}
     return data, {}, a
@@ -187,16 +187,16 @@ def _blind_scene(item: dict) -> tuple:
     a = o._Audio(duration)
     a.fanfare(0, .12)
     for i in range(5):
-        t0 = HOOK + i * BLIND_EACH
+        t0 = BLIND_START + i * BLIND_EACH
         a.whoosh(t0 - .2, .4)
         for n in range(int(BLIND_THINK)):
             a.tone(t0 + .3 + n, 880, .1, .18, 24, 0)
         a.tone(t0 + BLIND_THINK + .2, 392, .3, .2, 9)
     for n in range(5):
         a.tone(reveal + .5 + n * .35, 523 * 2 ** (n * 2 / 12), .5, .16, 6)
-    a.beat(HOOK, reveal, bpm=104, vol=.5)
+    a.beat(0, reveal, bpm=104, vol=.5)
     a.fanfare(reveal + 2.6, .18)
-    data = {"duration": round(duration, 2), "hookSec": HOOK, "each": BLIND_EACH, "think": BLIND_THINK, "reveal": reveal,
+    data = {"duration": round(duration, 2), "hookSec": BLIND_START, "hookOut": 1.7, "each": BLIND_EACH, "think": BLIND_THINK, "reveal": reveal,
             "league": item["league"], "teams": teams, "order": order}
     return data, images, a
 
@@ -212,15 +212,15 @@ def _memory_scene(item: dict) -> tuple:
     a = o._Audio(duration)
     a.fanfare(0, .12)
     for t0, hide, ask, answer in times:
-        a.whoosh(t0 - .2, .4)
+        a.whoosh(max(0, t0 - .2), .4)
         a.whoosh(hide, .5, .16)
         for n in range(int(MEMORY_ASK)):
             a.tone(ask + n, 1175, .12, .2, 22, 0)
         for i, semi in enumerate((0, 4, 7, 12)):
             a.tone(answer + i * .06, 587 * 2 ** (semi / 12), .7, .13, 5)
-    a.beat(HOOK, duration - 3.0, bpm=100, vol=.45)
+    a.beat(0, duration - 3.0, bpm=100, vol=.45)
     a.fanfare(duration - 2.9, .18)
-    return {"duration": round(duration, 2), "hookSec": HOOK, "rounds": rounds}, images, a
+    return {"duration": round(duration, 2), "hookOut": times[0][1], "rounds": rounds}, images, a
 
 
 PICKERS = {"rules": pick_rules, "blind": pick_blind, "memory": pick_memory}

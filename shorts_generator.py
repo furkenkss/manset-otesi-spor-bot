@@ -135,23 +135,7 @@ def _norm_key(name: str) -> str:
 
 
 def _load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
-    candidates = (
-        [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-        ]
-        if bold
-        else [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-        ]
-    )
-    for path in candidates:
-        if os.path.exists(path):
-            return ImageFont.truetype(path, size)
-    return ImageFont.load_default()
+    return shorts_oyun._font(size, "ExtraBold" if bold else "SemiBold")
 
 
 def _find_brand_logo() -> Optional[Image.Image]:
@@ -687,7 +671,7 @@ def _encode_slides_to_mp4(
                     "[1:a]apad[voice];[2:a]volume=0.11[bgm];[voice][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]",
                     "-map", "0:v", "-map", "[aout]",
                     "-t", f"{target_dur:.2f}",
-                    "-vf", f"fps={FPS},format=yuv420p",
+                    "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
                     out_path,
@@ -700,7 +684,7 @@ def _encode_slides_to_mp4(
                     "-filter_complex", "[1:a]apad[aout]",
                     "-map", "0:v", "-map", "[aout]",
                     "-t", f"{target_dur:.2f}",
-                    "-vf", f"fps={FPS},format=yuv420p",
+                    "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                     "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart",
                     out_path,
@@ -711,7 +695,7 @@ def _encode_slides_to_mp4(
                 "-f", "concat", "-safe", "0", "-i", concat_file,
                 "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
                 "-shortest",
-                "-vf", f"fps={FPS},format=yuv420p",
+                "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration=1,format=yuv420p",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                 "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
                 out_path,
@@ -733,7 +717,6 @@ def _render_quiz_frame(
     reveal: bool,
     fact: str,
     clubs: Sequence[str] = (),
-    reading_phase: bool = False,
     option_logos: Sequence[str] = (),
     tespit: str = "",
 ) -> Image.Image:
@@ -756,11 +739,12 @@ def _render_quiz_frame(
     else:
         y += 30
 
-    q_font = _load_font(52, bold=True)
-    y = _draw_centered_wrapped(draw, question, y + 20, q_font, (255, 255, 255), max_chars=25, line_gap=16)
+    size, chars = (68, 25) if len(textwrap.wrap(question, 25)) <= 3 else (56, 30)  # uzun soruda cevap ekranı da sığsın
+    q_font = _load_font(size, bold=True)
+    y = _draw_centered_wrapped(draw, question, y + 20, q_font, (255, 255, 255), max_chars=chars, line_gap=16)
 
     opt_y = max(y + 36, 620)
-    opt_font = _load_font(42, bold=True)
+    opt_font = _load_font(52, bold=True)
     letters = ["A", "B", "C", "D"]
     for idx, opt in enumerate(options[:4]):
         is_correct = reveal and idx == correct_index
@@ -775,10 +759,7 @@ def _render_quiz_frame(
             draw.text((135, opt_y + 30), f"{letters[idx]})  {opt}", font=opt_font, fill=(255, 255, 255))
         opt_y += 130
 
-    if reading_phase:
-        h_font = _load_font(42, bold=True)
-        _draw_centered_wrapped(draw, "Dinle ve düşün...", opt_y + 55, h_font, theme["accent2"], max_chars=28)
-    elif not reveal and countdown is not None:
+    if not reveal and countdown is not None:
         bar_y = opt_y + 42
         bar_w = WIDTH - 200
         frac = max(0.0, min(1.0, countdown / float(COUNTDOWN_SECONDS)))
@@ -811,13 +792,12 @@ def build_quiz_short(
     option_logos: Sequence[str] = (),
     tespit: str = "",
 ) -> str:
-    """Reads question+options first, then full 8s countdown with ticks, then reveal."""
+    """Soru okunur, geri sayım, cevap. Şıklar okunmaz: ekranda yazıyor, 4-5 sn durağan bekletiyordu."""
     tmp_dir = tempfile.mkdtemp(prefix="shorts_quiz_")
     try:
         letters = ["A", "B", "C", "D"]
-        opt_speech = ", ".join(f"{letters[i]} {o}" for i, o in enumerate(options[:4]))
         q_audio, a_audio = _voice_all([
-            f"{question} Şıklar: {opt_speech}.",
+            question,
             f"Doğru cevap: {letters[correct_index]} şıkkı, {options[correct_index]}. {fact}",
         ], tmp_dir)
 
@@ -827,7 +807,7 @@ def build_quiz_short(
         slides: List[Tuple[str, float]] = []
         # Phase 1: hold while reading question
         p_read = os.path.join(tmp_dir, "read.png")
-        _render_quiz_frame(question, options, correct_index, None, False, fact, clubs=clubs, reading_phase=True,
+        _render_quiz_frame(question, options, correct_index, None, False, fact, clubs=clubs,
                            option_logos=option_logos).save(p_read)
         slides.append((p_read, q_dur))
 
@@ -854,6 +834,28 @@ def build_quiz_short(
         return _encode_slides_to_mp4(slides, out_path, audio_path=full_audio)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def _render_opening(badge: str, title: str, theme_name: str, clubs: Sequence[str] = ()) -> Image.Image:
+    """Açılış: haberin kendisi ve logolar ekranı doldurur (eskiden üst yarıda küçük yazı, altı boştu)."""
+    theme = THEMES.get(theme_name, THEMES["record"])
+    img = _make_background(theme_name)
+    draw = ImageDraw.Draw(img)
+    for size in range(132, 60, -6):
+        font = shorts_oyun._font(size)
+        lines = _wrap_px(title, font, 940)
+        if len(lines) * size * 1.12 <= (640 if clubs else 900) and max(font.getlength(x) for x in lines) <= 940:
+            break
+    line_h = int(size * 1.12)
+    top = max(270, 900 - (len(lines) * line_h + (440 if clubs else 0) + 130) // 2)
+    y = _draw_badge(draw, badge, top, theme) + 50
+    shown = list(clubs[:2])
+    for cx, name in zip((540,) if len(shown) == 1 else (300, 780), shown):
+        _paste_logo_circle(img, _fetch_club_logo(name, 380), cx, y + 190, 360)
+    y += 430 if shown else 0
+    for i, line in enumerate(lines):
+        draw.text((540, y + i * line_h + line_h // 2), line, font=font, fill=theme["accent"] if i % 2 else (255, 255, 255), anchor="mm")
+    return img
 
 
 def _render_hook_slide(
@@ -1008,6 +1010,17 @@ def build_hook_short(
                 hold_dur = full_dur
 
             pf = os.path.join(tmp_dir, f"s_{idx}_full.png")
+            if idx == 0:
+                opening = _render_opening(badge, hook, theme_name, clubs)
+                opening.save(pf)
+                for step in range(5):  # ilk karede yazı tam okunur, hafif küçülerek yerine oturur
+                    m = 28 - 7 * step
+                    pa = os.path.join(tmp_dir, f"s_0_a{step}.png")
+                    opening.crop((m, m * 16 // 9, WIDTH - m, HEIGHT - m * 16 // 9)).resize((WIDTH, HEIGHT)).save(pa)
+                    slides.append((pa, anim_step_dur))
+                slides.append((pf, full_dur - 5 * anim_step_dur))
+                audio_parts.append(_fit_audio(seg_audio, full_dur, os.path.join(tmp_dir, "fit_0.wav")))
+                continue
             _render_hook_slide(
                 badge, hook, "", s_cta, theme_name,
                 clubs=clubs,
