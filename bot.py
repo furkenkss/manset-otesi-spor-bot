@@ -572,7 +572,7 @@ def write_step_summary(kind: str, title: str, detail: str = ""):
 _SP_WOMEN_RE = re.compile(r"\b(?:kadın|kadınlar|bayan|women|wnba|sultanlar ligi|filenin sultanları|kbsl)")
 _SP_WOMEN_LEAGUE_RE = re.compile(r"\b(?:kadın(?:lar)? (?:futbol|basketbol|voleybol)|kadın (?:takım|takımı|milli takım)|sultanlar ligi|filenin sultanları|kbsl|wnba)")
 _SP_VOLLEY_RE = re.compile(r"\b(?:voleybol|filenin|sultanlar ligi|efeler ligi|vakıfbank|eczacıbaşı|set vermedi|setlik|sete\b|set(?:ler)?\s+(?:aldı|kaybetti|verdi))")
-_SP_BASKET_RE = re.compile(r"\b(?:basketbol|euroleague|eurocup|nba|wnba|bsl\b|pota(?:da|sı|sına|ya|nın)?\b|ribaund|alperen|şengün|adem bona|anadolu efes|fenerbahçe beko|beşiktaş fibabanka|çbk mersin|kbsl)")
+_SP_BASKET_RE = re.compile(r"\b(?:basketbol|tbf\b|euroleague|eurocup|nba|wnba|bsl\b|pota(?:da|sı|sına|ya|nın)?\b|ribaund|alperen|şengün|adem bona|anadolu efes|fenerbahçe beko|beşiktaş fibabanka|çbk mersin|kbsl)")
 _SP_NBA_RE = re.compile(r"\b(?:nba|alperen|şengün|rockets|lakers|celtics|warriors|knicks|bucks|nuggets|thunder|spurs|wembanyama|lebron|curry|jokic|giannis)")
 # UEFA turnuvası ifadesi (Avrupa kupası haberi)
 _SP_UEFA_RE = re.compile(r"\b(?:şampiyonlar ligi|avrupa ligi|konferans ligi|uefa|avrupa kupası)")
@@ -632,6 +632,9 @@ def classify_sport_category(title: str, summary: str) -> str:
     # Kupa maçı/haberi "SÜPER LİG" etiketiyle çıkarsa son denetim paylaşımı engelliyor
     if "süper lig" not in tl and ("türkiye kupası" in tl or "ziraat türkiye kupası" in al[:300]):
         return "TÜRKİYE KUPASI"
+    # 1.01.2027: "Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü" (Norwich) SÜPER LİG etiketiyle engellendi
+    if re.search(r"\bingiltere['’]de\b|\bchampionship\b", tl) and "süper lig" not in tl and not re.search(r"\bkamp", tl):
+        return "AVRUPA"
     if _SP_TR_CLUB_RE.search(tl):
         return "SÜPER LİG"
     if _SP_FOREIGN_RE.search(tl):
@@ -1913,7 +1916,8 @@ def verify_sports_relevance(article: dict) -> bool:
     title_l = _sports_text(article["title"])
     full_l = _sports_text(f"{article['title']} {article.get('summary', '')}")
     # Akış özeti kısaysa branş anlaşılamaz ("FUTBOL" varsayılanı basketbol haberini son denetime takıyordu): tam metinle yeniden bak
-    if article.get("category") == "FUTBOL":
+    # Başlığında yalnız kulüp adı olan basketbol haberi de SÜPER LİG sanılıyordu (1.01.2027, TBF cezası)
+    if article.get("category") in ("FUTBOL", "SÜPER LİG"):
         article["category"] = classify_sport_category(article["title"], article.get("summary", ""))
     hit = _blocklist_hit_word(full_l, NON_SPORTS_BLOCKLIST)
     # Açık spor bağlamı: başlıkta bir ana akım spor anahtarı ya da metnin tamamında en az iki farklı anahtar
@@ -8641,7 +8645,7 @@ def _run_breaking(candidates: list, data: dict, now_tr: datetime, date_str: str)
         if acil.duplicate() or son_denetim.turn_skipped():
             return False
         # Son denetim engellediyse hatalı cümle çıkarılıp aynı haber hemen yeniden denenir (15 dk sonraki tur beklenmez)
-        if son_denetim.turn_lost() and son_denetim.repair_article(art, "FUTBOL"):
+        if son_denetim.turn_lost() and son_denetim.repair_article(art, "FUTBOL" if art.get("category") in _FOOTBALL_CATEGORIES else ""):
             print("Son denetim sonrası yeniden deneme: aynı haber, hatası düzeltildi")
             son_denetim.begin()
             if _publish_spor_breaking(art, is_major, data, now_tr, date_str, candidates):
