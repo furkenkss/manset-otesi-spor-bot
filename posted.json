@@ -412,7 +412,10 @@
     "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753",
     "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar",
     "https://www.ntvspor.net/futbol/galeri-rashica-super-ligde-oynamak-istedigi-takimi-secti-transfer-hatti-435756",
-    "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi"
+    "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi",
+    "https://www.aa.com.tr/tr/spor/galatasaray-baris-alper-yilmaz-ile-ilgili-keciorengucu-yonetimiyle-gorustu/4179383",
+    "https://www.aa.com.tr/tr/spor/galatasaray-baris-alper-yilmaz-ile-ilgili-keciorengucu-yonetimiyle-gorustu/4179383",
+    "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-21-sayi-attigi-macta-maverickse-yenildi-/4179291"
   ],
   "today_items": [
     {
@@ -603,6 +606,14 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi",
       "img": "https://iaaspr.tmgrup.com.tr/c15458/1200/1200/137/0/667/529?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi-1798834555168.jpeg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "NBA",
+      "source": "Anadolu Ajansı",
+      "title": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi",
+      "sum": "Rockets'ta Alperen Şengün, 21 sayı, 7 ribaunt, 3 asist, 1 blokla takımının en skorer oyuncusu oldu. Batı Konferansı'nda 4. sıraya gerileyen Rockets, üst üste 4. mağlubiyetini yaşadı. Üst üste 6. maçını kazanarak Batı Konferansı'nda 3. sıray",
+      "link": "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-21-sayi-attigi-macta-maverickse-yenildi-/4179291",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -693,14 +704,14 @@
     "2027-01-02": {
       "reels": 2,
       "posts": 4,
-      "stories": 4,
+      "stories": 5,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-02T10:26:27.259528+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "NBA",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -845,24 +856,12 @@
       "story_mac|23:00|lorient|aj auxerre",
       "story_mac|23:00|toulouse|angers",
       "story_mac|23:00|troyes|stade rennais",
-      "matchday"
+      "matchday",
+      "daily_fixture_noon"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798794920.74349,
-      "kw": [
-        "antonio",
-        "double",
-        "galibiyet",
-        "serisini",
-        "victor",
-        "wembanyama",
-        "çıkardı"
-      ],
-      "title": "Victor Wembanyama double double yaptı, San Antonio galibiyet serisini 7'ye çıkardı"
-    },
     {
       "ts": 1798795834.9605155,
       "kw": [
@@ -1197,6 +1196,20 @@
         "transferi"
       ],
       "title": "Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı"
+    },
+    {
+      "ts": 1798881679.2278416,
+      "kw": [
+        "alperen",
+        "attığı",
+        "mavericks",
+        "maçta",
+        "rockets",
+        "sayı",
+        "yenildi",
+        "şengün"
+      ],
+      "title": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi"
     }
   ],
   "posted_scores": [
@@ -1252,7 +1265,7 @@
     "0742": 1798875779.9992204,
     "1727": 1798824461.5949998,
     "1827": 1798828062.934467,
-    "0912": 1798794763.03067,
+    "0912": 1798881173.2797422,
     "1942": 1798832565.8411396,
     "1039": 1798799984.6739612,
     "1127": 1798802858.1353977,
@@ -1284,10 +1297,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798708568.4,
-        "story"
-      ],
       [
         1798709373.8,
         "feed"
@@ -1543,6 +1552,10 @@
       [
         1798876029.8,
         "story"
+      ],
+      [
+        1798881679.0,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1680,13 +1693,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
-      "s": "Beşiktaş, Feyenoord forması giyen 24 yaşındaki sağ kanat oyuncusu Anis Hadj Moussa ile prensip anlaşmasına vardı. Hollanda ekibinin 35 milyon euroluk bonservis talebi 30 milyon euronun altına geriledi. Kulüpler arasında ödeme planı ve peşin",
-      "c": "MİLLİ TAKIM",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı",
@@ -2029,6 +2035,13 @@
       "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırırken Monaco forması giyen Folarin Balogun'u kadrosuna katmaya hazırlanıyor. Sarı-lacivertliler, ABD'li futbolcu ile anlaşma sağlayarak 3,5 yıllık teklif sundu. Monaco kulübüne ise kiralama ve zor",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi",
+      "s": "Rockets'ta Alperen Şengün, 21 sayı, 7 ribaunt, 3 asist, 1 blokla takımının en skorer oyuncusu oldu. Batı Konferansı'nda 4. sıraya gerileyen Rockets, üst üste 4. mağlubiyetini yaşadı. Üst üste 6. maçını kazanarak Batı Konferansı'nda 3. sıray",
+      "c": "NBA",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -2088,8 +2101,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 46,
-      "other": 20
+      "publish": 50,
+      "other": 21
     }
   },
   "video_specials": {
@@ -2773,7 +2786,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 10
+        "onay": 11,
+        "engel": 2,
+        "ikinci": 2
       }
     },
     "listeler": [
@@ -2876,6 +2891,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
