@@ -437,17 +437,10 @@
     "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti",
     "https://www.fotospor.com.tr/trabzonspor/trabzonsporda-richarlison-heyecani-imzayi-atiyor-720744",
     "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356",
-    "https://www.aspor.com.tr/kasimpasa/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi"
+    "https://www.aspor.com.tr/kasimpasa/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi",
+    "https://www.hurriyet.com.tr/sporarena/onuralp-bitim-bazen-kazanmaya-alismak-iyi-olmuyor-43435453"
   ],
   "today_items": [
-    {
-      "category": "BASKETBOL",
-      "source": "Anadolu Ajansı",
-      "title": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi",
-      "sum": "Barcelona Erkek Basketbol Takımı, başantrenörlük görevine İtalyan çalıştırıcı Paolo Galbiati'yi getirdi. Kulüp, 42 yaşındaki başantrenör ile 30 Haziran 2029'a kadar sözleşme imzaladı. Galbiati, Barcelona tarihinde görev alan ilk İtalyan baş",
-      "link": "https://www.aa.com.tr/tr/spor/barcelonada-basantrenorluge-paolo-galbiati-getirildi/4178121",
-      "d": "2027-01-01"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -723,6 +716,15 @@
       "link": "https://www.aspor.com.tr/kasimpasa/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi",
       "img": "https://iaaspr.tmgrup.com.tr/8edd37/1200/1200/181/0/667/486?u=https://iaspr.tmgrup.com.tr/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi-1798902136002.jpeg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "BASKETBOL",
+      "source": "Hürriyet Spor",
+      "title": "Onuralp Bitim: 'Bazen kazanmaya alışmak iyi olmuyor!'",
+      "sum": "Fenerbahçeli milli basketbolcu Onuralp Bitim, Galatasaray'ı 93-80 yendikleri derbi maçının ardından açıklamalarda bulundu. Bitim, \"Galibiyetin mutluluğunu yaşayacağız mutlaka ama bir sonraki maça hemen konsantre olmamız gerekiyor\" dedi. Sen",
+      "link": "https://www.hurriyet.com.tr/sporarena/onuralp-bitim-bazen-kazanmaya-alismak-iyi-olmuyor-43435453",
+      "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b391e451b607ce7384f10d3.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -812,15 +814,15 @@
     },
     "2027-01-02": {
       "reels": 7,
-      "posts": 6,
+      "posts": 7,
       "stories": 10,
       "breaking": 2
     }
   },
-  "last_post_iso": "2027-01-02T18:12:59.821623+03:00",
+  "last_post_iso": "2027-01-02T19:05:21.130624+03:00",
   "last_breaking_iso": "2027-01-02T17:57:23.206089+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Hürriyet Spor",
+  "last_category": "BASKETBOL",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1322,6 +1324,18 @@
         "teknik"
       ],
       "title": "Süper Lig ekibi, yeni teknik direktörünü açıkladı!"
+    },
+    {
+      "ts": 1798906206.303487,
+      "kw": [
+        "alışmak",
+        "bazen",
+        "bitim",
+        "kazanmaya",
+        "olmuyor",
+        "onuralp"
+      ],
+      "title": "Onuralp Bitim: 'Bazen kazanmaya alışmak iyi olmuyor!'"
     }
   ],
   "posted_scores": [
@@ -1398,7 +1412,7 @@
     "0633": 1798871624.340006,
     "0724": 1798874787.6818883,
     "1212": 1798891965.6879876,
-    "1603": 1798819453.3006625,
+    "1603": 1798905921.1392648,
     "1433": 1798900426.0613089,
     "breaking-20": 1798837012.5029523,
     "1739": 1798825387.5000756,
@@ -1410,10 +1424,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798733350.7,
-        "feed"
-      ],
       [
         1798735666.2,
         "feed"
@@ -1673,6 +1683,10 @@
       [
         1798903724.2,
         "story"
+      ],
+      [
+        1798906205.7,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1687,24 +1701,16 @@
       "usage": 37,
       "total": 100
     },
-    "last_tagset": "0be8598ef9",
+    "last_tagset": "545e56d6a0",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798816900.9,
-        "2bda21ed7f7d2a1b"
-      ],
-      [
-        1798819706.5,
-        "358abb412137b095"
-      ],
       [
         1798822157.4,
         "53090bb8f702fc92"
@@ -1780,6 +1786,10 @@
       [
         1798902997.9,
         "af7cf849bc25a03d"
+      ],
+      [
+        1798906205.7,
+        "13b822738229b07c"
       ]
     ],
     "cooldown_warmup": true,
@@ -1814,13 +1824,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak",
-      "s": "Basketbol Süper Ligi'nde 14. hafta karşılaşmalarının programı açıklandı. Haftanın açılış maçında yarın Biotekno Körfez Basket, Pizzabulls Bordo Bandırma'yı ağırlayacak. Mücadele Şehit Polis Recep Topaloğlu Spor Salonu'nda saat 19.00'da başl",
-      "c": "BASKETBOL",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-31",
       "t": "Serdal Adalı: '2027'de Beşiktaşlıları güzel günler bekliyor'",
@@ -2163,6 +2166,13 @@
       "s": "Kasımpaşa kulübü, teknik direktörlük görevi için Belçikalı çalıştırıcı Nicky Hayen ile anlaşmaya varıldığını açıkladı. Lacivert-beyazlı ekip yeni teknik direktörüne görevinde başarılar diledi.",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Onuralp Bitim: 'Bazen kazanmaya alışmak iyi olmuyor!'",
+      "s": "Fenerbahçeli milli basketbolcu Onuralp Bitim, Galatasaray'ı 93-80 yendikleri derbi maçının ardından açıklamalarda bulundu. Bitim, \"Galibiyetin mutluluğunu yaşayacağız mutlaka ama bir sonraki maça hemen konsantre olmamız gerekiyor\" dedi. Sen",
+      "c": "BASKETBOL",
+      "src": "Hürriyet Spor"
     }
   ],
   "meta_api_calls": {
@@ -2222,8 +2232,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 113,
-      "other": 40
+      "publish": 117,
+      "other": 41
     }
   },
   "video_specials": {
@@ -2402,6 +2412,16 @@
       "id": "bb46c681-16e3-462c-89b3-06dc795ad3c2",
       "page_url": "https://freesound.org/people/frankum/sounds/208520",
       "author": "frankum",
+      "license": "Creative Commons 0 (kamu malı)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "at": "2027-01-02T16:10:06Z",
+      "context": "kart Reels",
+      "provider": "openverse",
+      "id": "316d1ff7-7644-4b0b-9233-d7780660f5c5",
+      "page_url": "https://freesound.org/people/RutgerMuller/sounds/51278",
+      "author": "RutgerMuller",
       "license": "Creative Commons 0 (kamu malı)",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
@@ -2917,9 +2937,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 25,
+        "onay": 26,
         "engel": 8,
-        "ikinci": 19
+        "ikinci": 20
       }
     },
     "listeler": [
@@ -3112,6 +3132,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Onuralp Bitim: 'Bazen kazanmaya alışmak iyi olmuyor!'"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3329,10 +3354,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798733358.4,
-        "ok"
-      ],
-      [
         1798735682.4,
         "ok"
       ],
@@ -3450,6 +3471,10 @@
       ],
       [
         1798903045.2,
+        "ok"
+      ],
+      [
+        1798906209.9,
         "ok"
       ]
     ],
@@ -3884,6 +3909,12 @@
         "s": "Trabzonspor'un yeni transferi Richarlison için Turkcell Stadyumu'nda imza töreni düzenlendi.",
         "src": "Fotospor",
         "d": "2027-01-02"
+      },
+      {
+        "t": "Trabzonspor, Richarlison ile sözleşme imzaladı",
+        "s": "Trabzonspor Kulübü, Brezilyalı futbolcu Richarlison ile sözleşme imzaladı.",
+        "src": "Anadolu Ajansı",
+        "d": "2027-01-02"
       }
     ]
   },
@@ -3947,7 +3978,7 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "1885e8c3-fce7-4849-bfd5-31811bb12f2c",
+  "last_music_file": "316d1ff7-7644-4b0b-9233-d7780660f5c5",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
@@ -3962,6 +3993,7 @@
     "cf734f10-84a4-4b0d-8871-16125f6a5213",
     "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7",
     "bb46c681-16e3-462c-89b3-06dc795ad3c2",
-    "1885e8c3-fce7-4849-bfd5-31811bb12f2c"
+    "1885e8c3-fce7-4849-bfd5-31811bb12f2c",
+    "316d1ff7-7644-4b0b-9233-d7780660f5c5"
   ]
 }
