@@ -55,3 +55,22 @@ def find_shared(title: str, summary: str, today_items: list | None) -> str:
         if old and same_event(title, summary, old, str(it.get("summary") or it.get("sum") or "")):
             return old
     return ""
+
+
+_GENERIC_TEAM = {"united", "city", "real", "club", "town", "sporting", "athletic", "racing", "county", "spor", "kulübü"}
+
+
+def _has_team(low_title: str, team: str) -> bool:
+    name = _low(team)
+    return name in low_title or any(w in low_title for w in re.findall(r"\w{4,}", name) if w not in _GENERIC_TEAM)
+
+
+def shared_result(title: str, results: list | None) -> str:
+    """Skorlu başlık, "Gecenin sonuçları" gönderisinde zaten verilen maçın aynısıysa o maç; yoksa boş.
+    2.01.2027: Leeds United 3-1 Everton 01.26'da listede, 08.48'de ayrı haber olarak iki Reels çıktı."""
+    low, scores = _low(title), _scores(title)
+    for r in results or []:
+        h, a = str(r.get("hs")), str(r.get("as"))
+        if {f"{h}-{a}", f"{a}-{h}"} & scores and _has_team(low, r["home"]) and _has_team(low, r["away"]):
+            return f"{r['home']} {h}-{a} {r['away']}"
+    return ""
