@@ -687,7 +687,7 @@
     "2027-01-02": {
       "reels": 1,
       "posts": 1,
-      "stories": 2,
+      "stories": 3,
       "breaking": 0
     }
   },
@@ -696,9 +696,6 @@
   "last_source": "A Spor",
   "last_category": "MİLLİ TAKIM",
   "special_days": {
-    "2026-12-19": [
-      "nba_results"
-    ],
     "2026-12-20": [
       "history_today"
     ],
@@ -818,6 +815,9 @@
       "nba_fixture_night",
       "daily_scores",
       "daily_scores_story"
+    ],
+    "2027-01-02": [
+      "nba_results"
     ]
   },
   "used_legends": [],
@@ -1201,7 +1201,7 @@
   },
   "run_slots": {
     "breaking-04": 1798865838.8380134,
-    "0504": 1798779899.803117,
+    "0504": 1798866288.6927671,
     "breaking-06": 1798786612.392782,
     "1324": 1798809888.8779798,
     "breaking-14": 1798815410.7790043,
@@ -1249,10 +1249,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798693611.5,
-        "story"
-      ],
       [
         1798696049.5,
         "feed"
@@ -1511,6 +1507,10 @@
       ],
       [
         1798842555.0,
+        "story"
+      ],
+      [
+        1798866477.5,
         "story"
       ]
     ],
@@ -2057,8 +2057,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 21,
-      "other": 11
+      "publish": 25,
+      "other": 12
     }
   },
   "video_specials": {
@@ -2471,7 +2471,7 @@
   },
   "channel_summary_sent": "2027-01-01",
   "sports_history": {
-    "day": "2027-01-01",
+    "day": "2027-01-02",
     "plan": [],
     "done": [],
     "used": {
@@ -2712,7 +2712,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 4
+        "onay": 5
       }
     },
     "listeler": [
@@ -2720,6 +2720,17 @@
         "gun": "2027-01-02",
         "maclar": [
           "leedsunited31evertonleedsunited31everton"
+        ]
+      },
+      {
+        "gun": "2027-01-02",
+        "maclar": [
+          "bucks76ers101113bucks76ers101113",
+          "jazzceltics107121jazzceltics107121",
+          "pistonsmagic119104pistonsmagic119104",
+          "raptorsclippers13095raptorsclippers13095",
+          "rocketsmavericks104114rocketsmavericks104114",
+          "wizardsspurs101120wizardsspurs101120"
         ]
       }
     ],
@@ -2743,6 +2754,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Gecenin sonuçları: 1 Ocak Cuma"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": ""
       },
       {
         "gun": "2027-01-02",
