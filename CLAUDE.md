@@ -48,6 +48,7 @@ Yeni dosya ya da kural: ayrıntı `DOSYALAR.md`'ye, buraya yalnız tek kısa sat
 - `mac_sonu_hf.py` + `assets/mac_sonu_hf/`: Maç sonu sahnesi (HyperFrames)
 - `hf_sahne.py` + `assets/mac_sonu_hf/{fikstur,quiz}.html`: Fikstür ve quiz Reels'i (HyperFrames)
 - `gecenin_sonuclari.py`: Gecenin sonuçları carousel'ı ve Story'si
+- `deneme_haftasi.py`: 3-9 Ocak az ama güçlü denemesi (video/Story kararı)
 - `insights_weekly.py`: Haftalık etkileşim raporu
 - `weekly_quiz.py`: Pazar testi carousel'ı
 - `match_preview.py`: Maç önü "Kim kazanır?" Story'si

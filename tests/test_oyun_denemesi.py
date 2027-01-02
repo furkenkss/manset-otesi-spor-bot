@@ -65,7 +65,7 @@ def turn(now, data):
     """main'deki Reels turunun oyun sırası: deneme varsa deneme, yoksa eski kurallar."""
     if oy.trial_active(now):
         return bot.try_trial_game_reel(now, data)
-    return bot.try_game_reel(now, data) or bot.try_quiz_reel(now, data)
+    return bot.try_trial_game_reel(now, data) or bot.try_game_reel(now, data) or bot.try_quiz_reel(now, data)
 
 
 def run(first, last, data):
@@ -97,11 +97,14 @@ def test_old_behaviour_from_new_year():
         for hour in (19, 20, 21):
             now = at(day, hour)
             assert not oy.trial_active(now) and not oy.trial_due(data, now)
-            assert bot.try_trial_game_reel(now, data) is False
             turn(now, data)
+    assert len({p[0].date() for p in pub}) == len(pub)  # akşamda tek oyun videosu
+    race = [p[0] for p in pub if kind(p[1]) == "race"]
+    assert race and all(r.weekday() == 0 for r in race) and len(race) <= 5  # haftalık zirve yarışı yalnız pazartesi
+    pub[:] = [p for p in pub if kind(p[1]) != "race"]
     games = [p[0].date() for p in pub if not p[1].startswith("quiz")]
     quiz = [p[0].date() for p in pub if p[1].startswith("quiz")]
-    assert {kind(p[1]) for p in pub} <= {"career", "sim", "quiz"}  # logo bilmecesi ve yarış yalnız denemede
+    assert {kind(p[1]) for p in pub} <= {"career", "sim", "quiz"}  # logo bilmecesi yalnız denemede
     assert all((b - a).days >= 2 for a, b in zip(games, games[1:])) and all((b - a).days >= 3 for a, b in zip(quiz, quiz[1:]))
     assert len(pub) < 30
     assert not oy.trial_active(at(23)) and oy.trial_active(at(24, 0)) and oy.trial_active(at(31, 23))

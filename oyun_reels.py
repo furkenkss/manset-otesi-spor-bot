@@ -30,6 +30,7 @@ OUTRO = "Maç sonuçları, transferler ve futbol oyunları burada"
 # 1 haftalık deneme (kullanıcı onayı 24.12.2026): bu TSİ tarihleri arasında HER akşam bir oyun videosu, türler dönüşümlü.
 # Tarih dışında aşağıdaki deneme kuralları hiç işlemez, eski kurallar (due, quiz_reels.due) kendiliğinden döner.
 TRIAL_FIRST, TRIAL_LAST = date(2026, 12, 24), date(2026, 12, 31)
+RACE_FIRST, RACE_WEEKDAY = date(2027, 1, 4), 0  # haftalık zirve yarışı: her pazartesi
 TRIAL_KINDS = ("career", "logoquiz", "quiz", "race")  # hiç çıkmamış türler arasında bu sıra
 
 
@@ -67,6 +68,14 @@ def trial_due(data: dict, now_tr: datetime) -> bool:
     if not trial_active(now_tr) or now_tr.hour not in HOURS or (data.get(STATE_KEY) or {}).get("tried") == today:
         return False
     return today not in _last_days(data).values()
+
+
+def race_due(data: dict, now_tr: datetime) -> bool:
+    """Haftalık zirve yarışı (furkan onayı 2.01.2027): pazartesi akşamı, hafta sonu maçları bittikten sonra. TikTok'ta 2395
+    izlenmeyle en iyi videoydu. Başka oyun videosu çıkan ya da denenen akşam çıkmaz."""
+    today = now_tr.strftime("%Y-%m-%d")
+    return (now_tr.date() >= RACE_FIRST and now_tr.weekday() == RACE_WEEKDAY and now_tr.hour in HOURS
+            and (data.get(STATE_KEY) or {}).get("tried") != today and today not in _last_days(data).values())
 
 
 def trial_order(data: dict, now_tr: datetime) -> list:
