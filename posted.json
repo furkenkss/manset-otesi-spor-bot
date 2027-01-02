@@ -813,13 +813,13 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 7,
+      "reels": 8,
       "posts": 7,
       "stories": 10,
       "breaking": 2
     }
   },
-  "last_post_iso": "2027-01-02T19:05:21.130624+03:00",
+  "last_post_iso": "2027-01-02T19:42:47.655998+03:00",
   "last_breaking_iso": "2027-01-02T17:57:23.206089+03:00",
   "last_source": "Hürriyet Spor",
   "last_category": "BASKETBOL",
@@ -1387,7 +1387,7 @@
     "1512": 1798902780.33144,
     "1524": 1798903492.3284504,
     "breaking-16": 1798822611.2412853,
-    "1642": 1798821771.5855277,
+    "1642": 1798908167.6614614,
     "0742": 1798875779.9992204,
     "1727": 1798824461.5949998,
     "1827": 1798828062.934467,
@@ -1687,6 +1687,10 @@
       [
         1798906205.7,
         "feed"
+      ],
+      [
+        1798908410.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1697,18 +1701,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798902780.3,
-      "usage": 37,
+      "ts": 1798907285.9,
+      "usage": 36,
       "total": 100
     },
-    "last_tagset": "545e56d6a0",
+    "last_tagset": "feb68f064d",
     "recent_ctas": [
-      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et."
+      "Spor gündemini kaçırmamak için gönderiyi kaydet ve @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1790,6 +1794,10 @@
       [
         1798906205.7,
         "13b822738229b07c"
+      ],
+      [
+        1798908410.2,
+        "874a1f25af23c2e9"
       ]
     ],
     "cooldown_warmup": true,
@@ -2232,8 +2240,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 117,
-      "other": 41
+      "publish": 121,
+      "other": 43
     }
   },
   "video_specials": {
@@ -2937,9 +2945,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 26,
+        "onay": 27,
         "engel": 8,
-        "ikinci": 20
+        "ikinci": 21
       }
     },
     "listeler": [
@@ -3137,6 +3145,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Onuralp Bitim: 'Bazen kazanmaya alışmak iyi olmuyor!'"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Sporting, Barcelona, Porto... Bu futbolcu kim?"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3173,15 +3186,16 @@
     ]
   },
   "oyun_reels": {
-    "tried": "2026-12-31",
-    "last": "2026-12-31",
+    "tried": "2027-01-02",
+    "last": "2027-01-02",
     "history": [
       "sim:2026-12-22:galatasaray-fenerbahce",
       "career:etoo",
       "logoquiz:2026-12-25:barcelona+marsilya+milan+tottenham",
       "sim:2026-12-28:celtic-rangers",
       "race:2026-12-29:tur.1:16",
-      "career:crespo"
+      "career:crespo",
+      "career:quaresma"
     ],
     "kinds": {
       "career": "2026-12-31",
@@ -3475,6 +3489,10 @@
       ],
       [
         1798906209.9,
+        "ok"
+      ],
+      [
+        1798908420.4,
         "ok"
       ]
     ],
