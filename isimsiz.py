@@ -262,7 +262,8 @@ _PROMPT = (
     "\"X açıklama yaptı\" deyip ne dediğini yazmayan metin, başlığın sorduğunun cevabı olmayan metin) false.\n"
     "\"haber_degil\": METİN bir olayı, kararı ya da açıklamayı bildiren haber DEĞİLSE true: köşe yazısı ya da yorum, bir "
     "yayının/editörlerinin kendi seçkisi ya da oylaması, yıl/hafta/ay dökümü (\"yılın en'leri\", \"2026'da neler oldu\"), "
-    "eğlence, mizah, test, bulmaca, foto ya da karikatür derlemesi. Bir kurumun resmen açıkladığı ödül, sıralama ya da "
+    "eğlence, mizah, test, bulmaca, foto ya da karikatür derlemesi, bir yayının yeni sayısının tanıtımı, yıllar önceki bir olayı "
+    "ya da bir kişinin geçmişini anlatan ve bugüne ait yeni gelişme içermeyen hikâye. Bir kurumun resmen açıkladığı ödül, sıralama ya da "
     "istatistik haberdir (false).\n"
     "\"yalniz_goruntu\": haberin tek değeri bir anın görüntüsüyse (kamera kaydı, panik ya da kaza anı) ve başka bir gelişme "
     "(can kaybı, resmi açıklama, karar, sonuç, rakam) yoksa true. Biz o görüntüyü gösteremiyoruz.\n"
@@ -431,6 +432,7 @@ _NOT_NEWS_RE = re.compile(
     rf"(?<!\w)(?:yılın|haftanın|ayın|20\d\d[’']n[ıiuü]n)\s+[{_Q}]*(?:en(?:ler|[{_Q}]+\s*l[ea]r)|en (?:iyi|kötü)ler(?!\w))|"
     rf"editörlerimiz\w*\b.{{0,60}}\bseç|editörleri(?:nin)?\b.{{0,40}}(?:seçtikleri|seçkisi|[{_Q}]*en(?:ler|[{_Q}]+\s*ler))|"
     r"sizin için seçti(?:k|klerimiz)\b|"
+    r"\d+\. sayısı\w* (?:çıktı|yayımlandı|yayınlandı|okur\w*|bayi\w*|raf\w*)|"  # dergi tanıtımı (1.01.2027: Businessweek 163. sayı)
     r"(?<!\w)(?:yılın|haftanın|ayın|günün) (?:özeti|fotoğrafları|kareleri|karikatür(?:ü|leri)|panoraması|almanağı)(?!\w)|"
     r"(?:(?<!\w)20\d\d(?:[’'](?:d[ae]|y[ea])| yılında| yılına)|geride kalan yılda)(?!\w).{0,80}?"
     r"(?:neler (?:yaşa|oldu)|damga(?:sı(?!\w)|sını vur(?:an|du)| vur(?:an|du))|öne çıkanlar)|"
@@ -762,11 +764,20 @@ def hook_for(title) -> str:
     return HOOKS.get(_hook_key(title), "")
 
 
+# Kancada metindekinin eş anlamlısı olabilir (2.01.2027: "ENFLASYON AÇIKLANACAK" metinde "duyurulacak" diye reddedildi)
+_HOOK_SYNONYMS = (("açıkla", "duyur", "bildir", "ilan ed"), ("yalanla", "gerçeği yansıtm", "asılsız", "gerçek dışı", "doğru değil"))
+
+
+def _synonym(word: str, low: str) -> bool:
+    return word.startswith("olabil") or any(word.startswith(g) and any(s in low for s in g) for g in _HOOK_SYNONYMS)
+
+
 def valid_hook(hook: str, text: str, title: str) -> str:
     """Kanca yalnız metindeki sözcük ve sayılardan oluşur, bir şey saklamaz; uymuyorsa "" (video başlığın tamamıyla açılır)."""
     hook = re.sub(r"\s+", " ", hook).strip().rstrip(".,:;")
+    text = f"{title}. {text}"  # başlık yeniden yazıldıysa onun sözcükleri de geçerli (metinle doğrulanmıştı)
     words = hook.split()
-    if not 2 <= len(words) <= 7 or len(hook) > 44 or re.search(r"[?!…]", hook) or _nh._MOJIBAKE_RE.search(hook):
+    if not 2 <= len(words) <= 7 or len(hook) > 50 or re.search(r"[?!…]", hook) or _nh._MOJIBAKE_RE.search(hook):
         return ""
     if _hides(hook) or _desks.SENSATIONAL_RE.search(hook) or not _nh._numbers(hook) <= _nh._numbers(text):
         return ""
@@ -774,8 +785,8 @@ def valid_hook(hook: str, text: str, title: str) -> str:
     for word in words:
         core = re.split("['’]", word)[0].strip("\"“”.,:;()%")
         # Yabancı adda büyük I noktalı i'dir (2.01.2027: "UNITED", "ILENIKHENA" metinde bulunamadı, kanca reddedildi)
-        cut = max(4, len(core) - 3)
-        if len(core) >= 3 and _nh._tr_lower(core)[:cut] not in low and not ("I" in core and core.replace("İ", "i").lower()[:cut] in low_en):
+        cut = max(4, len(core) - (4 if len(core) >= 9 else 3))  # uzun sözcükte ek farkı: iddiasına / iddialarına
+        if len(core) >= 3 and _nh._tr_lower(core)[:cut] not in low and not _synonym(_nh._tr_lower(core), low) and not ("I" in core and core.replace("İ", "i").lower()[:cut] in low_en):
             return ""
     if "iddia" in _nh._tr_lower(title) and "iddia" not in _nh._tr_lower(hook):
         hook = f"İDDİA: {hook}"  # söylenti kancada kesin bilgi gibi durmasın

@@ -135,7 +135,7 @@ def main():
     check(kart_anim.boxes(pages[0]) == [(100, 200, 981, 601)] and not kart_anim.boxes(CARDS[0]), "satır kutuları karttan okunur")
     post_reels.render(pages, TMP / "liste.mp4", profile="sport", synth_wav_fn=bot._video_synth_wav)
     info = video_reels.probe_media(TMP / "liste.mp4")
-    want = kart_anim.plan([1, 1], post_reels.FADE_SEC)[2]
+    want = kart_anim.plan([0, 1], post_reels.FADE_SEC)[2]  # ilk sayfanın ilk satırı baştan yerinde
     check(abs(info["duration"] - want) < 0.3 and want >= 7, "animasyonlu 2 sayfalık liste videosu")
     # Maç listesi Story'si: sayfalar tek videoda; video üretilemezse sabit görsel
     reset()

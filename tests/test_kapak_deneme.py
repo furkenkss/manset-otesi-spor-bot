@@ -81,6 +81,9 @@ def test_liste_kapagi():
     with tempfile.TemporaryDirectory() as d:
         card = Path(d) / "c.jpg"
         Image.new("RGB", (1080, 1350), (20, 30, 60)).save(card, comment=kart_anim.comment([(50, 200, 1000, 300)]))
+        two = Path(d) / "iki.jpg"  # ilk sayfanın ilk satırı baştan yerinde, ötekiler animasyonla gelir (2.01.2027)
+        Image.new("RGB", (1080, 1350), (20, 30, 60)).save(two, comment=kart_anim.comment([(50, 200, 1000, 300), (50, 400, 1000, 500)]))
+        assert len(post_reels._page(two, True)[2]) == 1 and len(post_reels._page(two)[2]) == 2
         out = post_reels.cover(card, Path(d) / "k.jpg")
         assert out and Image.open(out).size == (1080, 1920)
         Image.new("RGB", (1080, 1350)).save(card)
