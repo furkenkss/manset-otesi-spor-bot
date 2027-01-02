@@ -433,19 +433,10 @@
     "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
     "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
     "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
-    "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709"
+    "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709",
+    "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "Sözcü Spor",
-      "title": "Trabzonspor Chibuike Nwaiwu için gelen 40 milyon euroluk transfer teklifini reddetti",
-      "title_orig": "Trabzonspor Türk futbol tarihine geçecek dev teklifi reddetti! Yıldız futbolcu için servet önerdiler",
-      "sum": "Trabzonspor, oyuncusu Chibuike Nwaiwu için bonuslarla birlikte yapılan 40 milyon euroluk transfer teklifini kabul etmedi. Bordo-mavili kulüp, oyuncuyla yola devam etmek istediği için ayrılığa onay vermedi. Fulham başta olmak üzere Premier L",
-      "link": "https://www.sozcu.com.tr/trabzonspor-turk-futbol-tarihine-gececek-dev-teklifi-reddetti-yildiz-futbolcu-icin-servet-onerdiler-p395495",
-      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/trabzonsporreisilekayipsizilerliyor486133media3jpg-VTsaw7klSEejJOTFZnGc9g.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "TRANSFER",
       "source": "A Spor",
@@ -719,6 +710,16 @@
       "link": "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709",
       "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/318jpg-Cr1KJFdIEEqEgUt_AP3mgQ.jpg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "A Spor",
+      "title": "Brighton sahasında Manchester United'ı mağlup etti",
+      "title_orig": "Brighton sahasında Manchester United'ı mağlup etti!",
+      "sum": "İngiltere Premier Lig 19. hafta maçında Brighton sahasında Manchester United'ı 4-2 yendi. Brighton'ın gollerini Maxim De Cuyper, Maxim Hinshelwood, Diego Gomez ve Pascal Gross kaydetti. Manchester United'ın gollerini ise Pascal Struijk kend",
+      "link": "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti",
+      "img": "https://iaaspr.tmgrup.com.tr/107c76/1200/1200/84/0/641/557?u=https://iaspr.tmgrup.com.tr/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti-1798900045583.jpeg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -808,15 +809,15 @@
     },
     "2027-01-02": {
       "reels": 6,
-      "posts": 5,
+      "posts": 6,
       "stories": 9,
       "breaking": 1
     }
   },
-  "last_post_iso": "2027-01-02T16:24:44.049215+03:00",
+  "last_post_iso": "2027-01-02T17:33:46.054903+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "Sözcü Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1327,6 +1328,18 @@
         "sürpriz"
       ],
       "title": "Fenerbahçe’de beklenmedik gelişme! Tam gidiyor derken sürpriz geldi"
+    },
+    {
+      "ts": 1798900947.7915604,
+      "kw": [
+        "brighton",
+        "etti",
+        "manchester",
+        "mağlup",
+        "sahasında",
+        "united"
+      ],
+      "title": "Brighton sahasında Manchester United'ı mağlup etti!"
     }
   ],
   "posted_scores": [
@@ -1404,7 +1417,7 @@
     "0724": 1798874787.6818883,
     "1212": 1798891965.6879876,
     "1603": 1798819453.3006625,
-    "1433": 1798814027.3352144,
+    "1433": 1798900426.0613089,
     "breaking-20": 1798837012.5029523,
     "1739": 1798825387.5000756,
     "breaking-22": 1798844207.331947,
@@ -1414,10 +1427,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798728062.4,
-        "feed"
-      ],
       [
         1798729069.8,
         "story"
@@ -1677,6 +1686,10 @@
       [
         1798900288.3,
         "story"
+      ],
+      [
+        1798900947.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1691,14 +1704,14 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "e001002c7f",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
       [
@@ -1780,6 +1793,10 @@
       [
         1798896866.2,
         "05d85c975d9534ea"
+      ],
+      [
+        1798900947.5,
+        "fde1ce0394b7e9f0"
       ]
     ],
     "cooldown_warmup": true,
@@ -1814,13 +1831,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu",
-      "s": "Trabzonspor, futbolcusu Umut Nayir'in Gençlerbirliği'ne kesin transfer olduğunu duyurdu. KAP'a yapılan açıklamaya göre Gençlerbirliği, sözleşme fesih bedeli olarak KDV dahil 19.800.000 TL ödeme yapacak. Umut Nayir, Trabzonspor formasıyla çı",
-      "c": "RESMİ TRANSFER",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Real Madrid'de beklenmeyen sakatlık. Thibaut Courtois 3 hafta yok",
@@ -2163,6 +2173,13 @@
       "s": "Fenerbahçe'den ayrılması beklenen Romelu Lukaku'nun menajeri Pini Zahavi, oyuncunun Celta Vigo ile anlaştıı iddialarını yalanladı. İspanyol ekibinin Lukaku'ya en yüksek maaş teklifini ilettiği ve teklifleri değerlendiren oyuncunun transferd",
       "c": "SÜPER LİG",
       "src": "Sözcü Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Brighton sahasında Manchester United'ı mağlup etti",
+      "s": "İngiltere Premier Lig 19. hafta maçında Brighton sahasında Manchester United'ı 4-2 yendi. Brighton'ın gollerini Maxim De Cuyper, Maxim Hinshelwood, Diego Gomez ve Pascal Gross kaydetti. Manchester United'ın gollerini ise Pascal Struijk kend",
+      "c": "AVRUPA",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2222,8 +2239,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 96,
-      "other": 35
+      "publish": 100,
+      "other": 36
     }
   },
   "video_specials": {
@@ -2392,6 +2409,16 @@
       "id": "90c5b646-ebd7-4850-8ef8-b713d87d5e9d",
       "page_url": "https://freesound.org/people/BaDoink/sounds/522037",
       "author": "BaDoink",
+      "license": "Creative Commons 0 (kamu malı)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "at": "2027-01-02T14:42:27Z",
+      "context": "kart Reels",
+      "provider": "openverse",
+      "id": "bb46c681-16e3-462c-89b3-06dc795ad3c2",
+      "page_url": "https://freesound.org/people/frankum/sounds/208520",
+      "author": "frankum",
       "license": "Creative Commons 0 (kamu malı)",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
@@ -2907,9 +2934,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 21,
+        "onay": 22,
         "engel": 7,
-        "ikinci": 14
+        "ikinci": 15
       }
     },
     "listeler": [
@@ -3067,6 +3094,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "Fenerbahçeli Romelu Lukaku'nun menajeri Pini Zahavi Celta Vigo iddialarını yalanladı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Brighton sahasında Manchester United'ı mağlup etti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3095,6 +3127,10 @@
       [
         1798896906.9,
         "1065761539184703"
+      ],
+      [
+        1798900980.6,
+        "2306897860042308"
       ]
     ]
   },
@@ -3280,10 +3316,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798728099.8,
-        "ok"
-      ],
-      [
         1798730196.1,
         "ok"
       ],
@@ -3401,6 +3433,10 @@
       ],
       [
         1798896914.1,
+        "ok"
+      ],
+      [
+        1798900984.0,
         "ok"
       ]
     ],
@@ -3829,6 +3865,12 @@
         "s": "Trabzonspor'un yeni transferi Richarlison içim imza töreni düzenlendi.",
         "src": "Hürriyet Spor",
         "d": "2027-01-02"
+      },
+      {
+        "t": "Richarlison imzayı attı: Fenerbahçe sözleri taraftarı heyecanlandırdı",
+        "s": "Trabzonspor'un yeni transferi Richarlison için Turkcell Stadyumu'nda imza töreni düzenlendi.",
+        "src": "Fotospor",
+        "d": "2027-01-02"
       }
     ]
   },
@@ -3892,7 +3934,7 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7",
+  "last_music_file": "bb46c681-16e3-462c-89b3-06dc795ad3c2",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
@@ -3905,6 +3947,7 @@
     "03f397b3-1c63-4104-ab4b-7e00e614bbee",
     "59aa1a27-65de-47a0-9406-2f2e105126df",
     "cf734f10-84a4-4b0d-8871-16125f6a5213",
-    "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7"
+    "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7",
+    "bb46c681-16e3-462c-89b3-06dc795ad3c2"
   ]
 }
