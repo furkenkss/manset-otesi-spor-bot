@@ -430,7 +430,9 @@
     "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar",
     "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773",
     "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu",
-    "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971"
+    "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
+    "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
+    "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767"
   ],
   "today_items": [
     {
@@ -704,6 +706,16 @@
       "sum": "İspanyol teknik direktör Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu. Benitez, yeni takımıyla ilk maçına 6 Ocak Çarşamba günü Coventry City karşısında çıkacak. Deneyimli çalıştırıcı, kulübü ileriye taşımak için oyuncular, tek",
       "link": "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
       "d": "2027-01-02"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "NTV Spor",
+      "title": "İddia: Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi",
+      "title_orig": "Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi",
+      "sum": "Ankara Keçiörengücü Kulübü Başkanı Sedat Tahiroğlu, Galatasaray Başkanı Dursun Özbek ile Barış Alper Yılmaz'ın olası transferi hakkında görüştüklerini açıkladı. Tahiroğlu, Özbek'in kendilerine oyuncunun transferinde hangi rakama razı olacak",
+      "link": "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
+      "img": "https://images.ntvspor.net/images/baris-alper-yilmaz-534025.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -792,15 +804,15 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 5,
+      "reels": 6,
       "posts": 5,
       "stories": 8,
       "breaking": 1
     }
   },
-  "last_post_iso": "2027-01-02T15:43:17.791622+03:00",
+  "last_post_iso": "2027-01-02T16:24:44.049215+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "Anadolu Ajansı",
+  "last_source": "NTV Spor",
   "last_category": "FUTBOL",
   "special_days": {
     "2026-12-20": [
@@ -952,23 +964,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798810324.0380845,
-      "kw": [
-        "futbol",
-        "futbolcu",
-        "geçecek",
-        "reddetti",
-        "servet",
-        "tarihine",
-        "teklifi",
-        "trabzonspor",
-        "türk",
-        "yıldız",
-        "önerdiler"
-      ],
-      "title": "Trabzonspor Türk futbol tarihine geçecek dev teklifi reddetti! Yıldız futbolcu için servet önerdiler"
-    },
     {
       "ts": 1798813817.151843,
       "kw": [
@@ -1315,6 +1310,19 @@
         "town"
       ],
       "title": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu"
+    },
+    {
+      "ts": 1798896872.2045283,
+      "kw": [
+        "alper",
+        "barış",
+        "bildirdi",
+        "dursun",
+        "istedikleri",
+        "rakamı",
+        "özbek"
+      ],
+      "title": "Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi"
     }
   ],
   "posted_scores": [
@@ -1356,7 +1364,7 @@
     "breaking-04": 1798865838.8380134,
     "0504": 1798866288.6927671,
     "breaking-06": 1798873006.986588,
-    "1324": 1798809888.8779798,
+    "1324": 1798896284.0526452,
     "breaking-14": 1798815410.7790043,
     "1427": 1798813660.4011264,
     "1912": 1798830768.922724,
@@ -1402,10 +1410,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798724063.3,
-        "feed"
-      ],
       [
         1798727406.3,
         "story"
@@ -1665,6 +1669,10 @@
       [
         1798895991.4,
         "story"
+      ],
+      [
+        1798896866.2,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1679,24 +1687,16 @@
       "usage": 36,
       "total": 100
     },
-    "last_tagset": "59ec5f1ec3",
+    "last_tagset": "e001002c7f",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
     ],
     "recent_captions": [
-      [
-        1798807700.8,
-        "d7ce2eb437c7f9b2"
-      ],
-      [
-        1798810313.7,
-        "7158720bb31e47a5"
-      ],
       [
         1798814633.9,
         "b3cddde42fa63edd"
@@ -1772,6 +1772,10 @@
       [
         1798894027.9,
         "fe2cbb03aac1ce21"
+      ],
+      [
+        1798896866.2,
+        "05d85c975d9534ea"
       ]
     ],
     "cooldown_warmup": true,
@@ -1804,15 +1808,8 @@
     ],
     "feed_pause_until": 1797986372.9
   },
-  "last_motion_style": "zoom_in",
+  "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Arsenal'den Max Dowman'a uzun süreli sözleşme",
-      "s": "İngiltere Premier Lig ekibi Arsenal, altyapısından yetişen 17 yaşındaki sağ kanat oyuncusu Max Dowman ile uzun süreli profesyonel sözleşme imzaladı. Kulüpten yapılan açıklamada bu gelişmeden duyulan memnuniyet dile getirildi. Genç futbolcu,",
-      "c": "TRANSFER",
-      "src": "Sabah Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Süper Lig harcama limitleri güncellendi",
@@ -2155,6 +2152,13 @@
       "s": "İspanyol teknik direktör Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu. Benitez, yeni takımıyla ilk maçına 6 Ocak Çarşamba günü Coventry City karşısında çıkacak. Deneyimli çalıştırıcı, kulübü ileriye taşımak için oyuncular, tek",
       "c": "FUTBOL",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "İddia: Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi",
+      "s": "Ankara Keçiörengücü Kulübü Başkanı Sedat Tahiroğlu, Galatasaray Başkanı Dursun Özbek ile Barış Alper Yılmaz'ın olası transferi hakkında görüştüklerini açıkladı. Tahiroğlu, Özbek'in kendilerine oyuncunun transferinde hangi rakama razı olacak",
+      "c": "FUTBOL",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2214,8 +2218,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 88,
-      "other": 32
+      "publish": 92,
+      "other": 33
     }
   },
   "video_specials": {
@@ -2899,9 +2903,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 19,
-        "engel": 6,
-        "ikinci": 12
+        "onay": 20,
+        "engel": 7,
+        "ikinci": 13
       }
     },
     "listeler": [
@@ -3049,6 +3053,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "İddia: Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3058,14 +3067,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798807740.9,
-        "2640335573120272"
-      ],
-      [
-        1798810359.3,
-        "1728010935694180"
-      ],
       [
         1798814667.9,
         "1944144930362157"
@@ -3081,6 +3082,10 @@
       [
         1798894069.9,
         "2345057496285211"
+      ],
+      [
+        1798896906.9,
+        "1065761539184703"
       ]
     ]
   },
@@ -3266,14 +3271,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798721526.6,
-        "ok"
-      ],
-      [
-        1798724098.1,
-        "ok"
-      ],
-      [
         1798728099.8,
         "ok"
       ],
@@ -3391,6 +3388,10 @@
       ],
       [
         1798894076.9,
+        "ok"
+      ],
+      [
+        1798896914.1,
         "ok"
       ]
     ],
@@ -3750,6 +3751,12 @@
         "t": "İddia: PSG, Victor Osimhen için 90 milyon euro teklif hazırlıyor",
         "s": "İtalyan basınına göre Fransız kulübü PSG, Galatasaray'ın golcüsü Victor Osimhen için 90 milyon euro bütçe ayırmayı planlıyor. Oyuncu transfer halinde Türkiye'den en pahalıya yurt dışına transfer olan futbolcu olabilir.",
         "d": "2027-01-02"
+      },
+      {
+        "id": "iddiabarisalpericinistediklerirakamidursunozbekebildirdi",
+        "t": "İddia: Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi",
+        "s": "Ankara Keçiörengücü Kulübü Başkanı Sedat Tahiroğlu, Galatasaray Başkanı Dursun Özbek ile Barış Alper Yılmaz'ın olası transferi hakkında görüştüklerini açıkladı. Tahiroğlu, Özbek'in kendilerine oyuncunun transferinde hangi rakama razı olacak",
+        "d": "2027-01-02"
       }
     ],
     "tohum": true,
@@ -3806,6 +3813,12 @@
         "t": "Galatasaray'dan ayrıldı, Başakşehir'e imzayı attı!",
         "s": "Galatasaray'da ilk ayrılığı resmiyet kazandı. Sarı-kırmızılıların 19 yaşındaki savunmacısı Arda Ünyay, RAMS Başakşehir'e transfer oldu.",
         "src": "AjansSpor",
+        "d": "2027-01-02"
+      },
+      {
+        "t": "Trabzonspor'da Richarlison imzayı attı!",
+        "s": "Trabzonspor'un yeni transferi Richarlison içim imza töreni düzenlendi.",
+        "src": "Hürriyet Spor",
         "d": "2027-01-02"
       }
     ]
@@ -3870,7 +3883,7 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "59aa1a27-65de-47a0-9406-2f2e105126df",
+  "last_music_file": "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
@@ -3881,6 +3894,8 @@
     "ab226a2f-8313-4a59-a2f5-9bba7ac1189a",
     "5a84e563-c553-4710-8ab3-32828b4a6b90",
     "03f397b3-1c63-4104-ab4b-7e00e614bbee",
-    "59aa1a27-65de-47a0-9406-2f2e105126df"
+    "59aa1a27-65de-47a0-9406-2f2e105126df",
+    "cf734f10-84a4-4b0d-8871-16125f6a5213",
+    "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7"
   ]
 }
