@@ -1,7 +1,7 @@
 {
  "gemini": {
   "gun": "2027-01-02",
-  "toplam": 5,
+  "toplam": 10,
   "guclu": 2
  },
  "bakilan": {
@@ -148,6 +148,20 @@
   "18004942398046656": {
    "gun": "2027-01-02",
    "sorun": []
+  },
+  "18126291895991938": {
+   "gun": "2027-01-02",
+   "sorun": []
+  },
+  "18125074343049179": {
+   "gun": "2027-01-01",
+   "sorun": [
+    "yarim_baslik"
+   ]
+  },
+  "18662282812044445": {
+   "gun": "2027-01-01",
+   "sorun": []
   }
  },
  "gunler": {
@@ -210,12 +224,14 @@
    }
   },
   "2027-01-01": {
-   "denetlenen": 4,
-   "kacan": 0,
-   "turler": {}
+   "denetlenen": 6,
+   "kacan": 1,
+   "turler": {
+    "yarim_baslik": 1
+   }
   },
   "2027-01-02": {
-   "denetlenen": 4,
+   "denetlenen": 5,
    "kacan": 0,
    "turler": {}
   }
@@ -265,6 +281,11 @@
    "gun": "2026-12-31",
    "tur": "bozuk",
    "ne": "Görselin alt kısmındaki metin kutusunda 'ZİRAAT TÜRKİYE KUPASI ŞAMPİYONU - FIN' ifadesi kesik ve yarım kalmış."
+  },
+  {
+   "gun": "2027-01-01",
+   "tur": "yarim_baslik",
+   "ne": "Başlık 'YOLLAR AYRILDI' şeklinde, kiminle ayrıldığı belirtilmeden yarım bırakılmış."
   }
  ],
  "rapor_gunu": "2027-01-02"
