@@ -1,0 +1,499 @@
+{
+  "kind": "ranking",
+  "title": "La Liga puan durumu: zirvede kim var?",
+  "description": "La Liga puan durumu (2 Ocak itibarıyla): Barcelona 51 puanla lider, Real Madrid 8 puan geride.\n\n1. Barcelona 51 puan (+53)\n2. Real Madrid 43 puan (+33)\n3. Atlético Madrid 41 puan (+18)\n4. Real Betis 31 puan (+4)\n5. Sevilla 29 puan (+9)\n6. Athletic Bilbao 27 puan (+10)\n7. Villarreal 27 puan (+8)\n8. Real Sociedad 25 puan (-9)\n9. Alavés 24 puan (+3)\n10. Espanyol 21 puan (+2)\n11. Rayo Vallecano 21 puan (-12)\n12. Racing Santander 21 puan (-15)\n13. Deportivo La Coruña 19 puan (-7)\n14. Osasuna 19 puan (-15)\n15. Valencia 17 puan (-10)\n16. Getafe 16 puan (-17)\n17. Celta Vigo 14 puan (-7)\n18. Levante 13 puan (-9)\n19. Elche 12 puan (-11)\n20. Málaga 5 puan (-28)\nSezonu kim zirvede bitirir?\n\n#LaLiga #PuanDurumu #Futbol #Shorts\n\nHer gün yeni video: kanala abone ol.\nDaha fazlası Instagram'da: @mansetotesispor",
+  "tags": [
+    "LaLiga",
+    "PuanDurumu",
+    "Futbol",
+    "Shorts"
+  ],
+  "key": "ranking:2027-01-02:puan:esp.1:346",
+  "thumbnail": "shorts_kapak.jpg",
+  "denetim": {
+    "ok": true,
+    "issues": [],
+    "vision": true,
+    "sha": "76c803c9e9352aa5c5badb717f53e5c56a70cc6f89091de0886107fb43fe1fc1"
+  },
+  "item": {
+    "type": "ranking",
+    "board": "puan",
+    "label": "La Liga",
+    "when": "2 Ocak itibarıyla",
+    "rows": [
+      {
+        "id": "83",
+        "ad": "Barcelona",
+        "renk": [
+          [
+            165,
+            0,
+            68
+          ],
+          [
+            42,
+            98,
+            201
+          ]
+        ],
+        "sira": 1,
+        "mac": 18,
+        "puan": 51,
+        "av": 53,
+        "attigi": 71,
+        "dusme": false
+      },
+      {
+        "id": "86",
+        "ad": "Real Madrid",
+        "renk": [
+          [
+            244,
+            245,
+            250
+          ],
+          [
+            227,
+            179,
+            65
+          ]
+        ],
+        "sira": 2,
+        "mac": 18,
+        "puan": 43,
+        "av": 33,
+        "attigi": 47,
+        "dusme": false
+      },
+      {
+        "id": "1068",
+        "ad": "Atlético Madrid",
+        "renk": [
+          [
+            203,
+            53,
+            36
+          ],
+          [
+            62,
+            98,
+            196
+          ]
+        ],
+        "sira": 3,
+        "mac": 19,
+        "puan": 41,
+        "av": 18,
+        "attigi": 41,
+        "dusme": false
+      },
+      {
+        "id": "244",
+        "ad": "Real Betis",
+        "renk": [
+          [
+            40,
+            138,
+            0
+          ],
+          [
+            10,
+            66,
+            45
+          ]
+        ],
+        "sira": 4,
+        "mac": 17,
+        "puan": 31,
+        "av": 4,
+        "attigi": 29,
+        "dusme": false
+      },
+      {
+        "id": "243",
+        "ad": "Sevilla",
+        "renk": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            216,
+            16,
+            34
+          ]
+        ],
+        "sira": 5,
+        "mac": 17,
+        "puan": 29,
+        "av": 9,
+        "attigi": 32,
+        "dusme": false
+      },
+      {
+        "id": "93",
+        "ad": "Athletic Bilbao",
+        "renk": [
+          [
+            200,
+            20,
+            47
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "sira": 6,
+        "mac": 17,
+        "puan": 27,
+        "av": 10,
+        "attigi": 28,
+        "dusme": false
+      },
+      {
+        "id": "102",
+        "ad": "Villarreal",
+        "renk": [
+          [
+            255,
+            255,
+            0
+          ],
+          [
+            108,
+            172,
+            228
+          ]
+        ],
+        "sira": 7,
+        "mac": 17,
+        "puan": 27,
+        "av": 8,
+        "attigi": 29,
+        "dusme": false
+      },
+      {
+        "id": "89",
+        "ad": "Real Sociedad",
+        "renk": [
+          [
+            51,
+            102,
+            204
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "sira": 8,
+        "mac": 18,
+        "puan": 25,
+        "av": -9,
+        "attigi": 28,
+        "dusme": false
+      },
+      {
+        "id": "96",
+        "ad": "Alavés",
+        "renk": [
+          [
+            0,
+            0,
+            255
+          ],
+          [
+            255,
+            192,
+            203
+          ]
+        ],
+        "sira": 9,
+        "mac": 17,
+        "puan": 24,
+        "av": 3,
+        "attigi": 27,
+        "dusme": false
+      },
+      {
+        "id": "88",
+        "ad": "Espanyol",
+        "renk": [
+          [
+            51,
+            102,
+            204
+          ],
+          [
+            200,
+            20,
+            47
+          ]
+        ],
+        "sira": 10,
+        "mac": 17,
+        "puan": 21,
+        "av": 2,
+        "attigi": 19,
+        "dusme": false
+      },
+      {
+        "id": "101",
+        "ad": "Rayo Vallecano",
+        "renk": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            205,
+            0,
+            0
+          ]
+        ],
+        "sira": 11,
+        "mac": 18,
+        "puan": 21,
+        "av": -12,
+        "attigi": 22,
+        "dusme": false
+      },
+      {
+        "id": "87",
+        "ad": "Racing Santander",
+        "renk": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            59,
+            108,
+            26
+          ]
+        ],
+        "sira": 12,
+        "mac": 17,
+        "puan": 21,
+        "av": -15,
+        "attigi": 25,
+        "dusme": false
+      },
+      {
+        "id": "90",
+        "ad": "Deportivo La Coruña",
+        "renk": [
+          [
+            51,
+            102,
+            204
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "sira": 13,
+        "mac": 17,
+        "puan": 19,
+        "av": -7,
+        "attigi": 20,
+        "dusme": false
+      },
+      {
+        "id": "97",
+        "ad": "Osasuna",
+        "renk": [
+          [
+            205,
+            0,
+            0
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ],
+        "sira": 14,
+        "mac": 17,
+        "puan": 19,
+        "av": -15,
+        "attigi": 17,
+        "dusme": false
+      },
+      {
+        "id": "94",
+        "ad": "Valencia",
+        "renk": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            111,
+            0
+          ]
+        ],
+        "sira": 15,
+        "mac": 17,
+        "puan": 17,
+        "av": -10,
+        "attigi": 15,
+        "dusme": false
+      },
+      {
+        "id": "2922",
+        "ad": "Getafe",
+        "renk": [
+          [
+            0,
+            0,
+            255
+          ],
+          [
+            127,
+            23,
+            52
+          ]
+        ],
+        "sira": 16,
+        "mac": 17,
+        "puan": 16,
+        "av": -17,
+        "attigi": 9,
+        "dusme": false
+      },
+      {
+        "id": "85",
+        "ad": "Celta Vigo",
+        "renk": [
+          [
+            108,
+            172,
+            228
+          ],
+          [
+            0,
+            73,
+            150
+          ]
+        ],
+        "sira": 17,
+        "mac": 17,
+        "puan": 14,
+        "av": -7,
+        "attigi": 14,
+        "dusme": false
+      },
+      {
+        "id": "1538",
+        "ad": "Levante",
+        "renk": [
+          [
+            200,
+            20,
+            47
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "sira": 18,
+        "mac": 17,
+        "puan": 13,
+        "av": -9,
+        "attigi": 22,
+        "dusme": true
+      },
+      {
+        "id": "3751",
+        "ad": "Elche",
+        "renk": [
+          [
+            40,
+            138,
+            0
+          ],
+          [
+            75,
+            43,
+            103
+          ]
+        ],
+        "sira": 19,
+        "mac": 17,
+        "puan": 12,
+        "av": -11,
+        "attigi": 17,
+        "dusme": true
+      },
+      {
+        "id": "99",
+        "ad": "Málaga",
+        "renk": [
+          [
+            185,
+            232,
+            240
+          ],
+          [
+            209,
+            156,
+            164
+          ]
+        ],
+        "sira": 20,
+        "mac": 17,
+        "puan": 5,
+        "av": -28,
+        "attigi": 15,
+        "dusme": true
+      }
+    ],
+    "teams": [
+      "Barcelona",
+      "Real Madrid",
+      "Atlético Madrid",
+      "Real Betis",
+      "Sevilla",
+      "Athletic Bilbao",
+      "Villarreal",
+      "Real Sociedad",
+      "Alavés",
+      "Espanyol",
+      "Rayo Vallecano",
+      "Racing Santander",
+      "Deportivo La Coruña",
+      "Osasuna",
+      "Valencia",
+      "Getafe",
+      "Celta Vigo",
+      "Levante",
+      "Elche",
+      "Málaga"
+    ],
+    "key": "ranking:2027-01-02:puan:esp.1:346",
+    "title": "La Liga puan durumu: zirvede kim var?",
+    "description": "La Liga puan durumu (2 Ocak itibarıyla): Barcelona 51 puanla lider, Real Madrid 8 puan geride.\n\n1. Barcelona 51 puan (+53)\n2. Real Madrid 43 puan (+33)\n3. Atlético Madrid 41 puan (+18)\n4. Real Betis 31 puan (+4)\n5. Sevilla 29 puan (+9)\n6. Athletic Bilbao 27 puan (+10)\n7. Villarreal 27 puan (+8)\n8. Real Sociedad 25 puan (-9)\n9. Alavés 24 puan (+3)\n10. Espanyol 21 puan (+2)\n11. Rayo Vallecano 21 puan (-12)\n12. Racing Santander 21 puan (-15)\n13. Deportivo La Coruña 19 puan (-7)\n14. Osasuna 19 puan (-15)\n15. Valencia 17 puan (-10)\n16. Getafe 16 puan (-17)\n17. Celta Vigo 14 puan (-7)\n18. Levante 13 puan (-9)\n19. Elche 12 puan (-11)\n20. Málaga 5 puan (-28)",
+    "cta": "Sezonu kim zirvede bitirir?",
+    "hashtags": [
+      "#LaLiga",
+      "#PuanDurumu",
+      "#Futbol"
+    ],
+    "tespit": ""
+  }
+}
