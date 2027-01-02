@@ -25,6 +25,14 @@ check(c("Fenerbahçe derbide Beşiktaş'ı yendi", "Süper Lig'in 20. haftası")
 check(c("Trabzonspor'da kritik karar", "") == "SÜPER LİG", "Trabzonspor")
 check(c("Ligue 1'de PSG kazandı", "") != "1. LİG", "Ligue 1 1. LİG değil")
 check(c("Kadın voleybol Galatasaray 1. Lig", "") != "1. LİG", "voleybol 1. LİG olmaz")
+# 1.01.2027: basketbol ve Norwich haberi SÜPER LİG etiketiyle engellendi
+check(c("TBF'den Fenerbahçe ve Galatasaray'a ağır ceza", "") == "BASKETBOL", "TBF başlığı BASKETBOL")
+check(c("Fenerbahçe'de olmamıştı, İngiltere'de bambaşka birine dönüştü. Musaba yine konuşuluyor", "Norwich City, Lincoln City'yi yendi.") == "AVRUPA", "İngiltere'deki maç AVRUPA")
+check(c("Fenerbahçe İngiltere'de kamp yapacak", "") == "SÜPER LİG", "İngiltere kampı SÜPER LİG kalır")
+_art = {"title": "Fenerbahçe ve Galatasaray'a ağır ceza", "category": "SÜPER LİG", "tier": 1, "lang": "tr",
+        "summary": "Türkiye Basketbol Federasyonu, kupa finalindeki olaylar nedeniyle iki kulübe seyircisiz oynama cezası verdi."}
+bot.verify_sports_relevance(_art)
+check(_art["category"] == "BASKETBOL", "tam metin gelince SÜPER LİG etiketi BASKETBOL olur")
 check("1. LİG" in bot.CATEGORY_HASHTAGS and "1. LİG" in bot.LEAGUE_ACCENT_COLORS, "1. LİG hashtag ve renk tanımlı")
 
 # --- İsimler
