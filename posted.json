@@ -421,7 +421,8 @@
     "https://www.aspor.com.tr/fenerbahce/2027/01/02/lukaku-fenerbahceden-ayriliyor-mu-menajerinden-transfer-aciklamasi",
     "https://www.ntvspor.net/futbol/galeri-ve-cska-ile-galatasaray-arasindaki-kislyak-gorusmelerinde-beklenen-oldu-435758",
     "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762",
-    "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110"
+    "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110",
+    "https://ajansspor.com/haber/izmir-ekibinde-sakatlik-capraz-baglari-koptu-sezonu-kapatti-742805"
   ],
   "today_items": [
     {
@@ -639,6 +640,16 @@
       "sum": "Kocaelispor Teknik Direktörü Selçuk İnan, Fenerbahçe'nin transfer gündeminde olduğu iddia edilen oyuncusu Berkan Kutlu hakkında açıklamalarda bulundu. İnan, \"Berkan için gelen resmi bir teklif olmadı\" diyerek transfer iddialarını yalanladı.",
       "link": "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110",
       "d": "2027-01-02"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "AjansSpor",
+      "title": "Altay'ın futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu ve sezonu kapattı",
+      "title_orig": "İzmir ekibinde sakatlık! Çapraz bağları koptu, sezonu kapattı",
+      "sum": "Altay'ın 20 yaşındaki futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu. Ameliyat olacak genç oyuncu sezonun kalanında forma giyemeyecek. 3'üncü Lig 2'nci Grup'ta mücadele eden Altay formasıyla ilk yarıda 17 maça çıkan sağ kanat oyuncusu",
+      "link": "https://ajansspor.com/haber/izmir-ekibinde-sakatlik-capraz-baglari-koptu-sezonu-kapatti-742805",
+      "img": "https://cdn.ajansspor.com/ajansspor/photo/2027/01/f085834c-8bff-49d0-89d4-05e76efb232e.png",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -730,13 +741,13 @@
       "reels": 3,
       "posts": 4,
       "stories": 6,
-      "breaking": 0
+      "breaking": 1
     }
   },
   "last_post_iso": "2027-01-02T12:24:45.929491+03:00",
-  "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "CNN Türk Spor",
-  "last_category": "TRANSFER",
+  "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
+  "last_source": "AjansSpor",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1243,6 +1254,20 @@
         "transfer"
       ],
       "title": "Fenerbahçe'de Berkan Kutlu sürprizi! Selçuk İnan transfer iddialarına son noktayı koydu"
+    },
+    {
+      "ts": 1798887586.7404356,
+      "kw": [
+        "bağları",
+        "ekibinde",
+        "kapattı",
+        "koptu",
+        "sakatlık",
+        "sezonu",
+        "zmir",
+        "çapraz"
+      ],
+      "title": "İzmir ekibinde sakatlık! Çapraz bağları koptu, sezonu kapattı"
     }
   ],
   "posted_scores": [
@@ -1307,7 +1332,7 @@
     "1313": 1798809250.796995,
     "breaking-08": 1798880208.0388446,
     "0924": 1798881885.9349902,
-    "breaking-10": 1798801009.1500435,
+    "breaking-10": 1798887412.676783,
     "1139": 1798803584.6994545,
     "breaking-12": 1798808224.1107783,
     "1732": 1798824776.810392,
@@ -1330,10 +1355,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798714077.2,
-        "story"
-      ],
       [
         1798716926.1,
         "feed"
@@ -1593,6 +1614,10 @@
       [
         1798886620.5,
         "story"
+      ],
+      [
+        1798887586.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1730,13 +1755,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
-      "s": "İspanyol ekibi Real Betis, sakatlığı nedeniyle uzun süredir sahalardan uzak olan Fenerbahçeli Marco Asensio'yu kadrosuna katmak istiyor. Transferin gerçekleşmesi için oyuncunun fiziksel durumu, kulübün maaş bütçesi ve yapılacak olası ayrılı",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
@@ -2079,6 +2097,13 @@
       "s": "Kocaelispor Teknik Direktörü Selçuk İnan, Fenerbahçe'nin transfer gündeminde olduğu iddia edilen oyuncusu Berkan Kutlu hakkında açıklamalarda bulundu. İnan, \"Berkan için gelen resmi bir teklif olmadı\" diyerek transfer iddialarını yalanladı.",
       "c": "TRANSFER",
       "src": "CNN Türk Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Altay'ın futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu ve sezonu kapattı",
+      "s": "Altay'ın 20 yaşındaki futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu. Ameliyat olacak genç oyuncu sezonun kalanında forma giyemeyecek. 3'üncü Lig 2'nci Grup'ta mücadele eden Altay formasıyla ilk yarıda 17 maça çıkan sağ kanat oyuncusu",
+      "c": "FUTBOL",
+      "src": "AjansSpor"
     }
   ],
   "meta_api_calls": {
@@ -2138,8 +2163,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 59,
-      "other": 24
+      "publish": 65,
+      "other": 25
     }
   },
   "video_specials": {
@@ -2823,9 +2848,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 13,
+        "onay": 14,
         "engel": 4,
-        "ikinci": 5
+        "ikinci": 6
       }
     },
     "listeler": [
@@ -2943,6 +2968,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "Selçuk İnan, Berkan Kutlu için Fenerbahçe'den resmi bir transfer teklifi gelmediğini açıkladı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "Altay'ın futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu ve sezonu kapattı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
