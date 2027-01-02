@@ -16,7 +16,7 @@ def test_slot_plan_rotates_and_never_repeats_in_a_day():
         modes = [s.slot_mode("x", f"slot:{day}:{slot}") for slot in s.SLOT_PLAN]
         assert len(set(modes)) == 5 and "kariyer" in modes and "yildiz" in modes
     a, b = (s.slot_mode("x", f"slot:2027-01-0{d}:1007") for d in (1, 2))
-    assert {a, b} == {"rules", "siralama"}
+    assert {a, b} == {"zirve", "siralama"}
     assert s.slot_mode("quiz", "") == "quiz"  # elle çalıştırma
 
 
@@ -66,3 +66,14 @@ def test_subscribe_band_keeps_length_and_audio(tmp_path):
     assert abs(shorts_generator._probe_duration(video) - before) < .3
     probe = shorts_generator.shorts_denetim._probe(video)
     assert {s["codec_type"] for s in probe["streams"]} == {"video", "audio"}
+
+
+def test_rules_video_is_not_picked_automatically(monkeypatch):
+    """Kural anlatımı en az izlenen türdü (2.01.2027 ölçümü): zamanlı turlarda yedek olarak da gelmez."""
+    seen = []
+    monkeypatch.setattr(shorts_generator.shorts_oyun, "pick_game", lambda h, n, kinds=None: seen.append(kinds) or {"key": "x"})
+    monkeypatch.setattr(shorts_generator, "_load_posted", dict)
+    monkeypatch.setattr(shorts_generator.shorts_content, "pick_news", lambda *a: None)
+    assert shorts_generator.pick_content("zirve", [], IN)[0] == "game" and seen.pop() == ["race"]
+    shorts_generator.pick_content("oyun_turu", [], IN)
+    assert "rules" not in seen.pop()

@@ -21,7 +21,8 @@ BOARDS = (("puan", "tur.1"), ("gol", "tur.1"), ("deger", "dunya"), ("puan", "eng
           ("gol", "eng.1"), ("puan", "esp.1"), ("gol", "ger.1"), ("puan", "ger.1"), ("gol", "ita.1"))
 # Kalıcı karışım (furkan 29.12.2026: "sürekli benzeri içerik"): zamanlı turun UTC slotu → gün gün dönüşen türler
 # (13:07, 15:23, 17:37, 19:23, 21:07 TSİ). Aynı gün iki tur aynı türü istemez; "oyun_turu" en uzun süredir çıkmayan oyundur.
-SLOT_PLAN = {"1007": ("rules", "siralama"), "1223": ("memory", "quiz"), "1437": ("blind", "oyun_turu"),
+# 2.01.2027 ölçümü (65 video): kural anlatımı 203 ve 19 izlendi, çıktı; yerine "zirve" (büyük kulüp haberi > lig zirve yarışı > sıralama)
+SLOT_PLAN = {"1007": ("zirve", "siralama"), "1223": ("memory", "quiz"), "1437": ("blind", "oyun_turu"),
              "1623": ("kariyer",), "1807": ("yildiz",)}
 
 
