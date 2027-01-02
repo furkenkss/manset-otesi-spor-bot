@@ -411,19 +411,10 @@
     "https://www.cnnturk.com/spor/basketbol/galatasaray-ve-fenerbahceye-ceza-yagdi-3519938",
     "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753",
     "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar",
-    "https://www.ntvspor.net/futbol/galeri-rashica-super-ligde-oynamak-istedigi-takimi-secti-transfer-hatti-435756"
+    "https://www.ntvspor.net/futbol/galeri-rashica-super-ligde-oynamak-istedigi-takimi-secti-transfer-hatti-435756",
+    "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "A Spor",
-      "title": "İddia: Galatasaray'a menajerler aracılığıyla Rosenborg'un golcüsü Amin Chiakha önerildi",
-      "title_orig": "Fenerbahçe'nin hedefindeydi Galatasaray o yıldızı listesine ekledi!",
-      "sum": "Galatasaray'a menajerler aracılığıyla Rosenborg'un 20 yaşındaki golcüsü Amin Chiakha önerildi. Sarı-kırmızılı yönetimin, teknik direktör Okan Buruk ile yapacağı görüşmenin ardından oyuncu hakkında son kararı vermesi bekleniyor. Daha önce Fe",
-      "link": "https://www.aspor.com.tr/galatasaray/2027/01/01/fenerbahcenin-hedefindeydi-galatasaray-o-yildizi-listesine-ekledi",
-      "img": "https://iaaspr.tmgrup.com.tr/deb5b8/1200/1200/44/0/455/411?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahcenin-hedefindeydi-galatasaray-o-yildizi-listesine-ekledi-1798806038059.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "NBA",
       "source": "Anadolu Ajansı",
@@ -602,6 +593,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-rashica-super-ligde-oynamak-istedigi-takimi-secti-transfer-hatti-435756",
       "img": "https://images.ntvspor.net/images/rashica-1-303886.jpg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı",
+      "title_orig": "Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı",
+      "sum": "Fenerbahçe, Romelu Lukaku ile yollarını ayırırken Monaco forması giyen Folarin Balogun'u kadrosuna katmaya hazırlanıyor. Sarı-lacivertliler, ABD'li futbolcu ile anlaşma sağlayarak 3,5 yıllık teklif sundu. Monaco kulübüne ise kiralama ve zor",
+      "link": "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi",
+      "img": "https://iaaspr.tmgrup.com.tr/c15458/1200/1200/137/0/667/529?u=https://iaspr.tmgrup.com.tr/2027/01/01/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi-1798834555168.jpeg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -691,15 +692,15 @@
     },
     "2027-01-02": {
       "reels": 2,
-      "posts": 3,
+      "posts": 4,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-02T09:33:44.334855+03:00",
+  "last_post_iso": "2027-01-02T10:26:27.259528+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -827,22 +828,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798788568.9040751,
-      "kw": [
-        "buruk",
-        "değil",
-        "dünyaya",
-        "gazze",
-        "insani",
-        "mesele",
-        "okan",
-        "sadece",
-        "slami",
-        "çağrı"
-      ],
-      "title": "Okan Buruk'tan Gazze için dünyaya çağrı: Bu sadece İslami değil, insani bir mesele!"
-    },
     {
       "ts": 1798794920.74349,
       "kw": [
@@ -1177,6 +1162,19 @@
         "takımı"
       ],
       "title": "Rashica Süper Lig'de oynamak istediği takımı seçti"
+    },
+    {
+      "ts": 1798875073.553601,
+      "kw": [
+        "balogun",
+        "başladı",
+        "fenerbahçe",
+        "folarin",
+        "geri",
+        "sayım",
+        "transferi"
+      ],
+      "title": "Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı"
     }
   ],
   "posted_scores": [
@@ -1251,7 +1249,7 @@
     "2137": 1798839489.2996967,
     "2223": 1798842223.6994364,
     "0633": 1798871624.340006,
-    "0724": 1798788286.8949273,
+    "0724": 1798874787.6818883,
     "1212": 1798805561.7863986,
     "1603": 1798819453.3006625,
     "1433": 1798814027.3352144,
@@ -1264,10 +1262,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798702168.7,
-        "feed"
-      ],
       [
         1798703200.2,
         "story"
@@ -1523,6 +1517,10 @@
       [
         1798871861.6,
         "feed"
+      ],
+      [
+        1798875073.4,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1533,24 +1531,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798870377.5,
-      "usage": 34,
+      "ts": 1798874787.7,
+      "usage": 35,
       "total": 100
     },
-    "last_tagset": "d6bdc87b74",
+    "last_tagset": "2077d0d602",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798788568.7,
-        "f9601e821fe1839e"
-      ],
       [
         1798795827.7,
         "deab41e93f34a0fe"
@@ -1626,6 +1620,10 @@
       [
         1798871861.7,
         "d70bd6b337fbe06f"
+      ],
+      [
+        1798875073.4,
+        "932b9675a37f88a8"
       ]
     ],
     "cooldown_warmup": true,
@@ -1660,13 +1658,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı",
-      "s": "NBA'de oynanan maçlarda Golden State Warriors, Houston Rockets'ı 106-105 mağlup etti. Milli basketbolcu Alperen Şengün 17 sayı, 11 ribaund ve 9 asistle mücadele etti. Phoenix Suns ise Philadelphia 76ers'ı 123-117 yenerken, milli basketbolcu",
-      "c": "NBA",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Hadj Moussa'da 5 milyon euronun üzerinde indirime gidildi",
@@ -2009,6 +2000,13 @@
       "s": "Beşiktaş'tan ayrılması gündemde olan Milot Rashica, İstanbul'da yaşamak istediği için kendisine talip olan takımlar arasından en çok Başakşehir'e sıcak bakıyor. Konyaspor ise oyuncunun ikinci yarıdaki alacağının bir kısmını üstlenip 1.5 yıl",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "İddia: Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı",
+      "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırırken Monaco forması giyen Folarin Balogun'u kadrosuna katmaya hazırlanıyor. Sarı-lacivertliler, ABD'li futbolcu ile anlaşma sağlayarak 3,5 yıllık teklif sundu. Monaco kulübüne ise kiralama ve zor",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2068,8 +2066,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 37,
-      "other": 16
+      "publish": 41,
+      "other": 18
     }
   },
   "video_specials": {
@@ -2227,6 +2225,16 @@
       "provider": "openverse",
       "id": "2373aad8-b599-490e-9dee-1e8a2d29e4b4",
       "page_url": "https://freesound.org/people/BaDoink/sounds/545394",
+      "author": "BaDoink",
+      "license": "Creative Commons 0 (kamu malı)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "at": "2027-01-02T07:31:13Z",
+      "context": "kart Reels",
+      "provider": "openverse",
+      "id": "90c5b646-ebd7-4850-8ef8-b713d87d5e9d",
+      "page_url": "https://freesound.org/people/BaDoink/sounds/522037",
       "author": "BaDoink",
       "license": "Creative Commons 0 (kamu malı)",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -2743,7 +2751,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 8
+        "onay": 9
       }
     },
     "listeler": [
@@ -2810,6 +2818,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "İddia: Beşiktaşlı Milot Rashica Başakşehir'e sıcak bakıyor"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "İddia: Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3027,14 +3040,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798699067.8,
-        "ok"
-      ],
-      [
-        1798702172.1,
-        "ok"
-      ],
-      [
         1798709416.2,
         "ok"
       ],
@@ -3152,6 +3157,10 @@
       ],
       [
         1798871864.5,
+        "ok"
+      ],
+      [
+        1798875077.9,
         "ok"
       ]
     ],
@@ -3493,6 +3502,12 @@
         "t": "İddia: Beşiktaşlı Milot Rashica Başakşehir'e sıcak bakıyor",
         "s": "Beşiktaş'tan ayrılması gündemde olan Milot Rashica, İstanbul'da yaşamak istediği için kendisine talip olan takımlar arasından en çok Başakşehir'e sıcak bakıyor. Konyaspor ise oyuncunun ikinci yarıdaki alacağının bir kısmını üstlenip 1.5 yıl",
         "d": "2027-01-02"
+      },
+      {
+        "id": "iddiafenerbahcedefolarinbaloguntransferiicingerisayimbasladi",
+        "t": "İddia: Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı",
+        "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırırken Monaco forması giyen Folarin Balogun'u kadrosuna katmaya hazırlanıyor. Sarı-lacivertliler, ABD'li futbolcu ile anlaşma sağlayarak 3,5 yıllık teklif sundu. Monaco kulübüne ise kiralama ve zor",
+        "d": "2027-01-02"
       }
     ],
     "tohum": true,
@@ -3572,10 +3587,11 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "2373aad8-b599-490e-9dee-1e8a2d29e4b4",
+  "last_music_file": "90c5b646-ebd7-4850-8ef8-b713d87d5e9d",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
-    "2373aad8-b599-490e-9dee-1e8a2d29e4b4"
+    "2373aad8-b599-490e-9dee-1e8a2d29e4b4",
+    "90c5b646-ebd7-4850-8ef8-b713d87d5e9d"
   ]
 }
