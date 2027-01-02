@@ -14,6 +14,14 @@ SPOR = "Galatasaray, George Ilenikhena'yı istiyor. Leeds United, Everton'ı 3-1
 assert isimsiz.valid_hook("LEEDS UNITED 3-1 EVERTON", SPOR, "x") == "LEEDS UNITED 3-1 EVERTON"
 assert isimsiz.valid_hook("GALATASARAY ILENIKHENA'YI İSTİYOR", SPOR, "x")
 assert not isimsiz.valid_hook("MUHSİN AVCİ VEFAT ETTİ", SPOR, "x")  # yanlış yazım yine reddedilir
+# 2.01.2027 öğle: eş anlamlı fiil, ek farkı ve biraz uzun kanca yüzünden başlığın tamamı çıkıyordu
+SAVAS = "MSB, İran'a saldırılarda Türk hava sahasının kullanıldığı iddialarına yanıt verdi: görseller gerçeği yansıtmıyor."
+assert isimsiz.valid_hook("TÜRK HAVA SAHASI İDDİASINA YALANLAMA", SAVAS, "İddialara yanıt")
+assert isimsiz.valid_hook("4 OCAK'TA ENFLASYON AÇIKLANACAK", "Aralık enflasyonu 4 Ocak'ta duyurulacak.", "x")
+assert isimsiz.valid_hook("RİYAD'DAKİ ABD BÜYÜKELÇİLİĞİNE 2 FÜZE İSABET ETTİ", "Riyad'daki ABD Büyükelçiliği'ne 2 füze isabet etti.", "x")
+assert not isimsiz.valid_hook("BAKAN İDDİAYI YALANLADI", "Bakan iddiayı değerlendirdi.", "x")  # yalanlama metinde yok
+assert isimsiz.is_not_news("Bloomberg Businessweek Türkiye'nin 163. sayısı çıktı")
+assert not isimsiz.is_not_news("Elektrikli araç sayısı yüzde 40 arttı")
 assert isimsiz.valid_hook("Okullar tatil edildi", TEXT, "İddia: okullar").startswith("İDDİA: ")
 
 # kanca varsa ilk kare onu, yoksa başlığın tamamını çizer; video üstünde zemin yok

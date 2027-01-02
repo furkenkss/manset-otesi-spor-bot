@@ -100,9 +100,10 @@ def cover(card_path, out_jpg: Path) -> Path | None:
         return None
 
 
-def _page(card_path: Path) -> tuple:
-    """Animasyon sayfası: (tam kare, satırsız kare, karedeki satır kutuları)."""
-    rects = kart_anim.boxes(card_path)
+def _page(card_path: Path, first: bool = False) -> tuple:
+    """Animasyon sayfası: (tam kare, satırsız kare, karedeki satır kutuları). first: videonun ilk sayfası; ilk satırı
+    baştan yerindedir (2.01.2027: "Gecenin Sonuçları" boş tabloyla açılıyordu, izleyici ilk karede geçiyor)."""
+    rects = kart_anim.boxes(card_path)[1 if first else 0:]
     with Image.open(card_path) as raw:
         card = raw.convert("RGB")
     full, (ox, oy, k) = _compose(card)
@@ -115,7 +116,7 @@ def _page(card_path: Path) -> tuple:
 
 def _sheets(cards: list, animated: bool, max_total: float) -> list:
     """hf_kart.pages için sayfalar: zamanlama eski yolla (kart_anim.plan / slayt süresi) aynıdır."""
-    pages = [_page(Path(c)) for c in cards]
+    pages = [_page(Path(c), i == 0) for i, c in enumerate(cards)]
     if animated:
         starts, stags, _total = kart_anim.plan([len(p[2]) for p in pages], FADE_SEC, max_total)
     else:
@@ -162,7 +163,7 @@ def render(cards: list, out_mp4: Path, data: dict | None = None, profile: str = 
     work.mkdir(exist_ok=True)
     anim = None
     if any(kart_anim.boxes(c) for c in cards):
-        anim = kart_anim.frames([_page(Path(c)) for c in cards], FPS, FADE_SEC, max_total)
+        anim = kart_anim.frames([_page(Path(c), i == 0) for i, c in enumerate(cards)], FPS, FADE_SEC, max_total)
     frames = [] if anim else [compose_frame(Path(c), work / f"kart_{i}.png") for i, c in enumerate(cards)]
     total = anim[0] if anim else duration_for(len(frames))
     if own_music and synth_wav_fn is not None:
