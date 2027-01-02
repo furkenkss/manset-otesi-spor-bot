@@ -408,18 +408,10 @@
     "https://www.aspor.com.tr/basketbol/2027/01/01/fenerbahce-tarfinde-yardimci-antrenor-kazys-maksvytis-ile-yollar-ayrildi",
     "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745",
     "https://www.aspor.com.tr/futbol/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti",
-    "https://www.cnnturk.com/spor/basketbol/galatasaray-ve-fenerbahceye-ceza-yagdi-3519938"
+    "https://www.cnnturk.com/spor/basketbol/galatasaray-ve-fenerbahceye-ceza-yagdi-3519938",
+    "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "CNN Türk Spor",
-      "title": "Kasımpaşa, teknik direktörlük için Nicky Hayen ile görüşmelere başlandığını açıkladı",
-      "title_orig": "Kasımpaşa'da Nicky Hayen sesleri! Resmi açıklama geldi",
-      "sum": "Kasımpaşa, futbol A takımı teknik direktörlüğü görevi için Belçikalı çalıştırıcı Nicky Hayen ile resmi görüşmelere başlandığını duyurdu. Kulüpten yapılan açıklamaya göre Hayen, nihai anlaşmaya varılması amacıyla gerçekleştirilecek son görüş",
-      "link": "https://www.cnnturk.com/spor/futbol/kasimpasada-nicky-hayen-sesleri-resmi-aciklama-geldi-3519694",
-      "d": "2027-01-01"
-    },
     {
       "category": "KADIN VOLEYBOLU",
       "source": "NTV Spor",
@@ -597,6 +589,16 @@
       "link": "https://www.aspor.com.tr/futbol/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti",
       "img": "https://iaaspr.tmgrup.com.tr/a3b9a5/0/0/0/0/1500/1104?u=https://iaspr.tmgrup.com.tr/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti-1798832357657.jpeg",
       "d": "2027-01-01"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Leeds United yeni yıla galibiyetle başladı: Leeds United 3-1 Everton",
+      "title_orig": "Leeds United yeni yıla galibiyetle başladı",
+      "sum": "Maç sonucu: Leeds United 3-1 Everton. Goller: Leeds United: 9' N. Okafor, 24' S. Longstaff, 45' D. Calvert-Lewin; Everton: 80' C. Alcaraz. İngiltere Premier Lig'in 19. haftasında Leeds United, sahasında Everton'ı 3-1 mağlup etti. Leeds Unit",
+      "link": "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753",
+      "img": "https://images.ntvspor.net/images/leedsunited-205583.JPG",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -685,16 +687,16 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 1,
+      "reels": 2,
       "posts": 1,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-02T00:38:09.296051+03:00",
+  "last_post_iso": "2027-01-02T08:42:51.122317+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "A Spor",
-  "last_category": "MİLLİ TAKIM",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -822,20 +824,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798782409.914373,
-      "kw": [
-        "devrede",
-        "dursun",
-        "galatasaray",
-        "marcus",
-        "rashford",
-        "yılın",
-        "çileği",
-        "özbek"
-      ],
-      "title": "Galatasaray'da yılın ilk çileği Marcus Rashford! Dursun Özbek devrede"
-    },
     {
       "ts": 1798785431.529938,
       "kw": [
@@ -1162,6 +1150,17 @@
         "vefat"
       ],
       "title": "Abdullah Avcı'nın babası Muhsin Avcı vefat etti"
+    },
+    {
+      "ts": 1798868895.0316544,
+      "kw": [
+        "başladı",
+        "galibiyetle",
+        "leeds",
+        "united",
+        "yıla"
+      ],
+      "title": "Leeds United yeni yıla galibiyetle başladı"
     }
   ],
   "posted_scores": [
@@ -1207,7 +1206,7 @@
     "breaking-14": 1798815410.7790043,
     "1427": 1798813660.4011264,
     "1912": 1798830768.922724,
-    "0542": 1798782165.2515075,
+    "0542": 1798868571.1267023,
     "0612": 1798783968.5556939,
     "1242": 1798807401.997425,
     "1512": 1798816393.2094653,
@@ -1249,10 +1248,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798696049.5,
-        "feed"
-      ],
       [
         1798697919.9,
         "feed"
@@ -1512,6 +1507,10 @@
       [
         1798866477.5,
         "story"
+      ],
+      [
+        1798868888.0,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1526,24 +1525,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "0842854d23",
+    "last_tagset": "8169ce7157",
     "recent_ctas": [
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma."
+      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798756114.9,
-        "30197d03429724e0"
-      ],
-      [
-        1798782403.3,
-        "f61a38cf5cde06fb"
-      ],
       [
         1798785431.2,
         "cd10494b3c096c77"
@@ -1615,6 +1606,10 @@
       [
         1798842380.5,
         "0b695eacefe79e55"
+      ],
+      [
+        1798868888.0,
+        "2b6de67a72655561"
       ]
     ],
     "cooldown_warmup": true,
@@ -1649,13 +1644,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Başakşehir, Hamza Güreler ile nikâh tazeledi",
-      "s": "Başakşehir, futbolcusu Hamza Güreler'in sözleşmesini 2029-2030 sezonu sonuna kadar uzattı. Başkan Göksel Gümüşdağ'ın da katılımıyla imza töreni düzenlendi.",
-      "c": "SÜPER LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
@@ -1998,6 +1986,13 @@
       "s": "Eski A Millî Futbol Takımı teknik direktörlerinden Abdullah Avcı'nın babası Muhsin Avcı hayatını kaybetti. Türkiye Futbol Federasyonu yayınladığı taziye mesajıyla başsağlığı diledi.",
       "c": "MİLLİ TAKIM",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Leeds United yeni yıla galibiyetle başladı: Leeds United 3-1 Everton",
+      "s": "Maç sonucu: Leeds United 3-1 Everton. Goller: Leeds United: 9' N. Okafor, 24' S. Longstaff, 45' D. Calvert-Lewin; Everton: 80' C. Alcaraz. İngiltere Premier Lig'in 19. haftasında Leeds United, sahasında Everton'ı 3-1 mağlup etti. Leeds Unit",
+      "c": "AVRUPA",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2057,8 +2052,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 25,
-      "other": 12
+      "publish": 30,
+      "other": 13
     }
   },
   "video_specials": {
@@ -2712,7 +2707,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 5
+        "onay": 6
       }
     },
     "listeler": [
@@ -2764,6 +2759,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": ""
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Leeds United yeni yıla galibiyetle başladı: Leeds United 3-1 Everton"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2986,14 +2986,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798670411.5,
-        "ok"
-      ],
-      [
-        1798696065.7,
-        "ok"
-      ],
-      [
         1798698024.3,
         "ok"
       ],
@@ -3111,6 +3103,10 @@
       ],
       [
         1798842559.0,
+        "ok"
+      ],
+      [
+        1798868902.9,
         "ok"
       ]
     ],
@@ -3518,5 +3514,9 @@
       }
     ],
     "hareketler": []
-  }
+  },
+  "last_music_file": "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
+  "music_used": [
+    "5abeb0f3-c114-41b9-b634-9ff821bc9f72"
+  ]
 }
