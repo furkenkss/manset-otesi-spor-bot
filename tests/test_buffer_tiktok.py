@@ -77,6 +77,18 @@ def main():
         assert len(sent) == 1 and "elle yükle" in sent[0] and not notes, bad
     run(name="baskasi")  # hesap adı tutmuyorsa hiçbir şey yüklenmez
     assert not calls
+    # Logo denemesi ölçümü: aynı başlıklı eski video sayılmaz, kol gün + başlıkla bulunur
+    import contextlib
+    import io
+    old = bt.find_channel, bt._graphql
+    node = lambda day, v: {"node": {"text": "Hafıza testi\nmetin", "dueAt": day, "metrics": [{"type": "views", "value": v}]}}
+    bt.find_channel = lambda: ("o", "c")
+    bt._graphql = lambda q, v=None: {"posts": {"edges": [node("2027-01-03T10:00", 50), node("2027-01-01T10:00", 9)]}}
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        bt.measure(["career:x", "logo:2027-01-03:evet:memory:Hafıza testi"])
+    bt.find_channel, bt._graphql = old
+    assert "ÖZET logo=evet: 1 video, ortalama 50" in buf.getvalue() and "ÖZET logo=-: 1 video, ortalama 9" in buf.getvalue()
     print("OK")
 
 
