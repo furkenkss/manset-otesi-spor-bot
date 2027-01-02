@@ -693,7 +693,7 @@
     "2027-01-02": {
       "reels": 2,
       "posts": 4,
-      "stories": 3,
+      "stories": 4,
       "breaking": 0
     }
   },
@@ -823,7 +823,29 @@
       "daily_scores_story"
     ],
     "2027-01-02": [
-      "nba_results"
+      "nba_results",
+      "story_mac|14:30|cagliari|genoa",
+      "story_mac|15:30|brighton hove|man united",
+      "story_mac|16:00|rayo vallecano|atletico madrid",
+      "story_mac|17:00|fiorentina|lazio",
+      "story_mac|17:00|torino|venezia",
+      "story_mac|18:00|arsenal|ipswich town",
+      "story_mac|18:00|brentford|crystal palace",
+      "story_mac|18:00|liverpool|coventry city",
+      "story_mac|18:00|nott forest|fulham",
+      "story_mac|18:00|sunderland|hull city",
+      "story_mac|18:15|levante|valencia",
+      "story_mac|19:00|brest|marseille",
+      "story_mac|20:00|as roma|frosinone",
+      "story_mac|20:30|afc bournemouth|aston villa",
+      "story_mac|20:30|real sociedad|osasuna",
+      "story_mac|22:45|monza|ac milan",
+      "story_mac|23:00|espanyol|barcelona",
+      "story_mac|23:00|as monaco|nice",
+      "story_mac|23:00|lorient|aj auxerre",
+      "story_mac|23:00|toulouse|angers",
+      "story_mac|23:00|troyes|stade rennais",
+      "matchday"
     ]
   },
   "used_legends": [],
@@ -1227,7 +1249,7 @@
     "1524": 1798817088.158957,
     "breaking-16": 1798822611.2412853,
     "1642": 1798821771.5855277,
-    "0742": 1798789389.9720454,
+    "0742": 1798875779.9992204,
     "1727": 1798824461.5949998,
     "1827": 1798828062.934467,
     "0912": 1798794763.03067,
@@ -1262,10 +1284,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798703200.2,
-        "story"
-      ],
       [
         1798708568.4,
         "story"
@@ -1521,6 +1539,10 @@
       [
         1798875073.4,
         "feed"
+      ],
+      [
+        1798876029.8,
+        "story"
       ]
     ],
     "blocks": [],
@@ -2066,8 +2088,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 41,
-      "other": 18
+      "publish": 46,
+      "other": 19
     }
   },
   "video_specials": {
@@ -2751,7 +2773,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 9
+        "onay": 10
       }
     },
     "listeler": [
@@ -2770,6 +2792,32 @@
           "raptorsclippers13095raptorsclippers13095",
           "rocketsmavericks104114rocketsmavericks104114",
           "wizardsspurs101120wizardsspurs101120"
+        ]
+      },
+      {
+        "gun": "2027-01-02",
+        "maclar": [
+          "afcbournemouthastonvillaafcbournemouthastonvilla",
+          "arsenalıpswichtownarsenalipswichtown",
+          "asmonaconiceasmonaconice",
+          "asromafrosinoneasromafrosinone",
+          "brentfordcrystalpalacebrentfordcrystalpalace",
+          "brestmarseillebrestmarseille",
+          "brightonhovemanunitedbrightonhovemanunited",
+          "cagliarigenoacagliarigenoa",
+          "espanyolbarcelonaespanyolbarcelona",
+          "fiorentinalaziofiorentinalazio",
+          "levantevalencialevantevalencia",
+          "liverpoolcoventrycityliverpoolcoventrycity",
+          "lorientajauxerrelorientajauxerre",
+          "monzaacmilanmonzaacmilan",
+          "nottforestfulhamnottforestfulham",
+          "rayovallecanoatléticomadridrayovallecanoatléticomadrid",
+          "realsociedadosasunarealsociedadosasuna",
+          "sunderlandhullcitysunderlandhullcity",
+          "torinoveneziatorinovenezia",
+          "toulouseangerstoulouseangers",
+          "troyesstaderennaistroyesstaderennais"
         ]
       }
     ],
@@ -2823,6 +2871,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "İddia: Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
