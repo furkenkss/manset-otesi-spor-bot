@@ -436,19 +436,10 @@
     "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709",
     "https://www.aspor.com.tr/futbol/2027/01/02/brighton-sahasinda-manchester-unitedi-maglup-etti",
     "https://www.fotospor.com.tr/trabzonspor/trabzonsporda-richarlison-heyecani-imzayi-atiyor-720744",
-    "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356"
+    "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356",
+    "https://www.aspor.com.tr/kasimpasa/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi"
   ],
   "today_items": [
-    {
-      "category": "SÜPER LİG",
-      "source": "NTV Spor",
-      "title": "Beşiktaş, Hadj Moussa transferi için Feyenoord ile anlaşma sağladı",
-      "title_orig": "Ve Hadj Moussa'da işlem tamam! Beşiktaş Feyenoord'la da el sıkıştı, kasadan çıkacak rakam belli oldu",
-      "sum": "Beşiktaş, Feyenoord forması giyen Hadj Moussa'nın transferi için Hollanda kulübüyle 28 milyon euro karşılığında büyük oranda anlaştı. Görüşmeler ödenecek peşinat ve taksitler üzerinden devam ediyor. Feyenoord'un çarşamba günü devre arası ka",
-      "link": "https://www.ntvspor.net/futbol/galeri-ve-hadj-moussada-islem-tamam-besiktas-feyenoordla-da-el-sikisti-kasadan-cikacak-rakam-belli-oldu-435719",
-      "img": "https://images.ntvspor.net/images/hadj-moussa-110744.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "BASKETBOL",
       "source": "Anadolu Ajansı",
@@ -722,6 +713,16 @@
       "link": "https://www.hurriyet.com.tr/sporarena/trabzonsporda-richarlison-imzayi-atti-43435356",
       "img": "https://image.hurimg.com/i/hurriyet/90/620x350/6b38fa2b1b607ce7384f1062.jpg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "Kasımpaşa teknik direktörlüğüne Nicky Hayen getirildi",
+      "title_orig": "Süper Lig ekibi, yeni teknik direktörünü açıkladı!",
+      "sum": "Kasımpaşa kulübü, teknik direktörlük görevi için Belçikalı çalıştırıcı Nicky Hayen ile anlaşmaya varıldığını açıkladı. Lacivert-beyazlı ekip yeni teknik direktörüne görevinde başarılar diledi.",
+      "link": "https://www.aspor.com.tr/kasimpasa/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi",
+      "img": "https://iaaspr.tmgrup.com.tr/8edd37/1200/1200/181/0/667/486?u=https://iaspr.tmgrup.com.tr/2027/01/02/super-lig-ekibi-yeni-teknik-direktorunu-acikladi-1798902136002.jpeg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -810,16 +811,16 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 6,
+      "reels": 7,
       "posts": 6,
       "stories": 9,
       "breaking": 2
     }
   },
-  "last_post_iso": "2027-01-02T17:33:46.054903+03:00",
+  "last_post_iso": "2027-01-02T18:12:59.821623+03:00",
   "last_breaking_iso": "2027-01-02T17:57:23.206089+03:00",
-  "last_source": "Hürriyet Spor",
-  "last_category": "RESMİ TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1335,6 +1336,16 @@
         "trabzonspor"
       ],
       "title": "Trabzonspor'da Richarlison imzayı attı!"
+    },
+    {
+      "ts": 1798903004.6541584,
+      "kw": [
+        "direktörünü",
+        "ekibi",
+        "süper",
+        "teknik"
+      ],
+      "title": "Süper Lig ekibi, yeni teknik direktörünü açıkladı!"
     }
   ],
   "posted_scores": [
@@ -1383,7 +1394,7 @@
     "0542": 1798868571.1267023,
     "0612": 1798870377.5110848,
     "1242": 1798893797.7959268,
-    "1512": 1798816393.2094653,
+    "1512": 1798902780.33144,
     "1524": 1798817088.158957,
     "breaking-16": 1798822611.2412853,
     "1642": 1798821771.5855277,
@@ -1422,10 +1433,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798730174.2,
-        "feed"
-      ],
       [
         1798730848.0,
         "story"
@@ -1685,6 +1692,10 @@
       [
         1798902004.5,
         "story"
+      ],
+      [
+        1798902997.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1695,24 +1706,20 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798898319.6,
-      "usage": 36,
+      "ts": 1798902780.3,
+      "usage": 37,
       "total": 100
     },
-    "last_tagset": "9637d9ef41",
+    "last_tagset": "0be8598ef9",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün skorlar, transferler ve puan durumu için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798814633.9,
-        "b3cddde42fa63edd"
-      ],
       [
         1798816900.9,
         "2bda21ed7f7d2a1b"
@@ -1792,6 +1799,10 @@
       [
         1798900947.5,
         "fde1ce0394b7e9f0"
+      ],
+      [
+        1798902997.9,
+        "af7cf849bc25a03d"
       ]
     ],
     "cooldown_warmup": true,
@@ -1826,13 +1837,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Emre Belözoğlu, basın mensuplarının yeni yılını kutladı",
-      "s": "Fenerbahçe Teknik Direktörü Emre Belözoğlu, yayımladığı mesajda \"Fenerbahçe gibi büyük bir camianın mensubu olmanın sorumluluğunu ve gururunu yaşarken, siz değerli basın mensuplarıyla kurduğumuz iletişimin karşılıklı saygı, anlayış ve samim",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Basketbol Süper Ligi'nde 14. haftanın perdesi yarın açılacak",
@@ -2175,6 +2179,13 @@
       "s": "Trabzonspor, yeni transferi Richarlison için Turkcell Stadyumu'nda imza töreni düzenledi. Richarlison, \"Kulüp beni buraya getirerek bir yatırım yaptı, ben de kulübün bana olan inancına karşılık verebilmek ve bu formayla beraber büyük başarı",
       "c": "RESMİ TRANSFER",
       "src": "Hürriyet Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Kasımpaşa teknik direktörlüğüne Nicky Hayen getirildi",
+      "s": "Kasımpaşa kulübü, teknik direktörlük görevi için Belçikalı çalıştırıcı Nicky Hayen ile anlaşmaya varıldığını açıkladı. Lacivert-beyazlı ekip yeni teknik direktörüne görevinde başarılar diledi.",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2234,8 +2245,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 105,
-      "other": 37
+      "publish": 109,
+      "other": 39
     }
   },
   "video_specials": {
@@ -2929,9 +2940,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 23,
+        "onay": 24,
         "engel": 8,
-        "ikinci": 17
+        "ikinci": 18
       }
     },
     "listeler": [
@@ -3099,6 +3110,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "Trabzonspor'da Richarlison imzayı attı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Kasımpaşa teknik direktörlüğüne Nicky Hayen getirildi"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3108,10 +3124,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798814667.9,
-        "1944144930362157"
-      ],
       [
         1798882728.3,
         "2409324863182342"
@@ -3131,6 +3143,10 @@
       [
         1798900980.6,
         "2306897860042308"
+      ],
+      [
+        1798903037.2,
+        "1673256037393334"
       ]
     ]
   },
@@ -3316,10 +3332,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798730196.1,
-        "ok"
-      ],
-      [
         1798733358.4,
         "ok"
       ],
@@ -3437,6 +3449,10 @@
       ],
       [
         1798900984.0,
+        "ok"
+      ],
+      [
+        1798903045.2,
         "ok"
       ]
     ],
@@ -3934,7 +3950,7 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "bb46c681-16e3-462c-89b3-06dc795ad3c2",
+  "last_music_file": "1885e8c3-fce7-4849-bfd5-31811bb12f2c",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
@@ -3948,6 +3964,7 @@
     "59aa1a27-65de-47a0-9406-2f2e105126df",
     "cf734f10-84a4-4b0d-8871-16125f6a5213",
     "e399c5ec-e6ab-49c2-a43f-08b0b0870dd7",
-    "bb46c681-16e3-462c-89b3-06dc795ad3c2"
+    "bb46c681-16e3-462c-89b3-06dc795ad3c2",
+    "1885e8c3-fce7-4849-bfd5-31811bb12f2c"
   ]
 }
