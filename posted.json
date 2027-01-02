@@ -432,17 +432,10 @@
     "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu",
     "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
     "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
-    "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767"
+    "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
+    "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709"
   ],
   "today_items": [
-    {
-      "category": "NBA",
-      "source": "Anadolu Ajansı",
-      "title": "ABD'li eski basketbolcu Josh Childress'tan Hidayet Türkoğlu'na övgü",
-      "sum": "Childress, AA muhabirine eski takım arkadaşı TBF Başkanı Hidayet Türkoğlu, Türk basketbolu ve milli basketbolcu Alperen Şengün hakkındaki görüşlerini paylaştı. NBA ekiplerinden Phoenix Suns'ta Hidayet Türkoğlu ile takım arkadaşlığı yapan Ch",
-      "link": "https://www.aa.com.tr/tr/spor/abdli-eski-basketbolcu-josh-childresstan-hidayet-turkogluna-ovgu/4177806",
-      "d": "2027-01-01"
-    },
     {
       "category": "SÜPER LİG",
       "source": "Sözcü Spor",
@@ -716,6 +709,16 @@
       "link": "https://www.ntvspor.net/futbol/galeri-baris-alper-icin-istedikleri-rakami-dursun-ozbeke-bildirdi-ilk-kez-acikliyorum-diyerek-duyurdu-435767",
       "img": "https://images.ntvspor.net/images/baris-alper-yilmaz-534025.jpg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "Sözcü Spor",
+      "title": "Fenerbahçeli Romelu Lukaku'nun menajeri Pini Zahavi Celta Vigo iddialarını yalanladı",
+      "title_orig": "Fenerbahçe’de beklenmedik gelişme! Tam gidiyor derken sürpriz geldi",
+      "sum": "Fenerbahçe'den ayrılması beklenen Romelu Lukaku'nun menajeri Pini Zahavi, oyuncunun Celta Vigo ile anlaştıı iddialarını yalanladı. İspanyol ekibinin Lukaku'ya en yüksek maaş teklifini ilettiği ve teklifleri değerlendiren oyuncunun transferd",
+      "link": "https://www.sozcu.com.tr/fenerbahce-de-beklenmedik-gelisme-tam-gidiyor-derken-surpriz-geldi-p395709",
+      "img": "https://sozcu01.sozcucdn.com/sozcu/production/uploads/images/2027/1/318jpg-Cr1KJFdIEEqEgUt_AP3mgQ.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -806,14 +809,14 @@
     "2027-01-02": {
       "reels": 6,
       "posts": 5,
-      "stories": 8,
+      "stories": 9,
       "breaking": 1
     }
   },
   "last_post_iso": "2027-01-02T16:24:44.049215+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "FUTBOL",
+  "last_source": "Sözcü Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -964,17 +967,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798813817.151843,
-      "kw": [
-        "aziz",
-        "bitirecek",
-        "böyle",
-        "transferi",
-        "yıldırım"
-      ],
-      "title": "Aziz Yıldırım transferi böyle bitirecek"
-    },
     {
       "ts": 1798814634.1427507,
       "kw": [
@@ -1323,6 +1315,18 @@
         "özbek"
       ],
       "title": "Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi"
+    },
+    {
+      "ts": 1798900288.3817723,
+      "kw": [
+        "beklenmedik",
+        "derken",
+        "fenerbahçe",
+        "gelişme",
+        "gidiyor",
+        "sürpriz"
+      ],
+      "title": "Fenerbahçe’de beklenmedik gelişme! Tam gidiyor derken sürpriz geldi"
     }
   ],
   "posted_scores": [
@@ -1366,7 +1370,7 @@
     "breaking-06": 1798873006.986588,
     "1324": 1798896284.0526452,
     "breaking-14": 1798815410.7790043,
-    "1427": 1798813660.4011264,
+    "1427": 1798900064.7472444,
     "1912": 1798830768.922724,
     "0542": 1798868571.1267023,
     "0612": 1798870377.5110848,
@@ -1410,10 +1414,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798727406.3,
-        "story"
-      ],
       [
         1798728062.4,
         "feed"
@@ -1673,6 +1673,10 @@
       [
         1798896866.2,
         "feed"
+      ],
+      [
+        1798900288.3,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1810,13 +1814,6 @@
   },
   "last_motion_style": "pan_right",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Süper Lig harcama limitleri güncellendi",
-      "s": "Trendyol Süper Lig'de 2026-2027 sezonu kış transfer ve tescil dönemi öncesinde kulüplerin harcama limitleri yeniden belirlendi. Güncellenen Türk lirası cinsinden takım harcama limitleri açıklandı.",
-      "c": "SÜPER LİG",
-      "src": "CNN Türk Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Trabzonspor transferi resmen duyurdu. Umut Nayir'in yeni takımı belli oldu",
@@ -2159,6 +2156,13 @@
       "s": "Ankara Keçiörengücü Kulübü Başkanı Sedat Tahiroğlu, Galatasaray Başkanı Dursun Özbek ile Barış Alper Yılmaz'ın olası transferi hakkında görüştüklerini açıkladı. Tahiroğlu, Özbek'in kendilerine oyuncunun transferinde hangi rakama razı olacak",
       "c": "FUTBOL",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Fenerbahçeli Romelu Lukaku'nun menajeri Pini Zahavi Celta Vigo iddialarını yalanladı",
+      "s": "Fenerbahçe'den ayrılması beklenen Romelu Lukaku'nun menajeri Pini Zahavi, oyuncunun Celta Vigo ile anlaştıı iddialarını yalanladı. İspanyol ekibinin Lukaku'ya en yüksek maaş teklifini ilettiği ve teklifleri değerlendiren oyuncunun transferd",
+      "c": "SÜPER LİG",
+      "src": "Sözcü Spor"
     }
   ],
   "meta_api_calls": {
@@ -2218,8 +2222,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 92,
-      "other": 34
+      "publish": 96,
+      "other": 35
     }
   },
   "video_specials": {
@@ -2903,9 +2907,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 20,
+        "onay": 21,
         "engel": 7,
-        "ikinci": 13
+        "ikinci": 14
       }
     },
     "listeler": [
@@ -3058,6 +3062,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "İddia: Barış Alper için istedikleri rakamı Dursun Özbek'e bildirdi"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "Fenerbahçeli Romelu Lukaku'nun menajeri Pini Zahavi Celta Vigo iddialarını yalanladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
