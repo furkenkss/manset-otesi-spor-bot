@@ -420,7 +420,8 @@
     "https://www.sozcu.com.tr/galatasaray-baris-alper-yilmaz-icin-gorustu-baskan-ilk-kez-acikladi-p395641",
     "https://www.aspor.com.tr/fenerbahce/2027/01/02/lukaku-fenerbahceden-ayriliyor-mu-menajerinden-transfer-aciklamasi",
     "https://www.ntvspor.net/futbol/galeri-ve-cska-ile-galatasaray-arasindaki-kislyak-gorusmelerinde-beklenen-oldu-435758",
-    "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762"
+    "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762",
+    "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110"
   ],
   "today_items": [
     {
@@ -629,6 +630,15 @@
       "link": "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762",
       "img": "https://images.ntvspor.net/images/cuesta-3-606571.jpg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "CNN Türk Spor",
+      "title": "Selçuk İnan, Berkan Kutlu için Fenerbahçe'den resmi bir transfer teklifi gelmediğini açıkladı",
+      "title_orig": "Fenerbahçe'de Berkan Kutlu sürprizi! Selçuk İnan transfer iddialarına son noktayı koydu",
+      "sum": "Kocaelispor Teknik Direktörü Selçuk İnan, Fenerbahçe'nin transfer gündeminde olduğu iddia edilen oyuncusu Berkan Kutlu hakkında açıklamalarda bulundu. İnan, \"Berkan için gelen resmi bir teklif olmadı\" diyerek transfer iddialarını yalanladı.",
+      "link": "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -719,14 +729,14 @@
     "2027-01-02": {
       "reels": 3,
       "posts": 4,
-      "stories": 5,
+      "stories": 6,
       "breaking": 0
     }
   },
   "last_post_iso": "2027-01-02T12:24:45.929491+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "CNN Türk Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -877,16 +887,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798800176.8254046,
-      "kw": [
-        "başladı",
-        "dönemi",
-        "futbolda",
-        "transfer"
-      ],
-      "title": "Futbolda ara transfer dönemi başladı"
-    },
     {
       "ts": 1798803168.3219004,
       "kw": [
@@ -1228,6 +1228,21 @@
         "varlığını"
       ],
       "title": "Galatasaraylıların varlığını bile unuttuğu futbolcu 16 ay sonra geri döndü!"
+    },
+    {
+      "ts": 1798886620.8358717,
+      "kw": [
+        "berkan",
+        "fenerbahçe",
+        "iddialarına",
+        "koydu",
+        "kutlu",
+        "noktayı",
+        "selçuk",
+        "sürprizi",
+        "transfer"
+      ],
+      "title": "Fenerbahçe'de Berkan Kutlu sürprizi! Selçuk İnan transfer iddialarına son noktayı koydu"
     }
   ],
   "posted_scores": [
@@ -1285,7 +1300,7 @@
     "1827": 1798828062.934467,
     "0912": 1798881173.2797422,
     "1942": 1798832565.8411396,
-    "1039": 1798799984.6739612,
+    "1039": 1798886382.3848627,
     "1127": 1798802858.1353977,
     "2039": 1798835981.4559784,
     "2117": 1798838296.7620347,
@@ -1574,6 +1589,10 @@
       [
         1798882682.8,
         "feed"
+      ],
+      [
+        1798886620.5,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1584,7 +1603,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798880208.0,
+      "ts": 1798886382.4,
       "usage": 35,
       "total": 100
     },
@@ -1711,13 +1730,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Başakşehir'in yeni isim sponsoru YKT Filo oldu",
-      "s": "Başakşehir Kulübü, Trendyol Süper Lig ve Ziraat Türkiye Kupası'nda sezon sonuna kadar 'YKT Filo Başakşehir' adıyla mücadele edeceğini duyurdu.",
-      "c": "TÜRKİYE KUPASI",
-      "src": "Fotospor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kadrosuna katmayı planlıyor",
@@ -2060,6 +2072,13 @@
       "s": "Galatasaray'ın 1 Eylül 2025'ten bu yana Brezilya ekibi Vasco da Gama'da kiralık olarak forma giyen futbolcusu Carlos Cuesta, sözleşmesinin tamamlanmasıyla 1 Ocak itibarıyla kulübüne geri döndü. Kalçasındaki sakatlık nedeniyle eylül ayından",
       "c": "SÜPER LİG",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Selçuk İnan, Berkan Kutlu için Fenerbahçe'den resmi bir transfer teklifi gelmediğini açıkladı",
+      "s": "Kocaelispor Teknik Direktörü Selçuk İnan, Fenerbahçe'nin transfer gündeminde olduğu iddia edilen oyuncusu Berkan Kutlu hakkında açıklamalarda bulundu. İnan, \"Berkan için gelen resmi bir teklif olmadı\" diyerek transfer iddialarını yalanladı.",
+      "c": "TRANSFER",
+      "src": "CNN Türk Spor"
     }
   ],
   "meta_api_calls": {
@@ -2119,8 +2138,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 54,
-      "other": 22
+      "publish": 59,
+      "other": 24
     }
   },
   "video_specials": {
@@ -2804,9 +2823,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 12,
+        "onay": 13,
         "engel": 4,
-        "ikinci": 4
+        "ikinci": 5
       }
     },
     "listeler": [
@@ -2919,6 +2938,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Galatasaray'ın kiralık sözleşmesi biten futbolcusu Carlos Cuesta takıma geri döndü"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "Selçuk İnan, Berkan Kutlu için Fenerbahçe'den resmi bir transfer teklifi gelmediğini açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3636,6 +3660,12 @@
         "t": "Kocaelispor, Fatihhan Demir ile profesyonel sözleşme imzaladı!",
         "s": "Süper Lig takımlarından Kocaelispor, Fatihhan Demir ile profesyonel sözleşme imzaladı.",
         "src": "AjansSpor",
+        "d": "2027-01-02"
+      },
+      {
+        "t": "Kocaelispor, Mehmet Altaş ve Fatihhan Demir ile profesyonel sözleşme imzaladı!",
+        "s": "Süper Lig ekibi Kocaelispor, altyapısından yetişen Mehmet Altaş ve Fatihhan Demir ile 4,5 yıllık profesyonel sözleşme imzaladı. Devamı için tıklayınız",
+        "src": "Sabah Spor",
         "d": "2027-01-02"
       }
     ]
