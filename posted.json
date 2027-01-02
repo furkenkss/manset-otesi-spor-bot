@@ -422,7 +422,9 @@
     "https://www.ntvspor.net/futbol/galeri-ve-cska-ile-galatasaray-arasindaki-kislyak-gorusmelerinde-beklenen-oldu-435758",
     "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762",
     "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110",
-    "https://ajansspor.com/haber/izmir-ekibinde-sakatlik-capraz-baglari-koptu-sezonu-kapatti-742805"
+    "https://ajansspor.com/haber/izmir-ekibinde-sakatlik-capraz-baglari-koptu-sezonu-kapatti-742805",
+    "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasaray-arda-unyay-ile-yollarini-ayirdi",
+    "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806"
   ],
   "today_items": [
     {
@@ -650,6 +652,14 @@
       "link": "https://ajansspor.com/haber/izmir-ekibinde-sakatlik-capraz-baglari-koptu-sezonu-kapatti-742805",
       "img": "https://cdn.ajansspor.com/ajansspor/photo/2027/01/f085834c-8bff-49d0-89d4-05e76efb232e.png",
       "d": "2027-01-02"
+    },
+    {
+      "category": "RESMİ TRANSFER",
+      "source": "Anadolu Ajansı",
+      "title": "Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı",
+      "sum": "Başakşehir, Galatasaray'dan genç stoper Arda Ünyay'ı kadrosuna kattı. Turuncu-lacivertli kulüp, oyuncuyla 1,5 artı 1 yıllık sözleşme imzaladı. Arda Ünyay, 2025'te transfer olduğu Galatasaray'da toplam 12 maçta forma giymişti.",
+      "link": "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -738,16 +748,16 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 3,
+      "reels": 4,
       "posts": 4,
       "stories": 6,
       "breaking": 1
     }
   },
-  "last_post_iso": "2027-01-02T12:24:45.929491+03:00",
+  "last_post_iso": "2027-01-02T14:27:47.382388+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "AjansSpor",
-  "last_category": "FUTBOL",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "RESMİ TRANSFER",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -898,29 +908,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798803168.3219004,
-      "kw": [
-        "açıklama",
-        "hayen",
-        "kasımpaşa",
-        "nicky",
-        "resmi",
-        "sesleri"
-      ],
-      "title": "Kasımpaşa'da Nicky Hayen sesleri! Resmi açıklama geldi"
-    },
-    {
-      "ts": 1798803743.6415186,
-      "kw": [
-        "dünya",
-        "konuştu",
-        "melissa",
-        "numarası",
-        "vargas"
-      ],
-      "title": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu"
-    },
     {
       "ts": 1798805789.2627401,
       "kw": [
@@ -1268,6 +1255,18 @@
         "çapraz"
       ],
       "title": "İzmir ekibinde sakatlık! Çapraz bağları koptu, sezonu kapattı"
+    },
+    {
+      "ts": 1798890215.013605,
+      "kw": [
+        "arda",
+        "başakşehir",
+        "kadrosuna",
+        "kattı",
+        "stoper",
+        "ünyay"
+      ],
+      "title": "Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı"
     }
   ],
   "posted_scores": [
@@ -1326,7 +1325,7 @@
     "0912": 1798881173.2797422,
     "1942": 1798832565.8411396,
     "1039": 1798886382.3848627,
-    "1127": 1798802858.1353977,
+    "1127": 1798889267.3884106,
     "2039": 1798835981.4559784,
     "2117": 1798838296.7620347,
     "1313": 1798809250.796995,
@@ -1355,10 +1354,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798716926.1,
-        "feed"
-      ],
       [
         1798717500.7,
         "story"
@@ -1618,6 +1613,10 @@
       [
         1798887586.5,
         "story"
+      ],
+      [
+        1798890206.5,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1632,20 +1631,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "1dab9c1b7d",
+    "last_tagset": "35b4151826",
     "recent_ctas": [
-      "Spor gündemi için @mansetotesispor'u takip et.",
-      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
       "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798803160.2,
-        "08c3bbe88b2f9f11"
-      ],
       [
         1798805789.1,
         "c0c00dd3ed3ef160"
@@ -1721,6 +1716,10 @@
       [
         1798882682.8,
         "b1dc8c5d6439b4ac"
+      ],
+      [
+        1798890206.5,
+        "7f616ca251d815e9"
       ]
     ],
     "cooldown_warmup": true,
@@ -1755,13 +1754,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Real Betis, Fenerbahçeli Marco Asensio'yu kiralamak istiyor",
-      "s": "La Liga ekiplerinden Real Betis, Fenerbahçe forması giyen Marco Asensio'yu kadrosuna katmak istiyor. İspanyol kulübünün 30 yaşındaki futbolcuyu kiralama formülüyle transfer etmek istediği, ancak oyuncunun geçirdiği ameliyat ve maaşının karş",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Fenerbahçeli basketbolcu Emma Meesseman, üç ay ABD'de oynayacak",
@@ -2104,6 +2096,13 @@
       "s": "Altay'ın 20 yaşındaki futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu. Ameliyat olacak genç oyuncu sezonun kalanında forma giyemeyecek. 3'üncü Lig 2'nci Grup'ta mücadele eden Altay formasıyla ilk yarıda 17 maça çıkan sağ kanat oyuncusu",
       "c": "FUTBOL",
       "src": "AjansSpor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı",
+      "s": "Başakşehir, Galatasaray'dan genç stoper Arda Ünyay'ı kadrosuna kattı. Turuncu-lacivertli kulüp, oyuncuyla 1,5 artı 1 yıllık sözleşme imzaladı. Arda Ünyay, 2025'te transfer olduğu Galatasaray'da toplam 12 maçta forma giymişti.",
+      "c": "RESMİ TRANSFER",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -2163,8 +2162,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 65,
-      "other": 25
+      "publish": 71,
+      "other": 26
     }
   },
   "video_specials": {
@@ -2848,9 +2847,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 14,
-        "engel": 4,
-        "ikinci": 6
+        "onay": 15,
+        "engel": 5,
+        "ikinci": 7
       }
     },
     "listeler": [
@@ -2973,6 +2972,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "Altay'ın futbolcusu Mehmet Nur Kaymaz'ın çapraz bağları koptu ve sezonu kapattı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3090,7 +3094,7 @@
   "yollar_ayrildi": {
     "son": {
       "cerceve": "2027-01-01T23:41:53.658712+03:00",
-      "kesim": "2026-12-27T17:11:17.338067+03:00",
+      "kesim": "2027-01-02T14:30:17.343136+03:00",
       "poster": "2026-12-31T13:43:06.507644+03:00"
     }
   },
@@ -3189,10 +3193,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798716974.8,
-        "ok"
-      ],
       [
         1798719433.1,
         "ok"
@@ -3311,6 +3311,10 @@
       ],
       [
         1798882735.2,
+        "ok"
+      ],
+      [
+        1798890221.9,
         "ok"
       ]
     ],
@@ -3697,6 +3701,24 @@
         "s": "Süper Lig ekibi Kocaelispor, altyapısından yetişen Mehmet Altaş ve Fatihhan Demir ile 4,5 yıllık profesyonel sözleşme imzaladı. Devamı için tıklayınız",
         "src": "Sabah Spor",
         "d": "2027-01-02"
+      },
+      {
+        "t": "İstanbul Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı",
+        "s": "Trendyol Süper Lig ekiplerinden İstanbul Başakşehir, Galatasaray'ın 19 yaşındaki stoperi Arda Ünyay'ı renklerine bağladı.",
+        "src": "Anadolu Ajansı",
+        "d": "2027-01-02"
+      },
+      {
+        "t": "İstanbul Başakşehir, Arda Ünyay'ı kadrosuna kattı!",
+        "s": "Trendyol Süper Lig ekiplerinden İstanbul Başakşehir, Galatasaray'ın 19 yaşındaki stoperi Arda Ünyay'ı renklerine bağladı. Devamı için tıklayınız",
+        "src": "Sabah Spor",
+        "d": "2027-01-02"
+      },
+      {
+        "t": "Galatasaray'dan ayrıldı, Başakşehir'e imzayı attı!",
+        "s": "Galatasaray'da ilk ayrılığı resmiyet kazandı. Sarı-kırmızılıların 19 yaşındaki savunmacısı Arda Ünyay, RAMS Başakşehir'e transfer oldu.",
+        "src": "AjansSpor",
+        "d": "2027-01-02"
       }
     ]
   },
@@ -3745,11 +3767,22 @@
         "oyuncular": [
           "Umut Nayir"
         ]
+      },
+      {
+        "t": "Galatasaray'da ilk ayrılık gerçekleşti! Yeni takımı da resmen duyuruldu",
+        "s": "Galatasaray, Arda Ünyay ile yolların ayrıldığı açıkladı. Genç futbolcunun yeni takımı da belli olurken 1.5+1 yıllık sözleşmeye imza attı.",
+        "src": "NTV Spor",
+        "tier": 1,
+        "url": "https://www.ntvspor.net/futbol/galeri-galatasarayda-ilk-ayrilik-gerceklesti-yeni-takimi-da-resmen-duyuruldu-435777",
+        "d": "2027-01-02",
+        "oyuncular": [
+          "Arda Ünyay"
+        ]
       }
     ],
     "hareketler": []
   },
-  "last_music_file": "ab226a2f-8313-4a59-a2f5-9bba7ac1189a",
+  "last_music_file": "03f397b3-1c63-4104-ab4b-7e00e614bbee",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
@@ -3757,6 +3790,8 @@
     "90c5b646-ebd7-4850-8ef8-b713d87d5e9d",
     "b3867411-4fd7-4960-88f9-f6366121da1e",
     "3f4d2a02-d89b-40ff-bfc3-6eb491c07d20",
-    "ab226a2f-8313-4a59-a2f5-9bba7ac1189a"
+    "ab226a2f-8313-4a59-a2f5-9bba7ac1189a",
+    "5a84e563-c553-4710-8ab3-32828b4a6b90",
+    "03f397b3-1c63-4104-ab4b-7e00e614bbee"
   ]
 }
