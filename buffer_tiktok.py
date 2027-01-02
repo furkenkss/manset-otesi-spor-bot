@@ -201,7 +201,7 @@ _POSTS = ("query Posts($input: PostsInput!) { posts(input: $input, first: 100) "
 
 def measure(history: list) -> int:
     """Yalnız okur: TikTok gönderilerinin ölçümü, logo denemesinin iki koluyla (`tiktok_telegram.logo_mark`)."""
-    arms = {p[4]: p[2] for p in (str(k).split(":", 4) for k in history) if p[0] == "logo" and len(p) == 5}
+    marks = [p for p in (str(k).split(":", 4) for k in history) if p[0] == "logo" and len(p) == 5]
     org, channel = find_channel()
     data = _graphql(_POSTS, {"input": {"organizationId": org, "filter": {"channelIds": [channel], "status": ["sent"]}}})
     views = {}
@@ -209,7 +209,8 @@ def measure(history: list) -> int:
         node = edge.get("node") or {}
         title = str(node.get("text") or "").split("\n", 1)[0].strip()
         m = {str(x.get("type")): x.get("value") for x in node.get("metrics") or []}
-        arm = arms.get(title, "-")
+        day = str(node.get("dueAt"))[:10]  # başlık günden güne aynı olabilir (hafıza oyunu)
+        arm = next((p[2] for p in marks if p[1] == day and title.startswith(p[4].strip())), "-")
         print("TTM " + json.dumps({"gun": str(node.get("dueAt"))[:16], "logo": arm, "baslik": title[:70], "olcum": m}, ensure_ascii=False))
         if m.get("views") is not None:
             views.setdefault(arm, []).append(float(m["views"]))
