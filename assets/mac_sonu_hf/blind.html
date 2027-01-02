@@ -60,13 +60,14 @@ for(let i=0;i<5;i++) add("#slots",`<div class="a slot" style="top:${slotY(i)-6}p
 D.teams.forEach((t,i)=>{const t0=D.hookSec+i*D.each;
  add("#nows",`<div class="a now" id="n${i}"><img src="t${i}.png"><span>${esc(t.ad)}</span></div>`);
  if(i)inn("#n"+i,t0,{y:500},.45,"back.out(1.6)");else tl.fromTo("#n0",{scale:1.08},{scale:1,duration:.3,ease:"back.out(2)"},0);out("#n"+i,t0+D.each-.3,{scale:.3,y:200});
- add("#nows",`<img class="a done" id="d${i}" src="t${i}.png" style="left:${205+i*140}px">`);
- inn("#d"+i,t0+D.each-.2,{scale:0},.35,"back.out(2.5)");
+ if(i<D.teams.length-1){add("#nows",`<img class="a done" id="d${i}" src="t${i}.png" style="left:${205+i*140}px">`);
+ inn("#d"+i,t0+D.each-.2,{scale:0},.35,"back.out(2.5)");} /* sonuncusu ekranda asılı kalıyordu */
  tl.fromTo("#bar",{scaleX:1},{scaleX:0,duration:D.think,ease:"none",immediateRender:false},t0);
 });
 D.order.forEach((i,rank)=>{const t=D.teams[i];
  add("#teams",`<div class="a team" id="s${i}" style="top:${slotY(rank)-5}px"><img src="t${i}.png"><span>${esc(t.ad)}</span><em>${t.puan} P</em></div>`);
  inn("#s"+i,D.reveal+.4+(4-rank)*.35,{y:700,scale:.6},.55,"back.out(1.4)")});
+tl.fromTo("#ask",{opacity:0},{opacity:1,duration:.15,immediateRender:true},D.hookOut-.15); /* kanca kutusu yazıyı kesmesin */
 tl.to(["#ask","#bar",".done"],{opacity:0,duration:.2},D.reveal-.2);
 add("#teams",`<div class="a now" id="fin" style="height:270px"><span style="color:#e11d48">GERÇEK SIRALAMA</span>${D.cta?'<span style="font-size:44px">Kaçını doğru yere koydun?</span>':""}</div>`);
 inn("#fin",D.reveal+2.6,{scale:.4},.5,"back.out(2)");
