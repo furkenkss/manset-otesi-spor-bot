@@ -427,7 +427,8 @@
     "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806",
     "https://www.ntvspor.net/futbol/galeri-mourinho-kara-haberi-verdi-galatasaray-icin-artik-ihtimal-kalmadi-435776",
     "https://www.sozcu.com.tr/yildiz-oyuncu-galatasaray-icin-gemileri-yakti-oyle-bir-paylasim-yapti-ki-p395664",
-    "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar"
+    "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar",
+    "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773"
   ],
   "today_items": [
     {
@@ -673,6 +674,16 @@
       "link": "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar",
       "img": "https://iaaspr.tmgrup.com.tr/7617a7/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar-1798883557997.jpeg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "AVRUPA",
+      "source": "NTV Spor",
+      "title": "Jose Mourinho Endrick'in sezonu kapattığını ve Real Madrid'in transfer yapmayacağını açıkladı",
+      "title_orig": "kararı kameralar karşısında açıkladı",
+      "sum": "Real Madrid Teknik Direktörü Jose Mourinho, sakatlığı bulunan Endrick'in sezonu kapattığını duyurdu. Mourinho, ara transfer dönemi için kulüpten herhangi bir talebi olmayacağını ve Real Madrid'in transfer penceresini kapattığını belirtti. Y",
+      "link": "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773",
+      "img": "https://images.ntvspor.net/images/jose-mourinho-1-844932.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -762,15 +773,15 @@
     },
     "2027-01-02": {
       "reels": 4,
-      "posts": 4,
+      "posts": 5,
       "stories": 7,
       "breaking": 1
     }
   },
-  "last_post_iso": "2027-01-02T14:27:47.382388+03:00",
+  "last_post_iso": "2027-01-02T15:12:45.681433+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "NTV Spor",
+  "last_category": "AVRUPA",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -921,23 +932,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798805789.2627401,
-      "kw": [
-        "bakıyor",
-        "daha",
-        "dönüp",
-        "elit",
-        "girecek",
-        "gören",
-        "kategoriye",
-        "kenan",
-        "maaşı",
-        "sunduğu",
-        "yıldız"
-      ],
-      "title": "PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor! Elit kategoriye girecek"
-    },
     {
       "ts": 1798807707.3120692,
       "kw": [
@@ -1293,6 +1287,15 @@
         "sanches"
       ],
       "title": "Fenerbahçe'den Alvyn Sanches için kıran kırana pazarlık! İşte o rakamlar"
+    },
+    {
+      "ts": 1798892194.042531,
+      "kw": [
+        "kameralar",
+        "kararı",
+        "karşısında"
+      ],
+      "title": "kararı kameralar karşısında açıkladı"
     }
   ],
   "posted_scores": [
@@ -1368,7 +1371,7 @@
     "2223": 1798842223.6994364,
     "0633": 1798871624.340006,
     "0724": 1798874787.6818883,
-    "1212": 1798805561.7863986,
+    "1212": 1798891965.6879876,
     "1603": 1798819453.3006625,
     "1433": 1798814027.3352144,
     "breaking-20": 1798837012.5029523,
@@ -1643,6 +1646,10 @@
       [
         1798890906.2,
         "story"
+      ],
+      [
+        1798892193.9,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1657,20 +1664,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "35b4151826",
+    "last_tagset": "a2297e2459",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
     ],
     "recent_captions": [
-      [
-        1798805789.1,
-        "c0c00dd3ed3ef160"
-      ],
       [
         1798807700.8,
         "d7ce2eb437c7f9b2"
@@ -1746,6 +1749,10 @@
       [
         1798890206.5,
         "7f616ca251d815e9"
+      ],
+      [
+        1798892193.9,
+        "7ca0d98fd7399c5f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1780,13 +1787,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
-      "s": "Galatasaray, ara transfer döneminde hücum hattını güçlendirmek için genç futbolculara yöneldi. İsviçre ekibi Sion'da forma giyen 20 yaşındaki golcü Winsley Boteli teknik ekibin onayını alırken, kulübü oyuncu için 30 milyon euro bonservis be",
-      "c": "SÜPER LİG",
-      "src": "NTV Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Milli basketbolcu Ömer Faruk Yurtseven, 2029'a kadar PAOK'ta",
@@ -2129,6 +2129,13 @@
       "s": "Fenerbahçe, ara transfer döneminde kadrosunu güçlendirmek için Young Boys formasi giyen Alvyn Sanches'i gündemine aldı. Young Boys oyuncu için 25 milyon Euro bonservis talep ederken, sarı-lacivertlilerin 15 milyon Euro ve performansa bağlı",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Jose Mourinho Endrick'in sezonu kapattığını ve Real Madrid'in transfer yapmayacağını açıkladı",
+      "s": "Real Madrid Teknik Direktörü Jose Mourinho, sakatlığı bulunan Endrick'in sezonu kapattığını duyurdu. Mourinho, ara transfer dönemi için kulüpten herhangi bir talebi olmayacağını ve Real Madrid'in transfer penceresini kapattığını belirtti. Y",
+      "c": "AVRUPA",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2188,8 +2195,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 76,
-      "other": 28
+      "publish": 80,
+      "other": 29
     }
   },
   "video_specials": {
@@ -2873,9 +2880,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 16,
+        "onay": 17,
         "engel": 6,
-        "ikinci": 9
+        "ikinci": 10
       }
     },
     "listeler": [
@@ -3008,6 +3015,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "İddia: Fenerbahçe, Alvyn Sanches için 15 milyon Euro ve bonus teklif etmeye hazırlanırken Young Boys 25 milyon Euro istiyor"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Jose Mourinho Endrick'in sezonu kapattığını ve Real Madrid'in transfer yapmayacağını açıkladı"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3017,10 +3029,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798803205.3,
-        "1228782033055549"
-      ],
       [
         1798805821.9,
         "3969967923141173"
@@ -3040,6 +3048,10 @@
       [
         1798882728.3,
         "2409324863182342"
+      ],
+      [
+        1798892226.2,
+        "2283038262642579"
       ]
     ]
   },
@@ -3346,6 +3358,10 @@
       ],
       [
         1798890221.9,
+        "ok"
+      ],
+      [
+        1798892228.7,
         "ok"
       ]
     ],
