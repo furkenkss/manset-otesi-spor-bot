@@ -813,7 +813,7 @@
     "2027-01-02": {
       "reels": 7,
       "posts": 6,
-      "stories": 9,
+      "stories": 10,
       "breaking": 2
     }
   },
@@ -966,22 +966,12 @@
       "story_mac|23:00|toulouse|angers",
       "story_mac|23:00|troyes|stade rennais",
       "matchday",
-      "daily_fixture_noon"
+      "daily_fixture_noon",
+      "nba_fixture_night"
     ]
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798816907.299634,
-      "kw": [
-        "barcelona",
-        "başantrenörlüğe",
-        "galbiati",
-        "getirildi",
-        "paolo"
-      ],
-      "title": "Barcelona'da başantrenörlüğe, Paolo Galbiati getirildi"
-    },
     {
       "ts": 1798817505.8989549,
       "kw": [
@@ -1395,7 +1385,7 @@
     "0612": 1798870377.5110848,
     "1242": 1798893797.7959268,
     "1512": 1798902780.33144,
-    "1524": 1798817088.158957,
+    "1524": 1798903492.3284504,
     "breaking-16": 1798822611.2412853,
     "1642": 1798821771.5855277,
     "0742": 1798875779.9992204,
@@ -1433,10 +1423,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798730848.0,
-        "story"
-      ],
       [
         1798733350.7,
         "feed"
@@ -1696,6 +1682,10 @@
       [
         1798902997.9,
         "feed"
+      ],
+      [
+        1798903724.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -2245,8 +2235,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 109,
-      "other": 39
+      "publish": 113,
+      "other": 40
     }
   },
   "video_specials": {
@@ -2940,9 +2930,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 24,
+        "onay": 25,
         "engel": 8,
-        "ikinci": 18
+        "ikinci": 19
       }
     },
     "listeler": [
@@ -2987,6 +2977,21 @@
           "torinoveneziatorinovenezia",
           "toulouseangerstoulouseangers",
           "troyesstaderennaistroyesstaderennais"
+        ]
+      },
+      {
+        "gun": "2027-01-02",
+        "maclar": [
+          "bostoncelticsportlandtrailblazersbostoncelticsportlandtrailblazers",
+          "brooklynnetsgoldenstatewarriorsbrooklynnetsgoldenstatewarriors",
+          "clevelandcavalierscharlottehornetsclevelandcavalierscharlottehornets",
+          "dallasmavericksatlantahawksdallasmavericksatlantahawks",
+          "losangeleslakerschicagobullslosangeleslakerschicagobulls",
+          "miamiheatneworleanspelicansmiamiheatneworleanspelicans",
+          "minnesotatimberwolvesındianapacersminnesotatimberwolvesindianapacers",
+          "newyorkknicksdenvernuggetsnewyorkknicksdenvernuggets",
+          "sacramentokingsphoenixsunssacramentokingsphoenixsuns",
+          "utahjazzoklahomacitythunderutahjazzoklahomacitythunder"
         ]
       }
     ],
@@ -3115,6 +3120,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Kasımpaşa teknik direktörlüğüne Nicky Hayen getirildi"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": ""
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
