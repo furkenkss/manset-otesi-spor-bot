@@ -429,7 +429,8 @@
     "https://www.sozcu.com.tr/yildiz-oyuncu-galatasaray-icin-gemileri-yakti-oyle-bir-paylasim-yapti-ki-p395664",
     "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar",
     "https://www.ntvspor.net/futbol/galeri-jose-mourinho-real-madrid-icin-aldigi-flas-karari-kameralar-karsisinda-acikladi-435773",
-    "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu"
+    "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu",
+    "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971"
   ],
   "today_items": [
     {
@@ -695,6 +696,14 @@
       "link": "https://www.aspor.com.tr/galatasaray/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu",
       "img": "https://iaaspr.tmgrup.com.tr/74a5a6/1200/1200/134/0/667/532?u=https://iaspr.tmgrup.com.tr/2027/01/02/dev-kulupten-osimhene-rekor-teklif-italyan-basini-duyurdu-1798891229747.jpeg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "FUTBOL",
+      "source": "Anadolu Ajansı",
+      "title": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu",
+      "sum": "İspanyol teknik direktör Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu. Benitez, yeni takımıyla ilk maçına 6 Ocak Çarşamba günü Coventry City karşısında çıkacak. Deneyimli çalıştırıcı, kulübü ileriye taşımak için oyuncular, tek",
+      "link": "https://www.aa.com.tr/tr/spor/rafael-benitez-ipswich-townin-yeni-teknik-direktoru-oldu/4179971",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -785,14 +794,14 @@
     "2027-01-02": {
       "reels": 5,
       "posts": 5,
-      "stories": 7,
+      "stories": 8,
       "breaking": 1
     }
   },
   "last_post_iso": "2027-01-02T15:43:17.791622+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "A Spor",
-  "last_category": "SÜPER LİG",
+  "last_source": "Anadolu Ajansı",
+  "last_category": "FUTBOL",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -943,19 +952,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798809556.8474674,
-      "kw": [
-        "basketbolcu",
-        "childress",
-        "eski",
-        "hidayet",
-        "josh",
-        "türkoğlu",
-        "övgü"
-      ],
-      "title": "ABD'li eski basketbolcu Josh Childress'tan Hidayet Türkoğlu'na övgü"
-    },
     {
       "ts": 1798810324.0380845,
       "kw": [
@@ -1307,6 +1303,18 @@
         "teklif"
       ],
       "title": "Dev kulüpten Osimhen'e rekor teklif! İtalyan basını duyurdu"
+    },
+    {
+      "ts": 1798895991.6970072,
+      "kw": [
+        "benitez",
+        "direktörü",
+        "ipswich",
+        "rafael",
+        "teknik",
+        "town"
+      ],
+      "title": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu"
     }
   ],
   "posted_scores": [
@@ -1368,7 +1376,7 @@
     "1127": 1798889267.3884106,
     "2039": 1798835981.4559784,
     "2117": 1798838296.7620347,
-    "1313": 1798809250.796995,
+    "1313": 1798895650.4832196,
     "breaking-08": 1798880208.0388446,
     "0924": 1798881885.9349902,
     "breaking-10": 1798887412.676783,
@@ -1394,10 +1402,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798723038.3,
-        "story"
-      ],
       [
         1798724063.3,
         "feed"
@@ -1657,6 +1661,10 @@
       [
         1798894027.8,
         "feed"
+      ],
+      [
+        1798895991.4,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1798,13 +1806,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Fenerbahçe, Antalya kampında hazırlıklarını sürdürdü",
-      "s": "Fenerbahçe, Trendyol Süper Lig'e verilen arada hazırlıklarına Antalya'da devam etti. Teknik direktör Emre Belözoğlu yönetimindeki antrenman; koşu, ısınma, çabukluk, pas ve bireysel çalışmalarla tamamlandı. Takım, hazırlıklarına yarın devam",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Arsenal'den Max Dowman'a uzun süreli sözleşme",
@@ -2147,6 +2148,13 @@
       "s": "İtalyan basınına göre Fransız kulübü PSG, Galatasaray'ın golcüsü Victor Osimhen için 90 milyon euro bütçe ayırmayı planlıyor. Oyuncu transfer halinde Türkiye'den en pahalıya yurt dışına transfer olan futbolcu olabilir.",
       "c": "SÜPER LİG",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu",
+      "s": "İspanyol teknik direktör Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu. Benitez, yeni takımıyla ilk maçına 6 Ocak Çarşamba günü Coventry City karşısında çıkacak. Deneyimli çalıştırıcı, kulübü ileriye taşımak için oyuncular, tek",
+      "c": "FUTBOL",
+      "src": "Anadolu Ajansı"
     }
   ],
   "meta_api_calls": {
@@ -2206,8 +2214,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 84,
-      "other": 31
+      "publish": 88,
+      "other": 32
     }
   },
   "video_specials": {
@@ -2891,9 +2899,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 18,
+        "onay": 19,
         "engel": 6,
-        "ikinci": 11
+        "ikinci": 12
       }
     },
     "listeler": [
@@ -3036,6 +3044,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "İddia: PSG, Victor Osimhen için 90 milyon euro teklif hazırlıyor"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "Rafael Benitez, Ipswich Town'ın yeni teknik direktörü oldu"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
