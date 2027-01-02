@@ -194,7 +194,7 @@ _NEWS = [(n, n, "futbol") for n in (
     "Giresunspor",
     "Real Madrid", "Barcelona", "Atletico Madrid", "Athletic Bilbao", "Villarreal", "Real Sociedad", "Real Betis",
     "Manchester City", "Manchester United", "Liverpool", "Arsenal", "Chelsea", "Tottenham", "Newcastle United", "Newcastle",
-    "Aston Villa", "Everton", "West Ham", "Nottingham Forest", "Crystal Palace",
+    "Aston Villa", "Everton", "Leeds United", "Norwich City", "West Ham", "Nottingham Forest", "Crystal Palace",
     "Bayern Münih", "Bayern Munich", "Bayern", "Borussia Dortmund", "Dortmund", "Bayer Leverkusen", "Leverkusen",
     "Eintracht Frankfurt", "RB Leipzig", "Borussia Mönchengladbach",
     "Juventus", "Inter Miami", "Inter", "Milan", "Napoli", "Roma", "Lazio", "Atalanta", "Fiorentina",
@@ -210,7 +210,8 @@ _NEWS += [(n, full, "nba") for n, full in (
     ("Cleveland Cavaliers", "Cleveland Cavaliers"), ("Cavaliers", "Cleveland Cavaliers"),
     ("Minnesota Timberwolves", "Minnesota Timberwolves"), ("Timberwolves", "Minnesota Timberwolves"),
     ("Oklahoma City Thunder", "Oklahoma City Thunder"), ("Miami Heat", "Miami Heat"), ("Chicago Bulls", "Chicago Bulls"),
-    ("Phoenix Suns", "Phoenix Suns"), ("San Antonio Spurs", "San Antonio Spurs"), ("Philadelphia 76ers", "Philadelphia 76ers"),
+    ("Phoenix Suns", "Phoenix Suns"), ("San Antonio Spurs", "San Antonio Spurs"), ("San Antonio", "San Antonio Spurs"),
+    ("Washington Wizards", "Washington Wizards"), ("Wizards", "Washington Wizards"), ("Philadelphia 76ers", "Philadelphia 76ers"),
     ("Orlando Magic", "Orlando Magic"), ("Toronto Raptors", "Toronto Raptors"), ("Sacramento Kings", "Sacramento Kings"),
     ("Atlanta Hawks", "Atlanta Hawks"), ("Brooklyn Nets", "Brooklyn Nets"), ("Detroit Pistons", "Detroit Pistons"))]
 _NEWS_MAP = {fold(n): (full, sp) for n, full, sp in _NEWS}

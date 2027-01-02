@@ -49,4 +49,20 @@ def cand(title, summary, source, score):
 other = cand("Fenerbahçe'de Talisca antrenmana döndü", "Fenerbahçe'de sakatlığı geçen Talisca bugün takımla birlikte çalıştı.", "NTV Spor", 90)
 pick = bot.pick_verified_article([cand(*ASPOR, "A Spor", 121), other], "", "", [SOZCU], [])
 assert pick and pick["source"] == "NTV Spor", pick
+
+# 2.01.2027: Leeds 3-1 Everton hem "Gecenin sonuçları"nda hem ayrı haberde çıktı
+R = [{"home": "Leeds United", "away": "Everton", "hs": "3", "as": "1"}, {"home": "Manchester City", "away": "Chelsea", "hs": 2, "as": 0}]
+assert ao.shared_result("Leeds United yeni yıla galibiyetle başladı: Leeds United 3-1 Everton", R)
+assert ao.shared_result("Chelsea, Manchester City'ye 0-2 yenildi", R)
+assert not ao.shared_result("Leeds United, Everton'dan Alcaraz'ı istiyor", R)  # skor yok: ayrı haber
+assert not ao.shared_result("Leeds United 3-1 kazandı, sıradaki rakip Arsenal", R)
+assert not ao.shared_result("Galatasaray 3-1 Everton", R)
+leeds = dict(cand("Leeds United yeni yıla galibiyetle başladı: Leeds United 3-1 Everton", "Maç sonucu: Leeds United 3-1 Everton.", "NTV Spor", 117), link="https://x/leeds")
+data = {"urls": [], "today_items": [], "recent_topics": [], "shared_results": [dict(R[0], ts=time.time())]}
+bot._spor_metin_hazirla, bot.save_posted, bot.enrich_summary_from_url = (lambda *a, **k: True), (lambda d: None), (lambda link, s, title="": s)
+from datetime import datetime  # noqa: E402
+got = bot._pick_prepared([leeds, other], data, datetime.now(bot.TR_TZ), first=leeds)
+assert got and got["source"] == "NTV Spor" and "Talisca" in got["title"], got
+data["shared_results"][0]["ts"] -= 90000
+assert bot._pick_prepared([leeds], data, datetime.now(bot.TR_TZ), first=leeds) is leeds  # 24 saat sonra engellemez
 print("ayni_olay: tamam")

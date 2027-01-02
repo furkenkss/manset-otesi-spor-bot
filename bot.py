@@ -1515,7 +1515,7 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
         return ""
     cleaned = re.sub(r"\s+", " ", CAPTION_BOILERPLATE_RE.sub("", strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(text))))).strip()
     if cleaned.endswith(("...", "…")):
-        m = re.match(r"^(.*[.!?])\s+[^.!?]+(?:\.{3}|…)$", cleaned)
+        m = re.match(r"^(.*(?<!\d)[.!?])\s+[^.!?]+(?:\.{3}|…)$", cleaned)
         if m:
             cleaned = m.group(1).strip()
 
@@ -1549,7 +1549,7 @@ def fit_clean_summary(text: str, max_chars: int = 240, wrap_width: int = 42, max
     return ""
     cleaned = re.sub(r"\s+", " ", strip_agency_boilerplate(strip_ui_junk(deep_unescape_html(text)))).strip()
     if cleaned.endswith(("...", "…")):
-        m = re.match(r"^(.*[.!?])\s+[^.!?]+(?:\.{3}|…)$", cleaned)
+        m = re.match(r"^(.*(?<!\d)[.!?])\s+[^.!?]+(?:\.{3}|…)$", cleaned)
         if m:
             cleaned = m.group(1).strip()
 
@@ -1628,7 +1628,7 @@ def save_posted(data: dict):
     iddia_karnesi.harvest(data, datetime.now(TR_TZ))  # today_items kırpılmadan önce
     transfer_panosu.harvest(data, datetime.now(TR_TZ))
     data["urls"] = data["urls"][-500:]
-    data["today_items"] = data["today_items"][-20:]
+    data["today_items"] = data["today_items"][-30:]  # 20 kayıt 19 saate yetiyordu, aynı haber ertesi sabah yeniden çıktı (2.01.2027)
     try:
         import weekly_quiz
         weekly_quiz.harvest(data)
@@ -4201,6 +4201,9 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
             post_ok = bool(publish_feed_post(urls[0], caption))
         _ARMED_SPECIAL.clear()
         if post_ok:
+            # Aynı maç sonra ayrı haber olarak çıkmasın (_pick_prepared okur)
+            data["shared_results"] = [{"ts": time.time(), "home": m["home"], "away": m["away"], "hs": m["home_score"], "as": m["away_score"]}
+                                      for _t, ms in sections for m in ms]
             _special_post_done(data, done, "daily_scores", count_key, True)
             if standings_path:
                 done.append("standings_daily")
@@ -8353,6 +8356,13 @@ def _pick_prepared(pool: list, data: dict, now_tr: datetime, tried: set | None =
         if _spor_metin_hazirla(art, data, now_tr):
             if art.get("score_enriched") and _is_duplicate_event_24h(art.get("title", ""), art.get("summary", ""), data.get("today_items", [])):
                 print(f"[SPOR-METIN] Skorlu başlık bugün paylaşılanla aynı olay, atlandı: {art.get('title','')[:70]}")
+                data["urls"].append(art["link"])
+                save_posted(data)
+                art = None
+                continue
+            listed = ayni_olay.shared_result(art.get("title", ""), [m for m in data.get("shared_results", []) if m["ts"] > time.time() - 86400])
+            if listed:
+                print(f"[AYNI OLAY] Bu sonuç gecenin sonuçlarında paylaşıldı, atlandı: {listed}")
                 data["urls"].append(art["link"])
                 save_posted(data)
                 art = None
