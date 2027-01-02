@@ -9,6 +9,11 @@ assert not isimsiz.valid_hook("Emekliye yüzde 40 zam", TEXT, "x")  # metinde ol
 assert not isimsiz.valid_hook("Ankara'da okullar tatil", TEXT, "x")  # metinde olmayan ad
 assert not isimsiz.valid_hook("Okullar tatil mi?", TEXT, "x")
 assert not isimsiz.valid_hook("Tatil", TEXT, "x")
+# 2.01.2027: büyük harfli yabancı ad Türkçe ı ile okunup reddediliyordu
+SPOR = "Galatasaray, George Ilenikhena'yı istiyor. Leeds United, Everton'ı 3-1 yendi. Muhsin Avcı vefat etti."
+assert isimsiz.valid_hook("LEEDS UNITED 3-1 EVERTON", SPOR, "x") == "LEEDS UNITED 3-1 EVERTON"
+assert isimsiz.valid_hook("GALATASARAY ILENIKHENA'YI İSTİYOR", SPOR, "x")
+assert not isimsiz.valid_hook("MUHSİN AVCİ VEFAT ETTİ", SPOR, "x")  # yanlış yazım yine reddedilir
 assert isimsiz.valid_hook("Okullar tatil edildi", TEXT, "İddia: okullar").startswith("İDDİA: ")
 
 # kanca varsa ilk kare onu, yoksa başlığın tamamını çizer; video üstünde zemin yok

@@ -770,10 +770,12 @@ def valid_hook(hook: str, text: str, title: str) -> str:
         return ""
     if _hides(hook) or _desks.SENSATIONAL_RE.search(hook) or not _nh._numbers(hook) <= _nh._numbers(text):
         return ""
-    low = _nh._tr_lower(text)
+    low, low_en = _nh._tr_lower(text), text.replace("İ", "i").lower()
     for word in words:
-        stem = _nh._tr_lower(re.split("['’]", word)[0]).strip("\"“”.,:;()%")
-        if len(stem) >= 3 and stem[:max(4, len(stem) - 3)] not in low:
+        core = re.split("['’]", word)[0].strip("\"“”.,:;()%")
+        # Yabancı adda büyük I noktalı i'dir (2.01.2027: "UNITED", "ILENIKHENA" metinde bulunamadı, kanca reddedildi)
+        cut = max(4, len(core) - 3)
+        if len(core) >= 3 and _nh._tr_lower(core)[:cut] not in low and not ("I" in core and core.replace("İ", "i").lower()[:cut] in low_en):
             return ""
     if "iddia" in _nh._tr_lower(title) and "iddia" not in _nh._tr_lower(hook):
         hook = f"İDDİA: {hook}"  # söylenti kancada kesin bilgi gibi durmasın
