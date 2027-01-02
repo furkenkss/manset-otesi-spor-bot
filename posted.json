@@ -415,7 +415,12 @@
     "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahcede-folarin-balogun-transferi-icin-geri-sayim-basladi",
     "https://www.aa.com.tr/tr/spor/galatasaray-baris-alper-yilmaz-ile-ilgili-keciorengucu-yonetimiyle-gorustu/4179383",
     "https://www.aa.com.tr/tr/spor/galatasaray-baris-alper-yilmaz-ile-ilgili-keciorengucu-yonetimiyle-gorustu/4179383",
-    "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-21-sayi-attigi-macta-maverickse-yenildi-/4179291"
+    "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-21-sayi-attigi-macta-maverickse-yenildi-/4179291",
+    "https://www.cnnturk.com/spor/futbol/baris-alper-yilmazin-transferinde-surpriz-gelisme-dursun-ozbek-ile-gorustuklerini-acikladi-3520087",
+    "https://www.sozcu.com.tr/galatasaray-baris-alper-yilmaz-icin-gorustu-baskan-ilk-kez-acikladi-p395641",
+    "https://www.aspor.com.tr/fenerbahce/2027/01/02/lukaku-fenerbahceden-ayriliyor-mu-menajerinden-transfer-aciklamasi",
+    "https://www.ntvspor.net/futbol/galeri-ve-cska-ile-galatasaray-arasindaki-kislyak-gorusmelerinde-beklenen-oldu-435758",
+    "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762"
   ],
   "today_items": [
     {
@@ -614,6 +619,16 @@
       "sum": "Rockets'ta Alperen Şengün, 21 sayı, 7 ribaunt, 3 asist, 1 blokla takımının en skorer oyuncusu oldu. Batı Konferansı'nda 4. sıraya gerileyen Rockets, üst üste 4. mağlubiyetini yaşadı. Üst üste 6. maçını kazanarak Batı Konferansı'nda 3. sıray",
       "link": "https://www.aa.com.tr/tr/spor/nbade-rockets-alperen-sengunun-21-sayi-attigi-macta-maverickse-yenildi-/4179291",
       "d": "2027-01-02"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "Galatasaray'ın kiralık sözleşmesi biten futbolcusu Carlos Cuesta takıma geri döndü",
+      "title_orig": "Galatasaraylıların varlığını bile unuttuğu futbolcu 16 ay sonra geri döndü!",
+      "sum": "Galatasaray'ın 1 Eylül 2025'ten bu yana Brezilya ekibi Vasco da Gama'da kiralık olarak forma giyen futbolcusu Carlos Cuesta, sözleşmesinin tamamlanmasıyla 1 Ocak itibarıyla kulübüne geri döndü. Kalçasındaki sakatlık nedeniyle eylül ayından ",
+      "link": "https://www.ntvspor.net/futbol/galeri-galatasaraylilarin-varligini-bile-unuttugu-futbolcu-16-ay-sonra-geri-dondu-435762",
+      "img": "https://images.ntvspor.net/images/cuesta-3-606571.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -702,16 +717,16 @@
       "breaking": 1
     },
     "2027-01-02": {
-      "reels": 2,
+      "reels": 3,
       "posts": 4,
       "stories": 5,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-02T10:26:27.259528+03:00",
+  "last_post_iso": "2027-01-02T12:24:45.929491+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "NBA",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -862,16 +877,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798795834.9605155,
-      "kw": [
-        "forma",
-        "geliş",
-        "numarası",
-        "saati"
-      ],
-      "title": "İşte geliş saati ve forma numarası"
-    },
     {
       "ts": 1798800176.8254046,
       "kw": [
@@ -1210,6 +1215,19 @@
         "şengün"
       ],
       "title": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi"
+    },
+    {
+      "ts": 1798882692.617723,
+      "kw": [
+        "bile",
+        "döndü",
+        "futbolcu",
+        "galatasaraylıların",
+        "geri",
+        "unuttuğu",
+        "varlığını"
+      ],
+      "title": "Galatasaraylıların varlığını bile unuttuğu futbolcu 16 ay sonra geri döndü!"
     }
   ],
   "posted_scores": [
@@ -1273,7 +1291,7 @@
     "2117": 1798838296.7620347,
     "1313": 1798809250.796995,
     "breaking-08": 1798880208.0388446,
-    "0924": 1798795513.0336986,
+    "0924": 1798881885.9349902,
     "breaking-10": 1798801009.1500435,
     "1139": 1798803584.6994545,
     "breaking-12": 1798808224.1107783,
@@ -1297,10 +1315,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798709373.8,
-        "feed"
-      ],
       [
         1798714077.2,
         "story"
@@ -1556,6 +1570,10 @@
       [
         1798881679.0,
         "story"
+      ],
+      [
+        1798882682.8,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1570,20 +1588,16 @@
       "usage": 35,
       "total": 100
     },
-    "last_tagset": "2077d0d602",
+    "last_tagset": "1dab9c1b7d",
     "recent_ctas": [
-      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
-      "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et.",
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet."
+      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
+      "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et."
     ],
     "recent_captions": [
-      [
-        1798795827.7,
-        "deab41e93f34a0fe"
-      ],
       [
         1798803160.2,
         "08c3bbe88b2f9f11"
@@ -1659,6 +1673,10 @@
       [
         1798875073.4,
         "932b9675a37f88a8"
+      ],
+      [
+        1798882682.8,
+        "b1dc8c5d6439b4ac"
       ]
     ],
     "cooldown_warmup": true,
@@ -1693,13 +1711,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Kocaelispor, Muharrem Cinan ile yollarını ayırdı",
-      "s": "Kocaelispor, sol bek Muharrem Cinan ile sözleşmesini karşılıklı olarak feshetti. Yapılan açıklamaya göre Muharrem Cinan kulübe net 4 milyon TL fesih bedeli ödeyecek. Futbolcu ayrıca 3 milyon 500 bin TL tutarındaki maaş ve maç başı alacaklar",
-      "c": "SÜPER LİG",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Başakşehir'in yeni isim sponsoru YKT Filo oldu",
@@ -2042,6 +2053,13 @@
       "s": "Rockets'ta Alperen Şengün, 21 sayı, 7 ribaunt, 3 asist, 1 blokla takımının en skorer oyuncusu oldu. Batı Konferansı'nda 4. sıraya gerileyen Rockets, üst üste 4. mağlubiyetini yaşadı. Üst üste 6. maçını kazanarak Batı Konferansı'nda 3. sıray",
       "c": "NBA",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "Galatasaray'ın kiralık sözleşmesi biten futbolcusu Carlos Cuesta takıma geri döndü",
+      "s": "Galatasaray'ın 1 Eylül 2025'ten bu yana Brezilya ekibi Vasco da Gama'da kiralık olarak forma giyen futbolcusu Carlos Cuesta, sözleşmesinin tamamlanmasıyla 1 Ocak itibarıyla kulübüne geri döndü. Kalçasındaki sakatlık nedeniyle eylül ayından",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2101,8 +2119,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 50,
-      "other": 21
+      "publish": 54,
+      "other": 22
     }
   },
   "video_specials": {
@@ -2786,9 +2804,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 11,
-        "engel": 2,
-        "ikinci": 2
+        "onay": 12,
+        "engel": 4,
+        "ikinci": 4
       }
     },
     "listeler": [
@@ -2896,6 +2914,11 @@
         "gun": "2027-01-02",
         "grup": "story",
         "baslik": "NBA'de Rockets, Alperen Şengün'ün 21 sayı attığı maçta Mavericks'e yenildi"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "Galatasaray'ın kiralık sözleşmesi biten futbolcusu Carlos Cuesta takıma geri döndü"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2905,10 +2928,6 @@
     "token_fp": "eee0586abd4e",
     "notified_at": 1798025432.3,
     "log": [
-      [
-        1798795871.6,
-        "1692590386239068"
-      ],
       [
         1798803205.3,
         "1228782033055549"
@@ -2928,6 +2947,10 @@
       [
         1798814667.9,
         "1944144930362157"
+      ],
+      [
+        1798882728.3,
+        "2409324863182342"
       ]
     ]
   },
@@ -3113,10 +3136,6 @@
     "notified_at": 0,
     "log": [
       [
-        1798709416.2,
-        "ok"
-      ],
-      [
         1798716974.8,
         "ok"
       ],
@@ -3234,6 +3253,10 @@
       ],
       [
         1798875077.9,
+        "ok"
+      ],
+      [
+        1798882735.2,
         "ok"
       ]
     ],
@@ -3608,6 +3631,12 @@
         "s": "Fenerbahçe ile de anılan 20 yaşındaki Brezilyalı André, 13 milyon euroluk anlaşmayla Napoli'ye imza attı. Genç yıldızla 5,5 yıllık sözleşme yapıldı.",
         "src": "AjansSpor",
         "d": "2026-12-31"
+      },
+      {
+        "t": "Kocaelispor, Fatihhan Demir ile profesyonel sözleşme imzaladı!",
+        "s": "Süper Lig takımlarından Kocaelispor, Fatihhan Demir ile profesyonel sözleşme imzaladı.",
+        "src": "AjansSpor",
+        "d": "2027-01-02"
       }
     ]
   },
@@ -3660,11 +3689,14 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "90c5b646-ebd7-4850-8ef8-b713d87d5e9d",
+  "last_music_file": "ab226a2f-8313-4a59-a2f5-9bba7ac1189a",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
     "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
     "2373aad8-b599-490e-9dee-1e8a2d29e4b4",
-    "90c5b646-ebd7-4850-8ef8-b713d87d5e9d"
+    "90c5b646-ebd7-4850-8ef8-b713d87d5e9d",
+    "b3867411-4fd7-4960-88f9-f6366121da1e",
+    "3f4d2a02-d89b-40ff-bfc3-6eb491c07d20",
+    "ab226a2f-8313-4a59-a2f5-9bba7ac1189a"
   ]
 }
