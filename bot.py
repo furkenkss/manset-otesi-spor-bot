@@ -3654,6 +3654,8 @@ def superlig_reel_takes_fixture(done_specials: list, now_tr: datetime) -> bool:
     Reels üretilemediyse ya da pencere kapandıysa Süper Lig carousel'de kalır (fikstürden düşmesin)."""
     if SUPERLIG_FIXTURE_REEL_KEY in done_specials:
         return True
+    if deneme_haftasi.active(now_tr):  # bu hafta fikstür videosu yok, Süper Lig listede kalır
+        return False
     return SUPERLIG_FIXTURE_REEL_FAIL not in done_specials and now_tr.hour <= 14
 
 
@@ -3691,7 +3693,7 @@ def superlig_fixture_caption(rows: list, now_tr: datetime) -> str:
 def try_superlig_fixture_reel(now_tr: datetime, data: dict) -> bool:
     """Reels turunda (09-14 TSİ) bugünün Süper Lig maçlarını animasyonlu Reels olarak bir kez yayınlar.
     Maç yoksa ya da video üretilemezse False: tur normal akışla sürer (üretilemezse Süper Lig carousel'de kalır)."""
-    if not (9 <= now_tr.hour <= 14):
+    if not (9 <= now_tr.hour <= 14) or deneme_haftasi.active(now_tr):  # deneme haftasında fikstür yalnız Story
         return False
     day = now_tr - timedelta(hours=4)
     today_key = day.strftime("%Y-%m-%d")
