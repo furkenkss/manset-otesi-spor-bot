@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'tiktok = sıradaki video; hepsi = yalnız denemede her türden bir video; baglanti = Buffer kontrolü (yayın yok)'
+        description: 'tiktok = sıradaki video; hepsi = yalnız denemede her türden bir video; baglanti = Buffer kontrolü, olcum = izlenmeler (yayın yok)'
         required: false
         default: 'tiktok'
         type: choice
@@ -14,6 +14,7 @@ on:
           - tiktok
           - hepsi
           - baglanti
+          - olcum
       gecmis:
         description: 'YouTube''da çıkmış içeriklerin anahtarları, virgülle (career:.., quiz:.., match:..)'
         required: false
@@ -82,8 +83,15 @@ jobs:
           python3 x_paylasim.py --kontrol || true  # bağlı bütün kanalları da listeler
           python3 buffer_tiktok.py --kontrol
 
+      - name: TikTok izlenmeleri (yalnız okur)
+        if: inputs.mode == 'olcum'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_HANDLE: ${{ vars.BUFFER_TIKTOK_HANDLE }}
+        run: python3 buffer_tiktok.py --olcum
+
       - name: Deneme
-        if: inputs.dry_run && inputs.mode != 'baglanti'
+        if: inputs.dry_run && inputs.mode != 'baglanti' && inputs.mode != 'olcum'
         env:
           MODE: ${{ inputs.mode }}
           GECMIS: ${{ inputs.gecmis }}
@@ -109,7 +117,7 @@ jobs:
           python3 -c "import os, dry_run; print(*dry_run.publish_outputs(os.environ['GITHUB_REPOSITORY'], 'dryrun-tiktok'), sep='\n')"
 
       - name: Üret ve gönder
-        if: ${{ !inputs.dry_run && inputs.mode != 'baglanti' }}
+        if: ${{ !inputs.dry_run && inputs.mode != 'baglanti' && inputs.mode != 'olcum' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -123,7 +131,7 @@ jobs:
         run: python3 tiktok_telegram.py --slot "$SLOT" --gecmis "$GECMIS"
 
       - name: Tekrar önleyici geçmişi kaydet
-        if: always() && !inputs.dry_run && inputs.mode != 'baglanti'
+        if: always() && !inputs.dry_run && inputs.mode != 'baglanti' && inputs.mode != 'olcum'
         run: |
           [ -f .tiktok_history.json ] || exit 0
           git config user.name "github-actions[bot]"

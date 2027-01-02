@@ -8,12 +8,13 @@ daha önce gitmiş içerik ve logo bilmecesi yerine başka bir oyun videosu gide
 ya da yayın kesin olarak olmadıysa furkan elle yükler: iki mesaj gider, video ve kopyalanmaya hazır açıklama. İçerik `shorts_oyun.pick_game`'den gelir,
 tekrar kilidi Shorts'tan ayrıdır (`.tiktok_history.json`). Göndermeden önce son mp4 ve açıklama Shorts Denetçisi'nden
 (`shorts_denetim.audit`) geçer; hatalı video gitmez, başka içerikle yenisi üretilir.
-Özgünlük (furkan 22.12.2026, 0 izlenme sonrası): TikTok videosunda kulüp logosu yok (`shorts_oyun.logos_off`), logo
-bilmecesi TikTok'a gelmez, her videoya Türkçe spiker yorumu eklenir (`tiktok_ozgun`). Kullanım: python3 tiktok_telegram.py [--short META | --gecmis ANAHTAR] [--dry-run DİZİN]
+Özgünlük (furkan 22.12.2026, 0 izlenme sonrası): TikTok videosu logosuz çizilirdi (`shorts_oyun.logos_off`). Logo denemesi
+(furkan 2.01.2027, `LOGO_TEST`): videolar sırayla bir logolu bir logosuz; logo bilmecesi ve hafıza oyunu hep logolu. Her videoya Türkçe spiker yorumu eklenir (`tiktok_ozgun`). Kullanım: python3 tiktok_telegram.py [--short META | --gecmis ANAHTAR] [--dry-run DİZİN]
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -47,8 +48,11 @@ SCALE_W, SCALE_H, OFF_X, OFF_Y = 928, 1650, 24, 200
 MAX_BYTES = 48 * 1024 * 1024  # Telegram Bot API sınırı 50 MB
 MAX_TRIES = 3
 MAX_TAGS = 5  # TikTok gönderi başına en çok 5 etiket kabul ediyor
-# Logo bilmecesi başkasına ait armayı videonun konusu yapar; TikTok bunu özgün saymıyor (Bütünlük ve Özgünlük)
-KINDS = tuple(k for k in shorts_oyun.GAMES if k != "logoquiz")
+# Logo denemesi (furkan 2.01.2027: "logo kullansak hâlâ izlenme az olur mu, test edelim"). False: eski düzen, hepsi logosuz
+LOGO_TEST = True
+LOGO_ALWAYS = ("logoquiz", "memory")  # konusu logo olan oyun logosuz anlamsız
+LOGO_NEVER = ("rules",)  # kulüp içermez, karşılaştırmaya girmez
+KINDS = shorts_oyun.GAMES if LOGO_TEST else tuple(k for k in shorts_oyun.GAMES if k != "logoquiz")
 NO_VOICE_NOTE = "\nBu videoda yorum sesi yok: Gemini ses kotası dolmuştu."
 VIDEO_NOTE = ("🎵 Yeni TikTok videon hazır. Açıklaması bir sonraki mesajda.\n"
               "Yüklerken TikTok'un kendi seslerinden birini ekleyip sesini kısık tutarsan dağıtıma yardım eder.")
@@ -167,14 +171,34 @@ def short_caption_item(kind: str, item: dict) -> dict:
             "hashtags": ["#SporQuiz", "#Spor", "#Futbol" if not item.get("basket") else "#Basketbol"]}
 
 
+def with_logo(item: dict, history) -> bool:
+    """Bu video logolu mu? Karşılaştırılan türlerde son videonun tersi; kayıt `logo:GÜN:evet|hayir:TÜR:BAŞLIK`."""
+    kind = item.get("type")
+    if not LOGO_TEST or kind in LOGO_ALWAYS:
+        return LOGO_TEST
+    last = next((p for p in (str(k).split(":", 4) for k in reversed(history or ()))
+                 if p[0] == "logo" and len(p) == 5 and p[3] not in LOGO_ALWAYS), None)
+    return not last or last[2] == "hayir"
+
+
+def logo_mark(item: dict, caption: str, history, now_tr: datetime) -> str:
+    """Ölçüm (`buffer_tiktok.measure`) gönderiyi başlığından bulur."""
+    if not LOGO_TEST or item.get("type") in LOGO_NEVER:
+        return ""
+    arm = "evet" if with_logo(item, history) else "hayir"
+    return f"logo:{now_tr:%Y-%m-%d}:{arm}:{item.get('type') or item['key'].split(':')[0]}:{caption.splitlines()[0]}"
+
+
 def _produce(kind: str, item: dict, video, history) -> tuple:
-    """(açıklama, denetim). Videoyu logosuz üretir, TikTok ekranına sığdırır ve denetler."""
+    """(açıklama, denetim). Videoyu üretir (logolu ya da logosuz: `with_logo`), TikTok ekranına sığdırır ve denetler."""
     item = {**item, "tespit": item.get("tespit") or shorts_tespit.sentence(kind, item, datetime.now(TR))}
     caption = build_caption(short_caption_item(kind, item))
     try:
         with tempfile.TemporaryDirectory(prefix="tiktok_") as tmp:
             raw, ready = Path(tmp) / "ham.mp4", Path(tmp) / "ham.mp4"
-            with shorts_oyun.logos_off():
+            logo = with_logo(item, history)
+            print(f"TikTok logo denemesi: {'logolu' if logo else 'logosuz'}")
+            with contextlib.nullcontext() if logo else shorts_oyun.logos_off():
                 if kind == "game":
                     shorts_oyun.build(item, raw)
                 else:
@@ -182,8 +206,8 @@ def _produce(kind: str, item: dict, video, history) -> tuple:
                     shorts_generator.ALLOW_EDGE = False
                     shorts_generator.render(kind, item, str(raw))
                 shorts_kanca.add_hook(raw, kind, item)
-                # İlk kare TikTok profilinde kapak olur; TikTok'ta logo yok, "logos" boş verilir
-                cover = shorts_kanca.cover(Path(tmp) / "kapak.jpg", kind, {**item, "logos": []}, item.get("title", ""))
+                # İlk kare TikTok profilinde kapak olur; logosuz videoda "logos" boş verilir
+                cover = shorts_kanca.cover(Path(tmp) / "kapak.jpg", kind, item if logo else {**item, "logos": []}, item.get("title", ""))
                 if cover:
                     kapak.stamp(raw, cover)
             if kind != "game":  # slaytlı videonun anlatımı kendi içinde
@@ -282,7 +306,7 @@ def send_past(keys: list, history: list, now_tr: datetime, out: Path, dry: bool)
         if not deliver(video, caption):
             failed = 1
             continue
-        history = shorts_content.mark_used(key, path=HISTORY_PATH)
+        history = shorts_content.mark_used(logo_mark(found[1], caption, history, now_tr), key, path=HISTORY_PATH)
     return failed
 
 
@@ -338,7 +362,7 @@ def main(argv=None) -> int:
             return 0
         if not deliver(video, caption):
             return 1
-    shorts_content.mark_used(item["key"], key, path=HISTORY_PATH)
+    shorts_content.mark_used(logo_mark(item, caption, history, now_tr), item["key"], key, path=HISTORY_PATH)
     return 0
 
 

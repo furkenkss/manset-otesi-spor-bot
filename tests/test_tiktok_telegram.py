@@ -28,6 +28,16 @@ def fake_post(url, data=None, files=None, timeout=None):
 def main():
     tmp = Path(tempfile.mkdtemp())
     tt.HISTORY_PATH = tmp / "h.json"
+    # Logo denemesi (2.01.2027): sırayla bir logolu bir logosuz; logo oyunları hep logolu, kural anlatımı sayılmaz
+    day, hist, seen = datetime(2027, 1, 2, tzinfo=tt.TR), [], []
+    for t in ("common", "logoquiz", "career", "rules", "blind"):
+        item = {"type": t, "key": t + ":x"}
+        seen.append(tt.with_logo(item, hist))
+        hist += [m for m in [tt.logo_mark(item, f"Başlık: {t}\nmetin", hist, day)] if m]
+    assert seen == [True, True, False, True, True], seen
+    assert hist[0] == "logo:2027-01-02:evet:common:Başlık: common" and len(hist) == 4
+    assert "logoquiz" in tt.KINDS and tt.with_logo({"type": "memory"}, hist)
+    tt.LOGO_TEST, tt.KINDS = False, tuple(k for k in tt.KINDS if k != "logoquiz")  # aşağısı eski, logosuz düzen
     tt.requests.post = fake_post
     os.environ.update(TELEGRAM_BOT_TOKEN="SECRET123", TELEGRAM_CHAT_ID="42")
 
