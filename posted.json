@@ -424,7 +424,10 @@
     "https://www.cnnturk.com/spor/futbol/fenerbahcede-berkan-kutlu-surprizi-selcuk-inan-transfer-iddialarina-son-noktayi-koydu-3520110",
     "https://ajansspor.com/haber/izmir-ekibinde-sakatlik-capraz-baglari-koptu-sezonu-kapatti-742805",
     "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasaray-arda-unyay-ile-yollarini-ayirdi",
-    "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806"
+    "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806",
+    "https://www.ntvspor.net/futbol/galeri-mourinho-kara-haberi-verdi-galatasaray-icin-artik-ihtimal-kalmadi-435776",
+    "https://www.sozcu.com.tr/yildiz-oyuncu-galatasaray-icin-gemileri-yakti-oyle-bir-paylasim-yapti-ki-p395664",
+    "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar"
   ],
   "today_items": [
     {
@@ -660,6 +663,16 @@
       "sum": "Başakşehir, Galatasaray'dan genç stoper Arda Ünyay'ı kadrosuna kattı. Turuncu-lacivertli kulüp, oyuncuyla 1,5 artı 1 yıllık sözleşme imzaladı. Arda Ünyay, 2025'te transfer olduğu Galatasaray'da toplam 12 maçta forma giymişti.",
       "link": "https://www.aa.com.tr/tr/spor/istanbul-basaksehir-stoper-arda-unyayi-kadrosuna-katti/4179806",
       "d": "2027-01-02"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "A Spor",
+      "title": "İddia: Fenerbahçe, Alvyn Sanches için 15 milyon Euro ve bonus teklif etmeye hazırlanırken Young Boys 25 milyon Euro istiyor",
+      "title_orig": "Fenerbahçe'den Alvyn Sanches için kıran kırana pazarlık! İşte o rakamlar",
+      "sum": "Fenerbahçe, ara transfer döneminde kadrosunu güçlendirmek için Young Boys formasi giyen Alvyn Sanches'i gündemine aldı. Young Boys oyuncu için 25 milyon Euro bonservis talep ederken, sarı-lacivertlilerin 15 milyon Euro ve performansa bağlı ",
+      "link": "https://www.aspor.com.tr/fenerbahce/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar",
+      "img": "https://iaaspr.tmgrup.com.tr/7617a7/1200/1200/0/0/960/960?u=https://iaspr.tmgrup.com.tr/2027/01/02/fenerbahceden-alvyn-sanches-icin-kiran-kirana-pazarlik-iste-o-rakamlar-1798883557997.jpeg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -750,14 +763,14 @@
     "2027-01-02": {
       "reels": 4,
       "posts": 4,
-      "stories": 6,
+      "stories": 7,
       "breaking": 1
     }
   },
   "last_post_iso": "2027-01-02T14:27:47.382388+03:00",
   "last_breaking_iso": "2027-01-02T13:56:52.671490+03:00",
-  "last_source": "Anadolu Ajansı",
-  "last_category": "RESMİ TRANSFER",
+  "last_source": "A Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1267,6 +1280,19 @@
         "ünyay"
       ],
       "title": "Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı"
+    },
+    {
+      "ts": 1798890906.5028737,
+      "kw": [
+        "alvyn",
+        "fenerbahçe",
+        "kıran",
+        "kırana",
+        "pazarlık",
+        "rakamlar",
+        "sanches"
+      ],
+      "title": "Fenerbahçe'den Alvyn Sanches için kıran kırana pazarlık! İşte o rakamlar"
     }
   ],
   "posted_scores": [
@@ -1332,7 +1358,7 @@
     "breaking-08": 1798880208.0388446,
     "0924": 1798881885.9349902,
     "breaking-10": 1798887412.676783,
-    "1139": 1798803584.6994545,
+    "1139": 1798890250.5898368,
     "breaking-12": 1798808224.1107783,
     "1732": 1798824776.810392,
     "breaking-18": 1798829837.4943047,
@@ -1354,10 +1380,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798717500.7,
-        "story"
-      ],
       [
         1798719412.9,
         "feed"
@@ -1617,6 +1639,10 @@
       [
         1798890206.5,
         "feed"
+      ],
+      [
+        1798890906.2,
+        "story"
       ]
     ],
     "blocks": [],
@@ -1627,7 +1653,7 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798886382.4,
+      "ts": 1798890250.6,
       "usage": 35,
       "total": 100
     },
@@ -1754,13 +1780,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "Fenerbahçeli basketbolcu Emma Meesseman, üç ay ABD'de oynayacak",
-      "s": "Fenerbahçe Tarfin Kadın Basketbol Takımı'nın oyuncusu Emma Meesseman, babasının sağlık durumu nedeniyle kulüpten izin alarak sözleşmesindeki Project B projesi kapsamında önümüzdeki üç ay boyunca ABD'de forma giyecek. Meesseman, sezonun fina",
-      "c": "KADIN BASKETBOLU",
-      "src": "Anadolu Ajansı"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Galatasaray'ın transfer listesindeki Winsley Boteli için Sion 30 milyon euro bonservis bedeli istedi",
@@ -2103,6 +2122,13 @@
       "s": "Başakşehir, Galatasaray'dan genç stoper Arda Ünyay'ı kadrosuna kattı. Turuncu-lacivertli kulüp, oyuncuyla 1,5 artı 1 yıllık sözleşme imzaladı. Arda Ünyay, 2025'te transfer olduğu Galatasaray'da toplam 12 maçta forma giymişti.",
       "c": "RESMİ TRANSFER",
       "src": "Anadolu Ajansı"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "İddia: Fenerbahçe, Alvyn Sanches için 15 milyon Euro ve bonus teklif etmeye hazırlanırken Young Boys 25 milyon Euro istiyor",
+      "s": "Fenerbahçe, ara transfer döneminde kadrosunu güçlendirmek için Young Boys formasi giyen Alvyn Sanches'i gündemine aldı. Young Boys oyuncu için 25 milyon Euro bonservis talep ederken, sarı-lacivertlilerin 15 milyon Euro ve performansa bağlı",
+      "c": "SÜPER LİG",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2162,8 +2188,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 71,
-      "other": 26
+      "publish": 76,
+      "other": 28
     }
   },
   "video_specials": {
@@ -2847,9 +2873,9 @@
         }
       },
       "2027-01-02": {
-        "onay": 15,
-        "engel": 5,
-        "ikinci": 7
+        "onay": 16,
+        "engel": 6,
+        "ikinci": 9
       }
     },
     "listeler": [
@@ -2977,6 +3003,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Başakşehir, stoper Arda Ünyay'ı kadrosuna kattı"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "story",
+        "baslik": "İddia: Fenerbahçe, Alvyn Sanches için 15 milyon Euro ve bonus teklif etmeye hazırlanırken Young Boys 25 milyon Euro istiyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3661,6 +3692,12 @@
         "id": "iddiafenerbahcedefolarinbaloguntransferiicingerisayimbasladi",
         "t": "İddia: Fenerbahçe'de Folarin Balogun transferi için geri sayım başladı",
         "s": "Fenerbahçe, Romelu Lukaku ile yollarını ayırırken Monaco forması giyen Folarin Balogun'u kadrosuna katmaya hazırlanıyor. Sarı-lacivertliler, ABD'li futbolcu ile anlaşma sağlayarak 3,5 yıllık teklif sundu. Monaco kulübüne ise kiralama ve zor",
+        "d": "2027-01-02"
+      },
+      {
+        "id": "iddiafenerbahcealvynsanchesicin15milyoneurovebonusteklifetmeyehazirlanirkenyoung",
+        "t": "İddia: Fenerbahçe, Alvyn Sanches için 15 milyon Euro ve bonus teklif etmeye hazırlanırken Young Boys 25 milyon Euro istiyor",
+        "s": "Fenerbahçe, ara transfer döneminde kadrosunu güçlendirmek için Young Boys formasi giyen Alvyn Sanches'i gündemine aldı. Young Boys oyuncu için 25 milyon Euro bonservis talep ederken, sarı-lacivertlilerin 15 milyon Euro ve performansa bağlı ",
         "d": "2027-01-02"
       }
     ],
