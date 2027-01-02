@@ -410,19 +410,10 @@
     "https://www.aspor.com.tr/futbol/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti",
     "https://www.cnnturk.com/spor/basketbol/galatasaray-ve-fenerbahceye-ceza-yagdi-3519938",
     "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753",
-    "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar"
+    "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar",
+    "https://www.ntvspor.net/futbol/galeri-rashica-super-ligde-oynamak-istedigi-takimi-secti-transfer-hatti-435756"
   ],
   "today_items": [
-    {
-      "category": "AVRUPA",
-      "source": "NTV Spor",
-      "title": "İddia: PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor. Elit kategoriye girecek",
-      "title_orig": "PSG'nin Kenan Yıldız'a sunduğu maaşı gören dönüp bir daha bakıyor! Elit kategoriye girecek",
-      "sum": "Paris Saint-Germain, Juventus forması giyen milli futbolcu Kenan Yıldız'ı kadrosuna katmak istiyor. Fransız ekibinin milli oyuncuya sezonluk 10 milyon euro maaş ve 10 milyon euro imza bonusu önermeyi düşündüğü belirtildi. Kenan Yıldız şu an",
-      "link": "https://www.ntvspor.net/futbol/galeri-psgnin-kenan-yildiza-sundugu-maasi-goren-donup-bir-daha-bakiyor-elit-kategoriye-girecek-435731",
-      "img": "https://images.ntvspor.net/images/25235-214723.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "SÜPER LİG",
       "source": "A Spor",
@@ -601,6 +592,16 @@
       "link": "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar",
       "img": "https://iaaspr.tmgrup.com.tr/1c7762/0/0/0/0/2048/1473?u=https://iaspr.tmgrup.com.tr/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar-1798838973358.jpeg",
       "d": "2027-01-02"
+    },
+    {
+      "category": "SÜPER LİG",
+      "source": "NTV Spor",
+      "title": "İddia: Beşiktaşlı Milot Rashica Başakşehir'e sıcak bakıyor",
+      "title_orig": "Rashica Süper Lig'de oynamak istediği takımı seçti",
+      "sum": "Beşiktaş'tan ayrılması gündemde olan Milot Rashica, İstanbul'da yaşamak istediği için kendisine talip olan takımlar arasından en çok Başakşehir'e sıcak bakıyor. Konyaspor ise oyuncunun ikinci yarıdaki alacağının bir kısmını üstlenip 1.5 yıl",
+      "link": "https://www.ntvspor.net/futbol/galeri-rashica-super-ligde-oynamak-istedigi-takimi-secti-transfer-hatti-435756",
+      "img": "https://images.ntvspor.net/images/rashica-1-303886.jpg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -690,15 +691,15 @@
     },
     "2027-01-02": {
       "reels": 2,
-      "posts": 2,
+      "posts": 3,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-02T09:12:56.809206+03:00",
+  "last_post_iso": "2027-01-02T09:33:44.334855+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "A Spor",
-  "last_category": "TRANSFER",
+  "last_source": "NTV Spor",
+  "last_category": "SÜPER LİG",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -826,16 +827,6 @@
   },
   "used_legends": [],
   "recent_topics": [
-    {
-      "ts": 1798785431.529938,
-      "kw": [
-        "adresi",
-        "belli",
-        "ngiliz",
-        "yeteneğin"
-      ],
-      "title": "İngiliz yeteneğin yeni adresi belli oldu"
-    },
     {
       "ts": 1798788568.9040751,
       "kw": [
@@ -1174,6 +1165,18 @@
         "transferde"
       ],
       "title": "Galatasaray'ın golcü adayından transferde flaş karar!"
+    },
+    {
+      "ts": 1798871861.751868,
+      "kw": [
+        "istediği",
+        "oynamak",
+        "rashica",
+        "seçti",
+        "süper",
+        "takımı"
+      ],
+      "title": "Rashica Süper Lig'de oynamak istediği takımı seçti"
     }
   ],
   "posted_scores": [
@@ -1247,7 +1250,7 @@
     "2022": 1798834998.9306874,
     "2137": 1798839489.2996967,
     "2223": 1798842223.6994364,
-    "0633": 1798785226.5384407,
+    "0633": 1798871624.340006,
     "0724": 1798788286.8949273,
     "1212": 1798805561.7863986,
     "1603": 1798819453.3006625,
@@ -1261,14 +1264,6 @@
   "daily_report_sent": "2027-01-01",
   "account_guard": {
     "log": [
-      [
-        1798697919.9,
-        "feed"
-      ],
-      [
-        1798698019.3,
-        "story"
-      ],
       [
         1798699064.9,
         "feed"
@@ -1528,6 +1523,10 @@
       [
         1798870615.6,
         "feed"
+      ],
+      [
+        1798871861.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1542,20 +1541,16 @@
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "eb61395493",
+    "last_tagset": "d6bdc87b74",
     "recent_ctas": [
-      "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
       "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
-      "Spor gündemi için @mansetotesispor'u takip et."
+      "Spor gündemi için @mansetotesispor'u takip et.",
+      "Skorlar, transferler ve maç sonu kartları için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
-      [
-        1798785431.2,
-        "cd10494b3c096c77"
-      ],
       [
         1798788568.7,
         "f9601e821fe1839e"
@@ -1631,6 +1626,10 @@
       [
         1798870615.6,
         "ca93d450bd4f1ae5"
+      ],
+      [
+        1798871861.7,
+        "d70bd6b337fbe06f"
       ]
     ],
     "cooldown_warmup": true,
@@ -1665,13 +1664,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
-      "s": "Fenerbahçe'nin Antalya kampına almadığı ve kulüp bulmasını istediği sağ bek Ognjen Mimovic'e Avrupa'dan talipler çıktı. Belçika'dan La Louviere, Yunanistan'dan Levadiakos ve Polonya'dan Pogon takımlarının 22 yaşındaki oyuncuyu sezon sonuna",
-      "c": "SÜPER LİG",
-      "src": "Sözcü Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "Alperen Şengün'den Warriors karşısında double double. Adem Bona 2 sayı, 6 ribaund ile oynadı",
@@ -2014,6 +2006,13 @@
       "s": "Galatasaray, hücum hattını güçlendirmek amacıyla Suudi Arabistan ekibi Al İttihad'da forma giyen 20 yaşındaki Nijeryalı golcü George Ilenikhena'yı transfer etmek için kulübüyle temasa geçti. Oyuncunun teknik direktörü ile yaşadığı sorunlar",
       "c": "TRANSFER",
       "src": "A Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "İddia: Beşiktaşlı Milot Rashica Başakşehir'e sıcak bakıyor",
+      "s": "Beşiktaş'tan ayrılması gündemde olan Milot Rashica, İstanbul'da yaşamak istediği için kendisine talip olan takımlar arasından en çok Başakşehir'e sıcak bakıyor. Konyaspor ise oyuncunun ikinci yarıdaki alacağının bir kısmını üstlenip 1.5 yıl",
+      "c": "SÜPER LİG",
+      "src": "NTV Spor"
     }
   ],
   "meta_api_calls": {
@@ -2073,8 +2072,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 34,
-      "other": 15
+      "publish": 37,
+      "other": 16
     }
   },
   "video_specials": {
@@ -2223,6 +2222,16 @@
       "id": "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
       "page_url": "https://freesound.org/people/code_box/sounds/575759",
       "author": "code_box",
+      "license": "Creative Commons 0 (kamu malı)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "at": "2027-01-02T06:37:41Z",
+      "context": "kart Reels",
+      "provider": "openverse",
+      "id": "2373aad8-b599-490e-9dee-1e8a2d29e4b4",
+      "page_url": "https://freesound.org/people/BaDoink/sounds/545394",
+      "author": "BaDoink",
       "license": "Creative Commons 0 (kamu malı)",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
@@ -2738,7 +2747,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 7
+        "onay": 8
       }
     },
     "listeler": [
@@ -2800,6 +2809,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "İddia: Galatasaray, Al İttihad forması giyen George Ilenikhena'yı transfer etmek için harekete geçti"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "İddia: Beşiktaşlı Milot Rashica Başakşehir'e sıcak bakıyor"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -2995,11 +3009,6 @@
   },
   "hikaye_ayna": [
     [
-      "18126454004331074",
-      "18072069866619987",
-      1798698019.3
-    ],
-    [
       "17924385720559768",
       "18119327735242476",
       1798819812.5
@@ -3021,10 +3030,6 @@
     "pause_until": 0,
     "notified_at": 0,
     "log": [
-      [
-        1798698024.3,
-        "ok"
-      ],
       [
         1798699067.8,
         "ok"
@@ -3147,6 +3152,10 @@
       ],
       [
         1798870619.2,
+        "ok"
+      ],
+      [
+        1798871864.5,
         "ok"
       ]
     ],
@@ -3482,6 +3491,12 @@
         "t": "İddia: Galatasaray, Al İttihad forması giyen George Ilenikhena'yı transfer etmek için harekete geçti",
         "s": "Galatasaray, hücum hattını güçlendirmek amacıyla Suudi Arabistan ekibi Al İttihad'da forma giyen 20 yaşındaki Nijeryalı golcü George Ilenikhena'yı transfer etmek için kulübüyle temasa geçti. Oyuncunun teknik direktörü ile yaşadığı sorunlar ",
         "d": "2027-01-02"
+      },
+      {
+        "id": "iddiabesiktaslimilotrashicabasaksehiresicakbakiyor",
+        "t": "İddia: Beşiktaşlı Milot Rashica Başakşehir'e sıcak bakıyor",
+        "s": "Beşiktaş'tan ayrılması gündemde olan Milot Rashica, İstanbul'da yaşamak istediği için kendisine talip olan takımlar arasından en çok Başakşehir'e sıcak bakıyor. Konyaspor ise oyuncunun ikinci yarıdaki alacağının bir kısmını üstlenip 1.5 yıl",
+        "d": "2027-01-02"
       }
     ],
     "tohum": true,
@@ -3561,9 +3576,10 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
+  "last_music_file": "2373aad8-b599-490e-9dee-1e8a2d29e4b4",
   "music_used": [
     "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
-    "4fa4d5f8-9707-41e9-b816-02cc54b897b7"
+    "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
+    "2373aad8-b599-490e-9dee-1e8a2d29e4b4"
   ]
 }
