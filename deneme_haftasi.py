@@ -14,7 +14,7 @@ import math
 import re
 from datetime import date, datetime, timedelta
 
-FIRST, LAST = date(2027, 1, 3), date(2027, 1, 9)
+FIRST, LAST = date(2027, 1, 2), date(2027, 1, 9)
 MAX_VIDEOS = 13
 EXTRA = 2
 STORY_ROOM = 12          # Story sayısı buna ulaştıysa haber Story'ye çevrilmez (günlük 16'nın kalanı zamanlı Story'lerin)
