@@ -409,18 +409,10 @@
     "https://www.ntvspor.net/basketbol/galeri-olayli-derbinin-faturasi-cikti-tbfden-fenerbahce-ve-galatasaraya-agir-ceza-435745",
     "https://www.aspor.com.tr/futbol/2027/01/01/abdullah-avcinin-babasi-muhsin-avci-vefat-etti",
     "https://www.cnnturk.com/spor/basketbol/galatasaray-ve-fenerbahceye-ceza-yagdi-3519938",
-    "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753"
+    "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753",
+    "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar"
   ],
   "today_items": [
-    {
-      "category": "KADIN VOLEYBOLU",
-      "source": "NTV Spor",
-      "title": "Dünya 1 numarası Melissa Vargas, NTV'ye konuştu",
-      "sum": "Volleyball World tarafından 2026'nın en iyi kadın voleybolcusu seçilen Melissa Vargas, NTV'ye konuk oldu. Vargas, Fenerbahçe'yle üç yıllık daha sözleşme imzaladığını ve kulübü aile gibi gördüğünü belirtti. Dünyanın en iyi oyuncusu seçilmesi",
-      "link": "https://www.ntvspor.net/voleybol/galeri-dunya-1-numarasi-melissa-vargas-ntvye-konustu-yeni-sozlesme-kazandigi-odul-ve-hedefleri-435730",
-      "img": "https://images.ntvspor.net/images/melissa-vargas-714016.jpg",
-      "d": "2027-01-01"
-    },
     {
       "category": "AVRUPA",
       "source": "NTV Spor",
@@ -599,6 +591,16 @@
       "link": "https://www.ntvspor.net/futbol/leeds-uniteda-ilk-yaridaki-3-gol-yetti-yeni-yila-galibiyetle-basladi-435753",
       "img": "https://images.ntvspor.net/images/leedsunited-205583.JPG",
       "d": "2027-01-02"
+    },
+    {
+      "category": "TRANSFER",
+      "source": "A Spor",
+      "title": "İddia: Galatasaray, Al İttihad forması giyen George Ilenikhena'yı transfer etmek için harekete geçti",
+      "title_orig": "Galatasaray'ın golcü adayından transferde flaş karar!",
+      "sum": "Galatasaray, hücum hattını güçlendirmek amacıyla Suudi Arabistan ekibi Al İttihad'da forma giyen 20 yaşındaki Nijeryalı golcü George Ilenikhena'yı transfer etmek için kulübüyle temasa geçti. Oyuncunun teknik direktörü ile yaşadığı sorunlar ",
+      "link": "https://www.aspor.com.tr/galatasaray/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar",
+      "img": "https://iaaspr.tmgrup.com.tr/1c7762/0/0/0/0/2048/1473?u=https://iaspr.tmgrup.com.tr/2027/01/02/galatasarayin-golcu-adayindan-transferde-flas-karar-1798838973358.jpeg",
+      "d": "2027-01-02"
     }
   ],
   "daily_counts": {
@@ -688,15 +690,15 @@
     },
     "2027-01-02": {
       "reels": 2,
-      "posts": 1,
+      "posts": 2,
       "stories": 3,
       "breaking": 0
     }
   },
-  "last_post_iso": "2027-01-02T08:42:51.122317+03:00",
+  "last_post_iso": "2027-01-02T09:12:56.809206+03:00",
   "last_breaking_iso": "2027-01-01T23:56:52.497696+03:00",
-  "last_source": "NTV Spor",
-  "last_category": "AVRUPA",
+  "last_source": "A Spor",
+  "last_category": "TRANSFER",
   "special_days": {
     "2026-12-20": [
       "history_today"
@@ -1161,6 +1163,17 @@
         "yıla"
       ],
       "title": "Leeds United yeni yıla galibiyetle başladı"
+    },
+    {
+      "ts": 1798870615.89153,
+      "kw": [
+        "adayından",
+        "flaş",
+        "galatasaray",
+        "golcü",
+        "transferde"
+      ],
+      "title": "Galatasaray'ın golcü adayından transferde flaş karar!"
     }
   ],
   "posted_scores": [
@@ -1207,7 +1220,7 @@
     "1427": 1798813660.4011264,
     "1912": 1798830768.922724,
     "0542": 1798868571.1267023,
-    "0612": 1798783968.5556939,
+    "0612": 1798870377.5110848,
     "1242": 1798807401.997425,
     "1512": 1798816393.2094653,
     "1524": 1798817088.158957,
@@ -1511,6 +1524,10 @@
       [
         1798868888.0,
         "feed"
+      ],
+      [
+        1798870615.6,
+        "feed"
       ]
     ],
     "blocks": [],
@@ -1521,18 +1538,18 @@
     "last_limit_hit": 1797964772.8,
     "token_fp": "d2a7298a0f63",
     "quota_cache": {
-      "ts": 1798865838.8,
+      "ts": 1798870377.5,
       "usage": 34,
       "total": 100
     },
-    "last_tagset": "8169ce7157",
+    "last_tagset": "eb61395493",
     "recent_ctas": [
-      "Maç günlerini kaçırmamak için @mansetotesispor'u takip et, gönderiyi kaydet.",
       "Skor, transfer ve puan durumu her gün @mansetotesispor'da: takip et.",
       "Spor gündemi için @mansetotesispor'u takip et.",
       "Maç sonuçlarını ve transferleri kaçırmamak için @mansetotesispor'u takip et.",
       "Maç sonuçları ve resmi haberler için kaydetmeyi unutma.",
-      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et."
+      "Her gün maç sonuçları, puan durumu ve transferler için @mansetotesispor'u takip et.",
+      "Spor gündemi için @mansetotesispor'u takip et."
     ],
     "recent_captions": [
       [
@@ -1610,6 +1627,10 @@
       [
         1798868888.0,
         "2b6de67a72655561"
+      ],
+      [
+        1798870615.6,
+        "ca93d450bd4f1ae5"
       ]
     ],
     "cooldown_warmup": true,
@@ -1644,13 +1665,6 @@
   },
   "last_motion_style": "zoom_in",
   "weekly_pool": [
-    {
-      "d": "2026-12-31",
-      "t": "İddia: Amir Rrahmani Kartal oluyor. İşte sözleşme süresi",
-      "s": "Beşiktaş, EmmanueL Agbadou'nun sakatlığı sonrası savunma hattını güçlendirmek için Napoli forması giyen Amir Rrahmani ile 2.5 yıllık sözleşme konusunda anlaşmaya vardı. Siyah-beyazlı yönetim, oyuncuyla kişisel şartlarda el sıkışırken kulübü",
-      "c": "TRANSFER",
-      "src": "A Spor"
-    },
     {
       "d": "2026-12-31",
       "t": "İddia: Fenerbahçe'nin kadro dışı bıraktığı Ognjen Mimovic'i üç Avrupa kulübü kiralamak istiyor",
@@ -1993,6 +2007,13 @@
       "s": "Maç sonucu: Leeds United 3-1 Everton. Goller: Leeds United: 9' N. Okafor, 24' S. Longstaff, 45' D. Calvert-Lewin; Everton: 80' C. Alcaraz. İngiltere Premier Lig'in 19. haftasında Leeds United, sahasında Everton'ı 3-1 mağlup etti. Leeds Unit",
       "c": "AVRUPA",
       "src": "NTV Spor"
+    },
+    {
+      "d": "2027-01-02",
+      "t": "İddia: Galatasaray, Al İttihad forması giyen George Ilenikhena'yı transfer etmek için harekete geçti",
+      "s": "Galatasaray, hücum hattını güçlendirmek amacıyla Suudi Arabistan ekibi Al İttihad'da forma giyen 20 yaşındaki Nijeryalı golcü George Ilenikhena'yı transfer etmek için kulübüyle temasa geçti. Oyuncunun teknik direktörü ile yaşadığı sorunlar",
+      "c": "TRANSFER",
+      "src": "A Spor"
     }
   ],
   "meta_api_calls": {
@@ -2052,8 +2073,8 @@
       "other": 50
     },
     "2027-01-02": {
-      "publish": 30,
-      "other": 13
+      "publish": 34,
+      "other": 15
     }
   },
   "video_specials": {
@@ -2194,6 +2215,16 @@
       "author": "jarmoluk",
       "license": "Pixabay Content License",
       "license_url": "https://pixabay.com/service/license-summary/"
+    },
+    {
+      "at": "2027-01-02T06:16:55Z",
+      "context": "kart Reels",
+      "provider": "openverse",
+      "id": "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
+      "page_url": "https://freesound.org/people/code_box/sounds/575759",
+      "author": "code_box",
+      "license": "Creative Commons 0 (kamu malı)",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
   "video_clips_used": [
@@ -2707,7 +2738,7 @@
         }
       },
       "2027-01-02": {
-        "onay": 6
+        "onay": 7
       }
     },
     "listeler": [
@@ -2764,6 +2795,11 @@
         "gun": "2027-01-02",
         "grup": "akis",
         "baslik": "Leeds United yeni yıla galibiyetle başladı: Leeds United 3-1 Everton"
+      },
+      {
+        "gun": "2027-01-02",
+        "grup": "akis",
+        "baslik": "İddia: Galatasaray, Al İttihad forması giyen George Ilenikhena'yı transfer etmek için harekete geçti"
       }
     ],
     "ulasilamadi_uyari": 1798175230.0464091
@@ -3108,6 +3144,10 @@
       [
         1798868902.9,
         "ok"
+      ],
+      [
+        1798870619.2,
+        "ok"
       ]
     ],
     "org": "6b2d7a75d217bde0f077f06e",
@@ -3436,6 +3476,12 @@
         "t": "İddia: Trabzonspor yönetimi, Lazio'nun teklifini yükselttiği Ernest Muçi'yi satmayı düşünmüyor",
         "s": "Trabzonspor ile 30 Haziran 2029'a kadar sözleşmesi bulunan Ernest Muçi için İtalyan ekibi Lazio teklifini 15 milyon euro barajının üzerine çıkardı. Bu sezon 20 maçta 4 gol ve 7 asistlik katkı sağlayan 25 yaşındaki oyuncuyu transfer etmek is",
         "d": "2027-01-01"
+      },
+      {
+        "id": "iddiagalatasarayalittihadformasigiyengeorgeilenikhenayitransferetmekicinharekete",
+        "t": "İddia: Galatasaray, Al İttihad forması giyen George Ilenikhena'yı transfer etmek için harekete geçti",
+        "s": "Galatasaray, hücum hattını güçlendirmek amacıyla Suudi Arabistan ekibi Al İttihad'da forma giyen 20 yaşındaki Nijeryalı golcü George Ilenikhena'yı transfer etmek için kulübüyle temasa geçti. Oyuncunun teknik direktörü ile yaşadığı sorunlar ",
+        "d": "2027-01-02"
       }
     ],
     "tohum": true,
@@ -3515,8 +3561,9 @@
     ],
     "hareketler": []
   },
-  "last_music_file": "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
+  "last_music_file": "4fa4d5f8-9707-41e9-b816-02cc54b897b7",
   "music_used": [
-    "5abeb0f3-c114-41b9-b634-9ff821bc9f72"
+    "5abeb0f3-c114-41b9-b634-9ff821bc9f72",
+    "4fa4d5f8-9707-41e9-b816-02cc54b897b7"
   ]
 }
