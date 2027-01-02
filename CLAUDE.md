@@ -16,7 +16,7 @@ Pillow/ffmpeg ile kart, Story, Reels üret → medyayı herkese açık URL'ye ko
 - Transfer söylentisi "İddia:" ile işaretlenir. Kim/ne olduğu başlıktan anlaşılmayan, eski ya da haber olmayan içerik paylaşılmaz.
 - Tema: Sevgililer Günü ve kandil yok.
 - Aynı olay iki kez paylaşılmaz; paylaşım tekrarı kullanıcının en önemli şikâyetidir.
-- Takımla ilgili her paylaşımda orijinal kulüp logosu görünür. İstisna TikTok: özgünlük için logosuz üretilir, logo bilmecesi gitmez, edge-tts kullanılmaz.
+- Takımla ilgili her paylaşımda orijinal kulüp logosu görünür. TikTok'ta logo denemesi sürüyor (2.01.2027, bir logolu bir logosuz); edge-tts kullanılmaz.
 - Misket yarışı, penaltı düellosu, arşiv/genel geçmiş içeriği ve Pazar "Efsaneler" kaldırıldı, geri ekleme.
 - Fikstür, NBA programı ve NBA sonuçları akışa gitmez, yalnız Story. Hafta Sonu Rehberi yalnız derbi haftasında.
 - YouTube'a yalnız yarışma gitmez; içerik çeşitli olur.

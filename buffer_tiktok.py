@@ -11,6 +11,7 @@ Kontrol (yayın yapmaz): python3 buffer_tiktok.py --kontrol
 from __future__ import annotations
 
 import base64
+import json
 import os
 import subprocess
 import sys
@@ -194,5 +195,30 @@ def check() -> int:
         return 1
 
 
+_POSTS = ("query Posts($input: PostsInput!) { posts(input: $input, first: 100) "
+          "{ edges { node { text dueAt metrics { type value } } } } }")
+
+
+def measure(history: list) -> int:
+    """Yalnız okur: TikTok gönderilerinin ölçümü, logo denemesinin iki koluyla (`tiktok_telegram.logo_mark`)."""
+    arms = {p[4]: p[2] for p in (str(k).split(":", 4) for k in history) if p[0] == "logo" and len(p) == 5}
+    org, channel = find_channel()
+    data = _graphql(_POSTS, {"input": {"organizationId": org, "filter": {"channelIds": [channel], "status": ["sent"]}}})
+    views = {}
+    for edge in (data.get("posts") or {}).get("edges") or []:
+        node = edge.get("node") or {}
+        title = str(node.get("text") or "").split("\n", 1)[0].strip()
+        m = {str(x.get("type")): x.get("value") for x in node.get("metrics") or []}
+        arm = arms.get(title, "-")
+        print("TTM " + json.dumps({"gun": str(node.get("dueAt"))[:16], "logo": arm, "baslik": title[:70], "olcum": m}, ensure_ascii=False))
+        if m.get("views") is not None:
+            views.setdefault(arm, []).append(float(m["views"]))
+    for arm, v in sorted(views.items()):
+        print(f"ÖZET logo={arm}: {len(v)} video, ortalama {sum(v) / len(v):.0f}, ortanca {sorted(v)[len(v) // 2]:.0f}")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--olcum" in sys.argv:
+        sys.exit(measure(json.loads(Path(".tiktok_history.json").read_text(encoding="utf-8"))))
     sys.exit(check() if "--kontrol" in sys.argv else 2)

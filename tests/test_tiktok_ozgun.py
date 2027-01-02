@@ -41,7 +41,7 @@ def test_narration():
     s = o.good_match(sim["seed"])[0][-1][2]
     last = oz.narration(sim)[-1]
     assert last[0] >= o.SIM_SEC and f"{max(s)} {min(s)}" in last[1] and "simülasyon" in last[1]
-    assert oz.narration({"type": "logoquiz"}) == []
+    assert oz.narration({"type": "bilinmeyen"}) == []
     # aynı video için cümleler hep aynı
     assert oz.narration(career) == lines
 

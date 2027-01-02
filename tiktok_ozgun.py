@@ -2,7 +2,7 @@
 
 Neden: TikTok, yeni ve yaratıcı bir katkı içermeyen, başkasına ait logo/filigran taşıyan videoları Sana Özel akışına
 almıyor (Topluluk Kuralları > Bütünlük ve Özgünlük). 21.12.2026'daki TikTok videosu bir günde 0 izlenmede kaldı.
-TikTok videoları bu yüzden logosuz üretilir (`shorts_oyun.logos_off`) ve her videoya o videonun verisinden yazılmış
+Logo denemesi sürüyor (`tiktok_telegram.LOGO_TEST`, 2.01.2027). Her videoya o videonun verisinden yazılmış
 yorum okunur. Metinler kodda kalıptır; yalnız item'daki veriyi (kulüp, futbolcu, skor, lider) kullanır, Gemini metin
 yazmaz, bu yüzden uydurma bilgi çıkmaz. Ses yalnız Gemini TTS (shorts_generator'daki model, ses ve üslup); edge-tts
 kullanılmaz (furkan 22.12.2026: "tam yapay zekâ sesi"). Ücretsiz kotayı korumak için video başına tek istek atılır.
@@ -94,6 +94,10 @@ def narration(item: dict) -> list:
             (done + .3, f"{n} maç sonunda zirvede {_race_leader(item)} var. " + _pick(rng, (
                 "Sezonu kim şampiyon bitirir?", "Bu koltuk bırakılır mı, yoruma yaz."))),
         ]
+    if kind == "logoquiz":
+        import shorts_oyun_ek as e
+        return [(.25, "Dört arma, adım adım netleşiyor. Kaçını bileceksin?")] + [
+            (e._INTRO + n * (e._ASK + e._SHOW) + e._ASK + .1, f"{team}.") for n, team in enumerate(item["teams"])]
     if kind == "rules":
         import shorts_oyun_yeni as y
         return [(.25, f"{item['hook']}."), (y.rules_times(item)[-1] + .2, item["takeaway"])]
