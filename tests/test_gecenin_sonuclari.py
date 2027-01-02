@@ -3,15 +3,18 @@ Ağ yok. Çalıştır: python3 tests/test_gecenin_sonuclari.py"""
 import os
 import sys
 import tempfile
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.chdir(tempfile.mkdtemp())
 import bot  # noqa: E402
+import deneme_haftasi  # noqa: E402
 import gecenin_sonuclari as gs  # noqa: E402
 from PIL import Image  # noqa: E402
+
+deneme_haftasi.FIRST = deneme_haftasi.LAST = date(2000, 1, 1)  # olağan kurallar sınanır
 
 TR = timezone(timedelta(hours=3))
 DAY = "2026-12-21"
@@ -116,6 +119,13 @@ state["mk"] = MK
 ok, p = run("breaking", at(22, 0, 56), data)
 check(ok and p[-1] == "story" and len(p) == 2, "maçlar bitince gece gönderi + Story")
 check(run("breaking", at(22, 8, 56), data) == (False, []) and run("story", at(22, 8, 4), data) == (False, []), "ikinci kez çıkmaz")
+
+# Deneme haftasında sonuçlar yalnız Story'ye çıkar
+deneme_haftasi.FIRST, deneme_haftasi.LAST = date(2026, 12, 1), date(2026, 12, 31)
+data = {}
+check(run("post", at(21, 23, 50), data) == (True, ["story"]) and data["shared_results"], "deneme haftasında yalnız Story")
+check(run("breaking", at(22, 8, 56), data) == (False, []) and not bot.football_results_due(data, at(22, 9)), "denemede ikinci kez çıkmaz")
+deneme_haftasi.FIRST = deneme_haftasi.LAST = date(2000, 1, 1)
 
 data = {}
 paused["v"] = True

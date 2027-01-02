@@ -36,6 +36,7 @@ from ops_plus import (
     filter_toxic_or_spam_comment, hide_spam_comments_via_api, post_first_summary_comment,
 )
 
+import deneme_haftasi
 import follow_outro
 from original_content import follow_cta_line
 from growth_and_ops import (
@@ -4113,7 +4114,8 @@ def try_special_post_or_story(mode: str, now_tr: datetime, data: dict, date_str:
 def football_results_due(data: dict, now_tr: datetime) -> bool:
     """Şu an "Gecenin Sonuçları" saati mi ve o günün gönderisi hâlâ çıkmadı mı (ağ çağrısı yok)."""
     target = gecenin_sonuclari.target_day(now_tr)
-    return bool(target) and "daily_scores" not in (data.get("special_days") or {}).get(target[0], [])
+    key = "daily_scores_story" if deneme_haftasi.active(now_tr) else "daily_scores"
+    return bool(target) and key not in (data.get("special_days") or {}).get(target[0], [])
 
 
 def _football_result_sections(day_key: str) -> tuple[list, int]:
@@ -4152,6 +4154,12 @@ def _cup_score_events(now_tr: datetime) -> dict:
     return out
 
 
+def _note_shared_results(data: dict, sections: list) -> None:
+    """Aynı maç sonra ayrı haber olarak çıkmasın (_pick_prepared okur)."""
+    data["shared_results"] = [{"ts": time.time(), "home": m["home"], "away": m["away"], "hs": m["home_score"], "as": m["away_score"]}
+                              for _t, ms in sections for m in ms]
+
+
 def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
     """GECENİN SONUÇLARI: günün bütün liglerdeki maçları carousel (post/son dakika turu) + tek Story. Gece bütün maçlar
     bitince, yetişmezse ertesi sabah. Akış duraklatılmışsa carousel slayt videosu (Reels) olarak çıkar.
@@ -4163,9 +4171,10 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
     done = data.setdefault("special_days", {}).setdefault(day_key, [])
     count_key = now_tr.strftime("%Y-%m-%d")
     counts = data.setdefault("daily_counts", {}).setdefault(count_key, {"reels": 0, "posts": 0, "stories": 0, "breaking": 0})
-    want_post = mode in ("post", "breaking") and "daily_scores" not in done
+    post_turn = mode in ("post", "breaking") and "daily_scores" not in done
+    want_post = post_turn and not deneme_haftasi.active(now_tr)  # deneme haftasında yalnız Story
     want_story = "daily_scores_story" not in done and counts.get("stories", 0) < MAX_DAILY_STORIES \
-        and (mode in ("story", "breaking") or want_post)
+        and (mode in ("story", "breaking") or post_turn)
     if not (want_post or want_story):
         return False
     sections, pending = _football_result_sections(day_key)
@@ -4201,9 +4210,7 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
             post_ok = bool(publish_feed_post(urls[0], caption))
         _ARMED_SPECIAL.clear()
         if post_ok:
-            # Aynı maç sonra ayrı haber olarak çıkmasın (_pick_prepared okur)
-            data["shared_results"] = [{"ts": time.time(), "home": m["home"], "away": m["away"], "hs": m["home_score"], "as": m["away_score"]}
-                                      for _t, ms in sections for m in ms]
+            _note_shared_results(data, sections)
             _special_post_done(data, done, "daily_scores", count_key, True)
             if standings_path:
                 done.append("standings_daily")
@@ -4232,6 +4239,7 @@ def try_football_results(mode: str, now_tr: datetime, data: dict) -> bool:
             leftover = []  # video bütün maçları gösteriyor
         if story_ok:
             done.append("daily_scores_story")
+            _note_shared_results(data, sections)
             counts["stories"] = counts.get("stories", 0) + 1
             save_posted(data)
             # Tek karta sığmayan maçlar kesilmez: 2. (gerekirse 3.) Story
@@ -7820,9 +7828,10 @@ def try_trial_game_reel(now_tr: datetime, data: dict, demo: bool = False) -> boo
     """Deneme haftası (oyun_reels.TRIAL_FIRST-TRIAL_LAST): her akşam bir oyun videosu, bir Reels turunun yerine.
     İçeriği olmayan ya da üretilemeyen tür atlanıp sıradakine geçilir. Hiçbiri olmazsa ya da yayın başarısızsa False:
     tur normal akışla sürer (yayın denendiyse aynı akşam ikinci kez denenmez)."""
-    if not demo and not oyun_reels.trial_due(data, now_tr):
+    race = oyun_reels.race_due(data, now_tr)
+    if not demo and not race and not oyun_reels.trial_due(data, now_tr):
         return False
-    for kind in oyun_reels.trial_order(data, now_tr):
+    for kind in ["race"] if race and not demo else oyun_reels.trial_order(data, now_tr):
         try:
             item = _trial_item(kind, data, now_tr)
             if not item:
@@ -8963,7 +8972,11 @@ NEWS_RETRY_MAX_SEC = 5 * 60  # yeniden deneme bu süreden sonra başlamaz (workf
 
 def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forced: dict | None = None) -> None:
     """Haber turunun Post/Story/Reels yayını. forced: son denetim sonrası düzeltilmiş aynı haber (yeniden seçilmez)."""
-    article = forced or pick_verified_article(candidates, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", []))
+    article, pool = forced, candidates
+    for pool in [] if forced else deneme_haftasi.order(mode, candidates, now_tr):
+        article = pick_verified_article(pool, data.get("last_source", ""), data.get("last_category", ""), data.get("today_items", []), data.get("recent_topics", []))
+        if article:
+            break
     if not article:
         print("Doğrulamadan geçen uygun spor haberi bulunamadı.")
         write_step_summary("BOŞ", "Doğrulamadan geçen spor haberi bulunamadı")
@@ -8974,18 +8987,31 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
         print(f"[KATEGORİ MASASI] {_n}")
         write_step_summary("KATEGORİ MASASI", article.get("title", "")[:60], _n)
     if not forced:
-        article = _pick_prepared(candidates, data, now_tr, first=article)
+        tried: set = set()
+        article = _pick_prepared(pool, data, now_tr, tried=tried, first=article)
+        if not article and pool is not candidates:
+            article = _pick_prepared(candidates, data, now_tr, tried=tried)
     if not article:
         print("Metin hazırlığından geçen uygun spor haberi bulunamadı.")
         write_step_summary("BOŞ", "Kapalı/eksik başlık nedeniyle haber atlandı")
         return
+
+    # Deneme haftası: video sırası dolduysa ya da konu zayıfsa bu Reels/Post turu Story olur
+    route = deneme_haftasi.decide(mode, article, data, now_tr, data["daily_counts"][today_key].get("stories", 0))
+    if route != "video":
+        print(f"[DENEME HAFTASI] {mode} turu {'Story oldu' if route == 'story' else 'boş geçildi'} "
+              f"(bugün {deneme_haftasi.videos_today(data, now_tr)} video): {article['title'][:80]}")
+        if route == "skip":
+            write_step_summary("ATLANDI", "Deneme haftası: video ve Story sırası dolu", article["title"])
+            return
+        mode = "story"
 
     if mode == "story":
         summary_done = set(data.get("daily_summary_posted_dates", []))
         # Yayın günü 04:00 TSİ'de başlar (try_special_post_or_story ile aynı kural): 23:xx ve 00:xx turları aynı
         # güne aittir. Takvim günü anahtarı kullanılınca özet iki kez (23:15 ve 00:14) paylaşılıyordu.
         summary_day_key = (now_tr - timedelta(hours=4)).strftime("%Y-%m-%d")
-        if now_tr.hour in (0, 23) and data["today_items"] and summary_day_key not in summary_done:
+        if route == "video" and now_tr.hour in (0, 23) and data["today_items"] and summary_day_key not in summary_done:
             build_story_image(data["today_items"], article, date_str)
             summary_title = "GÜNÜN SPOR ÖZETİ"
             is_summary = True
@@ -9041,7 +9067,7 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
                 article = chosen_post
                 break
             print(f"Editör yönlendirmesi [POST] reddetti ({ed_reason}), sıradaki haber deneniyor: {chosen_post.get('title','')[:60]}")
-            next_pool = [c for c in candidates if c.get("link") not in tried_links]
+            next_pool = [c for c in deneme_haftasi.video_pool(candidates, now_tr) if c.get("link") not in tried_links]
             chosen_post = _pick_prepared(next_pool, data, now_tr, tried=tried_links) if next_pool else None
         if not ok_ed:
             write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
@@ -9097,7 +9123,7 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
             article = chosen_reel
             break
         print(f"Editör yönlendirmesi [REEL] reddetti ({ed_reason}), sıradaki haber deneniyor: {chosen_reel.get('title','')[:60]}")
-        next_pool = [c for c in candidates if c.get("link") not in tried_reel_links]
+        next_pool = [c for c in deneme_haftasi.video_pool(candidates, now_tr) if c.get("link") not in tried_reel_links]
         chosen_reel = _pick_prepared(next_pool, data, now_tr, tried=tried_reel_links) if next_pool else None
     if not ok_ed:
         write_step_summary("EDİTÖR REDDİ", "Uygun haber bulunamadı", ed_reason)
@@ -9117,7 +9143,7 @@ def _publish_news_turn(mode, candidates, data, now_tr, today_key, date_str, forc
             write_step_summary("ATLANDI", "Görselsiz Reels engellendi", article["title"])
             # Turu boşa harcama: sıradaki haber
             tried_reel_links.add(article.get("link"))
-            next_pool = [c for c in candidates if c.get("link") not in tried_reel_links]
+            next_pool = [c for c in deneme_haftasi.video_pool(candidates, now_tr) if c.get("link") not in tried_reel_links]
             article = _pick_prepared(next_pool, data, now_tr, tried=tried_reel_links) if next_pool and img_try < 2 else None
             if not article:
                 return
